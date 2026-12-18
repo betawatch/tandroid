@@ -1,108 +1,57 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class fz0 extends la4 {
-    public final RectF o;
-    public final Rect p;
-    public final /* synthetic */ hz0 q;
+public final /* synthetic */ class fz0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hz0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fz0(hz0 hz0Var, hz0 hz0Var2) {
-        super(hz0Var2);
-        this.q = hz0Var;
-        this.o = new RectF();
-        this.p = new Rect();
+    public /* synthetic */ fz0(hz0 hz0Var, byte b) {
+        this.a = b;
+        this.b = hz0Var;
     }
 
-    @Override // la4
-    public final int g(float f, float f2) {
-        ez0 c;
-        hz0 hz0Var = this.q;
-        if (!hz0Var.b) {
-            return -1;
-        }
-        ArrayList<gz0> tabs = hz0Var.getTabs();
-        if (tabs.isEmpty() || (c = hz0Var.c(tabs.get(0))) == null) {
-            return -1;
-        }
-        float c2 = c.c();
-        RectF rectF = this.o;
-        hz0Var.d(rectF, c2);
-        Rect bounds = c.l.getBounds();
-        if (bounds.isEmpty() || !bounds.contains((int) (f - rectF.left), (int) (f2 - rectF.centerY()))) {
-            return rectF.contains(f, f2) ? 1 : -1;
-        }
-        return 2;
-    }
-
-    @Override // la4
-    public final void h(ArrayList arrayList) {
-        hz0 hz0Var = this.q;
-        if (hz0Var.b) {
-            ArrayList<gz0> tabs = hz0Var.getTabs();
-            if (tabs.isEmpty() || hz0Var.c(tabs.get(0)) == null) {
-                return;
-            }
-            arrayList.add(1);
-            arrayList.add(2);
-        }
-    }
-
-    @Override // la4
-    public final boolean k(int i, int i2) {
-        if (i2 == 16) {
-            hz0 hz0Var = this.q;
-            ArrayList<gz0> tabs = hz0Var.getTabs();
-            if (!tabs.isEmpty()) {
-                gz0 gz0Var = tabs.get(0);
-                if (i == 1) {
-                    hz0Var.b();
-                    return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hz0 hz0Var = this.b;
+        switch (b) {
+            case 0:
+                jz0 jz0Var = hz0Var.K;
+                jz0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                jz0Var.a0();
+                jz0Var.i0(jz0Var.b.getTranslationY());
+                hz0Var.invalidate();
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hz0Var.H = floatValue;
+                jz0 jz0Var2 = hz0Var.K;
+                jz0Var2.b.setTranslationX(floatValue);
+                jz0Var2.c.invalidate();
+                break;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hz0Var.H = floatValue2;
+                jz0 jz0Var3 = hz0Var.K;
+                jz0Var3.b.setTranslationX(floatValue2);
+                jz0Var3.c.invalidate();
+                break;
+            case 3:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jz0 jz0Var4 = hz0Var.K;
+                jz0Var4.b0.setAlpha(jz0Var4.q0 ? (int) (jz0Var4.r0 * floatValue3) : 0);
+                break;
+            default:
+                jz0 jz0Var5 = hz0Var.K;
+                az0 az0Var = jz0Var5.c;
+                if (az0Var != null) {
+                    az0Var.invalidate();
                 }
-                if (i == 2) {
-                    hz0Var.g(gz0Var, new jn0((byte) 2));
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // la4
-    public final void l(int i, v4 v4Var) {
-        hz0 hz0Var = this.q;
-        ArrayList<gz0> tabs = hz0Var.getTabs();
-        gz0 gz0Var = tabs.isEmpty() ? null : tabs.get(0);
-        ez0 c = gz0Var == null ? null : hz0Var.c(gz0Var);
-        v4Var.i("android.widget.Button");
-        v4Var.b(s4.e);
-        Rect rect = this.p;
-        if (c == null) {
-            rect.set(0, 0, 1, 1);
-            v4Var.h(rect);
-            v4Var.j("");
-            v4Var.p(false);
-            return;
-        }
-        float c2 = c.c();
-        RectF rectF = this.o;
-        hz0Var.d(rectF, c2);
-        String b = gz0Var.b() != null ? gz0Var.b() : "";
-        if (i != 2) {
-            rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ki6.M0(2131747459, null) : o40.l(new StringBuilder(ki6.M0(2131747459, null)), ", ", b));
-        } else {
-            Rect bounds = c.l.getBounds();
-            rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
-            v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ki6.M0(2131752000, null) : o40.l(new StringBuilder(ki6.M0(2131752000, null)), ", ", b));
+                jz0Var5.a0();
+                break;
         }
     }
 }

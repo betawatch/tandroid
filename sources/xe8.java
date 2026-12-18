@@ -1,213 +1,123 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xe8 implements View.OnClickListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xe8 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cf8 b;
+    public final /* synthetic */ lg8 b;
 
-    public /* synthetic */ xe8(cf8 cf8Var, byte b) {
+    public /* synthetic */ xe8(lg8 lg8Var, byte b) {
         this.a = b;
-        this.b = cf8Var;
+        this.b = lg8Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        cf8 cf8Var = this.b;
+        lg8 lg8Var = this.b;
         switch (b) {
             case 0:
-                hf8 hf8Var = cf8Var.x;
-                dgb dgbVar = hf8Var.p1.b;
-                if (dgbVar != null) {
-                    dgbVar.a();
-                    hf8Var.b1();
-                }
-                cf8 cf8Var2 = hf8Var.U0;
-                if (cf8Var2 != null) {
-                    cf8Var2.a();
+                if (i != 5) {
+                    if (i != 6) {
+                        break;
+                    } else {
+                        lg8Var.P.callOnClick();
+                        break;
+                    }
+                } else {
+                    lg8Var.c0[2].requestFocus();
                     break;
                 }
-                break;
             case 1:
-                hf8 hf8Var2 = cf8Var.x;
-                hf8Var2.o0();
-                cf8 cf8Var3 = hf8Var2.U0;
-                if (cf8Var3 != null) {
-                    cf8Var3.a();
+                if (i != 5) {
                     break;
+                } else {
+                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr = lg8Var.c0;
+                    if (intValue < editTextBoldCursorArr.length) {
+                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr2 = lg8Var.c0;
+                        if (!isFocusable) {
+                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            cm.w1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr2[intValue].requestFocus();
+                            break;
+                        }
+                    }
                 }
                 break;
             case 2:
-                cf8Var.x.e3.b();
-                break;
-            case 3:
-                hf8 hf8Var3 = cf8Var.x;
-                sy6.d0(hf8Var3.d2).R1(hf8Var3.c1);
-                hf8Var3.t1.l0(hf8Var3.c1, true, false);
-                cf8 cf8Var4 = hf8Var3.U0;
-                if (cf8Var4 != null) {
-                    cf8Var4.a();
+                if (i != 5) {
                     break;
+                } else {
+                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr3 = lg8Var.e0;
+                    if (intValue2 < editTextBoldCursorArr3.length) {
+                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr4 = lg8Var.e0;
+                        if (!isFocusable2) {
+                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            cm.w1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr4[intValue2].requestFocus();
+                            break;
+                        }
+                    }
                 }
                 break;
-            case 4:
-                hf8 hf8Var4 = cf8Var.x;
-                hf8Var4.U0(hf8Var4.c1);
-                cf8 cf8Var5 = hf8Var4.U0;
-                if (cf8Var5 != null) {
-                    cf8Var5.a();
+            case 3:
+                if (i != 6 && i != 5) {
                     break;
+                } else {
+                    lg8Var.P.callOnClick();
+                    break;
+                }
+            case 4:
+                if (i != 5) {
+                    break;
+                } else {
+                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr5 = lg8Var.c0;
+                    if (intValue3 < editTextBoldCursorArr5.length) {
+                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr6 = lg8Var.c0;
+                        if (!isFocusable3) {
+                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            cm.w1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr6[intValue3].requestFocus();
+                            break;
+                        }
+                    }
                 }
                 break;
             case 5:
-                hf8 hf8Var5 = cf8Var.x;
-                hf8Var5.U0(hf8Var5.c1);
-                cf8 cf8Var6 = hf8Var5.U0;
-                if (cf8Var6 != null) {
-                    cf8Var6.a();
+                if (i != 5 && i != 6) {
+                    break;
+                } else {
+                    lg8Var.P.callOnClick();
                     break;
                 }
-                break;
-            case 6:
-                hf8 hf8Var6 = cf8Var.x;
-                hf8Var6.G0();
-                cf8 cf8Var7 = hf8Var6.U0;
-                if (cf8Var7 != null) {
-                    cf8Var7.a();
-                    break;
-                }
-                break;
-            case 7:
-                hf8 hf8Var7 = cf8Var.x;
-                bm.g(hf8Var7.p1.b());
-                hf8Var7.C0();
-                cf8 cf8Var8 = hf8Var7.U0;
-                if (cf8Var8 != null) {
-                    cf8Var8.a();
-                    break;
-                }
-                break;
-            case 8:
-                hf8 hf8Var8 = cf8Var.x;
-                hf8Var8.N0(false);
-                cf8 cf8Var9 = hf8Var8.U0;
-                if (cf8Var9 != null) {
-                    cf8Var9.a();
-                    break;
-                }
-                break;
-            case 9:
-                hf8 hf8Var9 = cf8Var.x;
-                gf8 gf8Var = hf8Var9.p1;
-                gf8Var.a.translated = false;
-                pgb pgbVar = oj7.s1(hf8Var9.d2).O1().k;
-                TL_stories.StoryItem storyItem = gf8Var.a;
-                pgbVar.k(storyItem.dialogId, storyItem);
-                hf8Var9.Z();
-                hf8Var9.W0(false);
-                cf8 cf8Var10 = hf8Var9.U0;
-                if (cf8Var10 != null) {
-                    cf8Var10.a();
-                    break;
-                }
-                break;
-            case 10:
-                hf8 hf8Var10 = cf8Var.x;
-                gf8 gf8Var2 = hf8Var10.p1;
-                gf8Var2.a.translated = true;
-                hf8Var10.Z();
-                df8 df8Var = hf8Var10.r1;
-                if (df8Var != null) {
-                    smb smbVar = ((jmb) df8Var).d;
-                    smbVar.Z0 = true;
-                    smbVar.U();
-                }
-                pgb pgbVar2 = oj7.s1(hf8Var10.d2).O1().k;
-                TL_stories.StoryItem storyItem2 = gf8Var2.a;
-                pgbVar2.k(storyItem2.dialogId, storyItem2);
-                long currentTimeMillis = System.currentTimeMillis();
-                te8 te8Var = new te8(cf8Var, (byte) 0);
-                lfc lfcVar = oj7.s1(hf8Var10.d2).l4;
-                TL_stories.StoryItem storyItem3 = gf8Var2.a;
-                hu huVar = new hu(te8Var, currentTimeMillis, (byte) 24);
-                HashSet hashSet = lfcVar.L;
-                if (storyItem3 != null) {
-                    jfc jfcVar = new jfc();
-                    String C0 = bec.C0();
-                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, C0)) {
-                        huVar.run();
-                    } else if (hashSet.contains(jfcVar)) {
-                        huVar.run();
-                    } else {
-                        hashSet.add(jfcVar);
-                        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-                        tL_messages_translateText.flags |= 2;
-                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                        tL_textWithEntities.text = storyItem3.caption;
-                        tL_textWithEntities.entities = storyItem3.entities;
-                        tL_messages_translateText.text.add(tL_textWithEntities);
-                        tL_messages_translateText.to_lang = lfc.E(C0);
-                        lfcVar.getConnectionsManager().sendRequest(tL_messages_translateText, new vo0((Object) lfcVar, (Object) storyItem3, (Object) C0, (Object) jfcVar, (Object) huVar, (Object) tL_textWithEntities, (byte) 6));
-                    }
-                }
-                hf8Var10.W0(false);
-                hf8Var10.I2 = true;
-                hf8Var10.l0.E(true);
-                cf8 cf8Var11 = hf8Var10.U0;
-                if (cf8Var11 != null) {
-                    cf8Var11.a();
-                    break;
-                }
-                break;
-            case 11:
-                hf8 hf8Var11 = cf8Var.x;
-                hf8Var11.G0();
-                cf8 cf8Var12 = hf8Var11.U0;
-                if (cf8Var12 != null) {
-                    cf8Var12.a();
-                    break;
-                }
-                break;
-            case 12:
-                hf8 hf8Var12 = cf8Var.x;
-                bm.g(hf8Var12.p1.b());
-                hf8Var12.C0();
-                cf8 cf8Var13 = hf8Var12.U0;
-                if (cf8Var13 != null) {
-                    cf8Var13.a();
-                    break;
-                }
-                break;
-            case 13:
-                hf8 hf8Var13 = cf8Var.x;
-                hf8Var13.N0(false);
-                cf8 cf8Var14 = hf8Var13.U0;
-                if (cf8Var14 != null) {
-                    cf8Var14.a();
-                    break;
-                }
-                break;
-            case 14:
-                sg6 sg6Var = sg6.N;
-                if (sg6Var != null) {
-                    sg6Var.H();
-                }
-                cf8 cf8Var15 = cf8Var.x.U0;
-                if (cf8Var15 != null) {
-                    cf8Var15.a();
-                    break;
-                }
-                break;
             default:
-                cf8Var.x.f3.b();
-                break;
+                if (i != 6 && i != 5) {
+                    break;
+                } else {
+                    lg8Var.P.callOnClick();
+                    break;
+                }
         }
+        return true;
     }
 }

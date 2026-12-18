@@ -1,30 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ViewSwitcher;
-import org.telegram.tgnet.TLObject;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class zl6 extends ViewSwitcher {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class zl6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final nd6 d = new nd6(this, (byte) 6);
+    public final /* synthetic */ am6 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zl6(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public zl6(am6 am6Var) {
+        this.e = am6Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_31));
-                break;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_31));
-                break;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            cm.f3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

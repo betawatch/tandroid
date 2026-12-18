@@ -1,32 +1,108 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yg3 extends b4 implements ScheduledFuture {
-    public final ScheduledFuture n;
+public final class yg3 implements pe4 {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public yg3(xg3 xg3Var) {
-        this.n = xg3Var.a(new aj9(this));
+    public yg3() {
+        this.a = (byte) 1;
+        this.b = new fu7(wwb.E, 16);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.n.compareTo(delayed);
+    @Override // pe4
+    public final pe4 a() {
+        switch (this.a) {
+            case 0:
+                return this;
+            default:
+                return (fu7) this.b;
+        }
     }
 
-    @Override // b4
-    public final void d() {
-        ScheduledFuture scheduledFuture = this.n;
-        Object obj = this.a;
-        scheduledFuture.cancel((obj instanceof u3) && ((u3) obj).a);
+    @Override // pe4
+    public final int b(qe4 qe4Var, w31 w31Var) {
+        switch (this.a) {
+            case 0:
+                return ((tf3) qe4Var).g(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
+            default:
+                return ((fu7) this.b).b(qe4Var, w31Var);
+        }
     }
 
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.n.getDelay(timeUnit);
+    @Override // pe4
+    public final boolean c(qe4 qe4Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return ((fu7) this.b).c(qe4Var);
+        }
+    }
+
+    @Override // pe4
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                ((fu7) this.b).d(j, j2);
+                break;
+        }
+    }
+
+    @Override // pe4
+    public final List e() {
+        switch (this.a) {
+            case 0:
+                xu4 xu4Var = uz5.b;
+                return hp9.e;
+            default:
+                return ((fu7) this.b).m;
+        }
+    }
+
+    @Override // pe4
+    public final void f(re4 re4Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                rkc I1 = re4Var.I1(0, 3);
+                re4Var.S1(new ke0(-9223372036854775807L));
+                re4Var.E0();
+                ew4 ew4Var = (ew4) obj;
+                dw4 a = ew4Var.a();
+                a.s = ns7.n("text/x-unknown");
+                a.k = ew4Var.t;
+                cyb.t(a, I1);
+                break;
+            default:
+                ((fu7) obj).f(new kf8(re4Var, (byte) 19));
+                break;
+        }
+    }
+
+    @Override // pe4
+    public final void release() {
+        byte b = this.a;
+    }
+
+    public yg3(ew4 ew4Var) {
+        this.a = (byte) 0;
+        this.b = ew4Var;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
+    }
+
+    private final void i(long j, long j2) {
     }
 }

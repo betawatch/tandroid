@@ -1,14 +1,39 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum ldc extends lfc {
+    public ldc() {
+        super("ScriptDataEscapedDashDash", 23);
+    }
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ldc extends FrameLayout {
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.j()) {
+            vccVar.l(this);
+            vccVar.c = lfc.a;
+            return;
+        }
+        char d = qm1Var.d();
+        jdc jdcVar = lfc.O;
+        if (d == 0) {
+            vccVar.m(this);
+            vccVar.f((char) 65533);
+            vccVar.c = jdcVar;
+        } else {
+            if (d == '-') {
+                vccVar.f(d);
+                return;
+            }
+            if (d == '<') {
+                vccVar.c = lfc.R;
+            } else if (d != '>') {
+                vccVar.f(d);
+                vccVar.c = jdcVar;
+            } else {
+                vccVar.f(d);
+                vccVar.c = lfc.f;
+            }
+        }
     }
 }

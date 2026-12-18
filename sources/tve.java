@@ -1,34 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class tve {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
-        }
-        if (i == 1) {
-            return context.getString(R.string.fingerprint_error_hw_not_available);
-        }
-        if (i != 7) {
-            switch (i) {
-                case 9:
-                    break;
-                case 10:
-                    return context.getString(R.string.fingerprint_error_user_canceled);
-                case 11:
-                    return context.getString(R.string.fingerprint_error_no_fingerprints);
-                case 12:
-                    return context.getString(R.string.fingerprint_error_hw_not_present);
-                default:
-                    Log.e("BiometricUtils", "Unknown error code: " + i);
-                    return context.getString(R.string.default_error_msg);
-            }
-        }
-        return context.getString(R.string.fingerprint_error_lockout);
+public final class tve implements j58 {
+    public static final tve a = new tve();
+    public static final fi4 b = new fi4("imageFormat", y40.o(cyb.o(mae.class, new e9e(1))));
+    public static final fi4 c = new fi4("originalImageSize", y40.o(cyb.o(mae.class, new e9e(2))));
+    public static final fi4 d = new fi4("compressedImageSize", y40.o(cyb.o(mae.class, new e9e(3))));
+    public static final fi4 e = new fi4("isOdmlImage", y40.o(cyb.o(mae.class, new e9e(4))));
+
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        ugf ugfVar = (ugf) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, ugfVar.a);
+        k58Var.a(c, ugfVar.b);
+        k58Var.a(d, null);
+        k58Var.a(e, null);
     }
 }

@@ -1,32 +1,46 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class eg9 {
-    public static final eg9 a;
-    public static final eg9 b;
-    public static final /* synthetic */ eg9[] c;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    eg9 EF0;
-
-    static {
-        eg9 eg9Var = new eg9("FULL_BACKGROUND", 0);
-        eg9 eg9Var2 = new eg9("SECTION_COLOR_BACKGROUND", 1);
-        eg9 eg9Var3 = new eg9("OPTIMIZED_BACKGROUND", 2);
-        a = eg9Var3;
-        eg9 eg9Var4 = new eg9("DRAW_VERTICES", 3);
-        b = eg9Var4;
-        c = new eg9[]{eg9Var, eg9Var2, eg9Var3, eg9Var4};
-    }
-
-    public static eg9 valueOf(String str) {
-        return (eg9) Enum.valueOf(eg9.class, str);
-    }
-
-    public static eg9[] values() {
-        return (eg9[]) c.clone();
-    }
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public ef9 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public rm c;
+    public rm d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
+    public boolean h;
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

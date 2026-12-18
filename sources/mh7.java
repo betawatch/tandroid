@@ -1,97 +1,37 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mh7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class mh7 implements pm9 {
+    public final /* synthetic */ ph7 a;
 
-    public /* synthetic */ mh7(oj7 oj7Var, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_channels_editAdmin tL_channels_editAdmin, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = oj7Var;
-        this.f = tL_error;
-        this.d = eVar;
-        this.h = tL_channels_editAdmin;
-        this.b = z;
-        this.c = z2;
+    public mh7(ph7 ph7Var) {
+        this.a = ph7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.h;
-        Object obj2 = this.d;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        switch (b) {
-            case 0:
-                dk.c0(((oj7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
-                break;
-            case 1:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
-                e eVar = (e) obj2;
-                e eVar2 = (e) obj;
-                Drawable drawable = ActionBarLayout.w1;
-                if (z2) {
-                    actionBarLayout.h = true;
-                    actionBarLayout.K = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                    actionBarLayout.b0 = false;
-                    actionBarLayout.s.setScaleX(1.0f);
-                    actionBarLayout.s.setScaleY(1.0f);
-                } else {
-                    actionBarLayout.U(eVar, z);
-                    actionBarLayout.s.setTranslationX(0.0f);
-                }
-                if (eVar != null) {
-                    eVar.onTransitionAnimationEnd(false, false);
-                }
-                eVar2.onTransitionAnimationEnd(true, false);
-                eVar2.onBecomeFullyVisible();
-                break;
-            case 2:
-                ((sx7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
-                break;
-            default:
-                ((TwoStepVerificationActivity) obj4).m0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
-                break;
+    @Override // pm9
+    public final void d(int i, View view) {
+        ph7 ph7Var = this.a;
+        if (ph7Var.a != 1 || ph7Var.r.f.size() <= 1) {
+            return;
         }
-    }
-
-    public /* synthetic */ mh7(qv7 qv7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
-        this.a = b;
-        this.e = qv7Var;
-        this.f = obj;
-        this.d = obj2;
-        this.b = z;
-        this.c = z2;
-        this.h = obj3;
-    }
-
-    public /* synthetic */ mh7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
-        this.a = (byte) 1;
-        this.e = actionBarLayout;
-        this.b = z;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = z2;
-        this.d = eVar;
-        this.h = eVar2;
+        int f1 = ((ug7) ph7Var.r.f.get(i)).f1();
+        boolean z = ph7Var.r.g.get(f1, false);
+        boolean z2 = !z;
+        if (ph7Var.r.g.size() == 1 && z) {
+            return;
+        }
+        wg7 wg7Var = ph7Var.r;
+        if (z) {
+            wg7Var.g.delete(f1);
+        } else {
+            wg7Var.g.put(f1, z2);
+        }
+        if (view instanceof bf2) {
+            ((bf2) view).s3(z2, z2, true);
+        }
+        ph7Var.l(true);
     }
 }

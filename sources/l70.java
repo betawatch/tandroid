@@ -1,28 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class l70 implements iz7 {
+public final class l70 implements j58 {
     public static final l70 a = new l70();
-    public static final se4 b = se4.c("execution");
-    public static final se4 c = se4.c("customAttributes");
-    public static final se4 d = se4.c("internalKeys");
-    public static final se4 e = se4.c("background");
-    public static final se4 f = se4.c("currentProcessDetails");
-    public static final se4 g = se4.c("appProcessDetails");
-    public static final se4 h = se4.c("uiOrientation");
+    public static final fi4 b = fi4.c("pid");
+    public static final fi4 c = fi4.c("processName");
+    public static final fi4 d = fi4.c("reasonCode");
+    public static final fi4 e = fi4.c("importance");
+    public static final fi4 f = fi4.c("pss");
+    public static final fi4 g = fi4.c("rss");
+    public static final fi4 h = fi4.c("timestamp");
+    public static final fi4 i = fi4.c("traceFile");
+    public static final fi4 j = fi4.c("buildIdMappingForArch");
 
-    @Override // m64
+    @Override // g94
     public final void a(Object obj, Object obj2) {
-        i23 i23Var = (i23) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, ((ea0) i23Var).a);
-        ea0 ea0Var = (ea0) i23Var;
-        jz7Var.a(c, ea0Var.b);
-        jz7Var.a(d, ea0Var.c);
-        jz7Var.a(e, ea0Var.d);
-        jz7Var.a(f, ea0Var.e);
-        jz7Var.a(g, ea0Var.f);
-        jz7Var.e(h, ea0Var.g);
+        x23 x23Var = (x23) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.e(b, ((z90) x23Var).a);
+        z90 z90Var = (z90) x23Var;
+        k58Var.a(c, z90Var.b);
+        k58Var.e(d, z90Var.c);
+        k58Var.e(e, z90Var.d);
+        k58Var.g(f, z90Var.e);
+        k58Var.g(g, z90Var.f);
+        k58Var.g(h, z90Var.g);
+        k58Var.a(i, z90Var.h);
+        k58Var.a(j, z90Var.i);
     }
 }

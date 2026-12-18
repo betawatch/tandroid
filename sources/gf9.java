@@ -1,17 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gf9 {
-    public final /* synthetic */ n27 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+import android.content.Context;
+import android.graphics.Bitmap;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
 
-    public /* synthetic */ gf9(n27 n27Var, int i, int i2, boolean z) {
-        this.a = n27Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gf9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jf9 b;
+
+    public /* synthetic */ gf9(jf9 jf9Var, byte b) {
+        this.a = b;
+        this.b = jf9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jf9 jf9Var = this.b;
+        switch (b) {
+            case 0:
+                jf9Var.g();
+                jf9Var.a.K(jf9Var);
+                break;
+            case 1:
+                ug0 ug0Var = jf9Var.m0;
+                if (ug0Var != null) {
+                    ug0Var.d();
+                    jf9Var.m0 = null;
+                }
+                Bitmap bitmap = jf9Var.o0;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    jf9Var.o0 = null;
+                }
+                jf9Var.j0.quitSafely();
+                break;
+            case 2:
+                try {
+                    Context context = a.b;
+                    aif aifVar = new aif();
+                    aifVar.a = 256;
+                    jf9Var.m0 = new ug0(new p1e(context, aifVar));
+                } catch (Throwable th) {
+                    pj4.g(th, true);
+                }
+                jf9Var.n0 = new kf8((byte) 10);
+                break;
+            default:
+                if (!jf9Var.c0 && !jf9Var.b0 && jf9Var.b == null && CameraView.isCameraAllowed()) {
+                    CameraController.getInstance().initCamera(null);
+                    CameraView cameraView = new CameraView(jf9Var.getContext(), false);
+                    cameraView.setUseMaxPreview(true);
+                    cameraView.setOptimizeForBarcode(true);
+                    cameraView.setAlpha(0.0f);
+                    cameraView.setDelegate(new kk8((Object) jf9Var, (Object) cameraView, (byte) 19));
+                    jf9Var.b = cameraView;
+                    jf9Var.addView(cameraView, 0, zdf.c(-1.0f, -1));
+                    break;
+                }
+                break;
+        }
     }
 }

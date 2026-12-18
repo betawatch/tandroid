@@ -1,33 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ut3 implements d03 {
-    public final /* synthetic */ d03 a;
-    public final Throwable b;
+import android.graphics.LinearGradient;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-    public ut3(d03 d03Var, Throwable th) {
-        this.a = d03Var;
-        this.b = th;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class ut3 extends CharacterStyle implements UpdateAppearance {
+    public final /* synthetic */ byte a;
+    public final Object b;
+
+    public /* synthetic */ ut3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // d03
-    public final Object fold(Object obj, jw4 jw4Var) {
-        return this.a.fold(obj, jw4Var);
-    }
-
-    @Override // d03
-    public final b03 get(c03 c03Var) {
-        return this.a.get(c03Var);
-    }
-
-    @Override // d03
-    public final d03 minusKey(c03 c03Var) {
-        return this.a.minusKey(c03Var);
-    }
-
-    @Override // d03
-    public final d03 plus(d03 d03Var) {
-        return this.a.plus(d03Var);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        float z;
+        float z2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                vt3 vt3Var = (vt3) obj;
+                LinearGradient linearGradient = vt3Var.k;
+                if (linearGradient != null && vt3Var.m > 0.0f) {
+                    textPaint.setShader(linearGradient);
+                    textPaint.setColor(-1);
+                    break;
+                }
+                break;
+            case 1:
+                h8d h8dVar = (h8d) obj;
+                float f = (j8d.W3 - h8dVar.c) / 360.0f;
+                if (f <= 0.0f) {
+                    z = h8dVar.d;
+                } else if (f >= 1.0f) {
+                    z = 1.0f;
+                } else {
+                    float f2 = h8dVar.d;
+                    z = nk4.z(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
+                }
+                float max = Math.max(0.0f, Math.min(1.0f, (((j8d.W3 - h8dVar.c) / 1500.0f) - 0.2f) / 0.8f));
+                float B = cyb.B(max, 2.0f, 3.0f, max * max);
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(lq2.f(B, j8d.X3, j8d.Y3));
+                textPaint.setAlpha((int) (alpha * z));
+                float f3 = j8d.Z3;
+                if (f3 > 0.0f && B < 1.0f) {
+                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, j6c.p1((1.0f - B) * 0.55f * z, j8d.X3));
+                    break;
+                }
+                break;
+            default:
+                u8d u8dVar = (u8d) obj;
+                float f4 = (v8d.h2 - u8dVar.c) / 360.0f;
+                if (f4 <= 0.0f) {
+                    z2 = u8dVar.d;
+                } else if (f4 >= 1.0f) {
+                    z2 = 1.0f;
+                } else {
+                    float f5 = u8dVar.d;
+                    z2 = nk4.z(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
+                }
+                float b2 = v8d.b((((v8d.h2 - u8dVar.c) / 1900.0f) - 0.2f) / 0.8f);
+                float B2 = cyb.B(b2, 2.0f, 3.0f, b2 * b2);
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(lq2.f(B2, v8d.d2, v8d.e2));
+                textPaint.setAlpha((int) (alpha2 * z2));
+                if (B2 < 1.0f) {
+                    textPaint.setShadowLayer(v8d.f2, 0.0f, 0.0f, j6c.p1((1.0f - B2) * 0.55f * z2, v8d.d2));
+                    break;
+                }
+                break;
+        }
     }
 }

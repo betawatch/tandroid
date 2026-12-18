@@ -2,143 +2,61 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class a04 extends View {
-    public final RectF E;
-    public final RectF F;
-    public float G;
-    public xy3 H;
-    public int I;
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public StaticLayout r;
-    public float s;
-    public float w;
-    public final RectF x;
-    public final RectF y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class a04 extends FrameLayout {
+    public final EditTextBoldCursor a;
 
     public a04(Context context) {
         super(context);
-        this.a = new TextPaint(1);
-        this.b = new Paint(1);
-        this.x = new RectF();
-        this.y = new RectF();
-        this.E = new RectF();
-        this.F = new RectF();
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        m7c.X(editTextBoldCursor, j6c.A6, null);
+        m7c.D(editTextBoldCursor, j6c.B6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        editTextBoldCursor.setGravity((on6.a0 ? 5 : 3) | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
+        addView(editTextBoldCursor, zdf.d(-1, -1.0f, (on6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawColor(-14737633);
-        Paint paint = this.b;
-        paint.setColor(-13224394);
-        float f = this.G;
-        int i = (int) f;
-        RectF rectF = this.E;
-        RectF rectF2 = this.y;
-        RectF rectF3 = this.x;
-        RectF rectF4 = i <= 0 ? rectF3 : i == 1 ? rectF2 : rectF;
-        int ceil = (int) Math.ceil(f);
-        RectF rectF5 = ceil <= 0 ? rectF3 : ceil == 1 ? rectF2 : rectF;
-        float f2 = this.G;
-        RectF rectF6 = this.F;
-        bm.Y1(f2 - ((int) f2), rectF4, rectF5, rectF6);
-        canvas.drawRoundRect(rectF6, bm.M(20.0f), bm.M(20.0f), paint);
-        StaticLayout staticLayout = this.c;
-        TextPaint textPaint = this.a;
-        if (staticLayout != null) {
-            canvas.save();
-            canvas.translate((rectF3.left + bm.M(12.0f)) - this.e, ds1.y(rectF3.height(), this.c.getHeight(), 2.0f, rectF3.top));
-            textPaint.setColor(hp2.f(Utilities.i(1.0f - Math.abs(this.G - 0.0f), 1.0f, 0.0f), -8158333, -1));
-            this.c.draw(canvas);
-            canvas.restore();
-        }
-        if (this.f != null) {
-            canvas.save();
-            canvas.translate((rectF2.left + bm.M(12.0f)) - this.n, ds1.y(rectF2.height(), this.f.getHeight(), 2.0f, rectF2.top));
-            textPaint.setColor(hp2.f(Utilities.i(1.0f - Math.abs(this.G - 1.0f), 1.0f, 0.0f), -8158333, -1));
-            this.f.draw(canvas);
-            canvas.restore();
-        }
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate((rectF.left + bm.M(12.0f)) - this.w, ds1.y(rectF.height(), this.r.getHeight(), 2.0f, rectF.top));
-            textPaint.setColor(hp2.f(Utilities.i(1.0f - Math.abs(this.G - 2.0f), 1.0f, 0.0f), -8158333, -1));
-            this.r.draw(canvas);
-            canvas.restore();
-        }
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
     }
 
-    @Override // android.view.View
+    public String getText() {
+        return this.a.getText().toString();
+    }
+
+    public EditTextBoldCursor getTextView() {
+        return this.a;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(40.0f) + bm.n);
-        if (getMeasuredWidth() != this.I || this.c == null) {
-            float M = bm.M(14.0f);
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(M);
-            textPaint.setTypeface(bm.o());
-            String N0 = ki6.N0("Emoji");
-            int measuredWidth = getMeasuredWidth();
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineCount() >= 1 ? this.c.getLineWidth(0) : 0.0f;
-            this.e = this.c.getLineCount() >= 1 ? this.c.getLineLeft(0) : 0.0f;
-            StaticLayout staticLayout2 = new StaticLayout(ki6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.f = staticLayout2;
-            this.h = staticLayout2.getLineCount() >= 1 ? this.f.getLineWidth(0) : 0.0f;
-            this.n = this.f.getLineCount() >= 1 ? this.f.getLineLeft(0) : 0.0f;
-            StaticLayout staticLayout3 = new StaticLayout(ki6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.r = staticLayout3;
-            this.s = staticLayout3.getLineCount() >= 1 ? this.r.getLineWidth(0) : 0.0f;
-            this.w = this.r.getLineCount() >= 1 ? this.r.getLineLeft(0) : 0.0f;
-            float M2 = bm.M(14.0f) / 2.0f;
-            float M3 = bm.M(66.0f) / 2.0f;
-            float measuredWidth2 = (getMeasuredWidth() - ((((((bm.M(12.0f) + this.d) + bm.M(36.0f)) + this.h) + bm.M(36.0f)) + this.s) + bm.M(12.0f))) / 2.0f;
-            this.x.set(measuredWidth2, M2, this.d + measuredWidth2 + bm.M(24.0f), M3);
-            float M4 = this.d + bm.M(36.0f) + measuredWidth2;
-            this.y.set(M4, M2, this.h + M4 + bm.M(24.0f), M3);
-            float M5 = this.h + bm.M(36.0f) + M4;
-            this.E.set(M5, M2, this.s + M5 + bm.M(24.0f), M3);
-            bm.M(36.0f);
-        }
-        this.I = getMeasuredWidth();
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0) {
-            if (motionEvent.getAction() != 1 || this.H == null) {
-                return super.onTouchEvent(motionEvent);
-            }
-            if (this.x.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.H.a(0);
-                return true;
-            }
-            if (this.y.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.H.a(1);
-                return true;
-            }
-            if (this.E.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.H.a(2);
-            }
-        }
-        return true;
+    public final void onDraw(Canvas canvas) {
     }
 }

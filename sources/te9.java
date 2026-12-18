@@ -1,22 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class te9 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ df9 b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class te9 extends jic {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        jic.h(new te9());
+    public /* synthetic */ te9(df9 df9Var) {
+        this.b = df9Var;
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        ro4 ro4Var = new ro4(context, null);
-        ro4Var.setViewType(16);
-        ro4Var.setMinimumHeight(bm.M(48.0f));
-        return ro4Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        df9 df9Var = this.b;
+        switch (b) {
+            case 0:
+                df9Var.e();
+                break;
+            default:
+                df9Var.e();
+                break;
+        }
     }
 }

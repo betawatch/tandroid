@@ -1,35 +1,57 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+import java.util.Iterator;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class t86 implements OnBackInvokedCallback {
-    public final /* synthetic */ LaunchActivity a;
-
-    public t86(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class t86 {
+    static {
+        Pattern.compile("\\\\.");
+        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
     }
 
-    public final void onBackInvoked() {
-        boolean R1 = bm.R1();
-        LaunchActivity launchActivity = this.a;
-        if (R1) {
-            launchActivity.onBackPressed();
-            return;
+    public static boolean a(Object obj, Object obj2) {
+        int i;
+        if (obj == null) {
+            return obj2 == null;
         }
-        if (launchActivity.d0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.j1) {
-                actionBarLayout.E();
-            } else {
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
+        if (obj2 != null) {
+            try {
+                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
+                    JSONObject jSONObject = (JSONObject) obj;
+                    JSONObject jSONObject2 = (JSONObject) obj2;
+                    if (jSONObject.length() == jSONObject2.length()) {
+                        Iterator<String> keys = jSONObject.keys();
+                        while (keys.hasNext()) {
+                            String next = keys.next();
+                            if (jSONObject2.has(next)) {
+                                mif.h(next);
+                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
+                                }
+                            }
+                        }
+                        return true;
+                    }
+                } else {
+                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
+                        return obj.equals(obj2);
+                    }
+                    JSONArray jSONArray = (JSONArray) obj;
+                    JSONArray jSONArray2 = (JSONArray) obj2;
+                    if (jSONArray.length() == jSONArray2.length()) {
+                        for (0; i < jSONArray.length(); i + 1) {
+                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
+                        }
+                        return true;
+                    }
+                }
+            } catch (JSONException unused) {
             }
         }
+        return false;
     }
 }

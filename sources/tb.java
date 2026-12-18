@@ -4,17 +4,17 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class tb implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ fc b;
-    public final /* synthetic */ de c;
+    public final /* synthetic */ ee c;
 
-    public /* synthetic */ tb(fc fcVar, de deVar, byte b) {
+    public /* synthetic */ tb(fc fcVar, ee eeVar, byte b) {
         this.a = b;
         this.b = fcVar;
-        this.c = deVar;
+        this.c = eeVar;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
@@ -24,21 +24,21 @@ public final /* synthetic */ class tb implements RequestDelegate {
                 final fc fcVar = this.b;
                 fcVar.getClass();
                 final byte b = 1;
-                final de deVar = this.c;
-                bm.f3(new Runnable() { // from class: ub
+                final ee eeVar = this.c;
+                cm.f3(new Runnable() { // from class: ub
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b2 = b;
                         TLRPC.TL_error tL_error2 = tL_error;
                         TLObject tLObject2 = tLObject;
-                        de deVar2 = deVar;
+                        ee eeVar2 = eeVar;
                         fc fcVar2 = fcVar;
                         switch (b2) {
                             case 0:
-                                fcVar2.G0(deVar2, tLObject2, tL_error2);
+                                fcVar2.N0(eeVar2, tLObject2, tL_error2);
                                 break;
                             default:
-                                fcVar2.J0(deVar2, tLObject2, tL_error2);
+                                fcVar2.Q0(eeVar2, tLObject2, tL_error2);
                                 break;
                         }
                     }
@@ -47,21 +47,21 @@ public final /* synthetic */ class tb implements RequestDelegate {
             default:
                 final byte b2 = 0;
                 final fc fcVar2 = this.b;
-                final de deVar2 = this.c;
-                bm.f3(new Runnable() { // from class: ub
+                final ee eeVar2 = this.c;
+                cm.f3(new Runnable() { // from class: ub
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b22 = b2;
                         TLRPC.TL_error tL_error2 = tL_error;
                         TLObject tLObject2 = tLObject;
-                        de deVar22 = deVar2;
+                        ee eeVar22 = eeVar2;
                         fc fcVar22 = fcVar2;
                         switch (b22) {
                             case 0:
-                                fcVar22.G0(deVar22, tLObject2, tL_error2);
+                                fcVar22.N0(eeVar22, tLObject2, tL_error2);
                                 break;
                             default:
-                                fcVar22.J0(deVar22, tLObject2, tL_error2);
+                                fcVar22.Q0(eeVar22, tLObject2, tL_error2);
                                 break;
                         }
                     }

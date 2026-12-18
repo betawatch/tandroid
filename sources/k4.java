@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -19,17 +19,17 @@ public final /* synthetic */ class k4 implements ValueAnimator.AnimatorUpdateLis
         o4 o4Var = this.b;
         switch (b) {
             case 0:
-                o4Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o4Var.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 o4Var.invalidate();
-                o4Var.P = null;
+                o4Var.S = null;
                 break;
             case 1:
-                o4Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o4Var.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 o4Var.invalidate();
-                o4Var.Q = null;
+                o4Var.T = null;
                 break;
             default:
-                o4Var.a0.b(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                o4Var.d0.b(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
         }
     }

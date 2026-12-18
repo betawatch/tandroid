@@ -1,40 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ov2 extends c4 {
-    public static final Parcelable.Creator<ov2> CREATOR = new lxe((byte) 24);
-    public final cw9 a;
-    public final boolean b;
-    public final boolean c;
-    public final int[] d;
-    public final int e;
-    public final int[] f;
+public final /* synthetic */ class ov2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
 
-    public ov2(cw9 cw9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
-        this.a = cw9Var;
-        this.b = z;
-        this.c = z2;
-        this.d = iArr;
-        this.e = i;
-        this.f = iArr2;
+    public /* synthetic */ ov2(ConferenceCall conferenceCall, long j, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 1, this.a, i);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        q9f.g(parcel, 4, this.d);
-        q9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e);
-        q9f.g(parcel, 6, this.f);
-        q9f.s(parcel, r);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                break;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                break;
+            default:
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                break;
+        }
     }
 }

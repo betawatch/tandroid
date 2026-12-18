@@ -1,16 +1,13 @@
 // default package
 
-import android.app.Notification;
-import android.net.Uri;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class mw7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
-    }
+public interface mw7 extends AutoCloseable {
+    void f(cs7 cs7Var);
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
-    }
+    void g(int i, ByteBuffer byteBuffer, x21 x21Var);
+
+    int j(ew4 ew4Var);
 }

@@ -1,18 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class px8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xx8 b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class px8 extends rz2 {
-    public bh4 a;
-    public /* synthetic */ Object b;
-    public int c;
+    public /* synthetic */ px8(xx8 xx8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = xx8Var;
+    }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return c8f.a(null, null, this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xx8 xx8Var = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new px8(xx8Var, (byte) 3));
+                bf2 bf2Var = xx8Var.P;
+                if (bf2Var != null) {
+                    bf2Var.setVisibility(0);
+                    bf2 bf2Var2 = xx8Var.P;
+                    bf2Var2.j6 = null;
+                    bf2Var2.invalidate();
+                }
+                sv1 sv1Var = xx8Var.i0;
+                if (sv1Var != null) {
+                    cm.f3(sv1Var);
+                    xx8Var.i0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                xx8Var.b(false);
+                break;
+            case 2:
+                xx8Var.b(false);
+                break;
+            default:
+                xx8Var.c();
+                break;
+        }
+    }
+
+    public /* synthetic */ px8(xx8 xx8Var, byte b) {
+        this.a = b;
+        this.b = xx8Var;
     }
 }

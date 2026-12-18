@@ -1,47 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class vxf extends c4 {
-    public static final Parcelable.Creator<vxf> CREATOR = new qkd((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public final class vxf extends v4g {
+    private static final vxf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private exf zzg;
 
-    public vxf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        vxf vxfVar = new vxf();
+        zzb = vxfVar;
+        v4g.e(vxf.class, vxfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // v4g
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof vxf)) {
-            return false;
+        if (i2 == 2) {
+            return new s6g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
-        vxf vxfVar = (vxf) obj;
-        return this.a == vxfVar.a && this.b == vxfVar.b && this.c == vxfVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        q9f.s(parcel, r);
+        if (i2 == 3) {
+            return new vxf();
+        }
+        if (i2 == 4) {
+            return new vye(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,61 +1,87 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sx1 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ long c;
+public final /* synthetic */ class sx1 implements yu7, vo3 {
+    public final /* synthetic */ ChatActivityEnterView a;
+    public final /* synthetic */ ug7 b;
+    public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer c;
 
-    public /* synthetic */ sx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = j;
+    public /* synthetic */ sx1(ChatActivityEnterView chatActivityEnterView, ug7 ug7Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
+        this.a = chatActivityEnterView;
+        this.b = ug7Var;
+        this.c = tL_buttonTypeRequestPeer;
     }
 
-    @Override // zmc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        long j = this.c;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
-                int i = ChatActivityEnterView.U7;
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.B1((TL_iv.RichMessage) obj);
-                if (!chatActivityEnterView.c() || num.intValue() != 0) {
-                    chatActivityEnterView.E1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
-                    break;
-                } else {
-                    dk.I(chatActivityEnterView.D3, j, new py1(chatActivityEnterView), chatActivityEnterView.K4);
-                    break;
-                }
-                break;
-            default:
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                int i2 = ChatActivityEnterView.U7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.F0.setText((CharSequence) obj);
-                if (chatActivityEnterView2.O2 == null) {
-                    if (!chatActivityEnterView2.c() || num3.intValue() != 0) {
-                        chatActivityEnterView2.E1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
-                        break;
-                    } else {
-                        dk.I(chatActivityEnterView2.D3, j, new my1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
-                        break;
-                    }
-                } else {
-                    chatActivityEnterView2.v0();
-                    break;
-                }
-                break;
+    @Override // vo3
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // yu7
+    public final void a(ArrayList arrayList) {
+        float f = ChatActivityEnterView.j9;
+        if (arrayList.isEmpty()) {
+            return;
         }
+        TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        ep7 s1 = ep7.s1(chatActivityEnterView.U);
+        ug7 ug7Var = this.b;
+        tL_messages_sendBotRequestedPeer.peer = s1.m1(ug7Var.k.peer_id);
+        tL_messages_sendBotRequestedPeer.flags |= 1;
+        tL_messages_sendBotRequestedPeer.msg_id = ug7Var.f1();
+        tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            tL_messages_sendBotRequestedPeer.requested_peers.add(ep7.s1(chatActivityEnterView.U).j1(((Long) obj).longValue()));
+        }
+        ConnectionsManager.getInstance(chatActivityEnterView.U).sendRequest(tL_messages_sendBotRequestedPeer, null);
+    }
+
+    @Override // vo3
+    public final boolean t(bp3 bp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, lic licVar) {
+        float f = ChatActivityEnterView.j9;
+        if (!arrayList.isEmpty()) {
+            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+            ChatActivityEnterView chatActivityEnterView = this.a;
+            ep7 s1 = ep7.s1(chatActivityEnterView.U);
+            ug7 ug7Var = this.b;
+            tL_messages_sendBotRequestedPeer.peer = s1.m1(ug7Var.k.peer_id);
+            tL_messages_sendBotRequestedPeer.flags |= 1;
+            tL_messages_sendBotRequestedPeer.msg_id = ug7Var.f1();
+            tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                hashSet.add(Long.valueOf(((rr7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                tL_messages_sendBotRequestedPeer.requested_peers.add(ep7.s1(chatActivityEnterView.U).j1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(chatActivityEnterView.U).sendRequest(tL_messages_sendBotRequestedPeer, null);
+        }
+        bp3Var.finishFragment();
+        return true;
+    }
+
+    @Override // vo3
+    public final boolean v(bp3 bp3Var) {
+        return false;
     }
 }

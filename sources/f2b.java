@@ -1,39 +1,93 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v4b b;
-    public final /* synthetic */ gw1 c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class f2b extends oa5 {
+    public final boolean F;
+    public final wk4 G;
+    public final Bundle H;
+    public final Integer I;
 
-    public /* synthetic */ f2b(v4b v4bVar, gw1 gw1Var, long j, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-        this.c = gw1Var;
-        this.d = j;
+    public f2b(Context context, Looper looper, wk4 wk4Var, Bundle bundle, wa5 wa5Var, xa5 xa5Var) {
+        super(44, wk4Var, wa5Var, xa5Var, context, looper);
+        this.F = true;
+        this.G = wk4Var;
+        this.H = bundle;
+        this.I = (Integer) wk4Var.h;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        gw1 gw1Var = this.c;
-        v4b v4bVar = this.b;
-        switch (b) {
-            case 0:
-                e41 I = m41.b0(gw1Var).I(R.raw.forward, ki6.M0(2131749834, null), bm.V2(ki6.a0(null, null, 2131749835, v4bVar.o1(), si3.s(j))));
-                I.u = true;
-                I.j();
-                break;
-            default:
-                e41 I2 = m41.b0(gw1Var).I(R.raw.forward, ki6.M0(2131749834, null), bm.V2(ki6.a0(null, null, 2131749835, v4bVar.o1(), si3.s(j))));
-                I2.u = true;
-                I2.j();
-                break;
+    public final void B(frd frdVar) {
+        try {
+            this.G.getClass();
+            Account account = new Account("<<default account>>", "com.google");
+            GoogleSignInAccount b = "<<default account>>".equals(account.name) ? tmb.a(this.h).b() : null;
+            Integer num = this.I;
+            mif.h(num);
+            std stdVar = new std(2, account, num.intValue(), b);
+            ysd ysdVar = (ysd) k();
+            dtd dtdVar = new dtd(1, stdVar);
+            Parcel c = ysdVar.c();
+            lsd.b(c, dtdVar);
+            lsd.c(c, frdVar);
+            ysdVar.d(c, 12);
+        } catch (RemoteException e) {
+            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
+            try {
+                frdVar.U(new jtd(1, new sw2(8, null, null), null));
+            } catch (RemoteException unused) {
+                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
+            }
         }
+    }
+
+    @Override // di0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
+        return queryLocalInterface instanceof ysd ? (ysd) queryLocalInterface : new ysd(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
+    }
+
+    @Override // di0
+    public final Bundle h() {
+        wk4 wk4Var = this.G;
+        boolean equals = this.h.getPackageName().equals((String) wk4Var.a);
+        Bundle bundle = this.H;
+        if (!equals) {
+            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) wk4Var.a);
+        }
+        return bundle;
+    }
+
+    @Override // di0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // di0
+    public final String l() {
+        return "com.google.android.gms.signin.internal.ISignInService";
+    }
+
+    @Override // di0
+    public final String n() {
+        return "com.google.android.gms.signin.service.START";
+    }
+
+    @Override // di0
+    public final boolean w() {
+        return this.F;
     }
 }

@@ -1,40 +1,54 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class e4b extends g06 {
+    public final transient Object d;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class e4b extends b4b {
-    public final boolean c;
-    public final ImageReceiver d;
-
-    public e4b(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        m9b.f1(imageReceiver, stargiftattributemodel.document, uv7.p2);
+    public e4b(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    @Override // b4b
-    public final void a() {
-        if (this.c) {
-            this.d.K();
-        }
+    @Override // pz5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    @Override // b4b
-    public final boolean b() {
-        return this.d.y() != null;
+    @Override // g06, pz5
+    public final uz5 f() {
+        return uz5.u(this.d);
     }
 
-    public e4b(mf0 mf0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = mf0Var.getImageReceiver();
+    @Override // pz5
+    public final int g(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // g06, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override // pz5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final xsc iterator() {
+        return new l66(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

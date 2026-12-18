@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class bye {
-    public final v8f a;
-    public final dxe b;
-    public final pwe c;
-    public final b4f d;
+public final class bye implements j58 {
+    public static final bye a = new bye();
 
-    public /* synthetic */ bye(s9d s9dVar) {
-        this.a = (v8f) s9dVar.a;
-        this.b = (dxe) s9dVar.b;
-        this.c = (pwe) s9dVar.c;
-        this.d = (b4f) s9dVar.d;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

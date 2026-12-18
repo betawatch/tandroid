@@ -1,33 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jq9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mr9 b;
-    public final /* synthetic */ qg9 c;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-    public /* synthetic */ jq9(mr9 mr9Var, qg9 qg9Var, byte b) {
-        this.a = b;
-        this.b = mr9Var;
-        this.c = qg9Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class jq9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ tn0 a;
+    public final /* synthetic */ nq9 b;
+
+    public jq9(nq9 nq9Var, tn0 tn0Var) {
+        this.b = nq9Var;
+        this.a = tn0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qg9 qg9Var = this.c;
-        mr9 mr9Var = this.b;
-        switch (b) {
-            case 0:
-                mr9Var.setItemAnimator(qg9Var);
-                break;
-            case 1:
-                mr9Var.setItemAnimator(qg9Var);
-                break;
-            default:
-                mr9Var.setItemAnimator(qg9Var);
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            nq9 nq9Var = this.b;
+            if (nq9Var.d == null) {
+                lq9 lq9Var = new lq9(nq9Var, surfaceTexture, this.a);
+                nq9Var.d = lq9Var;
+                lq9Var.n = i;
+                lq9Var.r = i2;
+                nq9Var.i();
+                nq9Var.post(new iq9(this, (byte) 1));
+                sc8 sc8Var = nq9Var.c;
+                if (sc8Var.v) {
+                    sc8Var.f.f(new qc8(sc8Var, sc8Var.w, (byte) 0));
+                    sc8Var.w = null;
+                    sc8Var.v = false;
+                }
+            }
         }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        nq9 nq9Var = this.b;
+        if (nq9Var.d != null && !nq9Var.H) {
+            sc8 sc8Var = nq9Var.c;
+            sc8Var.f.f(new j18(sc8Var, new iq9(this, (byte) 2), (byte) 15));
+        }
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        nq9 nq9Var = this.b;
+        lq9 lq9Var = nq9Var.d;
+        if (lq9Var == null) {
+            return;
+        }
+        lq9Var.n = i;
+        lq9Var.r = i2;
+        nq9Var.i();
+        lq9 lq9Var2 = nq9Var.d;
+        lq9Var2.postRunnable(lq9Var2.x);
+        nq9Var.d.postRunnable(new iq9(this, (byte) 0));
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

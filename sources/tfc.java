@@ -1,68 +1,44 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tfc {
-    public static volatile p83 e;
-    public final zl2 a;
-    public final zl2 b;
-    public final nf3 c;
-    public final kb0 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class tfc extends an9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public sfc e;
+    public int f;
+    public final /* synthetic */ ufc h;
 
-    public tfc(zl2 zl2Var, zl2 zl2Var2, nf3 nf3Var, kb0 kb0Var, s9d s9dVar) {
-        this.a = zl2Var;
-        this.b = zl2Var2;
-        this.c = nf3Var;
-        this.d = kb0Var;
-        ((Executor) s9dVar.a).execute(new i2d(s9dVar, (byte) 17));
+    public tfc(ufc ufcVar) {
+        this.h = ufcVar;
     }
 
-    public static tfc a() {
-        p83 p83Var = e;
-        if (p83Var != null) {
-            return (tfc) p83Var.f.get();
-        }
-        vrb.b("Not initialized!");
-        return null;
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return true;
     }
 
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (tfc.class) {
-                if (e == null) {
-                    gl0 gl0Var = new gl0();
-                    context.getClass();
-                    gl0Var.a = context;
-                    e = gl0Var.b();
-                }
-            }
-        }
+    @Override // gn9
+    public final int b() {
+        return this.c.size();
     }
 
-    public final qfc c(c71 c71Var) {
-        byte[] bytes;
-        Set unmodifiableSet = ft8.B(c71Var) ? DesugarCollections.unmodifiableSet(c71.d) : Collections.singleton(new o64("proto"));
-        y37 a = cc0.a();
-        c71Var.getClass();
-        a.b = "cct";
-        String str = c71Var.a;
-        String str2 = c71Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = jo4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new qfc(unmodifiableSet, a.r(), this);
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        fo5 fo5Var = (fo5) co9Var.a;
+        fo5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
+        fo5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        return new lm9(new fo5(viewGroup.getContext(), 1, 0, false));
     }
 }

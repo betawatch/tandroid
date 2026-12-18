@@ -1,99 +1,144 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.os.SystemClock;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.SocketTimeoutException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class i3e extends et4 implements y96 {
-    public static final WeakHashMap m0 = new WeakHashMap();
-    public final mn8 l0 = new mn8();
+public abstract class i3e {
+    public static final Object a = new Object();
+    public static final Object b = new Object();
+    public static boolean c;
+    public static long d;
 
-    @Override // et4
-    public final void A() {
-        this.V = true;
-        mn8 mn8Var = this.l0;
-        mn8Var.a = (byte) 5;
-        Iterator it = ((Map) mn8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((u96) it.next()).onDestroy();
+    public static void a() {
+        synchronized (b) {
         }
     }
 
-    @Override // et4
-    public final void F() {
-        this.V = true;
-        mn8 mn8Var = this.l0;
-        mn8Var.a = (byte) 3;
-        Iterator it = ((Map) mn8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((u96) it.next()).onResume();
+    public static long b() {
+        byte b2;
+        SocketTimeoutException socketTimeoutException;
+        byte[] bArr;
+        DatagramSocket datagramSocket = new DatagramSocket();
+        try {
+            synchronized (b) {
+            }
+            datagramSocket.setSoTimeout(1000);
+            a();
+            InetAddress[] allByName = InetAddress.getAllByName("time.android.com");
+            int length = allByName.length;
+            byte b3 = 0;
+            SocketTimeoutException socketTimeoutException2 = null;
+            int i = 0;
+            int i2 = 0;
+            while (i < length) {
+                byte[] bArr2 = new byte[48];
+                DatagramPacket datagramPacket = new DatagramPacket(bArr2, 48, allByName[i], 123);
+                bArr2[b3] = 27;
+                long currentTimeMillis = System.currentTimeMillis();
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (currentTimeMillis == 0) {
+                    Arrays.fill(bArr2, 40, 48, b3);
+                    b2 = b3;
+                    socketTimeoutException = socketTimeoutException2;
+                    bArr = bArr2;
+                } else {
+                    long j = currentTimeMillis / 1000;
+                    Long.signum(j);
+                    long j2 = currentTimeMillis - (j * 1000);
+                    b2 = b3;
+                    socketTimeoutException = socketTimeoutException2;
+                    long j3 = j + 2208988800L;
+                    bArr = bArr2;
+                    bArr[40] = (byte) (j3 >> 24);
+                    bArr[41] = (byte) (j3 >> 16);
+                    bArr[42] = (byte) (j3 >> 8);
+                    bArr[43] = (byte) j3;
+                    long j4 = (j2 * 4294967296L) / 1000;
+                    bArr[44] = (byte) (j4 >> 24);
+                    bArr[45] = (byte) (j4 >> 16);
+                    bArr[46] = (byte) (j4 >> 8);
+                    bArr[47] = (byte) (Math.random() * 255.0d);
+                }
+                datagramSocket.send(datagramPacket);
+                byte[] bArr3 = bArr;
+                try {
+                    datagramSocket.receive(new DatagramPacket(bArr3, 48));
+                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                    long j5 = (elapsedRealtime2 - elapsedRealtime) + currentTimeMillis;
+                    byte b4 = bArr3[b2];
+                    byte b5 = (byte) ((b4 >> 6) & 3);
+                    byte b6 = (byte) (b4 & 7);
+                    int i3 = bArr3[1] & 255;
+                    long d2 = d(24, bArr3);
+                    long d3 = d(32, bArr3);
+                    long d4 = d(40, bArr3);
+                    if (b5 == 3) {
+                        nn6.o("SNTP: Unsynchronized server");
+                    } else if (b6 != 4 && b6 != 5) {
+                        nn6.o(le9.l(b6, "SNTP: Untrusted mode: "));
+                    } else if (i3 == 0 || i3 > 15) {
+                        nn6.o(le9.l(i3, "SNTP: Untrusted stratum: "));
+                    } else if (d4 == 0) {
+                        nn6.o("SNTP: Zero transmitTime");
+                    }
+                    long j6 = (j5 + (((d4 - j5) + (d3 - d2)) / 2)) - elapsedRealtime2;
+                    datagramSocket.close();
+                    return j6;
+                } catch (SocketTimeoutException e) {
+                    if (socketTimeoutException == null) {
+                        socketTimeoutException2 = e;
+                    } else {
+                        SocketTimeoutException socketTimeoutException3 = socketTimeoutException;
+                        socketTimeoutException3.addSuppressed(e);
+                        socketTimeoutException2 = socketTimeoutException3;
+                    }
+                    int i4 = i2 + 1;
+                    if (i2 >= 10) {
+                        break;
+                    }
+                    i++;
+                    i2 = i4;
+                    b3 = b2;
+                }
+            }
+            socketTimeoutException2.getClass();
+            throw socketTimeoutException2;
+        } finally {
         }
     }
 
-    @Override // et4
-    public final void G(Bundle bundle) {
-        this.l0.c(bundle);
-    }
-
-    @Override // et4
-    public final void H() {
-        this.V = true;
-        mn8 mn8Var = this.l0;
-        mn8Var.a = (byte) 2;
-        Iterator it = ((Map) mn8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((u96) it.next()).onStart();
+    public static long c(int i, byte[] bArr) {
+        int i2 = bArr[i];
+        int i3 = bArr[i + 1];
+        int i4 = bArr[i + 2];
+        int i5 = bArr[i + 3];
+        if ((i2 & 128) == 128) {
+            i2 = (i2 & v18.K1) + 128;
         }
-    }
-
-    @Override // et4
-    public final void I() {
-        this.V = true;
-        mn8 mn8Var = this.l0;
-        mn8Var.a = (byte) 4;
-        Iterator it = ((Map) mn8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((u96) it.next()).onStop();
+        if ((i3 & 128) == 128) {
+            i3 = (i3 & v18.K1) + 128;
         }
-    }
-
-    @Override // y96
-    public final void a(String str, u96 u96Var) {
-        this.l0.a(str, u96Var);
-    }
-
-    @Override // y96
-    public final u96 b(Class cls, String str) {
-        return (u96) cls.cast(((Map) this.l0.b).get(str));
-    }
-
-    @Override // et4
-    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.i(str, fileDescriptor, printWriter, strArr);
-        Iterator it = ((Map) this.l0.b).values().iterator();
-        while (it.hasNext()) {
-            ((u96) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+        if ((i4 & 128) == 128) {
+            i4 = (i4 & v18.K1) + 128;
         }
-    }
-
-    @Override // et4
-    public final void x(int i, int i2, Intent intent) {
-        super.x(i, i2, intent);
-        Iterator it = ((Map) this.l0.b).values().iterator();
-        while (it.hasNext()) {
-            ((u96) it.next()).onActivityResult(i, i2, intent);
+        if ((i5 & 128) == 128) {
+            i5 = (i5 & v18.K1) + 128;
         }
+        return (i2 << 24) + (i3 << 16) + (i4 << 8) + i5;
     }
 
-    @Override // et4
-    public final void z(Bundle bundle) {
-        super.z(bundle);
-        this.l0.b(bundle);
+    public static long d(int i, byte[] bArr) {
+        long c2 = c(i, bArr);
+        long c3 = c(i + 4, bArr);
+        if (c2 == 0 && c3 == 0) {
+            return 0L;
+        }
+        return ((c3 * 1000) / 4294967296L) + ((c2 - 2208988800L) * 1000);
     }
 }

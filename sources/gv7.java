@@ -1,29 +1,54 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import androidx.datastore.core.NativeSharedCounter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class gv7 extends c4 {
-    public static final Parcelable.Creator<gv7> CREATOR = new rvf((byte) 9);
-    public final String a;
-    public final int b;
-    public final String c;
+public final class gv7 extends gyb implements l05 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kv7 b;
 
-    public gv7(String str, int i, String str2) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gv7(kv7 kv7Var, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.b = kv7Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q9f.l(parcel, 4, this.c);
-        q9f.s(parcel, r);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        byte b = this.a;
+        kv7 kv7Var = this.b;
+        switch (b) {
+            case 0:
+                return new gv7(kv7Var, v03Var, (byte) 0);
+            default:
+                return new gv7(kv7Var, v03Var, (byte) 1);
+        }
+    }
+
+    @Override // l05
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        q13 q13Var = (q13) obj;
+        v03 v03Var = (v03) obj2;
+        switch (b) {
+        }
+        return ((gv7) create(q13Var, v03Var)).invokeSuspend(fscVar);
+    }
+
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = iwa.b;
+        kv7 kv7Var = this.b;
+        wjf.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((iwa) kv7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((iwa) kv7Var.i.getValue()).a));
+        }
     }
 }

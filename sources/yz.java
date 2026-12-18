@@ -1,101 +1,41 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class yz extends aab {
-    public final /* synthetic */ e00 n0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yz implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k00 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yz(e00 e00Var, Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.n0 = e00Var;
+    public /* synthetic */ yz(k00 k00Var, byte b) {
+        this.a = b;
+        this.b = k00Var;
     }
 
-    @Override // aab
-    public final boolean d(float f) {
-        byte b = 0;
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        k00 k00Var = this.b;
+        switch (b) {
+            case 0:
+                k00Var.dismiss();
+                break;
+            case 1:
+                int value = k00Var.W1.getValue();
+                int e = (int) k00Var.f2.e();
+                if (value >= e) {
+                    k00Var.W0(value);
+                    break;
+                } else {
+                    cm.C3(k00Var.U1);
+                    y40.w(on6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new d51(k00Var.c, k00Var.K0), R.raw.info, 36);
+                    break;
+                }
+            default:
+                k00Var.W1.setValueAnimated((int) k00Var.f2.e());
+                break;
         }
-        e00 e00Var = this.n0;
-        Context context = e00Var.getContext();
-        Activity X = bm.X(context);
-        e Q = LaunchActivity.Q();
-        if (X != null) {
-            X.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, e00Var.H0, context);
-        String M0 = ki6.M0(2131750294, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = ki6.a0(null, null, 2131750293, Integer.valueOf(e00Var.c2.d.gifts_per_round));
-        a00 a00Var = new a00(context, e00Var.H0, o40.e(context, R.drawable.star_small_inner));
-        a00Var.setTextSize(1, 18.0f);
-        izb.X(a00Var, gyb.d5, e00Var.H0);
-        izb.l(a00Var, 34, gyb.Gi, e00Var.H0);
-        a00Var.setHintText(ki6.M0(2131750292, null));
-        a00Var.setFocusable(true);
-        byte b2 = 2;
-        a00Var.setInputType(2);
-        a00Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        izb.F(a00Var, gyb.e6, gyb.f6, gyb.j7, e00Var.H0);
-        a00Var.setImeOptions(268435462);
-        a00Var.setBackgroundDrawable(null);
-        a00Var.l1 = bm.M(24.0f);
-        a00Var.setPadding(bm.M(24.0f), bm.M(6.0f), 0, bm.M(6.0f));
-        a00Var.addTextChangedListener(new b00(e00Var, viewArr, b));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(a00Var, l3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        deVar.a = bm.M(300.0f);
-        alertDialog$Builder.j(ki6.M0(2131750296, null), new o(e00Var, a00Var, (byte) 15));
-        alertDialog$Builder.g(ki6.M0(2131752564, null), new vg((byte) 29));
-        de[] deVarArr = {deVar};
-        if (Q != null) {
-            bm.X2(X, Q.getClassGuid());
-        }
-        deVarArr[0].setOnDismissListener(new xf(a00Var, Q, X, b2));
-        deVarArr[0].setOnShowListener(new ch(a00Var, (byte) 1));
-        deVarArr[0].show();
-        View d = deVarArr[0].d(-1);
-        viewArr[0] = d;
-        d.setAlpha(0.6f);
-        deVarArr[0].k0 = false;
-        a00Var.setSelection(a00Var.getText().length());
-        return true;
-    }
-
-    @Override // aab, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - bm.M(48.0f)) {
-            return false;
-        }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
-    }
-
-    @Override // aab
-    public final void e(int i) {
-        this.n0.V0(i);
-    }
-
-    @Override // aab
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.n0.V0(i);
     }
 }

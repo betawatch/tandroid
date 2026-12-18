@@ -1,56 +1,41 @@
 // default package
 
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class d43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a53 b;
+public final class d43 implements Executor {
+    public final ExecutorService a;
+    public final Object b = new Object();
+    public Task c = Tasks.forResult(null);
 
-    public /* synthetic */ d43(a53 a53Var, byte b) {
-        this.a = b;
-        this.b = a53Var;
+    public d43(ExecutorService executorService) {
+        this.a = executorService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a53 a53Var = this.b;
-        switch (b) {
-            case 0:
-                a53Var.M(new n33((CharSequence) null, (byte) 2));
-                break;
-            case 1:
-                a53Var.M(new n33((CharSequence) null, (byte) 2));
-                break;
-            case 2:
-                a53Var.onResult(null);
-                break;
-            case 3:
-                CredentialProviderPlayServicesImpl.onCreateCredential$lambda$5$lambda$4(a53Var);
-                break;
-            case 4:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$3$lambda$2(a53Var);
-                break;
-            case 5:
-                CredentialProviderPlayServicesImpl.onGetCredential$lambda$1$lambda$0(a53Var);
-                break;
-            case 6:
-                a53Var.onResult(null);
-                break;
-            case 7:
-                CredentialProviderPlayServicesImpl.onClearCredential$lambda$7$lambda$6(a53Var);
-                break;
-            case 8:
-                a53Var.onResult(null);
-                break;
-            case 9:
-                a53Var.M(new qz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                break;
-            default:
-                a53Var.M(new qz4("No provider data returned.", (byte) 2));
-                break;
+    public final Task a(Runnable runnable) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new pe(runnable, (byte) 6));
+            this.c = continueWithTask;
         }
+        return continueWithTask;
+    }
+
+    public final Task b(r23 r23Var) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new lz2(r23Var, (byte) 3));
+            this.c = continueWithTask;
+        }
+        return continueWithTask;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

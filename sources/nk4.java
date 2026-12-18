@@ -1,89 +1,413 @@
 // default package
 
-import android.text.TextUtils;
+import android.app.Activity;
+import android.content.Context;
+import android.opengl.Matrix;
+import android.os.Bundle;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class nk4 extends xg9 {
-    public final /* synthetic */ zk4 a;
-
-    public nk4(zk4 zk4Var) {
-        this.a = zk4Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class nk4 {
+    public static /* synthetic */ String A(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "FROSTED_FILTERED" : "FROSTED_GLASS" : "GLASS" : "BLURRED";
     }
 
-    @Override // xg9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            bm.w1(this.a.L.getCurrentFocus());
+    public static float[] a(gy6 gy6Var, long j) {
+        float[] fArr = new float[9];
+        gy6Var.a().getValues(fArr);
+        float[] fArr2 = new float[16];
+        fArr2[10] = 1.0f;
+        int i = 0;
+        while (i < 3) {
+            int i2 = 0;
+            while (i2 < 3) {
+                fArr2[((i == 2 ? 3 : i) << 2) + (i2 == 2 ? 3 : i2)] = fArr[(i * 3) + i2];
+                i2++;
+            }
+            i++;
+        }
+        float[] fArr3 = new float[16];
+        Matrix.transposeM(fArr3, 0, fArr2, 0);
+        return fArr3;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void b(x56 x56Var, boolean z) {
+        ((View) x56Var).setVisibility(z ? 4 : 0);
+    }
+
+    public static lh3 c(gy6 gy6Var, Context context, boolean z) {
+        hp9 u = uz5.u(gy6Var);
+        hp9 hp9Var = hp9.e;
+        hp9 hp9Var2 = lh3.w;
+        return new lh3(lh3.k(context, R.raw.vertex_shader_transformation_es2, hp9Var.isEmpty() ? R.raw.fragment_shader_copy_es2 : R.raw.fragment_shader_transformation_es2), uz5.q(u), uz5.q(hp9Var), z);
+    }
+
+    public static int d(int i) {
+        int[] G = wz8.G(v18.J1);
+        if (i < 0 || i >= G.length) {
+            return 0;
+        }
+        return G[i];
+    }
+
+    public static final boolean e(int i) {
+        return i == 3 || i == 4;
+    }
+
+    public static int f(float f, int i) {
+        return Math.round(Math.max(0.0f, Math.min(1.0f, f)) * i);
+    }
+
+    public static /* synthetic */ String g(int i) {
+        switch (i) {
+            case 1:
+                return "Blues";
+            case 2:
+                return "Classic Rock";
+            case 3:
+                return "Country";
+            case 4:
+                return "Dance";
+            case 5:
+                return "Disco";
+            case 6:
+                return "Funk";
+            case 7:
+                return "Grunge";
+            case 8:
+                return "Hip-Hop";
+            case 9:
+                return "Jazz";
+            case 10:
+                return "Metal";
+            case 11:
+                return "New Age";
+            case 12:
+                return "Oldies";
+            case 13:
+                return "Other";
+            case 14:
+                return "Pop";
+            case 15:
+                return "R&B";
+            case 16:
+                return "Rap";
+            case 17:
+                return "Reggae";
+            case 18:
+                return "Rock";
+            case 19:
+                return "Techno";
+            case 20:
+                return "Industrial";
+            case 21:
+                return "Alternative";
+            case 22:
+                return "Ska";
+            case 23:
+                return "Death Metal";
+            case 24:
+                return "Pranks";
+            case 25:
+                return "Soundtrack";
+            case 26:
+                return "Euro-Techno";
+            case 27:
+                return "Ambient";
+            case 28:
+                return "Trip-Hop";
+            case 29:
+                return "Vocal";
+            case v18.S /* 30 */:
+                return "Jazz+Funk";
+            case 31:
+                return "Fusion";
+            case 32:
+                return "Trance";
+            case 33:
+                return "Classical";
+            case 34:
+                return "Instrumental";
+            case 35:
+                return "Acid";
+            case 36:
+                return "House";
+            case 37:
+                return "Game";
+            case 38:
+                return "Sound Clip";
+            case 39:
+                return "Gospel";
+            case 40:
+                return "Noise";
+            case 41:
+                return "AlternRock";
+            case 42:
+                return "Bass";
+            case 43:
+                return "Soul";
+            case 44:
+                return "Punk";
+            case 45:
+                return "Space";
+            case 46:
+                return "Meditative";
+            case 47:
+                return "Instrumental Pop";
+            case 48:
+                return "Instrumental Rock";
+            case 49:
+                return "Ethnic";
+            case 50:
+                return "Gothic";
+            case v18.n0 /* 51 */:
+                return "Darkwave";
+            case v18.o0 /* 52 */:
+                return "Techno-Industrial";
+            case v18.p0 /* 53 */:
+                return "Electronic";
+            case v18.q0 /* 54 */:
+                return "Pop-Folk";
+            case v18.r0 /* 55 */:
+                return "Eurodance";
+            case 56:
+                return "Dream";
+            case v18.t0 /* 57 */:
+                return "Southern Rock";
+            case v18.u0 /* 58 */:
+                return "Comedy";
+            case v18.v0 /* 59 */:
+                return "Cult";
+            case v18.w0 /* 60 */:
+                return "Gangsta";
+            case v18.x0 /* 61 */:
+                return "Top 40";
+            case v18.y0 /* 62 */:
+                return "Christian Rap";
+            case v18.z0 /* 63 */:
+                return "Pop/Funk";
+            case 64:
+                return "Jungle";
+            case 65:
+                return "Native American";
+            case v18.C0 /* 66 */:
+                return "Cabaret";
+            case v18.D0 /* 67 */:
+                return "New Wave";
+            case v18.E0 /* 68 */:
+                return "Psychadelic";
+            case v18.F0 /* 69 */:
+                return "Rave";
+            case v18.G0 /* 70 */:
+                return "Showtunes";
+            case v18.H0 /* 71 */:
+                return "Trailer";
+            case v18.I0 /* 72 */:
+                return "Lo-Fi";
+            case v18.J0 /* 73 */:
+                return "Tribal";
+            case v18.K0 /* 74 */:
+                return "Acid Punk";
+            case v18.L0 /* 75 */:
+                return "Acid Jazz";
+            case v18.M0 /* 76 */:
+                return "Polka";
+            case v18.N0 /* 77 */:
+                return "Retro";
+            case v18.O0 /* 78 */:
+                return "Musical";
+            case v18.P0 /* 79 */:
+                return "Rock & Roll";
+            case 80:
+                return "Hard Rock";
+            case v18.R0 /* 81 */:
+                return "Folk";
+            case v18.S0 /* 82 */:
+                return "Folk-Rock";
+            case v18.T0 /* 83 */:
+                return "National Folk";
+            case v18.U0 /* 84 */:
+                return "Swing";
+            case v18.V0 /* 85 */:
+                return "Fast Fusion";
+            case v18.W0 /* 86 */:
+                return "Bebop";
+            case v18.X0 /* 87 */:
+                return "Latin";
+            case v18.Y0 /* 88 */:
+                return "Revival";
+            case v18.Z0 /* 89 */:
+                return "Celtic";
+            case v18.a1 /* 90 */:
+                return "Bluegrass";
+            case v18.b1 /* 91 */:
+                return "Avantgarde";
+            case v18.c1 /* 92 */:
+                return "Gothic Rock";
+            case v18.d1 /* 93 */:
+                return "Progressive Rock";
+            case v18.e1 /* 94 */:
+                return "Psychedelic Rock";
+            case v18.f1 /* 95 */:
+                return "Symphonic Rock";
+            case 96:
+                return "Slow Rock";
+            case v18.h1 /* 97 */:
+                return "Big Band";
+            case v18.i1 /* 98 */:
+                return "Chorus";
+            case v18.j1 /* 99 */:
+                return "Easy Listening";
+            case v18.k1 /* 100 */:
+                return "Acoustic";
+            case 101:
+                return "Humour";
+            case v18.m1 /* 102 */:
+                return "Speech";
+            case v18.n1 /* 103 */:
+                return "Chanson";
+            case v18.o1 /* 104 */:
+                return "Opera";
+            case v18.p1 /* 105 */:
+                return "Chamber Music";
+            case v18.q1 /* 106 */:
+                return "Sonata";
+            case v18.r1 /* 107 */:
+                return "Symphony";
+            case v18.s1 /* 108 */:
+                return "Booty Bass";
+            case v18.t1 /* 109 */:
+                return "Primus";
+            case v18.u1 /* 110 */:
+                return "Porn Groove";
+            case v18.v1 /* 111 */:
+                return "Satire";
+            case v18.w1 /* 112 */:
+                return "Slow Jam";
+            case v18.x1 /* 113 */:
+                return "Club";
+            case v18.y1 /* 114 */:
+                return "Tango";
+            case v18.z1 /* 115 */:
+                return "Samba";
+            case v18.A1 /* 116 */:
+                return "Folklore";
+            case v18.B1 /* 117 */:
+                return "Ballad";
+            case v18.C1 /* 118 */:
+                return "Power Ballad";
+            case v18.D1 /* 119 */:
+                return "Rhythmic Soul";
+            case v18.E1 /* 120 */:
+                return "Freestyle";
+            case v18.F1 /* 121 */:
+                return "Duet";
+            case v18.G1 /* 122 */:
+                return "Punk Rock";
+            case 123:
+                return "Drum Solo";
+            case v18.H1 /* 124 */:
+                return "A capella";
+            case v18.I1 /* 125 */:
+                return "Euro-House";
+            case v18.J1 /* 126 */:
+                return "Dance Hall";
+            default:
+                throw null;
         }
     }
 
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        zk4 zk4Var = this.a;
-        qk4 qk4Var = zk4Var.n0;
-        qb6 qb6Var = zk4Var.k0;
-        on0 on0Var = zk4Var.a;
-        wy3 wy3Var = zk4Var.o0;
-        if (recyclerView.getAdapter() == null || zk4Var.d == null) {
-            return;
-        }
-        int K0 = qb6Var.K0();
-        int M0 = qb6Var.M0();
-        int abs = Math.abs(M0 - K0) + 1;
-        int b = recyclerView.getAdapter().b();
-        if (!zk4Var.N && abs > 0 && M0 >= b - 10 && !zk4Var.O) {
-            bm.f3(new wy3(this, (byte) 27));
-        }
-        if (zk4Var.d != zk4Var.V) {
-            View pinnedHeader = zk4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof yb5) {
-                yb5 yb5Var = (yb5) pinnedHeader;
-                CharSequence text = yb5Var.getText();
-                if (!TextUtils.isEmpty(text) && yb5Var.getAlpha() > 0.0f) {
-                    String charSequence = text.toString();
-                    if (!TextUtils.equals(qk4Var.c, charSequence)) {
-                        qk4Var.c = charSequence;
-                        qk4Var.a.t(charSequence, true, true);
-                    }
-                    if (i2 != 0) {
-                        bm.r(wy3Var);
-                        bm.g3(wy3Var, 1650L);
-                        on0Var.a(true, true);
-                        return;
-                    }
-                    return;
-                }
-            }
-            bm.r(wy3Var);
-            on0Var.a(false, true);
-            return;
-        }
-        if (i2 != 0 && !zk4Var.f.isEmpty() && TextUtils.isEmpty(zk4Var.R)) {
-            bm.r(wy3Var);
-            bm.g3(wy3Var, 1650L);
-            on0Var.a(true, true);
-        }
-        hh9 M = recyclerView.M(K0);
-        if (M == null || M.f != 0) {
-            return;
-        }
-        View view = M.a;
-        if (view instanceof xsa) {
-            xsa xsaVar = (xsa) view;
-            db7 db7Var = xsaVar.e <= 0 ? null : xsaVar.b[0];
-            if (db7Var != null) {
-                int i3 = db7Var.k.date;
-                qk4Var.getClass();
-                String u = ki6.u(i3, false);
-                if (TextUtils.equals(qk4Var.c, u)) {
-                    return;
-                }
-                qk4Var.c = u;
-                qk4Var.a.t(u, true, true);
-            }
-        }
+    public static float h(float f, float f2, float f3, float f4) {
+        return (f - f2) * f3 * f4;
+    }
+
+    public static int i(js4 js4Var, int i) {
+        return js4Var.c(js4Var.getMeasuredWidth()) + i;
+    }
+
+    public static int j(Float f, float f2) {
+        return cm.M(f.floatValue() * f2);
+    }
+
+    public static Bundle k(int i, String str, String str2, boolean z) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(str, z);
+        bundle.putInt(str2, i);
+        return bundle;
+    }
+
+    public static ImageView l(Context context, int i) {
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(i);
+        return imageView;
+    }
+
+    public static LinearLayout m(Activity activity, int i) {
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static Object n(int i, ArrayList arrayList) {
+        return arrayList.remove(arrayList.size() - i);
+    }
+
+    public static String o(int i, int i2, String str) {
+        return i + str + i2;
+    }
+
+    public static String p(int i, String str, String str2) {
+        return str + i + str2;
+    }
+
+    public static String q(String str, String str2) {
+        return str + str2;
+    }
+
+    public static String r(String str, String str2, String str3) {
+        return str + str2 + str3;
+    }
+
+    public static StringBuilder s(String str) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(str);
+        return sb;
+    }
+
+    public static /* synthetic */ void t() {
+    }
+
+    public static void u(float f, int i, int i2, TextView textView, String str) {
+        textView.setText(on6.M0(i, str));
+        textView.setTextSize(i2, f);
+    }
+
+    public static void v(int i, ArrayList arrayList) {
+        arrayList.remove(arrayList.size() - i);
+    }
+
+    public static void w(TextView textView, int i, f6c f6cVar, int i2, float f) {
+        m7c.X(textView, i, f6cVar);
+        textView.setTextSize(i2, f);
+        textView.setTypeface(cm.o());
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return ((f + f2) / f3) + f4;
+    }
+
+    public static float y(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) / f3);
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return ((f - f2) * f3) + f4;
     }
 }

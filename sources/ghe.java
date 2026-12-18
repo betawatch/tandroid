@@ -1,58 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ghe extends h3f {
-    private static final ghe zzj;
-    private static volatile xbf zzk;
-    private int zzc;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private float zzi;
+public final class ghe extends nhe {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ nhe e;
 
-    static {
-        ghe gheVar = new ghe();
-        zzj = gheVar;
-        h3f.g(ghe.class, gheVar);
+    public ghe(nhe nheVar, int i, int i2) {
+        this.e = nheVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, xbf] */
-    @Override // h3f
-    public final Object d(int i) {
-        xbf xbfVar;
-        switch (gie.a[i - 1]) {
-            case 1:
-                return new ghe();
-            case 2:
-                return new uge(zzj);
-            case 3:
-                return new mcf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", wie.f, "zze", wie.e, "zzf", wie.d, "zzg", "zzh", "zzi"});
-            case 4:
-                return zzj;
-            case 5:
-                xbf xbfVar2 = zzk;
-                if (xbfVar2 != null) {
-                    return xbfVar2;
-                }
-                synchronized (ghe.class) {
-                    xbf xbfVar3 = zzk;
-                    xbfVar = xbfVar3;
-                    if (xbfVar3 == null) {
-                        ?? c3fVar = new c3f();
-                        zzk = c3fVar;
-                        xbfVar = c3fVar;
-                    }
-                }
-                return xbfVar;
-            case 6:
-                return (byte) 1;
-            default:
-                bbd.b();
-            case 7:
-                return null;
-        }
+    @Override // ahe
+    public final int g() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        bsf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override // ahe
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override // ahe
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override // nhe, java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final nhe subList(int i, int i2) {
+        bsf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

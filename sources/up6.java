@@ -1,120 +1,156 @@
 // default package
 
-import java.io.DataInputStream;
-import java.io.EOFException;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class up6 {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class up6 extends ca4 {
+    public TL_stories.MediaArea A0;
+    public final mp6 v0;
+    public boolean w0;
+    public int x0;
+    public int y0;
+    public TLRPC.MessageMedia z0;
 
-    public up6(u61 u61Var, up6 up6Var, String str) {
-        this.a = (byte) 0;
-        this.b = u61Var;
-        this.c = up6Var;
-        this.d = str;
-        this.e = new DataInputStream(u61Var);
+    public up6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        mp6 mp6Var = new mp6(context, f);
+        this.v0 = mp6Var;
+        mp6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        mp6Var.e(0, this.x0);
+        addView(mp6Var, zdf.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    public void a(n1e n1eVar) {
-        n1eVar.v(this);
+    public static String q(double d) {
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String h = cyb.h(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(h);
+        sb.append(floor2 <= 0.0d ? "0" : "");
+        sb.append(floor2 < 10.0d ? "0" : "");
+        String h2 = cyb.h(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(h2);
+        sb2.append(floor3 <= 0.0d ? "0" : "");
+        sb2.append(floor3 < 10.0d ? "0" : "");
+        return cyb.h(sb2, (int) floor3, "\"");
     }
 
-    public final void b(up6 up6Var) {
-        up6Var.g();
-        up6Var.e(this);
-        up6 up6Var2 = (up6) this.d;
-        if (up6Var2 == null) {
-            this.c = up6Var;
-            this.d = up6Var;
+    @Override // ca4
+    public final ba4 a() {
+        return new tp6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.x0;
+    }
+
+    @Override // ca4
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override // ca4
+    public yl9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new yl9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (cm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (cm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float v = le9.v(M, 2.0f, getPositionX(), scaleX);
+        return new yl9(v, le9.v(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + v) - v, M2 * scaleX);
+    }
+
+    @Override // ca4
+    public float getStickyPaddingBottom() {
+        return this.v0.N;
+    }
+
+    @Override // ca4
+    public float getStickyPaddingLeft() {
+        return this.v0.M;
+    }
+
+    @Override // ca4
+    public float getStickyPaddingRight() {
+        return this.v0.M;
+    }
+
+    @Override // ca4
+    public float getStickyPaddingTop() {
+        return this.v0.N;
+    }
+
+    public int getType() {
+        return this.y0;
+    }
+
+    public int getTypesCount() {
+        return this.v0.getTypesCount() - (!this.w0 ? 1 : 0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        this.z0 = messageMedia;
+        this.A0 = mediaArea;
+        String str2 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            sb.append(d > 0.0d ? "N" : "S");
+            sb.append(" ");
+            sb.append(q(d2));
+            sb.append(d2 > 0.0d ? "E" : "W");
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str2 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
         } else {
-            up6Var2.f = up6Var;
-            up6Var.e = up6Var2;
-            this.d = up6Var;
+            str = "";
         }
+        mp6 mp6Var = this.v0;
+        mp6Var.d(i, str2);
+        mp6Var.setText(str);
+        m();
     }
 
-    public final tp6 c() {
-        u61 u61Var = (u61) this.b;
-        DataInputStream dataInputStream = (DataInputStream) this.e;
-        tp6 tp6Var = (tp6) this.f;
-        if (tp6Var != null) {
-            while (tp6Var.i() > 0) {
-                if (((rb9) ((u61) tp6Var.b)).skip(tp6Var.i()) == 0) {
-                    throw new EOFException("Cannot skip atom");
-                }
-            }
-        }
-        int readInt = dataInputStream.readInt();
-        byte[] bArr = new byte[4];
-        dataInputStream.readFully(bArr);
-        tp6 tp6Var2 = new tp6(readInt == 1 ? new rb9(u61Var, 16L, dataInputStream.readLong() - 16) : new rb9(u61Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
-        this.f = tp6Var2;
-        return tp6Var2;
+    public void setColor(int i) {
+        this.w0 = true;
+        this.x0 = i;
     }
 
-    public final tp6 d(String str) {
-        tp6 c = c();
-        String str2 = (String) c.d;
-        if (str2.matches(str)) {
-            return c;
-        }
-        wu3.d(jo4.q("atom type mismatch, expected ", str, ", got ", str2));
-        return null;
+    public void setMaxWidth(int i) {
+        this.v0.setMaxWidth(i);
     }
 
-    public void e(up6 up6Var) {
-        this.b = up6Var;
-    }
-
-    public String f() {
-        return "";
-    }
-
-    public final void g() {
-        up6 up6Var = (up6) this.e;
-        if (up6Var != null) {
-            up6Var.f = (up6) this.f;
-        } else {
-            up6 up6Var2 = (up6) this.b;
-            if (up6Var2 != null) {
-                up6Var2.c = (up6) this.f;
-            }
-        }
-        up6 up6Var3 = (up6) this.f;
-        if (up6Var3 != null) {
-            up6Var3.e = up6Var;
-        } else {
-            up6 up6Var4 = (up6) this.b;
-            if (up6Var4 != null) {
-                up6Var4.d = up6Var;
-            }
-        }
-        this.b = null;
-        this.f = null;
-        this.e = null;
-    }
-
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return getClass().getSimpleName() + "{" + f() + "}";
-            default:
-                return super.toString();
-        }
-    }
-
-    public up6() {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
+    public void setType(int i) {
+        this.y0 = i;
+        this.v0.e(i, this.x0);
     }
 }

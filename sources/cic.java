@@ -1,148 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
+import android.app.Activity;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cic extends kdf {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class cic extends View {
+    public final HashMap a;
+    public final /* synthetic */ dic b;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cic(dic dicVar, Activity activity) {
+        super(activity);
+        this.b = dicVar;
+        this.a = new HashMap();
     }
 
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance((Class<?>) a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
-    }
-
-    @Override // kdf
-    public final Typeface a(Context context, as4 as4Var, Resources resources, int i) {
-        Object obj;
-        int i2;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            for (bs4 bs4Var : as4Var.a) {
-                int i3 = bs4Var.f;
-                File c2 = ldf.c(context);
-                if (c2 != null) {
-                    try {
-                        if (ldf.a(c2, resources, i3)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            i2 = (mappedByteBuffer != null && f(obj, mappedByteBuffer, bs4Var.e, bs4Var.b, bs4Var.c)) ? i2 + 1 : 0;
-                        }
-                    } finally {
-                        c2.delete();
-                    }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        lic licVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = cm.M(64.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < licVar.b.size(); i5++) {
+            if (licVar.b.get(i5) != null && ((eic) licVar.b.get(i5)).c != null) {
+                String str = ((eic) licVar.b.get(i5)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    bool = Boolean.valueOf(j6c.y0[0].measureText(str) <= ((float) (((size - cm.M(on6.a0 ? 18.0f : (licVar.isInPreviewMode() ? 11 : 50) + 4)) - (on6.a0 ? cm.M((licVar.isInPreviewMode() ? 11 : 50) + 13) : cm.M(22.0f))) - ((int) Math.ceil((double) j6c.F0.measureText("00:00"))))));
+                    hashMap.put(str, bool);
                 }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
+                int M2 = cm.M((!bool.booleanValue() ? 20 : 0) + 64);
+                if (((eic) licVar.b.get(i5)).c.id == 1) {
+                    M = M2;
                 }
-            }
-            return g(obj);
-        }
-        return null;
-    }
-
-    @Override // kdf
-    public final Typeface b(Context context, es4[] es4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            int i2 = 0;
-            ova ovaVar = new ova(0);
-            int length = es4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    es4 es4Var = es4VarArr[i2];
-                    Uri uri = es4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) ovaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = ldf.d(context, uri);
-                        ovaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, es4Var.b, es4Var.c, es4Var.d)) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
+                if (((eic) licVar.b.get(i5)).c.hidden) {
+                    i3++;
                 }
+                i4 += M2;
             }
         }
-        return null;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((licVar.R.getMeasuredHeight() - licVar.R.getPaddingTop()) - licVar.R.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
     }
 }

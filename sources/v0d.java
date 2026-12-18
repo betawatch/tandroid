@@ -1,18 +1,15 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class v0d {
-    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
-    public final /* synthetic */ TL_wallet.nftItem b;
-    public final /* synthetic */ m1d c;
+    public final double a;
+    public final int b;
+    public final int c;
 
-    public v0d(m1d m1dVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = m1dVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public v0d(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

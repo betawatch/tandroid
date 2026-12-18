@@ -1,28 +1,50 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.concurrent.CopyOnWriteArraySet;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class o03 {
-    public static final o03 a;
-    public static final o03 b;
-    public static final /* synthetic */ o03[] c;
+public final class o03 implements spe {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public volatile Object c;
 
-    static {
-        o03 o03Var = new o03("DEFAULT", 0);
-        a = o03Var;
-        o03 o03Var2 = new o03("LAZY", 1);
-        o03 o03Var3 = new o03("ATOMIC", 2);
-        b = o03Var3;
-        c = new o03[]{o03Var, o03Var2, o03Var3, new o03("UNDISPATCHED", 3)};
+    public o03() {
+        this.a = (byte) 0;
+        this.b = new CopyOnWriteArraySet();
     }
 
-    public static o03 valueOf(String str) {
-        return (o03) Enum.valueOf(o03.class, str);
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                Object obj = (spe) this.c;
+                if (obj == bt7.e) {
+                    obj = ny6.m("<supplier that returned ", String.valueOf(this.b), ">");
+                }
+                return ny6.m("Suppliers.memoize(", String.valueOf(obj), ")");
+            default:
+                return super.toString();
+        }
     }
 
-    public static o03[] values() {
-        return (o03[]) c.clone();
+    @Override // spe
+    public final Object zza() {
+        spe speVar = (spe) this.c;
+        bt7 bt7Var = bt7.e;
+        if (speVar != bt7Var) {
+            synchronized (this) {
+                if (((spe) this.c) != bt7Var) {
+                    Object zza = ((spe) this.c).zza();
+                    this.b = zza;
+                    this.c = bt7Var;
+                    return zza;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public /* synthetic */ o03(byte b) {
+        this.a = b;
     }
 }

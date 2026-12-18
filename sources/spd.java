@@ -1,117 +1,51 @@
 // default package
 
-import android.os.Looper;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class spd {
-    public static final Object i = new Object();
-    public final el6 a;
-    public final int b;
-    public final String c;
-    public dpd g;
-    public dua h;
-    public long e = -1;
-    public long f = 0;
-    public final di9 d = new di9(Looper.getMainLooper(), (byte) 3);
+public final class spd extends tpd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ tpd w;
 
-    public spd(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new el6("RequestTracker", str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public spd(tpd tpdVar, int i, int i2) {
+        super((byte) 0);
+        this.w = tpdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public final void a(long j, dpd dpdVar) {
-        dpd dpdVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            dpdVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = dpdVar;
-            this.f = currentTimeMillis;
-        }
-        if (dpdVar2 != null) {
-            dpdVar2.i(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            dua duaVar = this.h;
-            if (duaVar != null) {
-                this.d.removeCallbacks(duaVar);
-            }
-            dua duaVar2 = new dua((Object) this, (byte) 28);
-            this.h = duaVar2;
-            this.d.postDelayed(duaVar2, this.b);
-        }
+    @Override // qpd
+    public final int g() {
+        return this.w.j() + this.r + this.s;
     }
 
-    public final void b(long j, int i2, ood oodVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, oodVar, "request " + j + " completed");
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        tpf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
-        }
-        return z;
+    @Override // qpd
+    public final int j() {
+        return this.w.j() + this.r;
     }
 
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            z = this.e != -1;
-        }
-        return z;
+    @Override // qpd
+    public final Object[] k() {
+        return this.w.k();
     }
 
-    public final void e(int i2, ood oodVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                dpd dpdVar = this.g;
-                n7f.h(dpdVar);
-                dpdVar.g(this.c, this.e, i2, oodVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                try {
-                    dua duaVar = this.h;
-                    if (duaVar != null) {
-                        this.d.removeCallbacks(duaVar);
-                        this.h = null;
-                    }
-                } finally {
-                }
-            }
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
     }
 
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (!d()) {
-                return false;
-            }
-            Locale locale = Locale.ROOT;
-            e(i2, null, "clearing request " + this.e);
-            return true;
-        }
+    @Override // tpd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final tpd subList(int i, int i2) {
+        tpf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

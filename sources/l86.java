@@ -1,42 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l86 implements Runnable {
+public final /* synthetic */ class l86 implements j58 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m86 b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ e e;
 
-    public /* synthetic */ l86(m86 m86Var, k5 k5Var, long j, e eVar, byte b) {
-        this.a = b;
-        this.b = m86Var;
-        this.c = k5Var;
-        this.d = j;
-        this.e = eVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                bm.f3(new l86(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
+                throw new l94("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                k58 k58Var = (k58) obj2;
+                k58Var.a(qc9.f, entry.getKey());
+                k58Var.a(qc9.g, entry.getValue());
+                return;
             default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                oj7 s1 = oj7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                ze2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(j2));
-                oj7.s1(i).j1(j);
-                lvc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
-                break;
+                throw new l94("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
     }
 }

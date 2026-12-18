@@ -1,29 +1,53 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e8c implements Runnable {
+public final class e8c extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j8c b;
+    public final RectF b;
+    public final xpa c;
+    public final /* synthetic */ f9c d;
 
-    public /* synthetic */ e8c(j8c j8cVar, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e8c(f9c f9cVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = j8cVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        j8c j8cVar = this.b;
         switch (b) {
-            case 0:
-                new ut8((e) j8cVar, 11, false).show();
+            case 1:
+                this.d = f9cVar;
+                super(context);
+                this.b = new RectF();
+                this.c = new xpa(f9cVar.a);
                 break;
             default:
-                j8cVar.e.requestFocus();
-                bm.H3(j8cVar.e);
+                this.d = f9cVar;
+                this.b = new RectF();
+                this.c = new xpa(f9cVar.a);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        xpa xpaVar = this.c;
+        f9c f9cVar = this.d;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                j6c.G1(f9cVar.I0, f9cVar.C0, xpaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, xpaVar.b(1.0f, 1));
+                break;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                j6c.G1(f9cVar.J0, f9cVar.C0, xpaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, xpaVar.b(1.0f, 1));
                 break;
         }
     }

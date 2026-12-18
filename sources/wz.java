@@ -1,98 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wz implements df4, w13 {
+    public final /* synthetic */ k00 a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wz implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ wz(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override // df4
+    public final void L(int i, float f, float f2, ef4 ef4Var) {
+        this.a.Z0();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                e00 e00Var = (e00) obj;
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (!wlc.C(j)) {
-                        Bundle bundle = new Bundle();
-                        if (j > 0) {
-                            bundle.putLong("user_id", j);
-                            if (j == ilc.h(e00Var.a).e()) {
-                                bundle.putBoolean("my_profile", true);
-                            }
-                        } else {
-                            bundle.putLong("chat_id", -j);
-                        }
-                        bundle.putBoolean("open_gifts", true);
-                        S.presentFragment(new ProfileActivity(bundle, null));
-                    }
-                }
-                Runnable runnable = e00Var.e2;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                e00Var.dismiss();
-                break;
-            case 1:
-                om3 om3Var = (om3) obj;
-                oj7 messagesController = om3Var.getMessagesController();
-                long j2 = this.b;
-                boolean p2 = messagesController.p2(j2, 0L, null);
-                if (p2) {
-                    om3Var.getNotificationsController().T(j2, 4, 0L);
-                } else {
-                    om3Var.getNotificationsController().T(j2, 3, 0L);
-                }
-                m41.A(om3Var, !p2, null).j();
-                om3Var.finishPreviewFragment();
-                break;
-            case 2:
-                s35 s35Var = (s35) obj;
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    s35Var.dismiss();
-                    S2.presentFragment(ProfileActivity.b3(j));
-                    break;
-                }
-                break;
-            case 3:
-                y26 y26Var = (y26) obj;
-                y26Var.dismiss();
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = y26Var.i1;
-                ConnectionsManager.getInstance(y26Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new b05((Object) y26Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
-                break;
-            case 4:
-                hf8 hf8Var = (hf8) obj;
-                Bundle bundle2 = new Bundle();
-                if (j >= 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
-                hf8Var.k0.L(new ProfileActivity(bundle2, null));
-                break;
-            default:
-                ((ue9) obj).f.a(Long.valueOf(j));
-                break;
-        }
+    @Override // w13
+    public final void n(long j) {
+        k00 k00Var = this.a;
+        k00Var.a1(j, k00Var.q2);
+    }
+
+    @Override // df4
+    public final void z0(float f, int i) {
     }
 }

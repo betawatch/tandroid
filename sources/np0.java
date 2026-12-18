@@ -1,247 +1,239 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import j$.util.Objects;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class np0 extends oa {
-    public final /* synthetic */ up0 d;
+public abstract class np0 {
+    public static HashMap a;
 
-    public np0(up0 up0Var) {
-        this.d = up0Var;
+    public static void a(long j, List list, yvc yvcVar, yvc yvcVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(ztc.w0);
+        ep7 s1 = ep7.s1(ztc.w0);
+        TL_stories.TL_premium_applyBoost tL_premium_applyBoost = new TL_stories.TL_premium_applyBoost();
+        tL_premium_applyBoost.peer = s1.j1(-j);
+        tL_premium_applyBoost.flags |= 1;
+        tL_premium_applyBoost.slots.addAll(list);
+        connectionsManager.sendRequest(tL_premium_applyBoost, new ep0(yvcVar2, s1, yvcVar, (byte) 0), 66);
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return ((tp0) this.d.d0.get(hh9Var.b())).b;
+    public static int b() {
+        return (int) ep7.s1(ztc.w0).q4.G0.f();
     }
 
-    @Override // lg9
-    public final int b() {
-        return this.d.d0.size();
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        return ((tp0) this.d.d0.get(i)).a;
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        up0 up0Var;
-        int i2;
-        int i3 = hh9Var.f;
-        if (i3 == 4 || i3 == 14 || i3 == 15) {
-            return;
-        }
-        if (i3 == 1 || i3 == 12 || i3 == 16) {
-            cm1 cm1Var = (cm1) hh9Var.a;
-            cm1Var.setTitle(((tp0) this.d.d0.get(i)).c);
-            cm1Var.c(false);
-            if (hh9Var.f == 12) {
-                cm1Var.setPadding(bm.M(3.0f), cm1Var.getPaddingTop(), cm1Var.getPaddingRight(), cm1Var.getPaddingBottom());
-                return;
+    public static ArrayList c(int i, List list) {
+        ArrayList arrayList = new ArrayList();
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) it.next();
+            String str = tL_premiumGiftCodeOption.store_product;
+            if (tL_premiumGiftCodeOption.users == i) {
+                arrayList.add(tL_premiumGiftCodeOption);
             }
-            return;
         }
-        if (i3 == 0) {
-            pbb pbbVar = (pbb) hh9Var.a;
-            pbbVar.a(Integer.toString(this.d.U.level), 0, null, ki6.M0(2131753146, null));
-            up0 up0Var2 = this.d;
-            TL_stats.TL_statsPercentValue tL_statsPercentValue = up0Var2.U.premium_audience;
-            if (tL_statsPercentValue != null) {
-                double d = tL_statsPercentValue.total;
-                if (d != 0.0d) {
-                    pbbVar.a("≈" + ((int) this.d.U.premium_audience.part), 1, String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%"), ki6.M0(bf2.V(this.d.j0) ? 2131746573 : 2131746683, null));
-                    pbbVar.a(String.valueOf(this.d.U.boosts), 2, null, ki6.M0(2131753149, null));
-                    TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.d.U;
-                    pbbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, ki6.M0(2131753144, null));
-                    pbbVar.setPadding(bm.M(23.0f), pbbVar.getPaddingTop(), bm.M(23.0f), pbbVar.getPaddingBottom());
-                    return;
+        if (arrayList.isEmpty()) {
+            Iterator it2 = list.iterator();
+            while (it2.hasNext()) {
+                TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2 = (TLRPC.TL_premiumGiftCodeOption) it2.next();
+                if (tL_premiumGiftCodeOption2.users == 1) {
+                    arrayList.add(tL_premiumGiftCodeOption2);
                 }
             }
-            pbbVar.a("~0", 1, "0%", ki6.M0(bf2.V(up0Var2.j0) ? 2131746573 : 2131746683, null));
-            pbbVar.a(String.valueOf(this.d.U.boosts), 2, null, ki6.M0(2131753149, null));
-            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.d.U;
-            pbbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, ki6.M0(2131753144, null));
-            pbbVar.setPadding(bm.M(23.0f), pbbVar.getPaddingTop(), bm.M(23.0f), pbbVar.getPaddingBottom());
-            return;
         }
-        if (i3 == 5) {
-            TL_stories.Boost boost = ((tp0) this.d.d0.get(i)).d;
-            TLRPC.User X1 = oj7.s1(this.d.T).X1(Long.valueOf(boost.user_id));
-            t35 t35Var = (t35) hh9Var.a;
-            int i4 = boost.multiplier;
-            long j = boost.expires;
-            t35Var.d(X1, by2.p(X1), i4 > 1 ? ki6.a0("BoostsExpireOn", null, 2131753148, ki6.r(j, false)) : ki6.a0("BoostExpireOn", null, 2131753648, ki6.r(j, false)), !((tp0) this.d.d0.get(i)).f);
-            t35Var.setStatus(boost);
-            t35Var.setAvatarPadding(5);
-            return;
-        }
-        if (i3 == 6) {
-            qvb qvbVar = (qvb) hh9Var.a;
-            qvbVar.setText(((tp0) this.d.d0.get(i)).c);
-            qvbVar.setTextColor(gyb.p1(0.875f, -1));
-            return;
-        }
-        if (i3 == 9) {
-            eq6 eq6Var = (eq6) hh9Var.a;
-            up0 up0Var3 = this.d;
-            if (up0Var3.e0 == 0) {
-                eq6Var.b(R.drawable.arrow_more, 5, ki6.G(up0Var3.a0, "BoostingShowMoreBoosts", new Object[0]), false);
-                return;
-            } else {
-                eq6Var.b(R.drawable.arrow_more, 5, ki6.G(up0Var3.c0, "BoostingShowMoreGifts", new Object[0]), false);
-                return;
-            }
-        }
-        if (i3 == 3) {
-            ((cc6) hh9Var.a).setLink(((tp0) this.d.d0.get(i)).c);
-            return;
-        }
-        if (i3 == 11) {
-            TL_stories.PrepaidGiveaway prepaidGiveaway = ((tp0) this.d.d0.get(i)).e;
-            w35 w35Var = (w35) hh9Var.a;
-            if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-                w35Var.d(prepaidGiveaway, ki6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), ki6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", ki6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !r12.f);
-            } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
-                TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-                w35Var.d(prepaidGiveaway, ki6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), ki6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !r12.f);
-            }
-            w35Var.setImage(prepaidGiveaway);
-            w35Var.setAvatarPadding(5);
-            return;
-        }
-        if (i3 == 13) {
-            if (this.d.W.getTag() == null || ((Integer) this.d.W.getTag()).intValue() != Objects.hash(Integer.valueOf(this.d.p0), Integer.valueOf(this.d.o0))) {
-                up0 up0Var4 = this.d;
-                up0Var4.W.setTag(Integer.valueOf(Objects.hash(Integer.valueOf(up0Var4.p0), Integer.valueOf(this.d.o0))));
-                this.d.W.g();
-                up0 up0Var5 = this.d;
-                up0Var5.W.a(0, ki6.G(up0Var5.p0, "BoostingBoostsCount", new Object[0]), null);
-                if (oj7.s1(this.d.T).n4.X1.f && (i2 = (up0Var = this.d).o0) > 0 && i2 != up0Var.p0) {
-                    up0Var.W.a(1, ki6.G(i2, "BoostingGiftsCount", new Object[0]), null);
-                }
-                up0 up0Var6 = this.d;
-                up0Var6.W.setInitialTabId(up0Var6.e0);
-                this.d.W.c();
-            }
-        }
+        return arrayList;
     }
 
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        ViewGroup pbbVar;
-        View view;
-        cyb cybVar;
-        cyb cybVar2;
-        cyb cybVar3 = null;
-        byte b = 0;
-        up0 up0Var = this.d;
-        switch (i) {
-            case 0:
-                pbbVar = new pbb(up0Var.getParentActivity(), 2);
-                view = pbbVar;
-                return g37.h(view, view, -1, -2);
-            case 1:
-            case 16:
-                cm1 cm1Var = new cm1(up0Var.getParentActivity(), null);
-                cm1Var.setPadding(cm1Var.getPaddingLeft(), bm.M(16.0f), cm1Var.getRight(), bm.M(16.0f));
-                view = cm1Var;
-                return g37.h(view, view, -1, -2);
-            case 2:
-                view = new cma(viewGroup.getContext(), 0, 0);
-                return g37.h(view, view, -1, -2);
-            case 3:
-                cc6 cc6Var = new cc6(up0Var.getParentActivity(), up0Var, null, false, false);
-                cc6Var.d.setVisibility(8);
-                cc6Var.a.setGravity(17);
-                cc6Var.h.setVisibility(8);
-                cc6Var.w.setVisibility(8);
-                cc6Var.setPadding(bm.M(11.0f), 0, bm.M(11.0f), bm.M(24.0f));
-                view = cc6Var;
-                return g37.h(view, view, -1, -2);
-            case 4:
-            default:
-                bbd.b();
-                return null;
-            case 5:
-                view = new t35(up0Var.getParentActivity());
-                return g37.h(view, view, -1, -2);
-            case 6:
-                Context context = viewGroup.getContext();
-                cybVar = ((e) up0Var).resourceProvider;
-                view = new qvb(20, cybVar, context);
-                return g37.h(view, view, -1, -2);
-            case 7:
-                view = new yn4(up0Var.getParentActivity(), 8, (byte) 0);
-                return g37.h(view, view, -1, -2);
-            case 8:
-                pbbVar = new b6(up0Var.getParentActivity(), (byte) 2);
-                TextView textView = new TextView(up0Var.getParentActivity());
-                jo4.u(14.0f, bf2.V(up0Var.j0) ? 2131747880 : 2131747881, 1, textView, null);
-                izb.X(textView, gyb.s6, null);
-                textView.setGravity(17);
-                pbbVar.addView(textView, l3f.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
-                view = pbbVar;
-                return g37.h(view, view, -1, -2);
-            case 9:
-                mp0 mp0Var = new mp0(up0Var.getParentActivity(), cybVar3, b);
-                mp0Var.a(gyb.p6, gyb.o6);
-                view = mp0Var;
-                return g37.h(view, view, -1, -2);
-            case 10:
-                avb avbVar = new avb(up0Var.getParentActivity());
-                avbVar.o(R.drawable.msg_gift_premium, ki6.a0(null, null, 2131753499, new Object[0]), false);
-                avbVar.s = 64;
-                int i2 = gyb.k6;
-                avbVar.g(i2, i2);
-                view = avbVar;
-                return g37.h(view, view, -1, -2);
-            case 11:
-                view = new w35(up0Var.getParentActivity());
-                return g37.h(view, view, -1, -2);
-            case 12:
-                cm1 cm1Var2 = new cm1(up0Var.getParentActivity(), null);
-                cm1Var2.setPadding(cm1Var2.getPaddingLeft(), bm.M(16.0f), cm1Var2.getRight(), bm.M(8.0f));
-                view = cm1Var2;
-                return g37.h(view, view, -1, -2);
-            case 13:
-                Activity parentActivity = up0Var.getParentActivity();
-                cybVar2 = ((e) up0Var).resourceProvider;
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(parentActivity, cybVar2);
-                up0Var.W = scrollSlidingTextTabStrip;
-                int i3 = gyb.oi;
-                int i4 = gyb.ni;
-                scrollSlidingTextTabStrip.M = i3;
-                scrollSlidingTextTabStrip.N = i4;
-                scrollSlidingTextTabStrip.updateColors();
-                up0Var.W.setCompactPills(true);
-                p7a p7aVar = new p7a(this, up0Var.getParentActivity());
-                up0Var.W.setDelegate(new ekd(this));
-                p7aVar.addView(up0Var.W, l3f.c(48.0f, -2));
-                view = p7aVar;
-                return g37.h(view, view, -1, -2);
-            case 14:
-                view = up0Var.p0(up0Var.getParentActivity());
-                return g37.h(view, view, -1, -2);
-            case 15:
-                wb wbVar = new wb((byte) 1, up0Var.getParentActivity(), this);
-                wbVar.setTag(-33024);
-                view = wbVar;
-                return g37.h(view, view, -1, -2);
+    public static List d(ArrayList arrayList) {
+        if (!j()) {
+            return arrayList;
         }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
+            if (tL_premiumGiftCodeOption.store_product != null) {
+                arrayList2.add(tL_premiumGiftCodeOption);
+            }
+        }
+        return arrayList2;
+    }
+
+    public static void e(ug7 ug7Var, yvc yvcVar, yvc yvcVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(ztc.w0);
+        ep7 s1 = ep7.s1(ztc.w0);
+        TLRPC.TL_payments_getGiveawayInfo tL_payments_getGiveawayInfo = new TLRPC.TL_payments_getGiveawayInfo();
+        tL_payments_getGiveawayInfo.msg_id = ug7Var.f1();
+        tL_payments_getGiveawayInfo.peer = s1.j1(ug7.C1(ug7Var.k.peer_id));
+        connectionsManager.sendRequest(tL_payments_getGiveawayInfo, new gp0(yvcVar2, yvcVar, (byte) 1));
+    }
+
+    public static ArrayList f(long j) {
+        ArrayList arrayList = new ArrayList();
+        ep7 s1 = ep7.s1(ztc.w0);
+        ArrayList arrayList2 = s1.y;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i);
+            if (gl3.y(dialog.id) && dg2.R(s1.M0(Long.valueOf(-dialog.id)))) {
+                long j2 = dialog.id;
+                if ((-j2) != j) {
+                    arrayList.add(s1.j1(j2));
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public static long g() {
+        return ep7.s1(ztc.w0).q4.J0.f();
+    }
+
+    public static int h() {
+        return (int) ep7.s1(ztc.w0).q4.H0.f();
+    }
+
+    public static long i() {
+        return ep7.s1(ztc.w0).q4.K0.f();
+    }
+
+    public static boolean j() {
+        if (g31.b()) {
+            return false;
+        }
+        return yj0.h().j();
+    }
+
+    public static boolean k() {
+        return ep7.s1(ztc.w0).q4.G0.f() > 0;
+    }
+
+    public static int l(int i, TLRPC.Chat chat, yvc yvcVar) {
+        Pair pair;
+        if (chat == null) {
+            HashMap hashMap = a;
+            List list = null;
+            if (hashMap != null && (pair = (Pair) hashMap.get(Integer.valueOf(i))) != null && System.currentTimeMillis() - ((Long) pair.first).longValue() < 1800000) {
+                list = (List) pair.second;
+            }
+            if (list != null) {
+                yvcVar.a(list);
+                return -1;
+            }
+        }
+        ep7 s1 = ep7.s1(i);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+        TLRPC.TL_payments_getPremiumGiftCodeOptions tL_payments_getPremiumGiftCodeOptions = new TLRPC.TL_payments_getPremiumGiftCodeOptions();
+        byte b = 1;
+        if (chat != null) {
+            tL_payments_getPremiumGiftCodeOptions.flags = 1;
+            tL_payments_getPremiumGiftCodeOptions.boost_peer = s1.j1(-chat.id);
+        }
+        return connectionsManager.sendRequest(tL_payments_getPremiumGiftCodeOptions, new qn7(chat, i, yvcVar, b));
+    }
+
+    public static void m(ArrayList arrayList, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.Chat chat, TLRPC.TL_textWithEntities tL_textWithEntities, e eVar, yvc yvcVar, yvc yvcVar2) {
+        int i = ztc.w0;
+        HashMap hashMap = a;
+        if (hashMap != null) {
+            hashMap.remove(Integer.valueOf(i));
+        }
+        boolean j = j();
+        int i2 = ztc.w0;
+        if (j) {
+            ep7 s1 = ep7.s1(i2);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(ztc.w0);
+            TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = new TLRPC.TL_inputStorePaymentPremiumGiftCode();
+            tL_inputStorePaymentPremiumGiftCode.users = new ArrayList<>();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                TLObject tLObject = (TLObject) obj;
+                if (tLObject instanceof TLRPC.User) {
+                    tL_inputStorePaymentPremiumGiftCode.users.add(s1.q1((TLRPC.User) tLObject));
+                }
+            }
+            if (chat != null) {
+                tL_inputStorePaymentPremiumGiftCode.flags = 1;
+                tL_inputStorePaymentPremiumGiftCode.boost_peer = s1.j1(-chat.id);
+            }
+            if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+                tL_inputStorePaymentPremiumGiftCode.flags |= 2;
+                tL_inputStorePaymentPremiumGiftCode.message = tL_textWithEntities;
+            }
+            pa5 pa5Var = new pa5();
+            pa5Var.c = "inapp";
+            pa5Var.b = tL_premiumGiftCodeOption.store_product;
+            yj0.h().o(Arrays.asList(pa5Var.a()), new fi((Object) tL_inputStorePaymentPremiumGiftCode, (Object) tL_premiumGiftCodeOption, (Object) connectionsManager, (Object) yvcVar2, (Object) yvcVar, (Object) eVar, (byte) 2));
+            return;
+        }
+        ep7 s12 = ep7.s1(i2);
+        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(ztc.w0);
+        TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm = new TLRPC.TL_payments_getPaymentForm();
+        TLRPC.TL_inputInvoicePremiumGiftCode tL_inputInvoicePremiumGiftCode = new TLRPC.TL_inputInvoicePremiumGiftCode();
+        TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode2 = new TLRPC.TL_inputStorePaymentPremiumGiftCode();
+        tL_inputStorePaymentPremiumGiftCode2.users = new ArrayList<>();
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj2 = arrayList.get(i4);
+            i4++;
+            TLObject tLObject2 = (TLObject) obj2;
+            if (tLObject2 instanceof TLRPC.User) {
+                tL_inputStorePaymentPremiumGiftCode2.users.add(s12.q1((TLRPC.User) tLObject2));
+            }
+        }
+        if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+            tL_inputStorePaymentPremiumGiftCode2.flags |= 2;
+            tL_inputStorePaymentPremiumGiftCode2.message = tL_textWithEntities;
+        }
+        if (chat != null) {
+            tL_inputStorePaymentPremiumGiftCode2.flags |= 1;
+            tL_inputStorePaymentPremiumGiftCode2.boost_peer = s12.j1(-chat.id);
+        }
+        tL_inputStorePaymentPremiumGiftCode2.currency = tL_premiumGiftCodeOption.currency;
+        tL_inputStorePaymentPremiumGiftCode2.amount = tL_premiumGiftCodeOption.amount;
+        tL_inputInvoicePremiumGiftCode.purpose = tL_inputStorePaymentPremiumGiftCode2;
+        tL_inputInvoicePremiumGiftCode.option = tL_premiumGiftCodeOption;
+        JSONObject u = ty0.u(eVar.getResourceProvider(), false);
+        if (u != null) {
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            tL_payments_getPaymentForm.theme_params = tL_dataJSON;
+            tL_dataJSON.data = u.toString();
+            tL_payments_getPaymentForm.flags |= 1;
+        }
+        tL_payments_getPaymentForm.invoice = tL_inputInvoicePremiumGiftCode;
+        connectionsManager2.sendRequest(tL_payments_getPaymentForm, new hp0((Object) yvcVar2, (Object) s12, (Object) tL_inputInvoicePremiumGiftCode, (Object) eVar, (Object) yvcVar, (byte) 1));
+    }
+
+    public static int n(long j) {
+        if (j < System.currentTimeMillis() + 120000) {
+            j = System.currentTimeMillis() + 120000;
+        }
+        return (int) (j / 1000);
+    }
+
+    public static void o(int i, ArrayList arrayList) {
+        HashMap hashMap = a;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            a = hashMap;
+        }
+        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(System.currentTimeMillis()), arrayList));
     }
 }

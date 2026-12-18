@@ -1,37 +1,47 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.LaunchActivity;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a76 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class a76 extends CancellationException {
+    public final transient z66 a;
 
-    public /* synthetic */ a76(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public a76(String str, Throwable th, z66 z66Var) {
+        super(str);
+        this.a = z66Var;
+        if (th != null) {
+            initCause(th);
+        }
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        byte b2 = 0;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.D1;
-                launchActivity.x1 = false;
-                break;
-            case 1:
-                String str2 = LaunchActivity.D1;
-                bm.g3(new n66(launchActivity, (byte) 3), 30000L);
-                break;
-            default:
-                String str3 = LaunchActivity.D1;
-                bm.g3(new n66(launchActivity, b2), 30000L);
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof a76)) {
+            return false;
+        }
+        a76 a76Var = (a76) obj;
+        return j36.a(a76Var.getMessage(), getMessage()) && j36.a(a76Var.a, this.a) && j36.a(a76Var.getCause(), getCause());
+    }
+
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        return hashCode + (cause != null ? cause.hashCode() : 0);
+    }
+
+    @Override // java.lang.Throwable
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

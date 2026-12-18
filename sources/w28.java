@@ -1,42 +1,54 @@
 // default package
 
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.app.Notification;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class w28 {
-    public final LaunchActivity a;
-    public final ArrayList b = new ArrayList();
-    public int c = TLObject.FLAG_31;
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Notification d;
 
-    public w28(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public w28(String str, int i, String str2, Notification notification) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
+        this.d = notification;
     }
 
-    public final void a() {
-        boolean isEmpty = this.b.isEmpty();
-        LaunchActivity launchActivity = this.a;
+    public final void a(dw5 dw5Var) {
+        String str = this.a;
+        int i = this.b;
+        String str2 = this.c;
+        bw5 bw5Var = (bw5) dw5Var;
+        bw5Var.getClass();
+        Parcel obtain = Parcel.obtain();
         try {
-            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
-                int i = this.c;
-                if (i != Integer.MIN_VALUE) {
-                    launchActivity.setRequestedOrientation(i);
-                    this.c = TLObject.FLAG_31;
-                    return;
-                }
-                return;
+            obtain.writeInterfaceToken(dw5.g);
+            obtain.writeString(str);
+            obtain.writeInt(i);
+            obtain.writeString(str2);
+            Notification notification = this.d;
+            if (notification != null) {
+                obtain.writeInt(1);
+                notification.writeToParcel(obtain, 0);
+            } else {
+                obtain.writeInt(0);
             }
-            if (this.c == Integer.MIN_VALUE) {
-                this.c = launchActivity.getRequestedOrientation();
-            }
-            if (launchActivity.getRequestedOrientation() != 1) {
-                launchActivity.setRequestedOrientation(1);
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
+            bw5Var.a.transact(1, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
+        sb.append(this.a);
+        sb.append(", id:");
+        sb.append(this.b);
+        sb.append(", tag:");
+        return y40.k(sb, this.c, "]");
     }
 }

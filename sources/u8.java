@@ -17,7 +17,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class u8 extends d6 {
     public final /* synthetic */ byte a;
@@ -30,10 +30,10 @@ public final class u8 extends d6 {
 
     @Override // d6
     public final void b(int i) {
-        db7 db7Var;
-        eva evaVar;
-        eva evaVar2;
-        eva evaVar3;
+        ug7 ug7Var;
+        z2b z2bVar;
+        z2b z2bVar2;
+        z2b z2bVar3;
         byte b = this.a;
         byte b2 = 0;
         byte b3 = 1;
@@ -47,105 +47,105 @@ public final class u8 extends d6 {
                 break;
             case 1:
                 if (i == -1) {
-                    ((bt) obj).finishFragment();
+                    ((ct) obj).finishFragment();
                     break;
                 }
                 break;
             case 2:
                 if (i == -1) {
-                    ((gt) obj).finishFragment();
+                    ((ht) obj).finishFragment();
                     break;
                 }
                 break;
             case 3:
-                p30 p30Var = (p30) obj;
+                z30 z30Var = (z30) obj;
                 if (i != -1) {
-                    p30Var.E0(i);
+                    z30Var.E0(i);
                     break;
                 } else {
-                    p30Var.dismiss();
+                    z30Var.dismiss();
                     break;
                 }
             case 4:
                 if (i == -1) {
-                    ((ly9) obj).finishFragment();
+                    ((s5a) obj).finishFragment();
                     break;
                 }
                 break;
             case 5:
                 if (i == -1) {
-                    ((f80) obj).finishFragment();
+                    ((q80) obj).finishFragment();
                     break;
                 }
                 break;
             case 6:
-                xc0 xc0Var = (xc0) obj;
+                id0 id0Var = (id0) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        xc0Var.n0();
+                        id0Var.t0();
                         break;
                     }
-                } else if (xc0Var.getParentActivity() != null) {
-                    if (!xc0Var.n) {
-                        xc0Var.finishFragment();
+                } else if (id0Var.getParentActivity() != null) {
+                    if (!id0Var.n) {
+                        id0Var.finishFragment();
                         break;
                     } else {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xc0Var.getParentActivity());
-                        String M0 = ki6.M0(2131746920, null);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.U = M0;
-                        deVar.S = ki6.M0(2131751364, null);
-                        alertDialog$Builder.j(ki6.M0(2131747222, null), new ic0(xc0Var, b3));
-                        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                        xc0Var.showDialog(deVar);
-                        deVar.i();
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(id0Var.getParentActivity());
+                        String M0 = on6.M0(2131746884, null);
+                        ee eeVar = alertDialog$Builder.a;
+                        eeVar.X = M0;
+                        eeVar.V = on6.M0(2131751364, null);
+                        alertDialog$Builder.j(on6.M0(2131747186, null), new tc0(id0Var, b3));
+                        alertDialog$Builder.g(on6.M0(2131752564, null), null);
+                        id0Var.showDialog(eeVar);
+                        eeVar.i();
                         break;
                     }
                 }
                 break;
             case 7:
-                me0 me0Var = (me0) obj;
+                xe0 xe0Var = (xe0) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        me0Var.d0();
+                        xe0Var.j0();
                         break;
                     }
-                } else if (me0Var.onBackPressed(true)) {
-                    me0Var.finishFragment();
+                } else if (xe0Var.onBackPressed(true)) {
+                    xe0Var.finishFragment();
                     break;
                 }
                 break;
             case 8:
-                mn0 mn0Var = (mn0) obj;
+                do0 do0Var = (do0) obj;
                 if (i != -1) {
                     if (i != R.id.menu_delete) {
                         if (i == R.id.menu_link) {
-                            mn0Var.i0();
+                            do0Var.o0();
                             break;
                         }
                     } else {
                         HashSet hashSet = new HashSet();
                         ArrayList arrayList = new ArrayList();
                         HashSet hashSet2 = new HashSet();
-                        Iterator it = mn0Var.x.iterator();
+                        Iterator it = do0Var.x.iterator();
                         while (it.hasNext()) {
                             int intValue = ((Integer) it.next()).intValue();
-                            ArrayList arrayList2 = mn0Var.e.a;
+                            ArrayList arrayList2 = do0Var.e.a;
                             int size = arrayList2.size();
                             int i2 = 0;
                             while (true) {
                                 if (i2 < size) {
                                     Object obj2 = arrayList2.get(i2);
                                     i2++;
-                                    db7Var = (db7) obj2;
-                                    if (db7Var == null || db7Var.f1() != intValue) {
+                                    ug7Var = (ug7) obj2;
+                                    if (ug7Var == null || ug7Var.f1() != intValue) {
                                     }
                                 } else {
-                                    db7Var = null;
+                                    ug7Var = null;
                                 }
                             }
-                            gb gbVar = mn0Var.f;
-                            if (gbVar != null && db7Var == null) {
+                            gb gbVar = do0Var.f;
+                            if (gbVar != null && ug7Var == null) {
                                 ArrayList arrayList3 = gbVar.a;
                                 int size2 = arrayList3.size();
                                 int i3 = 0;
@@ -153,312 +153,312 @@ public final class u8 extends d6 {
                                     if (i3 < size2) {
                                         Object obj3 = arrayList3.get(i3);
                                         i3++;
-                                        db7 db7Var2 = (db7) obj3;
-                                        if (db7Var2 != null && db7Var2.f1() == intValue) {
-                                            db7Var = db7Var2;
+                                        ug7 ug7Var2 = (ug7) obj3;
+                                        if (ug7Var2 != null && ug7Var2.f1() == intValue) {
+                                            ug7Var = ug7Var2;
                                         }
                                     }
                                 }
                             }
-                            if (db7Var != null) {
-                                arrayList.add(db7Var);
-                                hashSet2.add(Integer.valueOf(db7Var.f1()));
-                                hashSet.add(ib.a(db7Var));
+                            if (ug7Var != null) {
+                                arrayList.add(ug7Var);
+                                hashSet2.add(Integer.valueOf(ug7Var.f1()));
+                                hashSet.add(ib.a(ug7Var));
                             }
                         }
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, mn0Var.getResourceProvider(), mn0Var.getParentActivity());
-                        String G = ki6.G(hashSet2.size(), "DeleteOptionsTitle", new Object[0]);
-                        de deVar2 = alertDialog$Builder2.a;
-                        deVar2.S = G;
-                        deVar2.U = ki6.N0(hashSet2.size() == 1 ? "AreYouSureUnsaveSingleMessage" : "AreYouSureUnsaveFewMessages");
-                        alertDialog$Builder2.j(ki6.M0(2131751557, null), new o(mn0Var, hashSet2, (byte) 18));
-                        alertDialog$Builder2.g(ki6.M0(2131752564, null), null);
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, do0Var.getResourceProvider(), do0Var.getParentActivity());
+                        String G = on6.G(hashSet2.size(), "DeleteOptionsTitle", new Object[0]);
+                        ee eeVar2 = alertDialog$Builder2.a;
+                        eeVar2.V = G;
+                        eeVar2.X = on6.N0(hashSet2.size() == 1 ? "AreYouSureUnsaveSingleMessage" : "AreYouSureUnsaveFewMessages");
+                        alertDialog$Builder2.j(on6.M0(2131751557, null), new n(do0Var, hashSet2, (byte) 18));
+                        alertDialog$Builder2.g(on6.M0(2131752564, null), null);
                         alertDialog$Builder2.c(-1);
                         alertDialog$Builder2.o();
                         break;
                     }
                 } else {
-                    evaVar = ((e) mn0Var).simpleActionBar;
-                    if (!evaVar.M()) {
-                        mn0Var.finishFragment();
+                    z2bVar = ((e) do0Var).simpleActionBar;
+                    if (!z2bVar.K()) {
+                        do0Var.finishFragment();
                         break;
                     } else {
-                        mn0Var.g0();
+                        do0Var.m0();
                         break;
                     }
                 }
                 break;
             case 9:
                 if (i == -1) {
-                    ((eq0) obj).finishFragment();
+                    ((uq0) obj).finishFragment();
                     break;
                 }
                 break;
             case 10:
-                ((zs0) obj).h0(i);
+                ((nt0) obj).n0(i);
                 break;
             case 11:
                 if (i == -1) {
-                    ((ju0) obj).finishFragment();
+                    ((xu0) obj).finishFragment();
                     break;
                 }
                 break;
             case 12:
                 if (i == -1) {
-                    ((wz0) obj).dismiss();
+                    ((k01) obj).dismiss();
                     break;
                 }
                 break;
             case 13:
-                p51 p51Var = (p51) obj;
+                g61 g61Var = (g61) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        p51Var.l0();
+                        g61Var.r0();
                         break;
                     }
-                } else if (p51Var.onBackPressed(true)) {
-                    p51Var.finishFragment();
+                } else if (g61Var.onBackPressed(true)) {
+                    g61Var.finishFragment();
                     break;
                 }
                 break;
             case 14:
                 if (i == -1) {
-                    ((p71) obj).finishFragment();
+                    ((g81) obj).finishFragment();
                     break;
                 }
                 break;
             case 15:
-                l81 l81Var = (l81) obj;
+                c91 c91Var = (c91) obj;
                 if (i != -1) {
                     if (i != 1) {
                         if (i != 3) {
                             if (i == 4) {
-                                l81Var.i0(true);
+                                c91Var.o0(true);
                                 break;
                             }
                         } else {
-                            l81Var.i0(false);
+                            c91Var.o0(false);
                             break;
                         }
                     } else {
-                        l81Var.j0();
+                        c91Var.p0();
                         break;
                     }
                 } else {
-                    evaVar2 = ((e) l81Var).simpleActionBar;
-                    if (!evaVar2.M()) {
-                        l81Var.finishFragment();
+                    z2bVar2 = ((e) c91Var).simpleActionBar;
+                    if (!z2bVar2.K()) {
+                        c91Var.finishFragment();
                         break;
                     } else {
-                        p81 p81Var = l81Var.e0;
-                        if (p81Var != null) {
-                            p81Var.d();
+                        g91 g91Var = c91Var.h0;
+                        if (g91Var != null) {
+                            g91Var.d();
                         }
-                        x71 x71Var = l81Var.N;
-                        if (x71Var != null) {
-                            x71Var.f(false);
-                            l81Var.N.e();
+                        o81 o81Var = c91Var.Q;
+                        if (o81Var != null) {
+                            o81Var.f(false);
+                            c91Var.Q.e();
                             break;
                         }
                     }
                 }
                 break;
             case 16:
-                y91 y91Var = (y91) obj;
+                pa1 pa1Var = (pa1) obj;
                 if (i == -1) {
-                    if (y91Var.Q != 0 || y91Var.R != 0 || y91Var.H) {
-                        y91Var.H = false;
-                        y91Var.Q = 0;
-                        y91Var.R = 0;
-                        y91Var.D0();
-                        y91Var.u0();
+                    if (pa1Var.T != 0 || pa1Var.U != 0 || pa1Var.K) {
+                        pa1Var.K = false;
+                        pa1Var.T = 0;
+                        pa1Var.U = 0;
+                        pa1Var.K0();
+                        pa1Var.B0();
                         break;
                     } else {
-                        y91Var.finishFragment();
+                        pa1Var.finishFragment();
                         break;
                     }
                 }
                 break;
             case 17:
-                wa1 wa1Var = (wa1) obj;
+                nb1 nb1Var = (nb1) obj;
                 if (i != -1) {
                     if (i != 2) {
                         if (i != 3) {
                             if (i == 4) {
-                                wa1Var.m0(false);
-                                e41 J = (wa1Var.s ? m41.Y() : m41.b0(wa1Var)).J(R.raw.contact_check, bm.V2(ki6.M0(2131749180, null)), ki6.M0(2131743443, null), 5000, true, new ct0(this, (byte) 17));
+                                nb1Var.s0(false);
+                                w41 J = (nb1Var.s ? d51.Y() : d51.b0(nb1Var)).J(R.raw.contact_check, cm.V2(on6.M0(2131749144, null)), on6.M0(2131743407, null), 5000, true, new rt0(this, (byte) 16));
                                 J.j = 5000;
                                 J.j();
                                 break;
                             }
                         } else {
-                            wa1Var.o0(true);
+                            nb1Var.u0(true);
                             break;
                         }
                     } else {
-                        wa1Var.o0(false);
+                        nb1Var.u0(false);
                         break;
                     }
                 } else {
-                    evaVar3 = ((e) wa1Var).simpleActionBar;
-                    if (!evaVar3.M()) {
-                        wa1Var.finishFragment();
+                    z2bVar3 = ((e) nb1Var).simpleActionBar;
+                    if (!z2bVar3.K()) {
+                        nb1Var.finishFragment();
                         break;
                     } else {
-                        wa1Var.f0(true);
+                        nb1Var.l0(true);
                         break;
                     }
                 }
                 break;
             case 18:
                 if (i == -1) {
-                    ((zb1) obj).finishFragment();
+                    ((qc1) obj).finishFragment();
                     break;
                 }
                 break;
             case 19:
-                vf1 vf1Var = (vf1) obj;
+                pg1 pg1Var = (pg1) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        vf1Var.a0();
+                        pg1Var.g0();
                         break;
                     }
                 } else {
-                    vf1Var.finishFragment();
+                    pg1Var.finishFragment();
                     break;
                 }
                 break;
             case 20:
-                ig1 ig1Var = (ig1) obj;
+                ch1 ch1Var = (ch1) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        ig1Var.m0();
-                        ig1Var.l0();
+                        ch1Var.s0();
+                        ch1Var.r0();
                         break;
                     }
                 } else {
-                    ig1Var.finishFragment();
+                    ch1Var.finishFragment();
                     break;
                 }
                 break;
             case 21:
                 if (i == -1) {
-                    ((ih1) obj).finishFragment();
+                    ((ci1) obj).finishFragment();
                     break;
                 }
                 break;
             case 22:
-                ij1 ij1Var = (ij1) obj;
+                ck1 ck1Var = (ck1) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        FrameLayout frameLayout = (FrameLayout) ij1Var.getParentActivity().getWindow().getDecorView();
+                        FrameLayout frameLayout = (FrameLayout) ck1Var.getParentActivity().getWindow().getDecorView();
                         Bitmap createBitmap = Bitmap.createBitmap(frameLayout.getWidth(), frameLayout.getHeight(), Bitmap.Config.ARGB_8888);
                         Canvas canvas = new Canvas(createBitmap);
-                        ij1Var.M.setAlpha(0.0f);
+                        ck1Var.P.setAlpha(0.0f);
                         frameLayout.draw(canvas);
-                        ij1Var.M.setAlpha(1.0f);
+                        ck1Var.P.setAlpha(1.0f);
                         Paint paint = new Paint(1);
                         paint.setColor(-16777216);
                         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
                         Paint paint2 = new Paint(1);
                         paint2.setFilterBitmap(true);
                         int[] iArr = new int[2];
-                        ij1Var.M.getLocationInWindow(iArr);
+                        ck1Var.P.getLocationInWindow(iArr);
                         float f = iArr[0];
                         float f2 = iArr[1];
-                        float max = Math.max(createBitmap.getHeight(), createBitmap.getWidth()) + bm.n;
+                        float max = Math.max(createBitmap.getHeight(), createBitmap.getWidth()) + cm.n;
                         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
                         paint2.setShader(new BitmapShader(createBitmap, tileMode, tileMode));
-                        si1 si1Var = new si1(ij1Var, ij1Var.getParentActivity(), canvas, (ij1Var.M.getMeasuredWidth() / 2.0f) + f, (ij1Var.M.getMeasuredHeight() / 2.0f) + f2, max, paint, createBitmap, paint2, f, f2, (byte) 0);
-                        ij1Var.n0 = si1Var;
-                        si1Var.setOnTouchListener(new s8((byte) 23));
-                        ij1Var.o0 = 0.0f;
+                        mj1 mj1Var = new mj1(ck1Var, ck1Var.getParentActivity(), canvas, (ck1Var.P.getMeasuredWidth() / 2.0f) + f, (ck1Var.P.getMeasuredHeight() / 2.0f) + f2, max, paint, createBitmap, paint2, f, f2, (byte) 0);
+                        ck1Var.q0 = mj1Var;
+                        mj1Var.setOnTouchListener(new s8((byte) 23));
+                        ck1Var.r0 = 0.0f;
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ij1Var.p0 = ofFloat;
-                        ofFloat.addUpdateListener(new ti1(ij1Var, b2));
-                        ij1Var.p0.addListener(new o91((Object) ij1Var, (byte) 6));
-                        ij1Var.p0.setDuration(400L);
-                        ij1Var.p0.setInterpolator(ew3.e);
-                        ij1Var.p0.start();
-                        frameLayout.addView(ij1Var.n0, new ViewGroup.LayoutParams(-1, -1));
-                        bm.f3(new ni1(ij1Var, b3));
+                        ck1Var.s0 = ofFloat;
+                        ofFloat.addUpdateListener(new nj1(ck1Var, b2));
+                        ck1Var.s0.addListener(new fa1((Object) ck1Var, (byte) 6));
+                        ck1Var.s0.setDuration(400L);
+                        ck1Var.s0.setInterpolator(ry3.e);
+                        ck1Var.s0.start();
+                        frameLayout.addView(ck1Var.q0, new ViewGroup.LayoutParams(-1, -1));
+                        cm.f3(new hj1(ck1Var, b3));
                         break;
                     }
-                } else if (ij1Var.b >= ij1Var.a1() && ij1Var.V0()) {
-                    ij1Var.d1();
+                } else if (ck1Var.b >= ck1Var.h1() && ck1Var.c1()) {
+                    ck1Var.k1();
                     break;
                 } else {
-                    ij1Var.finishFragment();
+                    ck1Var.finishFragment();
                     break;
                 }
                 break;
             case 23:
-                sj1 sj1Var = (sj1) obj;
+                mk1 mk1Var = (mk1) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        sj1Var.i0();
+                        mk1Var.o0();
                         break;
                     }
-                } else if (!sj1Var.s0) {
-                    sj1Var.finishFragment();
+                } else if (!mk1Var.v0) {
+                    mk1Var.finishFragment();
                     break;
                 } else {
-                    sj1Var.k0();
+                    mk1Var.q0();
                     break;
                 }
                 break;
             case 24:
-                ra2 ra2Var = (ra2) obj;
-                if (i == -1 && !ra2Var.e0(true)) {
-                    ra2Var.finishFragment();
+                ub2 ub2Var = (ub2) obj;
+                if (i == -1 && !ub2Var.k0(true)) {
+                    ub2Var.finishFragment();
                     break;
                 }
                 break;
             case 25:
-                fb2 fb2Var = (fb2) obj;
+                ic2 ic2Var = (ic2) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        fb2Var.p0();
+                        ic2Var.v0();
                         break;
                     }
-                } else if (fb2Var.d0(true)) {
-                    fb2Var.finishFragment();
+                } else if (ic2Var.j0(true)) {
+                    ic2Var.finishFragment();
                     break;
                 }
                 break;
             case 26:
                 if (i == -1) {
-                    ((pc2) obj).finishFragment();
+                    ((sd2) obj).finishFragment();
                     break;
                 }
                 break;
             case 27:
                 if (i == -1) {
-                    ((lf2) obj).finishFragment();
+                    ((ng2) obj).finishFragment();
                     break;
                 }
                 break;
             case 28:
-                xf2 xf2Var = (xf2) obj;
+                ah2 ah2Var = (ah2) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        xf2Var.p0(true);
+                        ah2Var.v0(true);
                         break;
                     }
-                } else if (xf2Var.d0(true)) {
-                    xf2Var.finishFragment();
+                } else if (ah2Var.j0(true)) {
+                    ah2Var.finishFragment();
                     break;
                 }
                 break;
             default:
-                ji2 ji2Var = (ji2) obj;
+                mj2 mj2Var = (mj2) obj;
                 if (i != -1) {
                     if (i == 1) {
-                        ji2Var.z0();
+                        mj2Var.G0();
                         break;
                     }
-                } else if (ji2Var.i0(true)) {
-                    ji2Var.finishFragment();
+                } else if (mj2Var.o0(true)) {
+                    mj2Var.finishFragment();
                     break;
                 }
                 break;

@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jyd implements iz7 {
-    public static final jyd a = new jyd();
+public final class jyd {
+    public static final jyd a;
+    public static final /* synthetic */ jyd[] b;
 
     static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)));
+        jyd jydVar = new jyd("DEFAULT", 0);
+        a = jydVar;
+        b = new jyd[]{jydVar, new jyd("SIGNED", 1), new jyd("FIXED", 2)};
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static jyd[] values() {
+        return (jyd[]) b.clone();
     }
 }

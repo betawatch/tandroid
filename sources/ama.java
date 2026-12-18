@@ -1,68 +1,40 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class ama {
-    public static final Matrix e = new Matrix();
-    public static final float[] f = new float[4];
-    public final Shader.TileMode a;
-    public WeakReference b;
-    public boolean c;
-    public BitmapShader d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ama implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ noa b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ TLRPC.Message d;
+    public final /* synthetic */ boolean e;
 
-    public ama(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    public /* synthetic */ ama(noa noaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = noaVar;
+        this.c = updates;
+        this.d = message;
+        this.e = z;
     }
 
-    public static boolean a(float f2) {
-        return Math.abs(f2 - 1.0f) <= 1.0E-4f;
-    }
-
-    public static void d(Matrix matrix, float[] fArr) {
-        Matrix matrix2 = e;
-        matrix.invert(matrix2);
-        float[] fArr2 = f;
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 1.0f;
-        matrix2.mapPoints(fArr2);
-        fArr[0] = fArr2[2] - fArr2[0];
-        fArr[1] = fArr2[3] - fArr2[1];
-        fArr[2] = fArr2[0];
-        fArr[3] = fArr2[1];
-    }
-
-    public final void b(boolean z) {
-        if (this.c != z) {
-            this.c = z;
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader == null || Build.VERSION.SDK_INT < 33) {
-                return;
-            }
-            bitmapShader.setFilterMode(z ? 1 : 2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        TLRPC.Message message = this.d;
+        TLRPC.Updates updates = this.c;
+        noa noaVar = this.b;
+        switch (b) {
+            case 0:
+                noaVar.getMessagesController().Z3(updates, false);
+                cm.f3(new oma(noaVar, message, z, (byte) 1));
+                break;
+            default:
+                noaVar.getMessagesController().Z3(updates, false);
+                cm.f3(new oma(noaVar, message, z, (byte) 0));
+                break;
         }
-    }
-
-    public final boolean c(Bitmap bitmap) {
-        WeakReference weakReference;
-        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
-            return false;
-        }
-        this.b = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        if (Build.VERSION.SDK_INT >= 33) {
-            bitmapShader.setFilterMode(this.c ? 1 : 2);
-        }
-        return true;
     }
 }

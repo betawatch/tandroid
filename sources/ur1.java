@@ -1,45 +1,82 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ur1 implements vl7 {
+public final class ur1 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+    public final int[] b;
+    public final /* synthetic */ Rect c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ ur1(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public ur1(rk5 rk5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = rk5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
-    @Override // vl7
-    public final void a(int i) {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        uj5 uj5Var;
         byte b = this.a;
-        Object obj = this.c;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
         switch (b) {
             case 0:
-                gw1 gw1Var = ((wr1) obj).b;
-                if (i > 0 && gw1Var.getParentActivity() != null) {
-                    m41.b0(gw1Var).m(this.b ? l41.H : l41.J, i, 0, 0, gw1Var.Ga).j();
-                    break;
+                zw1 zw1Var = (zw1) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4) {
+                        zw1Var.S5(true);
+                        break;
+                    }
+                } else {
+                    o8 o8Var = zw1Var.m9;
+                    if (o8Var != null && o8Var.isShowing()) {
+                        View contentView = zw1Var.m9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            zw1Var.S5(true);
+                            break;
+                        }
+                    }
                 }
                 break;
             default:
-                vr1 vr1Var = (vr1) obj;
-                gw1 gw1Var2 = vr1Var.b.b;
-                if (i < 50) {
-                    gw1Var2.Ea(gw1Var2.s4, true);
-                    break;
+                rk5 rk5Var = (rk5) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4 && (uj5Var = rk5Var.T4) != null && uj5Var.isShowing()) {
+                        rk5Var.T4.dismiss();
+                        break;
+                    }
                 } else {
-                    TLRPC.Chat chat = gw1Var2.e;
-                    TLRPC.User user = gw1Var2.f;
-                    boolean z = this.b;
-                    dk.r(gw1Var2, true, chat, user, false, false, false, z, new ff1(vr1Var, z));
-                    break;
+                    uj5 uj5Var2 = rk5Var.T4;
+                    if (uj5Var2 != null && uj5Var2.isShowing()) {
+                        View contentView2 = rk5Var.T4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            rk5Var.T4.dismiss();
+                            break;
+                        }
+                    }
                 }
+                break;
         }
+        return false;
+    }
+
+    public ur1(zw1 zw1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = zw1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

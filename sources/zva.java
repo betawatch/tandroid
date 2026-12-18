@@ -1,24 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zva extends j4c {
-    public final short c;
-    public final short d;
+public final class zva {
+    public final String a;
 
-    public zva(j4c j4cVar, int i, int i2) {
-        super(j4cVar);
-        this.c = (short) i;
-        this.d = (short) i2;
-    }
-
-    @Override // j4c
-    public final void a(al0 al0Var, byte[] bArr) {
-        al0Var.b(this.c, this.d);
-    }
-
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    public zva(String str) {
+        this.a = str;
     }
 }

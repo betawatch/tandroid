@@ -1,16 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class h0e {
-    public static final yb4 a;
-    public static final yb4[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        yb4 yb4Var = new yb4("wallet", 1L);
-        yb4 yb4Var2 = new yb4("wallet_biometric_auth_keys", 1L);
-        yb4 yb4Var3 = new yb4("wallet_payment_dynamic_update", 2L);
-        a = yb4Var3;
-        b = new yb4[]{yb4Var, yb4Var2, yb4Var3, new yb4("wallet_1p_initialize_buyflow", 1L), new yb4("wallet_warm_up_ui_process", 1L), new yb4("wallet_get_setup_wizard_intent", 4L), new yb4("wallet_get_payment_card_recognition_intent", 1L)};
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class h0e extends c4 {
+    public static final Parcelable.Creator<h0e> CREATOR = new pzd(6);
+    public final szd a;
+    public final szd b;
+
+    public h0e(szd szdVar, szd szdVar2) {
+        this.a = szdVar;
+        this.b = szdVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof h0e)) {
+            return false;
+        }
+        h0e h0eVar = (h0e) obj;
+        return vf1.d(this.a, h0eVar.a) && vf1.d(this.b, h0eVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 2, this.a, i);
+        hkf.k(parcel, 3, this.b, i);
+        hkf.s(parcel, r);
     }
 }

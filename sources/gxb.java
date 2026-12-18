@@ -1,91 +1,402 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.nio.ByteBuffer;
-import java.nio.IntBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gxb {
-    public final Bitmap a;
-    public int b;
+public class gxb extends FrameLayout implements r18, c6c {
+    public boolean H;
+    public boolean I;
+    public PorterDuffColorFilter J;
+    public int K;
+    public stb L;
+    public byte M;
+    public String N;
+    public int O;
+    public String[] P;
+    public Runnable Q;
+    public long R;
+    private Path S;
+    private Path T;
+    public Paint U;
+    public hn V;
+    public hn W;
+    public final int a;
+    public hn a0;
+    public final f6c b;
+    public hn b0;
+    public exb c;
+    public j14 c0;
+    public ylb d;
+    public float d0;
+    public dxb e;
+    public Integer e0;
+    public w92 f;
+    public Integer f0;
+    public float g0;
+    public int h;
+    public hn h0;
+    public hn i0;
+    public hn j0;
+    public int n;
+    public cxb r;
+    public boolean s;
+    public boolean w;
+    public ArrayList x;
+    public boolean y;
 
-    public gxb(Bitmap bitmap) {
-        this.a = bitmap;
+    public gxb(Context context, int i, ot1 ot1Var, f6c f6cVar) {
+        super(context);
+        this.h = 0;
+        this.n = cm.M(10.0f);
+        this.R = 0L;
+        this.a = i;
+        this.c = ot1Var;
+        this.b = f6cVar;
+        postDelayed(new cy0(i, (byte) 15), 260L);
     }
 
-    public static int b(kwa kwaVar) {
-        int i = (int) kwaVar.a;
-        int i2 = (int) kwaVar.b;
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i3 = iArr[0];
-        GLES20.glBindTexture(3553, i3);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
-        return i3;
+    /* JADX INFO: Access modifiers changed from: private */
+    public l03 getPreviewDelegate() {
+        cxb cxbVar = this.r;
+        if (cxbVar != null) {
+            return cxbVar;
+        }
+        cxb cxbVar2 = new cxb(this);
+        this.r = cxbVar2;
+        return cxbVar2;
     }
 
-    public final void a(boolean z) {
-        Bitmap bitmap;
-        int i = this.b;
-        if (i != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            this.b = 0;
-            if (!z || (bitmap = this.a) == null || bitmap.isRecycled()) {
+    public final void b() {
+        if (this.e == null) {
+            this.S = new Path();
+            this.T = new Path();
+            ylb ylbVar = new ylb((byte) 3, getContext(), this);
+            this.d = ylbVar;
+            i83 i83Var = i83.h;
+            this.V = new hn(ylbVar, 120L, 350L, i83Var);
+            this.W = new hn(this.d, 150L, 600L, i83Var);
+            new OvershootInterpolator(0.4f);
+            this.a0 = new hn(300L, this.d, i83Var);
+            this.b0 = new hn(300L, this.d, i83Var);
+            this.h0 = new hn(200L, this.d, i83Var);
+            this.i0 = new hn(350L, this.d, i83Var);
+            this.j0 = new hn(350L, this.d, i83Var);
+            dxb dxbVar = new dxb(this, getContext());
+            this.e = dxbVar;
+            w92 w92Var = new w92(this, this, (byte) 15);
+            this.f = w92Var;
+            dxbVar.setAdapter(w92Var);
+            getContext();
+            ug6 ug6Var = new ug6();
+            ug6Var.i1(0);
+            this.e.setLayoutManager(ug6Var);
+            pg3 pg3Var = new pg3();
+            pg3Var.n(45L);
+            pg3Var.o = i83Var;
+            this.e.setItemAnimator(pg3Var);
+            m7c.J(this.e, j6c.c6, this.b);
+            dxb dxbVar2 = this.e;
+            fj9 fj9Var = new fj9(this, (byte) 19);
+            dxbVar2.setOnItemClickListener(fj9Var);
+            this.e.setOnTouchListener(new h8(this, fj9Var, (byte) 8));
+            this.d.addView(this.e, zdf.c(52.0f, -1));
+            addView(this.d, zdf.a(-1.0f, 66.66f, 80));
+            exb exbVar = this.c;
+            if (exbVar != null) {
+                exbVar.c(new xr6(this, (byte) 18));
+            }
+        }
+    }
+
+    public final void c(Canvas canvas) {
+        float f;
+        ArrayList arrayList;
+        exb exbVar = this.c;
+        if (exbVar != null && exbVar.getEditField() != null) {
+            j14 j14Var = this.c0;
+            if (j14Var != null && j14Var.h) {
+                float x = this.c.getEditField().getX() + this.c.getEditField().getPaddingLeft();
+                j14 j14Var2 = this.c0;
+                this.g0 = x + j14Var2.n;
+                this.d0 = j14Var2.r;
+            } else if (this.e0 != null && this.f0 != null) {
+                this.g0 = this.c.getEditField().getX() + this.c.getEditField().getPaddingLeft() + cm.M(12.0f);
+            }
+        }
+        boolean z = (!this.s || this.w || (arrayList = this.x) == null || arrayList.isEmpty() || this.y) ? false : true;
+        float e = this.V.e(false, z ? 1.0f : 0.0f);
+        float e2 = this.W.e(false, z ? 1.0f : 0.0f);
+        float e3 = this.h0.e(false, this.g0);
+        if (e <= 0.0f && e2 <= 0.0f && !z) {
+            this.d.setVisibility(8);
+        }
+        this.S.rewind();
+        float left = this.e.getLeft();
+        int left2 = this.e.getLeft();
+        ArrayList arrayList2 = this.x;
+        float y = le9.y(44.0f, arrayList2 == null ? 0 : arrayList2.size(), left2);
+        hn hnVar = this.j0;
+        float f2 = hnVar.c;
+        boolean z2 = f2 <= 0.0f;
+        float f3 = y - left;
+        if (f3 > 0.0f) {
+            f2 = hnVar.e(z2, f3);
+        }
+        float e4 = this.i0.e(z2, (left + y) / 2.0f);
+        exb exbVar2 = this.c;
+        if (exbVar2 != null && exbVar2.getEditField() != null) {
+            int i = this.h;
+            if (i == 0) {
+                this.d.setTranslationY(((((-this.c.getEditField().getHeight()) - this.c.getEditField().getScrollY()) + this.d0) + cm.M(5.0f)) - this.c.getEditFieldBottomOffset());
+            } else if (i == 1) {
+                this.d.setTranslationY((((((-getMeasuredHeight()) - this.c.getEditField().getScrollY()) + this.d0) + cm.M(20.0f)) + this.d.getHeight()) - this.c.getEditFieldBottomOffset());
+            }
+        }
+        float f4 = f2 / 4.0f;
+        float f5 = f2 / 2.0f;
+        int max = (int) Math.max((this.g0 - Math.max(f4, Math.min(f5, cm.M(66.0f)))) - this.e.getLeft(), 0.0f);
+        if (this.e.getPaddingLeft() != max) {
+            int paddingLeft = this.e.getPaddingLeft() - max;
+            this.e.setPadding(max, 0, 0, 0);
+            this.e.scrollBy(paddingLeft, 0);
+        }
+        this.e.setTranslationX(((int) Math.max((e3 - Math.max(f4, Math.min(f5, cm.M(66.0f)))) - this.e.getLeft(), 0.0f)) - max);
+        float translationX = this.e.getTranslationX() + (e4 - f5) + this.e.getPaddingLeft();
+        float translationY = this.e.getTranslationY() + this.e.getTop() + this.e.getPaddingTop() + (this.h == 0 ? 0 : cm.M(6.66f));
+        float min = Math.min(this.e.getTranslationX() + e4 + f5 + this.e.getPaddingLeft(), getWidth() - this.d.getPaddingRight());
+        float translationY2 = (this.e.getTranslationY() + this.e.getBottom()) - (this.h == 0 ? cm.M(6.66f) : 0);
+        float min2 = Math.min(cm.M(9.0f), f5) * 2.0f;
+        int i2 = this.h;
+        if (i2 == 0) {
+            RectF rectF = cm.P;
+            f = 6.66f;
+            float f6 = translationY2 - min2;
+            float f7 = translationX + min2;
+            rectF.set(translationX, f6, f7, translationY2);
+            this.S.arcTo(rectF, 90.0f, 90.0f);
+            float f8 = translationY + min2;
+            rectF.set(translationX, translationY, f7, f8);
+            this.S.arcTo(rectF, -180.0f, 90.0f);
+            float f9 = min - min2;
+            rectF.set(f9, translationY, min, f8);
+            this.S.arcTo(rectF, -90.0f, 90.0f);
+            rectF.set(f9, f6, min, translationY2);
+            this.S.arcTo(rectF, 0.0f, 90.0f);
+            this.S.lineTo(cm.M(8.66f) + e3, translationY2);
+            this.S.lineTo(e3, cm.M(6.66f) + translationY2);
+            this.S.lineTo(e3 - cm.M(8.66f), translationY2);
+        } else {
+            f = 6.66f;
+            if (i2 == 1) {
+                RectF rectF2 = cm.P;
+                float f10 = min - min2;
+                float f11 = translationY + min2;
+                rectF2.set(f10, translationY, min, f11);
+                this.S.arcTo(rectF2, -90.0f, 90.0f);
+                float f12 = translationY2 - min2;
+                rectF2.set(f10, f12, min, translationY2);
+                this.S.arcTo(rectF2, 0.0f, 90.0f);
+                float f13 = min2 + translationX;
+                rectF2.set(translationX, f12, f13, translationY2);
+                this.S.arcTo(rectF2, 90.0f, 90.0f);
+                rectF2.set(translationX, translationY, f13, f11);
+                this.S.arcTo(rectF2, -180.0f, 90.0f);
+                this.S.lineTo(e3 - cm.M(8.66f), translationY);
+                this.S.lineTo(e3, translationY - cm.M(6.66f));
+                this.S.lineTo(cm.M(8.66f) + e3, translationY);
+            }
+        }
+        this.S.close();
+        if (this.U == null) {
+            Paint paint = new Paint(1);
+            this.U = paint;
+            paint.setPathEffect(new CornerPathEffect(cm.M(2.0f)));
+            this.U.setShadowLayer(cm.M(4.33f), 0.0f, cm.M(0.33333334f), 855638016);
+            this.U.setColor(j6c.u0(j6c.nf, this.b));
+        }
+        if (e < 1.0f) {
+            this.T.rewind();
+            float M = this.h == 0 ? cm.M(f) + translationY2 : translationY - cm.M(f);
+            double d = e3 - translationX;
+            double d2 = M - translationY;
+            double d3 = e3 - min;
+            double max2 = Math.max(Math.pow(d2, 2.0d) + Math.pow(d, 2.0d), Math.pow(d2, 2.0d) + Math.pow(d3, 2.0d));
+            double d4 = M - translationY2;
+            this.T.addCircle(e3, M, ((float) Math.sqrt(Math.max(max2, Math.max(Math.pow(d4, 2.0d) + Math.pow(d, 2.0d), Math.pow(d4, 2.0d) + Math.pow(d3, 2.0d))))) * e, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.T);
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (255.0f * e), 31);
+        }
+        canvas.drawPath(this.S, this.U);
+        canvas.save();
+        canvas.clipPath(this.S);
+    }
+
+    public int d() {
+        return 2;
+    }
+
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v18.M2) {
+            ArrayList arrayList = this.x;
+            if (arrayList == null || arrayList.isEmpty()) {
                 return;
             }
-            bitmap.recycle();
+            e();
+            return;
+        }
+        if (i != v18.n4 || this.e == null) {
+            return;
+        }
+        for (int i3 = 0; i3 < this.e.getChildCount(); i3++) {
+            this.e.getChildAt(i3).invalidate();
         }
     }
 
-    public final int c() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.e == null) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        Bitmap bitmap = this.a;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return 0;
+        float f = this.j0.c;
+        float f2 = this.i0.c;
+        RectF rectF = cm.P;
+        float f3 = f / 2.0f;
+        rectF.set(this.e.getTranslationX() + (f2 - f3) + r0.getPaddingLeft(), this.e.getPaddingTop() + this.e.getTop(), Math.min(this.e.getTranslationX() + f2 + f3 + this.e.getPaddingLeft(), getWidth() - this.d.getPaddingRight()), this.e.getBottom());
+        rectF.offset(this.d.getX(), this.d.getY());
+        if (this.s && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i2 = iArr[0];
-        this.b = i2;
-        GLES20.glBindTexture(3553, i2);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        try {
-            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
-        } catch (Exception e) {
-            cg4.g(e, true);
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i3 = width * height;
-            int[] iArr2 = new int[i3];
-            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr2[i4];
-                iArr2[i4] = (i5 & (-16711936)) | ((i5 & uv7.d4) << 16) | ((i5 >> 16) & uv7.d4);
+        if (motionEvent.getAction() == 0) {
+            return false;
+        }
+        if (motionEvent.getAction() == 0) {
+            motionEvent.setAction(3);
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public final void e() {
+        stb stbVar = this.L;
+        if (stbVar != null) {
+            cm.r(stbVar);
+        }
+        stb stbVar2 = new stb(this, (byte) 2);
+        this.L = stbVar2;
+        cm.g3(stbVar2, 16L);
+    }
+
+    public final void f() {
+        stb stbVar = this.L;
+        if (stbVar != null) {
+            cm.r(stbVar);
+            this.L = null;
+        }
+        this.s = false;
+        this.w = true;
+        ylb ylbVar = this.d;
+        if (ylbVar != null) {
+            ylbVar.invalidate();
+        }
+    }
+
+    public final /* synthetic */ boolean g(fj9 fj9Var, MotionEvent motionEvent) {
+        return n03.e().i(motionEvent, this.e, fj9Var, getPreviewDelegate(), this.b);
+    }
+
+    public exb getDelegate() {
+        return this.c;
+    }
+
+    public int getDirection() {
+        return this.h;
+    }
+
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.s;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v18.e().b(this, v18.n4);
+        v18.f(this.a).b(this, v18.M2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        v18.e().n(this, v18.n4);
+        v18.f(this.a).n(this, v18.M2);
+    }
+
+    public void setDelegate(exb exbVar) {
+        this.c = exbVar;
+    }
+
+    public void setDirection(int i) {
+        if (this.h != i) {
+            this.h = i;
+            requestLayout();
+        }
+    }
+
+    public void setHorizontalPadding(int i) {
+        this.n = i;
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        Paint paint = this.U;
+        f6c f6cVar = this.b;
+        if (paint != null) {
+            paint.setColor(j6c.u0(j6c.nf, f6cVar));
+        }
+        int u0 = j6c.u0(j6c.nf, f6cVar);
+        if (this.J == null || this.K != u0) {
+            this.K = u0;
+            this.J = new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY);
+        }
+        Drawable drawable = j6c.y4;
+        if (drawable != null) {
+            ColorFilter colorFilter = drawable.getColorFilter();
+            PorterDuffColorFilter porterDuffColorFilter = this.J;
+            if (colorFilter != porterDuffColorFilter) {
+                j6c.y4.setColorFilter(porterDuffColorFilter);
             }
-            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
         }
-        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
-            int pixel = bitmap.getPixel(0, 0);
-            int i6 = ((-16711936) & pixel) | ((pixel & uv7.d4) << 16) | ((pixel >> 16) & uv7.d4);
-            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
-            allocateDirect.putInt(i6).position(0);
-            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
+        Drawable drawable2 = j6c.z4;
+        if (drawable2 != null) {
+            ColorFilter colorFilter2 = drawable2.getColorFilter();
+            PorterDuffColorFilter porterDuffColorFilter2 = this.J;
+            if (colorFilter2 != porterDuffColorFilter2) {
+                j6c.z4.setColorFilter(porterDuffColorFilter2);
+            }
         }
-        ydf.a();
-        return this.b;
+        ylb ylbVar = this.d;
+        if (ylbVar != null) {
+            ylbVar.invalidate();
+        }
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yse extends c4 {
-    public static final Parcelable.Creator<yse> CREATOR = new lee((byte) 27);
-    public final int a;
-    public final int b;
+public final class yse implements j58 {
+    public static final yse a = new yse();
 
-    public yse(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q9f.s(parcel, r);
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

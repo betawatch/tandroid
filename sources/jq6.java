@@ -1,32 +1,53 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jq6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yq6 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class jq6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public /* synthetic */ jq6(yq6 yq6Var, byte b) {
-        this.a = b;
-        this.b = yq6Var;
+    public jq6(String str, String str2) {
+        mif.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        this.b = str.length() <= 23;
+        this.c = TextUtils.isEmpty(str2) ? null : ny6.m("[", str2, "] ");
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        yq6 yq6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new qo6(yq6Var, tL_error, b2));
-                break;
-            default:
-                bm.f3(new iq6(yq6Var, tL_error, tLObject, b2));
-                break;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
         }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr), exc);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr));
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
     }
 }

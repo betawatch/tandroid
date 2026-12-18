@@ -1,35 +1,33 @@
 // default package
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class zx2 extends ContentObserver {
-    public final vc a;
-    public final /* synthetic */ by2 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zx2 implements lr7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ContactsActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zx2(by2 by2Var) {
-        super(null);
-        this.b = by2Var;
-        this.a = new vc((byte) 26);
+    public /* synthetic */ zx2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
+    @Override // lr7
+    public final void a(int i) {
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.b0 = i != 0;
+                if (i != 0) {
+                    contactsActivity.i0(false);
+                    break;
+                }
+                break;
+            default:
+                contactsActivity.p0(i);
+                break;
         }
     }
 }

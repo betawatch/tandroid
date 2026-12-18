@@ -1,23 +1,7 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class b34 extends d54 {
-    public final /* synthetic */ p54 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b34(p54 p54Var, Context context) {
-        super(p54Var, context, 0);
-        this.I = p54Var;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.y0.invalidate();
-        }
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public interface b34 {
+    void a(a6f a6fVar);
 }

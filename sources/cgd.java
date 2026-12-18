@@ -1,6 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cgd extends yed implements ggd {
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class cgd extends yqc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yqc.h(new cgd());
+    }
+
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        dgd dgdVar = (dgd) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) zqcVar.H;
+        dgdVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                dgdVar.b.q(qy5.p(vid.c(webDocument)), "28_28", null, tonconnectsession.manifest);
+            }
+            dgdVar.c.setText(tonconnectsession.manifest.name);
+            dgdVar.d.setText(cm.K0(tonconnectsession.manifest.url, false));
+        }
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new dgd(context, f6cVar);
+    }
 }

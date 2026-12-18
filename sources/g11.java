@@ -1,906 +1,419 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.ArrayDeque;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.TreeMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class g11 {
-    public static final long[] Q = {300000, 1000000, 3300000};
-    public final boolean F;
-    public HashMap I;
-    public a11 L;
-    public boolean M;
-    public int N;
-    public u01 O;
-    public final v01 a;
-    public int b;
-    public long e;
-    public boolean h;
-    public int i;
-    public long j;
-    public long k;
-    public u01 l;
-    public u01 m;
-    public u01 n;
-    public long o;
-    public boolean q;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public long w;
-    public byte c = 0;
-    public final TreeMap d = new TreeMap();
-    public long f = -1;
-    public long g = -1;
-    public long p = -1;
-    public float r = 1.0f;
-    public int x = -1;
-    public boolean y = false;
-    public final k84[] z = new k84[2];
-    public final boolean[] A = new boolean[2];
-    public final long[][] B = (long[][]) Array.newInstance((Class<?>) Long.TYPE, 3, 10);
-    public final int[] C = new int[3];
-    public final int[] D = new int[3];
-    public byte E = 2;
-    public final ArrayDeque G = new ArrayDeque();
-    public final ArrayList H = new ArrayList();
-    public final HashMap J = new HashMap();
-    public final HashMap K = new HashMap();
-    public final ArrayList P = new ArrayList();
+public final /* synthetic */ class g11 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public g11(v01 v01Var, boolean z) {
-        this.a = v01Var;
-        this.F = z;
+    public /* synthetic */ g11(int i, TLRPC.User user, TLRPC.Document document, int i2, vv0 vv0Var) {
+        this.a = (byte) 9;
+        this.c = i;
+        this.b = user;
+        this.f = document;
+        this.d = i2;
+        this.e = vv0Var;
     }
 
-    public static void d(u01 u01Var) {
-        if (u01Var != null) {
-            u01Var.cancel();
-        }
-    }
-
-    public static long m(long j) {
-        long j2 = j / 1000;
-        if (j - (1000 * j2) != 0 && (((j ^ 1000) >> 63) | 1) < 0) {
-            j2--;
-        }
-        return j2 * 1000;
-    }
-
-    public final void A(long j, long j2, boolean z) {
-        if (z && this.v == 0) {
-            double d = j2 - j;
-            k().d.b(Math.exp((-Math.pow(d / 1000.0d, 2.0d)) / 2.0d) * 1.4142135623730951d, Math.max(d, 5.0d));
-        }
-    }
-
-    public final void B() {
-        d(this.n);
-        this.n = this.a.j(new p01(this, (byte) 4), 100L);
-    }
-
-    public final void C() {
-        if (this.c == 4) {
-            return;
-        }
-        this.a.a("stop");
-        this.c = (byte) 4;
-        this.b++;
-        e(true);
-        d(this.l);
-        d(this.m);
-        d(this.n);
-        d(this.O);
-        this.O = null;
-        this.n = null;
-        this.m = null;
-        this.l = null;
-        this.G.clear();
-        this.L = null;
-        int i = 0;
-        this.M = false;
-        ArrayList arrayList = this.P;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            f((b11) obj);
-        }
-        arrayList.clear();
-    }
-
-    public final long D() {
-        if (this.G.isEmpty()) {
-            return 0L;
-        }
-        return (r0.size() * 1000) - (this.L == null ? this.N : 0);
-    }
-
-    public final void E() {
-        long j = this.k;
-        v01 v01Var = this.a;
-        long h = (j <= 0 || this.p < 0) ? -1L : ((v01Var.h() - this.k) + this.j) - this.p;
-        float f = 1.0f;
-        if (!this.F && this.c == 2 && this.q && !this.h && this.g < 0 && h >= 0 && this.f - this.p > 1000) {
-            if (h - (Math.min(this.i * 1000, 1000L) + 3000) > (this.r > 1.0f ? 100L : 500L)) {
-                if (v01Var.h() - this.k > 10000) {
-                    if (!this.s) {
-                        this.s = true;
-                        v01Var.e(new m01(this, this.b, (byte) 0));
-                    }
-                    f = this.r;
-                } else {
-                    f = 1.05f;
-                }
-            }
-        }
-        if (f != this.r) {
-            this.r = f;
-            v01Var.a("playback rate " + f + ", latency " + h + " ms, target " + (Math.min(this.i * 1000, 1000L) + 3000) + " ms");
-            v01Var.b(f);
-        }
-    }
-
-    public final int a(k84 k84Var, long j, long j2, int i, int i2, long j3) {
-        double b = k84Var.b();
-        double max = j - Math.max(j2, this.w);
-        if (max <= Math.max(b, 500.0d)) {
-            return -1;
-        }
-        double c = c();
-        double a = k84Var.a();
-        double d = b / 1000.0d;
-        double s = ((s(i) * 1.0d) / a) + d;
-        if (s <= c) {
-            return -1;
-        }
-        int i3 = i - 1;
-        double d2 = Double.POSITIVE_INFINITY;
-        int i4 = i;
-        while (true) {
-            if (i3 < i2) {
-                i3 = i4;
-                break;
-            }
-            double d3 = d;
-            d2 = ((s(i3) * 1.0d) / a) + d3;
-            if (d2 < Math.min(c, d3 + 1.0d)) {
-                break;
-            }
-            i4 = i3;
-            i3--;
-            d = d3;
-        }
-        if (i3 == i || d2 >= s || d2 > 10.0d) {
-            return -1;
-        }
-        double s2 = s(i3);
-        if (k84Var.a() * 0.7d > s2) {
-            this.z[this.y ? 1 : 0] = new k84(s2);
-            this.A[this.y ? 1 : 0] = true;
-        }
-        this.a.a("abandon " + j3 + " q" + i + " -> q" + i3 + ", loading " + ((long) max) + " ms, buffer " + String.format("%.2f", Double.valueOf(c)) + " s");
-        return i3;
-    }
-
-    public final long b() {
-        long j = this.g;
-        long m = j >= 0 ? m(j) : Math.max(this.f, 0L);
-        while (true) {
-            w01 w01Var = (w01) this.d.get(Long.valueOf(m));
-            if (w01Var == null || !w01Var.a()) {
-                break;
-            }
-            m += 1000;
-        }
-        if (this.g >= 0 || this.f >= 0) {
-            return m;
-        }
-        return 0L;
-    }
-
-    public final double c() {
-        long max;
-        if (this.g >= 0) {
-            return 0.0d;
-        }
-        long j = this.f;
-        if (j < 0) {
-            return 0.0d;
-        }
-        if (this.F) {
-            max = t();
-        } else {
-            long j2 = this.p;
-            if (j2 >= 0) {
-                j = j2;
-            }
-            max = Math.max(0L, b() - j);
-        }
-        return max / 1000.0d;
-    }
-
-    public final void e(boolean z) {
-        Iterator it = this.d.entrySet().iterator();
-        while (it.hasNext()) {
-            w01 w01Var = (w01) ((Map.Entry) it.next()).getValue();
-            u01 u01Var = w01Var.c;
-            if (u01Var != null) {
-                u01Var.cancel();
-                w01Var.c = null;
-                w01Var.e++;
-                this.v--;
-            }
-            d(w01Var.d);
-            w01Var.d = null;
-            Iterator it2 = w01Var.k.values().iterator();
-            while (it2.hasNext()) {
-                g((e11) it2.next());
-            }
-            if (z || !w01Var.a()) {
-                it.remove();
-            }
-        }
-        this.e = b();
-    }
-
-    public final void f(b11 b11Var) {
-        u01 u01Var = b11Var.e;
-        if (u01Var != null) {
-            u01Var.cancel();
-            b11Var.e = null;
-            this.v--;
-        }
-        b11Var.g++;
-        d(b11Var.f);
-        b11Var.f = null;
-    }
-
-    public final void g(e11 e11Var) {
-        u01 u01Var = e11Var.d;
-        if (u01Var != null) {
-            u01Var.cancel();
-            e11Var.d = null;
-            this.v--;
-        }
-        e11Var.f++;
-        d(e11Var.e);
-        e11Var.e = null;
-    }
-
-    public final int[] h() {
-        int[] iArr;
+    /* JADX WARN: Removed duplicated region for block: B:55:0x017f A[LOOP:1: B:36:0x0115->B:55:0x017f, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0146 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        q07 q07Var;
+        String[] strArr;
         int i;
-        int i2;
-        int intValue;
-        long j;
-        ArrayList arrayList = this.H;
-        int size = arrayList.size();
-        int[] iArr2 = new int[size];
-        int i3 = 0;
-        for (int i4 = 0; i4 < size; i4++) {
-            iArr2[i4] = ((d11) arrayList.get(i4)).b;
-        }
-        k84 k84Var = this.z[this.y ? 1 : 0];
-        if (!o(k84Var) || size == 0) {
-            return iArr2;
-        }
-        Integer[] numArr = new Integer[size];
-        for (int i5 = 0; i5 < size; i5++) {
-            numArr[i5] = Integer.valueOf(i5);
-        }
-        Arrays.sort(numArr, new s01(this, (byte) 0));
-        double a = k84Var.a();
-        double b = k84Var.b() / 1000.0d;
-        double t = ((this.g >= 0 || this.f < 0) ? 0L : t()) / 1000.0d;
-        int i6 = 0;
-        while (true) {
-            HashMap hashMap = this.J;
-            if (i6 >= 2) {
-                int[] iArr3 = iArr2;
-                int i7 = i3;
-                int[] iArr4 = new int[size];
-                long j2 = 0;
-                long j3 = 0;
-                while (i3 < size) {
-                    d11 d11Var = (d11) arrayList.get(i3);
-                    d11Var.getClass();
-                    iArr4[i3] = i7;
-                    int i8 = i7;
-                    j2 += s(i8);
-                    Integer num = (Integer) hashMap.get(d11Var.a);
-                    j3 = s(num != null ? num.intValue() : d11Var.b) + j3;
-                    i3++;
-                    i7 = i8;
-                }
-                int i9 = i7;
-                if (j2 < j3) {
-                    return iArr4;
-                }
-                for (int i10 = i9; i10 < size; i10++) {
-                    Integer num2 = (Integer) hashMap.get(((d11) arrayList.get(i10)).a);
-                    iArr3[i10] = num2 != null ? num2.intValue() : ((d11) arrayList.get(i10)).b;
-                }
-                return iArr3;
-            }
-            double d = i6 == 0 ? t : t + 1.0d;
-            int[] iArr5 = (int[]) iArr2.clone();
-            while (true) {
-                iArr = iArr2;
-                int i11 = i3;
-                i = i11;
-                i2 = i6;
-                long j4 = 100000;
-                while (i11 < iArr5.length) {
-                    long s = s(iArr5[i11]) + j4;
-                    Integer num3 = (Integer) hashMap.get(((d11) arrayList.get(i11)).a);
-                    if (num3 != null) {
-                        j = s;
-                        if (iArr5[i11] > num3.intValue()) {
-                            i = 1;
+        byte b = this.a;
+        int i2 = 3;
+        int i3 = this.c;
+        Object obj = this.e;
+        int i4 = this.d;
+        Object obj2 = this.f;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                w11 w11Var = (w11) obj3;
+                r11 r11Var = (r11) obj2;
+                n11 n11Var = (n11) obj;
+                byte b2 = n11Var.a;
+                ArrayList arrayList = w11Var.P;
+                l11 l11Var = w11Var.a;
+                if (i3 == w11Var.b) {
+                    int i5 = r11Var.g;
+                    s11 s11Var = r11Var.a;
+                    if (i5 == i4 && r11Var.e != null && arrayList.contains(r11Var)) {
+                        r11Var.e = null;
+                        w11Var.v--;
+                        if (b2 == 1) {
+                            w11Var.A(r11Var.h, l11Var.h(), r11Var.i);
+                            r11Var.f = l11Var.j(new n40(w11Var, r11Var, (byte) 26), 100L);
+                            break;
+                        } else {
+                            arrayList.remove(r11Var);
+                            if (b2 == 0) {
+                                w11Var.x(r11Var.d, n11Var.c);
+                                v11 v11Var = new v11(r11Var.b, r11Var.c, r11Var.d, n11Var.b, n11Var.c);
+                                ArrayList arrayList2 = s11Var.f;
+                                for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                                    if (((v11) arrayList2.get(i6)).a.equals(r11Var.b)) {
+                                        arrayList2.set(i6, v11Var);
+                                    }
+                                }
+                                s11 s11Var2 = new s11(s11Var.a, 0, null, 0, s11Var.e);
+                                s11Var2.f.add(v11Var);
+                                l11Var.c(s11Var2);
+                                break;
+                            }
                         }
-                    } else {
-                        j = s;
                     }
-                    i11++;
-                    j4 = j;
                 }
-                double d2 = j4;
-                if (d2 <= (i != 0 ? 0.7d : 0.95d) * a && ((d2 * 1.0d) / a) + b <= d) {
-                    return iArr5;
+                break;
+            case 1:
+                w11 w11Var2 = (w11) obj3;
+                m11 m11Var = (m11) obj2;
+                n11 n11Var2 = (n11) obj;
+                if (i3 == w11Var2.b) {
+                    int i7 = m11Var.e;
+                    long j = m11Var.a;
+                    if (i7 == i4 && w11Var2.d.get(Long.valueOf(j)) == m11Var && m11Var.c != null) {
+                        boolean z = w11Var2.F;
+                        l11 l11Var2 = w11Var2.a;
+                        long h = l11Var2.h();
+                        m11Var.c = null;
+                        w11Var2.v--;
+                        byte b3 = n11Var2.a;
+                        int i8 = n11Var2.c;
+                        if (b3 != 0) {
+                            if (b3 != 1) {
+                                if (b3 != 2) {
+                                    if (b3 == 3) {
+                                        l11Var2.a("rejoin needed at " + j);
+                                        w11Var2.e(false);
+                                        w11Var2.c = (byte) 3;
+                                        w11Var2.o = h;
+                                        l11Var2.f();
+                                        break;
+                                    }
+                                } else {
+                                    w11Var2.A(m11Var.f, h, m11Var.g);
+                                    l11Var2.a("resync at " + j);
+                                    if (z) {
+                                        w11Var2.z(n11Var2.d);
+                                        break;
+                                    } else {
+                                        w11Var2.e(false);
+                                        w11.d(w11Var2.l);
+                                        w11Var2.l = null;
+                                        w11Var2.y();
+                                        break;
+                                    }
+                                }
+                            } else {
+                                w11Var2.A(m11Var.f, h, m11Var.g);
+                                m11Var.d = l11Var2.j(new n40(w11Var2, m11Var, (byte) 25), 100L);
+                                break;
+                            }
+                        } else {
+                            m11Var.h = n11Var2.b;
+                            m11Var.i = i8;
+                            m11Var.j = n11Var2.e;
+                            if (z) {
+                                m11Var.l += i8;
+                                HashMap hashMap = n11Var2.f;
+                                if (hashMap != null) {
+                                    w11Var2.I = hashMap;
+                                    w11Var2.v(m11Var, hashMap);
+                                }
+                                w11Var2.i(m11Var, h);
+                                break;
+                            } else {
+                                hb4 k = w11Var2.k();
+                                double max = h - Math.max(m11Var.f, w11Var2.w);
+                                if (m11Var.g) {
+                                    max -= k.b();
+                                }
+                                k.c(max, i8);
+                                w11Var2.x(m11Var.b, i8);
+                                w11Var2.w = h;
+                                w11Var2.x = m11Var.b;
+                                w11Var2.j();
+                                w11Var2.w();
+                                break;
+                            }
+                        }
+                    }
                 }
-                for (int i12 = i; i12 < size; i12++) {
-                    intValue = numArr[i12].intValue();
-                    int i13 = iArr5[intValue];
-                    ((d11) arrayList.get(intValue)).getClass();
-                    if (i13 > 0) {
+                break;
+            case 2:
+                MediaController mediaController = (MediaController) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TLObject tLObject = (TLObject) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                ArrayList arrayList3 = mediaController.V0;
+                HashMap hashMap2 = mediaController.W0;
+                if (mediaController.d1 == i3 && (q07Var = mediaController.G0) != null && mediaController.y0 != null && tL_error == null) {
+                    mediaController.b1 = false;
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    q07Var.h = messages_messages.next_rate;
+                    sr7.a0(i4).q1(messages_messages.users, messages_messages.chats, true, true);
+                    ep7.s1(i4).k4(messages_messages.users, false);
+                    ep7.s1(i4).d4(messages_messages.chats, false);
+                    int size = messages_messages.messages.size();
+                    int i9 = 0;
+                    for (int i10 = 0; i10 < size; i10++) {
+                        ug7 ug7Var = new ug7(i4, messages_messages.messages.get(i10), false, true);
+                        if (!ug7Var.X4() && !hashMap2.containsKey(Integer.valueOf(ug7Var.f1()))) {
+                            arrayList3.add(0, ug7Var);
+                            hashMap2.put(Integer.valueOf(ug7Var.f1()), ug7Var);
+                            i9++;
+                        }
+                    }
+                    mediaController.s0();
+                    mediaController.b1 = false;
+                    mediaController.G0.g = arrayList3.size() == mediaController.G0.f;
+                    if (hwa.J0) {
+                        mediaController.a();
+                    }
+                    if (i9 != 0) {
+                        v18.f(mediaController.y0.K1).k(77, Integer.valueOf(i9));
                         break;
                     }
                 }
-                iArr5[intValue] = iArr5[intValue] - 1;
-                i3 = i;
-                i6 = i2;
-                iArr2 = iArr;
-            }
-            i6 = i2 + 1;
-            i3 = i;
-            iArr2 = iArr;
-        }
-    }
-
-    public final void i(w01 w01Var, long j) {
-        boolean a = w01Var.a();
-        LinkedHashMap linkedHashMap = w01Var.k;
-        if (a) {
-            if (linkedHashMap.isEmpty() && w01Var.j == 0) {
-                this.w = j;
-                j();
-                w();
-                return;
-            }
-            k84 k = k();
-            long j2 = w01Var.f;
-            boolean z = w01Var.g;
-            for (e11 e11Var : linkedHashMap.values()) {
-                long j3 = e11Var.g;
-                if (j3 < j2) {
-                    z = e11Var.h;
-                    j2 = j3;
-                }
-            }
-            double max = j - Math.max(j2, this.w);
-            if (z) {
-                max -= k.b();
-            }
-            k.c(max, w01Var.l);
-            this.w = j;
-            j();
-            w();
-        }
-    }
-
-    public final void j() {
-        boolean z = this.F;
-        v01 v01Var = this.a;
-        if (!z) {
-            if (this.g >= 0) {
-                long b = b();
-                long j = this.g;
-                if (b - j >= 2000) {
-                    this.g = -1L;
-                    this.h = false;
-                    v01Var.a("player starts at " + j);
-                    this.u = true;
-                    v01Var.d(j);
-                    this.f = m(j);
-                    n();
-                    return;
-                }
-                return;
-            }
-            long j2 = this.f;
-            if (j2 >= 0) {
-                if (this.h) {
-                    long j3 = this.p;
-                    if (j3 >= 0) {
-                        j2 = j3;
-                    }
-                    if (b() - j2 < 2000) {
-                        return;
-                    }
-                    v01Var.a("resume buffer loaded ahead of " + j2);
-                    this.h = false;
-                    this.u = true;
-                }
-                n();
-                return;
-            }
-            return;
-        }
-        long j4 = this.g;
-        TreeMap treeMap = this.d;
-        if (j4 >= 0) {
-            long m = m(j4);
-            w01 w01Var = (w01) treeMap.get(Long.valueOf(m));
-            if (w01Var == null || !w01Var.a()) {
-                return;
-            }
-            this.N = (int) (this.g - m);
-            this.f = m;
-            this.g = -1L;
-        }
-        if (this.f >= 0) {
-            while (true) {
-                w01 w01Var2 = (w01) treeMap.get(Long.valueOf(this.f));
-                if (w01Var2 == null) {
+                break;
+            case 3:
+                yv9 yv9Var = (yv9) obj2;
+                k4c k4cVar = (k4c) obj;
+                lv9 lv9Var = ((iv9) obj3).a;
+                if (yv9Var.length() >= i3 && yv9Var.getSelectionStart() != yv9Var.getSelectionEnd() && k4cVar.i0(lv9Var, 0, i4, i3)) {
+                    lv9Var.n = true;
+                    yv9Var.setSelection(i3);
+                    lv9Var.n = false;
                     break;
                 }
-                LinkedHashMap linkedHashMap = w01Var2.k;
-                if (!w01Var2.a()) {
+                break;
+            case 4:
+                yv9 yv9Var2 = (yv9) obj2;
+                k4c k4cVar2 = (k4c) obj;
+                l1a l1aVar = (l1a) ((it8) obj3).b;
+                if (yv9Var2.length() >= i3 && yv9Var2.getSelectionStart() != yv9Var2.getSelectionEnd()) {
+                    if (k4cVar2.w()) {
+                        l1aVar.x = true;
+                        yv9Var2.setSelection(i3);
+                        l1aVar.x = false;
+                        break;
+                    } else if (k4cVar2.i0(l1aVar, 0, i4, i3)) {
+                        l1aVar.x = true;
+                        yv9Var2.setSelection(i3);
+                        l1aVar.x = false;
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                yv9 yv9Var3 = (yv9) obj2;
+                k4c k4cVar3 = (k4c) obj;
+                t1a t1aVar = (t1a) ((kf8) obj3).b;
+                if (yv9Var3.length() >= i3 && yv9Var3.getSelectionStart() != yv9Var3.getSelectionEnd() && k4cVar3.i0(t1aVar, 0, i4, i3)) {
+                    t1aVar.K = true;
+                    yv9Var3.setSelection(i3);
+                    t1aVar.K = false;
                     break;
                 }
-                treeMap.remove(Long.valueOf(this.f));
-                this.f += 1000;
-                c11 c11Var = new c11(w01Var2.a, 0, w01Var2.h, w01Var2.i, linkedHashMap.isEmpty() ? w01Var2.j : 1000);
-                for (e11 e11Var : linkedHashMap.values()) {
-                    String str = e11Var.a;
-                    c11Var.f.add(new f11(str, e11Var.b, e11Var.c, e11Var.i, e11Var.j));
-                    Integer num = (Integer) this.K.put(str, Integer.valueOf(e11Var.c));
-                    if (num == null || num.intValue() != e11Var.c) {
-                        v01Var.a("video " + str + " quality " + num + " -> " + e11Var.c + " at " + w01Var2.a);
+                break;
+            case 6:
+                yv9 yv9Var4 = (yv9) obj2;
+                k4c k4cVar4 = (k4c) obj;
+                g2a g2aVar = ((b2a) obj3).a;
+                if (yv9Var4.length() >= i3 && yv9Var4.getSelectionStart() != yv9Var4.getSelectionEnd()) {
+                    if (k4cVar4.w()) {
+                        g2aVar.J = true;
+                        yv9Var4.setSelection(i3);
+                        g2aVar.J = false;
+                        break;
+                    } else if (k4cVar4.i0(g2aVar, 0, i4, i3)) {
+                        g2aVar.J = true;
+                        yv9Var4.setSelection(i3);
+                        g2aVar.J = false;
+                        break;
                     }
                 }
-                v01Var.c(c11Var);
-                this.G.addLast(c11Var);
-            }
-            u();
-        }
-    }
-
-    public final k84 k() {
-        boolean z = this.y;
-        k84[] k84VarArr = this.z;
-        k84 k84Var = k84VarArr[z ? 1 : 0];
-        if (k84Var != null) {
-            return k84Var;
-        }
-        k84 k84Var2 = new k84(500000.0d);
-        k84VarArr[z ? 1 : 0] = k84Var2;
-        return k84Var2;
-    }
-
-    public final d11 l(String str) {
-        ArrayList arrayList = this.H;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            d11 d11Var = (d11) obj;
-            if (d11Var.a.equals(str)) {
-                return d11Var;
-            }
-        }
-        return null;
-    }
-
-    public final void n() {
-        while (true) {
-            Long valueOf = Long.valueOf(this.f);
-            TreeMap treeMap = this.d;
-            w01 w01Var = (w01) treeMap.get(valueOf);
-            if (w01Var == null || w01Var.h == null) {
-                return;
-            }
-            treeMap.remove(Long.valueOf(this.f));
-            this.f += 1000;
-            this.a.c(new c11(w01Var.a, w01Var.b, w01Var.h, w01Var.i, w01Var.j));
-        }
-    }
-
-    public final boolean o(k84 k84Var) {
-        if (k84Var != null) {
-            return k84Var.c.c >= 0.001d || this.A[this.y ? 1 : 0];
-        }
-        return false;
-    }
-
-    public final void p(w01 w01Var) {
-        w01Var.d = null;
-        v01 v01Var = this.a;
-        w01Var.f = v01Var.h();
-        int i = this.v;
-        w01Var.g = i == 0;
-        this.v = i + 1;
-        int i2 = this.b;
-        int i3 = w01Var.e + 1;
-        w01Var.e = i3;
-        long j = w01Var.a;
-        z01 z01Var = this.F ? new z01(j, 0, 0) : new z01(j, 1, w01Var.b);
-        w01Var.c = new ao0((byte) 12);
-        qh i4 = v01Var.i(z01Var, new n01(this, i2, w01Var, i3, (byte) 0));
-        if (w01Var.e != i3 || w01Var.c == null) {
-            return;
-        }
-        w01Var.c = i4;
-    }
-
-    public final void q(b11 b11Var) {
-        b11Var.f = null;
-        v01 v01Var = this.a;
-        b11Var.h = v01Var.h();
-        int i = this.v;
-        b11Var.i = i == 0;
-        this.v = i + 1;
-        int i2 = this.b;
-        int i3 = b11Var.g + 1;
-        b11Var.g = i3;
-        b11Var.e = new ao0((byte) 12);
-        qh i4 = v01Var.i(new z01(b11Var.a.a, b11Var.c, b11Var.d), new n01(this, i2, b11Var, i3, (byte) 1));
-        if (b11Var.g != i3 || b11Var.e == null) {
-            return;
-        }
-        b11Var.e = i4;
-    }
-
-    public final void r(final w01 w01Var, final e11 e11Var) {
-        e11Var.e = null;
-        v01 v01Var = this.a;
-        e11Var.g = v01Var.h();
-        int i = this.v;
-        e11Var.h = i == 0;
-        this.v = i + 1;
-        final int i2 = this.b;
-        final int i3 = e11Var.f + 1;
-        e11Var.f = i3;
-        e11Var.d = new ao0((byte) 12);
-        qh i4 = v01Var.i(new z01(w01Var.a, e11Var.b, e11Var.c), new y01() { // from class: t01
-            @Override // y01
-            public final void b(x01 x01Var) {
-                g11 g11Var = g11.this;
-                g11Var.a.j(new r01(g11Var, i2, e11Var, i3, w01Var, x01Var), 0L);
-            }
-        });
-        if (e11Var.f != i3 || e11Var.d == null) {
-            return;
-        }
-        e11Var.d = i4;
-    }
-
-    public final long s(int i) {
-        int i2 = this.C[i];
-        if (i2 == 0) {
-            return Q[i];
-        }
-        long j = 0;
-        for (int i3 = 0; i3 < i2; i3++) {
-            j += this.B[i][i3];
-        }
-        return j / i2;
-    }
-
-    public final long t() {
-        long D = D();
-        a11 a11Var = this.L;
-        if (a11Var == null || !this.M) {
-            return D;
-        }
-        return Math.max(0L, (Math.max(1000 - a11Var.c, 0L) + a11Var.b) - this.a.h()) + D;
-    }
-
-    public final void u() {
-        long j;
-        if (this.c != 4) {
-            d(this.O);
-            this.O = null;
-            v01 v01Var = this.a;
-            long h = v01Var.h();
-            boolean z = this.M;
-            ArrayDeque arrayDeque = this.G;
-            if (z) {
-                j = h;
-            } else {
-                long j2 = this.L == null ? 1000L : 2000L;
-                if (arrayDeque.isEmpty() || D() < j2) {
-                    return;
-                }
-                int i = this.L == null ? this.N : 0;
-                c11 c11Var = (c11) arrayDeque.pollFirst();
-                this.L = new a11(c11Var, h, i);
-                v01Var.g(c11Var.a, i, h);
-                j = h;
-                this.M = true;
-                if (!this.t) {
-                    this.t = true;
-                    B();
-                }
-            }
-            long j3 = this.L.b;
-            if (j3 > j) {
-                this.O = v01Var.j(new p01(this, (byte) 1), j3 - j);
-                return;
-            }
-            long max = Math.max(1000 - r1.c, 0L) + j3;
-            if (!arrayDeque.isEmpty()) {
-                long min = Math.min(this.L.b + Math.max(r1.d - r1.c, 0), max);
-                if (min < max && (arrayDeque.size() - 1) * 1000 < 1000) {
-                    min = max;
-                }
-                long max2 = Math.max(min, j);
-                if (max2 <= max) {
-                    c11 c11Var2 = (c11) arrayDeque.pollFirst();
-                    this.L = new a11(c11Var2, max2, 0);
-                    v01Var.g(c11Var2.a, 0, max2);
-                    this.O = v01Var.j(new p01(this, (byte) 2), max2 - j);
-                    return;
-                }
-            }
-            if (j < max) {
-                this.O = v01Var.j(new p01(this, (byte) 3), max - j);
-                return;
-            }
-            this.M = false;
-            this.i++;
-            v01Var.a("stall after " + this.L.a + ", buffered to " + this.f);
-            u();
-        }
-    }
-
-    public final void v(w01 w01Var, HashMap hashMap) {
-        if (hashMap != null) {
-            ArrayList arrayList = this.H;
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            int[] h = h();
-            for (int i = 0; i < arrayList.size(); i++) {
-                String str = ((d11) arrayList.get(i)).a;
-                Integer num = (Integer) hashMap.get(str);
-                LinkedHashMap linkedHashMap = w01Var.k;
-                e11 e11Var = (e11) linkedHashMap.get(str);
-                if (num == null) {
-                    if (e11Var != null) {
-                        g(e11Var);
-                        linkedHashMap.remove(str);
+                break;
+            case 7:
+                yv9 yv9Var5 = (yv9) obj2;
+                k4c k4cVar5 = (k4c) obj;
+                g2a g2aVar2 = ((c2a) obj3).a;
+                if (yv9Var5.length() >= i3 && yv9Var5.getSelectionStart() != yv9Var5.getSelectionEnd()) {
+                    if (k4cVar5.w()) {
+                        g2aVar2.n = true;
+                        yv9Var5.setSelection(i3);
+                        g2aVar2.n = false;
+                        break;
+                    } else if (k4cVar5.i0(g2aVar2, 1, i4, i3)) {
+                        g2aVar2.n = true;
+                        yv9Var5.setSelection(i3);
+                        g2aVar2.n = false;
+                        break;
                     }
-                } else if (e11Var == null) {
-                    e11 e11Var2 = new e11(str, num.intValue(), h[i]);
-                    linkedHashMap.put(str, e11Var2);
-                    r(w01Var, e11Var2);
-                } else if (e11Var.b != num.intValue()) {
-                    g(e11Var);
-                    e11Var.b = num.intValue();
-                    e11Var.i = null;
-                    r(w01Var, e11Var);
                 }
-            }
-        }
-    }
-
-    public final void w() {
-        v01 v01Var;
-        long j;
-        long j2;
-        long j3;
-        int i;
-        int i2;
-        int i3 = 2;
-        if (this.c != 2) {
-            return;
-        }
-        d(this.l);
-        this.l = null;
-        while (true) {
-            TreeMap treeMap = this.d;
-            Iterator it = treeMap.values().iterator();
-            int i4 = 0;
-            while (it.hasNext()) {
-                if (!((w01) it.next()).a()) {
-                    i4++;
-                }
-            }
-            if (i4 >= i3) {
-                return;
-            }
-            v01 v01Var2 = this.a;
-            boolean z = this.F;
-            if (!z || this.g >= 0 || this.f < 0) {
-                long j4 = this.e;
-                if (z) {
-                    j2 = this.g;
-                    if (j2 >= 0) {
-                        v01Var = v01Var2;
-                        j = 1000;
-                    } else {
-                        long h = v01Var2.h();
-                        a11 a11Var = this.L;
-                        if (a11Var == null || !this.M) {
-                            v01Var = v01Var2;
-                            j = 1000;
-                        } else {
-                            j = 1000;
-                            long j5 = a11Var.b;
-                            if (j5 <= h) {
-                                long j6 = a11Var.a;
-                                v01Var = v01Var2;
-                                long j7 = a11Var.c;
-                                j2 = Math.min(h - j5, 1000 - j7) + j6 + j7;
-                            } else {
-                                v01Var = v01Var2;
-                            }
-                        }
-                        ArrayDeque arrayDeque = this.G;
-                        j2 = !arrayDeque.isEmpty() ? ((c11) arrayDeque.peekFirst()).a : Math.max(this.f, 0L);
-                    }
+                break;
+            case 8:
+                bca bcaVar = (bca) obj3;
+                ArrayList arrayList4 = (ArrayList) obj;
+                bcaVar.getClass();
+                String lowerCase = ((String) obj2).trim().toLowerCase();
+                int length = lowerCase.length();
+                int i11 = this.c;
+                if (length == 0) {
+                    cm.f3(new tj7((Object) bcaVar, i11, (Object) new ArrayList(), (Object) new ArrayList(), (Object) bcaVar.L, (byte) 25));
+                    break;
                 } else {
-                    v01Var = v01Var2;
-                    j = 1000;
-                    j2 = this.g;
-                    if (j2 < 0) {
-                        j2 = this.p;
-                        if (j2 < 0) {
-                            j2 = Math.max(this.f, 0L);
-                        }
+                    String S0 = on6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
                     }
-                }
-                j3 = j4 - j2;
-            } else {
-                j3 = (this.e - this.f) + t();
-                v01Var = v01Var2;
-                j = 1000;
-            }
-            if (j3 >= 30000) {
-                return;
-            }
-            long h2 = (v01Var.h() - this.k) + this.j;
-            long j8 = this.e;
-            long j9 = j8 + j;
-            if (j9 > h2) {
-                this.l = v01Var.j(new p01(this, (byte) 5), j9 - h2);
-                return;
-            }
-            v01 v01Var3 = v01Var;
-            w01 w01Var = new w01(j8);
-            treeMap.put(Long.valueOf(w01Var.a), w01Var);
-            this.e += j;
-            if (z) {
-                i2 = 0;
-            } else {
-                k84 k84Var = this.z[this.y ? 1 : 0];
-                if (o(k84Var)) {
-                    double a = k84Var.a();
-                    double b = k84Var.b() / 1000.0d;
-                    double c = c();
-                    int i5 = 0;
-                    while (true) {
-                        i = 1;
-                        if (i5 < 2) {
-                            double d = 1.0d;
-                            double d2 = i5 == 0 ? c : c + 1.0d;
-                            int i6 = this.E;
-                            while (i6 >= 1) {
-                                double d3 = d;
-                                long s = s(i6);
-                                int i7 = this.x;
-                                double d4 = s;
-                                if (d4 <= ((i7 < 0 || i6 <= i7) ? 0.95d : 0.7d) * a && ((d4 * d3) / a) + b <= d2) {
-                                    i = i6;
-                                    break;
+                    int i12 = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr2 = new String[i12];
+                    strArr2[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr2[1] = S0;
+                    }
+                    ArrayList arrayList5 = new ArrayList();
+                    ArrayList arrayList6 = new ArrayList();
+                    ArrayList arrayList7 = new ArrayList();
+                    int i13 = 0;
+                    while (i13 < arrayList4.size()) {
+                        int i14 = i13;
+                        TLRPC.User X1 = ep7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList4.get(i13)).user_id));
+                        if (bcaVar.w || !X1.self) {
+                            String[] strArr3 = new String[i2];
+                            strArr3[0] = gz2.m(0, X1.first_name, X1.last_name).toLowerCase();
+                            strArr = strArr2;
+                            String S02 = on6.D0().S0(strArr3[0], true, false);
+                            strArr3[1] = S02;
+                            if (strArr3[0].equals(S02)) {
+                                strArr3[1] = null;
+                            }
+                            if (muc.B(X1)) {
+                                strArr3[2] = on6.M0(2131745870, null).toLowerCase();
+                            } else if (X1.self) {
+                                strArr3[2] = on6.M0(2131745505, null).toLowerCase();
+                            }
+                            boolean z2 = false;
+                            int i15 = 0;
+                            while (true) {
+                                if (i15 < i12) {
+                                    String str = strArr[i15];
+                                    i = i12;
+                                    for (int i16 = 0; i16 < 3; i16++) {
+                                        String str2 = strArr3[i16];
+                                        if (str2 != null && (str2.startsWith(str) || le9.t(" ", str, str2))) {
+                                            z2 = true;
+                                            String p = muc.p(X1);
+                                            if (!z2 && p != null && p.startsWith(str)) {
+                                                z2 = 2;
+                                            }
+                                            if (z2) {
+                                                i15++;
+                                                i12 = i;
+                                            } else {
+                                                if (z2) {
+                                                    arrayList6.add(cm.s0(X1.first_name, X1.last_name, str));
+                                                } else {
+                                                    arrayList6.add(cm.s0("@" + muc.p(X1), null, "@" + str));
+                                                }
+                                                arrayList5.add(X1);
+                                            }
+                                        }
+                                    }
+                                    String p2 = muc.p(X1);
+                                    if (!z2) {
+                                        z2 = 2;
+                                    }
+                                    if (z2) {
+                                    }
                                 } else {
-                                    i6--;
-                                    d = d3;
+                                    i = i12;
                                 }
                             }
-                            i5++;
                         } else {
-                            int i8 = this.x;
-                            int i9 = this.E;
-                            if (i8 >= 0) {
-                                i9 = Math.min(i8, i9);
-                            }
-                            if (s(1) >= s(i9)) {
-                                i = i9;
-                            }
+                            i = i12;
+                            strArr = strArr2;
+                        }
+                        i13 = i14 + 1;
+                        strArr2 = strArr;
+                        i12 = i;
+                        i2 = 3;
+                    }
+                    if (bcaVar.K == null) {
+                        bcaVar.K = new ArrayList();
+                        ArrayList arrayList8 = gz2.r(i4).e0;
+                        int size2 = arrayList8.size();
+                        int i17 = 0;
+                        while (i17 < size2) {
+                            Object obj4 = arrayList8.get(i17);
+                            i17++;
+                            dz2 dz2Var = (dz2) obj4;
+                            aca acaVar = new aca();
+                            acaVar.b = dz2Var;
+                            acaVar.a = (dz2Var.i + " " + dz2Var.j).toLowerCase();
+                            (dz2Var.j + " " + dz2Var.i).toLowerCase();
+                            bcaVar.K.add(acaVar);
                         }
                     }
-                } else {
-                    i = this.E;
+                    for (int i18 = 0; i18 < bcaVar.K.size(); i18++) {
+                        aca acaVar2 = (aca) bcaVar.K.get(i18);
+                        if ((S0 != null && (acaVar2.a.toLowerCase().contains(S0) || acaVar2.a.toLowerCase().contains(S0))) || acaVar2.a.toLowerCase().contains(lowerCase) || acaVar2.a.toLowerCase().contains(lowerCase)) {
+                            arrayList7.add(acaVar2.b);
+                        }
+                    }
+                    cm.f3(new tj7((Object) bcaVar, i11, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (byte) 25));
+                    break;
                 }
-                i2 = i;
-            }
-            w01Var.b = i2;
-            v01Var3.h();
-            p(w01Var);
-            if (z) {
-                v(w01Var, this.I);
-            }
-            i3 = 2;
+                break;
+            default:
+                TLRPC.Document document = (TLRPC.Document) obj2;
+                wta.g(i3, (TLRPC.User) obj3, document, i4, new ota((vv0) obj, document, (byte) 0));
+                break;
         }
     }
 
-    public final void x(int i, int i2) {
-        long[] jArr = this.B[i];
-        int[] iArr = this.D;
-        int i3 = iArr[i];
-        jArr[i3] = ((i2 << 3) * 1000) / 1000;
-        iArr[i] = (i3 + 1) % 10;
-        int[] iArr2 = this.C;
-        iArr2[i] = Math.min(iArr2[i] + 1, 10);
+    public /* synthetic */ g11(w11 w11Var, int i, Object obj, int i2, n11 n11Var, byte b) {
+        this.a = b;
+        this.b = w11Var;
+        this.c = i;
+        this.f = obj;
+        this.d = i2;
+        this.e = n11Var;
     }
 
-    public final void y() {
-        this.c = (byte) 1;
-        this.a.e(new m01(this, this.b, (byte) 1));
+    public /* synthetic */ g11(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.f = obj2;
+        this.c = i;
+        this.e = obj3;
+        this.d = i2;
     }
 
-    public final void z(long j) {
-        e(false);
-        d(this.l);
-        this.l = null;
-        if (j <= 0) {
-            y();
-            return;
-        }
-        this.j = j;
-        v01 v01Var = this.a;
-        this.k = v01Var.h();
-        long min = Math.min(Math.max(j - 30000, j - (Math.min(this.i * 1000, 1000L) + 3000)), j - 1000);
-        if (this.f < 0) {
-            this.g = min;
-            this.e = m(min);
-        } else {
-            long m = m(min);
-            long b = b();
-            if (m > b) {
-                e(true);
-                ArrayList arrayList = this.P;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    f((b11) obj);
-                }
-                arrayList.clear();
-                this.h = false;
-                this.f = m;
-                this.e = m;
-            } else {
-                this.e = b;
-            }
-        }
-        StringBuilder o = ft8.o(j, "listener resync at server time ", ", fetching from ");
-        o.append(this.e);
-        v01Var.a(o.toString());
-        w();
+    public /* synthetic */ g11(MediaController mediaController, int i, TLRPC.TL_error tL_error, TLObject tLObject, int i2) {
+        this.a = (byte) 2;
+        this.b = mediaController;
+        this.c = i;
+        this.f = tL_error;
+        this.e = tLObject;
+        this.d = i2;
     }
 }

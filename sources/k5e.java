@@ -1,62 +1,20 @@
 // default package
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class k5e {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public abstract class k5e {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
-
-    public static ArrayList a(cnc cncVar) {
-        boolean z;
-        if (cncVar == null || b) {
-            z = false;
-        } else {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(cncVar);
-            z = true;
-        }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
+    public k5e(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    public static void b() {
-        if (a || b) {
-            return;
-        }
-        a = true;
-        c = new ArrayList();
-        d = new LongSparseArray();
-        Utilities.e.b(new vc((byte) 12));
-    }
-
-    public static void c(w11 w11Var) {
-        if (w11Var == null || w11Var.d == null) {
-            return;
-        }
-        b();
-        w11 w11Var2 = (w11) d.get(w11Var.a);
-        if (w11Var2 != null) {
-            w11Var2.d = w11Var.d;
-        } else {
-            c.add(w11Var);
-            d.put(w11Var.a, w11Var);
-        }
-        byte b2 = 11;
-        bm.r(new vc(b2));
-        bm.g3(new vc(b2), 1000L);
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(ny6.o(String.valueOf(obj), "=", String.valueOf(this.c), cyb.j("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

@@ -1,29 +1,30 @@
 // default package
 
-import android.content.DialogInterface;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class an1 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
+public final class an1 {
+    public final byte a;
+    public int b;
+    public float c;
+    public float d;
+    public ValueAnimator e;
+    public float f = 0.0f;
+    public final /* synthetic */ cn1 g;
 
-    public /* synthetic */ an1(gw1 gw1Var, byte b) {
-        this.a = b;
-        this.b = gw1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public an1(cn1 cn1Var, int i) {
+        this.g = cn1Var;
+        this.a = i;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        gw1 gw1Var = this.b;
-        switch (b) {
-            case 0:
-                gw1Var.oc(false);
-                break;
-            default:
-                gw1Var.oc(false);
-                break;
-        }
+    public final void a() {
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.e = ofFloat;
+        ofFloat.setDuration(600L);
+        this.e.setInterpolator(ih0.G1);
+        this.e.addUpdateListener(new f0(this, (byte) 27));
+        this.e.start();
     }
 }

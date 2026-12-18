@@ -1,90 +1,199 @@
 // default package
 
 import android.content.Context;
-import android.text.InputFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.NumberTextView;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class yeb {
-    public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, cyb cybVar) {
-        int i = ilc.t0;
-        Context context = eVar.getContext();
-        b04 b04Var = new b04(cybVar, context, true, false);
-        b04Var.u1 = new wf(i, context, tL_messages_stickerSet);
-        if (eVar.visibleDialog != null) {
-            b04Var.show();
-        } else {
-            eVar.showDialog(b04Var);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class yeb {
+    public final teb a;
+    public final ug7 b;
+    public final zw1 c;
+    public final w41 d;
+    public final q41 e;
+    public final zeb f;
+    public final boolean g;
+    public long h;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public ddb o;
+    public final web p;
+    public final /* synthetic */ afb q;
+    public boolean i = false;
+    public boolean j = false;
+    public Long n = null;
+
+    public yeb(afb afbVar, teb tebVar, ug7 ug7Var, zw1 zw1Var, boolean z) {
+        this.q = afbVar;
+        boolean z2 = false;
+        z2 = false;
+        web webVar = new web(this, z2 ? (byte) 1 : (byte) 0);
+        this.p = webVar;
+        this.a = tebVar;
+        this.b = ug7Var;
+        this.c = zw1Var;
+        Context q = afb.q(zw1Var);
+        q41 q41Var = new q41(q, zw1Var.Ka);
+        this.e = q41Var;
+        q41Var.a.f(R.raw.stars_topup, 32, 32, null);
+        q41Var.b.setText(d());
+        u41 u41Var = new u41(zw1Var.Ka, q, true, false);
+        u41Var.e(on6.M0(2131744547, null));
+        u41Var.b = new web(this, (byte) 1);
+        zeb zebVar = new zeb(q, zw1Var.Ka);
+        this.f = zebVar;
+        zebVar.b = 5000L;
+        int i = j6c.pj;
+        xw1 xw1Var = zw1Var.Ka;
+        ffa ffaVar = new ffa((byte) 20);
+        ffa ffaVar2 = new ffa((byte) 21);
+        int P = m7c.P(i, -1, 0, 0.0f, xw1Var);
+        ffaVar2.d(P, zebVar);
+        g7c w = m7c.w(101, zebVar);
+        w.c(i, -1, 0, 0.0f, xw1Var);
+        w.n = ffaVar;
+        w.o = ffaVar2;
+        w.m = false;
+        w.g = P;
+        u41Var.addView(zebVar, zdf.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        u41Var.e.setPadding(cm.M(12.0f), cm.M(8.0f), cm.M(30.0f), cm.M(8.0f));
+        q41Var.setButton(u41Var);
+        w41 b = d51.b0(zw1Var).b(q41Var, -1);
+        this.d = b;
+        b.s = false;
+        if (z) {
+            b.k(true);
+            this.m = true;
         }
-    }
-
-    public static void b(TLRPC.StickerSet stickerSet, cyb cybVar, Context context, Runnable runnable) {
-        if (stickerSet != null) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
-            String M0 = ki6.M0(2131744419, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = ki6.M0(2131744420, null);
-            alertDialog$Builder.j(ki6.M0(2131751557, null), new a1a(runnable, stickerSet, (byte) 8));
-            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-            deVar.show();
-            TextView textView = (TextView) deVar.d(-1);
-            if (textView != null) {
-                izb.X(textView, gyb.k7, cybVar);
+        b.w = webVar;
+        this.h = 0L;
+        System.currentTimeMillis();
+        if (ug7Var.k.reactions != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= ug7Var.k.reactions.results.size()) {
+                    break;
+                }
+                if (ug7Var.k.reactions.results.get(i2).reaction instanceof TLRPC.TL_reactionPaid) {
+                    z2 = ug7Var.k.reactions.results.get(i2).chosen;
+                    break;
+                }
+                i2++;
             }
         }
+        this.g = z2;
     }
 
-    public static void c(TLRPC.StickerSet stickerSet, cyb cybVar, Context context, vmc vmcVar) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
-        boolean z = stickerSet != null;
-        String M0 = ki6.M0(z ? 2131751181 : 2131747973, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = ki6.M0(2131744424, null);
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setPadding(bm.M(24.0f), 0, bm.M(20.0f), 0);
-        web webVar = new web(context);
-        int i = gyb.d5;
-        izb.X(webVar, i, cybVar);
-        webVar.setInputType(16385);
-        webVar.setTextSize(1, 16.0f);
-        izb.X(webVar, i, cybVar);
-        izb.l(webVar, 36, gyb.gg, cybVar);
-        izb.l(webVar, 35, gyb.F6, cybVar);
-        webVar.setSingleLine(true);
-        webVar.setFocusable(true);
-        webVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(50), new l52(webVar, (byte) 2)});
-        izb.F(webVar, gyb.e6, gyb.f6, gyb.j7, cybVar);
-        webVar.setImeOptions(6);
-        webVar.setBackground(null);
-        webVar.requestFocus();
-        webVar.setPadding(bm.M(ki6.a0 ? 28.0f : 0.0f), 0, bm.M(ki6.a0 ? 0.0f : 28.0f), 0);
-        frameLayout.addView(webVar);
-        NumberTextView numberTextView = new NumberTextView(context);
-        numberTextView.setCenterAlign(true);
-        numberTextView.setTextSize(15);
-        numberTextView.a(50, false);
-        numberTextView.setTextColor(gyb.v0(null, gyb.v6, false));
-        numberTextView.setImportantForAccessibility(2);
-        frameLayout.addView(numberTextView, l3f.d(26, 20.0f, (ki6.a0 ? 3 : 5) | 16, 0.0f, 2.0f, 4.0f, 0.0f));
-        webVar.addTextChangedListener(new xeb(numberTextView, webVar));
-        if (z) {
-            webVar.setText(stickerSet.title);
-            webVar.setSelection(stickerSet.title.length());
+    public final void a() {
+        afb afbVar = this.q;
+        int i = afbVar.a;
+        cm.r(this.p);
+        this.j = true;
+        this.d.b();
+        ddb ddbVar = this.o;
+        if (ddbVar != null) {
+            ddbVar.c();
         }
-        alertDialog$Builder.n(frameLayout);
-        deVar.H = (byte) 4;
-        alertDialog$Builder.j(ki6.M0(z ? 2131751313 : 2131751712, null), new ug(webVar, vmcVar, context, z));
-        alertDialog$Builder.g(ki6.M0(2131752564, null), new ppa(webVar, (byte) 17));
-        de o = alertDialog$Builder.o();
-        o.k0 = false;
-        webVar.setOnEditorActionListener(new tz9(o, (byte) 1));
+        int i2 = (int) (-this.h);
+        boolean z = this.g;
+        long c = c();
+        ug7 ug7Var = this.b;
+        ug7Var.f(i2, c, z);
+        afbVar.g -= this.h;
+        v18.f(i).k(v18.B3, new Object[0]);
+        v18.f(i).k(v18.q1, Long.valueOf(ug7.B0(ug7Var.k)), Integer.valueOf(ug7Var.f1()), ug7Var.k.reactions);
+        if (afbVar.B == this) {
+            afbVar.B = null;
+        }
+    }
+
+    public final void b() {
+        ug7 ug7Var;
+        String str;
+        int i = v18.B3;
+        cm.r(this.p);
+        byte b = 0;
+        if (!this.l) {
+            this.j = true;
+            this.b.f((int) (-this.h), c(), this.g);
+            afb afbVar = this.q;
+            afbVar.g -= this.h;
+            v18.f(afbVar.a).k(i, new Object[0]);
+        } else if (!this.i && !this.j) {
+            afb v = afb.v(this.q.a, false);
+            ep7 s1 = ep7.s1(this.q.a);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(this.q.a);
+            long j = this.h;
+            if (!v.e || v.n(null, false, false).amount >= j) {
+                this.i = true;
+                TLRPC.TL_messages_sendPaidReaction tL_messages_sendPaidReaction = new TLRPC.TL_messages_sendPaidReaction();
+                tL_messages_sendPaidReaction.peer = s1.j1(this.a.a);
+                tL_messages_sendPaidReaction.msg_id = this.a.b;
+                tL_messages_sendPaidReaction.random_id = (Utilities.b.nextLong() & 4294967295L) | (connectionsManager.getCurrentTime() << 32);
+                tL_messages_sendPaidReaction.count = (int) this.h;
+                tL_messages_sendPaidReaction.flags |= 1;
+                long c = c();
+                if (c == 0 || c == ztc.h(this.q.a).e()) {
+                    tL_messages_sendPaidReaction.privacy = new TL_stars.paidReactionPrivacyDefault();
+                } else if (c == 2666000) {
+                    tL_messages_sendPaidReaction.privacy = new TL_stars.paidReactionPrivacyAnonymous();
+                } else {
+                    TL_stars.paidReactionPrivacyPeer paidreactionprivacypeer = new TL_stars.paidReactionPrivacyPeer();
+                    tL_messages_sendPaidReaction.privacy = paidreactionprivacypeer;
+                    paidreactionprivacypeer.peer = s1.j1(c);
+                }
+                this.q.L();
+                connectionsManager.sendRequest(tL_messages_sendPaidReaction, new vk7(this, s1, j));
+            } else {
+                this.j = true;
+                this.b.f((int) (-this.h), c(), this.g);
+                afb afbVar2 = this.q;
+                afbVar2.g = 0L;
+                v18.f(afbVar2.a).k(i, new Object[0]);
+                v18.f(this.q.a).k(v18.q1, Long.valueOf(ug7.B0(this.b.k)), Integer.valueOf(this.b.f1()), this.b.k.reactions);
+                long j2 = this.a.a;
+                zw1 zw1Var = this.c;
+                if (j2 >= 0) {
+                    str = muc.l(zw1Var.getMessagesController().X1(Long.valueOf(this.a.a)));
+                } else {
+                    TLRPC.Chat M0 = zw1Var.getMessagesController().M0(Long.valueOf(-this.a.a));
+                    str = M0 == null ? "" : M0.title;
+                }
+                String str2 = str;
+                Context parentActivity = this.c.getParentActivity();
+                if (parentActivity == null) {
+                    parentActivity = LaunchActivity.L1;
+                }
+                if (parentActivity == null) {
+                    parentActivity = a.b;
+                }
+                new ugb(parentActivity, this.c.getResourceProvider(), j, 5, str2, new xeb(this, j, b), 0L).show();
+            }
+        }
+        this.d.b();
+        ddb ddbVar = this.o;
+        if (ddbVar != null && (ug7Var = this.b) != null && ug7Var.f1() == ddbVar.c) {
+            this.o.c();
+        }
+        afb afbVar3 = this.q;
+        if (afbVar3.B == this) {
+            afbVar3.B = null;
+        }
+    }
+
+    public final long c() {
+        Long l = this.n;
+        return l != null ? l.longValue() : this.q.x(this.b);
+    }
+
+    public final String d() {
+        return c() == 2666000 ? on6.M0(2131744553, null) : (c() == 0 || c() == ztc.h(this.q.a).e()) ? on6.M0(2131744549, null) : on6.a0(null, null, 2131744548, gl3.s(c()));
     }
 }

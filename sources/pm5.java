@@ -1,20 +1,38 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class pm5 extends aab {
-    public final /* synthetic */ cnc[] n0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pm5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sm5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pm5(Context context, s83 s83Var, cnc[] cncVarArr) {
-        super(context, s83Var);
-        this.n0 = cncVarArr;
+    public /* synthetic */ pm5(sm5 sm5Var, byte b) {
+        this.a = b;
+        this.b = sm5Var;
     }
 
-    @Override // aab
-    public final void e(int i) {
-        this.n0[0].a(Integer.valueOf(i));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sm5 sm5Var = this.b;
+        switch (b) {
+            case 0:
+                sm5Var.M0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sm5Var.invalidate();
+                break;
+            default:
+                sm5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sm5Var.c = floatValue;
+                rk5 rk5Var = sm5Var.n0;
+                rk5Var.t3.setAlpha(1.0f - floatValue);
+                kj5 kj5Var = rk5Var.G1;
+                kj5Var.setAlpha((1.0f - rk5Var.S3.c) * (kj5Var.getTag() != null ? 1.0f : 0.0f));
+                rk5Var.t1(rk5Var.r2);
+                sm5Var.j();
+                break;
+        }
     }
 }

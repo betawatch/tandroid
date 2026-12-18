@@ -1,177 +1,146 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.lang.reflect.Field;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class fz3 extends View {
-    public lp2 a;
-    public boolean b;
-    public final int c;
-    public qm d;
-    public final gz3 e;
-    public ImageReceiver f;
-    public long h;
-    public final xt5[] n;
-    public ImageReceiver r;
-    public final e61 s;
-    public boolean w;
+public final class fz3 extends ActionMode.Callback2 {
+    public final /* synthetic */ byte a;
+    public final ActionMode.Callback b;
+    public final /* synthetic */ Object c;
 
-    public fz3(Context context, gz3 gz3Var) {
-        super(context);
-        this.c = ilc.t0;
-        this.n = new xt5[2];
-        this.s = new e61(this);
-        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
-        this.e = gz3Var;
+    public fz3(EditTextBoldCursor editTextBoldCursor, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = editTextBoldCursor;
+        this.b = callback;
     }
 
-    public final void a(TLRPC.Document document, boolean z) {
-        if (this.h != (document == null ? 0L : document.id)) {
-            qm qmVar = this.d;
-            if (qmVar != null) {
-                qmVar.o(this);
-            }
-            if (document == null) {
-                this.b = false;
-                this.h = 0L;
-                this.d = null;
-                return;
-            }
-            this.b = true;
-            this.h = document.id;
-            int i = b04.y1;
-            qm l = qm.l(this.c, bf6.e(z ? 1 : 16388) ? 3 : 13, document);
-            this.d = l;
-            if (this.w) {
-                l.b(this);
-            }
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onActionItemClicked(actionMode, menuItem);
+            case 1:
+                return ((iz3) this.c).onActionItemClicked(actionMode, menuItem);
+            default:
+                ((iz3) callback).onActionItemClicked(actionMode, menuItem);
+                return true;
         }
     }
 
-    public float getScale() {
-        return this.s.a(0.15f);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        this.e.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.w = true;
-        qm qmVar = this.d;
-        if (qmVar != null) {
-            qmVar.b(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.I();
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onCreateActionMode(actionMode, menu);
+            case 1:
+                return ((iz3) this.c).onCreateActionMode(actionMode, menu);
+            default:
+                ((iz3) callback).onCreateActionMode(actionMode, menu);
+                return true;
         }
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.w = false;
-        qm qmVar = this.d;
-        if (qmVar != null) {
-            qmVar.o(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.K();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.f.h(canvas, null);
-            return;
-        }
-        qm qmVar = this.d;
-        if (qmVar != null) {
-            qmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.d.draw(canvas);
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b.onDestroyActionMode(actionMode);
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                Field field = EditTextBoldCursor.I1;
+                editTextBoldCursor.m();
+                editTextBoldCursor.c1 = null;
+                break;
+            case 1:
+                ((iz3) obj).onDestroyActionMode(actionMode);
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
-    }
-
-    public void setDrawable(Drawable drawable) {
-        qm qmVar = this.d;
-        if (qmVar != null) {
-            qmVar.o(this);
-        }
-        this.d = null;
-        this.h = 0L;
-        this.b = false;
-        if (this.f == null) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            this.f = imageReceiver;
-            imageReceiver.m0(7);
-            ImageReceiver imageReceiver2 = this.f;
-            imageReceiver2.S0 = true;
-            if (this.w) {
-                imageReceiver2.I();
-            }
-        }
-        this.f.g0(drawable);
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.s.c(z);
-    }
-
-    public void setSticker(TLRPC.Document document) {
-        this.b = false;
-        if (document == null) {
-            ImageReceiver imageReceiver = this.f;
-            if (imageReceiver != null) {
-                this.h = 0L;
-                imageReceiver.f();
-                return;
-            }
-            return;
-        }
-        long j = this.h;
-        long j2 = document.id;
-        if (j != j2) {
-            this.h = j2;
-            if (this.f == null) {
-                ImageReceiver imageReceiver2 = new ImageReceiver(null);
-                this.f = imageReceiver2;
-                imageReceiver2.m0(7);
-                ImageReceiver imageReceiver3 = this.f;
-                imageReceiver3.S0 = true;
-                if (this.w) {
-                    imageReceiver3.I();
+    @Override // android.view.ActionMode.Callback2
+    public final void onGetContentRect(ActionMode actionMode, View view, Rect rect) {
+        int i;
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
+                    break;
+                } else {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    break;
                 }
-            }
-            this.f.p0(!this.b ? this : this.e);
-            TLRPC.PhotoSize x = xf4.x(document.thumbs, 90, false, null, false);
-            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
-            if (!bf6.e(1)) {
-                str = str.concat("_firstframe");
-            }
-            this.f.Z(vt5.b(document), str, vt5.c(x, document), "80_80", null, 0L, null, document, 0);
+            case 1:
+                if (!(callback instanceof ActionMode.Callback2)) {
+                    super.onGetContentRect(actionMode, view, rect);
+                    break;
+                } else {
+                    ((ActionMode.Callback2) callback).onGetContentRect(actionMode, view, rect);
+                    break;
+                }
+            default:
+                w4c w4cVar = (w4c) this.c;
+                if (w4cVar.w()) {
+                    w4cVar.N();
+                    int[] k = w4cVar.k();
+                    int i2 = 1;
+                    if (w4cVar.W != null) {
+                        int i3 = -w4cVar.l();
+                        int[] A = w4cVar.A(w4cVar.u);
+                        i = A[0] + w4cVar.a;
+                        int M = ((i3 / 2) + ((A[1] + w4cVar.b) + k[1])) - cm.M(4.0f);
+                        if (M >= 1) {
+                            i2 = M;
+                        }
+                    } else {
+                        i = 0;
+                    }
+                    int width = w4cVar.F.getWidth();
+                    w4cVar.M();
+                    if (w4cVar.W != null) {
+                        width = w4cVar.A(w4cVar.v)[0] + w4cVar.a;
+                    }
+                    rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
+                    break;
+                }
+                break;
         }
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        ActionMode.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                return callback.onPrepareActionMode(actionMode, menu);
+            case 1:
+                return ((ActionMode.Callback) ((iz3) this.c).b).onPrepareActionMode(actionMode, menu);
+            default:
+                ((iz3) callback).onPrepareActionMode(actionMode, menu);
+                return true;
+        }
+    }
+
+    public /* synthetic */ fz3(Object obj, ActionMode.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = callback;
+    }
+
+    private final void a(ActionMode actionMode) {
     }
 }

@@ -1,13 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class q99 {
-    public final String a;
-    public final String b;
+public final /* synthetic */ class q99 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aa9 b;
 
-    public /* synthetic */ q99(s33 s33Var) {
-        this.a = s33Var.a;
-        this.b = s33Var.b;
+    public /* synthetic */ q99(aa9 aa9Var, byte b) {
+        this.a = b;
+        this.b = aa9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        aa9 aa9Var = this.b;
+        switch (b) {
+            case 0:
+                aa9Var.c();
+                break;
+            case 1:
+                aa9Var.d();
+                break;
+            case 2:
+                aa9Var.g(false);
+                break;
+            default:
+                aa9Var.e();
+                break;
+        }
     }
 }

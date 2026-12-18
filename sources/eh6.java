@@ -1,40 +1,22 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class eh6 {
-    public static final AtomicLong h = new AtomicLong();
-    public final long a;
-    public final ia3 b;
-    public final Uri c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final long g;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class eh6 extends de0 {
+    public final /* synthetic */ ga1 e;
 
-    public eh6(dh6 dh6Var) {
-        this.a = dh6Var.a;
-        this.b = dh6Var.b;
-        this.c = dh6Var.d;
-        this.d = dh6Var.e;
-        this.e = dh6Var.c;
-        this.f = dh6Var.f;
-        this.g = dh6Var.g;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eh6(ga1 ga1Var, Context context) {
+        super(context, false);
+        this.e = ga1Var;
     }
 
-    public final dh6 a() {
-        dh6 dh6Var = new dh6();
-        dh6Var.a = this.a;
-        dh6Var.b = this.b;
-        dh6Var.d = this.c;
-        dh6Var.e = this.d;
-        dh6Var.c = this.e;
-        dh6Var.f = this.f;
-        dh6Var.g = this.g;
-        return dh6Var;
+    @Override // de0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cm.M(Math.min(3, ((gh6) this.e.d).x) == 0 ? 0 : fr1.i(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
     }
 }

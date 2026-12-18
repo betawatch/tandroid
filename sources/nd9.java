@@ -1,93 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class nd9 extends fg9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ rd9 d;
+public final class nd9 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ od9 b;
 
-    public nd9(rd9 rd9Var, Context context) {
-        this.d = rd9Var;
-        this.c = context;
+    public /* synthetic */ nd9(od9 od9Var, byte b) {
+        this.a = b;
+        this.b = od9Var;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        int i = hh9Var.f;
-        return i == 3 || i == 2;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        od9 od9Var = this.b;
+        switch (b) {
+            case 0:
+                od9Var.g0(true);
+                break;
+            case 1:
+                if (!od9Var.O) {
+                    EditTextBoldCursor editTextBoldCursor = od9Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    od9Var.O = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
+                        if (intValue < 0) {
+                            editTextBoldCursor.setText("0");
+                        } else if (intValue > 65535) {
+                            editTextBoldCursor.setText("65535");
+                        } else {
+                            editTextBoldCursor.setText(sb.toString());
+                        }
+                    } else if (selectionStart >= 0) {
+                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                    }
+                    od9Var.O = false;
+                    od9Var.g0(true);
+                    break;
+                }
+                break;
+            default:
+                od9Var.g0(true);
+                break;
+        }
     }
 
-    @Override // lg9
-    public final int b() {
-        rd9 rd9Var = this.d;
-        return rd9Var.f + (rd9Var.e < 0 ? rd9Var.getMediaDataController().h.size() : 0) + 1;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // lg9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        rd9 rd9Var = this.d;
-        if (i == rd9Var.c) {
-            return 2;
-        }
-        if (i == rd9Var.e) {
-            return 3;
-        }
-        return i == b() - 1 ? 4 : 1;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        int i2;
-        int i3;
-        if (d(i) != 1) {
-            return;
-        }
-        gc0 gc0Var = (gc0) hh9Var.a;
-        rd9 rd9Var = this.d;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) rd9Var.getMediaDataController().h.get(i - rd9Var.d);
-        String str = tL_availableReaction.reaction;
-        i2 = ((e) rd9Var).currentAccount;
-        boolean contains = str.contains(sy6.d0(i2).S());
-        i3 = ((e) rd9Var).currentAccount;
-        gc0Var.a(tL_availableReaction, contains, i3);
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        ir5 ir5Var;
-        View view;
-        rd9 rd9Var = this.d;
-        Context context = this.c;
-        if (i == 0) {
-            ir5Var = ((e) rd9Var).parentLayout;
-            f1c f1cVar = new f1c(context, ir5Var, 2);
-            f1cVar.setImportantForAccessibility(4);
-            f1cVar.y = rd9Var;
-            view = f1cVar;
-        } else if (i == 2) {
-            qvb qvbVar = new qvb(context);
-            qvbVar.setText(ki6.M0(2131751311, null));
-            view = qvbVar;
-        } else if (i == 3) {
-            qd9 qd9Var = new qd9(rd9Var, context);
-            qd9Var.a(false);
-            view = qd9Var;
-        } else if (i != 4) {
-            view = new gc0(context, true, true);
-        } else {
-            View n82Var = new n82(context, (byte) 22);
-            n82Var.setTag(-33024);
-            view = n82Var;
-        }
-        return new qf9(view);
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

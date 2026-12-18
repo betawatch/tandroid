@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class saf implements iz7 {
-    public static final saf a = new saf();
-    public static final se4 b = new se4("inferenceCommonLogEvent", o40.o(n4c.p(byd.class, new wvd(1))));
-    public static final se4 c = new se4("imageInfo", o40.o(n4c.p(byd.class, new wvd(2))));
-    public static final se4 d = new se4("subjectSegmenterOptions", o40.o(n4c.p(byd.class, new wvd(3))));
-    public static final se4 e = new se4("subjectInfos", o40.o(n4c.p(byd.class, new wvd(4))));
-    public static final se4 f = new se4("qualityScores", o40.o(n4c.p(byd.class, new wvd(5))));
+import java.util.Collections;
+import java.util.Map;
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        drf drfVar = (drf) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, drfVar.a);
-        jz7Var.a(c, drfVar.b);
-        jz7Var.a(d, drfVar.c);
-        jz7Var.a(e, drfVar.d);
-        jz7Var.a(f, drfVar.e);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class saf {
+    public static volatile saf a;
+    public static volatile saf b;
+    public static final saf c;
+
+    static {
+        saf safVar = new saf();
+        Map map = Collections.EMPTY_MAP;
+        c = safVar;
+    }
+
+    public static void a() {
+        if (a == null) {
+            synchronized (saf.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
+        }
     }
 }

@@ -1,37 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mlf extends puf {
-    private static final mlf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-
-    static {
-        mlf mlfVar = new mlf();
-        zzb = mlfVar;
-        puf.e(mlf.class, mlfVar);
-    }
-
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class mlf {
+    public static HashMap a(ef1 ef1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", nlf.e((String) ef1Var.a));
+        hashMap2.put("cvc", nlf.e((String) ef1Var.b));
+        hashMap2.put("exp_month", (Integer) ef1Var.m);
+        hashMap2.put("exp_year", (Integer) ef1Var.n);
+        hashMap2.put("name", nlf.e((String) ef1Var.c));
+        hashMap2.put("currency", nlf.e((String) ef1Var.l));
+        hashMap2.put("address_line1", nlf.e((String) ef1Var.d));
+        hashMap2.put("address_line2", nlf.e((String) ef1Var.e));
+        hashMap2.put("address_city", nlf.e((String) ef1Var.f));
+        hashMap2.put("address_zip", nlf.e((String) ef1Var.h));
+        hashMap2.put("address_state", nlf.e((String) ef1Var.g));
+        hashMap2.put("address_country", nlf.e((String) ef1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
+            }
         }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", cif.r, "zzf", yle.h});
-        }
-        if (i2 == 3) {
-            return new mlf();
-        }
-        if (i2 == 4) {
-            return new poe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
 }

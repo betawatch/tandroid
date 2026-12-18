@@ -1,55 +1,40 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l implements Runnable {
+public final /* synthetic */ class l implements yvc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ a1 b;
+    public final /* synthetic */ z0 c;
 
-    public /* synthetic */ l(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ l(a1 a1Var, z0 z0Var, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = a1Var;
+        this.c = z0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yvc
+    public final void a(Object obj) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        z0 z0Var = this.c;
+        a1 a1Var = this.b;
         switch (b) {
             case 0:
-                bm.w1(editTextBoldCursor);
-                break;
-            case 1:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                break;
-            case 2:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                break;
-            case 3:
-                bm.H3(editTextBoldCursor);
-                break;
-            case 4:
-                bm.H3(editTextBoldCursor);
-                break;
-            case 5:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
-                break;
-            case 6:
-                bm.H3(editTextBoldCursor);
-                break;
-            case 7:
-                editTextBoldCursor.requestFocus();
-                bm.H3(editTextBoldCursor);
+                if (a1Var.o2 != null) {
+                    z0Var.c(0, true);
+                    a1Var.l1(null);
+                    break;
+                }
                 break;
             default:
-                editTextBoldCursor.requestFocus();
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                bm.H3(editTextBoldCursor);
+                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+                if (a1Var.o2 != aiComposeTone) {
+                    z0Var.d(aiComposeTone, true);
+                    a1Var.l1(aiComposeTone);
+                    break;
+                }
                 break;
         }
     }

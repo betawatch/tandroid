@@ -1,32 +1,29 @@
 // default package
 
+import java.io.Serializable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class x4e {
-    public final s8f a;
-    public final Boolean b;
-    public final edf c;
+public final class x4e implements Serializable {
+    public final Object a;
 
-    public /* synthetic */ x4e(dyd dydVar) {
-        this.a = (s8f) dydVar.b;
-        this.b = (Boolean) dydVar.c;
-        this.c = (edf) dydVar.d;
+    public x4e(Object obj) {
+        this.a = obj;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj instanceof x4e) {
+            return frf.a(this.a, ((x4e) obj).a);
         }
-        if (!(obj instanceof x4e)) {
-            return false;
-        }
-        x4e x4eVar = (x4e) obj;
-        return l6f.a(this.a, x4eVar.a) && l6f.a(this.b, x4eVar.b) && l6f.a(null, null) && l6f.a(this.c, x4eVar.c);
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return ny6.m("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

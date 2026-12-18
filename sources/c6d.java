@@ -1,109 +1,128 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class c6d {
-    public static final Rect h = new Rect();
-    public ao7 c;
-    public nx8 d;
-    public final l55 a = new l55();
-    public final k55 b = new k55();
-    public final y37 e = new y37(new rfc((byte) 15));
-    public final y37 f = new y37(new rfc((byte) 16));
-    public final y37 g = new y37(new rfc((byte) 17));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c6d implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public final int a(g55 g55Var) {
-        if (g55Var instanceof l55) {
-            return ((l55) g55Var).b;
-        }
-        if (g55Var instanceof k55) {
-            return ((Integer) this.f.H(((k55) g55Var).f)).intValue();
-        }
-        if (g55Var instanceof q55) {
-            return a(((q55) g55Var).a);
-        }
-        return 0;
+    public /* synthetic */ c6d(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    public final int b(g55 g55Var) {
-        if (g55Var instanceof l55) {
-            return ((l55) g55Var).b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        hmd hmdVar;
+        TLRPC.User user;
+        switch (this.a) {
+            case 0:
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                break;
+            default:
+                z zVar = (z) this.e;
+                int i = this.b;
+                long j = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str = (String) this.h;
+                boolean z = this.d;
+                if (!zVar.A && (hmdVar = zVar.R) != null) {
+                    if (i != 19) {
+                        wld wldVar = hmdVar.d;
+                        if (wldVar == null) {
+                            hmdVar.b(3, null, j);
+                            break;
+                        } else {
+                            wldVar.getClass();
+                            xld g = amd.g(hmdVar);
+                            if (g != null && g.i && (!z || amd.G(g))) {
+                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                                tL_widgetQueryTypeData.with_wallet = z;
+                                amd.x(g, hmdVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
+                                break;
+                            } else {
+                                hmdVar.b(3, null, j);
+                                break;
+                            }
+                        }
+                    } else if (hmdVar.d == null) {
+                        hmdVar.b(3, null, j);
+                        break;
+                    } else {
+                        xld g2 = amd.g(hmdVar);
+                        if (g2 != null) {
+                            long j2 = g2.n;
+                            if (j2 != 0) {
+                                user = ep7.s1(g2.b).X1(Long.valueOf(j2));
+                                e S = LaunchActivity.S();
+                                if (g2 != null || !amd.G(g2) || user == null || !user.bot) {
+                                    hmdVar.b(5, null, j);
+                                    break;
+                                } else if (S != null && S.getContext() != null) {
+                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                                    Context context = S.getContext();
+                                    int i2 = g2.b;
+                                    f6c resourceProvider = S.getResourceProvider();
+                                    vld vldVar = new vld(g2, hmdVar, j, bytes);
+                                    ArrayList arrayList = mg5.a;
+                                    jg5 jg5Var = new jg5(new boolean[]{false}, vldVar);
+                                    c D = c.D(i2);
+                                    boolean[] zArr = {false};
+                                    ru ruVar = new ru((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) jg5Var, (byte) 7);
+                                    if (!D.P()) {
+                                        mg5.a.add(ruVar);
+                                        D.E0(ruVar);
+                                        cm.g3(new dn4((Object) ruVar, (Object) zArr, (Object) jg5Var, (byte) 17), 10000L);
+                                        break;
+                                    } else {
+                                        ruVar.run();
+                                        break;
+                                    }
+                                } else {
+                                    hmdVar.b(3, null, j);
+                                    break;
+                                }
+                            }
+                        }
+                        user = null;
+                        e S2 = LaunchActivity.S();
+                        if (g2 != null) {
+                        }
+                        hmdVar.b(5, null, j);
+                    }
+                }
+                break;
         }
-        if (g55Var instanceof k55) {
-            return ((Integer) this.g.H(((k55) g55Var).f)).intValue();
-        }
-        if (g55Var instanceof q55) {
-            return b(((q55) g55Var).a);
-        }
-        return 0;
     }
 
-    public final g55 c(Drawable drawable) {
-        boolean z = drawable instanceof ColorDrawable;
-        l55 l55Var = this.a;
-        if (z) {
-            l55Var.a(((ColorDrawable) drawable).getColor());
-            return l55Var;
-        }
-        boolean z2 = drawable instanceof ao7;
-        j55 j55Var = k55.x;
-        k55 k55Var = this.b;
-        if (z2) {
-            ao7 ao7Var = (ao7) drawable;
-            if (ao7Var.s < 0) {
-                l55Var.a(-16777216);
-                return l55Var;
-            }
-            k55Var.c(ao7Var.h);
-            if (this.c != ao7Var) {
-                this.c = ao7Var;
-                int i = pwa.T;
-                this.d = new nx8((Object) ao7Var, (byte) 17);
-            }
-            j55 j55Var2 = this.d;
-            if (j55Var2 != null) {
-                j55Var = j55Var2;
-            }
-            k55Var.d = j55Var;
-            return k55Var;
-        }
-        boolean z3 = drawable instanceof BitmapDrawable;
-        y37 y37Var = this.e;
-        if (z3) {
-            k55Var.c((Bitmap) y37Var.H(((BitmapDrawable) drawable).getBitmap()));
-            k55Var.d = j55Var;
-            return k55Var;
-        }
-        if (drawable instanceof ba2) {
-            return c(((ba2) drawable).c(false));
-        }
-        if (drawable != null) {
-            Bitmap bitmap = k55Var.w;
-            if (bitmap == null || bitmap.isRecycled() || k55Var.w.getWidth() != 120 || k55Var.w.getHeight() != 120) {
-                k55Var.w = Bitmap.createBitmap(uv7.E1, uv7.E1, Bitmap.Config.ARGB_8888);
-            } else {
-                k55Var.w.eraseColor(0);
-            }
-            Canvas canvas = new Canvas(k55Var.w);
-            canvas.scale(1.0f, 1.3333334f);
-            Rect bounds = drawable.getBounds();
-            Rect rect = h;
-            rect.set(bounds);
-            drawable.setBounds(0, 0, uv7.E1, uv7.p2);
-            drawable.draw(canvas);
-            drawable.setBounds(rect);
-            k55Var.c(k55Var.w);
-            k55Var.w = null;
-            k55Var.c((Bitmap) y37Var.H(k55Var.f));
-            k55Var.d = j55Var;
-        }
-        return k55Var;
+    public /* synthetic */ c6d(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

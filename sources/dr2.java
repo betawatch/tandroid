@@ -1,84 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
+import android.view.View;
+import com.google.firebase.components.ComponentRegistrar;
+import java.nio.charset.Charset;
+import java.util.List;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class dr2 extends gr2 {
-    public final mf0 h;
-    public final ad0 n;
-    public final /* synthetic */ ir2 r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dr2 implements xvc, ku2, wd, NativeLifecycleLock.NativeDisposer, tlc, h85, yj6 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dr2(ir2 ir2Var, Context context) {
-        super(ir2Var, context);
-        this.r = ir2Var;
-        byte b = 4;
-        akc akcVar = new akc(context, ir2Var.a, 0, false, new wq2(ir2Var, b), new xq2(ir2Var, (byte) 3), new xq2(ir2Var, b), ir2Var.H0);
-        this.d = akcVar;
-        akcVar.y1();
-        akc akcVar2 = this.d;
-        akcVar2.h3.r = false;
-        akcVar2.setClipToPadding(false);
-        this.d.setPadding(0, 0, 0, bm.M(60.0f) + bm.n);
-        bm.E2(this.b);
-        this.c.addView(ir2Var.v1, l3f.g());
-        this.c.addView(this.d, l3f.g());
-        this.c.addView(ir2Var.x1, l3f.g());
-        a aVar = new a(context, ir2Var.H0);
-        this.a = aVar;
-        aVar.setOccupyStatusBar(false);
-        izb.l(this.a, 5, gyb.A6, ir2Var.H0);
-        izb.l(this.a, 3, gyb.t8, ir2Var.H0);
-        this.a.setBackButtonImage(R.drawable.ic_ab_back);
-        izb.l(this.a, 1, gyb.s8, ir2Var.H0);
-        this.a.setTitle(si3.l(ir2Var.l1));
-        this.a.getTitleTextView().setTranslationX(-bm.M(18.0f));
-        this.a.setActionBarMenuOnItemClick(new ui2(this, (byte) 5));
-        ad0 ad0Var = new ad0(ir2Var.l1);
-        this.n = ad0Var;
-        mf0 mf0Var = new mf0(getContext());
-        this.h = mf0Var;
-        mf0Var.setRoundRadius(bm.M(9.0f));
-        mf0Var.g(ir2Var.l1, ad0Var);
-        this.a.addView(mf0Var, l3f.b(27.33f, 27.33f, 83, 14.33f, 0.0f, 0.0f, 14.33f));
-        this.c.addView(this.a, l3f.e(-1, 56, 48));
-        this.c.addView(ir2Var.t1, l3f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
-        s6 x = this.a.x();
-        x.setGlassMode(true);
-        x.setTranslationX(-bm.M(7.0f));
-        x.a(3, R.drawable.outline_header_search);
-        if (bf2.N(ir2Var.l1)) {
-            x.a(2, R.drawable.msg_download_settings);
-        }
-        o61 o61Var = new o61(ir2Var.H0, getContext(), true);
-        o61Var.f();
-        if (bf2.w(27, ir2Var.l1)) {
-            ip2 ip2Var = new ip2(R.drawable.filled_add_album, 0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) ki6.M0(2131751948, null));
-            spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-            o61Var.setText(spannableStringBuilder);
-        } else {
-            o61Var.setText(ki6.M0(2131747473, null));
-        }
-        ir2Var.n1 = o61Var;
-        o61Var.setOnClickListener(new x81(this, (byte) 21));
-        this.c.addView(o61Var, l3f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
-        a();
+    @Override // tlc
+    public final Object apply(Object obj) {
+        qc3.b.getClass();
+        return z33.a.B0((x33) obj).getBytes(Charset.forName("UTF-8"));
     }
 
-    @Override // gr2
-    public final float b() {
-        return kwe.a(this.r.h1.e) * super.b();
+    @Override // h85
+    public final void c(kyc kycVar) {
+        v0e.e("DebugViewShaderProgram", "Exception caught by errorListener.", kycVar);
     }
 
-    @Override // gr2
-    public final void c() {
-        super.c();
-        this.r.t1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, b() + bm.M(4.0f)));
+    @Override // ku2
+    public final List d(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override // xvc
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override // yj6
+    public final void invoke(Object obj) {
+        qk qkVar = (qk) obj;
+        switch (this.a) {
+            case 21:
+                qkVar.getClass();
+                break;
+            case 22:
+                qkVar.getClass();
+                break;
+            case 23:
+                qkVar.getClass();
+                break;
+            case 24:
+                qkVar.getClass();
+                break;
+            case 25:
+                qkVar.getClass();
+                break;
+            case 26:
+                qkVar.getClass();
+                break;
+            case 27:
+                qkVar.getClass();
+                break;
+            case 28:
+                qkVar.getClass();
+                break;
+            default:
+                qkVar.getClass();
+                break;
+        }
+    }
+
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        eeVar.dismiss();
+    }
+
+    public /* synthetic */ dr2(byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ dr2(pk pkVar, String str, long j, long j2) {
+        this.a = (byte) 27;
     }
 }

@@ -1,44 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class pmf extends puf {
-    private static final tuf zzb = new mkd();
-    private static final pmf zzd;
-    private int zze;
-    private boolean zzg;
-    private boolean zzh;
-    private crf zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zzf = "";
-    private suf zzk = quf.d;
+public final class pmf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final k5g e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        pmf pmfVar = new pmf();
-        zzd = pmfVar;
-        puf.e(pmf.class, pmfVar);
-    }
-
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new mwf(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", kn7.y, "zzh", "zzl", "zzm"});
-        }
-        if (i2 == 3) {
-            return new pmf();
-        }
-        if (i2 == 4) {
-            return new poe(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+    public /* synthetic */ pmf(qif qifVar) {
+        this.a = qifVar.a;
+        this.b = qifVar.b;
+        this.c = qifVar.c;
+        this.d = qifVar.d;
+        this.e = (k5g) qifVar.k;
+        this.f = qifVar.e;
+        this.g = qifVar.f;
+        this.h = qifVar.g;
+        this.i = qifVar.h;
+        this.j = qifVar.i;
+        this.k = qifVar.j;
     }
 }

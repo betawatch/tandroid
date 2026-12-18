@@ -1,11 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface ygc {
-    void a(int i, v68 v68Var);
+public final /* synthetic */ class ygc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ khc b;
+    public final /* synthetic */ long c;
 
-    void c(g3c g3cVar, eb4 eb4Var, xgc xgcVar);
+    public /* synthetic */ ygc(khc khcVar, long j, byte b) {
+        this.a = b;
+        this.b = khcVar;
+        this.c = j;
+    }
 
-    void d();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        khc khcVar = this.b;
+        switch (b) {
+            case 0:
+                khcVar.c.put(j, 0);
+                khcVar.getNotificationCenter().k(v18.v5, Long.valueOf(j), Boolean.FALSE);
+                break;
+            default:
+                khcVar.n(0, j, false);
+                break;
+        }
+    }
 }

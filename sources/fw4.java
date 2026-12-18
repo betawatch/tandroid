@@ -1,9 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface fw4 {
-    Object apply(Object obj);
+public final class fw4 extends al9 {
+    public static final fw4 c;
 
-    boolean equals(Object obj);
+    static {
+        fw4 fw4Var = new fw4();
+        c = fw4Var;
+        fw4Var.setStackTrace(al9.b);
+    }
+
+    public static fw4 a() {
+        return al9.a ? new fw4() : c;
+    }
 }

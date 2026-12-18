@@ -1,56 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class zjf {
-    public static String a(mye myeVar) {
-        StringBuilder sb = new StringBuilder(myeVar.i());
-        for (int i = 0; i < myeVar.i(); i++) {
-            byte h = myeVar.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class zjf implements j58 {
+    public static final zjf a = new zjf();
+
+    static {
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return sb.toString();
+        throw null;
     }
 }

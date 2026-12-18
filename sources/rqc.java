@@ -1,15 +1,148 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.List;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface rqc {
-    public static final wuf C = new wuf(28);
+public final class rqc extends eof {
+    public static final Class a;
+    public static final Constructor b;
+    public static final Method c;
+    public static final Method d;
 
-    void b(uqc uqcVar);
+    static {
+        Class<?> cls;
+        Method method;
+        Method method2;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            Class<?> cls2 = Integer.TYPE;
+            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
+            cls = null;
+            method = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
 
-    void onFirstFrameRendered();
+    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
+        try {
+            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
+        }
+    }
 
-    void q();
+    public static Typeface g(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) a, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) d.invoke(null, newInstance);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return null;
+        }
+    }
 
-    void t();
+    @Override // eof
+    public final Typeface a(Context context, wv4 wv4Var, Resources resources, int i) {
+        Object obj;
+        int i2;
+        MappedByteBuffer mappedByteBuffer;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            for (xv4 xv4Var : wv4Var.a) {
+                int i3 = xv4Var.f;
+                File c2 = fof.c(context);
+                if (c2 != null) {
+                    try {
+                        if (fof.a(c2, resources, i3)) {
+                            try {
+                                FileInputStream fileInputStream = new FileInputStream(c2);
+                                try {
+                                    FileChannel channel = fileInputStream.getChannel();
+                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+                                    fileInputStream.close();
+                                } finally {
+                                }
+                            } catch (IOException unused2) {
+                                mappedByteBuffer = null;
+                            }
+                            i2 = (mappedByteBuffer != null && f(obj, mappedByteBuffer, xv4Var.e, xv4Var.b, xv4Var.c)) ? i2 + 1 : 0;
+                        }
+                    } finally {
+                        c2.delete();
+                    }
+                }
+                mappedByteBuffer = null;
+                if (mappedByteBuffer != null) {
+                }
+            }
+            return g(obj);
+        }
+        return null;
+    }
+
+    @Override // eof
+    public final Typeface b(Context context, aw4[] aw4VarArr, int i) {
+        Object obj;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            int i2 = 0;
+            j3b j3bVar = new j3b(0);
+            int length = aw4VarArr.length;
+            while (true) {
+                if (i2 < length) {
+                    aw4 aw4Var = aw4VarArr[i2];
+                    Uri uri = aw4Var.a;
+                    ByteBuffer byteBuffer = (ByteBuffer) j3bVar.get(uri);
+                    if (byteBuffer == null) {
+                        byteBuffer = fof.d(context, uri);
+                        j3bVar.put(uri, byteBuffer);
+                    }
+                    if (byteBuffer == null || !f(obj, byteBuffer, aw4Var.b, aw4Var.c, aw4Var.d)) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    Typeface g = g(obj);
+                    if (g != null) {
+                        return Typeface.create(g, i);
+                    }
+                }
+            }
+        }
+        return null;
+    }
 }

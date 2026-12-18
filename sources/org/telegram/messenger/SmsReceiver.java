@@ -8,7 +8,7 @@ import android.text.TextUtils;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public class SmsReceiver extends BroadcastReceiver {
     public static final /* synthetic */ int a = 0;
@@ -22,9 +22,9 @@ public class SmsReceiver extends BroadcastReceiver {
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
                 String string = sharedPreferences.getString("sms_hash", null);
                 if ("com.google.android.gms.auth.api.phone.SMS_RETRIEVED".equals(intent.getAction())) {
-                    synchronized (bm.k) {
+                    synchronized (cm.k) {
                         try {
-                            z = bm.j;
+                            z = cm.j;
                         } catch (Throwable th) {
                             throw th;
                         }
@@ -45,11 +45,11 @@ public class SmsReceiver extends BroadcastReceiver {
                         if (string != null) {
                             sharedPreferences.edit().putString("sms_hash_code", string + "|" + replace).commit();
                         }
-                        bm.f3(new ix2(replace, (byte) 7));
+                        cm.f3(new my2(replace, (byte) 7));
                     }
                 }
             } catch (Throwable th2) {
-                cg4.g(th2, true);
+                pj4.g(th2, true);
             }
         }
     }

@@ -1,70 +1,62 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
+import java.io.File;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class t52 implements TextWatcher {
-    public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final /* synthetic */ TextView c;
+public final /* synthetic */ class t52 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j62 b;
 
-    public t52(s52 s52Var, TextView textView) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(s52Var.getText());
+    public /* synthetic */ t52(j62 j62Var, byte b) {
+        this.a = b;
+        this.b = j62Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        TextView textView = this.c;
+        j62 j62Var = this.b;
+        c62 c62Var = (c62) obj;
+        c62 c62Var2 = (c62) obj2;
         switch (b) {
             case 0:
-                boolean isEmpty = TextUtils.isEmpty(editable);
-                if (isEmpty != this.b) {
-                    this.b = isEmpty;
-                    textView.setText(ki6.M0(isEmpty ? 2131745963 : 2131754479, null));
-                    break;
+                File file = c62Var.f;
+                if (file != null) {
+                    if (c62Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != c62Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else {
+                        if (isDirectory || j62Var.t0) {
+                            return c62Var.f.getName().compareToIgnoreCase(c62Var2.f.getName());
+                        }
+                        long lastModified = c62Var.f.lastModified();
+                        long lastModified2 = c62Var2.f.lastModified();
+                        if (lastModified == lastModified2) {
+                            return 0;
+                        }
+                        if (lastModified <= lastModified2) {
+                            return 1;
+                        }
+                    }
                 }
-                break;
+                return -1;
             default:
-                boolean isEmpty2 = TextUtils.isEmpty(editable);
-                if (isEmpty2 != this.b) {
-                    this.b = isEmpty2;
-                    textView.setText(ki6.M0(isEmpty2 ? 2131745963 : 2131754479, null));
-                    break;
+                if (j62Var.t0) {
+                    return c62Var.f.getName().compareToIgnoreCase(c62Var2.f.getName());
                 }
-                break;
+                long lastModified3 = c62Var.f.lastModified();
+                long lastModified4 = c62Var2.f.lastModified();
+                if (lastModified3 == lastModified4) {
+                    return 0;
+                }
+                return lastModified3 > lastModified4 ? -1 : 1;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public t52(s52 s52Var, TextView textView, byte b) {
-        this.c = textView;
-        this.b = TextUtils.isEmpty(s52Var.getText());
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

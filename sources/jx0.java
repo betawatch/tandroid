@@ -1,33 +1,51 @@
 // default package
 
-import android.view.View;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jx0 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fy0 b;
+public final class jx0 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-    public /* synthetic */ jx0(fy0 fy0Var, byte b) {
-        this.a = b;
-        this.b = fy0Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        fy0 fy0Var = this.b;
-        switch (b) {
-            case 0:
-                uw0 webView = fy0Var.E.getWebView();
-                if (webView != null) {
-                    webView.reload();
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    public jx0(JSONObject jSONObject) {
+        this.c = -1;
+        this.a = jSONObject.getString("id");
+        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
+        switch (string.hashCode()) {
+            case -1829997182:
+                if (string.equals("destructive")) {
+                    this.c = j6c.k7;
                     break;
                 }
                 break;
-            default:
-                fy0Var.w();
+            case -1367724422:
+                if (string.equals("cancel")) {
+                    this.b = on6.M0(2131752564, null);
+                    return;
+                }
+                break;
+            case 3548:
+                if (string.equals("ok")) {
+                    this.b = on6.M0(2131747437, null);
+                    return;
+                }
+                break;
+            case 94756344:
+                if (string.equals("close")) {
+                    this.b = on6.M0(2131752000, null);
+                    return;
+                }
+                break;
+            case 1544803905:
+                string.equals("default");
                 break;
         }
+        this.b = jSONObject.getString("text");
     }
 }

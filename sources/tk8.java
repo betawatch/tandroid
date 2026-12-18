@@ -1,33 +1,35 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class tk8 extends qqc {
-    public final /* synthetic */ PhotoViewer i0;
+public final class tk8 extends zd7 {
+    public final /* synthetic */ xl8 c0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tk8(PhotoViewer photoViewer, Context context, yi8 yi8Var) {
-        super(context, yi8Var);
-        this.i0 = photoViewer;
+    public tk8(xl8 xl8Var, Context context, long j, e eVar, y93 y93Var) {
+        super(context, j, 0L, eVar, y93Var);
+        this.c0 = xl8Var;
     }
 
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.f9;
-        this.i0.R2();
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.f9;
-            this.i0.R2();
+    @Override // zd7
+    public final void f(Canvas canvas, Rect rect, float f) {
+        xl8 xl8Var = this.c0;
+        fq fqVar = xl8Var.t1;
+        fqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = cm.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) fqVar.a);
+        canvas.drawRoundRect(rectF, f, f, xl8Var.R1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, xl8Var.f0.c("paintDivider"));
         }
     }
 }

@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class yu7 extends rz4 {
-    public yu7(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
-    }
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public interface yu7 {
+    void a(ArrayList arrayList);
 }

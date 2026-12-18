@@ -1,178 +1,84 @@
 // default package
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import android.util.Log;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class z1 implements zz0 {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
-    private static dl6 LOG = dl6.a(z1.class);
-    private ByteBuffer content;
-    long contentStartPosition;
-    ba3 dataSource;
-    long offset;
-    private gy2 parent;
-    protected String type;
-    private byte[] userType;
-    long memMapSize = -1;
-    private ByteBuffer deadBytes = null;
-    boolean isRead = true;
-    boolean isParsed = true;
+public final /* synthetic */ class z1 implements xz4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public z1(String str) {
-        this.type = str;
+    public /* synthetic */ z1(yq5 yq5Var, String str) {
+        this.a = (byte) 5;
+        this.b = str;
     }
 
-    public final void a(ByteBuffer byteBuffer) {
-        if (b()) {
-            byteBuffer.putInt((int) getSize());
-            byteBuffer.put(e06.d(getType()));
-        } else {
-            byteBuffer.putInt(1);
-            byteBuffer.put(e06.d(getType()));
-            byteBuffer.putLong(getSize());
-        }
-        if ("uuid".equals(getType())) {
-            byteBuffer.put(getUserType());
-        }
-    }
-
-    public final boolean b() {
-        int i = "uuid".equals(getType()) ? 24 : 8;
-        if (!this.isRead) {
-            return this.memMapSize + ((long) i) < 4294967296L;
-        }
-        if (!this.isParsed) {
-            return ((long) (this.content.limit() + i)) < 4294967296L;
-        }
-        long contentSize = getContentSize();
-        ByteBuffer byteBuffer = this.deadBytes;
-        return (contentSize + ((long) (byteBuffer != null ? byteBuffer.limit() : 0))) + ((long) i) < 4294967296L;
-    }
-
-    public final synchronized void c() {
-        if (!this.isRead) {
-            try {
-                LOG.b("mem mapping " + getType());
+    @Override // xz4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        byte b2 = 2;
+        fsc fscVar = fsc.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return obj == ((y2) obj2) ? "(this Collection)" : String.valueOf(obj);
+            case 1:
+                o53 o53Var = (o53) obj2;
+                t43 t43Var = (t43) obj;
+                t43Var.getClass();
+                Executor executor = o53Var.g;
+                if (executor != null) {
+                    executor.execute(new k53(o53Var, t43Var, (byte) 0));
+                    return fscVar;
+                }
+                j36.e("executor");
                 throw null;
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            case 2:
+                m63 m63Var = (m63) obj2;
+                s35 s35Var = (s35) obj;
+                s35Var.getClass();
+                m63Var.f().execute(new l63(m63Var, s35Var, b2));
+                return fscVar;
+            case 3:
+                t63 t63Var = (t63) obj2;
+                t43 t43Var2 = (t43) obj;
+                t43Var2.getClass();
+                Executor executor2 = t63Var.g;
+                if (executor2 != null) {
+                    executor2.execute(new s63(t63Var, t43Var2, b2));
+                    return fscVar;
+                }
+                j36.e("executor");
+                throw null;
+            case 4:
+                v13 v13Var = (v13) obj;
+                v13Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session data DataStore", v13Var);
+                return new tqa(((uqa) obj2).a.a(null), null, null);
+            case 5:
+                String str = (String) obj2;
+                fw7 fw7Var = (fw7) obj;
+                fw7Var.c(yq5.d, str);
+                yq5.f(fw7Var, str);
+                return null;
+            case 6:
+                ((lw7) obj2).f(null);
+                return fscVar;
+            default:
+                iw8 iw8Var = (iw8) obj2;
+                int intValue = ((Integer) obj).intValue();
+                return iw8Var.e[intValue] + ": " + iw8Var.i(intValue).a();
         }
     }
 
-    @Override // zz0
-    public void getBox(WritableByteChannel writableByteChannel) {
-        if (!this.isRead) {
-            ByteBuffer allocate = ByteBuffer.allocate((b() ? 8 : 16) + ("uuid".equals(getType()) ? 16 : 0));
-            a(allocate);
-            writableByteChannel.write((ByteBuffer) allocate.rewind());
-            throw null;
-        }
-        if (!this.isParsed) {
-            ByteBuffer allocate2 = ByteBuffer.allocate((b() ? 8 : 16) + ("uuid".equals(getType()) ? 16 : 0));
-            a(allocate2);
-            writableByteChannel.write((ByteBuffer) allocate2.rewind());
-            writableByteChannel.write((ByteBuffer) this.content.position(0));
-            return;
-        }
-        ByteBuffer allocate3 = ByteBuffer.allocate(r6e.a(getSize()));
-        a(allocate3);
-        getContent(allocate3);
-        ByteBuffer byteBuffer = this.deadBytes;
-        if (byteBuffer != null) {
-            byteBuffer.rewind();
-            while (this.deadBytes.remaining() > 0) {
-                allocate3.put(this.deadBytes);
-            }
-        }
-        writableByteChannel.write((ByteBuffer) allocate3.rewind());
+    public /* synthetic */ z1(lw7 lw7Var, kw7 kw7Var) {
+        this.a = (byte) 6;
+        this.b = lw7Var;
     }
 
-    public long getContentSize() {
-        return 8L;
-    }
-
-    public long getOffset() {
-        return this.offset;
-    }
-
-    @Override // zz0
-    public gy2 getParent() {
-        return this.parent;
-    }
-
-    public String getPath() {
-        return da8.a(this, "");
-    }
-
-    @Override // zz0
-    public long getSize() {
-        long j;
-        if (!this.isRead) {
-            j = this.memMapSize;
-        } else if (this.isParsed) {
-            j = getContentSize();
-        } else {
-            ByteBuffer byteBuffer = this.content;
-            j = byteBuffer != null ? byteBuffer.limit() : 0;
-        }
-        return j + (j >= 4294967288L ? 8 : 0) + 8 + ("uuid".equals(getType()) ? 16 : 0) + (this.deadBytes != null ? r6.limit() : 0);
-    }
-
-    @Override // zz0
-    public String getType() {
-        return this.type;
-    }
-
-    public byte[] getUserType() {
-        return this.userType;
-    }
-
-    public boolean isParsed() {
-        return this.isParsed;
-    }
-
-    public void parse(ba3 ba3Var, ByteBuffer byteBuffer, long j, h01 h01Var) {
-        long position = ba3Var.position();
-        this.contentStartPosition = position;
-        this.offset = position - byteBuffer.remaining();
-        this.memMapSize = j;
-        ba3Var.position();
-        ba3Var.position();
-        this.isRead = false;
-        this.isParsed = false;
-    }
-
-    public final synchronized void parseDetails() {
-        c();
-        LOG.b("parsing details of " + getType());
-        ByteBuffer byteBuffer = this.content;
-        if (byteBuffer != null) {
-            this.isParsed = true;
-            byteBuffer.rewind();
-            _parseDetails(byteBuffer);
-            if (byteBuffer.remaining() > 0) {
-                this.deadBytes = byteBuffer.slice();
-            }
-            this.content = null;
-        }
-    }
-
-    public void setDeadBytes(ByteBuffer byteBuffer) {
-        this.deadBytes = byteBuffer;
-    }
-
-    @Override // zz0
-    public void setParent(gy2 gy2Var) {
-        this.parent = gy2Var;
-    }
-
-    public void _parseDetails(ByteBuffer byteBuffer) {
-    }
-
-    public void getContent(ByteBuffer byteBuffer) {
+    public /* synthetic */ z1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

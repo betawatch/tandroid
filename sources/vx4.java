@@ -1,62 +1,48 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vx4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xx4 b;
-    public final /* synthetic */ zx4 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class vx4 {
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public vz4 c;
+    public final /* synthetic */ dy4 d;
 
-    public /* synthetic */ vx4(xx4 xx4Var, zx4 zx4Var, byte b) {
-        this.a = b;
-        this.b = xx4Var;
-        this.c = zx4Var;
+    public vx4(dy4 dy4Var) {
+        this.d = dy4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zx4 zx4Var = this.c;
-        xx4 xx4Var = this.b;
-        switch (b) {
-            case 0:
-                cv cvVar = xx4Var.c.d;
-                cvVar.getClass();
-                int T = RecyclerView.T(zx4Var);
-                if (T != -1) {
-                    uf9 uf9Var = cvVar.U0;
-                    if (uf9Var == null) {
-                        vf9 vf9Var = cvVar.V0;
-                        if (vf9Var != null) {
-                            vf9Var.g(0.0f, 0.0f, T, zx4Var);
-                            break;
-                        }
-                    } else {
-                        uf9Var.c(T, zx4Var);
-                        break;
-                    }
-                }
-                break;
-            default:
-                cv cvVar2 = xx4Var.c.d;
-                cvVar2.getClass();
-                int T2 = RecyclerView.T(zx4Var);
-                if (T2 != -1) {
-                    wf9 wf9Var = cvVar2.W0;
-                    if (wf9Var == null) {
-                        xf9 xf9Var = cvVar2.X0;
-                        if (xf9Var != null) {
-                            xf9Var.g(0.0f, 0.0f, T2, zx4Var);
-                            break;
-                        }
-                    } else {
-                        wf9Var.c(T2, zx4Var);
-                        break;
-                    }
-                }
-                break;
+    public final void a() {
+        boolean K = dy4.K(3);
+        dy4 dy4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + dy4Var);
+        }
+        if (dy4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + dy4Var.h);
+        }
+        ef0 ef0Var = dy4Var.h;
+        if (ef0Var != null) {
+            ef0Var.r = false;
+            ef0Var.d();
+            ef0 ef0Var2 = dy4Var.h;
+            cp4 cp4Var = new cp4(dy4Var, (byte) 10);
+            ArrayList arrayList = ef0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                ef0Var2.p = arrayList;
+            }
+            arrayList.add(cp4Var);
+            dy4Var.h.e(false, true);
+            dy4Var.i = true;
+            dy4Var.A(true);
+            dy4Var.E();
+            dy4Var.i = false;
+            dy4Var.h = null;
         }
     }
 }

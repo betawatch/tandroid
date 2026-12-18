@@ -1,31 +1,93 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kz8 extends l09 {
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        hm hmVar;
-        super.dispatchDraw(canvas);
-        qm qmVar = this.e;
-        if (qmVar == null || (hmVar = qmVar.k) == null) {
-            return;
-        }
-        hmVar.w0(false);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class kz8 extends gyb implements l05 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ l05 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ kz8(l05 l05Var, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.d = l05Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!getImageReceiver().E()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-            return;
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        byte b = this.a;
+        l05 l05Var = this.d;
+        switch (b) {
+            case 0:
+                kz8 kz8Var = new kz8(l05Var, v03Var, (byte) 0);
+                kz8Var.c = obj;
+                return kz8Var;
+            default:
+                kz8 kz8Var2 = new kz8(l05Var, v03Var, (byte) 1);
+                kz8Var2.c = obj;
+                return kz8Var2;
         }
-        accessibilityNodeInfo.setText(ki6.M0(2131754793, null));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ki6.M0(2131747459, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ki6.M0(2131754813, null)));
+    }
+
+    @Override // l05
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        fw7 fw7Var = (fw7) obj;
+        v03 v03Var = (v03) obj2;
+        switch (b) {
+        }
+        return ((kz8) create(fw7Var, v03Var)).invokeSuspend(fscVar);
+    }
+
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        l05 l05Var = this.d;
+        r13 r13Var = r13.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    wjf.b(obj);
+                    fw7 fw7Var = (fw7) this.c;
+                    this.b = true;
+                    obj = l05Var.invoke(fw7Var, this);
+                    if (obj == r13Var) {
+                        return r13Var;
+                    }
+                } else {
+                    if (!z) {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    wjf.b(obj);
+                }
+                fw7 fw7Var2 = (fw7) obj;
+                fw7Var2.getClass();
+                ((AtomicBoolean) fw7Var2.b.a).set(true);
+                return fw7Var2;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    wjf.b(obj);
+                    fw7 fw7Var3 = new fw7(new LinkedHashMap(((fw7) this.c).a()), false);
+                    this.c = fw7Var3;
+                    this.b = true;
+                    return l05Var.invoke(fw7Var3, this) == r13Var ? r13Var : fw7Var3;
+                }
+                if (!z2) {
+                    wzb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                fw7 fw7Var4 = (fw7) this.c;
+                wjf.b(obj);
+                return fw7Var4;
+        }
     }
 }

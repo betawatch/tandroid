@@ -1,84 +1,114 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Rect;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class m31 extends md9 {
-    public final /* synthetic */ byte n1 = 1;
-    public final /* synthetic */ Object o1;
+public final class m31 extends FrameLayout {
+    public final /* synthetic */ w41 H;
+    public final a41 a;
+    public final Rect b;
+    public final GestureDetector c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public final /* synthetic */ FrameLayout y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(iz2 iz2Var, Context context, int i, cyb cybVar) {
-        super(4, i, cybVar, context, null);
-        this.o1 = iz2Var;
+    public m31(w41 w41Var, a41 a41Var, FrameLayout frameLayout) {
+        super(a41Var.getContext());
+        this.H = w41Var;
+        this.y = frameLayout;
+        this.b = new Rect();
+        this.a = a41Var;
+        GestureDetector gestureDetector = new GestureDetector(a41Var.getContext(), new l41(this, a41Var));
+        this.c = gestureDetector;
+        gestureDetector.setIsLongpressEnabled(false);
+        addView(a41Var);
     }
 
-    @Override // md9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        e41 e41Var;
-        switch (this.n1) {
-            case 0:
-                p31 p31Var = (p31) this.o1;
-                if (motionEvent.getAction() == 0) {
-                    e41 e41Var2 = p31Var.n;
-                    if (e41Var2 != null) {
-                        e41Var2.i(false);
+    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        View.OnClickListener onClickListener;
+        boolean z = this.e;
+        a41 a41Var = this.a;
+        if (!z) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            Rect rect = this.b;
+            a41Var.getHitRect(rect);
+            if (!rect.contains((int) x, (int) y)) {
+                return false;
+            }
+        }
+        this.c.onTouchEvent(motionEvent);
+        int actionMasked = motionEvent.getActionMasked();
+        FrameLayout frameLayout = this.y;
+        w41 w41Var = this.H;
+        byte b = 1;
+        if (actionMasked == 0) {
+            if (!this.e && !this.s) {
+                a41Var.animate().cancel();
+                this.n = 0.0f;
+                this.h = 0.0f;
+                this.r = false;
+                this.f = a41Var.getTranslationX();
+                System.currentTimeMillis();
+                w41 w41Var2 = a41Var.bulletin;
+                this.d = w41Var2 == null || w41Var2.n;
+                this.e = true;
+                w41Var.i(false);
+                if (frameLayout.getParent() != null) {
+                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                if (a41Var.onClickListener != null) {
+                    a41Var.setPressed(true);
+                    return true;
+                }
+            }
+        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
+            if (!this.s) {
+                if (Math.abs(this.f) > a41Var.getWidth() / 3.0f) {
+                    float signum = Math.signum(this.f) * a41Var.getWidth();
+                    float f = this.f;
+                    a41Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(cm.G).withEndAction(new iu(this, signum, b)).start();
+                    this.e = false;
+                    w41Var.i(true);
+                    if (frameLayout.getParent() != null) {
+                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
                     }
-                } else if (motionEvent.getAction() == 1 && (e41Var = p31Var.n) != null) {
-                    e41Var.i(true);
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // md9
-    public final void g() {
-        switch (this.n1) {
-            case 1:
-                super.g();
-                iz2 iz2Var = (iz2) this.o1;
-                boolean z = getReactionsWindow() != null;
-                WindowManager.LayoutParams layoutParams = iz2Var.x;
-                if (z) {
-                    layoutParams.flags &= -131073;
-                    layoutParams.softInputMode = 16;
+                    if (a41Var.onClickListener != null) {
+                        a41Var.setPressed(false);
+                    }
                 } else {
-                    layoutParams.flags |= 131072;
+                    a41Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
                 }
-                try {
-                    ((WindowManager) iz2Var.w.getSystemService("window")).updateViewLayout(iz2Var.y, iz2Var.x);
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            default:
-                super.g();
-                break;
+            }
+            if (actionMasked == 1 && a41Var.isPressed() && (onClickListener = a41Var.onClickListener) != null && !this.r) {
+                onClickListener.onClick(a41Var);
+            }
+            this.e = false;
+            w41Var.i(true);
+            if (frameLayout.getParent() != null) {
+            }
+            if (a41Var.onClickListener != null) {
+            }
         }
-    }
-
-    @Override // md9
-    public final void j() {
-        switch (this.n1) {
-            case 0:
-                e41 e41Var = e41.x;
-                if (e41Var != null) {
-                    e41Var.i(false);
-                }
-                ((p31) this.o1).d.getReactionsWindow().c.setOnClickListener(new k1(this, (byte) 24));
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(p31 p31Var, e eVar, Context context, int i, cyb cybVar) {
-        super(3, i, cybVar, context, eVar);
-        this.o1 = p31Var;
+        return true;
     }
 }

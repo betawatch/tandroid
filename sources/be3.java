@@ -1,32 +1,41 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class be3 implements et2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p99 b;
+public final class be3 {
+    public final String a;
+    public final ew4 b;
+    public final ew4 c;
+    public final byte d;
+    public final int e;
 
-    public /* synthetic */ be3(p99 p99Var, byte b) {
-        this.a = b;
-        this.b = p99Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public be3(String str, ew4 ew4Var, ew4 ew4Var2, int i, int i2) {
+        nif.f(i == 0 || i2 == 0);
+        nif.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        ew4Var.getClass();
+        this.b = ew4Var;
+        ew4Var2.getClass();
+        this.c = ew4Var2;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // et2
-    public final Object H(mo2 mo2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        p99 p99Var = this.b;
-        switch (b) {
-            case 0:
-                return new de3((Context) mo2Var.a(Context.class), ((jm4) mo2Var.a(jm4.class)).d(), mo2Var.H(cm5.class), mo2Var.e(ig3.class), (Executor) mo2Var.l(p99Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(p99Var, mo2Var);
-                return lambda$getComponents$0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || be3.class != obj.getClass()) {
+            return false;
+        }
+        be3 be3Var = (be3) obj;
+        return this.d == be3Var.d && this.e == be3Var.e && this.a.equals(be3Var.a) && this.b.equals(be3Var.b) && this.c.equals(be3Var.c);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + ((this.b.hashCode() + xv2.k((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
     }
 }

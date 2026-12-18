@@ -2,14 +2,14 @@ package org.webrtc;
 
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
 public class RtpReceiver {
     private final MediaStreamTrack cachedTrack;
     final NativeLifecycleLock lifecycleLock;
     private long nativeObserver;
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     interface Natives {
         String getId(long j);
 
@@ -24,7 +24,7 @@ public class RtpReceiver {
         void unsetObserver(long j, long j2);
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public interface Observer {
         void onFirstPacketReceived(MediaStreamTrack.MediaType mediaType);
 
@@ -80,14 +80,14 @@ public class RtpReceiver {
     public void SetObserver(Observer observer) {
         NativeLifecycleLock nativeLifecycleLock = this.lifecycleLock;
         if (observer == null) {
-            nativeLifecycleLock.runIfAlive(new t0a(this));
+            nativeLifecycleLock.runIfAlive(new f8a(this));
         } else {
-            nativeLifecycleLock.run(new se8((Object) this, (Object) observer, (byte) 29));
+            nativeLifecycleLock.run(new g8a((Object) this, (Object) observer, (byte) 0));
         }
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new t0a(this));
+        this.lifecycleLock.dispose(new f8a(this));
     }
 
     public long getNativeRtpReceiver() {
@@ -95,15 +95,15 @@ public class RtpReceiver {
     }
 
     public RtpParameters getParameters() {
-        return (RtpParameters) this.lifecycleLock.call(new jy9((byte) 5));
+        return (RtpParameters) this.lifecycleLock.call(new xt9((byte) 10));
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new jy9((byte) 6));
+        return (String) this.lifecycleLock.call(new xt9((byte) 11));
     }
 
     public void setFrameDecryptor(FrameDecryptor frameDecryptor) {
-        this.lifecycleLock.run(new wn9(frameDecryptor, (byte) 15));
+        this.lifecycleLock.run(new dp9((Object) frameDecryptor, (byte) 17));
     }
 
     public MediaStreamTrack track() {

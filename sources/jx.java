@@ -1,40 +1,39 @@
 // default package
 
-import android.app.Activity;
+import android.text.style.URLSpan;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jx extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
-    public final boolean d;
+public final class jx extends URLSpan {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kx b;
 
-    public jx(o oVar, Activity activity, boolean z) {
-        super(activity);
-        this.d = z;
-        setTag(90);
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        jo4.u(12.0f, z ? 2131746560 : 2131746561, 1, textView, null);
-        textView.setGravity(17);
-        textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView, l3f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        textView2.setTextSize(1, 12.0f);
-        textView2.setGravity(19);
-        textView2.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView2, l3f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jx(kx kxVar, String str, byte b) {
+        super(str);
+        this.a = b;
+        this.b = kxVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), TLObject.FLAG_30));
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        byte b = this.a;
+        kx kxVar = this.b;
+        switch (b) {
+            case 0:
+                o oVar = kxVar.c;
+                String url = getURL();
+                ni6 ni6Var = oVar.b;
+                ax axVar = oVar.d;
+                HashSet hashSet = o.g1;
+                oVar.O(url, null, ni6Var == null ? null : new uu(oVar, axVar, ni6Var));
+                break;
+            default:
+                kxVar.c.O(getURL(), null, null);
+                break;
+        }
     }
 }

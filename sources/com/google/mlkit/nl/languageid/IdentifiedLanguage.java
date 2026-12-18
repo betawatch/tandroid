@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,18 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        dyd dydVar = new dyd("IdentifiedLanguage", (byte) 7);
-        dyd dydVar2 = new dyd((byte) 1);
-        ((dyd) dydVar.d).d = dydVar2;
-        dydVar.d = dydVar2;
-        dydVar2.c = this.a;
-        dydVar2.b = "languageTag";
+        r2e r2eVar = new r2e("IdentifiedLanguage", (byte) 11);
+        r2e r2eVar2 = new r2e((byte) 5);
+        ((r2e) r2eVar.d).d = r2eVar2;
+        r2eVar.d = r2eVar2;
+        r2eVar2.c = this.a;
+        r2eVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        pwd pwdVar = new pwd((byte) 1);
-        ((dyd) dydVar.d).d = pwdVar;
-        dydVar.d = pwdVar;
-        pwdVar.c = valueOf;
-        pwdVar.b = "confidence";
-        return dydVar.toString();
+        w6e w6eVar = new w6e((byte) 5);
+        ((r2e) r2eVar.d).d = w6eVar;
+        r2eVar.d = w6eVar;
+        w6eVar.c = valueOf;
+        w6eVar.b = "confidence";
+        return r2eVar.toString();
     }
 }

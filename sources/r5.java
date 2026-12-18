@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,42 +21,42 @@ public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateLis
         a aVar = this.b;
         switch (b) {
             case 0:
-                du9 du9Var = aVar.f1;
-                if (du9Var != null) {
-                    du9Var.run();
+                w0a w0aVar = aVar.i1;
+                if (w0aVar != null) {
+                    w0aVar.run();
                     break;
                 }
                 break;
             case 1:
-                du9 du9Var2 = aVar.f1;
-                if (du9Var2 != null) {
-                    du9Var2.run();
+                w0a w0aVar2 = aVar.i1;
+                if (w0aVar2 != null) {
+                    w0aVar2.run();
                     break;
                 }
                 break;
             case 2:
-                aVar.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (aVar.a != null && aVar.S0) {
-                    float M = bm.M(23.0f);
-                    float X1 = bm.X1(aVar.p0, bm.M(18.33f), bm.M(23.0f));
+                aVar.s0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (aVar.a != null && aVar.V0) {
+                    float M = cm.M(23.0f);
+                    float X1 = cm.X1(aVar.s0, cm.M(18.33f), cm.M(23.0f));
                     aVar.a.t(X1, M, M, X1);
                     aVar.invalidate();
                 }
-                if (aVar.Q0 && (s6Var = aVar.F) != null) {
-                    s6Var.setTranslationX(-bm.U1(bm.M(10.0f), bm.M(5.0f), aVar.p0));
+                if (aVar.T0 && (s6Var = aVar.I) != null) {
+                    s6Var.setTranslationX(-cm.U1(cm.M(10.0f), cm.M(5.0f), aVar.s0));
                 }
-                du9 du9Var3 = aVar.f1;
-                if (du9Var3 != null) {
-                    du9Var3.run();
+                w0a w0aVar3 = aVar.i1;
+                if (w0aVar3 != null) {
+                    w0aVar3.run();
                     break;
                 }
                 break;
             case 3:
-                aVar.G1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 aVar.m();
                 break;
             default:
-                aVar.G1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 aVar.m();
                 break;
         }

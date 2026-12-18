@@ -1,132 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class axe {
-    public static boolean a(v68 v68Var, eo4 eo4Var, int i, e31 e31Var) {
-        long C = v68Var.C();
-        long j = C >>> 16;
-        if (j != i) {
-            return false;
-        }
-        boolean z = (j & 1) == 1;
-        int i2 = (int) ((C >> 12) & 15);
-        int i3 = (int) ((C >> 8) & 15);
-        int i4 = (int) ((C >> 4) & 15);
-        int i5 = (int) ((C >> 1) & 7);
-        boolean z2 = (C & 1) == 1;
-        if (i4 <= 7) {
-            if (i4 != eo4Var.g - 1) {
-                return false;
-            }
-        } else if (i4 > 10 || eo4Var.g != 2) {
-            return false;
-        }
-        if ((i5 != 0 && i5 != eo4Var.i) || z2) {
-            return false;
-        }
-        try {
-            long I = v68Var.I();
-            if (!z) {
-                I *= eo4Var.b;
-            }
-            long j2 = eo4Var.j;
-            if (j2 != 0 && I > j2) {
-                return false;
-            }
-            e31Var.a = I;
-            int b = b(i2, v68Var);
-            long j3 = eo4Var.j;
-            boolean z3 = j3 == 0 || I + ((long) b) >= j3;
-            if (b == -1) {
-                return false;
-            }
-            if ((!z3 && b < eo4Var.a) || b > eo4Var.b) {
-                return false;
-            }
-            int i6 = eo4Var.e;
-            if (i3 != 0) {
-                if (i3 <= 11) {
-                    if (i3 != eo4Var.f) {
-                        return false;
+public final class axe extends mxd {
+    public static final axe n = new axe(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
+
+    public axe(Object obj, Object[] objArr, int i) {
+        super((byte) 4);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
+    @Override // mxd, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            int i = this.h;
+            Object[] objArr = this.f;
+            if (i == 1) {
+                Object obj3 = objArr[0];
+                obj3.getClass();
+                if (obj3.equals(obj)) {
+                    obj2 = objArr[1];
+                    obj2.getClass();
+                }
+            } else {
+                Object obj4 = this.e;
+                if (obj4 != null) {
+                    if (obj4 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj4;
+                        int length = bArr.length - 1;
+                        int a = ssf.a(obj.hashCode());
+                        while (true) {
+                            int i2 = a & length;
+                            int i3 = bArr[i2] & 255;
+                            if (i3 == 255) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i3])) {
+                                obj2 = objArr[i3 ^ 1];
+                                break;
+                            }
+                            a = i2 + 1;
+                        }
+                    } else if (obj4 instanceof short[]) {
+                        short[] sArr = (short[]) obj4;
+                        int length2 = sArr.length - 1;
+                        int a2 = ssf.a(obj.hashCode());
+                        while (true) {
+                            int i4 = a2 & length2;
+                            char c = (char) sArr[i4];
+                            if (c == 65535) {
+                                break;
+                            }
+                            if (obj.equals(objArr[c])) {
+                                obj2 = objArr[c ^ 1];
+                                break;
+                            }
+                            a2 = i4 + 1;
+                        }
+                    } else {
+                        int[] iArr = (int[]) obj4;
+                        int length3 = iArr.length - 1;
+                        int a3 = ssf.a(obj.hashCode());
+                        while (true) {
+                            int i5 = a3 & length3;
+                            int i6 = iArr[i5];
+                            if (i6 == -1) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i6])) {
+                                obj2 = objArr[i6 ^ 1];
+                                break;
+                            }
+                            a3 = i5 + 1;
+                        }
                     }
-                } else if (i3 != 12) {
-                    if (i3 > 14) {
-                        return false;
-                    }
-                    int H = v68Var.H();
-                    if (i3 == 14) {
-                        H *= 10;
-                    }
-                    if (H != i6) {
-                        return false;
-                    }
-                } else if (v68Var.A() * 1000 != i6) {
-                    return false;
                 }
             }
-            int A = v68Var.A();
-            int i7 = v68Var.b;
-            byte[] bArr = v68Var.a;
-            int i8 = i7 - 1;
-            int i9 = 0;
-            for (int i10 = v68Var.b; i10 < i8; i10++) {
-                i9 = smc.l[i9 ^ (bArr[i10] & 255)];
+            if (obj2 != null) {
+                return null;
             }
-            String str = smc.a;
-            if (A != i9) {
-                return false;
-            }
-            if (v68Var.a() != 0) {
-                int j4 = v68Var.j();
-                if ((j4 & 128) != 0) {
-                    return false;
-                }
-                int i11 = (j4 & uv7.J1) >> 1;
-                if ((i11 >= 2 && i11 <= 7) || (i11 >= 13 && i11 <= 31)) {
-                    nqd.e("FlacFrameReader", "Ignoring frame where first subframe has a reserved type: " + i11);
-                    return false;
-                }
-            }
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
+            return obj2;
+        }
+        obj2 = null;
+        if (obj2 != null) {
         }
     }
 
-    public static int b(int i, v68 v68Var) {
-        int i2;
-        int i3;
-        int A;
-        switch (i) {
-            case 1:
-                return uv7.V2;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-                i2 = i - 2;
-                i3 = 576;
-                return i3 << i2;
-            case 6:
-                A = v68Var.A();
-                return A + 1;
-            case 7:
-                A = v68Var.H();
-                return A + 1;
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-                i2 = i - 8;
-                i3 = 256;
-                return i3 << i2;
-            default:
-                return -1;
-        }
+    @Override // java.util.Map
+    public final int size() {
+        return this.h;
     }
 }

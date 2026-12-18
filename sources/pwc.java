@@ -1,32 +1,34 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pwc implements Runnable {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pwc implements yvc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ AudioManager c;
+    public final /* synthetic */ OutputSerializedData b;
 
-    public /* synthetic */ pwc(VoIPService voIPService, AudioManager audioManager, byte b) {
+    public /* synthetic */ pwc(OutputSerializedData outputSerializedData, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = audioManager;
+        this.b = outputSerializedData;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yvc
+    public final void a(Object obj) {
         byte b = this.a;
-        AudioManager audioManager = this.c;
-        VoIPService voIPService = this.b;
+        OutputSerializedData outputSerializedData = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                break;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                break;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
                 break;
             default:
-                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                outputSerializedData.writeString((String) obj);
                 break;
         }
     }

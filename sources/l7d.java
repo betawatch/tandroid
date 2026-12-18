@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class l7d {
-    public final int a;
-    public final long b;
+import org.webrtc.RendererCommon;
 
-    public l7d(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public abstract /* synthetic */ class l7d {
+    public static final /* synthetic */ int[] a;
 
-    public static l7d a(yd3 yd3Var, v68 v68Var) {
-        yd3Var.f(v68Var.a, 0, 8, false);
-        v68Var.N(0);
-        return new l7d(v68Var.m(), v68Var.r());
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

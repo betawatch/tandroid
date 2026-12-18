@@ -1,13 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class r80 implements iz7 {
-    public static final r80 a = new r80();
-    public static final se4 b = new se4("messagingClientEvent", o40.o(o40.n(v59.class, new ty(1))));
+import android.view.View;
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        ((jz7) obj2).a(b, ((hm7) obj).a);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r80 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uy8 b;
+
+    public /* synthetic */ r80(uy8 uy8Var, byte b) {
+        this.a = b;
+        this.b = uy8Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        uy8 uy8Var = this.b;
+        switch (b) {
+            case 0:
+                uy8Var.b(true);
+                break;
+            case 1:
+                uy8Var.b(true);
+                break;
+            case 2:
+                uy8Var.b(true);
+                break;
+            default:
+                uy8Var.b(true);
+                break;
+        }
     }
 }

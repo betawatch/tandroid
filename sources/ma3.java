@@ -1,169 +1,161 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.view.View;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.DataAutoDownloadActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ma3 {
-    public final /* synthetic */ kq7 a;
-    public final /* synthetic */ oh9 b;
-    public final /* synthetic */ rh9 c;
-    public final /* synthetic */ jb3 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ma3 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public ma3(kq7 kq7Var, oh9 oh9Var, rh9 rh9Var, jb3 jb3Var) {
-        this.a = kq7Var;
-        this.b = oh9Var;
-        this.c = rh9Var;
-        this.d = jb3Var;
+    public /* synthetic */ ma3(f71 f71Var, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, boolean[] zArr, jz0 jz0Var, f71 f71Var2, nx0 nx0Var, int i) {
+        this.c = f71Var;
+        this.d = tL_messages_requestUrlAuth;
+        this.e = zArr;
+        this.f = jz0Var;
+        this.h = f71Var2;
+        this.n = nx0Var;
+        this.b = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0084, code lost:
-    
-        if (r10.d(r0) != r6) goto L50;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00a9 A[Catch: all -> 0x00c9, TRY_LEAVE, TryCatch #2 {all -> 0x00c9, blocks: (B:27:0x004b, B:28:0x00a1, B:30:0x00a9), top: B:26:0x004b }] */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00be  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x008a A[Catch: all -> 0x00d4, TRY_LEAVE, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00cc A[Catch: all -> 0x00d4, TRY_ENTER, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0024  */
-    /* JADX WARN: Type inference failed for: r4v3, types: [kq7] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(t93 t93Var, rz2 rz2Var) {
-        la3 la3Var;
-        int i;
-        oh9 oh9Var;
-        rh9 rh9Var;
-        jb3 jb3Var;
-        mq7 mq7Var;
-        jw4 jw4Var;
-        kq7 kq7Var;
-        kq7 kq7Var2;
-        rh9 rh9Var2;
-        Object obj;
-        try {
-            if (rz2Var instanceof la3) {
-                la3Var = (la3) rz2Var;
-                int i2 = la3Var.n;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    la3Var.n = i2 - TLObject.FLAG_31;
-                    Object obj2 = la3Var.f;
-                    i = la3Var.n;
-                    m03 m03Var = m03.a;
-                    if (i != 0) {
-                        e9f.b(obj2);
-                        la3Var.a = t93Var;
-                        kq7 kq7Var3 = this.a;
-                        la3Var.b = kq7Var3;
-                        oh9Var = this.b;
-                        la3Var.c = oh9Var;
-                        rh9Var = this.c;
-                        la3Var.d = rh9Var;
-                        jb3Var = this.d;
-                        la3Var.e = jb3Var;
-                        la3Var.n = 1;
-                        mq7Var = (mq7) kq7Var3;
-                        jw4Var = t93Var;
-                    } else {
-                        if (i != 1) {
-                            if (i != 2) {
-                                if (i != 3) {
-                                    vrb.b("call to 'resume' before 'invoke' with coroutine");
-                                    return null;
-                                }
-                                obj = la3Var.c;
-                                rh9Var2 = (rh9) la3Var.b;
-                                kq7Var = (kq7) la3Var.a;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        JSONObject jSONObject = null;
+        int i = this.b;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        Object obj6 = this.c;
+        switch (b) {
+            case 0:
+                ((DataAutoDownloadActivity) obj6).v0((c3c) obj5, (c3c[]) obj4, this.b, (my6[]) obj3, (f3c[]) obj2, (AnimatorSet[]) obj, view);
+                break;
+            case 1:
+                TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) obj5;
+                boolean[] zArr = (boolean[]) obj4;
+                jz0 jz0Var = (jz0) obj3;
+                f71 f71Var = (f71) obj2;
+                nx0 nx0Var = (nx0) obj;
+                if (!((f71) obj6).U) {
+                    if (tL_messages_requestUrlAuth != null && !TextUtils.isEmpty(tL_messages_requestUrlAuth.url)) {
+                        if (!f71Var.U) {
+                            f71Var.setLoading(true);
+                            if (nx0Var != null) {
+                                boolean z = nx0.U0;
                                 try {
-                                    e9f.b(obj2);
-                                    rh9Var2.a = obj;
-                                    Object obj3 = rh9Var2.a;
-                                    ((mq7) kq7Var).f(null);
-                                    return obj3;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    ((mq7) kq7Var).f(null);
-                                    throw th;
+                                    jSONObject = new JSONObject();
+                                } catch (Exception unused) {
                                 }
+                                nx0Var.v("oauth_result_failed", jSONObject);
                             }
-                            jb3Var = (jb3) la3Var.c;
-                            rh9Var2 = (rh9) la3Var.b;
-                            kq7Var2 = (kq7) la3Var.a;
-                            try {
-                                e9f.b(obj2);
-                                if (!gy5.a(obj2, rh9Var2.a)) {
-                                    kq7Var = kq7Var2;
-                                    Object obj32 = rh9Var2.a;
-                                    ((mq7) kq7Var).f(null);
-                                    return obj32;
-                                }
-                                la3Var.a = kq7Var2;
-                                la3Var.b = rh9Var2;
-                                la3Var.c = obj2;
-                                la3Var.n = 3;
-                                if (jb3Var.i(obj2, false, la3Var) != m03Var) {
-                                    obj = obj2;
-                                    kq7Var = kq7Var2;
-                                    rh9Var2.a = obj;
-                                    Object obj322 = rh9Var2.a;
-                                    ((mq7) kq7Var).f(null);
-                                    return obj322;
-                                }
-                                return m03Var;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                kq7Var = kq7Var2;
-                                ((mq7) kq7Var).f(null);
-                                throw th;
-                            }
+                            TLRPC.TL_messages_declineUrlAuth tL_messages_declineUrlAuth = new TLRPC.TL_messages_declineUrlAuth();
+                            tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
+                            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_declineUrlAuth, new tc((byte) 0), new tm7(zArr, jz0Var, (byte) 3));
+                            break;
                         }
-                        jb3Var = la3Var.e;
-                        rh9 rh9Var3 = la3Var.d;
-                        oh9Var = (oh9) la3Var.c;
-                        ?? r4 = (kq7) la3Var.b;
-                        jw4 jw4Var2 = (jw4) la3Var.a;
-                        e9f.b(obj2);
-                        rh9Var = rh9Var3;
-                        jw4Var = jw4Var2;
-                        mq7Var = r4;
+                    } else {
+                        zArr[0] = true;
+                        jz0Var.dismiss();
+                        break;
                     }
-                    if (!oh9Var.a) {
-                        throw new IllegalStateException("InitializerApi.updateData should not be called after initialization is complete.");
-                    }
-                    Object obj4 = rh9Var.a;
-                    la3Var.a = mq7Var;
-                    la3Var.b = rh9Var;
-                    la3Var.c = jb3Var;
-                    la3Var.d = null;
-                    la3Var.e = null;
-                    la3Var.n = 2;
-                    Object invoke = jw4Var.invoke(obj4, la3Var);
-                    if (invoke != m03Var) {
-                        kq7Var2 = mq7Var;
-                        obj2 = invoke;
-                        rh9Var2 = rh9Var;
-                        if (!gy5.a(obj2, rh9Var2.a)) {
-                        }
-                    }
-                    return m03Var;
                 }
-            }
-            if (!oh9Var.a) {
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            kq7Var = mq7Var;
-            ((mq7) kq7Var).f(null);
-            throw th;
+                break;
+            case 2:
+                f71 f71Var2 = (f71) obj6;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
+                jz0[] jz0VarArr = (jz0[]) obj4;
+                f6c f6cVar = (f6c) obj3;
+                boolean[] zArr2 = (boolean[]) obj2;
+                Activity activity = (Activity) obj;
+                if (!f71Var2.U) {
+                    f71Var2.setLoading(true);
+                    if (starsSubscription.chat_invite_hash == null) {
+                        if (starsSubscription.invoice_slug != null) {
+                            zArr2[0] = true;
+                            l21.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new hgb(f71Var2), null, false, true, false, false);
+                            break;
+                        }
+                    } else {
+                        TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite = new TLRPC.TL_messages_checkChatInvite();
+                        tL_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
+                        int i2 = this.b;
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new bw0(f71Var2, jz0VarArr, f6cVar, i2, tL_messages_checkChatInvite));
+                        break;
+                    }
+                }
+                break;
+            default:
+                boolean[] zArr3 = (boolean[]) obj6;
+                dy7[] dy7VarArr = (dy7[]) obj5;
+                f6c f6cVar2 = (f6c) obj4;
+                h7b h7bVar = (h7b) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
+                String str = (String) obj;
+                if (!zArr3[0]) {
+                    zArr3[0] = true;
+                    kw0 kw0Var = new kw0(zArr3, dy7VarArr, f6cVar2, h7bVar, (byte) 17);
+                    if (!wallettransaction.comment_encrypted_preparing) {
+                        c D = c.D(i);
+                        String str2 = wallettransaction.comment;
+                        c.S("decrypting transaction comment");
+                        D.F(true, false, false, new o(D, kw0Var, str, str2));
+                        break;
+                    } else {
+                        kw0Var.a(wallettransaction.comment, null);
+                        break;
+                    }
+                }
+                break;
         }
-        la3Var = new la3(this, rz2Var);
-        Object obj22 = la3Var.f;
-        i = la3Var.n;
-        m03 m03Var2 = m03.a;
-        if (i != 0) {
-        }
+    }
+
+    public /* synthetic */ ma3(f71 f71Var, TL_stars.StarsSubscription starsSubscription, int i, jz0[] jz0VarArr, f6c f6cVar, boolean[] zArr, Activity activity) {
+        this.c = f71Var;
+        this.d = starsSubscription;
+        this.b = i;
+        this.e = jz0VarArr;
+        this.f = f6cVar;
+        this.h = zArr;
+        this.n = activity;
+    }
+
+    public /* synthetic */ ma3(DataAutoDownloadActivity dataAutoDownloadActivity, c3c c3cVar, c3c[] c3cVarArr, int i, my6[] my6VarArr, f3c[] f3cVarArr, AnimatorSet[] animatorSetArr) {
+        this.c = dataAutoDownloadActivity;
+        this.d = c3cVar;
+        this.e = c3cVarArr;
+        this.b = i;
+        this.f = my6VarArr;
+        this.h = f3cVarArr;
+        this.n = animatorSetArr;
+    }
+
+    public /* synthetic */ ma3(boolean[] zArr, dy7[] dy7VarArr, f6c f6cVar, h7b h7bVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
+        this.c = zArr;
+        this.d = dy7VarArr;
+        this.e = f6cVar;
+        this.f = h7bVar;
+        this.h = wallettransaction;
+        this.b = i;
+        this.n = str;
     }
 }

@@ -1,7 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface b1a {
-    Object apply(Object obj);
+public final /* synthetic */ class b1a implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ c1a b;
+    public final /* synthetic */ d1a c;
+    public final /* synthetic */ View d;
+
+    public /* synthetic */ b1a(c1a c1aVar, d1a d1aVar, View view) {
+        this.b = c1aVar;
+        this.c = d1aVar;
+        this.d = view;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        d1a d1aVar = this.c;
+        c1a c1aVar = this.b;
+        switch (b) {
+            case 0:
+                c1aVar.getClass();
+                if (view != null) {
+                    view.post(new b1a(c1aVar, d1aVar, view));
+                    break;
+                }
+                break;
+            default:
+                if (d1aVar != null) {
+                    c1aVar.getClass();
+                    ug7 ug7Var = d1aVar.b;
+                    if (ug7Var != null) {
+                        ug7Var.N0 = true;
+                    }
+                    ArrayList arrayList = d1aVar.n;
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        u4c u4cVar = (u4c) obj;
+                        if (u4cVar instanceof c1a) {
+                            ((c1a) u4cVar).x.clear();
+                        }
+                    }
+                } else {
+                    c1aVar.x.clear();
+                }
+                view.invalidate();
+                break;
+        }
+    }
+
+    public /* synthetic */ b1a(c1a c1aVar, View view, d1a d1aVar) {
+        this.b = c1aVar;
+        this.d = view;
+        this.c = d1aVar;
+    }
 }

@@ -1,74 +1,207 @@
 // default package
 
-import android.view.View;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cp9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wp9 b;
-    public final /* synthetic */ wl0 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class cp9 extends a87 implements ServiceConnection {
+    public static final /* synthetic */ int K = 0;
+    public wo9 H;
+    public boolean I;
+    public dp9 J;
+    public final ComponentName r;
+    public final yo9 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
 
-    public /* synthetic */ cp9(wp9 wp9Var, wl0 wl0Var, byte b) {
-        this.a = b;
-        this.b = wp9Var;
-        this.c = wl0Var;
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wl0 wl0Var = this.c;
-        wp9 wp9Var = this.b;
-        switch (b) {
-            case 0:
-                View J1 = wp9Var.Q.J1(wl0Var);
-                boolean z = J1 instanceof ds9;
-                mr9 mr9Var = wp9Var.Q;
-                if (!z) {
-                    mr9Var.h3.O(false);
-                    break;
-                } else {
-                    ((ds9) J1).g(wl0Var, mr9Var.getMapDelegate());
-                    break;
-                }
-            case 1:
-                mr9 mr9Var2 = wp9Var.Q;
-                ArrayList arrayList = mr9.B4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                mr9Var2.e5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 2:
-                wp9Var.Q.f5(wl0Var, new TL_iv.pageBlockPreformatted());
-                break;
-            case 3:
-                wp9Var.Q.f5(wl0Var, new TL_iv.pageBlockFooter());
-                break;
-            case 4:
-                wp9Var.Q.f5(wl0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 5:
-                mr9 mr9Var3 = wp9Var.Q;
-                ArrayList arrayList2 = mr9.B4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                mr9Var3.e5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 6:
-                wp9Var.Q.g5(wl0Var, 0);
-                break;
-            case 7:
-                wp9Var.Q.g5(wl0Var, 1);
-                break;
-            case 8:
-                wp9Var.Q.g5(wl0Var, 2);
-                break;
-            default:
-                wp9Var.Q.g5(wl0Var, 3);
-                break;
+    public cp9(Context context, ComponentName componentName) {
+        super(context, new hn4((Object) componentName, (byte) 18));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new yo9();
+    }
+
+    @Override // a87
+    public final y77 c(String str) {
+        if (str == null) {
+            nn6.k("initialMemberRouteId cannot be null.");
+            return null;
         }
+        zv4 zv4Var = (zv4) this.n;
+        if (zv4Var != null) {
+            List list = zv4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((d77) list.get(i)).d().equals(str)) {
+                    ap9 ap9Var = new ap9(this, str);
+                    this.w.add(ap9Var);
+                    if (this.I) {
+                        ap9Var.b(this.H);
+                    }
+                    r();
+                    return ap9Var;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // a87
+    public final z77 d(String str) {
+        if (str != null) {
+            return o(str, null);
+        }
+        nn6.k("routeId cannot be null");
+        return null;
+    }
+
+    @Override // a87
+    public final z77 e(String str, String str2) {
+        if (str == null) {
+            nn6.k("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return o(str, str2);
+        }
+        nn6.k("routeGroupId cannot be null");
+        return null;
+    }
+
+    @Override // a87
+    public final void f(f77 f77Var) {
+        if (this.I) {
+            wo9 wo9Var = this.H;
+            int i = wo9Var.d;
+            wo9Var.d = i + 1;
+            wo9Var.b(10, i, 0, f77Var != null ? f77Var.a : null, null);
+        }
+        r();
+    }
+
+    public final void n() {
+        if (this.y) {
+            return;
+        }
+        Intent intent = new Intent("android.media.MediaRouteProviderService");
+        intent.setComponent(this.r);
+        try {
+            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
+        } catch (SecurityException unused) {
+        }
+    }
+
+    public final bp9 o(String str, String str2) {
+        zv4 zv4Var = (zv4) this.n;
+        if (zv4Var == null) {
+            return null;
+        }
+        List list = zv4Var.b;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            if (((d77) list.get(i)).d().equals(str)) {
+                bp9 bp9Var = new bp9(this, str, str2);
+                this.w.add(bp9Var);
+                if (this.I) {
+                    bp9Var.b(this.H);
+                }
+                r();
+                return bp9Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (this.y) {
+            p();
+            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        wo9 wo9Var = new wo9(this, messenger);
+                        int i = wo9Var.d;
+                        wo9Var.d = i + 1;
+                        wo9Var.h = i;
+                        if (wo9Var.b(1, i, 4, null, null)) {
+                            try {
+                                wo9Var.a.getBinder().linkToDeath(wo9Var, 0);
+                                this.H = wo9Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                wo9Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.H != null) {
+            g(null);
+            this.I = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((xo9) arrayList.get(i)).c();
+            }
+            wo9 wo9Var = this.H;
+            wo9Var.b(2, 0, 0, null, null);
+            wo9Var.b.b.clear();
+            wo9Var.a.getBinder().unlinkToDeath(wo9Var, 0);
+            wo9Var.r.s.post(new vo9(wo9Var, (byte) 0));
+            this.H = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            }
+        }
+    }
+
+    public final void r() {
+        if (!this.x || (((f77) this.h) == null && this.w.isEmpty())) {
+            q();
+        } else {
+            n();
+        }
+    }
+
+    public final String toString() {
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

@@ -2,35 +2,35 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 final class s {
-    private final ofd a;
-    private final ofd b;
-    private final ofd c;
-    private final ofd d;
-    private final ofd e;
+    private final aqd a;
+    private final aqd b;
+    private final aqd c;
+    private final aqd d;
+    private final aqd e;
 
     public s(Context context, r rVar) {
         ad adVar;
         m mVar;
         m mVar2;
         if (context == null) {
-            bbd.f("instance cannot be null");
+            ild.c("instance cannot be null");
             throw null;
         }
-        gl0 gl0Var = new gl0(context, (byte) 2);
-        this.a = gl0Var;
+        rl0 rl0Var = new rl0(context, (byte) 2);
+        this.a = rl0Var;
         adVar = ac.a;
-        kfd b = kfd.b(adVar);
+        wpd b = wpd.b(adVar);
         this.b = b;
         mVar = l.a;
-        au auVar = new au(gl0Var, mVar);
+        au auVar = new au(rl0Var, mVar);
         this.c = auVar;
         mVar2 = l.a;
-        kfd b2 = kfd.b(new al(gl0Var, b, auVar, mVar2));
+        wpd b2 = wpd.b(new al(rl0Var, b, auVar, mVar2));
         this.d = b2;
-        this.e = kfd.b(new ab(b2));
+        this.e = wpd.b(new ab(b2));
     }
 
     public final IntegrityManager a() {

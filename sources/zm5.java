@@ -1,90 +1,177 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class zm5 {
-    public static final zm5 d;
-    public static final zm5 e;
-    public static final zm5 f;
-    public static final zm5 h;
-    public static final zm5 n;
-    public static final zm5 r;
-    public static final zm5 s;
-    public static final zm5 w;
-    public static final zm5 x;
-    public static final /* synthetic */ zm5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
+public abstract class zm5 extends FrameLayout implements c6c {
+    public t3b a;
+    public t3b b;
+    public ImageView c;
+    public ImageView d;
+    public byte e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public Paint r;
 
-    static {
-        zm5 zm5Var = new zm5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = zm5Var;
-        zm5 zm5Var2 = new zm5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = zm5Var2;
-        zm5 zm5Var3 = new zm5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = zm5Var3;
-        zm5 zm5Var4 = new zm5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = zm5Var4;
-        zm5 zm5Var5 = new zm5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = zm5Var5;
-        zm5 zm5Var6 = new zm5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = zm5Var6;
-        zm5 zm5Var7 = new zm5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = zm5Var7;
-        zm5 zm5Var8 = new zm5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = zm5Var8;
-        zm5 zm5Var9 = new zm5();
-        x = zm5Var9;
-        y = new zm5[]{zm5Var, zm5Var2, zm5Var3, zm5Var4, zm5Var5, zm5Var6, zm5Var7, zm5Var8, zm5Var9};
+    public final void a(int i, int i2) {
+        t3b t3bVar = this.a;
+        m7c.q(t3bVar);
+        ImageView imageView = this.c;
+        m7c.q(imageView);
+        t3bVar.setTextColor(i2);
+        t3bVar.setTag(null);
+        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        imageView.setTag(null);
     }
 
-    public zm5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
+    public final void b(int i, String str, boolean z) {
+        this.a.l(str, false);
+        t3b t3bVar = this.b;
+        t3bVar.l(null, false);
+        ImageView imageView = this.c;
+        imageView.setImageResource(i);
+        imageView.setVisibility(0);
+        t3bVar.setVisibility(8);
+        this.d.setVisibility(8);
+        imageView.setPadding(0, cm.M(7.0f), 0, 0);
+        this.f = z;
+        setWillNotDraw(!z);
     }
 
-    public static zm5 valueOf(String str) {
-        return (zm5) Enum.valueOf(zm5.class, str);
+    public t3b getTextView() {
+        return this.a;
     }
 
-    public static zm5[] values() {
-        return (zm5[]) y.clone();
+    public ImageView getValueImageView() {
+        return this.d;
     }
 
-    public final void a() {
-        oj7.e1().edit().putInt(this.a, this.b).apply();
+    public t3b getValueTextView() {
+        return this.b;
     }
 
-    public final void b() {
-        SharedPreferences e1 = oj7.e1();
-        String str = this.a;
-        oj7.e1().edit().putInt(str, e1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (oj7.e1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 >= 1.0f) {
-                return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        ImageView imageView = this.c;
+        if (this.f) {
+            if (on6.a0) {
+                M = 0.0f;
+            } else {
+                M = cm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
             }
-            if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                return true;
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (on6.a0) {
+                i = cm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
+            } else {
+                i = 0;
             }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
         }
-        return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zm5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        CharSequence text = this.a.getText();
+        if (TextUtils.isEmpty(text)) {
+            return;
+        }
+        CharSequence text2 = this.b.getText();
+        if (TextUtils.isEmpty(text2)) {
+            accessibilityNodeInfo.setText(text);
+            return;
+        }
+        accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        byte b = this.n;
+        byte b2 = this.e;
+        t3b t3bVar = this.a;
+        ImageView imageView = this.d;
+        ImageView imageView2 = this.c;
+        int i5 = i4 - i2;
+        int i6 = i3 - i;
+        t3b t3bVar2 = this.b;
+        int textHeight = (i5 - t3bVar2.getTextHeight()) / 2;
+        int M2 = on6.a0 ? cm.M(b2) : 0;
+        t3bVar2.layout(M2, textHeight, t3bVar2.getMeasuredWidth() + M2, t3bVar2.getMeasuredHeight() + textHeight);
+        int textHeight2 = (i5 - t3bVar.getTextHeight()) / 2;
+        if (on6.a0) {
+            M = (getMeasuredWidth() - t3bVar.getMeasuredWidth()) - cm.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        } else {
+            M = cm.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        }
+        t3bVar.layout(M, textHeight2, t3bVar.getMeasuredWidth() + M, t3bVar.getMeasuredHeight() + textHeight2);
+        if (imageView2.getVisibility() == 0) {
+            int M3 = cm.M(5.0f);
+            int M4 = !on6.a0 ? cm.M(b) : (i6 - imageView2.getMeasuredWidth()) - cm.M(b);
+            imageView2.layout(M4, M3, imageView2.getMeasuredWidth() + M4, imageView2.getMeasuredHeight() + M3);
+        }
+        if (imageView.getVisibility() == 0) {
+            int measuredHeight = (i5 - imageView.getMeasuredHeight()) / 2;
+            int M5 = on6.a0 ? cm.M(23.0f) : (i6 - imageView.getMeasuredWidth()) - cm.M(23.0f);
+            imageView.layout(M5, measuredHeight, imageView.getMeasuredWidth() + M5, imageView.getMeasuredHeight() + measuredHeight);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        ImageView imageView = this.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = cm.M(48.0f);
+        t3b t3bVar = this.b;
+        t3bVar.measure(wz8.f(this.e, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cm.M(20.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - cm.M(r2 + 71)) - t3bVar.getTextWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cm.M(20.0f), TLObject.FLAG_30));
+        ImageView imageView2 = this.c;
+        if (imageView2.getVisibility() == 0) {
+            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        setMeasuredDimension(size, cm.M(50.0f) + (this.f ? 1 : 0));
+    }
+
+    public void setOffsetFromImage(int i) {
+        this.h = i;
+    }
+
+    public void setTextColor(int i) {
+        t3b t3bVar = this.a;
+        m7c.q(t3bVar);
+        t3bVar.setTextColor(i);
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        try {
+            this.r.setColor(j6c.v0(null, j6c.Pg, false));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

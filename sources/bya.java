@@ -1,69 +1,68 @@
 // default package
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bya implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class bya extends js4 {
+    public final /* synthetic */ qxa b0;
+    public final /* synthetic */ m0b c0;
 
-    public bya(Object obj) {
-        this.a = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bya(m0b m0bVar, Context context, f6c f6cVar, qxa qxaVar) {
+        super(context, f6cVar);
+        this.c0 = m0bVar;
+        this.b0 = qxaVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
+    @Override // js4
+    public final int getColumnsCount() {
+        return this.c0.d1[m0b.l0(this.b0.y) ? 1 : 0];
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof gic)) {
-            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+    @Override // js4
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.b0.y;
+        if (i == 0 || i == 5) {
+            return 2;
         }
-    }
-
-    @Override // android.text.SpanWatcher
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() <= 0 || !(obj instanceof gic)) {
-            if (Build.VERSION.SDK_INT < 28) {
-                if (i > i2) {
-                    i = 0;
-                }
-                if (i3 > i4) {
-                    i5 = i;
-                    i6 = 0;
-                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-                }
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
             }
-            i5 = i;
-            i6 = i3;
-            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.c0.z0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (m0b.l0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
         }
+        return 6;
     }
 
-    @Override // android.text.SpanWatcher
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() <= 0 || !(obj instanceof gic)) {
-            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+    @Override // js4, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        m0b m0bVar = this.c0;
+        Paint paint = m0bVar.K0;
+        if (m0bVar.N1 == null) {
+            paint.setColor(m0bVar.c0(j6c.X5));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        } else {
+            canvas2 = canvas;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+        super.onDraw(canvas2);
     }
 }

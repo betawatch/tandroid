@@ -1,46 +1,54 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Consumer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class l59 implements b67 {
-    public final aa3 a;
-    public final a88 b;
-    public final y37 c;
-    public final cif d;
-    public final int e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l59 implements Consumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public l59(aa3 aa3Var, zd3 zd3Var) {
-        a88 a88Var = new a88(zd3Var, (byte) 21);
-        y37 y37Var = new y37();
-        cif cifVar = new cif((byte) 17);
-        this.a = aa3Var;
-        this.b = a88Var;
-        this.c = y37Var;
-        this.d = cifVar;
-        this.e = TLObject.FLAG_20;
+    public /* synthetic */ l59(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // b67
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public final m59 d(nz6 nz6Var) {
-        nz6Var.b.getClass();
-        return new m59(nz6Var, this.a, this.b, this.c.G(nz6Var), this.d, this.e, null);
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.v7;
+                HashSet hashSet = profileActivity.q5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().m4.f(profileActivity.i1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.t4(true);
+                break;
+            default:
+                cm.f3(new gab(obj2, obj, (byte) 18));
+                break;
+        }
     }
 
-    @Override // b67
-    public final b67 a() {
-        return this;
-    }
-
-    @Override // b67
-    public final b67 b() {
-        return this;
-    }
-
-    @Override // b67
-    public final b67 c(ytf ytfVar) {
-        return this;
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

@@ -1,87 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import org.telegram.messenger.ImageReceiver;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class bu3 {
-    public static final Rect a = new Rect();
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class bu3 implements Executor {
+    public static final bu3 a;
+    public static final /* synthetic */ bu3[] b;
 
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
-        float O = f - bm.O(36.0f);
-        float O2 = f2 - bm.O(36.0f);
-        float O3 = f3 / bm.O(72.0f);
-        d(drawable, bm.O(9.66f) + O, bm.O(4.66f) + O2, 53);
-        canvas.save();
-        canvas.scale(O3, O3, f, f2);
-        drawable.draw(canvas);
-        canvas.restore();
+    static {
+        bu3 bu3Var = new bu3("INSTANCE", 0);
+        a = bu3Var;
+        b = new bu3[]{bu3Var};
     }
 
-    public static void b(Canvas canvas, Drawable drawable, float f) {
-        if (drawable == null || f == 0.0f) {
-            return;
-        }
-        if (f == 1.0f) {
-            drawable.draw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
-        drawable.draw(canvas);
-        canvas.restore();
+    public static bu3 valueOf(String str) {
+        return (bu3) Enum.valueOf(bu3.class, str);
     }
 
-    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
-        int i4 = i3 & 7;
-        int round = i4 != 3 ? i4 != 5 ? Math.round(f - (i / 2.0f)) : Math.round(f - i) : Math.round(f);
-        int i5 = i3 & uv7.w1;
-        int round2 = i5 != 48 ? i5 != 80 ? Math.round(f2 - (i2 / 2.0f)) : Math.round(f2 - i2) : Math.round(f2);
-        rect.set(round, round2, i + round, i2 + round2);
+    public static bu3[] values() {
+        return (bu3[]) b.clone();
     }
 
-    public static void d(Drawable drawable, float f, float f2, int i) {
-        if (drawable == null) {
-            return;
-        }
-        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
-    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
-        if (drawable != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, i3);
-            drawable.setBounds(rect);
-        }
-    }
-
-    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
-        if (imageReceiver != null) {
-            Rect rect = a;
-            c(rect, f, f2, i, i2, 17);
-            imageReceiver.j0(rect);
-        }
-    }
-
-    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
-        Rect rect = a;
-        if (drawable.getPadding(rect)) {
-            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
-        } else {
-            drawable.setBounds(i, i2, i3, i4);
-        }
-    }
-
-    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
-        Rect rect2 = a;
-        if (ninePatchDrawable.getPadding(rect2)) {
-            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
-        } else {
-            ninePatchDrawable.setBounds(rect);
-        }
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

@@ -1,160 +1,137 @@
 // default package
 
 import android.content.Context;
-import android.os.Handler;
-import java.util.concurrent.ExecutorService;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.d;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tp3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zp3 b;
+public class tp3 extends ksc {
+    public final int T;
+    public final int U;
+    public final boolean V;
+    public final sp3 W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public final ArrayList Z;
+    public boolean a0;
+    public boolean b0;
+    public final SpannableStringBuilder c0;
+    public int d0;
+    public int e0;
+    public boolean f0;
+    public boolean g0;
+    public boolean h0;
+    public int i0;
+    public int j0;
+    public String k0;
+    public final op3 l0;
+    public boolean m0;
+    public final gp3 n0;
 
-    public /* synthetic */ tp3(zp3 zp3Var, byte b) {
-        this.a = b;
-        this.b = zp3Var;
+    public tp3(bn9 bn9Var, Context context, int i, int i2, boolean z, f6c f6cVar) {
+        super(bn9Var, context, i, 0, true, null, f6cVar);
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.Z = new ArrayList();
+        this.l0 = new op3(this, (byte) 0);
+        this.m0 = true;
+        this.n0 = new gp3(this, (byte) 1);
+        this.w = new ob2(this, (byte) 19);
+        this.T = i;
+        this.U = i2;
+        this.V = z;
+        this.W = new sp3(i, new op3(this, (byte) 1));
+        this.c0 = cm.G2(cm.Q2(on6.M0(2131754162, null), -1, 0, new bg0(this, f6cVar, context), null), true);
+        O(false);
+        l47.d0(i).P0(true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        cq3 cq3Var;
-        cq3 cq3Var2;
-        cq3 cq3Var3;
-        byte b = this.a;
-        boolean z = false;
-        zp3 zp3Var = this.b;
-        switch (b) {
-            case 0:
-                byte b2 = zp3Var.r;
-                if ((b2 == 3 || b2 == 4) && !si3.B(zp3Var.f.a.F3)) {
-                    zp3Var.w.setIsland(true);
-                    break;
-                }
-                break;
-            case 1:
-                zp3Var.getClass();
-                DictationAsr.s0(true);
-                if (zp3Var.r == 1 && zp3Var.G != null) {
-                    zp3Var.w.setLanguage(null);
-                    cr3 cr3Var = zp3Var.G;
-                    ar3 ar3Var = cr3Var.I;
-                    Handler handler = cr3Var.f;
-                    if (!cr3Var.i && !cr3Var.h && cr3Var.n && cr3Var.l != null) {
-                        cr3Var.t = true;
-                        cr3Var.x = false;
-                        cr3Var.w = false;
-                        cr3Var.H = null;
-                        cr3Var.G = null;
-                        cr3Var.D = 0;
-                        cr3Var.E = 0;
-                        cr3Var.z = 0;
-                        cr3Var.y = 0;
-                        cr3Var.F = 0L;
-                        cr3Var.C = null;
-                        boolean z2 = cr3Var.A;
-                        Context context = cr3Var.a;
-                        if (!z2) {
-                            ExecutorService executorService = DictationLid.a;
-                            if (DictationAsr.H()) {
-                                jp3[] a0 = DictationAsr.a0();
-                                int length = a0.length;
-                                int i = 0;
-                                while (true) {
-                                    if (i < length) {
-                                        jp3 jp3Var = a0[i];
-                                        if (DictationAsr.D(jp3Var) && DictationAsr.L(jp3Var)) {
-                                            z = true;
-                                        } else {
-                                            i++;
-                                        }
-                                    }
-                                }
-                                DictationLid.a(context, z, true);
-                            }
-                        } else if (context == null) {
-                            ExecutorService executorService2 = DictationLid.a;
-                        } else {
-                            DictationLid.a(context, true, true);
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.k0);
+        bn9 bn9Var = this.d;
+        if (isEmpty) {
+            if (!this.m0) {
+                if (bn9Var != null) {
+                    for (int i = 0; i < bn9Var.getChildCount(); i++) {
+                        if (!(bn9Var.getChildAt(i) instanceof js4)) {
                         }
-                        cg4.b("Dictation: tinyasr: Auto-Detect picked, tinylid on (route " + cr3Var.m + ")");
-                        handler.removeCallbacks(ar3Var);
-                        handler.post(ar3Var);
-                        break;
                     }
                 }
-                break;
-            case 2:
-                az1 az1Var = zp3Var.f.a.F0;
-                if (az1Var != null) {
-                    az1Var.requestFocus();
+            }
+            this.W.a();
+            break;
+        }
+        if (this.h0 && !this.f0 && bn9Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= bn9Var.getChildCount()) {
                     break;
                 }
-                break;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = zp3Var.f.a;
-                chatActivityEnterView.F1 = 0L;
-                chatActivityEnterView.G1 = null;
-                break;
-            case 4:
-                d dVar = zp3Var.f;
-                String B = zp3Var.B();
-                bi3 bi3Var = new bi3(zp3Var, (byte) 4);
-                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
-                int i2 = ChatActivityEnterView.U7;
-                chatActivityEnterView2.m1(B, bi3Var);
-                break;
-            case 5:
-                az1 az1Var2 = zp3Var.f.a.F0;
-                if (az1Var2 != null) {
-                    az1Var2.requestFocus();
-                    break;
+                if (!(bn9Var.getChildAt(i2) instanceof js4)) {
+                    i2++;
+                } else if (this.h0 && !this.f0 && !TextUtils.isEmpty(this.k0)) {
+                    X(true);
                 }
-                break;
-            case 6:
-                if (zp3Var.r == 3 && (cq3Var = zp3Var.s) != null) {
-                    cq3Var.e();
-                    break;
+            }
+        }
+        this.m0 = false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void X(boolean z) {
+        this.f0 = true;
+        int i = this.j0 + 1;
+        this.j0 = i;
+        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
+        tL_messages_searchGlobal.broadcasts_only = false;
+        int i2 = this.U;
+        if (i2 != 0) {
+            tL_messages_searchGlobal.flags |= 1;
+            tL_messages_searchGlobal.folder_id = i2;
+        }
+        tL_messages_searchGlobal.q = this.k0;
+        tL_messages_searchGlobal.limit = 25;
+        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        int i3 = this.T;
+        if (z) {
+            ArrayList arrayList = this.Z;
+            if (!arrayList.isEmpty()) {
+                ug7 ug7Var = (ug7) y40.g(1, arrayList);
+                tL_messages_searchGlobal.offset_rate = this.i0;
+                tL_messages_searchGlobal.offset_id = ug7Var.f1();
+                if (ug7Var.k.peer_id == null) {
+                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                } else {
+                    tL_messages_searchGlobal.offset_peer = ep7.s1(i3).m1(ug7Var.k.peer_id);
                 }
-                break;
-            case 7:
-                if (zp3Var.r == 1) {
-                    zp3Var.Q(true);
-                    break;
+                cm.g3(new ou1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
+                if (z) {
+                    this.g0 = true;
+                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+                    tL_contacts_search.limit = 30;
+                    tL_contacts_search.bots = true;
+                    tL_contacts_search.q = this.k0;
+                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new tc((byte) 0), new ai2(this, tL_contacts_search, (byte) 10));
+                    return;
                 }
-                break;
-            case 8:
-                if (zp3Var.r == 1) {
-                    zp3Var.Q(false);
-                    break;
-                }
-                break;
-            case 9:
-                zp3Var.b(0.0f, 320L, f73.h);
-                bm.g3(new tp3(zp3Var, (byte) 12), 360L);
-                break;
-            case 10:
-                if (!zp3Var.s()) {
-                    zp3Var.f.d(null);
-                    zp3Var.b(0.0f, 240L, f73.g);
-                    break;
-                }
-                break;
-            case 11:
-                if (!zp3Var.s() && (cq3Var2 = zp3Var.s) != null) {
-                    cq3Var2.setShown(false);
-                    break;
-                }
-                break;
-            default:
-                if (!zp3Var.s() && (cq3Var3 = zp3Var.s) != null) {
-                    cq3Var3.e();
-                    break;
-                }
-                break;
+                return;
+            }
+        }
+        tL_messages_searchGlobal.offset_rate = 0;
+        tL_messages_searchGlobal.offset_id = 0;
+        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
+        cm.g3(new ou1(this, i, tL_messages_searchGlobal, z, (byte) 3), !z ? 800L : 0L);
+        if (z) {
         }
     }
 }

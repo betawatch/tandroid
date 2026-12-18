@@ -1,75 +1,43 @@
 // default package
 
-import android.webkit.JavascriptInterface;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class lm8 {
-    public final /* synthetic */ jl8 a;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
 
-    public lm8(jl8 jl8Var) {
-        this.a = jl8Var;
+    public lm8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+        this.a = f;
+        this.b = f4;
+        this.c = f7;
+        this.d = f2;
+        this.e = f5;
+        this.f = f8;
+        this.g = f3;
+        this.h = f6;
+        this.i = f9;
     }
 
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        bm.f3(new mi7(this, Integer.parseInt(str), (byte) 11));
-    }
-
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        bm.f3(new jm8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.K = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.J = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        jl8 jl8Var = this.a;
-        jl8Var.I = i * 1000;
-        String str = jl8Var.s;
-        if (str != null) {
-            jl8Var.g(str);
-            jl8Var.s = null;
+    public static lm8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        float f9 = ((f - f3) + f5) - f7;
+        float f10 = ((f2 - f4) + f6) - f8;
+        if (f9 == 0.0f && f10 == 0.0f) {
+            return new lm8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
         }
-    }
-
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        int i;
-        int parseInt = Integer.parseInt(str);
-        jl8 jl8Var = this.a;
-        boolean z = jl8Var.H;
-        boolean z2 = false;
-        byte b = 1;
-        jl8Var.H = parseInt == 1 || parseInt == 3;
-        jl8Var.a(z);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt == 2) {
-                    i = 3;
-                } else if (parseInt != 3) {
-                    i = 1;
-                }
-            } else {
-                i = 3;
-            }
-            z2 = true;
-        } else {
-            i = 4;
-        }
-        if (i == 3 && jl8Var.h.getVisibility() != 4) {
-            bm.g3(new jm8(this, b), 300L);
-        }
-        bm.f3(new dy6(this, z2, i, b));
+        float f11 = f3 - f5;
+        float f12 = f7 - f5;
+        float f13 = f4 - f6;
+        float f14 = f8 - f6;
+        float f15 = (f11 * f14) - (f12 * f13);
+        float c = y40.c(f12, f10, f14 * f9, f15);
+        float c2 = y40.c(f9, f13, f11 * f10, f15);
+        return new lm8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

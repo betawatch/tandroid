@@ -1,13 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zvf extends skf {
-    public final boolean i(Object obj) {
-        if (!skf.f.d(this, null, skf.h)) {
-            return false;
+public abstract class zvf {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
+                return;
+            }
         }
-        skf.d(this);
-        return true;
+        throw gff.c();
+    }
+
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw gff.c();
+        }
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+    }
+
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw gff.c();
+        }
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    }
+
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

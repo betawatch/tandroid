@@ -1,7 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public abstract class jee extends xed implements tle {
-    public static final /* synthetic */ int b = 0;
+public final class jee {
+    public static final u8e b = new u8e((byte) 1);
+    public final xee a;
+
+    public jee() {
+        pge pgeVar;
+        try {
+            pgeVar = (pge) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            pgeVar = b;
+        }
+        pge[] pgeVarArr = {u8e.b, pgeVar};
+        xee xeeVar = new xee();
+        xeeVar.a = pgeVarArr;
+        Charset charset = g9e.a;
+        this.a = xeeVar;
+    }
 }

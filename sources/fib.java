@@ -1,47 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fib implements gib, o6d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class fib extends gl2 {
+    public static final /* synthetic */ br4 h;
+    public static final /* synthetic */ br4 n;
+    public long[] f;
 
-    public /* synthetic */ fib(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    static {
+        ff4 ff4Var = new ff4(fib.class, "StaticChunkOffsetBox.java");
+        h = ff4Var.e(ff4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = ff4Var.e(ff4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
-    @Override // o6d
-    public final InputStream a() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
-                break;
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = jhe.a(dcf.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = dcf.g(byteBuffer);
         }
-        return new FileInputStream(file);
     }
 
-    @Override // gib
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
         }
-        return BitmapFactory.decodeFile(file.getPath(), options);
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

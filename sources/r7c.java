@@ -1,127 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class r7c implements h97 {
-    public n87 a;
-    public r87 b;
-    public final /* synthetic */ Toolbar c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class r7c {
+    public final String a;
+    public final String b;
 
-    public r7c(Toolbar toolbar) {
-        this.c = toolbar;
+    public r7c(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // h97
-    public final boolean b(gob gobVar) {
-        return false;
+    public static boolean a(r7c r7cVar, r7c r7cVar2) {
+        if (r7cVar == r7cVar2) {
+            return true;
+        }
+        if (r7cVar == null || r7cVar2 == null) {
+            return false;
+        }
+        return r7cVar.equals(r7cVar2);
     }
 
-    @Override // h97
-    public final boolean c() {
-        return false;
+    public static r7c c(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatTheme) {
+            return new r7c(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
+        }
+        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+            return new r7c(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+        }
+        return null;
     }
 
-    @Override // h97
-    public final boolean g(r87 r87Var) {
-        Toolbar toolbar = this.c;
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof yn2) {
-            ((yn2) callback).onActionViewCollapsed();
-        }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.V;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
-        }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        r87Var.C = false;
-        r87Var.n.p(false);
-        toolbar.t();
-        return true;
+    public static r7c d(String str) {
+        return new r7c(str, null);
     }
 
-    @Override // h97
-    public final boolean i(r87 r87Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
-        }
-        View actionView = r87Var.getActionView();
-        toolbar.r = actionView;
-        this.b = r87Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            s7c h = Toolbar.h();
-            h.a = (toolbar.E & uv7.w1) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((s7c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.V.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        r87Var.C = true;
-        r87Var.n.p(false);
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof yn2) {
-            ((yn2) callback).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
+    public final boolean b() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
     }
 
-    @Override // h97
-    public final void j() {
-        if (this.b != null) {
-            n87 n87Var = this.a;
-            if (n87Var != null) {
-                int size = n87Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
-                    }
-                }
-            }
-            g(this.b);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof r7c)) {
+            return false;
         }
+        r7c r7cVar = (r7c) obj;
+        String str = this.a;
+        String replace = str == null ? null : str.replace("️", "");
+        String str2 = r7cVar.a;
+        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, r7cVar.b);
     }
 
-    @Override // h97
-    public final void k(Context context, n87 n87Var) {
-        r87 r87Var;
-        n87 n87Var2 = this.a;
-        if (n87Var2 != null && (r87Var = this.b) != null) {
-            n87Var2.d(r87Var);
-        }
-        this.a = n87Var;
-    }
-
-    @Override // h97
-    public final void e(n87 n87Var, boolean z) {
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
+        String str2 = this.b;
+        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
     }
 }

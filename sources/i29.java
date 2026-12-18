@@ -1,172 +1,30 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.RadialProgress2;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class i29 {
+    public static final i29 a;
+    public static final i29 b;
+    public static final i29 c;
+    public static final /* synthetic */ i29[] d;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class i29 extends mf0 implements ur5 {
-    public final int H;
-    public RadialProgress2 I;
-    public ValueAnimator J;
-    public float K;
-    public long L;
-    public boolean M;
-    public final int N;
-    public final Paint O;
-    public d29 P;
-    public final /* synthetic */ n29 Q;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i29(n29 n29Var, Context context, int i, Paint paint) {
-        super(context);
-        this.Q = n29Var;
-        this.H = bm.M(64.0f);
-        this.L = -1L;
-        this.N = i;
-        this.O = paint;
-        setLayerNum(n29Var.m1);
+    static {
+        i29 i29Var = new i29("DEFAULT", 0);
+        a = i29Var;
+        i29 i29Var2 = new i29("VERY_LOW", 1);
+        b = i29Var2;
+        i29 i29Var3 = new i29("HIGHEST", 2);
+        c = i29Var3;
+        d = new i29[]{i29Var, i29Var2, i29Var3};
     }
 
-    @Override // ur5
-    public final void a(d29 d29Var) {
-        this.P = d29Var;
+    public static i29 valueOf(String str) {
+        return (i29) Enum.valueOf(i29.class, str);
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        n29 n29Var = this.Q;
-        if (n29Var.h1) {
-            n29Var.invalidate();
-        }
-        d29 d29Var = this.P;
-        if (d29Var != null) {
-            d29Var.run();
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        n29 n29Var = this.Q;
-        float[] fArr = n29Var.P0;
-        ArrayList arrayList = n29Var.c1;
-        RectF rectF = n29Var.O0;
-        an8 an8Var = n29Var.i1;
-        if (an8Var == null || !an8Var.n) {
-            if (this.I != null) {
-                int k = n29Var.E0.k(this.N);
-                if (n29Var.j1) {
-                    k--;
-                }
-                Drawable t = getImageReceiver().t();
-                Object[] objArr = 0;
-                long j = 0;
-                if (k >= arrayList.size() || arrayList.get(k) == null ? t == null || (this.M && (!(t instanceof fn) || ((fn) t).d[4] <= 0)) : ((Float) arrayList.get(k)).floatValue() < 1.0f) {
-                    if (this.L < 0) {
-                        this.L = System.currentTimeMillis();
-                    } else {
-                        long currentTimeMillis = System.currentTimeMillis() - this.L;
-                        long j2 = this.M ? 250L : 750L;
-                        if (currentTimeMillis <= 250 + j2 && currentTimeMillis > j2) {
-                            this.I.E = f73.f.getInterpolation((currentTimeMillis - j2) / 250.0f);
-                        }
-                    }
-                    if (n29Var.h1) {
-                        invalidate();
-                    } else {
-                        postInvalidateOnAnimation();
-                    }
-                    invalidate();
-                } else if (this.J == null) {
-                    RadialProgress2 radialProgress2 = this.I;
-                    if ((radialProgress2.c ? radialProgress2.j : radialProgress2.i).w < 1.0f) {
-                        radialProgress2.n(true, 1.0f);
-                        j = 100;
-                    }
-                    this.K = this.I.E;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    this.J = ofFloat;
-                    ofFloat.setStartDelay(j);
-                    this.J.setDuration((long) (this.K * 250.0f));
-                    this.J.setInterpolator(f73.f);
-                    this.J.addUpdateListener(new h29(this, objArr == true ? 1 : 0));
-                    this.J.addListener(new eo(this, k, (byte) 7));
-                    this.J.start();
-                }
-                int i = n29Var.n1;
-                Paint paint = this.O;
-                if (i == 0 && n29Var.o1 == 0) {
-                    canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                    if (i == n29Var.o1) {
-                        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                        float f = n29Var.n1;
-                        canvas2.drawRoundRect(rectF, f, f, paint);
-                    } else {
-                        n29Var.N0.reset();
-                        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                        for (int i2 = 0; i2 < 4; i2++) {
-                            fArr[i2] = n29Var.n1;
-                            fArr[i2 + 4] = n29Var.o1;
-                        }
-                        n29Var.N0.addRoundRect(rectF, fArr, Path.Direction.CW);
-                        canvas2.drawPath(n29Var.N0, paint);
-                    }
-                }
-            } else {
-                canvas2 = canvas;
-            }
-            super.onDraw(canvas);
-            RadialProgress2 radialProgress22 = this.I;
-            if (radialProgress22 == null || radialProgress22.E <= 0.0f) {
-                return;
-            }
-            radialProgress22.draw(canvas2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (this.I != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + (this.Q.A0.getOccupyStatusBar() ? bm.m : 0);
-            int N = bm.N(80.0f);
-            RadialProgress2 radialProgress2 = this.I;
-            int i5 = this.H;
-            int i6 = (i2 - currentActionBarHeight) - N;
-            radialProgress2.o((i - i5) / 2, ft8.g(i6, i5, 2, currentActionBarHeight), (i + i5) / 2, ((i6 + i5) / 2) + currentActionBarHeight);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        super.invalidate(rect);
-        d29 d29Var = this.P;
-        if (d29Var != null) {
-            d29Var.run();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        d29 d29Var = this.P;
-        if (d29Var != null) {
-            d29Var.run();
-        }
+    public static i29[] values() {
+        return (i29[]) d.clone();
     }
 }

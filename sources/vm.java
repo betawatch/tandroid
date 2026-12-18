@@ -1,42 +1,114 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.View;
+import android.view.WindowManager;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class vm extends AnimatorListenerAdapter {
+public final /* synthetic */ class vm implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bn b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ vm(bn bnVar, byte b) {
+    public /* synthetic */ vm(Object obj, float f, float f2, float f3, float f4, byte b) {
         this.a = b;
-        this.b = bnVar;
+        this.f = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        Runnable runnable;
-        Runnable runnable2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float max;
         byte b = this.a;
-        bn bnVar = this.b;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                bnVar.scaleAnimator = null;
-                bn.lockPositionChanging = false;
+                cn cnVar = (cn) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cnVar.lastDrawnCy = cm.U1(f4, f3, floatValue);
+                cnVar.lastDrawnCx = cm.U1(f2, f, floatValue);
                 break;
             case 1:
-                bnVar.scaleAnimator = null;
-                runnable = bnVar.removedAction;
-                if (runnable != null) {
-                    runnable2 = bnVar.removedAction;
-                    runnable2.run();
-                    bnVar.removedAction = null;
+                cn1 cn1Var = (cn1) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cn1Var.k = nk4.z(f3, f4, floatValue2, f4);
+                cn1Var.l = nk4.z(f, f2, floatValue2, f2);
+                cn1Var.a.a(f3, f, false);
+                break;
+            case 2:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b15 b15Var = ((gr3) ((fr3) obj).b).a;
+                b15Var.d = nk4.z(f3, f4, floatValue3, f4);
+                b15Var.i = nk4.z(f, f2, floatValue3, f2);
+                break;
+            case 3:
+                s sVar = (s) obj;
+                y6c y6cVar = sVar.K;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = sVar.I2;
+                view.setAlpha(((f3 - f4) * floatValue4) + f4);
+                sVar.y.setFlashK(view.getAlpha());
+                ChatActivityEnterView.j9 = view.getAlpha();
+                WeakReference weakReference = ChatActivityEnterView.k9;
+                ChatActivityEnterView chatActivityEnterView = weakReference != null ? (ChatActivityEnterView) weakReference.get() : null;
+                if (chatActivityEnterView != null) {
+                    chatActivityEnterView.O2();
+                }
+                for (int i = 0; i < y6cVar.getChildCount(); i++) {
+                    View childAt = y6cVar.getChildAt(i);
+                    if (childAt.getBackground() instanceof hn0) {
+                        ((hn0) childAt.getBackground()).updateColors();
+                    }
+                    childAt.invalidate();
+                }
+                hn0 hn0Var = sVar.J2;
+                if (hn0Var != null) {
+                    hn0Var.updateColors();
+                }
+                sVar.O1.invalidate();
+                Activity parentActivity = sVar.f.getParentActivity();
+                if (parentActivity != null) {
+                    WindowManager.LayoutParams attributes = parentActivity.getWindow().getAttributes();
+                    if (f2 >= 0.0f || floatValue4 < 1.0f) {
+                        if (f2 < 0.0f) {
+                            f2 = f;
+                        }
+                        max = Math.max(0.01f, ((f2 - f) * floatValue4) + f);
+                    } else {
+                        max = -1.0f;
+                    }
+                    attributes.screenBrightness = max;
+                    parentActivity.getWindow().setAttributes(attributes);
                     break;
                 }
                 break;
             default:
-                bnVar.moveAnimator = null;
+                be1 be1Var = (be1) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                w4a w4aVar = be1Var.a;
+                w4aVar.setScaleX(cm.U1(f4, f3, floatValue5));
+                w4aVar.setScaleY(cm.U1(f4, f3, floatValue5));
+                w4aVar.setTranslationX(f2 * floatValue5);
+                w4aVar.setTranslationY(f * floatValue5);
+                float f5 = 1.0f - floatValue5;
+                w4aVar.setAlpha(f5);
+                be1Var.s = f5;
+                be1Var.invalidate();
                 break;
         }
     }

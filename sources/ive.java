@@ -1,23 +1,9 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class ive {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return gw3.b(edgeEffect);
-        }
-        return 0.0f;
-    }
-
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return gw3.c(edgeEffect, f, f2);
-        }
-        fw3.a(edgeEffect, f, f2);
-        return f;
-    }
+public interface ive extends List {
+    Object zza();
 }

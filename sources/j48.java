@@ -1,11 +1,48 @@
 // default package
 
-import android.graphics.fonts.Font;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class j48 {
-    public Font a;
-    public String b;
-    public String c;
+    public boolean a;
+    public boolean b;
+    public int c;
+    public int d;
+    public TLRPC.Document e;
+    public String f;
+    public String g;
+
+    public final Uri a(int i) {
+        if (!TextUtils.isEmpty(this.g)) {
+            return Uri.fromFile(new File(this.g));
+        }
+        TLRPC.Document document = this.e;
+        if (document == null) {
+            return null;
+        }
+        String str = document.file_name_fixed;
+        String B = kj4.B(document);
+        if (B == null) {
+            return null;
+        }
+        String lowerCase = B.toLowerCase();
+        if (!str.endsWith(lowerCase)) {
+            str = ny6.m(str, ".", lowerCase);
+        }
+        File file = new File(cm.E0(), str);
+        if (!file.exists()) {
+            try {
+                kj4.H(i);
+                cm.E(kj4.K(this.e), file);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        return Uri.fromFile(file);
+    }
 }

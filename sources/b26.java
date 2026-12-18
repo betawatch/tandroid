@@ -1,116 +1,70 @@
 // default package
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
+import android.os.SystemClock;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class b26 implements tv5 {
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ long c;
-    public static final /* synthetic */ long d;
-    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
-    private volatile /* synthetic */ int _isCompleting$volatile = 0;
-    private volatile /* synthetic */ Object _rootCause$volatile;
-    public final av7 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b26 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
 
-    static {
-        Unsafe unsafe = cy.a;
-        c = unsafe.objectFieldOffset(b26.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(b26.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(b26.class.getDeclaredField("_exceptionsHolder$volatile"));
+    public /* synthetic */ b26(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
     }
 
-    public b26(av7 av7Var, Throwable th) {
-        this.a = av7Var;
-        this._rootCause$volatile = th;
-    }
-
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            cy.a.putObjectVolatile(this, d, th);
-            return;
-        }
-        if (th != c2) {
-            Unsafe unsafe = cy.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-                return;
-            }
-            if (!(objectVolatile instanceof Throwable)) {
-                if (objectVolatile instanceof ArrayList) {
-                    ((ArrayList) objectVolatile).add(th);
-                    return;
-                } else {
-                    j95.j(objectVolatile, "State is ");
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        q5a q5aVar;
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                k26 k26Var = sVar.x;
+                if (sVar.o0 && sVar.getVisibility() == 0 && !sVar.O(true)) {
+                    k26Var.setAlpha(1.0f);
+                    k26Var.setScaleX(1.0f);
+                    k26Var.setScaleY(1.0f);
+                    sVar.K.setAlpha(1.0f);
+                    break;
                 }
-            }
-            if (th == objectVolatile) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(4);
-            arrayList.add(objectVolatile);
-            arrayList.add(th);
-            unsafe.putObjectVolatile(this, j, arrayList);
+                break;
+            case 1:
+                q5a q5aVar2 = sVar.a0;
+                if (q5aVar2 != null && q5aVar2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = sVar.K0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        sVar.a0();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                OvershootInterpolator overshootInterpolator = s.M2;
+                sVar.Y();
+                break;
+            case 3:
+                OvershootInterpolator overshootInterpolator2 = s.M2;
+                sVar.r();
+                break;
+            default:
+                OvershootInterpolator overshootInterpolator3 = s.M2;
+                r5a r5aVar = sVar.V;
+                if (r5aVar != null && (q5aVar = sVar.a0) != null) {
+                    if (q5aVar.a != 3) {
+                        if (q5aVar.e) {
+                            r5aVar.v();
+                            break;
+                        }
+                    } else {
+                        sVar.C();
+                        break;
+                    }
+                }
+                break;
         }
-    }
-
-    @Override // tv5
-    public final av7 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) cy.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        return c() != null;
-    }
-
-    public final boolean e() {
-        return cy.a.getIntVolatile(this, c) != 0;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = cy.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
-        } else {
-            if (!(objectVolatile instanceof ArrayList)) {
-                j95.j(objectVolatile, "State is ");
-                return null;
-            }
-            arrayList = (ArrayList) objectVolatile;
-        }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, iqd.e);
-        return arrayList;
-    }
-
-    @Override // tv5
-    public final boolean isActive() {
-        return c() == null;
-    }
-
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + cy.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

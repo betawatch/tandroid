@@ -1,24 +1,20 @@
 // default package
 
-import android.content.Context;
+import java.io.File;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class f91 extends hoa {
-    public final /* synthetic */ a91 m0;
-    public final /* synthetic */ g91 n0;
+public final class f91 {
+    public final File a;
+    public long b;
+    public long c;
+    public byte d;
+    public q06 e;
+    public ug7 f;
+    public int g;
+    public int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f91(g91 g91Var, Context context, a91 a91Var) {
-        super(0, null, context);
-        this.n0 = g91Var;
-        this.m0 = a91Var;
-    }
-
-    @Override // hoa
-    public final void a() {
-        j91 j91Var = this.n0.n;
-        a91 a91Var = this.m0;
-        j91Var.b((o81) a91Var.getTag(), a91Var);
+    public f91(File file) {
+        this.a = file;
     }
 }

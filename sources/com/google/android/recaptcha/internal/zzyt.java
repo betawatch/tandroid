@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class zzyt extends zzsn implements zztt {
     private static final zzyt zzb;
@@ -27,7 +27,7 @@ public final class zzyt extends zzsn implements zztt {
         if (i != 1) {
             zzytVar.zzh = i - 2;
         } else {
-            ji6.j("Can't get the number of an unknown enum value.");
+            nn6.k("Can't get the number of an unknown enum value.");
         }
     }
 
@@ -35,7 +35,7 @@ public final class zzyt extends zzsn implements zztt {
         if (i != 1) {
             zzytVar.zzf = i - 2;
         } else {
-            ji6.j("Can't get the number of an unknown enum value.");
+            nn6.k("Can't get the number of an unknown enum value.");
         }
     }
 
@@ -173,7 +173,7 @@ public final class zzyt extends zzsn implements zztt {
             case 29:
                 i = 31;
                 break;
-            case uv7.S /* 30 */:
+            case v18.S /* 30 */:
                 i = 32;
                 break;
             case 31:
@@ -236,25 +236,25 @@ public final class zzyt extends zzsn implements zztt {
             case 50:
                 i = 52;
                 break;
-            case uv7.n0 /* 51 */:
+            case v18.n0 /* 51 */:
                 i = 53;
                 break;
-            case uv7.o0 /* 52 */:
+            case v18.o0 /* 52 */:
                 i = 54;
                 break;
-            case uv7.p0 /* 53 */:
+            case v18.p0 /* 53 */:
                 i = 55;
                 break;
-            case uv7.q0 /* 54 */:
+            case v18.q0 /* 54 */:
                 i = 56;
                 break;
-            case uv7.r0 /* 55 */:
+            case v18.r0 /* 55 */:
                 i = 57;
                 break;
             case 56:
                 i = 58;
                 break;
-            case uv7.t0 /* 57 */:
+            case v18.t0 /* 57 */:
                 i = 59;
                 break;
             default:

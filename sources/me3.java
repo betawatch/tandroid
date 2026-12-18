@@ -1,34 +1,25 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class me3 extends n84 implements Executor {
-    public static final me3 c = new me3();
-    public static final g03 d;
+public final class me3 {
+    public long a;
+    public final c40 b;
+    public final tk1 c;
+    public final /* synthetic */ ne3 d;
 
-    static {
-        ekc ekcVar = ekc.c;
-        int i = jrb.a;
-        if (64 >= i) {
-            i = 64;
-        }
-        d = ekcVar.e(dbf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+    public me3(ne3 ne3Var, c40 c40Var, tk1 tk1Var, long j) {
+        this.d = ne3Var;
+        this.b = c40Var;
+        this.a = j;
+        this.c = tk1Var;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        c(v54.a, runnable);
-    }
-
-    @Override // g03
-    public final String toString() {
-        return "Dispatchers.IO";
+    public final void a(long j, ByteBuffer byteBuffer) {
+        nif.f(j >= this.a);
+        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
+        this.a = j;
     }
 }

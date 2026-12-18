@@ -1,132 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zd3 implements fb4 {
-    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
-    public static final x37 f = new x37(new yc3((byte) 12));
-    public static final x37 h = new x37(new yc3((byte) 13));
-    public li9 a;
-    public ytf b = new ytf(17);
-    public boolean c;
-    public boolean d;
+public abstract class zd3 extends w21 {
+    public boolean shouldBeSkipped;
+    public int skippedOutputBufferCount;
+    public long timeUs;
 
-    public final void a(int i, ArrayList arrayList) {
-        switch (i) {
-            case 0:
-                arrayList.add(new f4());
-                break;
-            case 1:
-                arrayList.add(new h4());
-                break;
-            case 2:
-                arrayList.add(new ob(1));
-                break;
-            case 3:
-                arrayList.add(new kk(1));
-                break;
-            case 4:
-                cb4 B = f.B(0);
-                if (B == null) {
-                    arrayList.add(new co4());
-                    break;
-                } else {
-                    arrayList.add(B);
-                    break;
-                }
-            case 5:
-                arrayList.add(new er4());
-                break;
-            case 6:
-                arrayList.add(new qs6(this.b, 0));
-                break;
-            case 7:
-                arrayList.add(new go7(1));
-                break;
-            case 8:
-                ytf ytfVar = this.b;
-                int g = 512 | iv4.g(3);
-                zu5 zu5Var = bv5.b;
-                arrayList.add(new iv4(ytfVar, g, null, li9.e, null));
-                arrayList.add(new oo7(this.b, uv7.p2));
-                break;
-            case 9:
-                arrayList.add(new sz7());
-                break;
-            case 10:
-                arrayList.add(new z69());
-                break;
-            case 11:
-                if (this.a == null) {
-                    zu5 zu5Var2 = bv5.b;
-                    this.a = li9.e;
-                }
-                arrayList.add(new vgc(1, 0, this.b, new g3c(0L), new qd(0, this.a, (byte) 6)));
-                break;
-            case 12:
-                k7d k7dVar = new k7d();
-                k7dVar.c = (byte) 0;
-                k7dVar.d = -1L;
-                k7dVar.f = -1;
-                k7dVar.g = -1L;
-                arrayList.add(k7dVar);
-                break;
-            case 14:
-                arrayList.add(new jm5(this.c ? 1 : 0, (byte) 1));
-                break;
-            case 15:
-                cb4 B2 = h.B(new Object[0]);
-                if (B2 != null) {
-                    arrayList.add(B2);
-                    break;
-                }
-                break;
-            case 16:
-                arrayList.add(new be0(0, this.b));
-                break;
-            case 17:
-                arrayList.add(new in0((byte) 1));
-                break;
-            case 18:
-                arrayList.add(new ee0((byte) 1));
-                break;
-            case 19:
-                arrayList.add(new in0((byte) 0));
-                break;
-            case 20:
-                arrayList.add(new jm5(this.d ? 1 : 0, (byte) 0));
-                break;
-            case 21:
-                arrayList.add(new ee0((byte) 0));
-                break;
-        }
+    @Override // w21
+    public void clear() {
+        super.clear();
+        this.timeUs = 0L;
+        this.skippedOutputBufferCount = 0;
+        this.shouldBeSkipped = false;
     }
 
-    @Override // fb4
-    public final synchronized cb4[] f(Uri uri, Map map) {
-        ArrayList arrayList;
-        int[] iArr = e;
-        arrayList = new ArrayList(21);
-        List list = (List) map.get("Content-Type");
-        int a = qwe.a((list == null || list.isEmpty()) ? null : (String) list.get(0));
-        if (a != -1) {
-            a(a, arrayList);
-        }
-        int b = qwe.b(uri);
-        if (b != -1 && b != a) {
-            a(b, arrayList);
-        }
-        for (int i = 0; i < 21; i++) {
-            int i2 = iArr[i];
-            if (i2 != a && i2 != b) {
-                a(i2, arrayList);
-            }
-        }
-        return (cb4[]) arrayList.toArray(new cb4[0]);
-    }
+    public abstract void release();
 }

@@ -1,62 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jc8 extends gg9 {
-    public final /* synthetic */ boolean g3;
-    public final /* synthetic */ tc8 h3;
+public final class jc8 extends GestureDetector.SimpleOnGestureListener {
+    public float a;
+    public boolean b;
+    public float c;
+    public final /* synthetic */ lc8 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public jc8(tc8 tc8Var, Context context, cyb cybVar, int i) {
-        super(context, cybVar);
-        this.h3 = tc8Var;
-        this.g3 = i;
+    public jc8(lc8 lc8Var) {
+        this.d = lc8Var;
     }
 
-    @Override // gg9
-    public final Integer c1(int i) {
-        tc8 tc8Var = this.h3;
-        if ((i < tc8Var.c0 || i >= tc8Var.d0) && (i < tc8Var.e0 || i >= tc8Var.f0)) {
-            return super.c1(i);
-        }
-        return 0;
-    }
-
-    @Override // gg9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        tc8 tc8Var = this.h3;
-        zc8 zc8Var = tc8Var.F;
-        if (!tc8Var.H || zc8Var == null || tc8Var.G == null) {
-            return;
-        }
-        int save = canvas.save();
-        canvas.translate(zc8Var.getLeft() + tc8Var.G.getLeft(), tc8Var.G.getTop());
-        zc8Var.draw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        tc8 tc8Var = this.h3;
-        tc8Var.h();
-        if (tc8Var.L != null) {
-            if (tc8Var.K == null || !tc8Var.b()) {
-                return;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        lc8 lc8Var = this.d;
+        boolean contains = lc8Var.e.contains(motionEvent.getX(), motionEvent.getY());
+        if (lc8Var.f != contains) {
+            lc8Var.f = contains;
+            lc8Var.invalidate();
+            if (contains) {
+                kc8 kc8Var = lc8Var.O;
+                this.a = kc8Var != null ? kc8Var.get() : lc8Var.L.c;
+                this.b = false;
             }
-            tc8Var.K.q(false);
-            return;
         }
-        ad8 ad8Var = tc8Var.q0;
-        x6b x6bVar = this.g3 ? ad8Var.c : ad8Var.b;
-        if (x6bVar == null || !tc8Var.b()) {
-            return;
+        return lc8Var.f;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        lc8 lc8Var = this.d;
+        if (lc8Var.f) {
+            if (!this.b) {
+                this.c = motionEvent.getY() - motionEvent2.getY();
+                this.b = true;
+            }
+            float f3 = this.a;
+            float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / lc8Var.e.height();
+            float f4 = lc8Var.K;
+            float f5 = lc8Var.J;
+            float a = dff.a(nk4.z(f4, f5, y, f3), f5, f4);
+            kc8 kc8Var = lc8Var.O;
+            if (kc8Var != null) {
+                kc8Var.d1(a);
+            } else {
+                lc8Var.L.c = a;
+            }
+            lc8Var.x.e(true, a);
+            Runnable runnable = lc8Var.M;
+            if (runnable != null) {
+                runnable.run();
+            }
+            lc8Var.invalidate();
         }
-        x6bVar.a();
+        return lc8Var.f;
     }
 }

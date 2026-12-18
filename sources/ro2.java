@@ -1,44 +1,114 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.ColorPicker$RadioButton;
-import org.telegram.ui.Components.p;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ro2 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class ro2 extends gn9 {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ KeyEvent.Callback f;
 
-    public /* synthetic */ ro2(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public /* synthetic */ ro2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p pVar = this.b;
+    @Override // gn9
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return po2.a().size();
+            default:
+                return ((ui7) this.f).Q.size();
+        }
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        byte b = this.c;
+        KeyEvent.Callback callback = this.f;
+        int i2 = 0;
         switch (b) {
             case 0:
-                if (pVar.L == pVar.M) {
-                    pVar.H.setVisibility(4);
-                }
-                pVar.E = null;
+                so2 so2Var = (so2) co9Var.a;
+                po2 po2Var = (po2) po2.a().get(i);
+                boolean z = i == so2Var.s;
+                so2Var.setDrawable(new qo2(po2Var, false));
+                so2Var.b(po2Var.equals(((to2) callback).b), z);
+                so2Var.s = i;
                 break;
             default:
-                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
-                if (pVar.L == 1) {
-                    pVar.G.setVisibility(4);
+                ui7 ui7Var = (ui7) callback;
+                ArrayList arrayList = ui7Var.Q;
+                ug7 ug7Var = (ug7) arrayList.get((b() - 1) - i);
+                bf2 bf2Var = (bf2) co9Var.a;
+                pg7 j = ui7Var.j(ug7Var);
+                bf2Var.setInvalidatesParent(j != null);
+                bf2Var.D3(ug7Var, j, false, false, false, false);
+                if (!ui7Var.S.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
                 }
-                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
-                    if (colorPicker$RadioButtonArr[i].getTag(R.id.index_tag) == null) {
-                        colorPicker$RadioButtonArr[i].setVisibility(4);
-                    }
+                if (i == i2 && !ug7Var.u5()) {
+                    ui7Var.T = bf2Var;
+                    Point point = cm.q;
+                    bf2Var.F3(point.x, point.y);
+                    ui7Var.U = ug7Var.f1();
+                    break;
                 }
-                pVar.E = null;
+                break;
+        }
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                so2 so2Var = new so2((Activity) context);
+                so2Var.setLayoutParams(new on9(cm.M(46.0f), cm.M(56.0f)));
+                so2Var.setBackground(j6c.c0(553648127, 1, -1));
+                return new lm9(so2Var);
+            default:
+                ui7 ui7Var = (ui7) this.f;
+                ti7 ti7Var = new ti7(ui7Var, context, ui7Var.c, (f6c) this.e);
+                ti7Var.setDelegate(new en2((byte) 23));
+                return new lm9(ti7Var);
+        }
+    }
+
+    @Override // gn9
+    public final void y(co9 co9Var) {
+        switch (this.c) {
+            case 0:
+                so2 so2Var = (so2) co9Var.a;
+                ((hs4) this.e).a(so2Var);
+                int i = so2Var.s;
+                if (i >= 0 && i < po2.a().size()) {
+                    po2 po2Var = (po2) po2.a().get(so2Var.s);
+                    so2Var.setDrawable(new qo2(po2Var, false));
+                    so2Var.b(po2Var.equals(((to2) this.f).b), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // gn9
+    public final void z(co9 co9Var) {
+        switch (this.c) {
+            case 0:
+                hs4 hs4Var = (hs4) this.e;
+                hs4Var.d.remove((so2) co9Var.a);
                 break;
         }
     }

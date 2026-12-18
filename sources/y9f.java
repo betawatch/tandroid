@@ -1,9 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface y9f {
-    boolean zza(Class cls);
+public final class y9f implements j58 {
+    public static final y9f a = new y9f();
 
-    mcf zzb(Class cls);
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

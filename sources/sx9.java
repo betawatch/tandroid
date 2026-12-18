@@ -1,47 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class sx9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iy9 b;
-    public final /* synthetic */ ey9 c;
+public final class sx9 {
+    public final /* synthetic */ ky9 a;
 
-    public /* synthetic */ sx9(iy9 iy9Var, ey9 ey9Var, Exception exc) {
-        this.a = (byte) 2;
-        this.b = iy9Var;
-        this.c = ey9Var;
+    public sx9(ky9 ky9Var) {
+        this.a = ky9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                iy9 iy9Var = this.b;
-                ey9 ey9Var = this.c;
-                ((pub) iy9Var.e).c(ey9Var.a);
-                return;
-            case 1:
-                iy9 iy9Var2 = this.b;
-                ey9 ey9Var2 = this.c;
-                ((pub) iy9Var2.e).c(ey9Var2.a);
-                return;
-            default:
-                iy9 iy9Var3 = this.b;
-                ey9 ey9Var3 = this.c;
-                fy9 fy9Var = iy9Var3.e;
-                long j = ey9Var3.a;
-                pub pubVar = (pub) fy9Var;
-                synchronized (pubVar) {
-                    pubVar.c(j);
-                }
-                return;
+    public final void a(mm0 mm0Var) {
+        ky9 ky9Var = this.a;
+        ArrayList arrayList = ky9Var.x3;
+        int indexOf = arrayList.indexOf(mm0Var);
+        if (indexOf < 0 || !ky9.A3(mm0Var)) {
+            return;
         }
-    }
-
-    public /* synthetic */ sx9(iy9 iy9Var, ey9 ey9Var, int i, byte b) {
-        this.a = b;
-        this.b = iy9Var;
-        this.c = ey9Var;
+        int T3 = ky9Var.T3(indexOf);
+        if (T3 >= arrayList.size()) {
+            T3 = arrayList.size() - 1;
+        }
+        xw9 xw9Var = ky9Var.V3;
+        if (xw9Var != null) {
+            xw9Var.d();
+        }
+        while (T3 >= indexOf) {
+            arrayList.remove(T3);
+            T3--;
+        }
+        mm0 mm0Var2 = null;
+        mm0 mm0Var3 = indexOf > 0 ? (mm0) arrayList.get(indexOf - 1) : null;
+        if (mm0Var3 != null && !mm0Var3.i && !ky9.A3(mm0Var3) && !ky9.H3(mm0Var3.b)) {
+            mm0Var2 = mm0Var3;
+        }
+        if (arrayList.isEmpty()) {
+            mm0Var2 = new mm0(new TL_iv.pageBlockParagraph(), 0, 0);
+            arrayList.add(mm0Var2);
+        }
+        ky9Var.k3.O(false);
+        xw9 xw9Var2 = ky9Var.V3;
+        if (xw9Var2 != null) {
+            xw9Var2.h();
+        }
+        if (mm0Var2 != null) {
+            ky9Var.post(new ex9(ky9Var, mm0Var2, (byte) 23));
+        }
     }
 }

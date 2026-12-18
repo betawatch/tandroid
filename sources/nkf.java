@@ -1,67 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+import android.R;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.StateListAnimator;
+import android.util.Property;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public abstract class nkf {
-    public jrf a(prf prfVar) {
-        jrf jrfVar;
-        jrf jrfVar2 = jrf.d;
-        synchronized (prfVar) {
-            jrfVar = prfVar.b;
-            if (jrfVar != jrfVar2) {
-                prfVar.b = jrfVar2;
-            }
+    public static void a(View view) {
+        b(view, 0.1f, 1.5f);
+    }
+
+    public static void b(View view, float f, float f2) {
+        if (view == null) {
+            return;
         }
-        return jrfVar;
-    }
-
-    public nrf b(prf prfVar) {
-        nrf nrfVar;
-        nrf nrfVar2 = nrf.c;
-        synchronized (prfVar) {
-            nrfVar = prfVar.c;
-            if (nrfVar != nrfVar2) {
-                prfVar.c = nrfVar2;
-            }
-        }
-        return nrfVar;
-    }
-
-    public void c(nrf nrfVar, nrf nrfVar2) {
-        nrfVar.b = nrfVar2;
-    }
-
-    public void d(nrf nrfVar, Thread thread) {
-        nrfVar.a = thread;
-    }
-
-    public boolean e(prf prfVar, jrf jrfVar, jrf jrfVar2) {
-        synchronized (prfVar) {
-            if (prfVar.b != jrfVar) {
-                return false;
-            }
-            prfVar.b = jrfVar2;
-            return true;
-        }
-    }
-
-    public boolean f(prf prfVar, Object obj, Object obj2) {
-        synchronized (prfVar) {
-            if (prfVar.a != obj) {
-                return false;
-            }
-            prfVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean g(prf prfVar, nrf nrfVar, nrf nrfVar2) {
-        synchronized (prfVar) {
-            if (prfVar.c != nrfVar) {
-                return false;
-            }
-            prfVar.c = nrfVar2;
-            return true;
-        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        Property property = View.SCALE_X;
+        float f3 = 1.0f - f;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, f3);
+        Property property2 = View.SCALE_Y;
+        animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, f3));
+        animatorSet.setDuration(80L);
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) property, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, 1.0f));
+        animatorSet2.setInterpolator(new OvershootInterpolator(f2));
+        animatorSet2.setDuration(350L);
+        StateListAnimator stateListAnimator = new StateListAnimator();
+        stateListAnimator.addState(new int[]{R.attr.state_pressed}, animatorSet);
+        stateListAnimator.addState(new int[0], animatorSet2);
+        view.setStateListAnimator(stateListAnimator);
     }
 }

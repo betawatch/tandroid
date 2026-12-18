@@ -1,255 +1,199 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import org.webrtc.MediaStreamTrack;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class w67 {
-    public static final cv5 f;
-    public static final kl1 g;
-    public static final HashMap h;
-    public static final w67 i;
-    public static final w64 j;
-    public final String a;
-    public final String b;
-    public final cv5 c;
-    public String d;
-    public int e;
+public final class w67 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public long d;
+    public final /* synthetic */ a77 e;
 
-    static {
-        cv5 cv5Var;
-        String c = t2e.c(StandardCharsets.UTF_8.name());
-        w7e.a("charset", c);
-        wr2 b = wr2.b();
-        uu5 uu5Var = (uu5) b.get("charset");
-        if (uu5Var == null) {
-            zu5 zu5Var = bv5.b;
-            w7e.b(4, "expectedSize");
-            uu5Var = new yu5(4);
-            b.put("charset", uu5Var);
+    public w67(a77 a77Var) {
+        this.e = a77Var;
+        MediaDescriptionCompat mediaDescriptionCompat = a77Var.p0;
+        Bitmap bitmap = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.e;
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
         }
-        uu5Var.a(c);
-        Collection entrySet = b.entrySet();
-        if (((AbstractCollection) entrySet).isEmpty()) {
-            cv5Var = w54.h;
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = a77Var.p0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    }
+
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
+            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
         } else {
-            tr2 tr2Var = (tr2) entrySet;
-            kq kqVar = new kq(tr2Var.b.size());
-            Iterator it = tr2Var.iterator();
-            int i2 = 0;
-            while (it.hasNext()) {
-                Map.Entry entry = (Map.Entry) it.next();
-                Object key = entry.getKey();
-                li9 f2 = ((yu5) entry.getValue()).f();
-                kqVar.w(key, f2);
-                i2 += f2.d;
-            }
-            cv5Var = new cv5(kqVar.e(true), i2);
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            short s = a77.J0;
+            openConnection.setConnectTimeout(s);
+            openConnection.setReadTimeout(s);
+            openInputStream = openConnection.getInputStream();
         }
-        f = cv5Var;
-        ll1 ll1Var = ll1.d;
-        ll1 ll1Var2 = ll1.e;
-        ll1Var2.getClass();
-        ql1 ql1Var = new ql1(ll1Var2);
-        ll1Var.getClass();
-        g = new kl1(new kl1(new kl1(ll1Var, ql1Var), new ol1(' ', (byte) 1)), rl1.a("()<>@,;:\\\"/[]?=").c());
-        rl1.a("\"\\\r").c().getClass();
-        rl1.a(" \t\r\n");
-        h = new HashMap();
-        a("*", "*");
-        a("text", "*");
-        a("image", "*");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "*");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "*");
-        a("application", "*");
-        a("font", "*");
-        b("text", "cache-manifest");
-        b("text", "css");
-        b("text", "csv");
-        b("text", "html");
-        b("text", "calendar");
-        b("text", "markdown");
-        b("text", "plain");
-        b("text", "javascript");
-        b("text", "tab-separated-values");
-        b("text", "vcard");
-        b("text", "vnd.wap.wml");
-        b("text", "xml");
-        b("text", "vtt");
-        a("image", "bmp");
-        a("image", "x-canon-crw");
-        a("image", "gif");
-        a("image", "vnd.microsoft.icon");
-        a("image", "jpeg");
-        a("image", "png");
-        a("image", "vnd.adobe.photoshop");
-        b("image", "svg+xml");
-        a("image", "tiff");
-        a("image", "webp");
-        a("image", "heif");
-        a("image", "jp2");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "mp4");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "mpeg");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "ogg");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "webm");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "l16");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "l24");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "basic");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "aac");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vorbis");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "x-ms-wma");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "x-ms-wax");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vnd.rn-realaudio");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vnd.wave");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "mp4");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "mpeg");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "ogg");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "quicktime");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "webm");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "x-ms-wmv");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "x-flv");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "3gpp");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "3gpp2");
-        b("application", "xml");
-        b("application", "atom+xml");
-        a("application", "x-bzip2");
-        b("application", "dart");
-        a("application", "vnd.apple.pkpass");
-        a("application", "vnd.ms-fontobject");
-        a("application", "epub+zip");
-        a("application", "x-www-form-urlencoded");
-        a("application", "pkcs12");
-        a("application", "binary");
-        a("application", "geo+json");
-        a("application", "x-gzip");
-        a("application", "hal+json");
-        b("application", "javascript");
-        a("application", "jose");
-        a("application", "jose+json");
-        i = b("application", "json");
-        a("application", "jwt");
-        b("application", "manifest+json");
-        a("application", "vnd.google-earth.kml+xml");
-        a("application", "vnd.google-earth.kmz");
-        a("application", "mbox");
-        a("application", "x-apple-aspen-config");
-        a("application", "vnd.ms-excel");
-        a("application", "vnd.ms-outlook");
-        a("application", "vnd.ms-powerpoint");
-        a("application", "msword");
-        a("application", "dash+xml");
-        a("application", "wasm");
-        a("application", "x-nacl");
-        a("application", "x-pnacl");
-        a("application", "octet-stream");
-        a("application", "ogg");
-        a("application", "vnd.openxmlformats-officedocument.wordprocessingml.document");
-        a("application", "vnd.openxmlformats-officedocument.presentationml.presentation");
-        a("application", "vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        a("application", "vnd.oasis.opendocument.graphics");
-        a("application", "vnd.oasis.opendocument.presentation");
-        a("application", "vnd.oasis.opendocument.spreadsheet");
-        a("application", "vnd.oasis.opendocument.text");
-        b("application", "opensearchdescription+xml");
-        a("application", "pdf");
-        a("application", "postscript");
-        a("application", "protobuf");
-        b("application", "rdf+xml");
-        b("application", "rtf");
-        a("application", "font-sfnt");
-        a("application", "x-shockwave-flash");
-        a("application", "vnd.sketchup.skp");
-        b("application", "soap+xml");
-        a("application", "x-tar");
-        a("application", "font-woff");
-        a("application", "font-woff2");
-        b("application", "xhtml+xml");
-        b("application", "xrd+xml");
-        a("application", "zip");
-        a("font", "collection");
-        a("font", "otf");
-        a("font", "sfnt");
-        a("font", "ttf");
-        a("font", "woff");
-        a("font", "woff2");
-        j = new w64(new d36("; "));
-    }
-
-    public w67(String str, String str2, cv5 cv5Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = cv5Var;
-    }
-
-    public static void a(String str, String str2) {
-        w67 w67Var = new w67(str, str2, w54.h);
-        h.put(w67Var, w67Var);
-    }
-
-    public static w67 b(String str, String str2) {
-        w67 w67Var = new w67(str, str2, f);
-        h.put(w67Var, w67Var);
-        StandardCharsets.UTF_8.getClass();
-        return w67Var;
-    }
-
-    public final or6 c() {
-        return new or6(this.c.a(), new xl4((Object) new y41((byte) 13), (byte) 16));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (openInputStream == null) {
+            return null;
         }
-        if (!(obj instanceof w67)) {
-            return false;
-        }
-        w67 w67Var = (w67) obj;
-        return this.a.equals(w67Var.a) && this.b.equals(w67Var.b) && c().equals(w67Var.c());
+        return new BufferedInputStream(openInputStream);
     }
 
-    public final int hashCode() {
-        int i2 = this.e;
-        if (i2 != 0) {
-            return i2;
-        }
-        int hashCode = Arrays.hashCode(new Object[]{this.a, this.b, c()});
-        this.e = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        String str = this.d;
-        if (str != null) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('/');
-        sb.append(this.b);
-        cv5 cv5Var = this.c;
-        if (cv5Var.f != 0) {
-            sb.append("; ");
-            Collection g2 = new vp7(cv5Var, new xl4((Object) new y41((byte) 12), (byte) 16)).g();
-            w64 w64Var = j;
-            w64Var.getClass();
+    /* JADX WARN: Not initialized variable reg: 5, insn: 0x00a6: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:167), block:B:61:0x00a6 */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x00ed  */
+    @Override // android.os.AsyncTask
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object doInBackground(Object[] objArr) {
+        InputStream inputStream;
+        BufferedInputStream bufferedInputStream;
+        InputStream inputStream2 = null;
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
+            Uri uri = this.b;
             try {
-                w64Var.i0(sb, g2.iterator());
-            } catch (IOException e) {
-                l57.a(e);
-                return null;
+                if (uri != null) {
+                    try {
+                        bufferedInputStream = a(uri);
+                        try {
+                            try {
+                                if (bufferedInputStream == null) {
+                                    Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
+                                    if (bufferedInputStream == null) {
+                                        return null;
+                                    }
+                                } else {
+                                    BitmapFactory.Options options = new BitmapFactory.Options();
+                                    options.inJustDecodeBounds = true;
+                                    BitmapFactory.decodeStream(bufferedInputStream, null, options);
+                                    if (options.outWidth != 0 && options.outHeight != 0) {
+                                        try {
+                                            bufferedInputStream.reset();
+                                        } catch (IOException unused) {
+                                            bufferedInputStream.close();
+                                            bufferedInputStream = a(uri);
+                                            if (bufferedInputStream == null) {
+                                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
+                                                if (bufferedInputStream == null) {
+                                                    return null;
+                                                }
+                                            }
+                                        }
+                                        options.inJustDecodeBounds = false;
+                                        options.inSampleSize = Math.max(1, Integer.highestOneBit(options.outHeight / this.e.k(options.outWidth, options.outHeight)));
+                                        if (!isCancelled()) {
+                                            bitmap = BitmapFactory.decodeStream(bufferedInputStream, null, options);
+                                            try {
+                                                bufferedInputStream.close();
+                                            } catch (IOException unused2) {
+                                            }
+                                        }
+                                        bufferedInputStream.close();
+                                        return null;
+                                    }
+                                }
+                                bufferedInputStream.close();
+                                return null;
+                            } catch (IOException e) {
+                                e = e;
+                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
+                                if (bufferedInputStream != null) {
+                                    try {
+                                        bufferedInputStream.close();
+                                    } catch (IOException unused3) {
+                                    }
+                                }
+                                bitmap = null;
+                                if (bitmap == null) {
+                                }
+                                if (bitmap != null) {
+                                    zc8 zc8Var = new zc8(bitmap);
+                                    zc8Var.b = (byte) 1;
+                                    ArrayList arrayList = (ArrayList) zc8Var.a().b;
+                                    this.c = DesugarCollections.unmodifiableList(arrayList).isEmpty() ? 0 : ((ad8) DesugarCollections.unmodifiableList(arrayList).get(0)).d;
+                                }
+                                return bitmap;
+                            }
+                        } catch (IOException unused4) {
+                            return null;
+                        }
+                    } catch (IOException e2) {
+                        e = e2;
+                        bufferedInputStream = null;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (inputStream2 != null) {
+                            try {
+                                inputStream2.close();
+                            } catch (IOException unused5) {
+                            }
+                        }
+                        throw th;
+                    }
+                }
+                bitmap = null;
+            } catch (Throwable th2) {
+                th = th2;
+                inputStream2 = inputStream;
             }
         }
-        String sb2 = sb.toString();
-        this.d = sb2;
-        return sb2;
+        if (bitmap == null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't use recycled bitmap: " + bitmap);
+            return null;
+        }
+        if (bitmap != null && bitmap.getWidth() < bitmap.getHeight()) {
+            zc8 zc8Var2 = new zc8(bitmap);
+            zc8Var2.b = (byte) 1;
+            ArrayList arrayList2 = (ArrayList) zc8Var2.a().b;
+            this.c = DesugarCollections.unmodifiableList(arrayList2).isEmpty() ? 0 : ((ad8) DesugarCollections.unmodifiableList(arrayList2).get(0)).d;
+        }
+        return bitmap;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        a77 a77Var = this.e;
+        a77Var.q0 = null;
+        Bitmap bitmap2 = a77Var.r0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(a77Var.s0, uri)) {
+            return;
+        }
+        a77Var.r0 = bitmap3;
+        a77Var.u0 = bitmap;
+        a77Var.s0 = uri;
+        a77Var.v0 = this.c;
+        a77Var.t0 = true;
+        a77Var.q(SystemClock.uptimeMillis() - this.d > 120);
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPreExecute() {
+        this.d = SystemClock.uptimeMillis();
+        a77 a77Var = this.e;
+        a77Var.t0 = false;
+        a77Var.u0 = null;
+        a77Var.v0 = 0;
     }
 }

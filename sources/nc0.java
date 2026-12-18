@@ -1,308 +1,64 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.util.Base64;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class nc0 extends pwa {
-    public final r99 U;
-    public final /* synthetic */ xc0 V;
-    public boolean W;
-    public boolean a0;
-    public float b0;
-    public float c0;
-    public final /* synthetic */ xc0 d0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class nc0 {
+    public final String a;
+    public final byte[] b;
+    public final i29 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nc0(xc0 xc0Var, Context context) {
-        super(context, null);
-        this.d0 = xc0Var;
-        this.V = xc0Var;
-        this.U = new r99((byte) 3);
+    public nc0(String str, byte[] bArr, i29 i29Var) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i29Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        eva evaVar;
-        eva evaVar2;
-        o45 o45Var;
-        eva evaVar3;
-        int save = canvas.save();
-        super.dispatchDraw(canvas);
-        xc0 xc0Var = this.d0;
-        if (!xc0Var.T) {
-            float f = xc0Var.N;
-            Paint paint = xc0Var.O;
-            if (f > 0.0f) {
-                paint.setColor(xc0Var.getThemedColor(gyb.U6));
-                paint.setAlpha((int) (xc0Var.N * 255.0f));
-                float measuredWidth = getMeasuredWidth();
-                evaVar3 = ((e) xc0Var).simpleActionBar;
-                canvas.drawRect(0.0f, 0.0f, measuredWidth, evaVar3.getMeasuredHeight(), paint);
-            }
-            if (!xc0Var.h) {
-                canvas.save();
-                float x = xc0Var.a.getX() + xc0Var.r.getX();
-                float y = xc0Var.a.getY() + xc0Var.r.getY();
-                int i = xc0Var.d - xc0Var.c;
-                float U1 = bm.U1(y, bm.m + ((a.getCurrentActionBarHeight() - xc0Var.c) >> 1), xc0Var.N);
-                canvas.translate(x, U1);
-                xc0Var.a.draw(canvas);
-                oc0 oc0Var = xc0Var.a;
-                xc0 xc0Var2 = oc0Var.P;
-                oc0Var.G = x;
-                oc0Var.H = U1;
-                float f2 = oc0Var.s.c;
-                if (oc0Var.I != x || oc0Var.J != U1 || oc0Var.K != oc0Var.E || oc0Var.L != oc0Var.y || oc0Var.M != f2 || oc0Var.N != oc0Var.f || oc0Var.O != oc0Var.h) {
-                    oc0Var.I = x;
-                    oc0Var.J = U1;
-                    oc0Var.K = oc0Var.E;
-                    oc0Var.L = oc0Var.y;
-                    oc0Var.M = f2;
-                    oc0Var.N = oc0Var.f;
-                    oc0Var.O = oc0Var.h;
-                    o45Var = ((e) xc0Var2).glassEngine;
-                    o45Var.g();
-                }
-                xc0Var2.v0();
-                RectF rectF = bm.P;
-                float f3 = i / 2.0f;
-                rectF.set(x, U1 - (xc0Var.F * f3), xc0Var.a.getMeasuredWidth() + x, (f3 * xc0Var.F) + xc0Var.a.getMeasuredHeight() + U1);
-                oc0 oc0Var2 = xc0Var.a;
-                float f4 = x + oc0Var2.E;
-                float f5 = U1 + oc0Var2.F;
-                nc1 nc1Var = xc0Var.K;
-                float f6 = oc0Var2.y;
-                nc1Var.getClass();
-                rectF.set((int) (f4 - f6), (int) (f5 - f6), (int) (f4 + f6), (int) (f5 + f6));
-                nc1Var.i = false;
-                nc1Var.c = 0;
-                nc1Var.a(rectF);
-                canvas.restore();
-            }
-            canvas.restoreToCount(save);
-            float alpha = 1.0f - (xc0Var.e.getVisibility() == 0 ? xc0Var.e.getAlpha() : 0.0f);
-            if (alpha > 0.0f && !xc0Var.h) {
-                if (alpha < 1.0f) {
-                    float measuredWidth2 = getMeasuredWidth();
-                    evaVar2 = ((e) xc0Var).simpleActionBar;
-                    canvas.saveLayerAlpha(0.0f, 0.0f, measuredWidth2, evaVar2.getBottom(), (int) (alpha * 255.0f));
-                }
-                evaVar = ((e) xc0Var).simpleActionBar;
-                super.drawChild(canvas, evaVar, getDrawingTime());
-                if (alpha < 1.0f) {
-                    canvas.restore();
-                }
-            }
-        }
-        if (xc0Var.f) {
-            invalidate();
-        }
+    public static p97 a() {
+        p97 p97Var = new p97((byte) 8);
+        p97Var.d = i29.a;
+        return p97Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        eva evaVar;
-        xc0 xc0Var = this.d0;
-        evaVar = ((e) xc0Var).simpleActionBar;
-        if (view != evaVar || xc0Var.T) {
-            return super.drawChild(canvas, view, j);
+    public final nc0 b(i29 i29Var) {
+        p97 a = a();
+        a.p0(this.a);
+        if (i29Var == null) {
+            ild.c("Null priority");
+            return null;
+        }
+        a.d = i29Var;
+        a.c = this.b;
+        return a.n();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof nc0) {
+            nc0 nc0Var = (nc0) obj;
+            if (this.a.equals(nc0Var.a) && Arrays.equals(this.b, nc0Var.b) && this.c.equals(nc0Var.c)) {
+                return true;
+            }
         }
         return false;
     }
 
-    @Override // android.view.ViewGroup
-    public final int getNestedScrollAxes() {
-        return this.U.b();
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.d0.N == 0.0f) {
-            return false;
-        }
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        eva evaVar;
-        J();
-        boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2) + this.f;
-        xc0 xc0Var = this.d0;
-        float f = 0.0f;
-        if (z != xc0Var.T) {
-            xc0Var.T = z;
-            bm.E2(xc0Var.a);
-            bm.X2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
-            if (xc0Var.T) {
-                xc0Var.q0(false, 0.0f);
-                xc0Var.a.setExpanded(false);
-                addView(xc0Var.a, 0, l3f.c(-1.0f, -1));
-            } else {
-                xc0Var.r.addView(xc0Var.a, 0, l3f.c(-2.0f, -1));
-            }
-            bm.Y2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
-        }
-        if (xc0Var.T) {
-            int size = (int) (View.MeasureSpec.getSize(i) * 0.55f);
-            ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).bottomMargin = 0;
-            ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).leftMargin = (int) (View.MeasureSpec.getSize(i) * 0.45f);
-            ((ViewGroup.MarginLayoutParams) xc0Var.a.getLayoutParams()).rightMargin = size;
-            ((ViewGroup.MarginLayoutParams) xc0Var.y.getLayoutParams()).rightMargin = bm.M(16.0f) + size;
-            ((ViewGroup.MarginLayoutParams) xc0Var.V.getLayoutParams()).topMargin = 0;
-            ((ViewGroup.MarginLayoutParams) xc0Var.U.getLayoutParams()).topMargin = bm.M(10.0f);
-        } else {
-            ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).bottomMargin = bm.M(64.0f);
-            ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).leftMargin = 0;
-            ((ViewGroup.MarginLayoutParams) xc0Var.a.getLayoutParams()).rightMargin = 0;
-            ((ViewGroup.MarginLayoutParams) xc0Var.y.getLayoutParams()).rightMargin = bm.M(16.0f);
-            ((ViewGroup.MarginLayoutParams) xc0Var.V.getLayoutParams()).topMargin = bm.M(10.0f);
-            ((ViewGroup.MarginLayoutParams) xc0Var.U.getLayoutParams()).topMargin = bm.M(18.0f);
-        }
-        boolean z2 = xc0Var.L;
-        boolean z3 = this.f >= bm.M(20.0f);
-        xc0Var.L = z3;
-        if (z2 != z3) {
-            super.onMeasure(i, i2);
-            if (xc0Var.L) {
-                int i4 = -xc0Var.b.getTop();
-                evaVar = ((e) xc0Var).simpleActionBar;
-                i3 = bm.M(8.0f) + evaVar.getMeasuredHeight() + i4;
-            } else {
-                i3 = 0;
-            }
-            uyb uybVar = xc0Var.r;
-            uybVar.setTranslationY((uybVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).topMargin) - i3);
-            ((ViewGroup.MarginLayoutParams) xc0Var.r.getLayoutParams()).topMargin = i3;
-            boolean z4 = xc0Var.L;
-            if (!xc0Var.T) {
-                xc0Var.M = ValueAnimator.ofFloat(xc0Var.N, z4 ? 1.0f : 0.0f);
-                float f2 = ((xc0Var.d - xc0Var.c) - bm.m) * xc0Var.F;
-                if (z4) {
-                    xc0Var.a.setExpanded(false);
-                    f2 = xc0Var.r.getTranslationY();
-                } else {
-                    f = xc0Var.r.getTranslationY();
-                }
-                if (!xc0Var.G || z4) {
-                    xc0Var.G = false;
-                } else {
-                    xc0Var.a.setExpanded(true);
-                }
-                xc0Var.M.addUpdateListener(new rc0(xc0Var, f2, f, z4));
-                xc0Var.M.addListener(new lc0(xc0Var, (byte) 1));
-                xc0Var.M.setDuration(250L);
-                xc0Var.M.setInterpolator(kb.w);
-                xc0Var.M.start();
-            }
-        }
-        super.onMeasure(i, i2);
-        xc0Var.c = xc0Var.a.getMeasuredHeight();
-        xc0Var.d = xc0Var.a.getMeasuredWidth();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        xc0 xc0Var = this.V;
-        if (xc0Var.N > 0.0f || xc0Var.T || i2 <= 0 || xc0Var.F <= 0.0f) {
-            return;
-        }
-        xc0Var.l0();
-        xc0Var.q0(true, Utilities.i(xc0Var.F - (i2 / xc0Var.d), 1.0f, 0.0f));
-        iArr[1] = i2;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        xc0 xc0Var = this.V;
-        if (xc0Var.N > 0.0f || xc0Var.T || i4 == 0) {
-            return;
-        }
-        xc0Var.l0();
-        xc0Var.q0(true, Utilities.i(xc0Var.F - (i4 / xc0Var.d), 1.0f, 0.0f));
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        this.U.b = i;
-        this.V.l0();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        xc0 xc0Var = this.V;
-        return xc0Var.N <= 0.0f && !xc0Var.T;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onStopNestedScroll(View view) {
-        this.U.b = 0;
-        xc0 xc0Var = this.V;
-        xc0Var.o0(xc0Var.F > 0.5f, false, false);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        xc0 xc0Var = this.d0;
-        if (!xc0Var.K.b(motionEvent)) {
-            if (!xc0Var.T) {
-                if (motionEvent.getAction() == 0) {
-                    qc0 qc0Var = xc0Var.b;
-                    Rect rect = bm.Q;
-                    qc0Var.getHitRect(rect);
-                    rect.offset(0, (int) xc0Var.r.getY());
-                    if (xc0Var.N == 0.0f && !rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        this.W = true;
-                        motionEvent.getX();
-                        this.c0 = motionEvent.getY();
-                    }
-                } else if (motionEvent.getAction() == 2 && ((z = this.W) || this.a0)) {
-                    float f = this.c0;
-                    if (!z) {
-                        xc0Var.q0(true, Utilities.i(((-(f - motionEvent.getY())) / xc0Var.d) + this.b0, 1.0f, 0.0f));
-                    } else if (Math.abs(f - motionEvent.getY()) > bm.e) {
-                        this.W = false;
-                        this.a0 = true;
-                        this.b0 = xc0Var.F;
-                        motionEvent.getX();
-                        this.c0 = motionEvent.getY();
-                    }
-                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    if (this.a0) {
-                        xc0Var.o0(xc0Var.F > 0.5f, false, false);
-                    }
-                    this.W = false;
-                    this.a0 = false;
-                }
-            }
-            if (!this.a0 && !super.onTouchEvent(motionEvent) && !this.W) {
-                return false;
-            }
-        }
-        return true;
+    public final String toString() {
+        byte[] bArr = this.b;
+        String encodeToString = bArr == null ? "" : Base64.encodeToString(bArr, 2);
+        StringBuilder sb = new StringBuilder("TransportContext(");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.c);
+        sb.append(", ");
+        return y40.k(sb, encodeToString, ")");
     }
 }

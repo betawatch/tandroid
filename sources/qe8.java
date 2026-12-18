@@ -1,68 +1,70 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qe8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ smb b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qe8 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ qe8(smb smbVar, byte b) {
-        this.a = b;
-        this.b = smbVar;
+    static {
+        yqc.h(new qe8());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        smb smbVar = this.b;
-        switch (b) {
-            case 0:
-                smbVar.U();
-                break;
-            case 1:
-                smbVar.d0 = true;
-                smbVar.k(true);
-                break;
-            case 2:
-                if (smbVar.G != null) {
-                    hmb hmbVar = smbVar.w;
-                    if (hmbVar != null) {
-                        ep5.c = true;
-                        hmbVar.setLayerType(2, null);
-                    }
-                    smbVar.G.addListener(new bmb(smbVar, b2));
-                    smbVar.G.setDuration(320L);
-                    smbVar.G.setInterpolator(f73.h);
-                    smbVar.G.start();
-                    break;
-                }
-                break;
-            case 3:
-                smbVar.w0 = null;
-                smbVar.U();
-                break;
-            case 4:
-                smbVar.P(true);
-                break;
-            case 5:
-                smbVar.W();
-                pmb pmbVar = smbVar.t0;
-                ImageReceiver imageReceiver = pmbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.v0(false, true);
-                }
-                ImageReceiver imageReceiver2 = pmbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.v0(false, true);
-                    break;
-                }
-                break;
-            default:
-                smbVar.i();
-                break;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        re8 re8Var = (re8) view;
+        TL_account.Passkey passkey = (TL_account.Passkey) zqcVar.H;
+        View.OnClickListener onClickListener = zqcVar.E;
+        f6c f6cVar = re8Var.d;
+        FrameLayout frameLayout = re8Var.e;
+        xf0 xf0Var = re8Var.f;
+        re8Var.w = passkey.id;
+        long j = passkey.software_emoji_id;
+        if (j != 0) {
+            xf0Var.setAnimatedEmojiDrawable(rm.m(re8Var.c, j, null, 3));
+            frameLayout.setBackground(null);
+            xf0Var.setColorFilter(null);
+            re8Var.a = false;
+            xf0Var.setScaleX(1.0f);
+            xf0Var.setScaleY(1.0f);
+        } else {
+            int M = cm.M(4.0f);
+            int i = j6c.A6;
+            m7c.B(frameLayout, j6c.Y(M, j6c.p1(0.04f, j6c.u0(i, f6cVar))), m7c.K(0.04f, i), f6cVar);
+            re8Var.a();
+            xf0Var.setImageResource(R.drawable.msg2_permissions);
+            xf0Var.setScaleX(0.666f);
+            xf0Var.setScaleY(0.666f);
+            xf0Var.setAnimatedEmojiDrawable(null);
         }
+        boolean isEmpty = TextUtils.isEmpty(passkey.name);
+        TextView textView = re8Var.h;
+        if (isEmpty) {
+            textView.setText(on6.M0(2131747234, null));
+        } else {
+            textView.setText(passkey.name);
+        }
+        int i2 = passkey.last_usage_date;
+        TextView textView2 = re8Var.n;
+        if (i2 != 0) {
+            textView2.setText(on6.a0(null, null, 2131747240, on6.x(i2, false)));
+        } else {
+            textView2.setText(on6.a0(null, null, 2131747253, on6.x(passkey.date, false)));
+        }
+        re8Var.r.setOnClickListener(onClickListener);
+        re8Var.s = z;
+        re8Var.setWillNotDraw(!z);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new re8(i, f6cVar, context);
     }
 }

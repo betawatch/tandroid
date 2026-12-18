@@ -1,415 +1,275 @@
 // default package
 
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vgc implements cb4 {
-    public final byte a;
-    public final int b;
-    public final List c;
-    public final v68 d;
-    public final SparseIntArray e;
-    public final qd f;
-    public final wob g;
-    public final SparseArray h;
-    public final SparseBooleanArray i;
-    public final SparseBooleanArray j;
-    public final x69 k;
-    public bo4 l;
-    public eb4 m;
-    public int n;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vgc {
+    public final int a;
+    public final View b;
+    public final f6c c;
+    public final xpa d;
+    public final boolean e;
+    public y2c f;
+    public final ImageReceiver h;
+    public rm i;
+    public kw4 j;
+    public int l;
+    public int m;
+    public boolean n;
     public boolean o;
-    public boolean p;
-    public boolean q;
-    public ygc r;
-    public int s;
-    public int t;
+    public final Paint p;
+    private final Path q;
+    public final RectF r;
+    public final v61 s;
+    public Runnable t;
+    public long u;
+    public final ld0 g = new ld0((f6c) null);
+    private final Path k = new Path();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vgc(int i, int i2, wob wobVar, g3c g3cVar, qd qdVar) {
-        this.f = qdVar;
+    public vgc(int i, View view, f6c f6cVar, xpa xpaVar, boolean z) {
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Path path = new Path();
+        this.q = path;
+        this.r = new RectF();
         this.a = i;
-        this.b = i2;
-        this.g = wobVar;
-        if (i == 1 || i == 2) {
-            this.c = Collections.singletonList(g3cVar);
-        } else {
-            ArrayList arrayList = new ArrayList();
-            this.c = arrayList;
-            arrayList.add(g3cVar);
-        }
-        this.d = new v68(0, new byte[9400]);
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        this.i = sparseBooleanArray;
-        this.j = new SparseBooleanArray();
-        SparseArray sparseArray = new SparseArray();
-        this.h = sparseArray;
-        this.e = new SparseIntArray();
-        this.k = new x69((byte) 1);
-        this.m = eb4.v;
-        this.t = -1;
-        sparseBooleanArray.clear();
-        sparseArray.clear();
-        SparseArray sparseArray2 = new SparseArray();
-        int size = sparseArray2.size();
-        for (int i3 = 0; i3 < size; i3++) {
-            sparseArray.put(sparseArray2.keyAt(i3), (ygc) sparseArray2.valueAt(i3));
-        }
-        sparseArray.put(0, new l7a(new ugc(this)));
-        this.r = null;
+        this.b = view;
+        this.c = f6cVar;
+        this.d = xpaVar;
+        this.e = z;
+        this.s = new v61(view);
+        this.h = new ImageReceiver(view);
+        path.rewind();
+        path.moveTo(-cm.M(1.75f), -cm.M(4.0f));
+        path.lineTo(cm.M(1.75f), 0.0f);
+        path.lineTo(-cm.M(1.75f), cm.M(4.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v10 */
-    /* JADX WARN: Type inference failed for: r2v11 */
-    /* JADX WARN: Type inference failed for: r2v3 */
-    /* JADX WARN: Type inference failed for: r2v4, types: [boolean, int] */
-    @Override // cb4
-    public final int b(db4 db4Var, e31 e31Var) {
-        byte b;
-        ?? r2;
-        byte b2;
-        byte b3;
-        byte b4;
-        boolean z;
-        long j;
-        long j2 = ((yd3) db4Var).c;
-        byte b5 = this.a;
-        boolean z2 = b5 == 2;
-        if (this.o) {
-            long j3 = -9223372036854775807L;
-            x69 x69Var = this.k;
-            if (j2 != -1 && !z2 && !x69Var.d) {
-                int i = this.t;
-                g3c g3cVar = x69Var.b;
-                v68 v68Var = x69Var.c;
-                if (i <= 0) {
-                    x69Var.a((yd3) db4Var);
-                    return 0;
-                }
-                if (x69Var.f) {
-                    if (x69Var.h == -9223372036854775807L) {
-                        x69Var.a((yd3) db4Var);
-                        return 0;
-                    }
-                    if (x69Var.e) {
-                        long j4 = x69Var.g;
-                        if (j4 == -9223372036854775807L) {
-                            x69Var.a((yd3) db4Var);
-                            return 0;
-                        }
-                        x69Var.i = g3cVar.c(x69Var.h) - g3cVar.b(j4);
-                        x69Var.a((yd3) db4Var);
-                        return 0;
-                    }
-                    yd3 yd3Var = (yd3) db4Var;
-                    int min = (int) Math.min(112800L, yd3Var.c);
-                    if (yd3Var.d != 0) {
-                        e31Var.a = 0L;
-                        return 1;
-                    }
-                    v68Var.K(min);
-                    yd3Var.f = 0;
-                    yd3Var.f(v68Var.a, 0, min, false);
-                    int i2 = v68Var.b;
-                    int i3 = v68Var.c;
-                    while (true) {
-                        if (i2 >= i3) {
-                            j = -9223372036854775807L;
-                            break;
-                        }
-                        if (v68Var.a[i2] == 71) {
-                            j = ddf.a(v68Var, i2, i);
-                            if (j != -9223372036854775807L) {
-                                break;
-                            }
-                        }
-                        i2++;
-                    }
-                    x69Var.g = j;
-                    x69Var.e = true;
-                    return 0;
-                }
-                yd3 yd3Var2 = (yd3) db4Var;
-                long j5 = yd3Var2.c;
-                int min2 = (int) Math.min(112800L, j5);
-                long j6 = j5 - min2;
-                if (yd3Var2.d != j6) {
-                    e31Var.a = j6;
-                    return 1;
-                }
-                v68Var.K(min2);
-                yd3Var2.f = 0;
-                yd3Var2.f(v68Var.a, 0, min2, false);
-                int i4 = v68Var.b;
-                int i5 = v68Var.c;
-                int i6 = i5 - 188;
-                while (true) {
-                    if (i6 < i4) {
-                        break;
-                    }
-                    byte[] bArr = v68Var.a;
-                    int i7 = -4;
-                    int i8 = 0;
-                    while (true) {
-                        if (i7 > 4) {
-                            break;
-                        }
-                        int i9 = (i7 * uv7.R2) + i6;
-                        if (i9 < i4 || i9 >= i5 || bArr[i9] != 71) {
-                            i8 = 0;
-                        } else {
-                            i8++;
-                            if (i8 == 5) {
-                                long a = ddf.a(v68Var, i6, i);
-                                if (a != -9223372036854775807L) {
-                                    j3 = a;
-                                    break;
-                                }
-                            }
-                        }
-                        i7++;
-                    }
-                    i6--;
-                }
-                x69Var.h = j3;
-                x69Var.f = true;
-                return 0;
-            }
-            if (this.p) {
-                b = 1;
-                z = false;
-                b2 = b5;
+    public final void a() {
+        this.h.H();
+        rm rmVar = this.i;
+        if (rmVar != null) {
+            rmVar.b(this.b);
+        }
+    }
+
+    public final void b() {
+        this.h.J();
+        rm rmVar = this.i;
+        if (rmVar != null) {
+            rmVar.o(this.b);
+        }
+    }
+
+    public final void c(Canvas canvas, int i, float f, float f2, float f3, float f4, boolean z) {
+        float f5;
+        float f6;
+        y2c y2cVar = this.f;
+        if (y2cVar != null) {
+            y2cVar.p = i - cm.M(144.66f);
+            float j = this.f.j() + cm.M(48.66f);
+            float f7 = i;
+            float f8 = (f7 - j) / 2.0f;
+            int i2 = this.m;
+            int i3 = (int) j;
+            boolean z2 = this.e;
+            if (i2 == i3 && this.l == i && this.o == z && this.n == z2) {
+                f6 = j;
+                f5 = 2.0f;
             } else {
-                this.p = true;
-                long j7 = x69Var.i;
-                if (j7 != -9223372036854775807L) {
-                    b = 1;
-                    b2 = b5;
-                    z = false;
-                    bo4 bo4Var = new bo4(new yle(), new kq(this.t, x69Var.b), j7, 1 + j7, 0L, j2, 188L, 940);
-                    this.l = bo4Var;
-                    this.m.w0(bo4Var.a);
+                this.k.rewind();
+                RectF rectF = cm.P;
+                rectF.set(f8, cm.M(4.5f), f8 + j, cm.M(28.5f));
+                if (z) {
+                    f5 = 2.0f;
+                    this.k.addRoundRect(rectF, cm.M(12.0f), cm.M(12.0f), Path.Direction.CW);
                 } else {
-                    b = 1;
-                    z = false;
-                    b2 = b5;
-                    this.m.w0(new zd0(j7));
+                    f5 = 2.0f;
                 }
-            }
-            if (this.q) {
-                this.q = z;
-                d(0L, 0L);
-                if (((yd3) db4Var).d != 0) {
-                    e31Var.a = 0L;
-                    return b;
-                }
-            }
-            bo4 bo4Var2 = this.l;
-            r2 = z;
-            if (bo4Var2 != null) {
-                r2 = z;
-                if (bo4Var2.c != null) {
-                    return bo4Var2.a((yd3) db4Var, e31Var);
-                }
-            }
-        } else {
-            b = 1;
-            r2 = 0;
-            b2 = b5;
-        }
-        v68 v68Var2 = this.d;
-        byte[] bArr2 = v68Var2.a;
-        if (9400 - v68Var2.b < 188) {
-            int a2 = v68Var2.a();
-            if (a2 > 0) {
-                System.arraycopy(bArr2, v68Var2.b, bArr2, r2, a2);
-            }
-            v68Var2.L(a2, bArr2);
-        }
-        while (true) {
-            int a3 = v68Var2.a();
-            SparseArray sparseArray = this.h;
-            if (a3 >= 188) {
-                int i10 = v68Var2.b;
-                int i11 = v68Var2.c;
-                byte[] bArr3 = v68Var2.a;
-                int i12 = i10;
-                while (i12 < i11 && bArr3[i12] != 71) {
-                    i12++;
-                }
-                v68Var2.N(i12);
-                int i13 = i12 + uv7.R2;
-                if (i13 > i11) {
-                    int i14 = (i12 - i10) + this.s;
-                    this.s = i14;
-                    b3 = b2;
-                    b4 = 2;
-                    if (b3 == 2 && i14 > 376) {
-                        throw y68.a("Cannot find sync byte. Most likely not a Transport Stream.", null);
+                if (z2) {
+                    float f9 = f7 / f5;
+                    float f10 = 1.833f;
+                    float M = f9 - cm.M(1.833f);
+                    while (M > 0.0f) {
+                        RectF rectF2 = cm.P;
+                        rectF2.set(M - cm.M(3.66f), cm.M(15.5f), M, cm.M(17.5f));
+                        this.k.addRoundRect(rectF2, cm.M(1.0f), cm.M(1.0f), Path.Direction.CW);
+                        M -= cm.M(8.33f);
+                        f10 = f10;
+                        f7 = f7;
+                        j = j;
                     }
-                } else {
-                    b3 = b2;
-                    b4 = 2;
-                    this.s = r2;
-                }
-                int i15 = v68Var2.c;
-                if (i13 > i15) {
-                    return r2;
-                }
-                int m = v68Var2.m();
-                if ((8388608 & m) != 0) {
-                    v68Var2.N(i13);
-                    return r2;
-                }
-                int i16 = (4194304 & m) != 0 ? 1 : r2;
-                int i17 = (2096896 & m) >> 8;
-                boolean z3 = (m & 32) != 0 ? true : r2;
-                ygc ygcVar = (m & 16) != 0 ? (ygc) sparseArray.get(i17) : null;
-                if (ygcVar == null) {
-                    v68Var2.N(i13);
-                    return r2;
-                }
-                if (b3 != b4) {
-                    int i18 = m & 15;
-                    SparseIntArray sparseIntArray = this.e;
-                    int i19 = sparseIntArray.get(i17, i18 - 1);
-                    sparseIntArray.put(i17, i18);
-                    if (i19 == i18) {
-                        v68Var2.N(i13);
-                        return r2;
-                    }
-                    if (i18 != ((i19 + 1) & 15)) {
-                        ygcVar.d();
-                    }
-                }
-                if (z3) {
-                    int A = v68Var2.A();
-                    i16 |= (v68Var2.A() & 64) != 0 ? b4 : r2;
-                    v68Var2.O(A - 1);
-                }
-                boolean z4 = this.o;
-                if (b3 == b4 || z4 || !this.j.get(i17, r2)) {
-                    v68Var2.M(i13);
-                    ygcVar.a(i16, v68Var2);
-                    v68Var2.M(i15);
-                }
-                if (b3 != b4 && !z4 && this.o && j2 != -1) {
-                    this.q = true;
-                }
-                v68Var2.N(i13);
-                return r2;
-            }
-            int i20 = v68Var2.c;
-            int read = ((yd3) db4Var).read(bArr2, i20, 9400 - i20);
-            if (read == -1) {
-                int i21 = r2;
-                while (i21 < sparseArray.size()) {
-                    ygc ygcVar2 = (ygc) sparseArray.valueAt(i21);
-                    if (ygcVar2 instanceof wf8) {
-                        wf8 wf8Var = (wf8) ygcVar2;
-                        byte b6 = (!z2 || wf8Var.e()) ? b : r2;
-                        byte b7 = wf8Var.c;
-                        if (((b7 == 3 && wf8Var.j == -1) || b7 == b) && ((!z2 || !(wf8Var.a instanceof lk5)) && b6 != 0)) {
-                            wf8Var.a(1, new v68());
+                    float f11 = f7;
+                    f6 = j;
+                    int M2 = cm.M(f10);
+                    while (true) {
+                        f9 += M2;
+                        if (f9 >= f11) {
+                            break;
                         }
+                        RectF rectF3 = cm.P;
+                        rectF3.set(f9, cm.M(15.5f), cm.M(3.66f) + f9, cm.M(17.5f));
+                        this.k.addRoundRect(rectF3, cm.M(1.0f), cm.M(1.0f), Path.Direction.CW);
+                        M2 = cm.M(8.33f);
                     }
-                    i21++;
-                    b = 1;
+                } else {
+                    f6 = j;
                 }
-                return -1;
+                this.m = i3;
+                this.l = i;
+                this.n = z2;
+                this.o = z;
             }
-            v68Var2.M(i20 + read);
-            b = 1;
+            canvas.save();
+            float f12 = f / f5;
+            canvas.translate(f12, f2);
+            canvas.drawPath(this.k, this.d.b(f4 * f3, 1));
+            canvas.restore();
+            float f13 = f12 + f8;
+            float f14 = f13 + f6;
+            this.r.set(f13 - cm.M(4.0f), f2 - cm.M(4.0f), cm.M(4.0f) + f14, cm.M(32.0f) + f2);
+            if (z) {
+                rm rmVar = this.i;
+                f6c f6cVar = this.c;
+                if (rmVar != null) {
+                    rmVar.setBounds((int) (cm.M(2.66f) + f13), (int) (cm.M(6.5f) + f2), (int) (cm.M(22.66f) + f13), (int) (cm.M(26.5f) + f2));
+                    this.i.setAlpha((int) (255.0f * f4));
+                    this.i.draw(canvas);
+                } else {
+                    kw4 kw4Var = this.j;
+                    if (kw4Var != null) {
+                        kw4Var.a(j6c.u0(j6c.p8, f6cVar));
+                    }
+                    float M3 = cm.M(20.0f);
+                    float M4 = cm.M(20.0f);
+                    ImageReceiver imageReceiver = this.h;
+                    imageReceiver.h0(cm.M(2.66f) + f13, cm.M(6.5f) + f2, M3, M4);
+                    imageReceiver.setAlpha(f4);
+                    imageReceiver.g(canvas);
+                }
+                int u0 = j6c.u0(j6c.g1(f6cVar) ? j6c.ta : j6c.Tc, f6cVar);
+                this.f.c(f13 + cm.M(27.66f), cm.M(16.5f) + f2, f4, u0, canvas);
+                canvas.save();
+                canvas.translate(f14 - cm.M(11.25f), cm.M(16.5f) + f2);
+                int p1 = j6c.p1(0.75f * f4, u0);
+                Paint paint = this.p;
+                paint.setColor(p1);
+                paint.setStrokeWidth(cm.M(1.66f));
+                canvas.drawPath(this.q, paint);
+                canvas.restore();
+            }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x001e, code lost:
-    
-        r1 = r1 + 1;
-     */
-    @Override // cb4
+    /* JADX WARN: Removed duplicated region for block: B:11:0x002d  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0031  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(db4 db4Var) {
-        byte[] bArr = this.d.a;
-        yd3 yd3Var = (yd3) db4Var;
-        yd3Var.f(bArr, 0, 940, false);
-        int i = 0;
-        while (i < 188) {
-            for (int i2 = 0; i2 < 5; i2++) {
-                if (bArr[(i2 * uv7.R2) + i] != 71) {
-                    break;
+    public final boolean d(MotionEvent motionEvent, boolean z) {
+        boolean z2;
+        int action;
+        Runnable runnable;
+        if (this.f != null) {
+            if (this.r.contains(motionEvent.getX(), motionEvent.getY() - (z ? this.b.getPaddingTop() : 0))) {
+                z2 = true;
+                action = motionEvent.getAction();
+                v61 v61Var = this.s;
+                if (action != 0) {
+                    v61Var.c(z2);
+                } else if (motionEvent.getAction() == 2) {
+                    if (v61Var.i && !z2) {
+                        v61Var.c(false);
+                    }
+                } else if (motionEvent.getAction() == 1) {
+                    if (v61Var.i && (runnable = this.t) != null) {
+                        runnable.run();
+                    }
+                    v61Var.c(false);
+                } else if (motionEvent.getAction() == 3) {
+                    v61Var.c(false);
                 }
+                return v61Var.i;
             }
-            yd3Var.l(i, false);
-            return true;
         }
-        return false;
+        z2 = false;
+        action = motionEvent.getAction();
+        v61 v61Var2 = this.s;
+        if (action != 0) {
+        }
+        return v61Var2.i;
     }
 
-    @Override // cb4
-    public final void d(long j, long j2) {
-        bo4 bo4Var;
-        o7f.p(this.a != 2);
-        List list = this.c;
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            g3c g3cVar = (g3c) list.get(i);
-            boolean z = g3cVar.e() == -9223372036854775807L;
-            if (!z) {
-                long d = g3cVar.d();
-                z = (d == -9223372036854775807L || d == 0 || d == j2) ? false : true;
-            }
-            if (z) {
-                g3cVar.g(j2);
-            }
+    public final boolean e(ug7 ug7Var) {
+        rm rmVar = this.i;
+        View view = this.b;
+        y2c y2cVar = null;
+        if (rmVar != null) {
+            rmVar.o(view);
+            this.i = null;
         }
-        if (j2 != 0 && (bo4Var = this.l) != null) {
-            bo4Var.d(j2);
-        }
-        this.d.K(0);
-        this.e.clear();
-        int i2 = 0;
-        while (true) {
-            SparseArray sparseArray = this.h;
-            if (i2 >= sparseArray.size()) {
-                this.s = 0;
-                return;
+        this.m = 0;
+        this.u = 0L;
+        this.j = null;
+        if (ug7Var == null) {
+            this.f = null;
+            this.u = 0L;
+        } else {
+            int i = this.a;
+            boolean p0 = dg2.p0(ep7.s1(i).M0(Long.valueOf(-ug7.B0(ug7Var.k))));
+            ImageReceiver imageReceiver = this.h;
+            if (p0) {
+                imageReceiver.p0(cm.M(10.0f));
+                long v1 = ug7.v1(ug7Var.k);
+                TLObject b2 = ep7.s1(i).b2(v1);
+                this.u = v1;
+                if (b2 == null) {
+                    this.f = null;
+                    return false;
+                }
+                ld0 ld0Var = this.g;
+                ld0Var.k(b2);
+                imageReceiver.T(b2, ld0Var, null);
+                y2cVar = new y2c(gl3.l(b2), 14.0f, cm.o());
+                this.f = y2cVar;
             } else {
-                ((ygc) sparseArray.valueAt(i2)).d();
-                i2++;
+                imageReceiver.p0(0);
+                long b22 = ug7Var.b2();
+                this.u = b22;
+                TLRPC.TL_forumTopic f = ep7.s1(i).m4.f(-ug7.B0(ug7Var.k), b22);
+                if (f == null) {
+                    this.f = null;
+                    return false;
+                }
+                if (b22 == 1) {
+                    kw4 c = lw4.c(view.getContext(), 0.75f, j6c.u0(j6c.p8, this.c), false);
+                    this.j = c;
+                    imageReceiver.f0(c);
+                } else if (f.icon_emoji_id != 0) {
+                    this.i = new rm(0, i, f.icon_emoji_id);
+                    imageReceiver.J();
+                    this.i.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                } else {
+                    imageReceiver.f0(lw4.e(f));
+                }
+                y2cVar = new y2c(f.title, 14.0f, cm.o());
+                this.f = y2cVar;
             }
         }
-    }
-
-    @Override // cb4
-    public final List e() {
-        zu5 zu5Var = bv5.b;
-        return li9.e;
-    }
-
-    @Override // cb4
-    public final void f(eb4 eb4Var) {
-        if ((this.b & 1) == 0) {
-            eb4Var = new wl4(eb4Var, this.g);
-        }
-        this.m = eb4Var;
-    }
-
-    @Override // cb4
-    public final cb4 a() {
-        return this;
-    }
-
-    @Override // cb4
-    public final void release() {
+        return y2cVar != null;
     }
 }

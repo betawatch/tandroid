@@ -1,48 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iva implements qd6, o7 {
-    public final /* synthetic */ kva a;
-
-    public /* synthetic */ iva(kva kvaVar) {
-        this.a = kvaVar;
-    }
-
-    @Override // qd6
-    public final void C() {
-        kva kvaVar = this.a;
-        kvaVar.d();
-        kvaVar.a.invalidate();
-    }
-
-    @Override // qd6
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // o7
-    public final void l(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
-        }
-    }
-
-    @Override // qd6
-    public final boolean p(float f) {
-        return false;
-    }
-
-    @Override // qd6
-    public final void e() {
-    }
-
-    @Override // qd6
-    public final void i(boolean z) {
-    }
-
-    @Override // qd6
-    public final void r() {
-    }
+public final class iva {
+    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
+    public TLObject b;
+    public int c;
+    public CharSequence d;
 }

@@ -1,51 +1,14 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.io.File;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class k13 {
-    public final k93 a;
-    public final y37 b;
+public final class k13 implements h13 {
+    public final xz4 a;
+    public final h13 b;
 
-    public k13(k93 k93Var, hh4 hh4Var) {
-        this.a = k93Var;
-        this.b = new y37(hh4Var);
-    }
-
-    public final String a(String str) {
-        String substring;
-        y37 y37Var = this.b;
-        synchronized (y37Var) {
-            if (Objects.equals((String) y37Var.c, str)) {
-                return (String) y37Var.d;
-            }
-            hh4 hh4Var = (hh4) y37Var.b;
-            j13 j13Var = y37.n;
-            File file = new File((File) hh4Var.d, str);
-            file.mkdirs();
-            List g = hh4.g(file.listFiles(j13Var));
-            if (g.isEmpty()) {
-                substring = null;
-                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
-            } else {
-                substring = ((File) Collections.min(g, y37.r)).getName().substring(4);
-            }
-            return substring;
-        }
-    }
-
-    public final void b(String str) {
-        y37 y37Var = this.b;
-        synchronized (y37Var) {
-            if (!Objects.equals((String) y37Var.c, str)) {
-                y37.c0((hh4) y37Var.b, str, (String) y37Var.d);
-                y37Var.c = str;
-            }
-        }
+    public k13(h13 h13Var, xz4 xz4Var) {
+        h13Var.getClass();
+        this.a = xz4Var;
+        this.b = h13Var instanceof k13 ? ((k13) h13Var).b : h13Var;
     }
 }

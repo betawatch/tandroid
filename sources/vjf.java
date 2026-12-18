@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class vjf {
-    public final Long a;
-    public final glf b;
-    public final Boolean c;
+public abstract class vjf {
+    public static final jjf a;
+    public static final jjf b;
 
-    public /* synthetic */ vjf(dyd dydVar) {
-        this.a = (Long) dydVar.b;
-        this.b = (glf) dydVar.c;
-        this.c = (Boolean) dydVar.d;
+    static {
+        jjf jjfVar = null;
+        try {
+            jjfVar = (jjf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = jjfVar;
+        b = new jjf();
     }
 }

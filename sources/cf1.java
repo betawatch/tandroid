@@ -1,18 +1,46 @@
 // default package
 
-import com.google.android.gms.cast.MediaError;
+import androidx.car.app.model.CarIconSpan;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ClickableSpan;
+import androidx.car.app.model.DistanceSpan;
+import androidx.car.app.model.DurationSpan;
+import androidx.car.app.model.ForegroundCarColorSpan;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class cf1 extends wi9 {
-    @Override // wi9
-    public final void b(MediaError mediaError) {
-        cg4.d("Chromecast Media Error: " + mediaError);
+public final class cf1 {
+    public static final cf1 b;
+    public final HashSet a;
+
+    static {
+        new cf1(Collections.EMPTY_LIST);
+        new cf1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new cf1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
+        new cf1(Arrays.asList(ForegroundCarColorSpan.class));
+        b = new cf1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
+        new cf1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
+        new cf1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new cf1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
     }
 
-    @Override // wi9
-    public final void g() {
-        cg4.b("onStatusUpdated");
-        gp.E();
+    public cf1(List list) {
+        this.a = new HashSet(list);
+    }
+
+    public final void a(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
+            if (!this.a.contains(cls)) {
+                nn6.k("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                return;
+            }
+        }
     }
 }

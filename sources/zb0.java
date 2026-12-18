@@ -1,91 +1,42 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zb0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+public final class zb0 extends ay7 {
+    public final zx7 a;
+    public final yx7 b;
 
-    public zb0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str == null) {
-            bbd.f("Null model");
-            throw null;
-        }
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-        this.e = z;
-        this.f = i3;
-        if (str2 == null) {
-            bbd.f("Null manufacturer");
-            throw null;
-        }
-        if (str3 != null) {
-            return;
-        }
-        bbd.f("Null modelClass");
-        throw null;
+    public zb0(zx7 zx7Var, yx7 yx7Var) {
+        this.a = zx7Var;
+        this.b = yx7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof zb0)) {
-            return false;
+        if (obj instanceof ay7) {
+            ay7 ay7Var = (ay7) obj;
+            zx7 zx7Var = this.a;
+            if (zx7Var != null ? zx7Var.equals(((zb0) ay7Var).a) : ((zb0) ay7Var).a == null) {
+                yx7 yx7Var = this.b;
+                zb0 zb0Var = (zb0) ay7Var;
+                if (yx7Var != null ? yx7Var.equals(zb0Var.b) : zb0Var.b == null) {
+                    return true;
+                }
+            }
         }
-        zb0 zb0Var = (zb0) obj;
-        if (this.a != zb0Var.a) {
-            return false;
-        }
-        String str = Build.MODEL;
-        if (!str.equals(str) || this.b != zb0Var.b || this.c != zb0Var.c || this.d != zb0Var.d || this.e != zb0Var.e || this.f != zb0Var.f) {
-            return false;
-        }
-        String str2 = Build.MANUFACTURER;
-        if (!str2.equals(str2)) {
-            return false;
-        }
-        String str3 = Build.PRODUCT;
-        return str3.equals(str3);
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
-        long j = this.c;
-        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.d;
-        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+        zx7 zx7Var = this.a;
+        int hashCode = ((zx7Var == null ? 0 : zx7Var.hashCode()) ^ 1000003) * 1000003;
+        yx7 yx7Var = this.b;
+        return hashCode ^ (yx7Var != null ? yx7Var.hashCode() : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return o40.l(sb, Build.PRODUCT, "}");
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

@@ -1,63 +1,66 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class vw5 {
-    public volatile Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class vw5 extends clf {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
 
-    public vw5(int i, Bitmap bitmap) {
-        n7f.h(bitmap);
-        this.a = bitmap;
-        this.b = bitmap.getWidth();
-        this.c = bitmap.getHeight();
-        boolean z = true;
-        if (i != 0 && i != 90 && i != 180 && i != 270) {
-            z = false;
+    @Override // clf
+    public final es7 b(gs7 gs7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
+            }
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
         }
-        n7f.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
-        this.d = i;
-    }
-
-    public static vw5 a(int i, Bitmap bitmap) {
-        zgf b;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        vw5 vw5Var = new vw5(i, bitmap);
-        int height = bitmap.getHeight();
-        int width = bitmap.getWidth();
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        synchronized (uhf.class) {
-            b = uhf.b(new egf());
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new es7(new xw5(bArr, null, null));
         }
-        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        o1f o1fVar = o1f.b;
-        Task task = b.e;
-        long elapsedRealtime3 = SystemClock.elapsedRealtime();
-        HashMap hashMap = b.i;
-        if (hashMap.get(o1fVar) != null && elapsedRealtime3 - ((Long) hashMap.get(o1fVar)).longValue() <= 30000) {
-            return vw5Var;
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = vde.c(group);
+                c2.getClass();
+                if (c2.equals("streamurl")) {
+                    str3 = group2;
+                } else if (c2.equals("streamtitle")) {
+                    str2 = group2;
+                }
+            }
         }
-        hashMap.put(o1fVar, Long.valueOf(elapsedRealtime3));
-        it2 it2Var = new it2();
-        it2Var.c = hze.b;
-        it2Var.b = i0f.b;
-        it2Var.d = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        it2Var.f = Integer.valueOf(height & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        it2Var.e = Integer.valueOf(width & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        it2Var.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
-        it2Var.h = Integer.valueOf(i & ConnectionsManager.DEFAULT_DATACENTER_ID);
-        r0f r0fVar = new r0f(it2Var);
-        dyd dydVar = new dyd((byte) 10);
-        dydVar.d = r0fVar;
-        n4c.c(1, new b02(b, new ugc(dydVar), task.isSuccessful() ? (String) task.getResult() : n96.c.a(b.g)));
-        return vw5Var;
+        return new es7(new xw5(bArr, str2, str3));
     }
 }

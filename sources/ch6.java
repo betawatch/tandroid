@@ -1,15 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ch6 {
-    public final byte a;
-    public final int b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ch6(int i, long j) {
-        o7f.f(j >= 0);
-        this.a = i;
-        this.b = (int) j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ch6 extends tva {
+    public final /* synthetic */ gh6 T2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ch6(gh6 gh6Var, Context context, String str, String str2, f6c f6cVar) {
+        super(context, null, str, false, str2, false, f6cVar);
+        this.T2 = gh6Var;
+    }
+
+    @Override // tva
+    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (cu6Var == null || cu6Var.m() != 1) {
+                a0 = on6.a0(null, null, 2131748872, on6.G(i, "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) cu6Var.n(0)).id;
+                a0 = (j == 0 || j == ztc.h(this.a).e()) ? on6.M0(2131748870, null) : on6.a0(null, null, 2131748869, ep7.s1(this.a).A1(j, true));
+            }
+            this.T2.f(cm.V2(a0));
+        }
     }
 }

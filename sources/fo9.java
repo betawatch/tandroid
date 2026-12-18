@@ -1,25 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+import android.view.View;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public interface fo9 {
-    jwb E0();
+    void P(View view, boolean z);
 
-    void L0(CharSequence charSequence);
+    boolean U(int i);
 
-    iwb P0();
+    void g(boolean z);
 
-    wl0 V0();
-
-    boolean Y0();
-
-    void d(bp9 bp9Var);
-
-    void d1(int i, int i2);
-
-    void m1();
-
-    void n2();
-
-    void p();
+    boolean t(int i);
 }

@@ -2,29 +2,26 @@
 
 import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class xga extends LinearLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+public final class xga extends eia {
+    public final /* synthetic */ View U;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique V;
+    public final /* synthetic */ yga W;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xga(Context context, int i, int i2) {
-        super(context);
-        this.a = i;
-        this.b = i2;
+    public xga(yga ygaVar, Context context, yha yhaVar, View view, rha rhaVar, f6c f6cVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(ygaVar.e, context, yhaVar, view, rhaVar, f6cVar);
+        this.W = ygaVar;
+        this.U = view2;
+        this.V = tL_starGiftUnique;
     }
 
-    @Override // android.view.View
-    public final int getSuggestedMinimumWidth() {
-        return bm.M(260.0f);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
+    @Override // eia, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        super.dismiss();
+        this.W.e.b1 = null;
     }
 }

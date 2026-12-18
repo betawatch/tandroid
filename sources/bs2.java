@@ -1,174 +1,177 @@
 // default package
 
-import android.hardware.GeomagneticField;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.location.Location;
-import android.os.SystemClock;
-import android.view.WindowManager;
-import org.telegram.messenger.a;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class bs2 implements SensorEventListener {
-    public float E;
-    public boolean F;
-    public float G;
-    public boolean H;
-    public long I;
-    public final yi6 a;
-    public SensorManager b;
-    public Sensor c;
-    public Sensor d;
-    public Sensor e;
-    public boolean f;
-    public final float[] h = new float[9];
-    public final float[] n = new float[9];
-    public final float[] r = new float[4];
-    public final float[] s = new float[3];
-    public final float[] w = new float[3];
-    public boolean x;
-    public float y;
+public final /* synthetic */ class bs2 implements rvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ns2 b;
 
-    public bs2(yi6 yi6Var) {
-        this.a = yi6Var;
+    public /* synthetic */ bs2(ns2 ns2Var, byte b) {
+        this.a = b;
+        this.b = ns2Var;
     }
 
-    public final void a(Location location) {
-        if (location == null) {
-            return;
-        }
-        try {
-            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:69:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x008d  */
-    @Override // android.hardware.SensorEventListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        int i;
-        int i2;
-        int i3;
-        WindowManager windowManager;
-        if (!this.f) {
-            return;
-        }
-        if (sensorEvent.sensor.getType() == 11) {
-            try {
-                float[] fArr = sensorEvent.values;
-                if (fArr.length > 4) {
-                    System.arraycopy(fArr, 0, this.r, 0, 4);
-                    SensorManager.getRotationMatrixFromVector(this.h, this.r);
-                } else {
-                    SensorManager.getRotationMatrixFromVector(this.h, fArr);
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        boolean z;
+        byte b = this.a;
+        boolean z2 = true;
+        byte b2 = 2;
+        int i = 0;
+        ns2 ns2Var = this.b;
+        switch (b) {
+            case 0:
+                ns2Var.y0((ArrayList) obj, true);
+                break;
+            case 1:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    wz8.v((FrameLayout) ns2Var.b, ns2Var.K0, tL_error, false);
+                    break;
                 }
-            } catch (Exception unused) {
-                return;
-            }
-        } else if (sensorEvent.sensor.getType() == 1) {
-            System.arraycopy(sensorEvent.values, 0, this.s, 0, 3);
-            this.x = true;
-            return;
-        } else {
-            if (sensorEvent.sensor.getType() != 2) {
-                return;
-            }
-            System.arraycopy(sensorEvent.values, 0, this.w, 0, 3);
-            if (!this.x || !SensorManager.getRotationMatrix(this.h, null, this.s, this.w)) {
-                return;
-            }
-        }
-        try {
-            windowManager = (WindowManager) a.b.getSystemService("window");
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        if (windowManager != null && windowManager.getDefaultDisplay() != null) {
-            i = windowManager.getDefaultDisplay().getRotation();
-            i2 = uv7.M1;
-            if (i == 1) {
-                i3 = uv7.N1;
-                if (i != 2) {
-                    if (i != 3) {
-                        i3 = 2;
-                        i2 = 1;
-                    } else {
-                        i2 = 130;
-                        i3 = 1;
+                break;
+            case 2:
+                ArrayList arrayList = (ArrayList) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                ns2Var.q1.setLoading(false);
+                if (tL_error2 == null) {
+                    if (arrayList != null) {
+                        ns2Var.J1 = arrayList;
+                        if (!arrayList.isEmpty()) {
+                            ns2Var.v1.d.k3.O(false);
+                            ns2Var.m1.E(2);
+                            break;
+                        } else {
+                            xv2.v(null, 2131751864, new d51((FrameLayout) ns2Var.b, ns2Var.K0), R.raw.info, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    wz8.v((FrameLayout) ns2Var.b, ns2Var.K0, tL_error2, false);
+                    break;
+                }
+                break;
+            case 3:
+                int i2 = ns2.O1;
+                ns2Var.y0((ArrayList) obj, false);
+                break;
+            case 4:
+                ArrayList arrayList2 = (ArrayList) obj;
+                int i3 = ns2.O1;
+                arrayList2.add(zqc.G(99, Math.min(cm.M(176.0f) + cm.m, (int) (cm.q.y * 0.25f))));
+                arrayList2.add(zqc.G(0, cm.M(56.0f)));
+                String M0 = on6.M0(2131751808, null);
+                zqc zqcVar = new zqc(39);
+                zqcVar.d = 101;
+                zqcVar.m = M0;
+                zqcVar.A = 0;
+                zqcVar.N(ns2Var.p1);
+                arrayList2.add(zqcVar);
+                arrayList2.add(zqc.D(2, on6.M0(2131751807, null)));
+                vs2 vs2Var = ns2Var.F1;
+                if (vs2Var.n && vs2Var.l == 1 && vs2Var.j.size() == 1) {
+                    arrayList2.add(zqc.u(3, on6.M0(2131751863, null)));
+                    vs2Var.c(arrayList2);
+                    arrayList2.add(zqc.G(5, cm.M(14.33f)));
+                } else {
+                    int i4 = vs2Var.l;
+                    if (i4 > 0) {
+                        int i5 = vs2Var.p;
+                        String M02 = i4 == i5 ? on6.M0(2131751854, null) : on6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
+                        String num = i5 > 0 ? Integer.toString(i5) : null;
+                        int i6 = zr2.b;
+                        zqc M = zqc.M(zr2.class);
+                        M.d = 100;
+                        M.k = R.drawable.filled_requests_24;
+                        M.m = M02;
+                        M.o = num;
+                        M.C = -66560164762966547L;
+                        M.r = true;
+                        arrayList2.add(M);
+                        arrayList2.add(zqc.G(5, cm.M(14.33f)));
                     }
                 }
-            } else {
-                i3 = 129;
-                i2 = 2;
-            }
-            if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
-                return;
-            }
-            float[] fArr2 = this.n;
-            float f = fArr2[1] - fArr2[2];
-            float f2 = fArr2[4] - fArr2[5];
-            if (f == 0.0f && f2 == 0.0f) {
-                return;
-            }
-            float degrees = (((float) Math.toDegrees(Math.atan2(f, f2))) + this.y) % 360.0f;
-            if (degrees < 0.0f) {
-                degrees += 360.0f;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            if (this.F) {
-                float exp = 1.0f - ((float) Math.exp((-(this.I == 0 ? 0.02f : Math.min(0.25f, (elapsedRealtime - r9) / 1000.0f))) / 0.12f));
-                float f3 = this.E;
-                float f4 = (degrees - f3) % 360.0f;
-                if (f4 > 180.0f) {
-                    f4 -= 360.0f;
-                } else if (f4 <= -180.0f) {
-                    f4 += 360.0f;
+                zpa v = ep7.s1(ns2Var.a).v(ns2Var.n1);
+                ArrayList arrayList3 = (ArrayList) v.e;
+                ArrayList arrayList4 = (ArrayList) v.d;
+                ArrayList arrayList5 = (ArrayList) v.c;
+                ArrayList arrayList6 = (ArrayList) v.b;
+                if (arrayList6.isEmpty()) {
+                    z = false;
+                } else {
+                    arrayList2.add(zqc.u(21, on6.M0(2131751837, null)));
+                    int size = arrayList6.size();
+                    int i7 = 0;
+                    while (i7 < size) {
+                        Object obj3 = arrayList6.get(i7);
+                        i7++;
+                        arrayList2.add(rs2.i((jo7) obj3, ns2Var));
+                    }
+                    z = true;
                 }
-                degrees = ((f4 * exp) + f3) % 360.0f;
-                if (degrees < 0.0f) {
-                    degrees += 360.0f;
+                if (!arrayList5.isEmpty()) {
+                    if (z) {
+                        arrayList2.add(zqc.G(22, cm.M(12.0f)));
+                    }
+                    arrayList2.add(zqc.u(23, on6.M0(2131751834, null)));
+                    int size2 = arrayList5.size();
+                    int i8 = 0;
+                    while (i8 < size2) {
+                        Object obj4 = arrayList5.get(i8);
+                        i8++;
+                        arrayList2.add(rs2.i((jo7) obj4, ns2Var));
+                    }
+                    z = true;
                 }
-                this.E = degrees;
-            } else {
-                this.E = degrees;
-                this.F = true;
-            }
-            this.I = elapsedRealtime;
-            if (this.H) {
-                float f5 = (degrees - this.G) % 360.0f;
-                if (f5 > 180.0f) {
-                    f5 -= 360.0f;
-                } else if (f5 <= -180.0f) {
-                    f5 += 360.0f;
+                if (arrayList4.isEmpty()) {
+                    z2 = z;
+                } else {
+                    if (z) {
+                        arrayList2.add(zqc.G(24, cm.M(12.0f)));
+                    }
+                    arrayList2.add(zqc.u(25, on6.M0(2131751835, null)));
+                    int size3 = arrayList4.size();
+                    int i9 = 0;
+                    while (i9 < size3) {
+                        Object obj5 = arrayList4.get(i9);
+                        i9++;
+                        arrayList2.add(rs2.i((jo7) obj5, ns2Var));
+                    }
                 }
-                if (Math.abs(f5) < 0.3f) {
-                    return;
+                if (!arrayList3.isEmpty()) {
+                    if (z2) {
+                        arrayList2.add(zqc.G(26, cm.M(12.0f)));
+                    }
+                    arrayList2.add(zqc.u(27, on6.M0(2131751832, null)));
+                    int size4 = arrayList3.size();
+                    while (i < size4) {
+                        Object obj6 = arrayList3.get(i);
+                        i++;
+                        arrayList2.add(rs2.i((jo7) obj6, ns2Var));
+                    }
+                    break;
                 }
-            }
-            this.G = this.E;
-            this.H = true;
-            this.a.b.R0(false);
-            return;
+                break;
+            default:
+                ArrayList arrayList7 = (ArrayList) obj;
+                int i10 = ns2.O1;
+                vs2 vs2Var2 = ns2Var.F1;
+                arrayList7.add(zqc.G(99, (int) (cm.q.y * 0.35f)));
+                arrayList7.add(zqc.G(0, cm.M(48.0f)));
+                if (dg2.w(2, ns2Var.o1)) {
+                    arrayList7.add(zqc.D(1, cm.G2(cm.Q2(on6.M0(2131751853, null), -1, 0, new ds2(ns2Var, b2), null), true)));
+                } else {
+                    arrayList7.add(zqc.D(1, on6.M0(2131751852, null)));
+                }
+                arrayList7.add(zqc.j(2, ns2Var.E1));
+                arrayList7.add(zqc.u(3, on6.G(vs2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
+                vs2Var2.c(arrayList7);
+                break;
         }
-        i = 0;
-        i2 = uv7.M1;
-        if (i == 1) {
-        }
-        if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
-        }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

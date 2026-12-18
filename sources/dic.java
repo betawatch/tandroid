@@ -1,253 +1,161 @@
 // default package
 
-import android.content.Context;
-import android.content.res.AssetManager;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.graphics.fonts.FontVariationAxis;
-import android.net.Uri;
-import android.os.ParcelFileDescriptor;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Map;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class dic extends bic {
-    public final Class f;
-    public final Constructor g;
-    public final Method h;
-    public final Method i;
-    public final Method j;
-    public final Method k;
-    public final Method l;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class dic extends oa {
+    public final /* synthetic */ lic d;
 
-    public dic() {
-        Method method;
-        Constructor<?> constructor;
-        Method method2;
-        Method method3;
-        Method method4;
-        Method method5;
-        Class<?> cls = null;
-        try {
-            Class<?> cls2 = Class.forName("android.graphics.FontFamily");
-            constructor = cls2.getConstructor(null);
-            method2 = k(cls2);
-            Class<?> cls3 = Integer.TYPE;
-            method3 = cls2.getMethod("addFontFromBuffer", ByteBuffer.class, cls3, FontVariationAxis[].class, cls3, cls3);
-            method4 = cls2.getMethod("freeze", null);
-            method5 = cls2.getMethod("abortCreation", null);
-            method = l(cls2);
-            cls = cls2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi26Impl", "Unable to collect necessary methods for class ".concat(e.getClass().getName()), e);
-            method = null;
-            constructor = null;
-            method2 = null;
-            method3 = null;
-            method4 = null;
-            method5 = null;
-        }
-        this.f = cls;
-        this.g = constructor;
-        this.h = method2;
-        this.i = method3;
-        this.j = method4;
-        this.k = method5;
-        this.l = method;
+    public dic(lic licVar) {
+        this.d = licVar;
     }
 
-    public static Method k(Class cls) {
-        Class<?> cls2 = Integer.TYPE;
-        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        int i = co9Var.f;
+        return i == 0 || i == 3;
     }
 
-    @Override // bic, kdf
-    public final Typeface a(Context context, as4 as4Var, Resources resources, int i) {
-        Object obj;
-        if (this.h == null) {
-            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-            return super.a(context, as4Var, resources, i);
-        }
-        try {
-            obj = this.g.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            bs4[] bs4VarArr = as4Var.a;
-            int length = bs4VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    bs4 bs4Var = bs4VarArr[i2];
-                    String str = bs4Var.a;
-                    int i3 = bs4Var.e;
-                    int i4 = bs4Var.b;
-                    boolean z = bs4Var.c;
-                    FontVariationAxis[] fromFontVariationSettings = FontVariationAxis.fromFontVariationSettings(bs4Var.d);
-                    dic dicVar = this;
-                    Context context2 = context;
-                    if (dicVar.h(context2, obj, str, i3, i4, z ? 1 : 0, fromFontVariationSettings)) {
-                        i2++;
-                        this = dicVar;
-                        context = context2;
-                    } else {
-                        try {
-                            dicVar.k.invoke(obj, null);
-                            break;
-                        } catch (IllegalAccessException | InvocationTargetException unused2) {
-                        }
-                    }
-                } else {
-                    dic dicVar2 = this;
-                    if (dicVar2.j(obj)) {
-                        return dicVar2.i(obj);
-                    }
-                }
-            }
-        }
-        return null;
+    @Override // gn9
+    public final int b() {
+        return this.d.b.size() + 1;
     }
 
-    @Override // bic, kdf
-    public final Typeface b(Context context, es4[] es4VarArr, int i) {
-        Object obj;
-        Typeface i2;
+    @Override // gn9
+    public final int d(int i) {
+        if (i == b() - 1) {
+            return 2;
+        }
+        return ((eic) this.d.b.get(i)).a;
+    }
+
+    @Override // gn9
+    public final void f() {
+        this.d.c = b();
+        super.f();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x010b  */
+    @Override // gn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(co9 co9Var, int i) {
+        iic iicVar;
+        int i2;
         boolean z;
-        if (es4VarArr.length >= 1) {
-            if (this.h == null) {
-                Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-                es4 e = kdf.e(es4VarArr, i);
-                try {
-                    ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
-                    if (openFileDescriptor != null) {
-                        try {
-                            Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(e.c).setItalic(e.d).build();
-                            openFileDescriptor.close();
-                            return build;
-                        } finally {
-                        }
-                    } else if (openFileDescriptor != null) {
-                        openFileDescriptor.close();
-                        return null;
-                    }
-                } catch (IOException | IllegalAccessException | InvocationTargetException unused) {
+        int i3;
+        lic licVar = this.d;
+        ArrayList arrayList = licVar.b;
+        long j = licVar.a;
+        int i4 = co9Var.f;
+        View view = co9Var.a;
+        if (i4 != 0) {
+            boolean z2 = true;
+            if (i4 == 3) {
+                iic iicVar2 = (iic) view;
+                iicVar2.setCurrentDialogId(-j);
+                if (i == arrayList.size() - 1 && !licVar.R.Y0()) {
+                    z2 = false;
                 }
-            } else {
-                HashMap hashMap = new HashMap();
-                for (es4 es4Var : es4VarArr) {
-                    if (es4Var.e == 0) {
-                        Uri uri = es4Var.a;
-                        if (!hashMap.containsKey(uri)) {
-                            hashMap.put(uri, ldf.d(context, uri));
-                        }
-                    }
-                }
-                Map unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
-                try {
-                    obj = this.g.newInstance(null);
-                } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused2) {
-                    obj = null;
-                }
-                if (obj != null) {
-                    int length = es4VarArr.length;
-                    int i3 = 0;
-                    boolean z2 = false;
-                    while (true) {
-                        Method method = this.k;
-                        if (i3 < length) {
-                            es4 es4Var2 = es4VarArr[i3];
-                            ByteBuffer byteBuffer = (ByteBuffer) unmodifiableMap.get(es4Var2.a);
-                            if (byteBuffer != null) {
-                                try {
-                                    z = ((Boolean) this.i.invoke(obj, byteBuffer, Integer.valueOf(es4Var2.b), null, Integer.valueOf(es4Var2.c), Integer.valueOf(es4Var2.d ? 1 : 0))).booleanValue();
-                                } catch (IllegalAccessException | InvocationTargetException unused3) {
-                                    z = false;
-                                }
-                                if (!z) {
-                                    method.invoke(obj, null);
-                                    break;
-                                }
-                                z2 = true;
-                            }
-                            i3++;
-                            z2 = z2;
-                        } else if (!z2) {
-                            method.invoke(obj, null);
-                        } else if (j(obj) && (i2 = i(obj)) != null) {
-                            return Typeface.create(i2, i);
-                        }
-                    }
-                }
+                iicVar2.d5 = z2;
+                iicVar2.e5 = i;
+                return;
             }
+            return;
         }
-        return null;
-    }
-
-    @Override // kdf
-    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        Object obj;
-        if (this.h == null) {
-            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-            return super.d(context, resources, i, str, i2);
-        }
-        try {
-            obj = this.g.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            if (!h(context, obj, str, 0, -1, -1, null)) {
-                try {
-                    this.k.invoke(obj, null);
-                } catch (IllegalAccessException | InvocationTargetException unused2) {
+        TLRPC.TL_forumTopic tL_forumTopic = ((eic) licVar.b.get(i)).c;
+        int i5 = i + 1;
+        TLRPC.TL_forumTopic tL_forumTopic2 = i5 < licVar.b.size() ? ((eic) licVar.b.get(i5)).c : null;
+        iic iicVar3 = (iic) view;
+        TLRPC.Message message = tL_forumTopic.topMessage;
+        TLRPC.TL_forumTopic tL_forumTopic3 = iicVar3.Q;
+        int i6 = tL_forumTopic3 == null ? 0 : tL_forumTopic3.id;
+        int i7 = tL_forumTopic.id;
+        boolean z3 = i6 == i7 && iicVar3.e5 == i && licVar.K;
+        if (message != null) {
+            i3 = ((e) licVar).currentAccount;
+            ug7 ug7Var = new ug7(i3, message, false, false);
+            if (!licVar.getMessagesController().B2(-j)) {
+                TLRPC.TL_forumTopic tL_forumTopic4 = tL_forumTopic2;
+                iicVar = iicVar3;
+                i2 = i7;
+                boolean z4 = z3;
+                iicVar.e0(tL_forumTopic, -j, ug7Var, licVar.isInPreviewMode(), z4);
+                z = z4;
+                iicVar.d5 = i != arrayList.size() - 1 || licVar.R.Y0();
+                boolean z5 = tL_forumTopic.pinned;
+                iicVar.w2 = z5 && (tL_forumTopic4 == null || !tL_forumTopic4.pinned);
+                iicVar.setPinForced(z5 && !tL_forumTopic.hidden);
+                iicVar.e5 = i;
+                if (!licVar.getMessagesController().B2(-j)) {
+                    iicVar.setTopicIcon(tL_forumTopic);
                 }
-            } else if (j(obj)) {
-                return i(obj);
+                iicVar.b0(licVar.e0.contains(Integer.valueOf(i2)), z);
+                iicVar.setDialogSelected(licVar.U0 != ((long) i2));
+                iicVar.Z(licVar.f0, true);
             }
+            iicVar3.t0 = true;
+            iicVar3.x = true;
+            iicVar3.Q = tL_forumTopic;
+            iicVar3.L = (byte) 72;
+            iicVar3.a0 = 42.0f;
+            iicVar3.M = (byte) 72;
+            iicVar3.N = (byte) 78;
+            long n = gl3.n(tL_forumTopic.from_id);
+            int i8 = message.date;
+            i2 = i7;
+            iicVar3.c0(n, ug7Var, i8, false, false);
+            iicVar3.v0 = true;
+            iicVar3.v2 = i5 < b();
+            iicVar = iicVar3;
+        } else {
+            iicVar = iicVar3;
+            i2 = i7;
         }
-        return null;
+        z = z3;
+        if (!licVar.getMessagesController().B2(-j)) {
+        }
+        iicVar.b0(licVar.e0.contains(Integer.valueOf(i2)), z);
+        iicVar.setDialogSelected(licVar.U0 != ((long) i2));
+        iicVar.Z(licVar.f0, true);
     }
 
-    public final boolean h(Context context, Object obj, String str, int i, int i2, int i3, FontVariationAxis[] fontVariationAxisArr) {
-        try {
-            return ((Boolean) this.h.invoke(obj, context.getAssets(), str, 0, Boolean.FALSE, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), fontVariationAxisArr)).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        int i2;
+        lic licVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                cic cicVar = new cic(this, licVar.getParentActivity());
+                licVar.I0 = cicVar;
+                return new lm9(cicVar);
+            }
+            js4 js4Var = new js4(viewGroup.getContext(), null);
+            js4Var.setViewType(24);
+            js4Var.setIsSingleCell(true);
+            js4Var.x = true;
+            return new lm9(js4Var);
         }
-    }
-
-    public Typeface i(Object obj) {
-        try {
-            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) this.l.invoke(null, newInstance, -1, -1);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
+        iic iicVar = new iic(licVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) licVar).currentAccount;
+            boolean x = muc.x(ep7.s1(i2).X1(Long.valueOf(-licVar.a)));
+            iicVar.setForumIcon(lw4.d(iw4.k[0], ""));
+            iicVar.setTitleOverride(on6.M0(!x ? 2131753053 : 2131753055, null));
+            iicVar.setCustomMessage(on6.M0(!x ? 2131753054 : 2131753056, null));
         }
-    }
-
-    public final boolean j(Object obj) {
-        try {
-            return ((Boolean) this.j.invoke(obj, null)).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
-    }
-
-    public Method l(Class cls) {
-        Class cls2 = Integer.TYPE;
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), cls2, cls2);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
+        z = ((e) licVar).inPreviewMode;
+        iicVar.n0 = z;
+        iicVar.setArchivedPullAnimation(licVar.x);
+        return new lm9(iicVar);
     }
 }

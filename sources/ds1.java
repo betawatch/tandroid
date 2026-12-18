@@ -1,141 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
-import java.io.File;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract /* synthetic */ class ds1 {
-    public static int A(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicWidth() / i);
+public final class ds1 implements r18 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ i17 b;
+    public final /* synthetic */ zw1 c;
+    public final /* synthetic */ zw1 d;
+
+    public ds1(zw1 zw1Var, int i, i17 i17Var, zw1 zw1Var2) {
+        this.d = zw1Var;
+        this.a = i;
+        this.b = i17Var;
+        this.c = zw1Var2;
     }
 
-    public static boolean a(db7 db7Var) {
-        return db7Var != null && db7.B0(db7Var.k) == 1271266957;
-    }
-
-    public static ju2 b() {
-        return new ju2();
-    }
-
-    public static mu2 c() {
-        mu2 mu2Var = new mu2();
-        mu2Var.e = -1.7976931348623157E308d;
-        mu2Var.f = Double.MAX_VALUE;
-        return mu2Var;
-    }
-
-    public static pu2 d() {
-        return new pu2();
-    }
-
-    public static ru2 e() {
-        ru2 ru2Var = new ru2();
-        ru2Var.f = TLObject.FLAG_31;
-        ru2Var.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        return ru2Var;
-    }
-
-    public static uu2 f() {
-        uu2 uu2Var = new uu2();
-        uu2Var.e = Long.MIN_VALUE;
-        uu2Var.f = Long.MAX_VALUE;
-        return uu2Var;
-    }
-
-    public static wu2 g() {
-        wu2 wu2Var = new wu2();
-        wu2Var.d = Collections.EMPTY_SET;
-        return wu2Var;
-    }
-
-    public static float h(float f, float f2, float f3) {
-        return (bm.O(f) * f2) + f3;
-    }
-
-    public static float i(float f, float f2, float f3, float f4) {
-        return f4 - ((f * f2) * f3);
-    }
-
-    public static float j(float f, float f2, float f3, float f4, float f5) {
-        return (((f * f2) + f3) * f4) + f5;
-    }
-
-    public static int k(float f, int i, int i2) {
-        return (i - bm.M(f)) + i2;
-    }
-
-    public static int l(int i, int i2, int i3, int i4) {
-        return ((i - i2) * i3) + i4;
-    }
-
-    public static int m(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicHeight() / i) + i2;
-    }
-
-    public static qza n(float f, float f2, float f3) {
-        qza qzaVar = new qza(f);
-        qzaVar.b(f2);
-        qzaVar.a(f3);
-        return qzaVar;
-    }
-
-    public static SharedPreferences o(StringBuilder sb, int i, Context context, int i2) {
-        sb.append(i);
-        return context.getSharedPreferences(sb.toString(), i2);
-    }
-
-    public static Object p(int i, List list) {
-        return list.get(list.size() - i);
-    }
-
-    public static String q(int i, String str) {
-        return i + str;
-    }
-
-    public static void r(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(str, Integer.valueOf(i));
-        hashMap.put(str2, Integer.valueOf(i2));
-    }
-
-    public static void s(cia ciaVar) {
-        el9.a().getClass();
-        el9.b(ciaVar);
-    }
-
-    public static void t(String str, String str2, String str3) {
-        nqd.f(str3, str + str2);
-    }
-
-    public static boolean u(String str) {
-        return new File(str).exists();
-    }
-
-    public static /* synthetic */ boolean v(TLRPC.TL_game tL_game) {
-        return tL_game != null;
-    }
-
-    public static float w(float f, float f2, float f3, float f4) {
-        return Math.max(f4, f3 - (f / f2));
-    }
-
-    public static int x(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicWidth() / i) + i2;
-    }
-
-    public static float y(float f, float f2, float f3, float f4) {
-        return ((f - f2) / f3) + f4;
-    }
-
-    public static int z(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicHeight() / i);
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        int i4 = v18.C;
+        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
+            this.b.run();
+            cm.g3(new cs1(this.c, i, i2, objArr, (byte) 0), 50L);
+            i3 = ((e) this.d).currentAccount;
+            v18.f(i3).n(this, i4);
+        }
     }
 }

@@ -1,30 +1,61 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class km8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lm8 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class km8 {
+    public CharSequence a;
+    public IconCompat b;
+    public String c;
+    public String d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ km8(lm8 lm8Var, byte b) {
-        this.a = b;
-        this.b = lm8Var;
+    public static km8 a(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("icon");
+        CharSequence charSequence = bundle.getCharSequence("name");
+        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
+        String string = bundle.getString("uri");
+        String string2 = bundle.getString("key");
+        boolean z = bundle.getBoolean("isBot");
+        boolean z2 = bundle.getBoolean("isImportant");
+        km8 km8Var = new km8();
+        km8Var.a = charSequence;
+        km8Var.b = a;
+        km8Var.c = string;
+        km8Var.d = string2;
+        km8Var.e = z;
+        km8Var.f = z2;
+        return km8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lm8 lm8Var = this.b;
-        switch (b) {
-            case 0:
-                lm8Var.a.n.setVisibility(8);
-                break;
-            default:
-                lm8Var.a.h.setVisibility(8);
-                break;
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        bundle.putCharSequence("name", this.a);
+        IconCompat iconCompat = this.b;
+        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
+        bundle.putString("uri", this.c);
+        bundle.putString("key", this.d);
+        bundle.putBoolean("isBot", this.e);
+        bundle.putBoolean("isImportant", this.f);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null || !(obj instanceof km8)) {
+            return false;
         }
+        km8 km8Var = (km8) obj;
+        String str = this.d;
+        String str2 = km8Var.d;
+        return (str == null && str2 == null) ? Objects.equals(Objects.toString(this.a), Objects.toString(km8Var.a)) && Objects.equals(this.c, km8Var.c) && Boolean.valueOf(this.e).equals(Boolean.valueOf(km8Var.e)) && Boolean.valueOf(this.f).equals(Boolean.valueOf(km8Var.f)) : Objects.equals(str, str2);
+    }
+
+    public final int hashCode() {
+        String str = this.d;
+        return str != null ? str.hashCode() : Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

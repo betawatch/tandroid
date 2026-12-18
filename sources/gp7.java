@@ -1,28 +1,24 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class gp7 {
-    public final HashMap a = new HashMap();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class gp7 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public gp7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            fp7 fp7Var = (fp7) it.next();
-            fp7Var.getClass();
-            if (this.a.containsKey(xs5.class)) {
-                Integer num = (Integer) hashMap.get(xs5.class);
-                n7f.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(xs5.class, fp7Var.a);
-            hashMap.put(xs5.class, 0);
-        }
+    static {
+        yqc.h(new gp7());
+    }
+
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((hp7) view).a((jnb) zqcVar.H);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new hp7(context, f6cVar);
     }
 }

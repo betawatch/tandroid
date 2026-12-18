@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class p6f extends zfe {
-    public final void c(boolean z) {
-        b();
-        x6f.n((x6f) this.b, z);
+public final class p6f implements j58 {
+    public static final p6f a = new p6f();
+
+    static {
+        cyb.w(cyb.o(mae.class, new e9e(1)));
     }
 
-    public final void d(int i) {
-        b();
-        x6f.o((x6f) this.b, i);
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

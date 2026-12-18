@@ -1,38 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lj9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rj9 b;
+public final class lj9 extends LinearLayout {
+    public boolean a;
 
-    public /* synthetic */ lj9(rj9 rj9Var, byte b) {
-        this.a = b;
-        this.b = rj9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rj9 rj9Var = this.b;
-        switch (b) {
-            case 0:
-                qj9 qj9Var = rj9Var.a;
-                if (qj9Var != null) {
-                    qj9Var.u();
-                    break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        hj9 hj9Var = null;
+        if (this.a) {
+            i3 = 0;
+        } else {
+            i3 = 0;
+            for (int i4 = 0; i4 < getChildCount(); i4++) {
+                if (getChildAt(i4) instanceof pj9) {
+                    hj9Var = ((pj9) getChildAt(i4)).e;
+                    if (hj9Var.getAdapter().b() == hj9Var.getChildCount()) {
+                        int childCount = hj9Var.getChildCount();
+                        for (int i5 = 0; i5 < childCount; i5++) {
+                            hj9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(cm.M(1000.0f), 0), i2);
+                            if (hj9Var.getChildAt(i5).getMeasuredWidth() > i3) {
+                                i3 = hj9Var.getChildAt(i5).getMeasuredWidth();
+                            }
+                        }
+                        i3 += cm.M(16.0f);
+                    }
                 }
-                break;
-            case 1:
-                rj9Var.c.a(rj9Var.r);
-                pj9 pj9Var = rj9Var.d;
-                pj9Var.getClass();
-                pj9Var.postRunnable(new oj9(pj9Var, (byte) 1));
-                rj9Var.d = null;
-                break;
-            default:
-                rj9Var.c.q(rj9Var.y);
-                break;
+            }
         }
+        int size = View.MeasureSpec.getSize(i);
+        if (size < cm.M(240.0f)) {
+            size = cm.M(240.0f);
+        }
+        if (size > cm.M(280.0f)) {
+            size = cm.M(280.0f);
+        }
+        if (size < 0) {
+            size = 0;
+        }
+        if (i3 == 0 || i3 >= size) {
+            i3 = size;
+        }
+        if (hj9Var != null) {
+            for (int i6 = 0; i6 < hj9Var.getChildCount(); i6++) {
+                hj9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
     }
 }

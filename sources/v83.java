@@ -1,27 +1,40 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class v83 {
-    public final is4 a;
-    public final bv5 b;
-    public final o8a c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
-
-    public v83(is4 is4Var, ArrayList arrayList, o8a o8aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = is4Var;
-        this.b = bv5.q(arrayList);
-        this.c = o8aVar;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+public class v83 extends b63 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v83(String str, Bundle bundle, byte b) {
+        super(str, bundle);
+        switch (b) {
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                nn6.k("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
+                    }
+                }
+                nn6.k("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
+            default:
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                nn6.k("type should not be empty");
+                throw null;
+        }
     }
 }

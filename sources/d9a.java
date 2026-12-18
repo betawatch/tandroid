@@ -1,27 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class d9a extends laa {
-    public final /* synthetic */ View R;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
-    public final /* synthetic */ e9a T;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class d9a implements de6, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(d9a.class, Object.class, "b");
+    public volatile vz4 a;
+    public volatile Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d9a(e9a e9aVar, Context context, daa daaVar, View view, x9a x9aVar, cyb cybVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(e9aVar.e, context, daaVar, view, x9aVar, cybVar);
-        this.T = e9aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    @Override // de6
+    public final Object getValue() {
+        Object obj = this.b;
+        ewe eweVar = ewe.c;
+        if (obj != eweVar) {
+            return obj;
+        }
+        vz4 vz4Var = this.a;
+        if (vz4Var != null) {
+            Object invoke = vz4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, eweVar, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != eweVar) {
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
     }
 
-    @Override // laa, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    public final String toString() {
+        return this.b != ewe.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

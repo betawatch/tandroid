@@ -1,52 +1,73 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class za2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fb2 b;
+public final class za2 extends xf0 {
+    public final ya2 K;
+    public final /* synthetic */ e L;
+    public final /* synthetic */ boolean M;
+    public final /* synthetic */ f6c N;
+    public final /* synthetic */ db2 O;
 
-    public /* synthetic */ za2(fb2 fb2Var, byte b) {
-        this.a = b;
-        this.b = fb2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public za2(db2 db2Var, Context context, e eVar, boolean z, f6c f6cVar) {
+        super(context);
+        this.O = db2Var;
+        this.L = eVar;
+        this.M = z;
+        this.N = f6cVar;
+        this.K = new ya2(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fb2 fb2Var = this.b;
-        switch (b) {
-            case 0:
-                fb2Var.m0();
-                break;
-            case 1:
-                fb2Var.l0();
-                break;
-            case 2:
-                fb2Var.b.dismiss();
-                fb2Var.finishFragment();
-                break;
-            case 3:
-                fb2Var.N.setChecked(fb2Var.x0.autotranslation);
-                break;
-            default:
-                fb2Var.e.setImageDrawable(fb2Var.r);
-                fb2Var.c0.o(R.drawable.msg_addphoto, ki6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
-                TLRPC.User user = fb2Var.D0;
-                if (user != null) {
-                    user.photo = null;
-                    fb2Var.getMessagesController().j4(fb2Var.D0, true, false);
-                }
-                fb2Var.P0 = true;
-                if (fb2Var.S0 == null) {
-                    fb2Var.S0 = new gb9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
-                }
-                fb2Var.c0.e.setTranslationX(-bm.M(8.0f));
-                fb2Var.c0.e.setAnimation(fb2Var.S0);
-                break;
+    @Override // xf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        long j;
+        db2 db2Var = this.O;
+        if (!db2Var.b || this.e != null) {
+            super.onDraw(canvas);
+            return;
         }
+        ya2 ya2Var = this.K;
+        ya2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        ya2Var.a = true;
+        ya2Var.v = true;
+        ya2Var.J = this.N;
+        Integer num = db2Var.c;
+        if (num != null) {
+            ya2Var.z = num.intValue();
+        }
+        zw1 zw1Var = db2Var.K;
+        if (zw1Var != null) {
+            j = zw1Var.a();
+        } else {
+            e eVar = this.L;
+            j = eVar instanceof lic ? -((lic) eVar).a : 0L;
+        }
+        mob.h(j, canvas, this.a, ya2Var);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (!this.M || !getImageReceiver().D()) {
+            accessibilityNodeInfo.setVisibleToUser(false);
+        } else {
+            accessibilityNodeInfo.setText(on6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, on6.M0(2131747423, null)));
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.O.b && this.K.a(this, motionEvent)) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,13 +1,36 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vl4 implements Comparator, Serializable {
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return Float.compare(((ul4) obj).c, ((ul4) obj2).c);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vl4 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
+
+    public /* synthetic */ vl4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                cm.w1(editTextBoldCursor);
+                break;
+            case 1:
+                cm.w1(editTextBoldCursor);
+                break;
+            case 2:
+                cm.w1(editTextBoldCursor);
+                break;
+            default:
+                cm.w1(editTextBoldCursor);
+                break;
+        }
     }
 }

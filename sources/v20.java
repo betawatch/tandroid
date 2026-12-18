@@ -1,93 +1,116 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.MediaController;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class v20 extends jb9 {
-    public final /* synthetic */ p30 E;
-    public float r;
-    public float s;
-    public boolean w;
-    public final p1 x;
-    public final /* synthetic */ float y;
+public final /* synthetic */ class v20 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z30 b;
+    public final /* synthetic */ ug7 c;
+    public final /* synthetic */ y56 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v20(p30 p30Var, Activity activity, float f) {
-        super(activity);
-        this.E = p30Var;
-        this.y = f;
-        this.x = new p1(this, (byte) 4);
+    public /* synthetic */ v20(z30 z30Var, y56 y56Var, ug7 ug7Var, byte b) {
+        this.a = b;
+        this.b = z30Var;
+        this.d = y56Var;
+        this.c = ug7Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0027, code lost:
-    
-        if (r5 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        p30 p30Var = this.E;
-        v20 v20Var = p30Var.A1;
-        if (p30Var.I1.x || p30Var.w2 == -1) {
-            return false;
-        }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        p1 p1Var = this.x;
-        if (action == 0) {
-            this.w = false;
-            this.r = rawX;
-            this.s = rawY;
-            bm.g3(p1Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
-            }
-            setPressed(true);
-            return true;
-        }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.y;
-                if (f3 > f4 * f4 && !this.w) {
-                    bm.r(p1Var);
-                    setPressed(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList r;
+        TLRPC.TL_document tL_document;
+        byte b = this.a;
+        y56 y56Var = this.d;
+        ug7 ug7Var = this.c;
+        z30 z30Var = this.b;
+        switch (b) {
+            case 0:
+                z30Var.G0(ug7Var, true, new u20(z30Var, y56Var, (byte) 4), false);
+                break;
+            case 1:
+                long e = ztc.h(z30Var.a).e();
+                int i = ztc.w0;
+                int i2 = z30Var.a;
+                if (i != i2) {
+                    z30Var.y2.N0(i2);
                 }
-            }
-            return true;
+                if (ug7Var.f1() < 0) {
+                    if (ug7Var.F0() instanceof TLRPC.TL_document) {
+                        tL_document = (TLRPC.TL_document) ug7Var.F0();
+                        r = null;
+                    }
+                    y56Var.v();
+                    xv2.v(null, 2131753895, new d51((FrameLayout) z30Var.b, z30Var.K0), R.raw.saved_messages, 36);
+                    break;
+                } else {
+                    r = ny6.r(ug7Var);
+                    tL_document = null;
+                }
+                int i3 = z30Var.a;
+                if (r != null) {
+                    noa.B(i3).p0(r, e, false, false, true, 0, 0, null, -1, 0L, 0L, null);
+                } else {
+                    noa B = noa.B(i3);
+                    loa e2 = loa.e(tL_document, null, ug7Var.k.attachPath, e, null, null, null, null, null, true, 0, 0, 0, z30Var.o2, false);
+                    e = e;
+                    B.q0(e2);
+                }
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    d51.b0(Q).Q(R.raw.forward, 36, e == ztc.h(z30Var.a).e() ? on6.M0(2131750425, null) : e > 0 ? on6.a0(null, null, 2131750424, gl3.s(e)) : on6.a0(null, null, 2131750429, gl3.s(e))).j();
+                }
+                y56Var.v();
+                xv2.v(null, 2131753895, new d51((FrameLayout) z30Var.b, z30Var.K0), R.raw.saved_messages, 36);
+            case 2:
+                z30Var.F0(ug7Var);
+                y56Var.v();
+                break;
+            case 3:
+                y56Var.v();
+                z30Var.B0(ug7Var);
+                break;
+            case 4:
+                y56Var.v();
+                z30Var.K0(ug7Var);
+                break;
+            case 5:
+                z30Var.G0(ug7Var, false, new v20(z30Var, ug7Var, y56Var, (byte) 8), false);
+                break;
+            case 6:
+                y56Var.v();
+                z30Var.B0(ug7Var);
+                break;
+            case 7:
+                y56Var.v();
+                z30Var.K0(ug7Var);
+                break;
+            default:
+                zo7 zo7Var = z30Var.o2;
+                TLRPC.Document a = zo7Var.a();
+                zo7Var.c.remove(ug7Var);
+                if (zo7Var.a() != a) {
+                    zo7Var.e();
+                }
+                z30Var.p2.remove(ug7Var);
+                z30Var.s1.f();
+                y56Var.v();
+                z30Var.J0(false);
+                xv2.v(null, 2131753897, new d51((FrameLayout) z30Var.b, z30Var.K0), R.raw.ic_delete, 36);
+                break;
         }
-        if (!this.w && motionEvent.getAction() == 1 && isPressed()) {
-            MediaController.y().S(false);
-            v20Var.setProgress(0.0f);
-            v20Var.d();
-        }
-        bm.r(p1Var);
-        if (p30Var.y2 > 0) {
-            MediaController.y().k0(true, 1.0f);
-            if (MediaController.y().G()) {
-                p30Var.A2 = 0L;
-                p30Var.D2.run();
-            }
-        }
-        p30Var.w2 = 0;
-        setPressed(false);
-        p30Var.y2 = 0;
-        p30Var.x2 = -1.0f;
-        return true;
+    }
+
+    public /* synthetic */ v20(z30 z30Var, ug7 ug7Var, y56 y56Var, byte b) {
+        this.a = b;
+        this.b = z30Var;
+        this.c = ug7Var;
+        this.d = y56Var;
     }
 }

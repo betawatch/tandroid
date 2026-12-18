@@ -1,48 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vh6 implements jla {
-    public final Bundle a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vh6 implements rvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bi6 b;
+    public final /* synthetic */ String c;
 
-    public vh6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    public /* synthetic */ vh6(bi6 bi6Var, String str, byte b) {
+        this.a = b;
+        this.b = bi6Var;
+        this.c = str;
     }
 
-    @Override // jla
-    public final Object a(qz2 qz2Var) {
-        return qjc.a;
-    }
-
-    @Override // jla
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = this.c;
+        bi6 bi6Var = this.b;
+        switch (b) {
+            case 0:
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                bi6Var.c();
+                if (passkeys != null) {
+                    bi6Var.v(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        bi6Var.y("addPasskeyRow");
+                        break;
+                    }
+                }
+                break;
+            default:
+                rf5 rf5Var = (rf5) obj;
+                String str2 = (String) obj2;
+                bi6Var.c();
+                if (rf5Var != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null && S.getContext() != null) {
+                        wf5.D(S.getContext(), bi6Var.b, rf5Var, null, S.getResourceProvider(), null, new uh6(bi6Var, str, (byte) 3));
+                        break;
+                    }
+                } else {
+                    if (str2 == null) {
+                        str2 = on6.M0(2131742424, null);
+                    }
+                    d51.c0(str2);
+                    break;
+                }
+                break;
         }
-        return null;
-    }
-
-    @Override // jla
-    public final cv3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new cv3(eve.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), gv3.d));
-        }
-        return null;
-    }
-
-    @Override // jla
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
-        }
-        return null;
     }
 }

@@ -1,40 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class b1d {
+    public static final b1d d = new b1d(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class b1d extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final nd d;
-    public final /* synthetic */ m1d e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b1d(m1d m1dVar, Context context) {
-        super(context);
-        this.e = m1dVar;
-        this.d = new nd(this, (byte) 11);
+    static {
+        String str = ovc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+    public b1d(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof b1d) {
+            b1d b1dVar = (b1d) obj;
+            if (this.a == b1dVar.a && this.b == b1dVar.b && this.c == b1dVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.c1();
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((v18.t3 + this.a) * 31) + this.b) * 31);
+    }
+
+    public b1d(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

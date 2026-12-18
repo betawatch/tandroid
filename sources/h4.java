@@ -3,29 +3,29 @@
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class h4 implements cb4 {
+public final class h4 implements pe4 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final v68 b = new v68(TLObject.FLAG_14);
+    public final jd8 b = new jd8(TLObject.FLAG_14);
     public boolean c;
 
-    @Override // cb4
-    public final int b(db4 db4Var, e31 e31Var) {
-        v68 v68Var = this.b;
-        int read = ((yd3) db4Var).read(v68Var.a, 0, TLObject.FLAG_14);
+    @Override // pe4
+    public final int b(qe4 qe4Var, w31 w31Var) {
+        jd8 jd8Var = this.b;
+        int read = ((tf3) qe4Var).read(jd8Var.a, 0, TLObject.FLAG_14);
         if (read == -1) {
             return -1;
         }
-        v68Var.N(0);
-        v68Var.M(read);
+        jd8Var.N(0);
+        jd8Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(v68Var);
+        g4Var.b(jd8Var);
         return 0;
     }
 
@@ -33,50 +33,50 @@ public final class h4 implements cb4 {
     
         return false;
      */
-    @Override // cb4
+    @Override // pe4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(db4 db4Var) {
-        yd3 yd3Var;
+    public final boolean c(qe4 qe4Var) {
+        tf3 tf3Var;
         int i;
-        v68 v68Var = new v68(10);
+        jd8 jd8Var = new jd8(10);
         int i2 = 0;
         while (true) {
-            yd3Var = (yd3) db4Var;
-            yd3Var.f(v68Var.a, 0, 10, false);
-            v68Var.N(0);
-            if (v68Var.D() != 4801587) {
+            tf3Var = (tf3) qe4Var;
+            tf3Var.l(jd8Var.a, 0, 10, false);
+            jd8Var.N(0);
+            if (jd8Var.D() != 4801587) {
                 break;
             }
-            v68Var.O(3);
-            int z = v68Var.z();
+            jd8Var.O(3);
+            int z = jd8Var.z();
             i2 += z + 10;
-            yd3Var.a(z, false);
+            tf3Var.a(z, false);
         }
-        yd3Var.f = 0;
-        yd3Var.a(i2, false);
+        tf3Var.f = 0;
+        tf3Var.a(i2, false);
         int i3 = 0;
         int i4 = i2;
         while (true) {
             int i5 = 7;
-            yd3Var.f(v68Var.a, 0, 7, false);
-            v68Var.N(0);
-            int H = v68Var.H();
+            tf3Var.l(jd8Var.a, 0, 7, false);
+            jd8Var.N(0);
+            int H = jd8Var.H();
             if (H != 44096 && H != 44097) {
-                yd3Var.f = 0;
+                tf3Var.f = 0;
                 i4++;
                 if (i4 - i2 >= 8192) {
                     break;
                 }
-                yd3Var.a(i4, false);
+                tf3Var.a(i4, false);
                 i3 = 0;
             } else {
                 i3++;
                 if (i3 >= 4) {
                     return true;
                 }
-                byte[] bArr = v68Var.a;
+                byte[] bArr = jd8Var.a;
                 if (bArr.length < 7) {
                     i = -1;
                 } else {
@@ -94,36 +94,36 @@ public final class h4 implements cb4 {
                 if (i == -1) {
                     break;
                 }
-                yd3Var.a(i - 7, false);
+                tf3Var.a(i - 7, false);
             }
         }
     }
 
-    @Override // cb4
+    @Override // pe4
     public final void d(long j, long j2) {
         this.c = false;
         this.a.d();
     }
 
-    @Override // cb4
+    @Override // pe4
     public final List e() {
-        zu5 zu5Var = bv5.b;
-        return li9.e;
+        xu4 xu4Var = uz5.b;
+        return hp9.e;
     }
 
-    @Override // cb4
-    public final void f(eb4 eb4Var) {
-        this.a.h(eb4Var, new xgc(0, 1));
-        eb4Var.C();
-        eb4Var.w0(new zd0(-9223372036854775807L));
+    @Override // pe4
+    public final void f(re4 re4Var) {
+        this.a.h(re4Var, new mpc(0, 1));
+        re4Var.E0();
+        re4Var.S1(new ke0(-9223372036854775807L));
     }
 
-    @Override // cb4
-    public final cb4 a() {
+    @Override // pe4
+    public final pe4 a() {
         return this;
     }
 
-    @Override // cb4
+    @Override // pe4
     public final void release() {
     }
 }

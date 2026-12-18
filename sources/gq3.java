@@ -1,93 +1,11 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
-
-    public /* synthetic */ gq3(File file, byte b) {
-        this.a = b;
-        this.b = file;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = oj7.e1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = oq3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    TLRPC.TL_transcriptionModel f = oq3.f(oq3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        cg4.b("Dictation: tinylid: not on the server");
-                    }
-                    if (oq3.i(f, file)) {
-                        cg4.b("Dictation: tinylid: a newer model on the server, updating");
-                    }
-                    c = oq3.c(f, file, true, new ow2(jArr, (byte) 27));
-                    if (c >= 0) {
-                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new gq3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            cg4.e("Dictation: tinylid: download failed", th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.h();
-                            DictationAsr.W("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                DictationLid.g(file);
-                return;
-            case 2:
-                DictationLid.g(file);
-                DictationLid.h = false;
-                DictationLid.h();
-                return;
-            default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
-        }
-    }
+public final class gq3 {
+    public co9 a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 }

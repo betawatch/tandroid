@@ -1,74 +1,44 @@
 // default package
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ehd extends di9 {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ehd implements pm9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ehd(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
+    public /* synthetic */ ehd(Object obj, byte b) {
         this.a = b;
         this.b = obj;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        switch (this.a) {
+    @Override // pm9
+    public final void d(int i, View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                ghd ghdVar = (ghd) this.b;
-                int i = message.what;
-                if (i == 1) {
-                    ReentrantLock reentrantLock = ghdVar.b;
-                    reentrantLock.lock();
-                    try {
-                        if (ghdVar.h()) {
-                            ghdVar.l();
-                        }
-                        return;
-                    } finally {
-                        reentrantLock.unlock();
-                    }
-                }
-                if (i == 2) {
-                    ghdVar.j();
-                    return;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Unknown message id: ");
-                sb.append(i);
-                Log.w("GoogleApiClientImpl", sb.toString());
-                return;
+                ((WallpapersListActivity) obj).L0(i);
+                break;
             default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        throw ((RuntimeException) message.obj);
-                    }
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                    sb2.append("Unknown message id: ");
-                    sb2.append(i2);
-                    Log.w("GACStateManager", sb2.toString());
-                    return;
-                }
-                khd khdVar = (khd) message.obj;
-                lhd lhdVar = (lhd) this.b;
-                khdVar.getClass();
-                lhdVar.a.lock();
-                try {
-                    if (lhdVar.m == khdVar.a) {
-                        khdVar.a();
-                    }
-                    return;
-                } finally {
-                    lhdVar.a.unlock();
-                }
+                ohd ohdVar = (ohd) obj;
+                String M0 = on6.M0(2131753724, null);
+                StringBuilder l = y40.l(M0, " ");
+                String[] strArr = WallpapersListActivity.n0;
+                l.append(on6.M0(WallpapersListActivity.o0[i], strArr[i]));
+                SpannableString spannableString = new SpannableString(l.toString());
+                spannableString.setSpan(new ForegroundColorSpan(j6c.v0(null, j6c.v8, false)), M0.length(), spannableString.length(), 33);
+                WallpapersListActivity wallpapersListActivity = ohdVar.I;
+                wallpapersListActivity.N.setSearchFieldCaption(spannableString);
+                wallpapersListActivity.N.setSearchFieldHint(null);
+                wallpapersListActivity.N.P("", true);
+                ohdVar.n = strArr[i];
+                ohdVar.E("", true);
+                break;
         }
     }
 }

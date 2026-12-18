@@ -1,53 +1,81 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bk5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dk5 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class bk5 implements ez5 {
+    public float a;
+    public TLRPC.FileLocation b;
+    public TLRPC.FileLocation c;
+    public qy5 d;
+    public final long e;
+    public final /* synthetic */ rk5 f;
 
-    public /* synthetic */ bk5(dk5 dk5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = dk5Var;
-        this.c = str;
-        this.d = i;
+    public bk5(rk5 rk5Var, long j) {
+        this.f = rk5Var;
+        this.e = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                dk5 dk5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (dk5Var.e != null) {
-                    dk5Var.e = null;
-                    bm.f3(new bk5(dk5Var, str, i, (byte) 1));
-                    break;
+    @Override // ez5
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // ez5
+    public final void M(float f) {
+        this.f.k1.O(this.d, f);
+        a(f);
+    }
+
+    public final void a(float f) {
+        this.a = f;
+        zj5 zj5Var = this.f.I1;
+        if (zj5Var != null) {
+            for (int i = 0; i < zj5Var.getChildCount(); i++) {
+                View childAt = zj5Var.getChildAt(i);
+                if (childAt instanceof fn5) {
+                    fn5 fn5Var = (fn5) childAt;
+                    if (fn5Var.c()) {
+                        bn5 bn5Var = fn5Var.y;
+                        bn5Var.setProgress(f);
+                        if (f < 1.0f) {
+                            cm.W3(bn5Var, true, 1.0f, true, true);
+                        } else {
+                            cm.W3(bn5Var, false, 1.0f, true, true);
+                        }
+                    }
                 }
-                break;
-            default:
-                dk5 dk5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                dk5Var2.e = null;
-                if (!bf2.T(dk5Var2.x.L1) && dk5Var2.x.M1 != null) {
-                    arrayList = new ArrayList(dk5Var2.x.M1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new pv6((Object) dk5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
-                } else {
-                    dk5Var2.h = false;
-                }
-                dk5Var2.d.g(str2, bf2.w(3, dk5Var2.x.L1), false, true, false, bf2.T(dk5Var2.x.L1) ? dk5Var2.x.L1.id : 0L, false, 2, i2);
-                break;
+            }
         }
+    }
+
+    @Override // ez5
+    public final void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        cm.f3(new hk1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
+    }
+
+    @Override // ez5
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // ez5
+    public final qs8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override // ez5
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // ez5
+    public final void a0() {
+    }
+
+    @Override // ez5
+    public final void U(boolean z, boolean z2) {
     }
 }

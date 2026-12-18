@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ymf extends puf {
-    private static final ymf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+import android.content.Context;
+import android.widget.TextView;
 
-    static {
-        ymf ymfVar = new ymf();
-        zzb = ymfVar;
-        puf.e(ymf.class, ymfVar);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class ymf {
+    public static mi6 a(Context context, float f, int i, boolean z, f6c f6cVar) {
+        int i2 = j6c.Rc;
+        mi6 mi6Var = new mi6(context, null);
+        mi6Var.setTextSize(1, f);
+        m7c.X(mi6Var, i, f6cVar);
+        m7c.G(mi6Var, i2, f6cVar);
+        if (z) {
+            mi6Var.setTypeface(cm.o());
+        }
+        return mi6Var;
     }
 
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static TextView b(Context context, float f, int i, boolean z, f6c f6cVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        m7c.X(textView, i, f6cVar);
+        if (z) {
+            textView.setTypeface(cm.o());
         }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", cif.s, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new ymf();
-        }
-        if (i2 == 4) {
-            return new poe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return textView;
     }
 }

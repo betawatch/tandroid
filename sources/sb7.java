@@ -1,45 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class sb7 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class sb7 extends c8 {
-    public final /* synthetic */ byte b0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sb7(Context context, int i, boolean z, boolean z2, cyb cybVar, byte b) {
-        super(i, cybVar, context, z, z2);
-        this.b0 = b;
+    public sb7(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    @Override // c8
-    public final void m() {
-        switch (this.b0) {
-            case 0:
-                setBackground(null);
-                break;
-            default:
-                setBackground(null);
-                break;
+    public final sb7 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
+        return new sb7(obj, this.b, this.c, this.d, this.e);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.b0) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
+    public final boolean b(sb7 sb7Var) {
+        if (sb7Var == null) {
+            return false;
         }
-        return super.onTouchEvent(motionEvent);
+        if (this == sb7Var) {
+            return true;
+        }
+        return this.a.equals(sb7Var.a) && this.b == sb7Var.b && this.c == sb7Var.c && this.d == sb7Var.d;
+    }
+
+    public final boolean c() {
+        return this.b != -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof sb7)) {
+            return false;
+        }
+        sb7 sb7Var = (sb7) obj;
+        return b(sb7Var) && this.e == sb7Var.e;
+    }
+
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public sb7(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public sb7(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public sb7(Object obj) {
+        this(-1L, obj);
     }
 }

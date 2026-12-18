@@ -1,33 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.support.v4.media.session.MediaSessionCompat$Token;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class z01 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public long c;
-    public int d;
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public z01(long j, int i, int i2) {
-        this.c = j;
+    public z01(z2c z2cVar, int i, z01 z01Var, yj3 yj3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = z2cVar;
         this.b = i;
-        this.d = i2;
+        this.a = z;
+        this.f = z01Var;
+        this.g = yj3Var;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return ss9.k(sb, this.d, "}");
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ z01() {
+    public z01(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

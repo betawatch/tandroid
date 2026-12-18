@@ -1,24 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jd3 extends ai0 {
-    public final id3 d;
+import android.content.DialogInterface;
 
-    public jd3(id3 id3Var, long j, long j2) {
-        super(j, j2);
-        this.d = id3Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jd3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+
+    public /* synthetic */ jd3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    @Override // bt6
-    public final long a() {
-        b();
-        return this.d.e(this.c);
-    }
-
-    @Override // bt6
-    public final long d() {
-        b();
-        return this.d.d(this.c);
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    hwa.v(i2);
+                    break;
+                } else {
+                    hwa.v(-1);
+                    break;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    hwa.v(i3);
+                    break;
+                } else {
+                    hwa.v(-1);
+                    break;
+                }
+        }
     }
 }

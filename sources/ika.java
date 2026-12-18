@@ -1,54 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ika implements Application.ActivityLifecycleCallbacks {
-    public final lta a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class ika {
+    public boolean a = true;
+    public boolean b;
+    public String c;
 
-    public ika(lta ltaVar) {
-        ltaVar.getClass();
-        this.a = ltaVar;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ika.class == obj.getClass()) {
+                ika ikaVar = (ika) obj;
+                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(ikaVar.c)) || Objects.equals(this.c, ikaVar.c);
+                if (this.a != ikaVar.a || this.b != ikaVar.b || !z) {
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
     }
 }

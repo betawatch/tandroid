@@ -1,10 +1,154 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class vzd {
-    public static final bve a = new bve("id");
-    public static final bve b = new bve(TeXSymbolParser.TYPE_ATTR);
+public final class vzd extends c87 {
+    public static final jq6 b = new jq6("MediaRouterCallback", null);
+    public final ryd a;
+
+    public vzd(ryd rydVar) {
+        mif.h(rydVar);
+        this.a = rydVar;
+    }
+
+    @Override // c87
+    public final void d(h87 h87Var) {
+        try {
+            ryd rydVar = this.a;
+            String str = h87Var.c;
+            Bundle bundle = h87Var.s;
+            Parcel R = rydVar.R();
+            R.writeString(str);
+            l6e.c(R, bundle);
+            rydVar.V(R, 1);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteAdded", ryd.class.getSimpleName());
+        }
+    }
+
+    @Override // c87
+    public final void e(h87 h87Var) {
+        try {
+            ryd rydVar = this.a;
+            String str = h87Var.c;
+            Bundle bundle = h87Var.s;
+            Parcel R = rydVar.R();
+            R.writeString(str);
+            l6e.c(R, bundle);
+            rydVar.V(R, 2);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteChanged", ryd.class.getSimpleName());
+        }
+    }
+
+    @Override // c87
+    public final void f(h87 h87Var) {
+        try {
+            ryd rydVar = this.a;
+            String str = h87Var.c;
+            Bundle bundle = h87Var.s;
+            Parcel R = rydVar.R();
+            R.writeString(str);
+            l6e.c(R, bundle);
+            rydVar.V(R, 3);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", ryd.class.getSimpleName());
+        }
+    }
+
+    @Override // c87
+    public final void h(j87 j87Var, h87 h87Var, int i) {
+        CastDevice b2;
+        String str;
+        CastDevice b3;
+        ryd rydVar = this.a;
+        Integer valueOf = Integer.valueOf(i);
+        String str2 = h87Var.c;
+        jq6 jq6Var = b;
+        Log.i(jq6Var.a, jq6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
+        if (h87Var.l != 1) {
+            return;
+        }
+        if (str2 != null) {
+            try {
+                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(h87Var.s)) != null) {
+                    String str3 = b2.a;
+                    if (str3.startsWith("__cast_nearby__")) {
+                        str3 = str3.substring(16);
+                    }
+                    j87.b();
+                    ArrayList arrayList = j87.c().j;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        h87 h87Var2 = (h87) obj;
+                        str = h87Var2.c;
+                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(h87Var2.s)) != null) {
+                            String str4 = b3.a;
+                            if (str4.startsWith("__cast_nearby__")) {
+                                str4 = str4.substring(16);
+                            }
+                            if (TextUtils.equals(str4, str3)) {
+                                jq6Var.b("routeId is changed from %s to %s", str2, str);
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (RemoteException e) {
+                jq6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", ryd.class.getSimpleName());
+                return;
+            }
+        }
+        str = str2;
+        Parcel T = rydVar.T(rydVar.R(), 7);
+        int readInt = T.readInt();
+        T.recycle();
+        Bundle bundle = h87Var.s;
+        if (readInt < 220400000) {
+            Parcel R = rydVar.R();
+            R.writeString(str);
+            l6e.c(R, bundle);
+            rydVar.V(R, 4);
+            return;
+        }
+        Parcel R2 = rydVar.R();
+        R2.writeString(str);
+        R2.writeString(str2);
+        l6e.c(R2, bundle);
+        rydVar.V(R2, 8);
+    }
+
+    @Override // c87
+    public final void j(j87 j87Var, h87 h87Var, int i) {
+        Integer valueOf = Integer.valueOf(i);
+        String str = h87Var.c;
+        jq6 jq6Var = b;
+        Log.i(jq6Var.a, jq6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
+        if (h87Var.l != 1) {
+            jq6Var.b("skip route unselection for non-cast route", new Object[0]);
+            return;
+        }
+        try {
+            ryd rydVar = this.a;
+            Bundle bundle = h87Var.s;
+            Parcel R = rydVar.R();
+            R.writeString(str);
+            l6e.c(R, bundle);
+            R.writeInt(i);
+            rydVar.V(R, 6);
+        } catch (RemoteException e) {
+            jq6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", ryd.class.getSimpleName());
+        }
+    }
 }

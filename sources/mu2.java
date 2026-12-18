@@ -1,31 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class mu2 extends lu2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
 
-    public final nu2 u(yu2 yu2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        nu2 nu2Var = new nu2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(yu2Var, nu2Var);
-        return nu2Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mu2 implements vc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ mu2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
-        } else {
-            throw new IllegalArgumentException("precision " + d);
+    @Override // vc9
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                vt2 vt2Var = (vt2) obj;
+                return vt2Var.f.x(new pp2(vt2Var, (nu2) obj2));
+            case 1:
+                return new yq5((Context) obj2, (String) obj);
+            default:
+                aq4 aq4Var = (aq4) obj2;
+                Context context = (Context) obj;
+                String d = aq4Var.d();
+                ra3 ra3Var = new ra3();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    context = i >= 24 ? gj0.d(context) : null;
+                }
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                ra3Var.a = z;
+                return ra3Var;
         }
-    }
-
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
     }
 }

@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class rbf implements iz7 {
-    public static final rbf a = new rbf();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class rbf {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, n16 n16Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new l16(inputConnection, n16Var) : o04.a(editorInfo).length == 0 ? inputConnection : new m16(inputConnection, n16Var);
         }
-        throw null;
+        ild.c("editorInfo must be non-null");
+        return null;
     }
 }

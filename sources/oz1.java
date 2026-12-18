@@ -1,44 +1,121 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class oz1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ az1 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ ChatActivityEnterView d;
+public final class oz1 extends xoa {
+    public final /* synthetic */ ChatActivityEnterView I;
 
-    public oz1(ChatActivityEnterView chatActivityEnterView, az1 az1Var, float f, float f2) {
-        this.d = chatActivityEnterView;
-        this.a = az1Var;
-        this.b = f;
-        this.c = f2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oz1(ChatActivityEnterView chatActivityEnterView, final Context context, final zw1 zw1Var, ep7 ep7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final df dfVar, f6c f6cVar) {
+        super(context);
+        this.I = chatActivityEnterView;
+        this.b = true;
+        this.c = (short) 150;
+        this.f = -1L;
+        this.j = new ro((int[]) null);
+        e();
+        this.A = new ArrayList();
+        this.H = new ArrayList();
+        this.s = peer;
+        this.t = tL_channels_sendAsPeers;
+        la6 la6Var = new la6((byte) 23, context, this);
+        this.u = la6Var;
+        la6Var.setLayoutParams(zdf.c(-2.0f, -2));
+        setContentView(la6Var);
+        setWidth(-2);
+        setHeight(-2);
+        setBackgroundDrawable(null);
+        Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
+        m7c.x(la6Var, mutate, j6c.A8, f6cVar, PorterDuff.Mode.MULTIPLY);
+        la6Var.setBackground(mutate);
+        Rect rect = new Rect();
+        mutate.getPadding(rect);
+        la6Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        int width = (int) ((zw1Var == null ? cm.q.x : zw1Var.p1.getWidth()) * 0.75f);
+        roa roaVar = new roa(context, width, cm.M(450.0f));
+        this.p = roaVar;
+        roaVar.setOrientation(1);
+        TextView textView = new TextView(context);
+        this.q = textView;
+        m7c.X(textView, j6c.g5, f6cVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setText(on6.M0(2131745198, null));
+        textView.setTypeface(cm.o(), 1);
+        int M = cm.M(18.0f);
+        textView.setPadding(M, cm.M(12.0f), M, cm.M(12.0f));
+        roaVar.addView(textView);
+        FrameLayout frameLayout = new FrameLayout(context);
+        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
+        bn9 bn9Var = new bn9(context, null);
+        this.w = bn9Var;
+        ug6 ug6Var = new ug6();
+        this.x = ug6Var;
+        bn9Var.setLayoutManager(ug6Var);
+        bn9Var.setAdapter(new soa(f6cVar, arrayList, ep7Var, width, peer));
+        bn9Var.l(new toa(this));
+        bn9Var.setOnItemClickListener(new pm9(arrayList, context, zw1Var, z, dfVar) { // from class: qoa
+            public final /* synthetic */ List b;
+            public final /* synthetic */ Context c;
+            public final /* synthetic */ zw1 d;
+            public final /* synthetic */ df e;
+
+            {
+                this.e = dfVar;
+            }
+
+            @Override // pm9
+            public final void d(int i, View view) {
+                oz1.this.k(this.b, this.c, this.d, this.e, view, i);
+            }
+        });
+        bn9Var.setOverScrollMode(2);
+        frameLayout.addView(bn9Var);
+        View view = new View(context);
+        this.v = view;
+        Drawable drawable = context.getDrawable(R.drawable.header_shadow);
+        drawable.setAlpha(v18.i2);
+        view.setBackground(drawable);
+        view.setAlpha(0.0f);
+        frameLayout.addView(view, zdf.c(4.0f, -1));
+        roaVar.addView(frameLayout, zdf.c(-2.0f, -1));
+        la6Var.addView(roaVar);
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        fha fhaVar;
-        az1 az1Var = this.a;
-        az1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-        ChatActivityEnterView chatActivityEnterView = this.d;
-        by1 by1Var = chatActivityEnterView.R0;
-        if (chatActivityEnterView.F0 == az1Var && (fhaVar = chatActivityEnterView.q0) != null && fhaVar.getVisibility() != 0) {
-            float left = (this.b - az1Var.getLeft()) - chatActivityEnterView.I;
-            float left2 = this.c - by1Var.getLeft();
-            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-            duration.setInterpolator(f73.f);
-            duration.addUpdateListener(new nz1(this, left, left2, (byte) 0));
-            duration.addListener(new v5(this, duration, (byte) 12));
-            chatActivityEnterView.q0.setTag(duration);
-            chatActivityEnterView.H = left;
-            chatActivityEnterView.z2();
-            by1Var.setTranslationX(left2);
-            duration.start();
+    @Override // xoa, o8, android.widget.PopupWindow
+    public final void dismiss() {
+        ArrayList arrayList = this.A;
+        ChatActivityEnterView chatActivityEnterView = this.I;
+        if (chatActivityEnterView.u0 != this) {
+            super.dismiss();
+            return;
         }
-        return true;
+        chatActivityEnterView.u0 = null;
+        int i = 0;
+        if (!this.r) {
+            l(new j7b[0]);
+            chatActivityEnterView.t0.a(true, true, 0.0f);
+            return;
+        }
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((j7b) obj).d();
+        }
+        arrayList.clear();
+        super.dismiss();
     }
 }

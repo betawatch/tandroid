@@ -1,10 +1,29 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class dc0 extends iw5 {
-    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
-    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
+public final class dc0 {
+    public final Integer a;
+
+    public dc0(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof dc0) {
+            return this.a.equals(((dc0) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1000003 ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ProductData{productId=" + this.a + "}";
+    }
 }

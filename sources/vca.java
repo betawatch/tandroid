@@ -1,28 +1,51 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class vca extends ic9 {
-    public final /* synthetic */ wca M;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vca extends FrameLayout implements c6c {
+    private final Path a;
+    public hn0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vca(int i, s83 s83Var, wca wcaVar, Context context) {
-        super(1, i, s83Var, context, false, true);
-        this.M = wcaVar;
+    public vca(Activity activity) {
+        super(activity);
+        this.a = new Path();
     }
 
-    @Override // ic9
-    public final void b(long j) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(cm.M(9.0f), cm.M(9.0f), i - cm.M(9.0f), i2 - cm.M(9.0f), cm.M(16.0f), cm.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(hn0 hn0Var) {
+        this.b = hn0Var;
+        setBackground(hn0Var);
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        hn0 hn0Var = this.b;
+        if (hn0Var != null) {
+            hn0Var.updateColors();
         }
-        smb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, mgb.a(this.M.d.r));
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

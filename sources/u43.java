@@ -1,32 +1,31 @@
 // default package
 
-import android.content.Context;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class u43 implements c69 {
-    public final /* synthetic */ byte a;
-    public final pd3 b;
+public final class u43 extends c4 {
+    public static final Parcelable.Creator<u43> CREATOR = new g51((byte) 10);
+    public final PendingIntent a;
+    public final z43 b;
 
-    public /* synthetic */ u43(pd3 pd3Var, byte b) {
-        this.a = b;
-        this.b = pd3Var;
+    public u43(PendingIntent pendingIntent, z43 z43Var) {
+        this.a = pendingIntent;
+        this.b = z43Var;
+        if (pendingIntent == null && z43Var == null) {
+            nn6.k("pendingIntent or createCredentialResponse must be specified.");
+            throw null;
+        }
     }
 
-    @Override // c69
-    public final Object get() {
-        byte b = this.a;
-        pd3 pd3Var = this.b;
-        switch (b) {
-            case 0:
-                return new y37((Context) pd3Var.b, new yle(), new cif((byte) 28), false, (byte) 26);
-            default:
-                String packageName = ((Context) pd3Var.b).getPackageName();
-                if (packageName != null) {
-                    return packageName;
-                }
-                bbd.f("Cannot return null from a non-@Nullable @Provides method");
-                return null;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 1, this.a, i);
+        hkf.k(parcel, 2, this.b, i);
+        hkf.s(parcel, r);
     }
 }

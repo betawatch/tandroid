@@ -1,97 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Handler;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tr4 implements h04 {
-    public final Context a;
-    public final sr4 b;
-    public final Object c = new Object();
-    public Handler d;
-    public ThreadPoolExecutor e;
-    public ThreadPoolExecutor f;
-    public jve h;
+public final class tr4 {
+    public final fk0 a;
+    public final jk0 b;
+    public gk0 c;
+    public final int d;
 
-    public tr4(Context context, sr4 sr4Var) {
-        b8f.a(context, "Context cannot be null");
-        this.a = context.getApplicationContext();
-        this.b = sr4Var;
+    public tr4(hk0 hk0Var, jk0 jk0Var, long j, long j2, long j3, long j4, long j5, int i) {
+        this.b = jk0Var;
+        this.d = i;
+        this.a = new fk0(hk0Var, j, j2, j3, j4, j5);
     }
 
-    public final void a() {
-        synchronized (this.c) {
-            this.h = null;
-            Handler handler = this.d;
-            if (handler != null) {
-                handler.removeCallbacks(null);
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static int c(tf3 tf3Var, long j, w31 w31Var) {
+        if (j == tf3Var.d) {
+            return 0;
+        }
+        w31Var.a = j;
+        return 1;
+    }
+
+    public final int a(tf3 tf3Var, w31 w31Var) {
+        boolean z;
+        while (true) {
+            gk0 gk0Var = this.c;
+            gk0Var.getClass();
+            long j = gk0Var.f;
+            long j2 = gk0Var.g;
+            long j3 = gk0Var.h;
+            long j4 = j2 - j;
+            long j5 = this.d;
+            jk0 jk0Var = this.b;
+            if (j4 <= j5) {
+                this.c = null;
+                jk0Var.e();
+                return c(tf3Var, j, w31Var);
             }
-            this.d = null;
-            ThreadPoolExecutor threadPoolExecutor = this.f;
-            if (threadPoolExecutor != null) {
-                threadPoolExecutor.shutdown();
+            long j6 = j3 - tf3Var.d;
+            if (j6 < 0 || j6 > 262144) {
+                z = false;
+            } else {
+                tf3Var.h((int) j6, false);
+                z = true;
             }
-            this.e = null;
-            this.f = null;
+            if (!z) {
+                return c(tf3Var, j3, w31Var);
+            }
+            tf3Var.f = 0;
+            ik0 c = jk0Var.c(tf3Var, gk0Var.b);
+            int i = c.a;
+            long j7 = c.b;
+            long j8 = c.c;
+            if (i == -3) {
+                this.c = null;
+                jk0Var.e();
+                return c(tf3Var, j3, w31Var);
+            }
+            if (i == -2) {
+                gk0Var.d = j7;
+                gk0Var.f = j8;
+                gk0Var.h = gk0.a(gk0Var.b, j7, gk0Var.e, j8, gk0Var.g, gk0Var.c);
+            } else {
+                if (i != -1) {
+                    if (i != 0) {
+                        wzb.b("Invalid case");
+                        return 0;
+                    }
+                    long j9 = j8 - tf3Var.d;
+                    if (j9 >= 0 && j9 <= 262144) {
+                        tf3Var.h((int) j9, false);
+                    }
+                    this.c = null;
+                    jk0Var.e();
+                    return c(tf3Var, j8, w31Var);
+                }
+                gk0Var.e = j7;
+                gk0Var.g = j8;
+                gk0Var.h = gk0.a(gk0Var.b, gk0Var.d, j7, gk0Var.f, j8, gk0Var.c);
+            }
         }
     }
 
-    @Override // h04
-    public final void b(jve jveVar) {
-        synchronized (this.c) {
-            this.h = jveVar;
-        }
-        c();
-    }
-
-    public final void c() {
-        synchronized (this.c) {
-            if (this.h == null) {
-                return;
-            }
-            ThreadPoolExecutor threadPoolExecutor = this.e;
-            if (threadPoolExecutor == null) {
-                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new bu2("emojiCompat", (byte) 0));
-                threadPoolExecutor2.allowCoreThreadTimeOut(true);
-                this.f = threadPoolExecutor2;
-                this.e = threadPoolExecutor2;
-                threadPoolExecutor = threadPoolExecutor2;
-            }
-            threadPoolExecutor.execute(new ll4(this, (byte) 9));
-        }
-    }
-
-    public final es4 d() {
-        try {
-            Context context = this.a;
-            Object[] objArr = {this.b};
-            ArrayList arrayList = new ArrayList(1);
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            arrayList.add(obj);
-            ds4 a = rr4.a(context, DesugarCollections.unmodifiableList(arrayList));
-            boolean z = a.c;
-            if (z) {
-                lm4.j(jo4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
-                return null;
-            }
-            es4[] es4VarArr = (es4[]) a.b.get(0);
-            if (es4VarArr != null && es4VarArr.length != 0) {
-                return es4VarArr[0];
-            }
-            lm4.j("fetchFonts failed (empty result)");
-            return null;
-        } catch (PackageManager.NameNotFoundException e) {
-            rfc.h("provider not found", e);
-            return null;
+    public final void d(long j) {
+        gk0 gk0Var = this.c;
+        if (gk0Var == null || gk0Var.a != j) {
+            fk0 fk0Var = this.a;
+            this.c = new gk0(j, fk0Var.a.c(j), fk0Var.c, fk0Var.d, fk0Var.e, fk0Var.f);
         }
     }
 }

@@ -1,75 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.util.Log;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public abstract class xn9 extends FrameLayout {
-    public wl0 a;
-    public final gf1 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xn9 {
+    public int a;
+    public int b;
     public int c;
     public int d;
-    public int e;
-    public int f;
-    public int h;
+    public Interpolator e;
+    public boolean f;
+    public int g;
 
-    public xn9(Context context) {
-        super(context);
-        gf1 gf1Var = new gf1();
-        gf1Var.b = Long.MIN_VALUE;
-        gf1Var.a = -1;
-        this.b = gf1Var;
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.h0(i);
+            this.f = false;
+            return;
+        }
+        if (!this.f) {
+            this.g = 0;
+            return;
+        }
+        Interpolator interpolator = this.e;
+        if (interpolator != null && this.c < 1) {
+            wzb.b("If you provide an interpolator, you must set a positive duration");
+            return;
+        }
+        int i2 = this.c;
+        if (i2 < 1) {
+            wzb.b("Scroll duration must be a positive number");
+            return;
+        }
+        recyclerView.v0.b(this.a, this.b, i2, interpolator);
+        int i3 = this.g + 1;
+        this.g = i3;
+        if (i3 > 10) {
+            Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+        }
+        this.f = false;
     }
 
-    public final void c(wl0 wl0Var) {
-        this.b.a(wl0Var, new wn9(this, (byte) 0));
-    }
-
-    public int d() {
-        return 0;
-    }
-
-    public void e(int i) {
-        int i2;
-        int d = g9f.d(this.a);
-        int i3 = 0;
-        int d2 = (i > 0 || d > 0) ? d() : 0;
-        wl0 wl0Var = this.a;
-        if (wl0Var == null || !wl0Var.n) {
-            i2 = this.e;
-        } else {
-            i2 = wl0Var.l <= 0 ? 0 : bm.M(((r3 - 1) << 4) + 10);
-        }
-        wl0 wl0Var2 = this.a;
-        if (wl0Var2 == null || !wl0Var2.o) {
-            i3 = this.h;
-        } else {
-            if (wl0Var2.m > 0) {
-                i3 = bm.M(((r4 - 1) << 4) + 10);
-            }
-        }
-        int i4 = i + d2;
-        int i5 = d + d2;
-        int i6 = this.d;
-        int i7 = this.f;
-        if (ki6.a0) {
-            setPadding(i6 + i5, i2, i7 + i4, i3);
-        } else {
-            setPadding(i6 + i4, i2, i7 + i5, i3);
-        }
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
-        int i5 = this.c;
-        if (ki6.a0) {
-            setPadding(i, i2, i3 + i5, i4);
-        } else {
-            setPadding(i + i5, i2, i3, i4);
-        }
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
     }
 }

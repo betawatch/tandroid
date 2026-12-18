@@ -1,15 +1,22 @@
 // default package
 
-import android.widget.AbsListView;
+import java.util.concurrent.ScheduledFuture;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class su3 {
-    public static boolean a(AbsListView absListView) {
-        return absListView.isSelectedChildViewEnabled();
+public final class su3 implements tu3 {
+    public final ScheduledFuture a;
+
+    public su3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
     }
 
-    public static void b(AbsListView absListView, boolean z) {
-        absListView.setSelectedChildViewEnabled(z);
+    @Override // tu3
+    public final void dispose() {
+        this.a.cancel(false);
+    }
+
+    public final String toString() {
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

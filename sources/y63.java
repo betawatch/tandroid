@@ -1,75 +1,23 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class y63 implements Drawable.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z63 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class y63 extends o63 {
+    public final Context e;
+    public e63 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final n53 i;
 
-    public /* synthetic */ y63(z63 z63Var, byte b) {
-        this.a = b;
-        this.b = z63Var;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        z63 z63Var = this.b;
-        switch (b) {
-            case 0:
-                if (z63Var.c < 1.0f) {
-                    z63Var.invalidateSelf();
-                    break;
-                }
-                break;
-            default:
-                if (z63Var.c > 0.0f) {
-                    z63Var.invalidateSelf();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        z63 z63Var = this.b;
-        switch (b) {
-            case 0:
-                if (z63Var.c < 1.0f) {
-                    z63Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-            default:
-                if (z63Var.c > 0.0f) {
-                    z63Var.scheduleSelf(runnable, j);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        z63 z63Var = this.b;
-        switch (b) {
-            case 0:
-                if (z63Var.c < 1.0f) {
-                    z63Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-            default:
-                if (z63Var.c > 0.0f) {
-                    z63Var.unscheduleSelf(runnable);
-                    break;
-                }
-                break;
-        }
+    public y63(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new n53(this, new Handler(Looper.getMainLooper()), (byte) 3);
     }
 }

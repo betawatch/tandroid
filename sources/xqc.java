@@ -1,77 +1,154 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class xqc extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final /* synthetic */ arc c;
+public final class xqc extends ujb {
+    public final int a = ztc.w0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public xqc(arc arcVar) {
-        this.c = arcVar;
+    public xqc(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
+        }
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        arc arcVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = arcVar.E.getFrameAtTime(arcVar.I * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
+    @Override // ujb
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override // ujb
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override // ujb
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = cm.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = cm.M(9.3f);
+            i = getBounds().top;
+        }
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = j6c.a2;
+            paint.setAlpha(v18.d4);
+        }
+        float M2 = cm.M(3.0f) + i2;
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(M2, f, fArr[0] * cm.p, paint);
+        canvas.drawCircle(cm.M(9.0f) + i2, f, fArr[1] * cm.p, paint);
+        canvas.drawCircle(cm.M(15.0f) + i2, f, fArr[2] * cm.p, paint);
+        f();
+    }
+
+    @Override // ujb
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
+    }
+
+    public final void f() {
+        if (this.g) {
+            if (v18.f(this.a).g() && !this.i) {
+                cm.g3(new noc(this, (byte) 1), 100L);
+                return;
             }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + j;
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                float[] fArr3 = this.c;
+                if (f2 > 0.0f) {
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (f2 <= 320.0f) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
                     }
-                    Bitmap createBitmap = Bitmap.createBitmap(arcVar.J, arcVar.K, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(arcVar.J / frameAtTime.getWidth(), arcVar.K / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                    int i = arcVar.J;
-                    int i2 = arcVar.K;
-                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                    frameAtTime.recycle();
-                    return createBitmap;
+                } else {
+                    fArr3[i] = 1.33f;
                 }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                cg4.g(e, true);
-                return bitmap;
             }
+            a();
         }
-        return null;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
         }
-        arc arcVar = this.c;
-        ArrayList arrayList = arcVar.G;
-        yqc yqcVar = new yqc();
-        yqcVar.a = bitmap;
-        arrayList.add(yqcVar);
-        arcVar.invalidate();
-        int i = this.a;
-        if (i < arcVar.L) {
-            arcVar.d(i + 1);
-        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

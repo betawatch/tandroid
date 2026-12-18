@@ -1,64 +1,156 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.InputFilter;
+import android.util.AttributeSet;
+import android.widget.ToggleButton;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class bs implements View.OnClickListener {
-    public final View a;
-    public final String b;
-    public Method c;
-    public Context d;
+public final class bs extends ToggleButton implements ubc {
+    public final u25 a;
+    public final qr b;
+    public jq c;
 
-    public bs(View view, String str) {
-        this.a = view;
-        this.b = str;
+    public bs(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, R.attr.buttonStyleToggle);
+        s9c.a(getContext(), this);
+        u25 u25Var = new u25(this);
+        this.a = u25Var;
+        u25Var.h(attributeSet, R.attr.buttonStyleToggle);
+        qr qrVar = new qr(this);
+        this.b = qrVar;
+        qrVar.f(attributeSet, R.attr.buttonStyleToggle);
+        getEmojiTextViewHelper().a(attributeSet, R.attr.buttonStyleToggle);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context == null) {
-                    int id = view2.getId();
-                    if (id == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = ft8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
-                }
-                try {
-                    if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                        this.c = method;
-                        this.d = context;
-                        method2 = method;
-                        break;
-                    }
-                } catch (NoSuchMethodException unused) {
-                }
-                context = context instanceof ContextWrapper ? ((ContextWrapper) context).getBaseContext() : null;
-            }
+    private jq getEmojiTextViewHelper() {
+        jq jqVar = this.c;
+        if (jqVar != null) {
+            return jqVar;
         }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            wu3.f("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            wu3.f("Could not execute method for android:onClick", e2);
+        jq jqVar2 = new jq(this);
+        this.c = jqVar2;
+        return jqVar2;
+    }
+
+    @Override // android.widget.ToggleButton, android.widget.CompoundButton, android.widget.TextView, android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.b();
         }
+        qr qrVar = this.b;
+        if (qrVar != null) {
+            qrVar.b();
+        }
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            return u25Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            return u25Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
+    }
+
+    @Override // android.widget.TextView
+    public void setAllCaps(boolean z) {
+        super.setAllCaps(z);
+        getEmojiTextViewHelper().b(z);
+    }
+
+    @Override // android.widget.ToggleButton, android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.i();
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.j(i);
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        qr qrVar = this.b;
+        if (qrVar != null) {
+            qrVar.b();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        qr qrVar = this.b;
+        if (qrVar != null) {
+            qrVar.b();
+        }
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        getEmojiTextViewHelper().c(z);
+    }
+
+    @Override // android.widget.TextView
+    public void setFilters(InputFilter[] inputFilterArr) {
+        super.setFilters(((f6f) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        u25 u25Var = this.a;
+        if (u25Var != null) {
+            u25Var.q(mode);
+        }
+    }
+
+    @Override // ubc
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        qr qrVar = this.b;
+        qrVar.l(colorStateList);
+        qrVar.b();
+    }
+
+    @Override // ubc
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        qr qrVar = this.b;
+        qrVar.m(mode);
+        qrVar.b();
     }
 }

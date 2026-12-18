@@ -1,46 +1,47 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class r3e extends p2e {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public abstract class r3e {
+    public static final cv3 a = new cv3("NO_THREAD_ELEMENTS", (byte) 3);
+    public static final nq2 b = new nq2(6);
+    public static final nq2 c = new nq2(7);
+    public static final nq2 d = new nq2(8);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // p2e
-    public final void b(ryd rydVar, ryd rydVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) pfe.l(j, rydVar2);
-        int size = list.size();
-        List list2 = (List) pfe.l(j, rydVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof k2e ? new z1e(size) : new ArrayList(size);
-            pfe.d(j, rydVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof zee) {
-                zee zeeVar = (zee) list2;
-                z1e z1eVar = new z1e(zeeVar.a.size() + size);
-                z1eVar.addAll(zeeVar);
-                arrayList = z1eVar;
+    public static final void a(i13 i13Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof v9c)) {
+                i13Var.fold(null, c).getClass();
+                nhc.g();
+                return;
             }
-            pfe.d(j, rydVar, arrayList);
-            list2 = arrayList;
+            e13[] e13VarArr = ((v9c) obj).b;
+            int length = e13VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            e13 e13Var = e13VarArr[length];
+            throw null;
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+    }
+
+    public static final Object b(i13 i13Var) {
+        Object fold = i13Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(i13 i13Var, Object obj) {
+        if (obj == null) {
+            obj = b(i13Var);
         }
-        if (size2 > 0) {
-            list = list2;
+        if (obj == 0) {
+            return a;
         }
-        pfe.d(j, rydVar, list);
+        if (obj instanceof Integer) {
+            return i13Var.fold(new v9c(((Number) obj).intValue(), i13Var), d);
+        }
+        nhc.g();
+        return null;
     }
 }

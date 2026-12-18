@@ -1,35 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class tef {
-    public static final rha a(rha rhaVar, wuf wufVar) {
-        rhaVar.getClass();
-        wufVar.getClass();
-        if (!gy5.a(rhaVar.e(), tha.b)) {
-            return rhaVar.isInline() ? a(rhaVar.i(0), wufVar) : rhaVar;
+    public static long[] a(long[]... jArr) {
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
         }
-        qoe.a(rhaVar);
-        return rhaVar;
+        int i = (int) j;
+        nif.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
     }
 
-    public static final oed b(f36 f36Var, rha rhaVar) {
-        rhaVar.getClass();
-        baf e = rhaVar.e();
-        if (e instanceof tr8) {
-            return oed.f;
-        }
-        if (gy5.a(e, aob.c)) {
-            return oed.d;
-        }
-        if (!gy5.a(e, aob.d)) {
-            return oed.c;
-        }
-        rha a = a(rhaVar.i(0), f36Var.b);
-        baf e2 = a.e();
-        if ((e2 instanceof nv8) || gy5.a(e2, tha.c)) {
-            return oed.e;
-        }
-        throw new l36("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

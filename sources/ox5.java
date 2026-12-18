@@ -1,52 +1,31 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class ox5 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public jx5 a;
-    public nx5 b;
-    public mx5 c;
-    public boolean d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ox5 extends c4 {
+    public static final Parcelable.Creator<ox5> CREATOR = new roe((byte) 21);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public abstract View getButtonsLayout();
-
-    public abstract lx5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(jx5 jx5Var) {
-        this.a = jx5Var;
+    public ox5(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(mx5 mx5Var) {
-        this.c = mx5Var;
-        if (mx5Var != null) {
-            boolean z = this.d;
-            ws1 ws1Var = ((gw1) ((aj9) mx5Var).a).a0;
-            if (ws1Var != null) {
-                ws1Var.setRoundVideoUiFrameClockActive(z);
-            }
-        }
-    }
-
-    public final void setTrimCallback(nx5 nx5Var) {
-        this.b = nx5Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        hkf.s(parcel, r);
     }
 }

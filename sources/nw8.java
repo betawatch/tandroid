@@ -1,43 +1,27 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.PrivacySettingsActivity;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacySettingsActivity b;
+public abstract class nw8 {
+    public final ImageReceiver a = new ImageReceiver(null);
 
-    public /* synthetic */ nw8(PrivacySettingsActivity privacySettingsActivity, byte b) {
-        this.a = b;
-        this.b = privacySettingsActivity;
+    public void a(View view) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.o0(view);
+        imageReceiver.H();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.a.f();
-                privacySettingsActivity.S = true;
-                break;
-            case 1:
-                privacySettingsActivity.c.dismiss();
-                break;
-            default:
-                privacySettingsActivity.getClass();
-                l31 l31Var = new l31(privacySettingsActivity.getParentActivity(), null);
-                l31Var.h(R.raw.email_check_inbox, new String[0]);
-                l31Var.b.setText(ki6.M0(2131742268, null));
-                e41.g(privacySettingsActivity, l31Var, 1500).j();
-                try {
-                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                privacySettingsActivity.F0();
-                break;
-        }
+    public void b() {
+        this.a.J();
+    }
+
+    public void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

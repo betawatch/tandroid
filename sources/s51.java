@@ -1,41 +1,21 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class s51 {
+    public final Object a;
+    public final String b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s51 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ s51(KeyEvent.Callback callback, Object obj, byte b) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
+    public s51(Object obj, String str) {
+        this.a = obj;
+        this.b = str;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) callback;
-                t51 t51Var = (t51) obj;
-                if (view != null) {
-                    view.clearFocus();
-                }
-                t51Var.requestFocus();
-                bm.H3(t51Var);
-                break;
-            default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((vy0) callback, (Integer) obj, dialogInterface);
-                break;
-        }
+    public final String a() {
+        return "[" + this.b + ", " + v51.i(this.a.getClass()) + "]";
+    }
+
+    public final String toString() {
+        return a();
     }
 }

@@ -1,116 +1,27 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class lke extends efd implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient pje n;
+public final class lke extends c4 {
+    public static final Parcelable.Creator<lke> CREATOR = new rfe((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
 
-    public static int y(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        ji6.j("collection too large");
-        return 0;
+    public lke(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
     }
 
-    public static lke z(int i, Object... objArr) {
-        if (i == 0) {
-            return ane.G;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            obj.getClass();
-            return new mne(obj);
-        }
-        int y = y(i);
-        Object[] objArr2 = new Object[y];
-        int i2 = y - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                bbd.f(ss9.j(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int a = zhf.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    a++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            obj4.getClass();
-            return new mne(obj4);
-        }
-        if (y(i4) < y / 2) {
-            return z(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new ane(i3, i2, i4, objArr, objArr2);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof lke) && (this instanceof ane) && (((lke) obj) instanceof ane) && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.k(parcel, 3, this.b, i);
+        hkf.s(parcel, r);
     }
 }

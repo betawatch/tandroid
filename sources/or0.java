@@ -1,38 +1,54 @@
 // default package
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class or0 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class or0 implements rvc {
+    public final /* synthetic */ byte a;
 
-    public final void a() {
-        this.a.add(new pr0[]{new rr0(4, 2131753052, 0)});
+    public /* synthetic */ or0(byte b) {
+        this.a = b;
     }
 
-    public final void b(qd qdVar) {
-        if (qdVar != null) {
-            pr0[][] pr0VarArr = (pr0[][]) qdVar.c;
-            int length = pr0VarArr.length;
-            for (int i = 0; i < length; i++) {
-                int length2 = pr0VarArr[i].length;
-                pr0[] pr0VarArr2 = new pr0[length2];
-                for (int i2 = 0; i2 < length2; i2++) {
-                    pr0VarArr2[i2] = pr0VarArr[i][i2];
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList n = boc.n();
+                int size = n.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj3 = n.get(i);
+                    i++;
+                    int i2 = et0.b;
+                    zqc M = zqc.M(et0.class);
+                    M.H = (tnc) obj3;
+                    arrayList.add(M);
                 }
-                ArrayList arrayList = this.a;
-                arrayList.add(pr0VarArr2);
-                if ((qdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
-                    this.b |= 1 << (arrayList.size() - 1);
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            default:
+                Boolean bool = (Boolean) obj;
+                HashSet<Long> hashSet = (HashSet) obj2;
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
+                    break;
                 }
-            }
+                break;
         }
     }
 
-    public final qd c() {
-        ArrayList arrayList = this.a;
-        return new qd((pr0[][]) arrayList.toArray(new pr0[arrayList.size()][]), this.b, (byte) 2);
+    public /* synthetic */ or0(Object obj, byte b) {
+        this.a = b;
     }
 }

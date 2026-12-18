@@ -1,28 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tkb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zlb b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
+import android.view.View;
 
-    public /* synthetic */ tkb(zlb zlbVar, byte b) {
-        this.a = b;
-        this.b = zlbVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class tkb extends View {
+    public final Paint a;
+    private final Path b;
+
+    public tkb(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zlb zlbVar = this.b;
-        switch (b) {
-            case 0:
-                zlbVar.j0(false);
-                zlbVar.f2 = null;
-                break;
-            default:
-                zlbVar.T();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M = cm.M(10.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = cm.P;
+        float f2 = M + measuredWidth;
+        rectF.set(M, M, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int M2 = cm.M(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = M2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
+                }
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
+            }
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
         }
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }

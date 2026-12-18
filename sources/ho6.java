@@ -1,153 +1,63 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ho6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mo6 b;
+    public final /* synthetic */ uo6 b;
 
-    public /* synthetic */ ho6(mo6 mo6Var, byte b) {
+    public /* synthetic */ ho6(uo6 uo6Var, byte b) {
         this.a = b;
-        this.b = mo6Var;
+        this.b = uo6Var;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        final mo6 mo6Var = this.b;
+        final uo6 uo6Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: jo6
+                uo6Var.getClass();
+                final byte b2 = 1;
+                cm.f3(new Runnable() { // from class: bo6
                     @Override // java.lang.Runnable
                     public final void run() {
-                        int i;
-                        x03 x03Var;
                         byte b3 = b2;
                         TLObject tLObject2 = tLObject;
                         TLRPC.TL_error tL_error2 = tL_error;
-                        mo6 mo6Var2 = mo6Var;
+                        uo6 uo6Var2 = uo6Var;
                         switch (b3) {
                             case 0:
-                                ko6 ko6Var = mo6Var2.a;
-                                HashMap hashMap = mo6Var2.J;
-                                ArrayList arrayList = mo6Var2.H;
-                                HashMap hashMap2 = mo6Var2.I;
+                                uo6Var2.b.b(false);
                                 if (tL_error2 == null) {
-                                    arrayList.clear();
-                                    hashMap2.clear();
-                                    hashMap.clear();
-                                    TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject2;
-                                    for (int i2 = 0; i2 < tL_help_countriesList.countries.size(); i2++) {
-                                        TLRPC.TL_help_country tL_help_country = tL_help_countriesList.countries.get(i2);
-                                        for (int i3 = 0; i3 < tL_help_country.country_codes.size(); i3++) {
-                                            TLRPC.TL_help_countryCode tL_help_countryCode = tL_help_country.country_codes.get(i3);
-                                            if (tL_help_countryCode != null) {
-                                                x03 x03Var2 = new x03();
-                                                String str = tL_help_country.name;
-                                                x03Var2.a = str;
-                                                String str2 = tL_help_country.default_name;
-                                                x03Var2.b = str2;
-                                                if (str == null && str2 != null) {
-                                                    x03Var2.a = str2;
-                                                }
-                                                x03Var2.c = tL_help_countryCode.country_code;
-                                                x03Var2.d = tL_help_country.iso2;
-                                                arrayList.add(x03Var2);
-                                                List list = (List) hashMap2.get(tL_help_countryCode.country_code);
-                                                if (list == null) {
-                                                    String str3 = tL_help_countryCode.country_code;
-                                                    ArrayList arrayList2 = new ArrayList();
-                                                    hashMap2.put(str3, arrayList2);
-                                                    list = arrayList2;
-                                                }
-                                                list.add(x03Var2);
-                                                if (tL_help_countryCode.patterns.size() > 0) {
-                                                    hashMap.put(tL_help_countryCode.country_code, tL_help_countryCode.patterns);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    no6 no6Var = mo6Var2.h0;
-                                    if (no6Var.G == 2) {
-                                        i = ((e) no6Var).currentAccount;
-                                        String i4 = yf8.i(ilc.h(i).d(), false);
-                                        if (!TextUtils.isEmpty(i4)) {
-                                            if (i4.length() > 4) {
-                                                for (int i5 = 4; i5 >= 1; i5--) {
-                                                    String substring = i4.substring(0, i5);
-                                                    List list2 = (List) hashMap2.get(substring);
-                                                    if (list2 == null) {
-                                                        x03Var = null;
-                                                    } else if (list2.size() > 1) {
-                                                        String string = oj7.e1().getString("phone_code_last_matched_".concat(substring), null);
-                                                        Object p = ds1.p(1, list2);
-                                                        if (string != null) {
-                                                            x03Var = (x03) p;
-                                                            int size = arrayList.size();
-                                                            int i6 = 0;
-                                                            while (true) {
-                                                                if (i6 < size) {
-                                                                    Object obj = arrayList.get(i6);
-                                                                    i6++;
-                                                                    x03 x03Var3 = (x03) obj;
-                                                                    if (Objects.equals(x03Var3.d, string)) {
-                                                                        x03Var = x03Var3;
-                                                                    }
-                                                                }
-                                                            }
-                                                        } else {
-                                                            x03Var = (x03) p;
-                                                        }
-                                                    } else {
-                                                        x03Var = (x03) list2.get(0);
-                                                    }
-                                                    if (x03Var != null) {
-                                                        ko6Var.setText(substring);
-                                                        break;
-                                                    }
-                                                }
-                                                ko6Var.setText(i4.substring(0, 1));
-                                                break;
-                                            }
-                                        }
-                                    }
-                                }
-                                break;
-                            default:
-                                mo6Var2.N = false;
-                                no6 no6Var2 = mo6Var2.h0;
-                                no6Var2.M1(false, true);
-                                if (tL_error2 == null) {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (TwoStepVerificationActivity.c0(password, true)) {
-                                        Bundle bundle = new Bundle();
-                                        SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                        password.serializeToStream(serializedData);
-                                        bundle.putString("password", Utilities.f(serializedData.toByteArray()));
-                                        no6Var2.L1(6, true, bundle, false);
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        uo6Var2.finishFragment();
                                         break;
                                     } else {
-                                        dk.u0(no6Var2.getParentActivity(), ki6.M0(2131743378, "UpdateAppAlert"), true);
+                                        cyb.v(null, 2131743401, d51.b0(uo6Var2), null);
                                         break;
                                     }
                                 } else {
-                                    no6Var2.A1(ki6.M0(2131745710, null), tL_error2.text);
+                                    d51.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        uo6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        uo6Var2.b.b(false);
+                                        cyb.v(null, 2131743401, d51.b0(uo6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    uo6Var2.b.b(false);
+                                    d51.e0(tL_error2);
                                     break;
                                 }
                         }
@@ -155,122 +65,42 @@ public final /* synthetic */ class ho6 implements RequestDelegate {
                 });
                 break;
             default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: jo6
+                final byte b3 = 0;
+                cm.f3(new Runnable() { // from class: bo6
                     @Override // java.lang.Runnable
                     public final void run() {
-                        int i;
-                        x03 x03Var;
                         byte b32 = b3;
                         TLObject tLObject2 = tLObject;
                         TLRPC.TL_error tL_error2 = tL_error;
-                        mo6 mo6Var2 = mo6Var;
+                        uo6 uo6Var2 = uo6Var;
                         switch (b32) {
                             case 0:
-                                ko6 ko6Var = mo6Var2.a;
-                                HashMap hashMap = mo6Var2.J;
-                                ArrayList arrayList = mo6Var2.H;
-                                HashMap hashMap2 = mo6Var2.I;
+                                uo6Var2.b.b(false);
                                 if (tL_error2 == null) {
-                                    arrayList.clear();
-                                    hashMap2.clear();
-                                    hashMap.clear();
-                                    TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject2;
-                                    for (int i2 = 0; i2 < tL_help_countriesList.countries.size(); i2++) {
-                                        TLRPC.TL_help_country tL_help_country = tL_help_countriesList.countries.get(i2);
-                                        for (int i3 = 0; i3 < tL_help_country.country_codes.size(); i3++) {
-                                            TLRPC.TL_help_countryCode tL_help_countryCode = tL_help_country.country_codes.get(i3);
-                                            if (tL_help_countryCode != null) {
-                                                x03 x03Var2 = new x03();
-                                                String str = tL_help_country.name;
-                                                x03Var2.a = str;
-                                                String str2 = tL_help_country.default_name;
-                                                x03Var2.b = str2;
-                                                if (str == null && str2 != null) {
-                                                    x03Var2.a = str2;
-                                                }
-                                                x03Var2.c = tL_help_countryCode.country_code;
-                                                x03Var2.d = tL_help_country.iso2;
-                                                arrayList.add(x03Var2);
-                                                List list = (List) hashMap2.get(tL_help_countryCode.country_code);
-                                                if (list == null) {
-                                                    String str3 = tL_help_countryCode.country_code;
-                                                    ArrayList arrayList2 = new ArrayList();
-                                                    hashMap2.put(str3, arrayList2);
-                                                    list = arrayList2;
-                                                }
-                                                list.add(x03Var2);
-                                                if (tL_help_countryCode.patterns.size() > 0) {
-                                                    hashMap.put(tL_help_countryCode.country_code, tL_help_countryCode.patterns);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    no6 no6Var = mo6Var2.h0;
-                                    if (no6Var.G == 2) {
-                                        i = ((e) no6Var).currentAccount;
-                                        String i4 = yf8.i(ilc.h(i).d(), false);
-                                        if (!TextUtils.isEmpty(i4)) {
-                                            if (i4.length() > 4) {
-                                                for (int i5 = 4; i5 >= 1; i5--) {
-                                                    String substring = i4.substring(0, i5);
-                                                    List list2 = (List) hashMap2.get(substring);
-                                                    if (list2 == null) {
-                                                        x03Var = null;
-                                                    } else if (list2.size() > 1) {
-                                                        String string = oj7.e1().getString("phone_code_last_matched_".concat(substring), null);
-                                                        Object p = ds1.p(1, list2);
-                                                        if (string != null) {
-                                                            x03Var = (x03) p;
-                                                            int size = arrayList.size();
-                                                            int i6 = 0;
-                                                            while (true) {
-                                                                if (i6 < size) {
-                                                                    Object obj = arrayList.get(i6);
-                                                                    i6++;
-                                                                    x03 x03Var3 = (x03) obj;
-                                                                    if (Objects.equals(x03Var3.d, string)) {
-                                                                        x03Var = x03Var3;
-                                                                    }
-                                                                }
-                                                            }
-                                                        } else {
-                                                            x03Var = (x03) p;
-                                                        }
-                                                    } else {
-                                                        x03Var = (x03) list2.get(0);
-                                                    }
-                                                    if (x03Var != null) {
-                                                        ko6Var.setText(substring);
-                                                        break;
-                                                    }
-                                                }
-                                                ko6Var.setText(i4.substring(0, 1));
-                                                break;
-                                            }
-                                        }
-                                    }
-                                }
-                                break;
-                            default:
-                                mo6Var2.N = false;
-                                no6 no6Var2 = mo6Var2.h0;
-                                no6Var2.M1(false, true);
-                                if (tL_error2 == null) {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (TwoStepVerificationActivity.c0(password, true)) {
-                                        Bundle bundle = new Bundle();
-                                        SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                        password.serializeToStream(serializedData);
-                                        bundle.putString("password", Utilities.f(serializedData.toByteArray()));
-                                        no6Var2.L1(6, true, bundle, false);
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        uo6Var2.finishFragment();
                                         break;
                                     } else {
-                                        dk.u0(no6Var2.getParentActivity(), ki6.M0(2131743378, "UpdateAppAlert"), true);
+                                        cyb.v(null, 2131743401, d51.b0(uo6Var2), null);
                                         break;
                                     }
                                 } else {
-                                    no6Var2.A1(ki6.M0(2131745710, null), tL_error2.text);
+                                    d51.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        uo6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        uo6Var2.b.b(false);
+                                        cyb.v(null, 2131743401, d51.b0(uo6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    uo6Var2.b.b(false);
+                                    d51.e0(tL_error2);
                                     break;
                                 }
                         }

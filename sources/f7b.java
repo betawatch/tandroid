@@ -1,14 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class f7b extends x31 {
-    public int y;
-
-    @Override // x31
-    public final void setColor(int i) {
-        super.setColor(i);
-        this.y = i;
-        invalidate();
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public interface f7b {
+    void m(b7b b7bVar, float f, float f2);
 }

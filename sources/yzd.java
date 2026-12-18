@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yzd implements iz7 {
-    public static final yzd a = new yzd();
+public final class yzd extends c4 {
+    public static final Parcelable.Creator<yzd> CREATOR = new pzd((byte) 4);
+    public String a;
+    public Bundle b;
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a);
+        hkf.b(parcel, 3, this.b);
+        hkf.s(parcel, r);
     }
 }

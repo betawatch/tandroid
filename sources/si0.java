@@ -1,24 +1,34 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class si0 extends c4 {
-    public static final Parcelable.Creator<si0> CREATOR = new vgd((byte) 18);
-    public final PendingIntent a;
+public final class si0 {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    public si0(PendingIntent pendingIntent) {
-        n7f.h(pendingIntent);
-        this.a = pendingIntent;
+    public si0(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 1, this.a, i);
-        q9f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof si0)) {
+            return false;
+        }
+        si0 si0Var = (si0) obj;
+        return this.c == si0Var.c && this.d == si0Var.d && Objects.equals(this.a, si0Var.a) && Objects.equals(this.b, si0Var.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
     }
 }

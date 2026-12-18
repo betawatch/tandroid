@@ -1,72 +1,192 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class hjd extends c4 {
-    public static final Parcelable.Creator<hjd> CREATOR = new vgd((byte) 15);
-    public final int a;
-    public final IBinder b;
-    public final mv2 c;
-    public final boolean d;
-    public final boolean e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hjd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ue4 b;
 
-    public hjd(int i, IBinder iBinder, mv2 mv2Var, boolean z, boolean z2) {
-        this.a = i;
-        this.b = iBinder;
-        this.c = mv2Var;
-        this.d = z;
-        this.e = z2;
+    public /* synthetic */ hjd(ue4 ue4Var, byte b) {
+        this.a = b;
+        this.b = ue4Var;
     }
 
-    public final boolean equals(Object obj) {
-        Object eufVar;
-        if (obj == null) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        final ue4 ue4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ue4Var.c) {
+                    ue4Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (kjd kjdVar : ((HashMap) ue4Var.d).values()) {
+                        if (!TextUtils.isEmpty(kjdVar.b) && currentTimeMillis - kjdVar.a <= 604800000) {
+                            arrayList.add(0, kjdVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.b(new Runnable() { // from class: ijd
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        byte b4 = b2;
+                                        ArrayList arrayList2 = arrayList;
+                                        ue4 ue4Var2 = ue4Var;
+                                        switch (b4) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    kjd kjdVar2 = (kjd) arrayList2.get(i);
+                                                    ((HashMap) ue4Var2.d).put(kjdVar2.b, kjdVar2);
+                                                }
+                                                ue4Var2.a = true;
+                                                ue4Var2.b = false;
+                                                break;
+                                            default:
+                                                File file = new File(kj4.A(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        pj4.g(e, true);
+                                                        ue4Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                jjd jjdVar = new jjd();
+                                                jjdVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(jjdVar.getObjectSize());
+                                                jjdVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    pj4.g(e2, true);
+                                                }
+                                                cm.f3(new hjd(ue4Var2, (byte) 2));
+                                                break;
+                                        }
+                                    }
+                                });
+                                break;
+                            }
+                        }
+                    }
+                    Utilities.e.b(new Runnable() { // from class: ijd
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b2;
+                            ArrayList arrayList2 = arrayList;
+                            ue4 ue4Var2 = ue4Var;
+                            switch (b4) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        kjd kjdVar2 = (kjd) arrayList2.get(i);
+                                        ((HashMap) ue4Var2.d).put(kjdVar2.b, kjdVar2);
+                                    }
+                                    ue4Var2.a = true;
+                                    ue4Var2.b = false;
+                                    break;
+                                default:
+                                    File file = new File(kj4.A(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            pj4.g(e, true);
+                                            ue4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    jjd jjdVar = new jjd();
+                                    jjdVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(jjdVar.getObjectSize());
+                                    jjdVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        pj4.g(e2, true);
+                                    }
+                                    cm.f3(new hjd(ue4Var2, (byte) 2));
+                                    break;
+                            }
+                        }
+                    });
+                }
+                break;
+            case 1:
+                File file = new File(kj4.A(4), "webmetacache.dat");
+                if (file.exists()) {
+                    final ArrayList arrayList2 = new ArrayList();
+                    try {
+                        SerializedData serializedData = new SerializedData(file);
+                        jjd jjdVar = new jjd();
+                        jjdVar.readParams(serializedData, true);
+                        arrayList2.addAll(jjdVar.a);
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                    }
+                    cm.f3(new Runnable() { // from class: ijd
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b4 = b3;
+                            ArrayList arrayList22 = arrayList2;
+                            ue4 ue4Var2 = ue4Var;
+                            switch (b4) {
+                                case 0:
+                                    for (int i = 0; i < arrayList22.size(); i++) {
+                                        kjd kjdVar2 = (kjd) arrayList22.get(i);
+                                        ((HashMap) ue4Var2.d).put(kjdVar2.b, kjdVar2);
+                                    }
+                                    ue4Var2.a = true;
+                                    ue4Var2.b = false;
+                                    break;
+                                default:
+                                    File file2 = new File(kj4.A(4), "webmetacache.dat");
+                                    if (!file2.exists()) {
+                                        try {
+                                            file2.createNewFile();
+                                        } catch (Exception e2) {
+                                            pj4.g(e2, true);
+                                            ue4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    jjd jjdVar2 = new jjd();
+                                    jjdVar2.a.addAll(arrayList22);
+                                    SerializedData serializedData2 = new SerializedData(jjdVar2.getObjectSize());
+                                    jjdVar2.serializeToStream(serializedData2);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                        fileOutputStream.write(serializedData2.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e22) {
+                                        pj4.g(e22, true);
+                                    }
+                                    cm.f3(new hjd(ue4Var2, (byte) 2));
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                } else {
+                    ue4Var.a = true;
+                    break;
+                }
+            default:
+                ue4Var.c = false;
+                break;
         }
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hjd)) {
-            return false;
-        }
-        hjd hjdVar = (hjd) obj;
-        if (!this.c.equals(hjdVar.c)) {
-            return false;
-        }
-        Object obj2 = null;
-        IBinder iBinder = this.b;
-        if (iBinder == null) {
-            eufVar = null;
-        } else {
-            int i = f5.b;
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            eufVar = queryLocalInterface instanceof ip5 ? (ip5) queryLocalInterface : new euf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        IBinder iBinder2 = hjdVar.b;
-        if (iBinder2 != null) {
-            int i2 = f5.b;
-            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            obj2 = queryLocalInterface2 instanceof ip5 ? (ip5) queryLocalInterface2 : new euf(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        return l6f.a(eufVar, obj2);
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.f(parcel, 2, this.b);
-        q9f.k(parcel, 3, this.c, i);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        q9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        q9f.s(parcel, r);
     }
 }

@@ -1,167 +1,299 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class u02 extends jmc {
-    public final int J1;
-    public final b77 K1;
-    public final ro4 L1;
-    public final zcb M1;
-    public final zcb N1;
-    public float O1;
-    public boolean P1;
-    public int Q1;
-    public final /* synthetic */ w02 R1;
+public final class u02 implements ps8 {
+    public boolean a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ p07 d;
+    public final /* synthetic */ w02 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u02(w02 w02Var, e eVar, long j) {
-        super(eVar.getCurrentAccount(), eVar.getResourceProvider(), eVar.getParentActivity());
-        this.R1 = w02Var;
-        this.J1 = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-        int i = gyb.U6;
-        o0(gyb.u0(i, this.H0));
-        this.B1 = i;
-        this.A1 = i;
-        C0(0.0f);
-        I(i);
-        this.w1 = false;
-        this.x1 = false;
-        b77 b77Var = new b77(this, eVar, this.c, j);
-        this.K1 = b77Var;
-        b77Var.B = false;
-        this.o0 = (byte) 75;
-        this.r1.L.setHint(ki6.M0(2131745398, null));
-        f77 f77Var = b77Var.f;
-        this.l1 = f77Var;
-        this.k1 = f77Var;
-        this.j1.setAdapter(f77Var);
-        this.j1.y1();
-        zc9 zc9Var = this.j1;
-        b77Var.p = zc9Var;
-        zc9Var.setOnItemClickListener(new al4(b77Var, (byte) 11));
-        xg9 onScrollListener = zc9Var.getOnScrollListener();
-        if (onScrollListener == null) {
-            zc9Var.setOnScrollListener(b77Var.D);
-        } else {
-            zc9Var.setOnScrollListener(new ok1(b77Var, onScrollListener, (byte) 5));
-        }
-        int indexOfChild = ((ViewGroup) this.j1.getParent()).indexOfChild(this.j1);
-        ro4 b = b77Var.b();
-        this.L1 = b;
-        this.b.addView(b, indexOfChild, l3f.c(-1.0f, -1));
-        zcb a = b77Var.a();
-        this.M1 = a;
-        this.b.addView(a, indexOfChild, l3f.c(-1.0f, -1));
-        zcb c = b77Var.c();
-        this.N1 = c;
-        this.b.addView(c, indexOfChild, l3f.c(-1.0f, -1));
-        b77Var.e();
+    public u02(w02 w02Var, Object obj, Object obj2, p07 p07Var) {
+        this.e = w02Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = p07Var;
     }
 
-    @Override // jmc
-    public final void B0(String str) {
-        this.K1.j(str);
+    @Override // ps8
+    public final CharSequence B(int i) {
+        return null;
     }
 
-    @Override // jmc
-    public final void D0(int i) {
-        super.D0(i);
-        this.L1.setTranslationY(this.i1.getMeasuredHeight() + i);
-        float f = i;
-        this.M1.setTranslationY(f);
-        this.N1.setTranslationY(f);
+    @Override // ps8
+    public final int D(int i, byc bycVar) {
+        return 0;
     }
 
-    @Override // jmc
-    public final void G0() {
-        zc9 zc9Var = this.j1;
-        if (zc9Var.getChildCount() > 0) {
-            super.G0();
+    @Override // ps8
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override // ps8
+    public final int G() {
+        return 0;
+    }
+
+    @Override // ps8
+    public final boolean H() {
+        return true;
+    }
+
+    @Override // ps8
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // ps8
+    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override // ps8
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override // ps8
+    public final boolean N() {
+        return true;
+    }
+
+    @Override // ps8
+    public final boolean O() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean P() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // ps8
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override // ps8
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override // ps8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // ps8
+    public final ug7 V() {
+        return null;
+    }
+
+    @Override // ps8
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // ps8
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // ps8
+    public final String c0() {
+        return "";
+    }
+
+    @Override // ps8
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override // ps8
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override // ps8
+    public final void e() {
+        od1 od1Var;
+        yd1 c0 = PhotoViewer.q0().c0();
+        if (c0 == null || (od1Var = c0.f) == null) {
             return;
         }
-        int paddingTop = zc9Var.getVisibility() == 0 ? zc9Var.getPaddingTop() - bm.M(8.0f) : 0;
-        if (this.t1 != paddingTop) {
-            this.t1 = paddingTop;
-            D0(paddingTop);
-        }
-    }
-
-    @Override // jmc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        w02 w02Var = this.R1;
-        u02 u02Var = w02Var.i;
-        if (u02Var != null && !u02Var.K1.b) {
-            w02Var.i = null;
-        }
-        super.dismiss();
-    }
-
-    @Override // vy0
-    public final void l0() {
-        super.l0();
-        int u0 = gyb.u0(gyb.U6, this.H0);
-        if (u0 != this.Q1) {
-            this.Q1 = u0;
-            o0(u0);
-        }
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void onBackPressed() {
-        l77 l77Var = this.K1.s;
-        if (l77Var != null) {
-            l77Var.e(false);
+        sz3 sz3Var = od1Var.a;
+        sz3Var.requestFocus();
+        xz3 xz3Var = od1Var.T;
+        if (xz3Var != null) {
+            ((d42) ((sud) xz3Var).b).v(sz3Var);
         } else {
-            super.onBackPressed();
+            cm.H3(sz3Var);
         }
     }
 
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        b77 b77Var = this.K1;
-        if (b77Var.b && this.t1 == 0) {
-            this.t1 = bm.M(8.0f);
-        }
-        super.show();
-        b77Var.b = false;
+    @Override // ps8
+    public final boolean h() {
+        return false;
     }
 
-    @Override // jmc
-    public final void z0(MotionEvent motionEvent, n7 n7Var) {
-        e eVar;
-        int action = motionEvent.getAction();
-        b77 b77Var = this.K1;
-        if (action == 0) {
-            this.O1 = this.t1;
-            b77Var.i(false);
-        } else if (motionEvent.getAction() == 1 && Math.abs(this.t1 - this.O1) < this.J1 && !this.P1) {
-            Activity X = bm.X(getContext());
-            if (X instanceof LaunchActivity) {
-                LaunchActivity launchActivity = (LaunchActivity) X;
-                eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
-            } else {
-                eVar = null;
-            }
-            if (eVar instanceof gw1) {
-                boolean ba = ((gw1) eVar).ba();
-                this.P1 = true;
-                bm.g3(new qo6((Object) this, (Object) n7Var, (byte) 19), ba ? 200L : 0L);
-            } else {
-                this.P1 = true;
-                r0(true);
-                n7Var.requestFocus();
-                bm.f3(new pz5(n7Var, (byte) 2));
-            }
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            b77Var.i(true);
-        }
+    @Override // ps8
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // ps8
+    public final sy5 k(int i) {
+        return null;
+    }
+
+    @Override // ps8
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // ps8
+    public final boolean o() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean p() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean q() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean s() {
+        return true;
+    }
+
+    @Override // ps8
+    public final boolean t() {
+        return false;
+    }
+
+    @Override // ps8
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override // ps8
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // ps8
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override // ps8
+    public final int x() {
+        return 0;
+    }
+
+    @Override // ps8
+    public final boolean y() {
+        return true;
+    }
+
+    @Override // ps8
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override // ps8
+    public final void C() {
+    }
+
+    @Override // ps8
+    public final void F() {
+    }
+
+    @Override // ps8
+    public final void I() {
+    }
+
+    @Override // ps8
+    public final void W() {
+    }
+
+    @Override // ps8
+    public final void j() {
+    }
+
+    @Override // ps8
+    public final void m() {
+    }
+
+    @Override // ps8
+    public final void n() {
+    }
+
+    @Override // ps8
+    public final void r() {
+    }
+
+    @Override // ps8
+    public final void A(int i) {
+    }
+
+    @Override // ps8
+    public final void X(int i) {
+    }
+
+    @Override // ps8
+    public final void Y(zw1 zw1Var) {
+    }
+
+    @Override // ps8
+    public final void Z(int i) {
+    }
+
+    @Override // ps8
+    public final void b0(int i) {
+    }
+
+    @Override // ps8
+    public final void c(byc bycVar) {
+    }
+
+    @Override // ps8
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override // ps8
+    public final void g(String str, String str2, boolean z) {
     }
 }

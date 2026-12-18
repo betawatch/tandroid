@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class lue {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof l43) {
-            return new l43(i1Var, str);
+public final class lue implements j58 {
+    public static final lue a = new lue();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (exc instanceof xz4) {
-            return new xz4(i1Var, str);
-        }
-        throw new ov4();
+        throw null;
     }
 }

@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mcf {
-    public final kte a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class mcf extends dse {
+    private static final mcf zzb;
+    private int zzd;
+    private int zze;
 
-    public mcf(kte kteVar, String str, Object[] objArr) {
-        this.a = kteVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+    static {
+        mcf mcfVar = new mcf();
+        zzb = mcfVar;
+        dse.k(mcf.class, mcfVar);
+    }
+
+    @Override // dse
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
+        if (i2 == 2) {
+            return new v0f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", yge.g});
         }
+        if (i2 == 3) {
+            return new mcf();
+        }
+        if (i2 == 4) {
+            return new efe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

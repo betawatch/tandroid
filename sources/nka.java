@@ -1,57 +1,30 @@
 // default package
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class nka extends mka implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class nka {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
+
+    public nka(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override // java.util.SortedSet
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        ms8 ms8Var = this.b;
-        ms8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (ms8Var.apply(next)) {
-                return next;
-            }
-        }
-        j95.p();
-        return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public nka(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new nka(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new nka(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new nka(((SortedSet) this.a).tailSet(obj), this.b);
+    public nka(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

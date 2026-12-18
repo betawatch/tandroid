@@ -1,95 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class h9d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o9d b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class h9d extends VolumeProvider {
+    public final /* synthetic */ k44 a;
 
-    public /* synthetic */ h9d(o9d o9dVar, byte b) {
-        this.a = b;
-        this.b = o9dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h9d(k44 k44Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = k44Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        o9d o9dVar = this.b;
-        switch (b) {
-            case 0:
-                k9d k9dVar = o9dVar.g0;
-                xpc xpcVar = o9dVar.a;
-                if (xpcVar != null && xpcVar.c0()) {
-                    k9dVar.c((int) (xpcVar.S() / 1000));
-                    k9dVar.x = (int) (xpcVar.N() / 1000);
-                    k9dVar.invalidate();
-                    bm.g3(o9dVar.j0, 1000L);
-                    break;
-                }
-                break;
-            default:
-                k9d k9dVar2 = o9dVar.g0;
-                ImageView imageView = o9dVar.e;
-                TextureView textureView = o9dVar.d;
-                o9dVar.a0 = false;
-                Bitmap bitmap = o9dVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    o9dVar.h = null;
-                }
-                o9dVar.T = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = zd1.a(width, height);
-                        o9dVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = o9dVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            o9dVar.h = null;
-                        }
-                        cg4.g(th, true);
-                    }
-                    if (o9dVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(o9dVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                o9dVar.V = true;
-                o9dVar.n();
-                o9dVar.o();
-                o9dVar.k();
-                o9dVar.m();
-                ViewGroup viewGroup = (ViewGroup) k9dVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(k9dVar2);
-                }
-                l9d l9dVar = o9dVar.w;
-                k9d k9dVar3 = o9dVar.g0;
-                boolean z = o9dVar.V;
-                int i = o9dVar.h0;
-                int i2 = o9dVar.i0;
-                o9dVar.c.getVideoRotation();
-                TextureView f = l9dVar.f(k9dVar3, z, i, i2, o9dVar.J);
-                o9dVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                k9dVar2.d(false, false);
-                break;
-        }
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        k44 k44Var = this.a;
+        ((la5) ((re3) k44Var.f).d).a.post(new ja5(k44Var, i, (byte) 1));
+    }
+
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        k44 k44Var = this.a;
+        ((la5) ((re3) k44Var.f).d).a.post(new ja5(k44Var, i, (byte) 0));
     }
 }

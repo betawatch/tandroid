@@ -1,6 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class vn8 {
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vn8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public xn8 c;
+    public AnimatorSet d;
+    public zi7 e;
+
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        cm.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
+        } else {
+            textView2.setText(String.valueOf((int) f));
+        }
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        xn8 xn8Var = this.c;
+        xn8Var.h = i;
+        xn8Var.n = (byte) 100;
+        xn8Var.a((int) f, false);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setSeekBarDelegate(wn8 wn8Var) {
+        this.c.setDelegate(new kk8((Object) this, (Object) wn8Var, (byte) 3));
+    }
+
+    @Override // android.view.View
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
+    }
 }

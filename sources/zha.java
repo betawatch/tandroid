@@ -1,112 +1,157 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import j$.util.Objects;
-import java.lang.ref.WeakReference;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.WindowManager;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class zha implements ServiceConnection {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class zha extends PopupWindow {
+    public static final Field c;
+    public static final g8 d = new g8();
+    public final ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
 
-    public /* synthetic */ zha(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        Field field = null;
+        try {
+            field = PopupWindow.class.getDeclaredField("mOnScrollChangedListener");
+            field.setAccessible(true);
+        } catch (NoSuchFieldException unused) {
+        }
+        c = field;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        vj2 vj2Var;
-        np5 np5Var = null;
-        xpd xpdVar = null;
-        switch (this.a) {
-            case 0:
-                int i = mp5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof np5)) {
-                        lp5 lp5Var = new lp5();
-                        lp5Var.a = iBinder;
-                        np5Var = lp5Var;
-                    } else {
-                        np5Var = (np5) queryLocalInterface;
-                    }
-                }
-                vj2 vj2Var2 = new vj2((Object) np5Var, (Object) componentName, (byte) 18);
-                if (((t11) ((WeakReference) this.b).get()) != null) {
-                    v11.b = vj2Var2;
-                    if (oj7.s1(ilc.t0).U2() && (vj2Var = v11.b) != null) {
-                        try {
-                            ((lp5) ((np5) vj2Var.b)).b();
-                            break;
-                        } catch (RemoteException unused) {
-                            return;
-                        } catch (Exception e) {
-                            cg4.g(e, true);
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                bfd bfdVar = (bfd) this.b;
-                bfdVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
-                bfdVar.a().post(new zed(this, iBinder));
-                break;
-            default:
-                swd.g("BillingClientTesting", "Billing Override Service connected.");
-                hyd hydVar = (hyd) this.b;
-                int i2 = jpd.b;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
-                    xpdVar = queryLocalInterface2 instanceof xpd ? (xpd) queryLocalInterface2 : new bpd(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
-                }
-                hydVar.E = xpdVar;
-                hydVar.D = (byte) 2;
-                int i3 = uyd.a;
-                zxe c = uyd.c(26, xze.b);
-                Objects.requireNonNull(c, "ApiSuccess should not be null");
-                ugc ugcVar = hydVar.h;
-                ugcVar.getClass();
-                try {
-                    ugcVar.K(c, (f1f) ugcVar.b);
-                    break;
-                } catch (Throwable th) {
-                    swd.i("BillingLogger", "Unable to log.", th);
-                }
+    public zha(iia iiaVar) {
+        super(iiaVar, -2, -2);
+        setFocusable(true);
+        setAnimationStyle(0);
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(0);
+        setSoftInputMode(4);
+        Field field = c;
+        if (field != null) {
+            try {
+                this.a = (ViewTreeObserver.OnScrollChangedListener) field.get(this);
+                field.set(this, d);
+            } catch (Exception unused) {
+                this.a = null;
+            }
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                if (((t11) ((WeakReference) this.b).get()) != null) {
-                    v11.b = null;
-                    break;
+    public final void a() {
+        View rootView = getContentView().getRootView();
+        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+        layoutParams.flags |= 2;
+        layoutParams.dimAmount = 0.2f;
+        windowManager.updateViewLayout(rootView, layoutParams);
+    }
+
+    public final /* synthetic */ void b() {
+        super.dismiss();
+    }
+
+    public final void c(View view) {
+        if (getContentView() instanceof iia) {
+            ((iia) getContentView()).q(new yha(this, (byte) 0));
+        }
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(onScrollChangedListener);
                 }
-                break;
-            case 1:
-                bfd bfdVar = (bfd) this.b;
-                bfdVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
-                bfdVar.a().post(new afd(this, b));
-                break;
-            default:
-                swd.h("BillingClientTesting", "Billing Override Service disconnected.");
-                hyd hydVar = (hyd) this.b;
-                hydVar.E = null;
-                hydVar.D = (byte) 0;
-                break;
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(onScrollChangedListener);
+                }
+            }
         }
     }
 
-    public /* synthetic */ zha() {
-        this.a = (byte) 0;
+    @Override // android.widget.PopupWindow
+    public void dismiss() {
+        if (!(getContentView() instanceof iia)) {
+            super.dismiss();
+            return;
+        }
+        iia iiaVar = (iia) getContentView();
+        byte b = 1;
+        yha yhaVar = new yha(this, (byte) 1);
+        Integer num = iiaVar.d2;
+        if (num != null) {
+            iia.h2.put(num, iiaVar.v0.d0());
+        }
+        ValueAnimator valueAnimator = iiaVar.a2;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            iiaVar.a2 = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        iiaVar.a2 = ofFloat;
+        ofFloat.addUpdateListener(new kga(iiaVar, b));
+        iiaVar.a2.addListener(new sf8(iiaVar, yhaVar, (byte) 16));
+        iiaVar.a2.setDuration(200L);
+        iiaVar.a2.setInterpolator(i83.h);
+        iiaVar.a2.start();
+        zga zgaVar = iiaVar.j0;
+        if (zgaVar != null) {
+            cm.w1(zgaVar.h);
+        }
+        View rootView = getContentView().getRootView();
+        WindowManager windowManager = (WindowManager) getContentView().getContext().getSystemService("window");
+        if (rootView.getLayoutParams() == null || !(rootView.getLayoutParams() instanceof WindowManager.LayoutParams)) {
+            return;
+        }
+        WindowManager.LayoutParams layoutParams = (WindowManager.LayoutParams) rootView.getLayoutParams();
+        try {
+            int i = layoutParams.flags;
+            if ((i & 2) != 0) {
+                layoutParams.flags = i & (-3);
+                layoutParams.dimAmount = 0.0f;
+                windowManager.updateViewLayout(rootView, layoutParams);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view) {
+        super.showAsDropDown(view);
+        c(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        ViewTreeObserver.OnScrollChangedListener onScrollChangedListener = this.a;
+        if (onScrollChangedListener == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(onScrollChangedListener);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        super.showAsDropDown(view, i, i2);
+        c(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2, int i3) {
+        super.showAsDropDown(view, i, i2, i3);
+        c(view);
     }
 }

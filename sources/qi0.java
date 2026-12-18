@@ -1,32 +1,236 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import androidx.media3.decoder.ffmpeg.FfmpegLibrary;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class qi0 extends c4 {
-    public static final Parcelable.Creator<qi0> CREATOR = new vgd((byte) 22);
-    public final boolean a;
+public abstract class qi0 implements zv8 {
+    public boolean H;
+    public boolean I;
+    public sb7 K;
+    public fi3 M;
+    public final byte b;
+    public oq9 d;
+    public int e;
+    public wv8 f;
+    public dzb h;
+    public byte n;
+    public o9a r;
+    public ew4[] s;
+    public long w;
+    public long x;
+    public final Object a = new Object();
+    public final bb4 c = new bb4((byte) 6, false);
+    public long y = Long.MIN_VALUE;
+    public uac J = uac.a;
+    public long L = -9223372036854775807L;
 
-    public qi0(boolean z) {
-        this.a = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qi0(int i) {
+        this.b = i;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof qi0) && this.a == ((qi0) obj).a;
+    public final int A(bb4 bb4Var, xd3 xd3Var, int i) {
+        boolean z = (i & 1) != 0;
+        o9a o9aVar = this.r;
+        o9aVar.getClass();
+        int b = o9aVar.b(bb4Var, xd3Var, i);
+        if (b == -4) {
+            if (xd3Var.isEndOfStream()) {
+                if (!z) {
+                    this.y = Long.MIN_VALUE;
+                }
+                return this.H ? -4 : -3;
+            }
+            long j = xd3Var.e + this.w;
+            xd3Var.e = j;
+            if (!z) {
+                this.y = Math.max(this.y, j);
+                return b;
+            }
+        } else if (b == -5) {
+            ew4 ew4Var = (ew4) bb4Var.c;
+            ew4Var.getClass();
+            long j2 = ew4Var.y;
+            if (j2 != Long.MAX_VALUE) {
+                dw4 a = ew4Var.a();
+                a.x = j2 + this.w;
+                bb4Var.c = new ew4(a);
+            }
+        }
+        return b;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public abstract void B(long j, long j2);
+
+    public final void C(ew4[] ew4VarArr, o9a o9aVar, long j, long j2, sb7 sb7Var) {
+        nif.q(!this.H);
+        this.r = o9aVar;
+        this.K = sb7Var;
+        J();
+        if (this.y == Long.MIN_VALUE) {
+            this.y = j;
+        }
+        this.s = ew4VarArr;
+        this.w = j2;
+        y(ew4VarArr, j, j2, sb7Var);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        q9f.s(parcel, r);
+    public final void D(long j, boolean z, boolean z2) {
+        this.H = false;
+        this.x = j;
+        this.y = j;
+        if (!z2) {
+            z2 = F(j) != 0;
+        }
+        s(j, z, z2);
+    }
+
+    public final int F(long j) {
+        o9a o9aVar = this.r;
+        o9aVar.getClass();
+        return o9aVar.p(j - this.w);
+    }
+
+    public int G(ew4 ew4Var) {
+        String str = ew4Var.t;
+        String str2 = FfmpegLibrary.a;
+        return !ns7.m(str) ? le9.c(0, 0, 0, 0) : !FfmpegLibrary.d(str) ? le9.c(1, 0, 0, 0) : ew4Var.X != 0 ? le9.c(2, 0, 0, 0) : v18.V1;
+    }
+
+    public int H() {
+        return 0;
+    }
+
+    public boolean I(long j) {
+        return false;
+    }
+
+    public final void J() {
+        sb7 sb7Var;
+        if (this.J.p() || (sb7Var = this.K) == null) {
+            this.L = -9223372036854775807L;
+            return;
+        }
+        int b = this.J.b(sb7Var.a);
+        if (b == -1) {
+            this.L = -9223372036854775807L;
+            return;
+        }
+        this.L = this.J.f(b, new rac(), false).d;
+        int i = sb7Var.b;
+        if (i != -1) {
+            this.L = ha.c.a(i).e[sb7Var.c];
+            return;
+        }
+        int i2 = sb7Var.e;
+        if (i2 != -1) {
+            ha.c.a(i2).getClass();
+            this.L = 0L;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0028  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x002a  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final dc4 e(Throwable th, ew4 ew4Var, boolean z, int i) {
+        int i2;
+        if (ew4Var != null && !this.I) {
+            this.I = true;
+            try {
+                i2 = G(ew4Var) & 7;
+            } catch (dc4 unused) {
+            } finally {
+                this.I = false;
+            }
+            return new dc4(1, th, i, i(), this.e, ew4Var, ew4Var != null ? 4 : i2, this.K, z);
+        }
+        i2 = 4;
+        return new dc4(1, th, i, i(), this.e, ew4Var, ew4Var != null ? 4 : i2, this.K, z);
+    }
+
+    public long g(long j, long j2) {
+        if (this.n == 1) {
+            return (m() || l()) ? 1000000L : 10000L;
+        }
+        return 10000L;
+    }
+
+    public xy6 h() {
+        return null;
+    }
+
+    public String i() {
+        return "FfmpegAudioRenderer";
+    }
+
+    public final boolean k() {
+        return this.y == Long.MIN_VALUE;
+    }
+
+    public boolean l() {
+        return k();
+    }
+
+    public boolean m() {
+        return true;
+    }
+
+    public final boolean n() {
+        if (k()) {
+            return this.H;
+        }
+        o9a o9aVar = this.r;
+        o9aVar.getClass();
+        return o9aVar.k();
+    }
+
+    public final void u() {
+        fi3 fi3Var;
+        synchronized (this.a) {
+            fi3Var = this.M;
+        }
+        if (fi3Var != null) {
+            fi3Var.g.getClass();
+        }
+    }
+
+    public void f() {
+    }
+
+    public void o() {
+    }
+
+    public void t() {
+    }
+
+    public void v() {
+    }
+
+    public void w() {
+    }
+
+    public void x() {
+    }
+
+    public void z() {
+    }
+
+    public void E(float f, float f2) {
+    }
+
+    @Override // zv8
+    public void d(int i, Object obj) {
+    }
+
+    public void q(boolean z, boolean z2) {
+    }
+
+    public void s(long j, boolean z, boolean z2) {
+    }
+
+    public void y(ew4[] ew4VarArr, long j, long j2, sb7 sb7Var) {
     }
 }

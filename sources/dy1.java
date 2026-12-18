@@ -1,143 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class dy1 extends ImageView {
+public final /* synthetic */ class dy1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dy1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
-        super(context);
+    public /* synthetic */ dy1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (getAlpha() < 0.5f || this.b.y1 > 0.0f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                if (chatActivityEnterView.y1 < 1.0f) {
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    long j = chatActivityEnterView.y7;
-                    if (uptimeMillis >= j) {
-                        if (chatActivityEnterView.y1 <= 0.0f) {
-                            super.draw(canvas);
-                            break;
-                        } else {
-                            int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.y1) * 255.0f));
-                            super.draw(canvas);
-                            canvas.restoreToCount(saveLayerAlpha);
-                            break;
-                        }
-                    } else {
-                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                post(new nx1(this.b, (byte) 25));
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 3:
-                if (getAlpha() <= 0.0f) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
-            case 1:
-                super.setAlpha(f);
-                ky1 ky1Var = chatActivityEnterView.y2;
-                if (ky1Var != null) {
-                    ky1Var.setTranslationX(ky1Var.a);
-                    break;
-                }
-                break;
-            case 2:
-                super.setAlpha(f);
-                ky1 ky1Var2 = chatActivityEnterView.y2;
-                if (ky1Var2 != null) {
-                    ky1Var2.setTranslationX(ky1Var2.a);
-                    break;
-                }
-                break;
-            case 3:
-                super.setAlpha(f);
-                a aVar = chatActivityEnterView.a1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    break;
-                }
+            case 0:
+                float f = ChatActivityEnterView.j9;
+                chatActivityEnterView.P0 = null;
                 break;
             default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 3:
-                super.setVisibility(i);
-                a aVar = this.b.a1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
+                float f2 = ChatActivityEnterView.j9;
+                chatActivityEnterView.P0 = null;
                 break;
         }
     }

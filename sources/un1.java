@@ -1,47 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class un1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ m3a c;
-    public final /* synthetic */ String d;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ un1(gw1 gw1Var, m3a m3aVar, String str, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class un1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zw1 b;
+
+    public /* synthetic */ un1(zw1 zw1Var, byte b) {
         this.a = b;
-        this.b = gw1Var;
-        this.c = m3aVar;
-        this.d = str;
+        this.b = zw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        String str = this.d;
-        m3a m3aVar = this.c;
-        gw1 gw1Var = this.b;
+        zw1 zw1Var = this.b;
         switch (b) {
             case 0:
-                m3aVar.dismiss();
-                bm.g(str);
-                m41.b0(gw1Var).i(ki6.M0(2131745977, null)).j();
+                zw1Var.A3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zw1Var.bd();
                 break;
             case 1:
-                gw1Var.getClass();
-                m3aVar.dismiss();
-                bm.g(str);
-                m41.b0(gw1Var).i(ki6.M0(2131742754, null)).j();
+                zw1Var.kb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zw1Var.R7();
                 break;
             case 2:
-                m3aVar.dismiss();
-                bm.g("@".concat(str));
-                m41.b0(gw1Var).i(ki6.M0(2131743223, null)).j();
+                zw1Var.kb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zw1Var.R7();
+                break;
+            case 3:
+                zw1Var.A3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zw1Var.bd();
                 break;
             default:
-                m3aVar.dismiss();
-                bm.g(str);
-                m41.b0(gw1Var).i(ki6.M0(2131752528, null)).j();
+                zw1Var.g9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nv1 nv1Var = zw1Var.p1;
+                if (nv1Var != null) {
+                    nv1Var.invalidate();
+                    zw1Var.D0.invalidate();
+                    break;
+                }
                 break;
         }
     }

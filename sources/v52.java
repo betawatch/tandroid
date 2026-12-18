@@ -1,82 +1,197 @@
 // default package
 
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class v52 {
-    public static final pn i = new pn("headerAlpha", (byte) 9);
-    public final a a;
-    public final eva b;
-    public final bw9 c;
-    public float d;
-    public float e;
-    public boolean f;
-    public boolean g = true;
-    public boolean h = true;
+public final /* synthetic */ class v52 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public v52(a aVar, eva evaVar, bw9 bw9Var) {
-        this.a = aVar;
-        this.b = evaVar;
-        this.c = bw9Var;
-        a();
+    public /* synthetic */ v52(jnb jnbVar, boolean z, int i, List list) {
+        this.a = (byte) 2;
+        this.d = jnbVar;
+        this.b = z;
+        this.c = i;
+        this.e = list;
     }
 
-    public final void a() {
-        boolean z = this.h;
-        float f = (z || !this.g) ? 0.0f : this.d;
-        float max = (z && this.g) ? Math.max(this.d, this.e) : 0.0f;
-        a aVar = this.a;
-        aVar.setAlpha(f);
-        aVar.setVisibility(f > 0.0f ? 0 : 4);
-        eva evaVar = this.b;
-        evaVar.setAlpha(max);
-        evaVar.setVisibility(max > 0.0f ? 0 : 4);
-    }
-
-    public final void b(float f) {
-        float f2 = this.d;
-        if (f2 != f) {
-            this.d = f;
-            a();
-            b32 b32Var = (b32) this.c.b;
-            if (f == 0.0f) {
-                p22 p22Var = b32Var.I1;
-                if (p22Var == null) {
-                    p22Var = b32Var.H1;
+    @Override // yvc
+    public final void a(Object obj) {
+        k5 accountInstance;
+        byte b = this.a;
+        boolean z = this.b;
+        int i = this.c;
+        final byte b2 = 0;
+        char c = 1;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                ((j62) obj3).i0.o((ArrayList) obj2, this.b, this.c, ((Long) obj).longValue());
+                break;
+            case 1:
+                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
+                Long l = (Long) obj;
+                xl8 xl8Var = ((uk8) obj3).a;
+                TLRPC.User user = xl8Var.H2.getAdapter().A0;
+                long j = user != null ? user.id : 0L;
+                HashMap hashMap = new HashMap();
+                hashMap.put("id", botInlineResult.id);
+                hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
+                hashMap.put("bot", String.valueOf(j));
+                TLRPC.User user2 = xl8Var.H2.getAdapter().A0;
+                hashMap.put("bot_name", user2 != null ? user2.username : "");
+                e eVar = xl8Var.n0.f;
+                accountInstance = xl8Var.getAccountInstance();
+                long j2 = j;
+                noa.R(this.c, xl8Var.f1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, xl8Var.s1.a, eVar, this.b);
+                xl8Var.F1.setFieldText("");
+                xl8Var.U(l.longValue() <= 0);
+                l47.d0(xl8Var.g2).w0(j2, false);
+                break;
+            case 2:
+                jnb jnbVar = (jnb) obj3;
+                List list = (List) obj2;
+                lnb lnbVar = jnbVar.q;
+                TLObject c2 = ep7.s1(jnbVar.c).c2(jnbVar.D);
+                jnbVar.G = false;
+                if (c2 == null) {
+                    jnbVar.J = 0;
+                    jnbVar.H = "";
+                    cm.r(lnbVar);
+                    cm.f3(lnbVar);
+                    break;
+                } else {
+                    jnbVar.q(i, list, z);
+                    break;
                 }
-                b32Var.p1(p22Var);
-            }
-            if ((f2 < 0.5f) != (f < 0.5f) || f == 0.0f) {
-                b32Var.F(true);
-            }
-            k22 k22Var = b32Var.d;
-            v12 v12Var = b32Var.M1;
-            v12 v12Var2 = b32Var.B2;
-            if (k22Var != null) {
-                k22Var.invalidate();
-            }
-            if (v12Var != null && v12Var2 != null) {
-                Object tag = v12Var.getTag();
-                p22 p22Var2 = b32Var.H1;
-                if (tag == null) {
-                    if (p22Var2 == null || p22Var2.Y()) {
-                        v12Var2.setAlpha(1.0f - f);
-                        v12Var2.setTranslationY(bm.M(44.0f) * f);
+            default:
+                final rrc rrcVar = (rrc) obj2;
+                final l81 l81Var = new l81(obj3, i, obj, (byte) 7);
+                if (!z) {
+                    src srcVar = rrcVar.i;
+                    if (!rrcVar.a) {
+                        TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+                        resetauthorization.hash = rrcVar.b;
+                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(srcVar.a);
+                        final char c3 = c == true ? 1 : 0;
+                        connectionsManager.sendRequest(resetauthorization, new RequestDelegate() { // from class: prc
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                switch (c3) {
+                                    case 0:
+                                        rrc rrcVar2 = rrcVar;
+                                        rrcVar2.getClass();
+                                        cm.f3(new qrc(rrcVar2, tLObject, l81Var, tL_error));
+                                        break;
+                                    case 1:
+                                        rrc rrcVar3 = rrcVar;
+                                        rrcVar3.getClass();
+                                        cm.f3(new qrc(rrcVar3, l81Var, tLObject, tL_error, (byte) 2));
+                                        break;
+                                    default:
+                                        rrc rrcVar4 = rrcVar;
+                                        rrcVar4.getClass();
+                                        cm.f3(new qrc(rrcVar4, l81Var, tLObject, tL_error, (byte) 0));
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
+                        updateconnectedbot.deleted = true;
+                        updateconnectedbot.bot = ep7.s1(srcVar.a).o1(rrcVar.c);
+                        updateconnectedbot.recipients = new TL_account.TL_inputBusinessBotRecipients();
+                        ConnectionsManager.getInstance(srcVar.a).sendRequest(updateconnectedbot, new RequestDelegate() { // from class: prc
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                switch (b2) {
+                                    case 0:
+                                        rrc rrcVar2 = rrcVar;
+                                        rrcVar2.getClass();
+                                        cm.f3(new qrc(rrcVar2, tLObject, l81Var, tL_error));
+                                        break;
+                                    case 1:
+                                        rrc rrcVar3 = rrcVar;
+                                        rrcVar3.getClass();
+                                        cm.f3(new qrc(rrcVar3, l81Var, tLObject, tL_error, (byte) 2));
+                                        break;
+                                    default:
+                                        rrc rrcVar4 = rrcVar;
+                                        rrcVar4.getClass();
+                                        cm.f3(new qrc(rrcVar4, l81Var, tLObject, tL_error, (byte) 0));
+                                        break;
+                                }
+                            }
+                        });
+                        break;
                     }
-                    v12Var.setTranslationY(bm.M(48.0f) * f);
-                } else if (p22Var2 == null) {
-                    float f3 = f == 0.0f ? 1.0f : 0.0f;
-                    if (v12Var2.getAlpha() != f3) {
-                        v12Var2.setAlpha(f3);
+                } else {
+                    src srcVar2 = rrcVar.i;
+                    if (!rrcVar.a) {
+                        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+                        changeauthorizationsettings.hash = rrcVar.b;
+                        changeauthorizationsettings.confirmed = true;
+                        final byte b3 = 2;
+                        ConnectionsManager.getInstance(srcVar2.a).sendRequest(changeauthorizationsettings, new RequestDelegate() { // from class: prc
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                                switch (b3) {
+                                    case 0:
+                                        rrc rrcVar2 = rrcVar;
+                                        rrcVar2.getClass();
+                                        cm.f3(new qrc(rrcVar2, tLObject, l81Var, tL_error));
+                                        break;
+                                    case 1:
+                                        rrc rrcVar3 = rrcVar;
+                                        rrcVar3.getClass();
+                                        cm.f3(new qrc(rrcVar3, l81Var, tLObject, tL_error, (byte) 2));
+                                        break;
+                                    default:
+                                        rrc rrcVar4 = rrcVar;
+                                        rrcVar4.getClass();
+                                        cm.f3(new qrc(rrcVar4, l81Var, tLObject, tL_error, (byte) 0));
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        TL_account.confirmBotConnection confirmbotconnection = new TL_account.confirmBotConnection();
+                        confirmbotconnection.bot_id = ep7.s1(srcVar2.a).o1(rrcVar.c);
+                        ConnectionsManager.getInstance(srcVar2.a).sendRequestTyped(confirmbotconnection, new tm7(rrcVar, l81Var, (byte) 17));
+                        break;
                     }
                 }
-            }
-            u52 u52Var = b32Var.C1;
-            if (u52Var == null || b32Var.H1 != u52Var) {
-                return;
-            }
-            u52Var.invalidate();
         }
+    }
+
+    public /* synthetic */ v52(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
+    }
+
+    public /* synthetic */ v52(boolean[] zArr, int i, boolean z, rrc rrcVar) {
+        this.a = (byte) 3;
+        this.d = zArr;
+        this.c = i;
+        this.b = z;
+        this.e = rrcVar;
     }
 }

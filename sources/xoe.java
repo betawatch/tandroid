@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xoe implements iz7 {
-    public static final xoe a = new xoe();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xoe extends c4 {
+    public static final Parcelable.Creator<xoe> CREATOR = new roe((byte) 12);
+    public final q0f a;
+    public final q0f b;
+
+    public xoe(q0f q0fVar, q0f q0fVar2) {
+        this.a = q0fVar;
+        this.b = q0fVar2;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof xoe)) {
+            return false;
         }
-        throw null;
+        xoe xoeVar = (xoe) obj;
+        return ghf.a(this.a, xoeVar.a) && ghf.a(this.b, xoeVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        q0f q0fVar = this.a;
+        hkf.c(parcel, 1, q0fVar == null ? null : q0fVar.p());
+        q0f q0fVar2 = this.b;
+        hkf.c(parcel, 2, q0fVar2 != null ? q0fVar2.p() : null);
+        hkf.s(parcel, r);
     }
 }

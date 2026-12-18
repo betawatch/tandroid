@@ -1,43 +1,200 @@
 // default package
 
-import org.telegram.ui.ProfileActivity;
+import android.view.KeyEvent;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j09 implements Runnable {
+public final class j09 implements x2d {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k09 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ KeyEvent.Callback c;
 
-    public /* synthetic */ j09(k09 k09Var, byte b) {
+    public /* synthetic */ j09(KeyEvent.Callback callback, Object obj, byte b) {
         this.a = b;
-        this.b = k09Var;
+        this.c = callback;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // x2d
+    public final void a(int i) {
         byte b = this.a;
-        k09 k09Var = this.b;
+        KeyEvent.Callback callback = this.c;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = k09Var.e0;
-                vz8 vz8Var = profileActivity.k6;
-                if (vz8Var != null) {
-                    vz8Var.dismiss();
-                    profileActivity.k6 = null;
-                    break;
+                m09 m09Var = (m09) callback;
+                ArrayList arrayList = m09Var.m1;
+                if (((j19) arrayList.get(i)).a == 0) {
+                    m09Var.G1.setTitle(on6.M0(2131751308, null));
+                    m09Var.G1.requestLayout();
+                } else if (((j19) arrayList.get(i)).a == 14) {
+                    m09Var.G1.setTitle(on6.M0(2131743327, null));
+                    m09Var.G1.requestLayout();
+                } else if (((j19) arrayList.get(i)).a == 40) {
+                    m09Var.G1.setTitle(on6.M0(2131750796, null));
+                    m09Var.G1.requestLayout();
+                } else if (((j19) arrayList.get(i)).a == 28) {
+                    m09Var.G1.setTitle(on6.M0(2131743772, null));
+                    m09Var.G1.requestLayout();
                 }
+                d();
                 break;
             default:
-                try {
-                    gg9 currentListView = k09Var.V.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
+                kub kubVar = (kub) this.b;
+                aub aubVar = (aub) callback;
+                xl8 currentPeerView = aubVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    ((bub) aubVar.F0).a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+                    aubVar.F();
+                    gub gubVar = kubVar.x0;
+                    if (gubVar != null) {
+                        if (i >= 3) {
+                            if (i > aubVar.D0.b() - 4) {
+                                kubVar.x0.h(true);
+                                break;
+                            }
+                        } else {
+                            gubVar.h(false);
+                            break;
+                        }
                     }
-                } catch (Throwable unused) {
-                    return;
                 }
                 break;
         }
+    }
+
+    @Override // x2d
+    public final void b(float f, int i, int i2) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                vy0 vy0Var = (vy0) this.b;
+                vy0Var.b = f;
+                vy0Var.c = i;
+                vy0Var.invalidate();
+                m09 m09Var = (m09) callback;
+                m09Var.z1 = i;
+                m09Var.A1 = i2 > 0 ? i + 1 : i - 1;
+                m09Var.B1 = f;
+                d();
+                break;
+            default:
+                aub aubVar = (aub) callback;
+                aubVar.M0 = i;
+                aubVar.N0 = i2 > 0 ? i + 1 : i - 1;
+                aubVar.O0 = f;
+                long j = ztc.h(aubVar.C0).n;
+                int i3 = aubVar.M0;
+                if (i3 >= 0 && (aubVar.B0 != null ? aubVar.A0 == j : !(i3 >= aubVar.E0.size() || ((Long) aubVar.E0.get(aubVar.M0)).longValue() != j))) {
+                    ((bub) aubVar.F0).d(1.0f - aubVar.O0);
+                    break;
+                } else {
+                    int i4 = aubVar.N0;
+                    if (i4 >= 0 && (aubVar.B0 != null ? aubVar.A0 == j : !(i4 >= aubVar.E0.size() || ((Long) aubVar.E0.get(aubVar.N0)).longValue() != j))) {
+                        ((bub) aubVar.F0).d(aubVar.O0);
+                        break;
+                    } else {
+                        ((bub) aubVar.F0).d(0.0f);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // x2d
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                aub aubVar = (aub) this.c;
+                ((bub) aubVar.F0).d.U();
+                Runnable runnable = aubVar.K0;
+                if (runnable != null && i == 0) {
+                    runnable.run();
+                    aubVar.K0 = null;
+                }
+                aubVar.J0 = i;
+                kub kubVar = aubVar.V0;
+                if (kubVar.r0.J0 == 1) {
+                    cm.r(kubVar.e1);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void d() {
+        float f;
+        byte b;
+        byte b2;
+        m09 m09Var = (m09) this.c;
+        i09 i09Var = m09Var.q1;
+        ArrayList arrayList = m09Var.m1;
+        int i = 0;
+        while (true) {
+            f = 0.0f;
+            if (i >= i09Var.getChildCount()) {
+                break;
+            }
+            l09 l09Var = (l09) i09Var.getChildAt(i);
+            if (!m09Var.u1 || !(l09Var.f instanceof zz8)) {
+                int i2 = l09Var.a;
+                y98 y98Var = l09Var.e;
+                if (i2 == m09Var.z1) {
+                    f = (-l09Var.getMeasuredWidth()) * m09Var.B1;
+                    y98Var.setOffset(f);
+                } else if (i2 == m09Var.A1) {
+                    f = ((-l09Var.getMeasuredWidth()) * m09Var.B1) + l09Var.getMeasuredWidth();
+                    y98Var.setOffset(f);
+                } else {
+                    y98Var.setOffset(l09Var.getMeasuredWidth());
+                }
+            }
+            if (l09Var.f instanceof zz8) {
+                l09Var.setTranslationX(-f);
+                l09Var.b.setTranslationX(f);
+                l09Var.c.setTranslationX(f);
+            }
+            i++;
+        }
+        int i3 = m09Var.z1;
+        boolean z = i3 >= 0 && i3 < arrayList.size() && ((b2 = ((j19) arrayList.get(m09Var.z1)).a) == 0 || b2 == 14 || b2 == 28);
+        int i4 = m09Var.A1;
+        boolean z2 = i4 >= 0 && i4 < arrayList.size() && ((b = ((j19) arrayList.get(m09Var.A1)).a) == 0 || b == 14 || b == 28);
+        if (z) {
+            if (z2) {
+                m09Var.o1 = 1.0f;
+                float f2 = m09Var.B1;
+                f = f2 == 0.0f ? 1.0f : f2;
+                m09Var.n1 = f;
+                m09Var.p1 = true;
+            } else {
+                f = 1.0f - m09Var.B1;
+                m09Var.n1 = f;
+                m09Var.o1 = f;
+                m09Var.p1 = true;
+            }
+        } else if (z2) {
+            f = m09Var.B1;
+            m09Var.n1 = f;
+            m09Var.o1 = f;
+            m09Var.p1 = false;
+        } else {
+            m09Var.n1 = 0.0f;
+            m09Var.o1 = 0.0f;
+            m09Var.p1 = true;
+        }
+        int i5 = (int) ((1.0f - f) * 255.0f);
+        if (i5 != m09Var.D1) {
+            m09Var.D1 = i5;
+            m09Var.r1.invalidate();
+            cm.f3(new pr8(this, (byte) 15));
+        }
+    }
+
+    private final void e(int i) {
     }
 }

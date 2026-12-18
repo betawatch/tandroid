@@ -1,30 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class xd3 {
-    public static final rg3 a;
+public class xd3 extends w21 {
+    public ew4 a;
+    public final e83 b = new e83();
+    public ByteBuffer c;
+    public boolean d;
+    public long e;
+    public ByteBuffer f;
+    public final byte h;
+    public final int n;
 
     static {
-        String str;
-        rg3 rg3Var;
-        int i = jrb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.main.delay");
-        } catch (SecurityException unused) {
-            str = null;
+        h57.a("media3.decoder");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public xd3(int i, int i2) {
+        this.h = i;
+        this.n = i2;
+    }
+
+    public final ByteBuffer b(int i) {
+        byte b = this.h;
+        if (b == 1) {
+            return ByteBuffer.allocate(i);
         }
-        if (str != null ? Boolean.parseBoolean(str) : false) {
-            mf3 mf3Var = bs3.a;
-            xk5 xk5Var = vp6.a;
-            xk5 xk5Var2 = xk5Var.e;
-            rg3Var = xk5Var;
-            if (xk5Var == null) {
-                rg3Var = wd3.w;
-            }
-        } else {
-            rg3Var = wd3.w;
+        if (b == 2) {
+            return ByteBuffer.allocateDirect(i);
         }
-        a = rg3Var;
+        ByteBuffer byteBuffer = this.c;
+        throw new wd3("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
+    }
+
+    public final void c(int i) {
+        int i2 = i + this.n;
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer == null) {
+            this.c = b(i2);
+            return;
+        }
+        int capacity = byteBuffer.capacity();
+        int position = byteBuffer.position();
+        int i3 = i2 + position;
+        if (capacity >= i3) {
+            this.c = byteBuffer;
+            return;
+        }
+        ByteBuffer b = b(i3);
+        b.order(byteBuffer.order());
+        if (position > 0) {
+            byteBuffer.flip();
+            b.put(byteBuffer);
+        }
+        this.c = b;
+    }
+
+    @Override // w21
+    public void clear() {
+        super.clear();
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.clear();
+        }
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.clear();
+        }
+        this.d = false;
+    }
+
+    public final void e() {
+        ByteBuffer byteBuffer = this.c;
+        if (byteBuffer != null) {
+            byteBuffer.flip();
+        }
+        ByteBuffer byteBuffer2 = this.f;
+        if (byteBuffer2 != null) {
+            byteBuffer2.flip();
+        }
     }
 }

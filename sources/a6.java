@@ -11,7 +11,7 @@ import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class a6 extends ChangeBounds {
     public final /* synthetic */ byte a;
@@ -26,19 +26,19 @@ public final class a6 extends ChangeBounds {
             case 0:
                 super.captureEndValues(transitionValues);
                 View view = transitionValues.view;
-                if (view instanceof yva) {
-                    transitionValues.values.put("text_size", Float.valueOf(((yva) view).getTextPaint().getTextSize()));
+                if (view instanceof t3b) {
+                    transitionValues.values.put("text_size", Float.valueOf(((t3b) view).getTextPaint().getTextSize()));
                     break;
                 }
                 break;
             default:
                 super.captureEndValues(transitionValues);
                 View view2 = transitionValues.view;
-                if (view2 instanceof r64) {
-                    int i = ((r64) view2).n;
-                    int i2 = ((r64) view2).r;
-                    int i3 = ((r64) view2).s;
-                    int i4 = ((r64) view2).w;
+                if (view2 instanceof n94) {
+                    int i = ((n94) view2).n;
+                    int i2 = ((n94) view2).r;
+                    int i3 = ((n94) view2).s;
+                    int i4 = ((n94) view2).w;
                     transitionValues.values.put("back_color_end_close", Integer.valueOf(i));
                     transitionValues.values.put("round_end_close", Integer.valueOf(i2));
                     transitionValues.values.put("decline_call_alpha_end_close", Integer.valueOf(i3));
@@ -55,19 +55,19 @@ public final class a6 extends ChangeBounds {
             case 0:
                 super.captureStartValues(transitionValues);
                 View view = transitionValues.view;
-                if (view instanceof yva) {
-                    transitionValues.values.put("text_size", Float.valueOf(((yva) view).getTextPaint().getTextSize()));
+                if (view instanceof t3b) {
+                    transitionValues.values.put("text_size", Float.valueOf(((t3b) view).getTextPaint().getTextSize()));
                     break;
                 }
                 break;
             default:
                 super.captureStartValues(transitionValues);
                 View view2 = transitionValues.view;
-                if (view2 instanceof r64) {
-                    int i = ((r64) view2).n;
-                    int i2 = ((r64) view2).r;
-                    int i3 = ((r64) view2).s;
-                    int i4 = ((r64) view2).w;
+                if (view2 instanceof n94) {
+                    int i = ((n94) view2).n;
+                    int i2 = ((n94) view2).r;
+                    int i3 = ((n94) view2).s;
+                    int i4 = ((n94) view2).w;
                     transitionValues.values.put("back_color_end_close", Integer.valueOf(i));
                     transitionValues.values.put("round_end_close", Integer.valueOf(i2));
                     transitionValues.values.put("decline_call_alpha_end_close", Integer.valueOf(i3));
@@ -84,7 +84,7 @@ public final class a6 extends ChangeBounds {
         final byte b2 = 1;
         switch (this.a) {
             case 0:
-                if (transitionValues != null && (transitionValues.view instanceof yva)) {
+                if (transitionValues != null && (transitionValues.view instanceof t3b)) {
                     AnimatorSet animatorSet = new AnimatorSet();
                     if (transitionValues2 != null) {
                         Animator createAnimator = super.createAnimator(viewGroup, transitionValues, transitionValues2);
@@ -104,7 +104,7 @@ public final class a6 extends ChangeBounds {
                 }
                 break;
             default:
-                if (transitionValues != null && transitionValues2 != null && (transitionValues.view instanceof r64)) {
+                if (transitionValues != null && transitionValues2 != null && (transitionValues.view instanceof n94)) {
                     AnimatorSet animatorSet2 = new AnimatorSet();
                     Animator createAnimator2 = super.createAnimator(viewGroup, transitionValues, transitionValues2);
                     if (createAnimator2 != null) {
@@ -121,46 +121,46 @@ public final class a6 extends ChangeBounds {
                     ValueAnimator valueAnimator = new ValueAnimator();
                     valueAnimator.setIntValues(num.intValue(), num2.intValue());
                     valueAnimator.setEvaluator(new ArgbEvaluator());
-                    valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: q64
+                    valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: m94
                         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                         public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                             byte b3 = b;
                             TransitionValues transitionValues3 = transitionValues;
                             switch (b3) {
                                 case 0:
-                                    ((r64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 1:
-                                    ((r64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 2:
-                                    ((r64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 default:
-                                    ((r64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                             }
                         }
                     });
                     animatorSet2.playTogether(valueAnimator);
                     ValueAnimator ofInt = ValueAnimator.ofInt(num3.intValue(), num4.intValue());
-                    ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: q64
+                    ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: m94
                         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                         public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                             byte b3 = b2;
                             TransitionValues transitionValues3 = transitionValues;
                             switch (b3) {
                                 case 0:
-                                    ((r64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 1:
-                                    ((r64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 2:
-                                    ((r64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 default:
-                                    ((r64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                             }
                         }
@@ -168,23 +168,23 @@ public final class a6 extends ChangeBounds {
                     animatorSet2.playTogether(ofInt);
                     ValueAnimator ofInt2 = ValueAnimator.ofInt(num5.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue(), num6.intValue());
                     final byte b3 = 2;
-                    ofInt2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: q64
+                    ofInt2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: m94
                         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                         public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                             byte b32 = b3;
                             TransitionValues transitionValues3 = transitionValues;
                             switch (b32) {
                                 case 0:
-                                    ((r64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 1:
-                                    ((r64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 2:
-                                    ((r64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 default:
-                                    ((r64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                             }
                         }
@@ -192,23 +192,23 @@ public final class a6 extends ChangeBounds {
                     animatorSet2.playTogether(ofInt2);
                     ValueAnimator ofInt3 = ValueAnimator.ofInt(num7.intValue(), num7.intValue(), (int) (num8.intValue() * 0.25f), (int) (num8.intValue() * 0.5f), (int) (num8.intValue() * 0.75f), num8.intValue());
                     final byte b4 = 3;
-                    ofInt3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: q64
+                    ofInt3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: m94
                         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                         public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                             byte b32 = b4;
                             TransitionValues transitionValues3 = transitionValues;
                             switch (b32) {
                                 case 0:
-                                    ((r64) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).n = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 1:
-                                    ((r64) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).r = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 case 2:
-                                    ((r64) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).s = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                                 default:
-                                    ((r64) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
+                                    ((n94) transitionValues3.view).w = ((Integer) valueAnimator2.getAnimatedValue()).intValue();
                                     break;
                             }
                         }

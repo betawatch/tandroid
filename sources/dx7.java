@@ -1,217 +1,252 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.InetAddress;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.StringTokenizer;
+import java.util.logging.Level;
+import javax.net.ssl.SSLException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class dx7 extends vy0 implements qv7 {
-    public final cx7 h1;
-    public final jb9 i1;
-    public cnc j1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class dx7 {
+    public final dl2 a;
+    public final OutputStream b;
+    public final BufferedInputStream c;
+    public int d;
+    public int e;
+    public String f;
+    public int g;
+    public HashMap h;
+    public final HashMap i;
+    public cx7 j;
+    public final String k;
+    public String l;
+    public final /* synthetic */ hx7 m;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public dx7(Context context, boolean z, cnc cncVar) {
-        super(context, false);
-        this.j1 = cncVar;
-        final byte b = 1;
-        LinearLayout i = ss9.i(context, 1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        jb9 jb9Var = new jb9(context);
-        this.i1 = jb9Var;
-        jb9Var.setScaleType(ImageView.ScaleType.CENTER);
-        jb9Var.f(R.raw.silent_unmute, 46, 46, null);
-        jb9Var.d();
-        int M = bm.M(72.0f);
-        int i2 = gyb.xi;
-        ShapeDrawable H = gyb.H(M, gyb.v0(null, i2, false));
-        ezb M2 = izb.M(i2);
-        jb9Var.setBackground(H);
-        izb.j(jb9Var, H, M2, null, null);
-        frameLayout.addView(jb9Var, l3f.e(72, 72, 17));
-        cx7 cx7Var = new cx7(context);
-        this.h1 = cx7Var;
-        frameLayout.addView(cx7Var, l3f.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
-        cx7Var.a(0);
-        final Object[] objArr = 0 == true ? 1 : 0;
-        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: bx7
-            public final /* synthetic */ dx7 b;
+    public dx7(hx7 hx7Var, dl2 dl2Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
+        this.m = hx7Var;
+        this.a = dl2Var;
+        this.c = new BufferedInputStream(inputStream, TLObject.FLAG_13);
+        this.b = outputStream;
+        this.k = (inetAddress.isLoopbackAddress() || inetAddress.isAnyLocalAddress()) ? "127.0.0.1" : inetAddress.getHostAddress().toString();
+        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
+            inetAddress.getHostName().getClass();
+        }
+        this.i = new HashMap();
+    }
 
-            {
-                this.b = this;
+    public static void b(String str, HashMap hashMap) {
+        String trim;
+        String str2;
+        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
+        while (stringTokenizer.hasMoreTokens()) {
+            String nextToken = stringTokenizer.nextToken();
+            int indexOf = nextToken.indexOf(61);
+            if (indexOf >= 0) {
+                trim = hx7.a(nextToken.substring(0, indexOf)).trim();
+                str2 = hx7.a(nextToken.substring(indexOf + 1));
+            } else {
+                trim = hx7.a(nextToken).trim();
+                str2 = "";
             }
+            List list = (List) hashMap.get(trim);
+            if (list == null) {
+                list = new ArrayList();
+                hashMap.put(trim, list);
+            }
+            list.add(str2);
+        }
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = objArr;
-                dx7 dx7Var = this.b;
-                switch (b2) {
-                    case 0:
-                        jb9 jb9Var2 = dx7Var.i1;
-                        if (!jb9Var2.b()) {
-                            jb9Var2.setProgress(0.0f);
-                            jb9Var2.d();
-                            break;
-                        }
-                        break;
-                    default:
-                        cnc cncVar2 = dx7Var.j1;
-                        if (cncVar2 != null) {
-                            cncVar2.a(Boolean.TRUE);
-                            dx7Var.j1 = null;
-                        }
-                        dx7Var.dismiss();
-                        break;
+    public static int d(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            int i4 = i3 + 1;
+            if (i4 >= i) {
+                return 0;
+            }
+            byte b = bArr[i3];
+            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
+                return i3 + 4;
+            }
+            if (b == 10 && bArr[i4] == 10) {
+                return i3 + 2;
+            }
+            i3 = i4;
+        }
+    }
+
+    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        String a;
+        try {
+            String readLine = bufferedReader.readLine();
+            if (readLine == null) {
+                return;
+            }
+            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
+            if (!stringTokenizer.hasMoreTokens()) {
+                throw new gx7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
+            }
+            hashMap.put("method", stringTokenizer.nextToken());
+            if (!stringTokenizer.hasMoreTokens()) {
+                throw new gx7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
+            }
+            String nextToken = stringTokenizer.nextToken();
+            int indexOf = nextToken.indexOf(63);
+            if (indexOf >= 0) {
+                b(nextToken.substring(indexOf + 1), hashMap2);
+                a = hx7.a(nextToken.substring(0, indexOf));
+            } else {
+                a = hx7.a(nextToken);
+            }
+            if (stringTokenizer.hasMoreTokens()) {
+                this.l = stringTokenizer.nextToken();
+            } else {
+                this.l = "HTTP/1.1";
+                hx7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
+            }
+            String readLine2 = bufferedReader.readLine();
+            while (readLine2 != null && !readLine2.trim().isEmpty()) {
+                int indexOf2 = readLine2.indexOf(58);
+                if (indexOf2 >= 0) {
+                    hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
                 }
+                readLine2 = bufferedReader.readLine();
             }
-        });
-        i.addView(frameLayout, l3f.o(-1, uv7.u1));
-        TextView textView = new TextView(context);
-        int i3 = gyb.d5;
-        izb.X(textView, i3, null);
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 20.0f);
-        textView.setGravity(1);
-        textView.setText(ki6.M0(2131747528, null));
-        textView.setPadding(bm.M(30.0f), 0, bm.M(30.0f), 0);
-        i.addView(textView, l3f.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        izb.X(textView2, i3, null);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity(1);
-        textView2.setText(ki6.M0(2131747529, null));
-        textView2.setPadding(bm.M(30.0f), bm.M(10.0f), bm.M(30.0f), bm.M(21.0f));
-        i.addView(textView2, l3f.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_message_s, context, ki6.M0(2131747532, null)), l3f.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_members_list2, context, ki6.M0(2131747531, null)), l3f.o(-1, -2));
-        i.addView(new b6(R.drawable.msg_customize_s, context, ki6.M0(2131747530, null)), l3f.o(-1, -2));
-        this.N = i;
-        I(gyb.b5);
-        TextView textView3 = new TextView(context);
-        textView3.setText(ki6.M0(z ? 2131747526 : 2131747527, null));
-        textView3.setGravity(17);
-        textView3.setTypeface(bm.o());
-        textView3.setTextSize(1, 14.0f);
-        izb.X(textView3, gyb.Bi, null);
-        zv9 e = yxb.e(gyb.v0(null, i2, false), 24.0f);
-        ezb M3 = izb.M(i2);
-        ezb e2 = izb.e(i2);
-        textView3.setBackground(e);
-        izb.j(textView3, e, M3, e2, null);
-        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: bx7
-            public final /* synthetic */ dx7 b;
+            hashMap.put("uri", a);
+        } catch (IOException e) {
+            throw new gx7("SERVER INTERNAL ERROR: IOException: " + e.getMessage(), e);
+        }
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b2 = b;
-                dx7 dx7Var = this.b;
-                switch (b2) {
-                    case 0:
-                        jb9 jb9Var2 = dx7Var.i1;
-                        if (!jb9Var2.b()) {
-                            jb9Var2.setProgress(0.0f);
-                            jb9Var2.d();
-                            break;
-                        }
-                        break;
-                    default:
-                        cnc cncVar2 = dx7Var.j1;
-                        if (cncVar2 != null) {
-                            cncVar2.a(Boolean.TRUE);
-                            dx7Var.j1 = null;
-                        }
-                        dx7Var.dismiss();
-                        break;
-                }
-            }
-        });
-        i.addView(textView3, l3f.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
-        for (int i4 = 0; i4 < 4; i4++) {
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0092 A[Catch: gx7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #7 {gx7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0105 A[Catch: gx7 -> 0x0141, IOException -> 0x0153, SSLException -> 0x0174, SocketTimeoutException -> 0x019b, SocketException -> 0x019d, all -> 0x019f, TryCatch #7 {gx7 -> 0x0141, blocks: (B:4:0x0015, B:6:0x001f, B:10:0x0028, B:12:0x0035, B:14:0x003e, B:16:0x0044, B:17:0x004d, B:20:0x0076, B:21:0x0080, B:51:0x0088, B:24:0x008e, B:26:0x0092, B:29:0x00b8, B:32:0x00c3, B:35:0x00e0, B:38:0x00e9, B:40:0x00f2, B:45:0x00ff, B:46:0x0104, B:48:0x0105, B:49:0x0126, B:55:0x0127, B:56:0x0132, B:60:0x0133, B:61:0x013e, B:59:0x0140), top: B:3:0x0015, outer: #8 }] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        int C;
+        HashMap hashMap = this.i;
+        hx7 hx7Var = this.m;
+        dl2 dl2Var = this.a;
+        BufferedInputStream bufferedInputStream = this.c;
+        OutputStream outputStream = this.b;
+        try {
             try {
-                uv7.f(i4).b(this, 2);
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    public static void y0() {
-        long j = oj7.e1().getLong("askNotificationsDuration", 86400000L);
-        long currentTimeMillis = System.currentTimeMillis() + j;
-        long j2 = 259200000;
-        if (j >= 259200000) {
-            j2 = 604800000;
-            if (j >= 604800000) {
-                j2 = 2592000000L;
-            }
-        }
-        oj7.e1().edit().putLong("askNotificationsAfter", currentTimeMillis).putLong("askNotificationsDuration", j2).apply();
-    }
-
-    public static boolean z0(Activity activity) {
-        if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == 0) {
-            return false;
-        }
-        long j = oj7.e1().getLong("askNotificationsAfter", -1L);
-        if (j != -2) {
-            return j < 0 || System.currentTimeMillis() >= j;
-        }
-        return false;
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == 2) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int i3 = oj7.w5;
-            if ((intValue & 256) >= 0) {
-                int i4 = 0;
-                for (int i5 = 0; i5 < 4; i5++) {
-                    i4 += cm7.a0(i5).L;
-                }
-                if (this.h1.a(i4)) {
-                    jb9 jb9Var = this.i1;
-                    if (jb9Var.b()) {
-                        return;
+                try {
+                    try {
+                        byte[] bArr = new byte[TLObject.FLAG_13];
+                        boolean z = false;
+                        this.d = 0;
+                        this.e = 0;
+                        bufferedInputStream.mark(TLObject.FLAG_13);
+                        try {
+                            int read = bufferedInputStream.read(bArr, 0, TLObject.FLAG_13);
+                            if (read == -1) {
+                                hx7.c(bufferedInputStream);
+                                hx7.c(outputStream);
+                                throw new SocketException("NanoHttpd Shutdown");
+                            }
+                            while (read > 0) {
+                                int i = this.e + read;
+                                this.e = i;
+                                int d = d(i, bArr);
+                                this.d = d;
+                                if (d > 0) {
+                                    break;
+                                }
+                                int i2 = this.e;
+                                read = bufferedInputStream.read(bArr, i2, 8192 - i2);
+                            }
+                            if (this.d < this.e) {
+                                bufferedInputStream.reset();
+                                bufferedInputStream.skip(this.d);
+                            }
+                            this.h = new HashMap();
+                            hashMap.clear();
+                            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new ByteArrayInputStream(bArr, 0, this.e)));
+                            HashMap hashMap2 = new HashMap();
+                            a(bufferedReader, hashMap2, this.h, hashMap);
+                            String str = this.k;
+                            if (str != null) {
+                                hashMap.put("remote-addr", str);
+                                hashMap.put("http-client-ip", str);
+                            }
+                            String str2 = (String) hashMap2.get("method");
+                            if (str2 != null) {
+                                try {
+                                    C = ny6.C(str2);
+                                } catch (IllegalArgumentException unused) {
+                                }
+                                this.g = C;
+                                if (C != 0) {
+                                    throw new gx7("BAD REQUEST: Syntax error. HTTP verb " + ((String) hashMap2.get("method")) + " unhandled.");
+                                }
+                                this.f = (String) hashMap2.get("uri");
+                                this.j = new cx7(hashMap);
+                                String str3 = (String) hashMap.get("connection");
+                                boolean z2 = "HTTP/1.1".equals(this.l) && (str3 == null || !str3.matches("(?i).*close.*"));
+                                fx7 d2 = hx7Var.d(this);
+                                String str4 = (String) hashMap.get("accept-encoding");
+                                this.j.f();
+                                d2.h = this.g;
+                                if (hx7.f(d2) && str4 != null && str4.contains("gzip")) {
+                                    z = true;
+                                }
+                                d2.r = z;
+                                d2.s = z2;
+                                d2.d(outputStream);
+                                if (!z2 || d2.b()) {
+                                    throw new SocketException("NanoHttpd Shutdown");
+                                }
+                                hx7.c(d2);
+                                dl2Var.a();
+                                return;
+                            }
+                            C = 0;
+                            this.g = C;
+                            if (C != 0) {
+                            }
+                        } catch (SSLException e) {
+                            throw e;
+                        } catch (IOException unused2) {
+                            hx7.c(bufferedInputStream);
+                            hx7.c(outputStream);
+                            throw new SocketException("NanoHttpd Shutdown");
+                        }
+                    } catch (gx7 e2) {
+                        hx7.b(e2.a, "text/plain", e2.getMessage()).d(outputStream);
+                        hx7.c(outputStream);
                     }
-                    jb9Var.setProgress(0.0f);
-                    jb9Var.d();
+                } catch (SSLException e3) {
+                    hx7.b(29, "text/plain", "SSL PROTOCOL FAILURE: " + e3.getMessage()).d(outputStream);
+                    hx7.c(outputStream);
+                } catch (IOException e4) {
+                    hx7.b(29, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e4.getMessage()).d(outputStream);
+                    hx7.c(outputStream);
                 }
+            } catch (SocketException e5) {
+                throw e5;
+            } catch (SocketTimeoutException e6) {
+                throw e6;
             }
+        } finally {
+            hx7.c(null);
+            dl2Var.a();
         }
-    }
-
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        cnc cncVar = this.j1;
-        if (cncVar != null) {
-            cncVar.a(Boolean.FALSE);
-            this.j1 = null;
-            y0();
-        }
-        for (int i = 0; i < 4; i++) {
-            try {
-                uv7.f(i).n(this, 2);
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        super.show();
-        System.currentTimeMillis();
     }
 }

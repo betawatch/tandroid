@@ -1,68 +1,154 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Typeface;
+import android.graphics.Canvas;
+import android.text.Layout;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.HorizontalScrollView;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qw extends HorizontalScrollView {
-    public final /* synthetic */ jp5 a;
-    public final /* synthetic */ rw b;
+public final class qw extends View implements j4c, cx {
+    public final bu5 a;
+    public final dy b;
+    public ax c;
+    public int d;
+    public int e;
+    public TL_iv.pageBlockSubtitle f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qw(rw rwVar, Activity activity, jp5 jp5Var) {
+    public qw(Activity activity, bu5 bu5Var, dy dyVar) {
         super(activity);
-        this.b = rwVar;
-        this.a = jp5Var;
+        this.a = bu5Var;
+        this.b = dyVar;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        boolean onInterceptTouchEvent = super.onInterceptTouchEvent(motionEvent);
-        this.b.e.getMeasuredWidth();
-        getMeasuredWidth();
-        Typeface typeface = bm.a;
-        return onInterceptTouchEvent;
+    @Override // cx
+    public int getBoundLeft() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
+        }
+        return wz8.h(this.a, 18.0f, axVar.m() + axVar.s);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        itb itbVar = this.b.e;
-        itbVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), itbVar.getMeasuredHeight());
+    @Override // cx
+    public int getBoundRight() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
+        }
+        return wz8.D(this.a, 18.0f, axVar.n() + axVar.s);
+    }
+
+    @Override // cx
+    public int getLastLineBoundRight() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
+        }
+        return wz8.D(this.a, 18.0f, axVar.o() + axVar.s);
+    }
+
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return wz8.a(this);
+    }
+
+    @Override // j4c
+    public final void j(ArrayList arrayList) {
+        ax axVar = this.c;
+        if (axVar != null) {
+            arrayList.add(axVar);
+        }
     }
 
     @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        jp5 jp5Var = this.a;
-        if (jp5Var.d != null) {
-            jp5Var.d = null;
-            jp5Var.f = null;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.k(this);
         }
-        this.b.a();
-        jwb jwbVar = ((o) jp5Var).Q0;
-        if (jwbVar == null || !jwbVar.w()) {
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.h(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f == null || this.c == null) {
             return;
         }
-        jwbVar.v();
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.b.e.getMeasuredWidth() <= getMeasuredWidth() - bm.M(36.0f)) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+        canvas.save();
+        canvas.translate(this.d, this.e);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
     }
 
     @Override // android.view.View
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        o.R(this.a);
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        ax axVar = this.c;
+        if (axVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, axVar)));
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        qw qwVar;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        bu5 bu5Var = this.a;
+        bu5Var.getClass();
+        this.d = cm.M(18.0f);
+        bu5Var.getClass();
+        this.e = cm.M(8.0f);
+        TL_iv.pageBlockSubtitle pageblocksubtitle = this.f;
+        if (pageblocksubtitle != null) {
+            TL_iv.RichText richText = pageblocksubtitle.text;
+            bu5 bu5Var2 = this.a;
+            int h = wz8.h(bu5Var2, 36.0f, size);
+            TL_iv.pageBlockSubtitle pageblocksubtitle2 = this.f;
+            dy dyVar = this.b;
+            qwVar = this;
+            ax n = o.n(bu5Var2, qwVar, null, richText, h, 0, pageblocksubtitle2, (dyVar == null || !dyVar.K) ? Layout.Alignment.ALIGN_NORMAL : gib.a(), 0, this.b);
+            qwVar.c = n;
+            if (n != null) {
+                bu5Var.getClass();
+                i3 = qwVar.c.d.getHeight() + cm.M(16.0f);
+                ax axVar = qwVar.c;
+                axVar.s = qwVar.d;
+                axVar.w = qwVar.e;
+            } else {
+                i3 = 0;
+            }
+        } else {
+            qwVar = this;
+            i3 = 1;
+        }
+        qwVar.setMeasuredDimension(size, i3);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
+    }
+
+    public void setBlock(TL_iv.pageBlockSubtitle pageblocksubtitle) {
+        this.f = pageblocksubtitle;
+        requestLayout();
     }
 }

@@ -1,66 +1,32 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.widget.Toast;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zj1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vk1 b;
+public final class zj1 implements ResultCallback {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ ak1 b;
 
-    public /* synthetic */ zj1(vk1 vk1Var, byte b) {
-        this.a = b;
-        this.b = vk1Var;
+    public zj1(ak1 ak1Var, int i) {
+        this.b = ak1Var;
+        this.a = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = 0;
-        vk1 vk1Var = this.b;
-        switch (b) {
-            case 0:
-                v11.u(vk1Var.getContext(), ki6.M0(2131748115, null));
-                break;
-            case 1:
-                v11.u(vk1Var.getContext(), ki6.M0(2131748081, null));
-                break;
-            case 2:
-                akc akcVar = vk1Var.X0;
-                if (akcVar != null) {
-                    boolean z = vk1Var.f0;
-                    akcVar.h3.O((vk1Var.R0 != -1) == vk1Var.a1.a());
-                    if (z && vk1Var.R0 != -1) {
-                        vk1Var.a();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                vk1Var.k1 = vk1Var.j1;
-                break;
-            case 4:
-                vk1Var.J0.setLoading(false);
-                break;
-            case 5:
-                vk1Var.Y0.setVisibility(8);
-                break;
-            case 6:
-                vk1Var.Y0.setVisibility(8);
-                break;
-            default:
-                int i = vk1Var.o0;
-                bm.r(vk1Var.s1);
-                if (vk1Var.j1 != vk1Var.k1) {
-                    TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = oj7.s1(i).h1(-vk1Var.p0);
-                    tL_channels_restrictSponsoredMessages.restricted = vk1Var.j1;
-                    ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new dk1(vk1Var, objArr == true ? 1 : 0));
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        v18.f(this.a).d(new m21(this, (List) obj, (byte) 26));
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

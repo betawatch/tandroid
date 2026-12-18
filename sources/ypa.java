@@ -1,184 +1,242 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+import java.util.Stack;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ypa extends ul8 {
-    public final /* synthetic */ tsa a;
+public final class ypa {
+    public final hn1 a;
+    public StaticLayout b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean j;
+    public ym k;
+    public int n;
+    public int o;
+    public final ArrayList h = new ArrayList();
+    public final Stack i = new Stack();
+    private final Path l = new Path();
+    public boolean m = true;
+    public final ArrayList p = new ArrayList();
+    public final ArrayList q = new ArrayList();
+    public final RectF r = new RectF();
 
-    public ypa(tsa tsaVar) {
-        this.a = tsaVar;
+    public ypa(hn1 hn1Var) {
+        this.a = hn1Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x01c5  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0116 A[SYNTHETIC] */
-    @Override // ul8, am8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        int i2;
+    public final boolean a(int i, int i2) {
+        RectF rectF;
+        ArrayList arrayList;
         int i3;
-        ooa ooaVar;
-        db7 message;
-        ImageReceiver linkImageView;
-        ImageReceiver photoImage;
-        View pinnedHeader;
-        tsa tsaVar = this.a;
-        hra hraVar = tsaVar.G1;
-        kqa kqaVar = tsaVar.U0;
-        nra[] nraVarArr = tsaVar.n0;
-        if (db7Var != null) {
-            int i4 = 0;
-            nra nraVar = nraVarArr[0];
-            int i5 = nraVar.F;
-            if (i5 == 0 || i5 == 1 || i5 == 3 || i5 == 5) {
-                wpa wpaVar = nraVar.h;
-                int childCount = wpaVar.getChildCount();
-                int i6 = -1;
-                int i7 = 0;
-                int i8 = -1;
-                int i9 = -1;
-                while (i7 < childCount) {
-                    View childAt = wpaVar.getChildAt(i7);
-                    int measuredHeight = nraVarArr[i4].h.getMeasuredHeight();
-                    View view = (View) tsaVar.getParent();
-                    if (view != null) {
-                        imageReceiver = null;
-                        if (tsaVar.getY() + tsaVar.getMeasuredHeight() > view.getMeasuredHeight()) {
-                            measuredHeight -= tsaVar.getBottom() - view.getMeasuredHeight();
-                        }
-                    } else {
-                        imageReceiver = null;
-                    }
-                    if (childAt.getTop() < measuredHeight) {
-                        int T = RecyclerView.T(childAt);
-                        if (T < i8 || i8 == i6) {
-                            i8 = T;
-                        }
-                        if (T > i9 || i9 == i6) {
-                            i9 = T;
-                        }
-                        int[] iArr = new int[2];
-                        if (childAt instanceof wsa) {
-                            wsa wsaVar = (wsa) childAt;
-                            linkImageView = wsaVar.c;
-                            db7 messageObject = wsaVar.getMessageObject();
-                            if (messageObject != null) {
-                                i3 = i4;
-                                if (messageObject.f1() == db7Var.f1()) {
-                                    wsaVar.getLocationInWindow(iArr);
-                                    iArr[i3] = Math.round(linkImageView.L0) + iArr[i3];
-                                    iArr[1] = Math.round(linkImageView.M0) + iArr[1];
-                                    if (linkImageView != null) {
-                                        bm8 bm8Var = new bm8();
-                                        bm8Var.b = iArr[i3];
-                                        bm8Var.c = iArr[1];
-                                        bm8Var.d = wpaVar;
-                                        nra nraVar2 = nraVarArr[i3];
-                                        bm8Var.m = nraVar2.y;
-                                        nraVar2.h.getLocationInWindow(iArr);
-                                        bm8Var.n = -iArr[1];
-                                        bm8Var.a = linkImageView;
-                                        bm8Var.o = true;
-                                        bm8Var.h = linkImageView.z();
-                                        bm8Var.e = bm8Var.a.p();
-                                        bm8Var.d.getLocationInWindow(iArr);
-                                        int i10 = i3;
-                                        bm8Var.j = i10;
-                                        bm8Var.q = tsaVar.w1[i10].m;
-                                        if (kqaVar != null && kqaVar.getVisibility() == 0) {
-                                            bm8Var.j = bm.M(36.0f) + bm8Var.j;
-                                        }
-                                        if (PhotoViewer.P0(db7Var) && (pinnedHeader = wpaVar.getPinnedHeader()) != null) {
-                                            int height = (kqaVar == null || kqaVar.getVisibility() != 0) ? 0 : kqaVar.getHeight() - bm.M(2.5f);
-                                            boolean z3 = childAt instanceof loa;
-                                            if (z3) {
-                                                height += bm.M(8.0f);
-                                            }
-                                            int i11 = height - bm8Var.c;
-                                            if (i11 > childAt.getHeight()) {
-                                                wpaVar.scrollBy(0, -(pinnedHeader.getHeight() + i11));
-                                                return bm8Var;
-                                            }
-                                            int height2 = bm8Var.c - wpaVar.getHeight();
-                                            if (z3) {
-                                                height2 -= bm.M(8.0f);
-                                            }
-                                            if (height2 >= 0) {
-                                                wpaVar.scrollBy(0, childAt.getHeight() + height2);
-                                            }
-                                        }
-                                        return bm8Var;
-                                    }
-                                    i2 = i3;
-                                    i7++;
-                                    i4 = i2;
-                                    i6 = -1;
-                                }
-                                linkImageView = imageReceiver;
-                                if (linkImageView != null) {
-                                }
-                            }
-                        } else {
-                            i3 = i4;
-                            if (childAt instanceof loa) {
-                                loa loaVar = (loa) childAt;
-                                if (loaVar.getMessage().f1() == db7Var.f1()) {
-                                    mf0 imageView = loaVar.getImageView();
-                                    photoImage = imageView.getImageReceiver();
-                                    imageView.getLocationInWindow(iArr);
-                                    linkImageView = photoImage;
-                                }
-                                linkImageView = imageReceiver;
-                            } else {
-                                if (childAt instanceof mz2) {
-                                    mz2 mz2Var = (mz2) childAt;
-                                    db7 db7Var2 = (db7) mz2Var.getParentObject();
-                                    if (db7Var2 != null && db7Var2.f1() == db7Var.f1()) {
-                                        photoImage = mz2Var.getPhotoImage();
-                                        mz2Var.getLocationInWindow(iArr);
-                                        linkImageView = photoImage;
-                                    }
-                                } else if ((childAt instanceof ooa) && (message = (ooaVar = (ooa) childAt).getMessage()) != null && message.f1() == db7Var.f1()) {
-                                    linkImageView = ooaVar.getLinkImageView();
-                                    ooaVar.getLocationInWindow(iArr);
-                                }
-                                linkImageView = imageReceiver;
-                            }
-                            if (linkImageView != null) {
-                            }
-                        }
-                    }
-                    i2 = i4;
-                    i7++;
-                    i4 = i2;
-                    i6 = -1;
-                }
-                int i12 = i4;
-                if (nraVarArr[i12].F != 0 || i8 < 0 || i9 < 0) {
-                    return null;
-                }
-                int L = tsaVar.K.L(i);
-                if (L <= i8) {
-                    nraVarArr[i12].x.g1(L, i12);
-                    hraVar.K();
-                    return null;
-                }
-                if (L < i9 || i9 < 0) {
-                    return null;
-                }
-                nraVarArr[i12].x.h1(L, i12, true);
-                hraVar.K();
-                return null;
+        int i4;
+        int i5;
+        int i6;
+        ArrayList arrayList2;
+        float f;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        if (!this.m) {
+            return false;
+        }
+        this.m = false;
+        this.n = i;
+        this.o = 0;
+        int M = cm.M(4.0f);
+        StaticLayout staticLayout = this.b;
+        ArrayList arrayList3 = this.p;
+        arrayList3.clear();
+        int lineCount = staticLayout == null ? 0 : staticLayout.getLineCount();
+        int M2 = cm.M(11.0f);
+        int M3 = cm.M(8.0f);
+        int i11 = 0;
+        for (int i12 = 0; i12 < lineCount; i12 = ny6.e(i11, i12, 1, arrayList3)) {
+            int ceil = (int) Math.ceil(staticLayout.getLineWidth(i12));
+            if (i12 == 0 || (i10 = i11 - ceil) <= 0 || i10 > (M2 * 1.5f) + M3) {
+                i11 = ceil;
             }
         }
-        return null;
+        for (int i13 = lineCount - 2; i13 >= 0; i13--) {
+            int intValue = ((Integer) arrayList3.get(i13)).intValue();
+            int i14 = i11 - intValue;
+            if (i14 <= 0 || i14 > (M2 * 1.5f) + M3) {
+                i11 = intValue;
+            }
+            arrayList3.set(i13, Integer.valueOf(i11));
+        }
+        int M4 = cm.M(3.0f);
+        int M5 = cm.M(6.0f);
+        int i15 = M2 - M4;
+        ArrayList arrayList4 = this.q;
+        arrayList4.clear();
+        this.l.reset();
+        float f2 = i2;
+        this.l.moveTo(f2, M);
+        int i16 = 0;
+        int i17 = 0;
+        while (true) {
+            rectF = this.r;
+            if (i16 >= lineCount) {
+                break;
+            }
+            float f3 = f2;
+            int intValue2 = ((Integer) arrayList3.get(i16)).intValue();
+            int lineBottom = staticLayout.getLineBottom(i16);
+            StaticLayout staticLayout2 = staticLayout;
+            int i18 = lineCount - 1;
+            if (i16 < i18) {
+                i5 = lineCount;
+                i6 = ((Integer) arrayList3.get(i16 + 1)).intValue();
+            } else {
+                i5 = lineCount;
+                i6 = 0;
+            }
+            int i19 = lineBottom - i17;
+            if (i16 == 0 || intValue2 > i11) {
+                i19 = cm.M(3.0f) + i19;
+            }
+            if (i16 == i18 || intValue2 > i6) {
+                i19 = cm.M(3.0f) + i19;
+            }
+            int i20 = M3;
+            float f4 = (intValue2 / 2.0f) + f3;
+            int i21 = (i16 == i18 || intValue2 >= i6 || i16 == 0 || intValue2 >= i11) ? i20 : M5;
+            if (i16 == 0 || intValue2 > i11) {
+                arrayList2 = arrayList3;
+                f = f4;
+                i7 = M5;
+                i8 = i19;
+                rectF.set((f - M4) - M2, M, f + i15, (M2 << 1) + M);
+                d();
+                this.l.arcTo(rectF, -90.0f, 90.0f);
+            } else if (intValue2 < i11) {
+                f = f4;
+                float f5 = f + i15;
+                i7 = M5;
+                i8 = i19;
+                arrayList2 = arrayList3;
+                rectF.set(f5, M, (i21 << 1) + f5, r15 + M);
+                d();
+                this.l.arcTo(rectF, -90.0f, -90.0f);
+            } else {
+                arrayList2 = arrayList3;
+                f = f4;
+                i7 = M5;
+                i8 = i19;
+            }
+            M += i8;
+            if (i16 == i18 || intValue2 >= i6) {
+                i9 = i8;
+            } else {
+                M -= cm.M(3.0f);
+                i9 = i8 - cm.M(3.0f);
+            }
+            if (i16 != 0 && intValue2 < i11) {
+                M -= cm.M(3.0f);
+                i9 -= cm.M(3.0f);
+            }
+            arrayList4.add(Integer.valueOf(i9));
+            if (i16 == i18 || intValue2 > i6) {
+                rectF.set((f - M4) - M2, M - (M2 << 1), f + i15, M);
+                d();
+                this.l.arcTo(rectF, 0.0f, 90.0f);
+            } else if (intValue2 < i6) {
+                float f6 = f + i15;
+                rectF.set(f6, M - r4, (i21 << 1) + f6, M);
+                d();
+                this.l.arcTo(rectF, 180.0f, -90.0f);
+            }
+            i16++;
+            i11 = intValue2;
+            i17 = lineBottom;
+            f2 = f3;
+            staticLayout = staticLayout2;
+            lineCount = i5;
+            M3 = i20;
+            M5 = i7;
+            arrayList3 = arrayList2;
+        }
+        ArrayList arrayList5 = arrayList3;
+        int i22 = M3;
+        int i23 = M5;
+        int i24 = lineCount - 1;
+        int i25 = i24;
+        while (i25 >= 0) {
+            if (i25 != 0) {
+                arrayList = arrayList5;
+                i3 = ((Integer) arrayList.get(i25 - 1)).intValue();
+            } else {
+                arrayList = arrayList5;
+                i3 = 0;
+            }
+            int intValue3 = ((Integer) arrayList.get(i25)).intValue();
+            int intValue4 = i25 != i24 ? ((Integer) arrayList.get(i25 + 1)).intValue() : 0;
+            float f7 = i2 - (intValue3 / 2);
+            int i26 = (i25 == i24 || intValue3 >= intValue4 || i25 == 0 || intValue3 >= i3) ? i22 : i23;
+            if (i25 == i24 || intValue3 > intValue4) {
+                arrayList5 = arrayList;
+                i4 = i24;
+                rectF.set(f7 - i15, M - (M2 << 1), M4 + f7 + M2, M);
+                d();
+                this.l.arcTo(rectF, 90.0f, 90.0f);
+            } else if (intValue3 < intValue4) {
+                float f8 = f7 - i15;
+                arrayList5 = arrayList;
+                i4 = i24;
+                rectF.set(f8 - (i26 << 1), M - r15, f8, M);
+                d();
+                this.l.arcTo(rectF, 90.0f, -90.0f);
+            } else {
+                arrayList5 = arrayList;
+                i4 = i24;
+            }
+            M -= ((Integer) arrayList4.get(i25)).intValue();
+            if (i25 == 0 || intValue3 > i3) {
+                rectF.set(f7 - i15, M, f7 + M4 + M2, (M2 << 1) + M);
+                d();
+                this.l.arcTo(rectF, 180.0f, 90.0f);
+            } else if (intValue3 < i3) {
+                float f9 = f7 - i15;
+                rectF.set(f9 - (i26 << 1), M, f9, r12 + M);
+                d();
+                this.l.arcTo(rectF, 0.0f, -90.0f);
+            }
+            i25--;
+            i24 = i4;
+        }
+        this.l.close();
+        return true;
+    }
+
+    public final void b(Canvas canvas, Paint paint, Paint paint2) {
+        canvas.drawPath(this.l, paint);
+        if (paint2 != null) {
+            canvas.drawPath(this.l, paint2);
+        }
+    }
+
+    public final void c(RectF rectF, float f) {
+        this.l.rewind();
+        this.l.addRoundRect(rectF, f, f, Path.Direction.CW);
+        this.n = (int) rectF.left;
+        this.o = (int) Math.ceil(rectF.right);
+    }
+
+    public final void d() {
+        float f = this.n;
+        RectF rectF = this.r;
+        this.n = (int) Math.min(f, rectF.left);
+        this.o = (int) Math.max(this.o, rectF.right);
     }
 }

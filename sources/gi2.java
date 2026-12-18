@@ -1,63 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gi2 implements gq6, r4a {
-    public final /* synthetic */ ii2 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gi2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Bitmap c;
 
-    public /* synthetic */ gi2(ii2 ii2Var) {
-        this.a = ii2Var;
+    public /* synthetic */ gi2(long j, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = bitmap;
     }
 
-    @Override // r4a
-    public final wo6 S0() {
-        return null;
-    }
-
-    @Override // r4a
-    public final boolean T1(int i) {
-        return true;
-    }
-
-    @Override // gq6
-    public final boolean d(hq6 hq6Var, boolean z) {
-        int intValue = ((Integer) hq6Var.getTag()).intValue();
-        ii2 ii2Var = this.a;
-        TLObject E = ii2Var.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                fpf.d(fpf.c(j), bitmap);
+                break;
+            default:
+                fpf.d("thumb_" + j, bitmap);
+                break;
         }
-        return ii2Var.E.j0((TLRPC.ChannelParticipant) E, !z, hq6Var);
-    }
-
-    @Override // r4a
-    public final void s(int i) {
-        ii2 ii2Var = this.a;
-        ji2 ji2Var = ii2Var.E;
-        if (ii2Var.h.e()) {
-            return;
-        }
-        int i2 = ii2Var.r;
-        ii2Var.f();
-        if (ii2Var.r > i2) {
-            ji2Var.D0(i2);
-        }
-        if (ii2Var.s || ii2Var.r != 0 || i == 0) {
-            return;
-        }
-        ji2Var.b.e(false, true);
-    }
-
-    @Override // r4a
-    public final wo6 u1() {
-        return null;
-    }
-
-    @Override // r4a
-    public final void l2(ArrayList arrayList) {
     }
 }

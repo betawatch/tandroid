@@ -1,27 +1,39 @@
 // default package
 
-import android.media.AudioAttributes;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class gw7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gw7 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hw7 b;
+
+    public /* synthetic */ gw7(hw7 hw7Var, byte b) {
+        this.a = b;
+        this.b = hw7Var;
     }
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
-    }
-
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
-    }
-
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hw7 hw7Var = this.b;
+        switch (b) {
+            case 0:
+                hw7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hw7Var.n = floatValue;
+                View view = hw7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - hw7Var.n);
+                view.setScaleY(1.0f - hw7Var.n);
+                hw7Var.c.setColorFilter(new PorterDuffColorFilter(lq2.f(hw7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                hw7Var.a.invalidate();
+                break;
+        }
     }
 }

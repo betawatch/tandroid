@@ -1,36 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class vx0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ax0 c;
-    public final /* synthetic */ fy0 d;
+public final /* synthetic */ class vx0 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ty0 b;
 
-    public vx0(fy0 fy0Var, int i, int i2, ax0 ax0Var) {
-        this.d = fy0Var;
-        this.a = i;
-        this.b = i2;
-        this.c = ax0Var;
+    public /* synthetic */ vx0(ty0 ty0Var, byte b) {
+        this.a = b;
+        this.b = ty0Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = hp2.f(1.0f, this.a, this.b);
-        fy0 fy0Var = this.d;
-        fy0Var.S = f;
-        fy0Var.h();
-        ey0 ey0Var = fy0Var.f;
-        ey0Var.invalidate();
-        cy0 cy0Var = fy0Var.Y;
-        cy0Var.setBackgroundColor(fy0Var.S);
-        ax0 ax0Var = this.c;
-        ax0Var.b(cy0Var, 1.0f);
-        fy0Var.a = ax0Var.a(gyb.rj);
-        ey0Var.invalidate();
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ty0 ty0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                ly0 ly0Var = ty0Var.H;
+                if (ly0Var != null) {
+                    if (!bool.booleanValue()) {
+                        ly0Var.T = System.currentTimeMillis();
+                        ly0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        ly0Var.T = System.currentTimeMillis();
+                        ly0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                cm.f3(new n40(ty0Var, (TLRPC.UserFull) obj, (byte) 22));
+                break;
+        }
     }
 }

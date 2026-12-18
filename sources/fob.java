@@ -1,50 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fob extends IllegalStateException {
-    public final byte a;
-    public final int b;
+import org.telegram.tgnet.tl.TL_stories;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fob(int i, int i2) {
-        super(r0);
-        String n;
-        if (i == 0) {
-            n = jo4.n(i2, "Player stuck buffering and not loading for ", " ms");
-        } else if (i == 1) {
-            n = jo4.n(i2, "Player stuck buffering with no progress for ", " ms");
-        } else if (i == 2) {
-            n = jo4.n(i2, "Player stuck playing with no progress for ", " ms");
-        } else if (i == 3) {
-            n = jo4.n(i2, "Player stuck playing without ending for ", " ms");
-        } else {
-            if (i != 4) {
-                vrb.a();
-                throw null;
-            }
-            n = jo4.n(i2, "Player stuck suppressed for ", " ms");
-        }
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fob implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gob b;
+    public final /* synthetic */ TL_stories.PeerStories c;
+
+    public /* synthetic */ fob(gob gobVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = gobVar;
+        this.c = peerStories;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        gob gobVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    gobVar.l(gl3.n(peerStories.peer), peerStories.stories.get(i));
+                }
+                break;
+            default:
+                gobVar.g(gl3.n(peerStories.peer), peerStories);
+                break;
         }
-        if (obj == null || fob.class != obj.getClass()) {
-            return false;
-        }
-        fob fobVar = (fob) obj;
-        return this.a == fobVar.a && this.b == fobVar.b;
-    }
-
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
     }
 }

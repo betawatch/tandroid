@@ -1,92 +1,19 @@
 // default package
 
-import java.util.ListIterator;
-
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class afe implements ListIterator {
-    public final /* synthetic */ byte a;
-    public ListIterator b;
+public final class afe implements j58 {
+    public static final afe a = new afe();
 
-    public afe(ywf ywfVar, int i) {
-        this.a = (byte) 2;
-        this.b = ywfVar.a.listIterator(i);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
     }
 
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        switch (this.a) {
-        }
-        return this.b.hasPrevious();
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final /* synthetic */ Object next() {
-        switch (this.a) {
-        }
-        return (String) this.b.next();
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        switch (this.a) {
-        }
-        return this.b.nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ Object previous() {
-        switch (this.a) {
-        }
-        return (String) this.b.previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        switch (this.a) {
-        }
-        return this.b.previousIndex();
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+        throw null;
     }
 }

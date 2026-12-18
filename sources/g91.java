@@ -1,102 +1,228 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class g91 extends v81 {
-    public final /* synthetic */ j91 n;
+public final class g91 {
+    public final boolean a;
+    public long k;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public ArrayList b = new ArrayList();
+    public final LongSparseArray c = new LongSparseArray();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final HashSet i = new HashSet();
+    public final HashSet j = new HashSet();
+    public final HashSet l = new HashSet();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g91(j91 j91Var) {
-        super(j91Var, 3);
-        this.n = j91Var;
+    public g91(boolean z) {
+        this.a = z;
     }
 
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        a91 a91Var = (a91) hh9Var.a;
-        hoa hoaVar = (hoa) a91Var.b.getChildAt(0);
-        o81 o81Var = ((c91) this.e.get(i)).d;
-        boolean z = o81Var == a91Var.getTag();
-        boolean z2 = i != this.e.size() - 1;
-        a91Var.setTag(o81Var);
-        j91 j91Var = this.n;
-        db7 db7Var = o81Var.f;
-        if (db7Var == null) {
-            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            tL_message.out = true;
-            tL_message.id = i;
-            tL_message.peer_id = new TLRPC.TL_peerUser();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_message.from_id = tL_peerUser;
-            TLRPC.Peer peer = tL_message.peer_id;
-            long e = ilc.h(j91Var.e.getCurrentAccount()).e();
-            tL_peerUser.user_id = e;
-            peer.user_id = e;
-            tL_message.date = (int) (System.currentTimeMillis() / 1000);
-            tL_message.message = "";
-            tL_message.attachPath = o81Var.a.getPath();
-            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-            tL_message.media = tL_messageMediaDocument;
-            tL_messageMediaDocument.flags |= 3;
-            tL_messageMediaDocument.document = new TLRPC.TL_document();
-            tL_message.flags |= 768;
-            tL_message.dialog_id = o81Var.b;
-            String E = xf4.E(o81Var.a);
-            TLRPC.Document document = tL_message.media.document;
-            document.id = 0L;
-            document.access_hash = 0L;
-            document.file_reference = new byte[0];
-            document.date = tL_message.date;
-            if (E.length() <= 0) {
-                E = "mp3";
+    public final void a(int i, boolean z) {
+        if (this.a) {
+            if (!z) {
+                if (i == 0) {
+                    this.m = false;
+                    return;
+                }
+                if (i == 1) {
+                    this.n = false;
+                    return;
+                }
+                if (i == 2) {
+                    this.o = false;
+                    return;
+                } else if (i == 3) {
+                    this.p = false;
+                    return;
+                } else {
+                    if (i == 4) {
+                        this.q = false;
+                        return;
+                    }
+                    return;
+                }
             }
-            document.mime_type = "audio/".concat(E);
-            TLRPC.Document document2 = tL_message.media.document;
-            document2.size = o81Var.c;
-            document2.dc_id = 0;
-            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
-            if (o81Var.e == null) {
-                vv5 vv5Var = new vv5();
-                o81Var.e = vv5Var;
-                vv5Var.b = true;
-                Utilities.e.b(new xw0(j91Var, o81Var, tL_documentAttributeAudio, (byte) 10));
+            ArrayList arrayList = this.d;
+            if (i == 0) {
+                this.m = b(i, arrayList);
+                return;
             }
-            tL_documentAttributeAudio.flags |= 3;
-            tL_message.media.document.attributes.add(tL_documentAttributeAudio);
-            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
-            tL_documentAttributeFilename.file_name = o81Var.a.getName();
-            tL_message.media.document.attributes.add(tL_documentAttributeFilename);
-            db7 db7Var2 = new db7(j91Var.e.getCurrentAccount(), tL_message, false, false);
-            o81Var.f = db7Var2;
-            db7Var2.z0 = true;
-            db7Var = db7Var2;
+            if (i == 1) {
+                this.n = b(i, arrayList);
+                return;
+            }
+            if (i == 2) {
+                this.o = b(i, this.e);
+                return;
+            }
+            if (i == 3) {
+                this.p = b(i, this.f);
+            } else if (i == 4) {
+                this.q = b(i, this.g);
+            } else if (i == 7) {
+                b(i, this.h);
+            }
         }
-        hoaVar.f(db7Var, z2);
-        boolean z3 = o81Var.e.b;
-        boolean z4 = !z3;
+    }
+
+    public final boolean b(int i, ArrayList arrayList) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (((f91) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        HashSet hashSet = this.i;
+        hashSet.clear();
+        HashSet hashSet2 = this.j;
+        Iterator it = hashSet2.iterator();
+        while (it.hasNext()) {
+            long j = ((f91) it.next()).b;
+            if (j != 0) {
+                hashSet.add(Long.valueOf(j));
+            }
+        }
+        HashSet hashSet3 = this.l;
+        hashSet3.clear();
+        Iterator it2 = hashSet.iterator();
+        while (it2.hasNext()) {
+            w81 w81Var = (w81) this.c.get(((Long) it2.next()).longValue());
+            if (w81Var != null) {
+                SparseArray sparseArray = w81Var.d;
+                int i = 0;
+                while (true) {
+                    if (i >= sparseArray.size()) {
+                        hashSet3.add(Long.valueOf(w81Var.a));
+                        break;
+                    }
+                    ArrayList arrayList = ((x81) sparseArray.valueAt(i)).b;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!hashSet2.contains((f91) obj)) {
+                            break;
+                        }
+                    }
+                    i++;
+                }
+            }
+        }
+    }
+
+    public final void d() {
+        this.k = 0L;
+        this.j.clear();
+        this.l.clear();
+    }
+
+    public final ArrayList e(int i) {
+        if (i == 0 || i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.e;
+        }
+        if (i == 3) {
+            return this.f;
+        }
+        if (i == 4) {
+            return this.g;
+        }
+        if (i == 7) {
+            return this.h;
+        }
+        return null;
+    }
+
+    public final long f(int i) {
+        if (i == 0) {
+            return this.r;
+        }
+        if (i == 1) {
+            return this.s;
+        }
+        if (i == 2) {
+            return this.t;
+        }
+        if (i == 3) {
+            return this.u;
+        }
+        if (i == 4) {
+            return this.v;
+        }
+        return -1L;
+    }
+
+    public final void g(f91 f91Var, boolean z) {
+        long j = f91Var.c;
         if (!z) {
-            hoaVar.h0 = !z3 ? 1.0f : 0.0f;
+            j = -j;
         }
-        if (hoaVar.g0 != z4) {
-            hoaVar.g0 = z4;
-            hoaVar.invalidate();
+        byte b = f91Var.d;
+        if (b == 0) {
+            this.r += j;
+            return;
         }
-        a91Var.d = z2;
-        a91Var.c.setText(bm.j0(o81Var.c, false, false));
-        a91Var.a.a(this.n.h.j.contains(o81Var), z);
+        if (b == 1) {
+            this.s += j;
+            return;
+        }
+        if (b == 2) {
+            this.t += j;
+        } else if (b == 3) {
+            this.u += j;
+        } else if (b == 4) {
+            this.v += j;
+        }
     }
 
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        a91 a91Var = new a91(this, viewGroup.getContext(), (byte) 1);
-        a91Var.e = (byte) 3;
-        f91 f91Var = new f91(this, viewGroup.getContext(), a91Var);
-        f91Var.setCheckForButtonPress(true);
-        a91Var.b.addView(f91Var);
-        return new qf9(a91Var);
+    public final boolean h() {
+        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
+            return this.a || this.b.isEmpty();
+        }
+        return false;
+    }
+
+    public final void i(f91 f91Var) {
+        HashSet hashSet = this.j;
+        if (hashSet.contains(f91Var)) {
+            hashSet.remove(f91Var);
+            g(f91Var, false);
+            this.k -= f91Var.c;
+            a(f91Var.d, false);
+        } else {
+            hashSet.add(f91Var);
+            g(f91Var, true);
+            this.k += f91Var.c;
+            a(f91Var.d, true);
+        }
+        c();
     }
 }

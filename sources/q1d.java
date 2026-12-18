@@ -1,88 +1,126 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class q1d extends View {
-    public boolean a;
-    public final /* synthetic */ s1d b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class q1d {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final /* synthetic */ byte e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q1d(s1d s1dVar, Context context) {
-        super(context);
-        this.b = s1dVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public q1d(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f = 336.0f;
-        float f2 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        s1d s1dVar = this.b;
-        o1d o1dVar = s1dVar.b;
-        int i = 0;
-        if (o1dVar != null) {
-            o1dVar.g(canvas, !s1dVar.a && this.a);
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
+    
+        if (r0 == r1) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
+    
+        r2 = !r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
+    
+        r2 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
+    
+        if (r0 == r1) goto L46;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(View view, Object obj) {
+        Object tag;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i = Build.VERSION.SDK_INT;
+        byte b = this.e;
+        byte b2 = this.c;
+        if (i >= b2) {
+            switch (b) {
+                case 0:
+                    x1d.f(view, ((Boolean) obj).booleanValue());
+                    break;
+                case 1:
+                    x1d.e(view, (CharSequence) obj);
+                    break;
+                default:
+                    x1d.d(view, ((Boolean) obj).booleanValue());
+                    break;
+            }
+            return;
         }
-        o1d o1dVar2 = s1dVar.b;
-        if (o1dVar2 != null && !s1dVar.a) {
-            o1dVar2.f(canvas);
+        int i2 = Build.VERSION.SDK_INT;
+        int i3 = this.a;
+        if (i2 >= b2) {
+            switch (b) {
+                case 0:
+                    tag = Boolean.valueOf(x1d.c(view));
+                    break;
+                case 1:
+                    tag = x1d.a(view);
+                    break;
+                default:
+                    tag = Boolean.valueOf(x1d.b(view));
+                    break;
+            }
+        } else {
+            tag = view.getTag(i3);
+            if (!this.b.isInstance(tag)) {
+                tag = null;
+            }
         }
-        o1d o1dVar3 = s1dVar.b;
-        if (o1dVar3 != null) {
-            RectF rectF = o1dVar3.g;
-            Paint paint = o1dVar3.d;
-            double radians = Math.toRadians((o1dVar3.T * 3.6d) - (o1dVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f3 = 0.8f;
-                if (i >= 3) {
+        boolean z4 = false;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) tag;
+                Boolean bool2 = (Boolean) obj;
+                boolean z5 = bool != null && bool.booleanValue();
+                if (bool2 != null && bool2.booleanValue()) {
+                    z = true;
+                    break;
+                } else {
+                    z = false;
                     break;
                 }
-                if (i == 0) {
-                    f3 = 0.66f;
-                } else if (i != 1) {
-                    f3 = 0.92f;
+                break;
+            case 1:
+                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
+                break;
+            default:
+                Boolean bool3 = (Boolean) tag;
+                Boolean bool4 = (Boolean) obj;
+                boolean z6 = bool3 != null && bool3.booleanValue();
+                if (bool4 != null && bool4.booleanValue()) {
+                    z3 = true;
+                    break;
+                } else {
+                    z3 = false;
+                    break;
                 }
-                float f4 = i == 0 ? 0.4f : i == 1 ? 0.24f : 0.1f;
-                float f5 = f;
-                float f6 = f2;
-                int rgb = Color.rgb(Math.round(Color.red(o1dVar3.g0) * f3), Math.round(Color.green(o1dVar3.g0) * f3), Math.round(Color.blue(o1dVar3.g0) * f3));
-                int f7 = hp2.f(0.45f, o1dVar3.g0, o1dVar3.h0);
-                int f8 = hp2.f(f4, o1dVar3.h0, -1);
-                float f9 = cos * abs;
-                float f10 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f9, 102.5f - f10, f9 + 168.0f, f10 + 102.5f, new int[]{rgb, rgb, f7, f8, f8}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                float f11 = i == 0 ? 0.3f : i == 1 ? 0.88f : 1.47f;
-                paint.setStrokeWidth(i == 0 ? 0.6f : i == 1 ? 1.0f : 0.43f);
-                rectF.set(f11, f11, f5 - f11, f6 - f11);
-                float f12 = 25.2f - f11;
-                canvas.drawRoundRect(rectF, f12, f12, paint);
-                i++;
-                f = f5;
-                f2 = f6;
-            }
-            float c = o1d.c(((float) Math.sin(Math.toRadians(o1dVar3.T))) * 1.7f);
-            float c2 = o1d.c((-((float) Math.sin(Math.toRadians(o1dVar3.T)))) * 1.7f);
-            int f13 = hp2.f(0.38f, o1dVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{o1d.a(c2 * 0.8f, f13), o1d.a(c2 * 0.38f, f13), o1d.a(0.0f, f13), o1d.a(0.0f, f13), o1d.a(0.38f * c, f13), o1d.a(c * 0.8f, f13)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
         }
-        canvas.restoreToCount(save);
+        if (z2) {
+            View.AccessibilityDelegate e = c2d.e(view);
+            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
+            if (r4Var == null) {
+                r4Var = new r4();
+            }
+            c2d.l(view, r4Var);
+            view.setTag(i3, obj);
+            c2d.h(this.d, view);
+        }
     }
 }

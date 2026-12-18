@@ -1,57 +1,75 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ad9 extends rg9 {
+public final class ad9 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ md9 b;
+    public final /* synthetic */ bd9 b;
 
-    public /* synthetic */ ad9(md9 md9Var, byte b) {
+    public /* synthetic */ ad9(bd9 bd9Var, byte b) {
         this.a = b;
-        this.b = md9Var;
+        this.b = bd9Var;
     }
 
-    @Override // rg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, eh9 eh9Var) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        md9 md9Var = this.b;
+        bd9 bd9Var = this.b;
         switch (b) {
-            case 0:
-                super.d(rect, view, recyclerView, eh9Var);
-                if (!md9Var.n()) {
-                    int T = RecyclerView.T(view);
-                    if (T == 0) {
-                        rect.left = bm.M(6.0f);
-                    }
-                    rect.right = bm.M(4.0f);
-                    if (T == md9Var.b0.b() - 1) {
-                        if ((!md9Var.V.isEmpty() && !oj7.s1(md9Var.K).N3()) || md9Var.n()) {
-                            rect.right = bm.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = bm.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
+            case 1:
+                AnimatorSet animatorSet = bd9Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    bd9Var.s = null;
+                    bd9Var.getClass();
+                    break;
+                }
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = bd9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    bd9Var.s = null;
                     break;
                 }
                 break;
             default:
-                int T2 = RecyclerView.T(view);
-                if (T2 == 0) {
-                    rect.left = bm.M(8.0f);
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bd9 bd9Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = bd9Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    bd9Var.h = null;
                 }
-                if (T2 == md9Var.b0.b() - 1) {
-                    rect.right = bm.M(8.0f);
-                    break;
+                v18.e().k(v18.m1, 512);
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = bd9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    bd9Var.s = null;
+                    if (bd9Var.x) {
+                        bd9Var.setLayerType(0, null);
+                    }
                 }
+                v18.e().k(v18.m1, 512);
+                break;
+            default:
+                AnimatorSet animatorSet3 = bd9Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    bd9Var.s = null;
+                    cm.f3(new bb9(this, (byte) 3));
+                }
+                v18.e().k(v18.m1, 512);
                 break;
         }
     }

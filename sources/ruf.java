@@ -2,26 +2,26 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ruf implements guf {
-    public final a96 a;
-    public final auf b;
+public final class ruf implements ytf {
+    public final ee6 a;
+    public final htf b;
 
-    public ruf(Context context, auf aufVar) {
-        this.b = aufVar;
-        c71 c71Var = c71.e;
-        tfc.b(context);
-        qfc c = tfc.a().c(c71Var);
-        if (c71.d.contains(new o64("json"))) {
-            new a96(new def(c, (byte) 6));
+    public ruf(Context context, htf htfVar) {
+        this.b = htfVar;
+        t71 t71Var = t71.e;
+        ioc.b(context);
+        goc c = ioc.a().c(t71Var);
+        if (t71.d.contains(new k94("json"))) {
+            new ee6(new kof(c, (byte) 4));
         }
-        this.a = new a96(new def(c, (byte) 7));
+        this.a = new ee6(new kof(c, (byte) 5));
     }
 
-    @Override // guf
-    public final void a(oy oyVar) {
+    @Override // ytf
+    public final void a(ty tyVar) {
         this.b.getClass();
-        ((sfc) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), pv8.b, null), new rfc((byte) 0));
+        ((hoc) this.a.get()).a(tyVar.b ? jb0.a(tyVar.l()) : new jb0(null, tyVar.l(), i29.b, null), new nhc((byte) 7));
     }
 }

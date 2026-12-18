@@ -1,44 +1,60 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aq1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.User e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y56 b;
 
-    public /* synthetic */ aq1(gw1 gw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = gw1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public /* synthetic */ aq1(y56 y56Var, byte b) {
+        this.a = b;
+        this.b = y56Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        gw1 gw1Var = this.b;
+        y56 y56Var = this.b;
         switch (b) {
             case 0:
-                gw1Var.h9(tL_attachMenuBot, tL_error, user);
+                y56Var.s();
+                break;
+            case 1:
+                y56Var.s();
+                break;
+            case 2:
+                y56Var.s();
+                break;
+            case 3:
+                r56 r56Var = y56Var.m;
+                if (r56Var != null) {
+                    cm.w1(r56Var.getContentView());
+                    break;
+                }
+                break;
+            case 4:
+                r56 r56Var2 = y56Var.m;
+                if (r56Var2 != null) {
+                    cm.w1(r56Var2.getContentView());
+                    break;
+                }
+                break;
+            case 5:
+                r56 r56Var3 = y56Var.m;
+                if (r56Var3 != null) {
+                    cm.w1(r56Var3.getContentView());
+                    break;
+                }
+                break;
+            case 6:
+                y56Var.s();
+                break;
+            case 7:
+                y56Var.s();
                 break;
             default:
-                gw1Var.f9(tL_attachMenuBot, tL_error, user);
+                y56Var.v();
                 break;
         }
-    }
-
-    public /* synthetic */ aq1(gw1 gw1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = gw1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
     }
 }

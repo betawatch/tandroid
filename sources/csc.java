@@ -1,67 +1,41 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class csc extends cm5 {
-    public static csc H;
-    public static final bm2 I = new bm2(29);
-    public final Application G;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class csc extends LinkMovementMethod {
+    public final /* synthetic */ UndoView a;
 
-    public csc(Application application) {
-        super((byte) 29);
-        this.G = application;
+    public csc(UndoView undoView) {
+        this.a = undoView;
     }
 
-    @Override // cm5, dsc
-    public final asc e(Class cls, x43 x43Var) {
-        x43Var.getClass();
-        if (this.G != null) {
-            return g(cls);
-        }
-        Application application = (Application) x43Var.b(I);
-        if (application != null) {
-            return i(cls, application);
-        }
-        if (!cm.class.isAssignableFrom(cls)) {
-            return h2f.a(cls);
-        }
-        ji6.j("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
-    }
-
-    @Override // cm5
-    public final asc g(Class cls) {
-        Application application = this.G;
-        if (application != null) {
-            return i(cls, application);
-        }
-        rfc.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
-
-    public final asc i(Class cls, Application application) {
-        if (!cm.class.isAssignableFrom(cls)) {
-            return h2f.a(cls);
-        }
+    @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        CharacterStyle[] characterStyleArr;
         try {
-            asc ascVar = (asc) cls.getConstructor(Application.class).newInstance(application);
-            ascVar.getClass();
-            return ascVar;
-        } catch (IllegalAccessException e) {
-            jy9.d("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            jy9.d("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            jy9.d("Cannot create an instance of ", cls, e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            jy9.d("Cannot create an instance of ", cls, e4);
-            return null;
+            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
+                return false;
+            }
+            if (motionEvent.getAction() != 1) {
+                return super.onTouchEvent(textView, spannable, motionEvent);
+            }
+            CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
+            if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
+                this.a.b(characterStyleArr2[0]);
+            }
+            Selection.removeSelection(spannable);
+            return true;
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return false;
         }
     }
 }

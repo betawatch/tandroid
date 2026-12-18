@@ -1,19 +1,15 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ljd extends sr5 {
-    public final /* synthetic */ TaskCompletionSource b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ljd {
+    public final int a;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
 
-    public ljd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override // sr5
-    public final void T(Status status) {
-        hbf.a(status, null, this.b);
+    public ljd(int i) {
+        this.a = i;
     }
 }

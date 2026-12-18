@@ -1,38 +1,49 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import com.google.firebase.components.ComponentRegistrar;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class iu2 implements RequestDelegate {
+public final /* synthetic */ class iu2 implements vc9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ iu2(ConferenceCall conferenceCall, long j, byte b) {
+    public /* synthetic */ iu2(Object obj, byte b) {
         this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // vc9
+    public final Object get() {
         byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                break;
+                String str = (String) obj;
+                try {
+                    Class<?> cls = Class.forName(str);
+                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
+                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
+                    }
+                    throw new s36("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
+                } catch (ClassNotFoundException unused) {
+                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
+                    return null;
+                } catch (IllegalAccessException e) {
+                    throw new s36(ny6.m("Could not instantiate ", str, "."), e);
+                } catch (InstantiationException e2) {
+                    throw new s36(ny6.m("Could not instantiate ", str, "."), e2);
+                } catch (NoSuchMethodException e3) {
+                    throw new s36(y40.i("Could not instantiate ", str), e3);
+                } catch (InvocationTargetException e4) {
+                    throw new s36(y40.i("Could not instantiate ", str), e4);
+                }
             case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                break;
+                return (ComponentRegistrar) obj;
             default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                break;
+                return new hx5((aq4) obj);
         }
     }
 }

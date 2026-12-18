@@ -1,53 +1,50 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class tz3 extends tcb {
-    public final /* synthetic */ boolean I3;
-    public final /* synthetic */ uz3 J3;
+public final class tz3 extends i84 {
+    public int X2;
+    public boolean Y2;
+    public boolean Z2;
+    public final /* synthetic */ yz3 a3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tz3(uz3 uz3Var, Context context, int i, cyb cybVar, boolean z) {
-        super(i, cybVar, context);
-        this.J3 = uz3Var;
-        this.I3 = z;
+    public tz3(yz3 yz3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, f6c f6cVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, f6cVar, false, z4);
+        this.a3 = yz3Var;
     }
 
-    @Override // tcb
-    public final qcb[] L1(qcb[] qcbVarArr) {
-        if (qcbVarArr != null && this.I3) {
-            int i = 0;
-            while (true) {
-                if (i >= qcbVarArr.length) {
-                    i = -1;
-                    break;
-                }
-                qcb qcbVar = qcbVarArr[i];
-                if (qcbVar != null && qcbVar.b) {
-                    break;
-                }
-                i++;
-            }
-            if (i >= 0) {
-                int length = qcbVarArr.length;
-                qcb[] qcbVarArr2 = new qcb[length];
-                qcbVarArr2[0] = qcbVarArr[i];
-                int i2 = 1;
-                while (i2 < length) {
-                    qcbVarArr2[i2] = qcbVarArr[i2 <= i ? i2 - 1 : i2];
-                    i2++;
-                }
-                return qcbVarArr2;
-            }
+    @Override // i84, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        yz3 yz3Var = this.a3;
+        int i = yz3Var.O;
+        if (i == 2 || i == 3) {
+            yz3Var.h(canvas, this);
         }
-        return qcbVarArr;
+        super.dispatchDraw(canvas);
     }
 
-    @Override // tcb
-    public final void O1(int i) {
-        super.O1(i);
-        this.J3.d(false);
+    @Override // i84, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        yz3 yz3Var = this.a3;
+        if (yz3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.Y2 && yz3Var.y) {
+                this.Z2 = true;
+            }
+            if (this.Z2 && (i5 = this.X2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                wz8.u(animate().translationY(0.0f), kb.w, 250L);
+                this.Z2 = false;
+            }
+            this.Y2 = yz3Var.y;
+            this.X2 = i6;
+        }
     }
 }

@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.os.IBinder;
 import android.util.Log;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class RevocationBoundService extends Service {
     @Override // android.app.Service
@@ -17,6 +17,6 @@ public final class RevocationBoundService extends Service {
         if (Log.isLoggable("RevocationService", 2)) {
             Log.v("RevocationService", "RevocationBoundService handling ".concat(String.valueOf(intent.getAction())));
         }
-        return new kjd(this);
+        return new ytd(this);
     }
 }

@@ -1,58 +1,96 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.SystemClock;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class sld extends c4 {
-    public static final Parcelable.Creator<sld> CREATOR = new qkd(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class sld {
+    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public boolean j;
+    public int l;
+    public long f = -4611686018427387904L;
+    public long g = -4611686018427387904L;
+    public long h = -4611686018427387904L;
+    public final long[] k = new long[10];
 
-    public sld(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public sld(JSONObject jSONObject) {
+        boolean z = false;
+        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
+        this.a = z2;
+        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
+        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
+            z = true;
+        }
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof sld) {
-            sld sldVar = (sld) obj;
-            if (this.a == sldVar.a && this.b == sldVar.b && this.c == sldVar.c && this.d == sldVar.d) {
+    public final synchronized boolean a(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z) {
+            long[] jArr = this.k;
+            int i = this.l;
+            if (elapsedRealtime - jArr[i] >= 1000) {
+                jArr[i] = elapsedRealtime;
+                this.l = (i + 1) % jArr.length;
                 return true;
             }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    public final boolean b(long j) {
+        return this.e < this.d && j - this.f <= 10000;
     }
 
-    public final String toString() {
-        StringBuilder n = zu2.n("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        n.append(this.d);
-        n.append(" system time ms: ");
-        n.append(this.c);
-        return n.toString();
+    public final synchronized boolean c(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!z || !b(elapsedRealtime)) {
+            return false;
+        }
+        this.e = this.d;
+        return true;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q9f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        q9f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        q9f.s(parcel, r);
+    public final synchronized boolean d(String str, boolean z, boolean z2) {
+        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z2 && b(elapsedRealtime)) {
+            this.e = this.d;
+            this.h = -4611686018427387904L;
+            this.j = true;
+        } else {
+            if (!this.b || z || elapsedRealtime - this.g < 1000) {
+                return false;
+            }
+            this.g = elapsedRealtime;
+        }
+        this.i = true;
+        return true;
+    }
+
+    public final synchronized boolean e(String str, boolean z) {
+        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (b(elapsedRealtime)) {
+            this.e = this.d;
+        } else if (elapsedRealtime - this.h > 10000) {
+            return false;
+        }
+        this.h = -4611686018427387904L;
+        this.j = true;
+        this.i = true;
+        return true;
     }
 }

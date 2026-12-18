@@ -1,27 +1,49 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class d6e {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
+public final class d6e implements i8e {
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public d6e(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return i8e.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
+        if (!(obj instanceof i8e)) {
+            return false;
         }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+        i8e i8eVar = (i8e) obj;
+        return this.a == i8eVar.zza() && c8e.a.equals(i8eVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (c8e.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + c8e.a + ')';
+    }
+
+    @Override // i8e
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // i8e
+    public final c8e zzb() {
+        return c8e.a;
     }
 }

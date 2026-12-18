@@ -1,59 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class fr8 extends yd2 {
-    public final /* synthetic */ byte je;
-    public final /* synthetic */ int ke;
-    public final /* synthetic */ int le;
+public final class fr8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ PhotoViewer c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fr8(Context context, int i, cyb cybVar, int i2, int i3, byte b) {
-        super(context, i, false, null, cybVar);
-        this.je = b;
-        this.ke = i2;
-        this.le = i3;
+    public /* synthetic */ fr8(PhotoViewer photoViewer, View view, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = view;
     }
 
-    @Override // yd2
-    public final void i1(Canvas canvas) {
-        switch (this.je) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        View view = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
             case 0:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
+                photoViewer.E3 = false;
+                photoViewer.l4.run();
+                cm.g3(new ik8(this, view, (byte) 9), 100L);
                 break;
             default:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
+                photoViewer.E3 = false;
+                view.setOutlineProvider(null);
+                ImageView imageView = photoViewer.A3;
+                if (imageView != null) {
+                    imageView.setOutlineProvider(null);
+                }
+                ks8 ks8Var = photoViewer.I2;
+                if (ks8Var != null) {
+                    ks8Var.setOutlineProvider(null);
+                }
+                SurfaceView surfaceView = photoViewer.G2;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(0);
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // yd2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.je) {
-            case 0:
-                setMeasuredDimension(this.ke, this.le);
-                break;
-            default:
-                setMeasuredDimension(this.ke, this.le);
-                break;
-        }
-    }
-
-    @Override // yd2, android.view.View
-    public final void setPressed(boolean z) {
-        byte b = this.je;
-    }
-
-    private final void m4(boolean z) {
-    }
-
-    private final void n4(boolean z) {
     }
 }

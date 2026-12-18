@@ -4,27 +4,27 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
 public final class lc extends hc {
-    public final ama n;
+    public final yta n;
     public int r;
 
     public lc(String str) {
         super(str);
-        this.n = new ama(Shader.TileMode.CLAMP);
+        this.n = new yta(Shader.TileMode.CLAMP);
         this.r = -1;
     }
 
-    @Override // u6d
-    public final void H(Canvas canvas, i6d i6dVar) {
-        d(i6dVar);
-        c("shaderGradient", this.n, i6dVar.h, i6dVar.c, b(i6dVar));
-        int alpha = Color.alpha(i6dVar.l);
+    @Override // chd
+    public final void v(Canvas canvas, qgd qgdVar) {
+        d(qgdVar);
+        c("shaderGradient", this.n, qgdVar.h, qgdVar.c, b(qgdVar));
+        int alpha = Color.alpha(qgdVar.l);
         if (alpha != this.r) {
             this.r = alpha;
             this.b.setFloatUniform("strength", alpha / 255.0f);
         }
-        a(canvas, i6dVar);
+        a(canvas, qgdVar);
     }
 }

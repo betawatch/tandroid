@@ -1,170 +1,267 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ot1 implements ld9 {
-    public final /* synthetic */ gw1 a;
+public final class ot1 extends ChatActivityEnterView {
+    public int r9;
+    public int s9;
+    public int t9;
+    public final /* synthetic */ zw1 u9;
 
-    public ot1(gw1 gw1Var) {
-        this.a = gw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ot1(zw1 zw1Var, Activity activity, l4b l4bVar, zw1 zw1Var2, boolean z, f6c f6cVar) {
+        super(activity, l4bVar, zw1Var2, z, f6cVar);
+        this.u9 = zw1Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0088, code lost:
-    
-        if (r4 == null) goto L24;
-     */
-    @Override // ld9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void m(View view, ae9 ae9Var, boolean z, boolean z2) {
-        TLRPC.Document e;
-        HashSet hashSet;
-        int i;
-        int i2;
-        db7 db7Var;
-        TLRPC.Message message;
-        gw1 gw1Var = this.a;
-        nt1 nt1Var = gw1Var.Yb;
-        SparseArray[] sparseArrayArr = gw1Var.o6;
-        if (nt1Var != null) {
-            if (gw1Var.a() == gw1Var.getUserConfig().e() && !gw1Var.getUserConfig().p()) {
-                new ut8((e) gw1Var, 24, true).show();
-                gw1Var.K5(false);
-                return;
-            }
-            boolean contains = gw1Var.Yb.getSelectedReactions().contains(ae9Var);
-            HashSet hashSet2 = new HashSet();
-            int i3 = 0;
-            boolean z3 = false;
-            boolean z4 = false;
-            int i4 = 0;
-            while (i3 < sparseArrayArr.length) {
-                boolean z5 = z3;
-                boolean z6 = z4;
-                int i5 = i4;
-                int i6 = 0;
-                while (i6 < sparseArrayArr[i3].size()) {
-                    db7 db7Var2 = (db7) sparseArrayArr[i3].valueAt(i6);
-                    if (db7Var2.B2()) {
-                        ya7 r7 = gw1Var.r7(db7Var2);
-                        if (r7 != null && !hashSet2.contains(Long.valueOf(r7.a))) {
-                            hashSet2.add(Long.valueOf(r7.a));
-                            db7Var2 = r7.c();
-                        }
-                        hashSet = hashSet2;
-                        i = i3;
-                        i2 = i6;
-                        i6 = i2 + 1;
-                        i3 = i;
-                        hashSet2 = hashSet;
-                    }
-                    if (db7Var2.w2(ae9Var) == contains) {
-                        int i7 = i3;
-                        db7Var = db7Var2;
-                        i2 = i6;
-                        i = i7;
-                        hashSet = hashSet2;
-                        gw1Var.tb(gw1Var.K6(db7Var2.f1(), false), db7Var, null, null, 0.0f, 0.0f, ae9Var, false, false, false, true);
-                        if (!contains) {
-                            i5++;
-                        }
-                    } else {
-                        hashSet = hashSet2;
-                        i = i3;
-                        i2 = i6;
-                        db7Var = db7Var2;
-                    }
-                    if (db7Var.k != null) {
-                        boolean z7 = gw1Var.D0.O;
-                        if (z7) {
-                            db7 db7Var3 = (db7) gw1Var.G6[0].get(db7Var.f1());
-                            if (db7Var3 != null && (message = db7Var3.k) != null) {
-                                message.reactions = db7Var.k.reactions;
-                            }
-                        } else if (!z7 && gw1Var.F3 != null) {
-                            z5 = true;
-                        }
-                    }
-                    if (gw1Var.D0.O && !db7Var.w2(gw1Var.F3)) {
-                        ya7 r72 = gw1Var.r7(db7Var);
-                        if (r72 != null) {
-                            ArrayList arrayList = r72.d;
-                            for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                gw1Var.getMediaDataController().Q1(((db7) arrayList.get(i8)).f1());
-                            }
-                        } else {
-                            gw1Var.getMediaDataController().Q1(db7Var.f1());
-                        }
-                        sj7 sj7Var = gw1Var.b4;
-                        if (sj7Var != null) {
-                            sj7Var.f();
-                        }
-                        z5 = true;
-                        z6 = true;
-                    }
-                    i6 = i2 + 1;
-                    i3 = i;
-                    hashSet2 = hashSet;
-                }
-                i3++;
-                z3 = z5;
-                z4 = z6;
-                i4 = i5;
-            }
-            if (z3) {
-                gw1Var.Sc(z4);
-            }
-            gw1Var.K5(true);
-            if (i4 > 0) {
-                long j = ae9Var.g;
-                int i9 = ilc.t0;
-                if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) sy6.d0(i9).r.get(ae9Var.f);
-                    if (tL_availableReaction == null) {
-                        return;
-                    } else {
-                        e = tL_availableReaction.activate_animation;
-                    }
-                } else {
-                    e = qm.e(i9, j);
-                }
-                if (e != null) {
-                    m41.b0(gw1Var).y(i4, e, null).k(true);
-                }
-            }
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void T0(boolean z) {
+        super.T0(z);
+        zw1 zw1Var = this.u9;
+        ko1 ko1Var = zw1Var.sc;
+        if (ko1Var != null) {
+            cm.f3(ko1Var);
+            zw1Var.sc = null;
         }
     }
 
-    @Override // ld9
-    public final boolean n() {
-        return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() != 1.0f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // ld9
-    public final boolean o() {
-        return false;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void h1(float f) {
+        this.u9.I5();
     }
 
-    @Override // ld9
-    public final boolean y() {
-        return false;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void j1(int i, int i2) {
+        a aVar;
+        a aVar2;
+        zw1 zw1Var = this.u9;
+        if (zw1Var.d0 != null) {
+            if (zw1Var.D0 != null) {
+                if (zw1Var.kb > 0.0f) {
+                    return;
+                }
+                aVar = ((e) zw1Var).actionBar;
+                if (aVar != null) {
+                    aVar2 = ((e) zw1Var).actionBar;
+                    if (aVar2.B()) {
+                        return;
+                    }
+                }
+            }
+            this.f4 = true;
+            this.s9 = this.I0.getMeasuredHeight();
+            this.t9 = this.I0.getScrollY();
+            zw1Var.p1.invalidate();
+            zw1Var.g0 = zw1Var.d0.getBackgroundTop();
+        }
     }
 
-    @Override // ld9
-    public final void u() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() != 1.0f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // ld9
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.u9.Yc();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() != 1.0f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void q1() {
+        if (this.u9.lb != null) {
+            return;
+        }
+        super.q1();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        zw1 zw1Var = this.u9;
+        i6g i6gVar = zw1Var.Nd;
+        boolean z = false;
+        boolean z2 = i == 0;
+        if (getMeasuredWidth() > 0 && !zw1Var.Dd) {
+            z = true;
+        }
+        i6gVar.s(1, z2, z);
+        zw1Var.Yc();
+    }
+
+    public final void u3() {
+        a aVar;
+        i83 i83Var;
+        i83 i83Var2;
+        zw1 zw1Var = this.u9;
+        aVar = ((e) zw1Var).actionBar;
+        final byte b = 0;
+        if (aVar.B() || zw1Var.f8()) {
+            ValueAnimator valueAnimator = zw1Var.T9;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator valueAnimator2 = zw1Var.S9;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            zw1Var.g0 = 0;
+            this.f4 = false;
+            return;
+        }
+        int backgroundTop = getBackgroundTop();
+        int i = zw1Var.g0;
+        final byte b2 = 1;
+        if (i != 0 && backgroundTop != i && this.r9 == zw1Var.p1.getMeasuredHeight()) {
+            int i2 = (this.L2 + zw1Var.g0) - backgroundTop;
+            setAnimatedTop(i2);
+            this.q2.invalidate();
+            ValueAnimator valueAnimator3 = zw1Var.S9;
+            if (valueAnimator3 != null) {
+                valueAnimator3.removeAllListeners();
+                zw1Var.S9.cancel();
+            }
+            View view = this.y2;
+            if (view != null && view.getVisibility() == 0) {
+                this.y2.setTranslationY(((1.0f - getTopViewEnterProgress()) * this.y2.getLayoutParams().height) + this.L2);
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(i2, 0.0f);
+            zw1Var.S9 = ofFloat;
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: nt1
+                public final /* synthetic */ ot1 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator4) {
+                    byte b3 = b;
+                    ot1 ot1Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            zw1 zw1Var2 = ot1Var.u9;
+                            float floatValue = ((Float) valueAnimator4.getAnimatedValue()).floatValue();
+                            ot1Var.setAnimatedTop((int) floatValue);
+                            View view2 = ot1Var.y2;
+                            if (view2 == null || view2.getVisibility() != 0) {
+                                zw1Var2.R7();
+                                zw1Var2.T7();
+                            } else {
+                                ot1Var.y2.setTranslationY(((1.0f - ot1Var.getTopViewEnterProgress()) * ot1Var.y2.getLayoutParams().height) + floatValue);
+                            }
+                            ot1Var.q2.invalidate();
+                            ot1Var.invalidate();
+                            break;
+                        default:
+                            ot1Var.I0.setOffsetY(((Float) valueAnimator4.getAnimatedValue()).floatValue());
+                            break;
+                    }
+                }
+            });
+            zw1Var.S9.addListener(new fa1((Object) this, (byte) 8));
+            zw1Var.S9.setDuration(I0());
+            ValueAnimator valueAnimator4 = zw1Var.S9;
+            i83 i83Var3 = fe2.V;
+            if (this.I1 > 0 && SystemClock.uptimeMillis() < this.I1 && (i83Var2 = this.J1) != null) {
+                i83Var3 = i83Var2;
+            }
+            valueAnimator4.setInterpolator(i83Var3);
+            zw1Var.S9.setStartDelay(getLineAnimationDelay());
+            if (!zw1Var.R9) {
+                zw1Var.S9.start();
+            }
+            zw1Var.R7();
+            zw1Var.T7();
+            zw1Var.g0 = 0;
+        } else if (this.r9 != zw1Var.p1.getMeasuredHeight()) {
+            zw1Var.g0 = 0;
+        }
+        if (this.f4) {
+            float scrollY = (this.t9 - this.I0.getScrollY()) + (this.s9 - this.I0.getMeasuredHeight());
+            yz1 yz1Var = this.I0;
+            yz1Var.setOffsetY(yz1Var.getOffsetY() - scrollY);
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.I0.getOffsetY(), 0.0f);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: nt1
+                public final /* synthetic */ ot1 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator42) {
+                    byte b3 = b2;
+                    ot1 ot1Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            zw1 zw1Var2 = ot1Var.u9;
+                            float floatValue = ((Float) valueAnimator42.getAnimatedValue()).floatValue();
+                            ot1Var.setAnimatedTop((int) floatValue);
+                            View view2 = ot1Var.y2;
+                            if (view2 == null || view2.getVisibility() != 0) {
+                                zw1Var2.R7();
+                                zw1Var2.T7();
+                            } else {
+                                ot1Var.y2.setTranslationY(((1.0f - ot1Var.getTopViewEnterProgress()) * ot1Var.y2.getLayoutParams().height) + floatValue);
+                            }
+                            ot1Var.q2.invalidate();
+                            ot1Var.invalidate();
+                            break;
+                        default:
+                            ot1Var.I0.setOffsetY(((Float) valueAnimator42.getAnimatedValue()).floatValue());
+                            break;
+                    }
+                }
+            });
+            ValueAnimator valueAnimator5 = zw1Var.T9;
+            if (valueAnimator5 != null) {
+                valueAnimator5.cancel();
+            }
+            zw1Var.T9 = ofFloat2;
+            ofFloat2.setDuration(I0());
+            i83 i83Var4 = fe2.V;
+            if (this.I1 > 0 && SystemClock.uptimeMillis() < this.I1 && (i83Var = this.J1) != null) {
+                i83Var4 = i83Var;
+            }
+            ofFloat2.setInterpolator(i83Var4);
+            ofFloat2.setStartDelay(getLineAnimationDelay());
+            ofFloat2.start();
+            this.f4 = false;
+        }
+        this.r9 = zw1Var.p1.getMeasuredHeight();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean w1() {
+        return this.u9.i6;
     }
 }

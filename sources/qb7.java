@@ -1,33 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class qb7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zb7 b;
+    public final /* synthetic */ long b;
 
-    public /* synthetic */ qb7(zb7 zb7Var, byte b) {
+    public /* synthetic */ qb7(byte b, long j) {
         this.a = b;
-        this.b = zb7Var;
+        this.b = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        zb7 zb7Var = this.b;
+        long j = this.b;
         switch (b) {
             case 0:
-                boolean z = zb7Var.d0.d.r;
-                cv cvVar = zb7Var.f;
-                if (!z) {
-                    cvVar.C0(cvVar.computeVerticalScrollRange() - (cvVar.computeVerticalScrollExtent() + cvVar.computeVerticalScrollOffset()), uv7.Y3, cd2.V);
-                    break;
-                } else {
-                    cvVar.C0(-cvVar.computeVerticalScrollOffset(), uv7.Y3, cd2.V);
+                JniCommon.nativeReleaseRef(j);
+                break;
+            case 1:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(zw1.ka(j));
                     break;
                 }
+                break;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(zw1.ka(j));
+                    break;
+                }
+                break;
+            case 3:
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    S3.presentFragment(new ProfileActivity(bundle, null));
+                    break;
+                }
+                break;
             default:
-                zb7Var.g(true, false);
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(zw1.ka(j));
+                    break;
+                }
                 break;
         }
     }

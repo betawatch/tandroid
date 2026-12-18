@@ -1,309 +1,179 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class d5a extends Drawable {
-    public final Paint b;
-    public boolean f;
-    public byte j;
-    public boolean m;
-    public dy6 o;
-    public float p;
-    public float q;
-    public float r;
-    public int a = uv7.d4;
-    private Path c = new Path();
-    public final RectF d = new RectF();
-    public long e = -1;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public final float[] i = new float[2];
-    public byte k = 0;
-    public boolean l = false;
-    public final gn n = new gn(1.0f, new du9(this, 14), 0, 350, f73.h);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d5a implements Runnable {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public d5a() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(1.333f));
+    public /* synthetic */ d5a(int i, f71 f71Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, jz0[] jz0VarArr) {
+        this.e = f71Var;
+        this.f = jz0VarArr;
+        this.d = i;
+        this.b = z;
+        this.h = starsSubscription;
+        this.c = z2;
+        this.n = tLObject;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        paint.setColor(i);
-        this.a = paint.getAlpha();
-        paint.setAlpha(uv7.d4);
-    }
-
-    public final void b(int i) {
-        c(i, true, false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, boolean z, boolean z2) {
-        if (this.k == i) {
-            if (i != 2) {
-                bm.r(this.o);
-                this.o = null;
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01a0  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x01a5  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        File file;
+        k4a k4aVar;
+        File file2;
+        switch (this.a) {
+            case 0:
+                r5a r5aVar = (r5a) this.e;
+                k4a k4aVar2 = (k4a) this.f;
+                boolean z = this.b;
+                File file3 = (File) this.h;
+                boolean z2 = this.c;
+                int i = this.d;
+                n5a n5aVar = (n5a) this.n;
+                r5aVar.getClass();
+                long nanoTime = System.nanoTime();
+                try {
+                    k4aVar2.g();
+                    r5aVar.o.b("preview output finalized: size=" + k4aVar2.a.length() + ", replace=" + z + ", elapsedMs=" + r5a.h(nanoTime));
+                    r5aVar.j();
+                    if (z) {
+                        r5aVar.B(file3, k4aVar2, r5aVar.S, r5aVar.T, z2, i);
+                        file = file3;
+                        k4aVar = k4aVar2;
+                    } else {
+                        file = file3;
+                        k4aVar = k4aVar2;
+                        try {
+                            try {
+                                File file4 = k4aVar.a;
+                                long j = r5aVar.W;
+                                if (j <= 0) {
+                                    j = r5aVar.N;
+                                }
+                                r5aVar.d(n5aVar, file4, j, true);
+                            } catch (Exception e) {
+                                e = e;
+                                r5aVar.i.post(new e5a(r5aVar, e, (byte) 0));
+                                if (file != null) {
+                                    ckf.c(file);
+                                }
+                                if (z) {
+                                    file2 = k4aVar.a;
+                                    ckf.c(file2);
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th) {
+                            th = th;
+                            if (file != null) {
+                                ckf.c(file);
+                            }
+                            if (z) {
+                                ckf.c(k4aVar.a);
+                            }
+                            throw th;
+                        }
+                    }
+                    r5aVar.d0 = null;
+                    if (file != null) {
+                        ckf.c(file);
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    file = file3;
+                    k4aVar = k4aVar2;
+                } catch (Throwable th2) {
+                    th = th2;
+                    file = file3;
+                    k4aVar = k4aVar2;
+                    if (file != null) {
+                    }
+                    if (z) {
+                    }
+                    throw th;
+                }
+                if (z) {
+                    file2 = k4aVar.a;
+                    ckf.c(file2);
+                    return;
+                }
                 return;
-            }
-            return;
-        }
-        if (!z2 && i == 2) {
-            if (this.o == null) {
-                dy6 dy6Var = new dy6(this, i, z);
-                this.o = dy6Var;
-                bm.g3(dy6Var, 65L);
+            case 1:
+                noa noaVar = (noa) this.e;
+                boolean z3 = this.b;
+                TLRPC.Message message = (TLRPC.Message) this.f;
+                ArrayList arrayList = (ArrayList) this.h;
+                boolean z4 = this.c;
+                ArrayList arrayList2 = (ArrayList) this.n;
+                int i2 = this.d;
+                noaVar.getMessagesController().Z(arrayList, null, null, message.dialog_id, false, z4 ? 1 : 0, false, 0L, null, 0, !z4 && z3, (!z3 || message == null) ? 0 : message.id);
+                noaVar.getMessagesController().A5(z3 ? 1 : 0, message.dialog_id, arrayList2);
+                noaVar.getMediaDataController().x0(message.dialog_id);
+                noaVar.c0(i2);
+                noaVar.h0(i2, z4);
                 return;
-            }
-            return;
-        }
-        dy6 dy6Var2 = this.o;
-        if (dy6Var2 != null) {
-            bm.r(dy6Var2);
-        }
-        gn gnVar = this.n;
-        boolean z3 = false;
-        if (gnVar.c < 1.0f && z) {
-            c(this.k, false, false);
-        }
-        if (i == 2) {
-            this.g = 180.0f;
-            this.e = -1L;
-        } else if (this.k == 2) {
-            if (i == 0) {
-                this.h = -45.0f;
-            } else {
-                this.h = 0.0f;
-            }
-        }
-        if (z) {
-            byte b = this.k;
-            this.j = b;
-            this.k = i;
-            if (b == 2 && i != 2) {
-                z3 = true;
-            }
-            this.l = z3;
-            gnVar.e(true, 0.0f);
-        } else {
-            this.k = i;
-            this.j = i;
-            this.l = false;
-            gnVar.e(true, 1.0f);
-        }
-        invalidateSelf();
-    }
-
-    public final float d(float f) {
-        return g37.z(0.5f, f, this.p, this.q);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r19v0 */
-    /* JADX WARN: Type inference failed for: r19v1 */
-    /* JADX WARN: Type inference failed for: r19v3 */
-    /* JADX WARN: Type inference failed for: r19v4 */
-    /* JADX WARN: Type inference failed for: r23v0 */
-    /* JADX WARN: Type inference failed for: r23v1 */
-    /* JADX WARN: Type inference failed for: r23v2 */
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        ?? r19;
-        float f;
-        ?? r23;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        boolean z;
-        Rect bounds = getBounds();
-        this.p = Math.min(bounds.width(), bounds.height());
-        this.q = bounds.centerX();
-        this.r = bounds.centerY();
-        int i = this.a;
-        if (i < 255) {
-            float f6 = bounds.left;
-            float f7 = bounds.top;
-            float f8 = bounds.right;
-            float f9 = bounds.bottom;
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(f6, f7, f8, f9, i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float e = this.n.e(false, this.l ? 0.0f : 1.0f);
-        byte b = this.k;
-        byte b2 = this.j;
-        float f10 = b == 0 ? b2 == 0 ? 1.0f : e : b2 == 0 ? 1.0f - e : 0.0f;
-        float f11 = b == 1 ? b2 == 1 ? 1.0f : e : b2 == 1 ? 1.0f - e : 0.0f;
-        float f12 = b == 2 ? b2 == 2 ? 1.0f : e : b2 == 2 ? 1.0f - e : 0.0f;
-        Paint paint = this.b;
-        if (f10 > 0.0f) {
-            boolean z2 = true;
-            float U1 = bm.U1(d(0.25f), d(0.444f), f10);
-            float U12 = bm.U1(e(0.5f), e(0.444f), f10);
-            float U13 = bm.U1(0.0f, this.p * 0.208f, f10);
-            r19 = z2;
-            if (U13 >= this.p * 0.075f) {
-                canvas2.drawCircle(U1, U12, U13, paint);
-                r19 = z2;
-            }
-        } else {
-            r19 = 1;
-        }
-        if (f10 > 0.0f || f11 > 0.0f) {
-            canvas2.save();
-            f = 45.0f;
-            canvas2.rotate(f10 * 45.0f, this.q, this.r);
-            float d = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.7638f) * f11) + (d(0.914f) * f10);
-            float e2 = e(0.5f);
-            r23 = 0;
-            float d2 = ((this.j == 2 ? d(0.75f) : d(0.2409f)) * f12) + (d(0.2409f) * f11) + (d(0.658f) * f10);
-            float e3 = e(0.5f);
-            if (p4f.a(d, e2, d2, e3) <= this.p * 0.075f) {
-                f2 = f12;
-                f3 = 0.0f;
-                f4 = 0.5f;
-                f5 = 0.25f;
-            } else {
-                f2 = f12;
-                f3 = 0.0f;
-                f4 = 0.5f;
-                f5 = 0.25f;
-                canvas2.drawLine(d, e2, d2, e3, paint);
-            }
-            canvas2.restore();
-        } else {
-            f = 45.0f;
-            f3 = 0.0f;
-            r23 = 0;
-            f5 = 0.25f;
-            f2 = f12;
-            f4 = 0.5f;
-        }
-        if (f11 > f3) {
-            float U14 = this.j == 2 ? bm.U1(d(0.75f), d(0.2409f), f11) : d(0.2409f);
-            canvas2.save();
-            canvas2.rotate(f10 * f, this.q, this.r);
-            float d3 = (d(0.2452f) * f11) + U14;
-            float U15 = bm.U1(e(f4), e(f5), f11);
-            float e4 = e(f4);
-            float d4 = (d(0.2452f) * f11) + U14;
-            float U16 = bm.U1(e(f4), e(0.75f), f11);
-            if (Math.max(p4f.a(d3, U15, U14, e4), p4f.a(d4, U16, U14, e4)) > this.p * 0.075f) {
-                this.c.rewind();
-                this.c.moveTo(d3, U15);
-                this.c.lineTo(U14, e4);
-                this.c.lineTo(d4, U16);
-                canvas2.drawPath(this.c, paint);
-            }
-            canvas2.restore();
-        }
-        if (f2 > f3) {
-            long j = this.e;
-            if (j < 0 && f2 > 0.8f) {
-                j = System.currentTimeMillis();
-                this.e = j;
-                this.m = this.l;
-            }
-            if (j > 0) {
-                float[] fArr = this.i;
-                nk2.a((System.currentTimeMillis() - this.e) % 5400.0f, fArr);
-                float f13 = fArr[r23];
-                float f14 = fArr[r19];
-                if (this.k != 2 && !this.l) {
-                    float max = Math.max(f3, (((float) Math.floor((f13 - 180.0f) / 360.0f)) * 360.0f) + 180.0f);
-                    f14 = Math.min(f14, this.h + max);
-                    f13 = bm.U1(f14, Math.min(f13, max + this.h), f2);
+            default:
+                f71 f71Var = (f71) this.e;
+                jz0[] jz0VarArr = (jz0[]) this.f;
+                int i3 = this.d;
+                boolean z5 = this.b;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) this.h;
+                boolean z6 = this.c;
+                TLObject tLObject = (TLObject) this.n;
+                f71Var.setLoading(false);
+                jz0 jz0Var = jz0VarArr[0];
+                if (jz0Var != null) {
+                    jz0Var.dismiss();
                 }
-                float f15 = this.h;
-                float f16 = this.g;
-                float f17 = f16 + f13;
-                float f18 = f16 + f14;
-                float f19 = f17 % 360.0f;
-                if (f19 < 0.0f) {
-                    f19 += 360.0f;
+                afb.v(i3, false).P();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    d51.b0(S).V(Collections.singletonList(tLObject), on6.M0(2131744521, null), cm.V2((!z5 || TextUtils.isEmpty(starsSubscription.title)) ? (!z6 || TextUtils.isEmpty(starsSubscription.title)) ? on6.a0(null, null, 2131744520, on6.u(starsSubscription.until_date, false)) : on6.a0(null, null, 2131744523, on6.u(starsSubscription.until_date, false), starsSubscription.title) : on6.a0(null, null, 2131744524, on6.u(starsSubscription.until_date, false), starsSubscription.title)), null).k(false);
+                    return;
                 }
-                float f20 = f18 % 360.0f;
-                if (f20 < 0.0f) {
-                    f20 += 360.0f;
-                }
-                boolean z3 = (f19 <= f20 ? f15 < f19 || f15 > f20 : f15 < f19 && f15 > f20) ? r23 : r19;
-                boolean z4 = this.l;
-                if (z4 && !this.m) {
-                    this.m = z4;
-                    this.f = z3;
-                }
-                boolean z5 = this.f;
-                if (!z5 || z3) {
-                    z = r23;
-                } else {
-                    z = r23;
-                    this.f = z;
-                    z5 = z;
-                }
-                if (z4 && z3 && !z5) {
-                    this.l = z;
-                }
-                float d5 = d(f5);
-                float e5 = e(f5);
-                float d6 = d(0.75f);
-                float e6 = e(0.75f);
-                float f21 = f13;
-                RectF rectF = this.d;
-                rectF.set(d5, e5, d6, e6);
-                canvas2.drawArc(rectF, this.g + f21, f14 - f21, false, paint);
-                invalidateSelf();
-            }
-        }
-        if (this.a < 255) {
-            canvas.restore();
-        }
-        if (e < 1.0f) {
-            invalidateSelf();
+                return;
         }
     }
 
-    public final float e(float f) {
-        return g37.z(0.5f, f, this.p, this.r);
+    public /* synthetic */ d5a(r5a r5aVar, k4a k4aVar, boolean z, File file, boolean z2, int i, n5a n5aVar) {
+        this.e = r5aVar;
+        this.f = k4aVar;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = n5aVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    public /* synthetic */ d5a(noa noaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = noaVar;
+        this.b = z;
+        this.f = message;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

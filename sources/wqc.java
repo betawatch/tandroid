@@ -1,78 +1,56 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class wqc extends View {
-    public final Paint a;
-    public final io b;
-    public boolean c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class wqc extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
-    public wqc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(TLObject.FLAG_31);
-        io ioVar = new io(false, true, true);
-        this.b = ioVar;
-        ioVar.n(0.2f, 200L, f73.h);
-        ioVar.w(bm.M(13.0f));
-        ioVar.u(-1);
-        ioVar.x(bm.o());
-        ioVar.setCallback(this);
-        ioVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (TextUtils.equals(sb, ioVar.i)) {
-            return;
+    public wqc() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = j6c.v0(null, i, false);
         }
-        ioVar.a();
-        ioVar.t(sb, false, true);
-    }
-
-    public final void a(boolean z) {
-        if (this.c || !z) {
-            this.c = false;
-            animate().cancel();
-            if (z) {
-                ft8.u(animate().translationY(bm.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), f73.h, 220L);
-                return;
-            }
-            setTranslationY(bm.M(6.0f));
-            setScaleX(0.8f);
-            setScaleY(0.8f);
-            setAlpha(0.0f);
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
         }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        io ioVar = this.b;
-        float c = ioVar.c();
-        RectF rectF = bm.P;
-        rectF.set(((getWidth() - c) / 2.0f) - bm.M(6.0f), bm.M(2.0f), ((getWidth() + c) / 2.0f) + bm.M(6.0f), bm.M(23.0f));
-        canvas.drawRoundRect(rectF, bm.M(5.0f), bm.M(5.0f), this.a);
-        ioVar.setBounds((int) rectF.left, ((int) rectF.top) - bm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        ioVar.draw(canvas);
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(25.0f), TLObject.FLAG_30));
+    public wqc(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || super.verifyDrawable(drawable);
+    public wqc(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

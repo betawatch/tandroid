@@ -1,49 +1,49 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gm9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ jm9 b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ cnc[] d;
+public final class gm9 extends Drawable {
+    public int a = v18.d4;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ wvc c;
+    public final /* synthetic */ RectF d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ float f;
 
-    public /* synthetic */ gm9(jm9 jm9Var, TL_stars.TL_starGiftUnique tL_starGiftUnique, cnc[] cncVarArr) {
-        this.b = jm9Var;
-        this.c = tL_starGiftUnique;
-        this.d = cncVarArr;
+    public gm9(View view, wvc wvcVar, RectF rectF, float f, float f2) {
+        this.b = view;
+        this.c = wvcVar;
+        this.d = rectF;
+        this.e = f;
+        this.f = f2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cnc[] cncVarArr = this.d;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        jm9 jm9Var = this.b;
-        switch (b) {
-            case 0:
-                op1 op1Var = jm9Var.a2;
-                if (op1Var != null) {
-                    cncVarArr[0] = (cnc) op1Var.a(tL_starGiftUnique);
-                }
-                jm9Var.dismiss();
-                break;
-            default:
-                jm9Var.P1.c.s(tL_starGiftUnique);
-                cnc cncVar = cncVarArr[0];
-                if (cncVar != null) {
-                    cncVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        this.c.k(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
+        canvas.restore();
     }
 
-    public /* synthetic */ gm9(jm9 jm9Var, cnc[] cncVarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = jm9Var;
-        this.d = cncVarArr;
-        this.c = tL_starGiftUnique;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,54 +1,82 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.os.Build;
+import android.os.Looper;
+import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class slc {
-    public static final slc[] f = new slc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final rlc e = new rlc(this);
+    public static final hp9 n;
+    public final Context a;
+    public String b;
+    public qlc c;
+    public final hp9 d;
+    public final boolean e;
+    public final short f;
+    public bk6 g;
+    public final pvf h;
+    public final ui3 i;
+    public final pf3 j;
+    public final ah3 k;
+    public Looper l;
+    public final zk0 m;
 
-    public slc(int i) {
-        this.a = i;
+    static {
+        Integer valueOf = Integer.valueOf(v18.J2);
+        Integer valueOf2 = Integer.valueOf(v18.s4);
+        xu4 xu4Var = uz5.b;
+        Object[] objArr = {0, 90, valueOf, valueOf2};
+        ygf.a(4, objArr);
+        n = uz5.o(4, objArr);
     }
 
-    public final void a(gg9 gg9Var) {
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < gg9Var.getChildCount(); i++) {
-            View childAt = gg9Var.getChildAt(i);
-            long dialogId = childAt instanceof ki3 ? ((ki3) childAt).getDialogId() : childAt instanceof elc ? ((elc) childAt).getDialogId() : 0L;
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i2 = this.a;
-            if (dialogId > 0) {
-                TLRPC.User X1 = oj7.s1(i2).X1(Long.valueOf(dialogId));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            } else {
-                TLRPC.Chat M0 = oj7.s1(i2).M0(Long.valueOf(-dialogId));
-                if (bf2.T(M0) && !bf2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
-            }
+    /* JADX WARN: Type inference failed for: r1v2, types: [int, short] */
+    public slc(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        this.a = applicationContext;
+        this.f = ulc.u;
+        xu4 xu4Var = uz5.b;
+        hp9 hp9Var = hp9.e;
+        this.h = new pvf((byte) 17);
+        this.i = new DefaultVideoFrameProcessor$Factory$Builder().build();
+        this.j = new pf3(new n51(applicationContext));
+        this.k = new ah3((byte) 0);
+        Looper B = ovc.B();
+        this.l = B;
+        this.g = new bk6(B);
+        if (Build.VERSION.SDK_INT >= 35) {
+            this.e = true;
+            this.m = new zk0(context, false);
         }
-        if (arrayList.isEmpty()) {
-            return;
+        this.d = n;
+    }
+
+    public final ulc a() {
+        jr a;
+        qlc qlcVar = this.c;
+        if (qlcVar == null) {
+            a = new jr();
+            a.a = -1;
+        } else {
+            a = qlcVar.a();
         }
-        this.d.addAll(arrayList);
-        rlc rlcVar = this.e;
-        bm.r(rlcVar);
-        bm.g3(rlcVar, 300L);
+        String str = this.b;
+        if (str != null) {
+            a.t(str);
+        }
+        qlc e = a.e();
+        this.c = e;
+        String str2 = e.b;
+        ah3 ah3Var = this.k;
+        if (str2 != null) {
+            nif.s(((l06) ah3Var.a).a(ns7.h(str2)).contains(str2), "Unsupported sample MIME type %s", str2);
+        }
+        String str3 = this.c.c;
+        if (str3 != null) {
+            nif.s(((l06) ah3Var.a).a(ns7.h(str3)).contains(str3), "Unsupported sample MIME type %s", str3);
+        }
+        return new ulc(this.a, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, ah3Var, this.l, this.m);
     }
 }

@@ -1,30 +1,33 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j26 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k5 b;
-    public final /* synthetic */ int c;
+public final class j26 extends xf0 {
+    public final /* synthetic */ Paint K;
+    public final /* synthetic */ s L;
 
-    public /* synthetic */ j26(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j26(s sVar, Context context, Paint paint) {
+        super(context);
+        this.L = sVar;
+        this.K = paint;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
+    @Override // xf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        s sVar = this.L;
+        if (sVar.r0) {
+            float min = sVar.V1 != null ? 0.0f : Math.min(getWidth(), getHeight()) * 0.5f;
+            RectF rectF = cm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, min, min, this.K);
         }
     }
 }

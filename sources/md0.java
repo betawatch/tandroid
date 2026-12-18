@@ -1,310 +1,436 @@
 // default package
 
-import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.drawable.BitmapDrawable;
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.Components.RadialProgress2;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class md0 extends FrameLayout implements qv7 {
-    public static final /* synthetic */ int G = 0;
-    public jd0 E;
-    public boolean F;
-    public final OvershootInterpolator a;
-    public final kd b;
-    public final ed0 c;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final fd0 e;
-    public final cyb f;
-    public final k55 h;
-    public AnimatorSet n;
-    public boolean r;
-    public nd0[] s;
-    public final View w;
-    public boolean x;
-    public String y;
+public abstract class md0 extends View implements a99 {
+    public final GradientDrawable[] H;
+    public final boolean[] I;
+    public final float[] J;
+    public float K;
+    public float[] L;
+    public long M;
+    public float N;
+    public int O;
+    public float P;
+    public int Q;
+    public float R;
+    public int S;
+    public f99 T;
+    public final TextPaint U;
+    public float V;
+    public int W;
+    public final RectF a;
+    public String a0;
+    public byte b;
+    public final Rect c;
+    public final Rect d;
+    public final RectF e;
+    public final GradientDrawable f;
+    public final GradientDrawable h;
+    public final float[] n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    Path x;
+    public final RectF y;
 
-    public md0(Context context, cyb cybVar, fd0 fd0Var) {
+    public md0(Context context) {
         super(context);
-        this.a = new OvershootInterpolator(1.02f);
-        k55 k55Var = new k55();
-        this.h = k55Var;
-        tm0 tm0Var = new tm0(k55Var, k55Var, k55Var);
-        this.e = fd0Var;
-        this.f = cybVar;
-        tm0Var.h = new ktc(this);
-        tm0Var.i = this;
-        View view = new View(context);
-        this.w = view;
-        view.setOnClickListener(new k1(this, (byte) 16));
-        addView(view, l3f.c(-1.0f, -1));
-        kd kdVar = new kd((byte) 2, context, (Object) this);
-        this.b = kdVar;
-        addView(kdVar, l3f.c(-1.0f, -1));
-        ed0 ed0Var = new ed0(context, cybVar);
-        this.c = ed0Var;
-        float M = bm.M(12.0f);
-        sj sjVar = lsc.a;
-        ed0Var.setOutlineProvider(new jsc(0, M));
-        ed0Var.setElevation(bm.M(4.0f));
-        ed0Var.setClipToOutline(true);
-        kdVar.addView(ed0Var, l3f.e(0, 0, 1));
-        if (Build.VERSION.SDK_INT >= 28) {
-            ed0Var.setOutlineSpotShadowColor(TLObject.FLAG_31);
-            ed0Var.setOutlineAmbientShadowColor(TLObject.FLAG_31);
+        this.a = new RectF();
+        this.b = (byte) 1;
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new RectF();
+        this.n = new float[]{0.0f, 1.0f};
+        this.x = new Path();
+        this.y = new RectF();
+        this.H = new GradientDrawable[2];
+        this.I = new boolean[2];
+        this.J = new float[2];
+        this.K = 0.0f;
+        this.L = null;
+        this.O = -1;
+        this.S = 1;
+        this.W = -1;
+        Paint paint = new Paint(1);
+        this.s = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.w = paint2;
+        paint2.setColor(-1);
+        GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{1107296256, 0});
+        this.f = gradientDrawable;
+        gradientDrawable.setShape(0);
+        GradientDrawable gradientDrawable2 = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{1107296256, 0});
+        this.h = gradientDrawable2;
+        gradientDrawable2.setShape(0);
+        int i = 0;
+        while (i < 2) {
+            this.H[i] = new GradientDrawable(i == 0 ? GradientDrawable.Orientation.LEFT_RIGHT : GradientDrawable.Orientation.RIGHT_LEFT, new int[]{838860800, 0});
+            this.H[i].setShape(0);
+            i++;
         }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 0, cybVar, context);
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        rm0 c = tm0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
-        c.q(u4e.k(cybVar));
-        c.r(bm.M(8.0f));
-        c.T.e = true;
-        c.s(bm.M(12.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        kdVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, l3f.h(-2.0f, -2.0f, 8388611));
-    }
-
-    public final void a(hd0 hd0Var) {
-        this.s = hd0Var.i;
-        byte b = 0;
-        boolean z = hd0Var.c != null;
-        ed0 ed0Var = this.c;
-        ed0Var.c = z;
-        ed0Var.invalidate();
-        this.y = hd0Var.f;
-        jd0 jd0Var = this.E;
-        if (jd0Var != null) {
-            if (jd0Var.g) {
-                jd0Var.g = false;
-                jd0Var.b.n(jd0Var.a, jd0Var.e);
-            }
-            this.E = null;
-        }
-        jd0 jd0Var2 = hd0Var.j;
-        if (jd0Var2 != null) {
-            this.E = jd0Var2;
-            ld0 ld0Var = new ld0(this, hd0Var, b);
-            if (!jd0Var2.g) {
-                jd0Var2.g = true;
-                jd0Var2.f = ld0Var;
-                jd0Var2.b.a(jd0Var2.a, jd0Var2.e);
-                jd0Var2.a();
-            }
-        }
-        int i = ilc.t0;
-        vt5 vt5Var = hd0Var.c;
-        String str = hd0Var.e;
-        vt5 vt5Var2 = hd0Var.a;
-        vt5 vt5Var3 = hd0Var.b;
-        String str2 = hd0Var.d;
-        BitmapDrawable bitmapDrawable = hd0Var.g;
-        Object obj = hd0Var.h;
-        mf0 mf0Var = ed0Var.a;
-        mf0Var.getImageReceiver().d = i;
-        mf0Var.getImageReceiver().Y(vt5Var, str, vt5Var2, null, vt5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
-        mf0Var.f();
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-        int i2 = 0;
-        while (true) {
-            nd0[] nd0VarArr = this.s;
-            if (i2 >= nd0VarArr.length) {
-                b(true);
-                return;
-            }
-            nd0 nd0Var = nd0VarArr[i2];
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-            c8 c = t7.c(i2 == 0, i2 == this.s.length - 1, actionBarPopupWindow$ActionBarPopupWindowLayout2, nd0Var.c, ki6.M0(nd0Var.b, nd0Var.a), false, this.f);
-            c.setTag(Integer.valueOf(i2));
-            c.setOnClickListener(new t(this, nd0Var, (byte) 23));
-            i2++;
-            actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
-        }
-    }
-
-    public final void b(final boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
+        Paint paint3 = new Paint(1);
+        this.r = paint3;
+        paint3.setColor(-16777216);
+        paint3.setAlpha(66);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.setInterpolator(z ? this.a : f73.h);
-        final byte b = 0;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: kd0
-            public final /* synthetic */ md0 b;
+        ofFloat.setDuration(250L);
+        ofFloat.setInterpolator(i83.j);
+        ofFloat.addUpdateListener(new f0(this, (byte) 12));
+        ofFloat.addListener(new g0(this, (byte) 18));
+        TextPaint textPaint = new TextPaint(1);
+        this.U = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTypeface(Typeface.SANS_SERIF);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(cm.O(15.0f));
+    }
 
-            {
-                this.b = this;
+    private String getCurrentTitle() {
+        if (this.W != this.T.getCurrentItem()) {
+            this.a0 = ((String) this.T.getAdapter().d(this.T.getCurrentItem())).toString();
+            this.W = this.T.getCurrentItem();
+        }
+        return this.a0;
+    }
+
+    @Override // a99
+    public final void a() {
+        Arrays.fill(this.I, false);
+        postInvalidateOnAnimation();
+    }
+
+    @Override // a99
+    public final void b(boolean z) {
+        this.I[!z ? 1 : 0] = true;
+        postInvalidateOnAnimation();
+    }
+
+    @Override // a99
+    public final void d() {
+        invalidate();
+    }
+
+    public f99 getProfileGalleryView() {
+        return this.T;
+    }
+
+    @Override // android.view.View
+    public void onDraw(Canvas canvas) {
+        float[] fArr;
+        float f;
+        float[] fArr2;
+        Paint paint;
+        boolean z;
+        float f2;
+        float f3;
+        int i;
+        boolean z2;
+        float[] fArr3;
+        Paint paint2;
+        Paint paint3;
+        int i2;
+        float f4;
+        float f5;
+        int i3 = 0;
+        while (true) {
+            fArr = this.J;
+            f = 0.0f;
+            if (i3 >= 2) {
+                break;
             }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b2 = b;
-                boolean z2 = z;
-                md0 md0Var = this.b;
-                switch (b2) {
-                    case 0:
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = md0Var.d;
-                        kd kdVar = md0Var.b;
-                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue = 1.0f - floatValue;
+            float f6 = fArr[i3];
+            if (f6 > 0.0f) {
+                GradientDrawable[] gradientDrawableArr = this.H;
+                gradientDrawableArr[i3].setAlpha((int) (f6 * 255.0f));
+                gradientDrawableArr[i3].draw(canvas);
+            }
+            i3++;
+        }
+        this.f.draw(canvas);
+        Rect rect = this.c;
+        Paint paint4 = this.r;
+        canvas.drawRect(rect, paint4);
+        int realCount = this.T.getRealCount();
+        this.Q = this.T.getRealPosition();
+        float[] fArr4 = this.L;
+        if (fArr4 == null || fArr4.length != realCount) {
+            float[] fArr5 = new float[realCount];
+            this.L = fArr5;
+            Arrays.fill(fArr5, 0.0f);
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.M;
+        if (j < 0 || j > 20) {
+            j = 17;
+        }
+        this.M = elapsedRealtime;
+        float f7 = 1.0f;
+        if (realCount <= 1 || realCount > 20) {
+            fArr2 = fArr;
+            paint = paint4;
+            z = true;
+            f2 = 180.0f;
+            f3 = 8.0f;
+            i = 20;
+            z2 = false;
+        } else {
+            byte b = this.b;
+            if (b == 0) {
+                this.K = 0.0f;
+                this.b = (byte) 3;
+                b = 3;
+            } else if (b == 1) {
+                this.K = 0.0f;
+                this.b = (byte) 2;
+                b = 2;
+            }
+            f2 = 180.0f;
+            Paint paint5 = this.w;
+            f3 = 8.0f;
+            Paint paint6 = this.s;
+            if (b == 2) {
+                paint6.setAlpha((int) (this.K * 85.0f));
+                paint5.setAlpha((int) (this.K * 255.0f));
+            }
+            z = true;
+            int E = wz8.E((realCount - 1) << 1, getMeasuredWidth() - cm.M(10.0f), realCount);
+            int M = cm.M(8.0f);
+            int i4 = 0;
+            z2 = false;
+            while (i4 < realCount) {
+                int M2 = (E * i4) + cm.M((i4 << 1) + 5);
+                int i5 = this.O;
+                float f8 = f;
+                RectF rectF = this.e;
+                if (i4 != i5 || Math.abs(this.N - f7) <= 1.0E-4f) {
+                    fArr3 = fArr;
+                    paint2 = paint4;
+                    paint3 = paint5;
+                    float f9 = f7;
+                    i2 = 85;
+                    if (i4 == this.Q) {
+                        if (this.T.I()) {
+                            float currentItemProgress = this.T.getCurrentItemProgress();
+                            this.P = currentItemProgress;
+                            if ((currentItemProgress > f8 || !this.T.J()) && this.R <= f8) {
+                                f5 = currentItemProgress;
+                            } else {
+                                float f10 = this.R;
+                                int i6 = this.S;
+                                f5 = currentItemProgress;
+                                float f11 = ((i6 * j) / 500.0f) + f10;
+                                this.R = f11;
+                                if (f11 > f9) {
+                                    this.R = f9;
+                                    this.S = i6 * (-1);
+                                } else if (f11 <= f8) {
+                                    this.R = f8;
+                                    this.S = i6 * (-1);
+                                }
+                            }
+                            rectF.set(M2, M, M2 + E, cm.M(2.0f) + M);
+                            paint6.setAlpha((int) (((this.R * 48.0f) + 85.0f) * this.K));
+                            canvas.drawRoundRect(rectF, cm.M(1.0f), cm.M(1.0f), paint6);
+                            f4 = f5;
+                            z2 = true;
+                            i2 = 80;
+                        } else {
+                            this.P = f9;
                         }
-                        float a = q4f.a(floatValue, 0.0f, 1.0f);
-                        float f = (0.3f * floatValue) + 0.7f;
-                        kdVar.setScaleX(f);
-                        kdVar.setScaleY(f);
-                        kdVar.setAlpha(a);
-                        float f2 = 1.0f - floatValue;
-                        md0Var.c.setTranslationY(bm.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-bm.M(70.0f)) * f2);
-                        float f3 = (floatValue * 0.05f) + 0.95f;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
+                    }
+                    f4 = 1.0f;
+                } else {
+                    float f12 = this.N;
+                    canvas.save();
+                    float f13 = f7;
+                    float f14 = M2;
+                    fArr3 = fArr;
+                    float f15 = M;
+                    paint3 = paint5;
+                    float f16 = M2 + E;
+                    paint2 = paint4;
+                    canvas.clipRect((E * f12) + f14, f15, f16, cm.M(2.0f) + M);
+                    rectF.set(f14, f15, f16, cm.M(2.0f) + M);
+                    paint6.setAlpha((int) (this.K * 85.0f));
+                    canvas.drawRoundRect(rectF, cm.M(f13), cm.M(f13), paint6);
+                    canvas.restore();
+                    f4 = f12;
+                    i2 = 80;
+                    z2 = true;
+                }
+                float f17 = M2;
+                rectF.set(f17, M, (E * f4) + f17, cm.M(2.0f) + M);
+                if (i4 == this.Q) {
+                    this.L[i4] = 0.75f;
+                } else if (this.b == 3) {
+                    paint6.setAlpha((int) (cm.X1(i83.j.getInterpolation(this.L[i4]), i2, v18.d4) * this.K));
+                }
+                canvas.drawRoundRect(rectF, cm.M(1.0f), cm.M(1.0f), i4 == this.Q ? paint3 : paint6);
+                i4++;
+                fArr = fArr3;
+                paint5 = paint3;
+                paint4 = paint2;
+                f = 0.0f;
+                f7 = 1.0f;
+            }
+            fArr2 = fArr;
+            paint = paint4;
+            byte b2 = this.b;
+            if (b2 == 2) {
+                float f18 = this.K;
+                if (f18 < 1.0f) {
+                    float f19 = (j / 180.0f) + f18;
+                    this.K = f19;
+                    if (f19 > 1.0f) {
+                        this.K = 1.0f;
+                    }
+                    z2 = true;
+                } else {
+                    this.b = (byte) 3;
+                }
+            } else if (b2 == 3) {
+                int i7 = 0;
+                while (true) {
+                    float[] fArr6 = this.L;
+                    if (i7 >= fArr6.length) {
                         break;
-                    default:
-                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue2 = 1.0f - floatValue2;
+                    }
+                    if (i7 != this.Q) {
+                        float f20 = fArr6[i7];
+                        if (f20 > 0.0f) {
+                            float f21 = f20 - (j / 500.0f);
+                            fArr6[i7] = f21;
+                            if (f21 <= 0.0f) {
+                                fArr6[i7] = 0.0f;
+                                if (i7 == this.O) {
+                                    this.O = -1;
+                                }
+                            }
+                            z2 = true;
+                            i7++;
                         }
-                        md0Var.w.setAlpha(floatValue2);
-                        md0Var.invalidate();
-                        break;
+                    }
+                    if (i7 == this.O) {
+                        this.O = -1;
+                    }
+                    i7++;
                 }
             }
-        });
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        final byte b2 = 1;
-        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: kd0
-            public final /* synthetic */ md0 b;
-
-            {
-                this.b = this;
+            i = 20;
+        }
+        if (realCount > i || this.V != 0.0f) {
+            String currentTitle = getCurrentTitle();
+            TextPaint textPaint = this.U;
+            float measureText = textPaint.measureText(currentTitle);
+            float measuredWidth = getMeasuredWidth() - cm.M(f3);
+            RectF rectF2 = this.a;
+            rectF2.right = measuredWidth;
+            rectF2.left = measuredWidth - (cm.O(16.0f) + measureText);
+            float M3 = cm.M(f3);
+            rectF2.top = M3;
+            rectF2.bottom = M3 + cm.M(26.0f);
+            float O = cm.O(12.0f);
+            canvas.save();
+            boolean z3 = realCount > 20 ? z : false;
+            float f22 = this.V;
+            if (z3) {
+                if (f22 != 1.0f) {
+                    f22 += j / 150.0f;
+                    this.V = f22;
+                }
+            } else if (f22 != 0.0f) {
+                f22 -= j / 150.0f;
+                this.V = f22;
             }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b22 = b2;
-                boolean z2 = z;
-                md0 md0Var = this.b;
-                switch (b22) {
-                    case 0:
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = md0Var.d;
-                        kd kdVar = md0Var.b;
-                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue = 1.0f - floatValue;
-                        }
-                        float a = q4f.a(floatValue, 0.0f, 1.0f);
-                        float f = (0.3f * floatValue) + 0.7f;
-                        kdVar.setScaleX(f);
-                        kdVar.setScaleY(f);
-                        kdVar.setAlpha(a);
-                        float f2 = 1.0f - floatValue;
-                        md0Var.c.setTranslationY(bm.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-bm.M(70.0f)) * f2);
-                        float f3 = (floatValue * 0.05f) + 0.95f;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
-                        break;
-                    default:
-                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue2 = 1.0f - floatValue2;
-                        }
-                        md0Var.w.setAlpha(floatValue2);
-                        md0Var.invalidate();
-                        break;
+            if (f22 >= 1.0f) {
+                this.V = 1.0f;
+            } else if (f22 <= 0.0f) {
+                this.V = 0.0f;
+            } else {
+                invalidate();
+            }
+            float f23 = this.V;
+            canvas.scale(f23, f23, rectF2.centerX(), rectF2.centerY());
+            canvas.drawRoundRect(rectF2, O, O, paint);
+            canvas.drawText(getCurrentTitle(), rectF2.centerX(), cm.O(18.5f) + rectF2.top, textPaint);
+            canvas.restore();
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (this.I[i8]) {
+                float f24 = fArr2[i8];
+                if (f24 < 1.0f) {
+                    float f25 = (j / f2) + f24;
+                    fArr2[i8] = f25;
+                    if (f25 > 1.0f) {
+                        fArr2[i8] = 1.0f;
+                    }
+                    z2 = z;
+                }
+            } else {
+                float f26 = fArr2[i8];
+                if (f26 > 0.0f) {
+                    float f27 = f26 - (j / f2);
+                    fArr2[i8] = f27;
+                    if (f27 < 0.0f) {
+                        fArr2[i8] = 0.0f;
+                    }
+                    z2 = z;
                 }
             }
-        });
-        AnimatorSet animatorSet = this.n;
-        if (animatorSet != null) {
-            animatorSet.cancel();
         }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.n = animatorSet2;
-        animatorSet2.setDuration(z ? 190L : 150L);
-        this.n.playTogether(ofFloat, ofFloat2);
-        this.n.addListener(new a8((byte) 4, (Object) this, z));
-        this.n.start();
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ed0 ed0Var = this.c;
-        boolean z = ed0Var.c;
-        RadialProgress2 radialProgress2 = ed0Var.b;
-        if (!z || TextUtils.isEmpty(this.y)) {
-            return;
-        }
-        if (i == uv7.a2) {
-            if (TextUtils.equals((String) objArr[0], this.y)) {
-                radialProgress2.n(true, 1.0f);
-            }
-        } else if (i == uv7.Z1 && TextUtils.equals((String) objArr[0], this.y)) {
-            radialProgress2.n(true, Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue()));
+        if (z2) {
+            postInvalidateOnAnimation();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        KeyEvent.DispatcherState keyDispatcherState;
-        if (keyEvent.getKeyCode() != 4 && keyEvent.getKeyCode() != 111) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        if (getKeyDispatcherState() == null) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-            KeyEvent.DispatcherState keyDispatcherState2 = getKeyDispatcherState();
-            if (keyDispatcherState2 != null) {
-                keyDispatcherState2.startTracking(keyEvent, this);
-            }
-            return true;
-        }
-        if (keyEvent.getAction() != 1 || (keyDispatcherState = getKeyDispatcherState()) == null || !keyDispatcherState.isTracking(keyEvent) || keyEvent.isCanceled()) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        b(false);
-        return true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        uv7.f(ilc.t0).b(this, uv7.a2);
-        uv7.f(ilc.t0).b(this, uv7.Z1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        uv7.f(ilc.t0).n(this, uv7.a2);
-        uv7.f(ilc.t0).n(this, uv7.Z1);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.x.reset();
+        float measuredHeight = getMeasuredHeight();
+        float measuredWidth = getMeasuredWidth();
+        RectF rectF = this.y;
+        rectF.set(0.0f, 0.0f, measuredHeight, measuredWidth);
+        this.x.addRoundRect(rectF, new float[]{cm.M(13.0f), cm.M(13.0f), cm.M(13.0f), cm.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
     }
 
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        if (i != 0 && i2 != 0 && this.r) {
-            this.w.setBackground(null);
-            bm.f3(new uz(this, (byte) 8));
-        }
-        em0.d(this.h, this);
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
-        }
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        Rect rect = this.c;
+        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
+        Rect rect2 = this.d;
+        rect2.set(0, (int) (i2 - (cm.M(72.0f) * 0.5f)), i, i2);
+        this.f.setBounds(0, rect.bottom, i, cm.M(16.0f) + currentActionBarHeight);
+        this.h.setBounds(0, (i2 - cm.M(72.0f)) - cm.M(24.0f), i, rect2.top);
+        GradientDrawable[] gradientDrawableArr = this.H;
+        int i5 = i / 5;
+        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
+        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
+    }
+
+    public void setProfileGalleryView(f99 f99Var) {
+        this.T = f99Var;
+    }
+
+    @Override // a99
+    public void c() {
     }
 }

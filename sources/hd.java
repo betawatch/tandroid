@@ -1,30 +1,55 @@
 // default package
 
-import android.content.DialogInterface;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hd implements wm0, vd {
-    public final /* synthetic */ de a;
+public final /* synthetic */ class hd implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ee b;
 
-    public /* synthetic */ hd(de deVar) {
-        this.a = deVar;
+    public /* synthetic */ hd(ee eeVar, byte b) {
+        this.a = b;
+        this.b = eeVar;
     }
 
-    @Override // wm0
-    public final int m(cyb cybVar, boolean z) {
-        de deVar = this.a;
-        ce ceVar = deVar.g1;
-        return hp2.k(gyb.p1(deVar.B0, deVar.S0), hp2.o(-16777216, (int) ((ceVar != null ? ceVar.h() : deVar.O0) * 255.0f)));
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        de deVar2 = this.a;
-        DialogInterface.OnCancelListener onCancelListener = deVar2.K;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(deVar2);
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ee eeVar = this.b;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                if (bitmap != null) {
+                    x95 x95Var = new x95();
+                    eeVar.F0 = x95Var;
+                    x95Var.c(bitmap);
+                    Matrix matrix = new Matrix();
+                    Point point = cm.q;
+                    matrix.setScale(point.x / bitmap.getWidth(), ((point.y + cm.m) + cm.n) / bitmap.getHeight());
+                    eeVar.F0.d(matrix);
+                    eeVar.G0.set(matrix);
+                    x95 x95Var2 = eeVar.F0;
+                    jn0 jn0Var = new jn0(x95Var2, x95Var2, x95Var2);
+                    qd qdVar = eeVar.b1;
+                    nn0 nn0Var = new nn0(eeVar.S0);
+                    nn0Var.e = new id(eeVar);
+                    nn0Var.b(0, 0);
+                    nn0Var.d(0, 0);
+                    nn0Var.c(0, 0);
+                    eeVar.H0 = jn0Var.c(qdVar, nn0Var, false);
+                    eeVar.b1.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                cm.f3(new ps6((Object) eeVar, obj, (byte) 14));
+                break;
         }
-        deVar2.dismiss();
     }
 }

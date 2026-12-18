@@ -1,35 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Spanned;
+import android.graphics.Bitmap;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class j83 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-    public static final String e;
+public final class j83 {
+    public CharSequence a = null;
+    public Bitmap b = null;
+    public Layout.Alignment c = null;
+    public Layout.Alignment d = null;
+    public float e = -3.4028235E38f;
+    public int f = TLObject.FLAG_31;
+    public int g = TLObject.FLAG_31;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public int j = TLObject.FLAG_31;
+    public float k = -3.4028235E38f;
+    public float l = -3.4028235E38f;
+    public final float m = -3.4028235E38f;
+    public final boolean n = false;
+    public final int o = -16777216;
+    public int p = TLObject.FLAG_31;
+    public float q;
 
-    static {
-        String str = smc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-        e = "4";
-    }
-
-    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
-        Bundle bundle2 = new Bundle();
-        bundle2.putInt(a, spanned.getSpanStart(obj));
-        bundle2.putInt(b, spanned.getSpanEnd(obj));
-        bundle2.putInt(c, spanned.getSpanFlags(obj));
-        bundle2.putInt(d, i);
-        if (bundle != null) {
-            bundle2.putBundle(e, bundle);
-        }
-        return bundle2;
+    public final k83 a() {
+        return new k83(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
     }
 }

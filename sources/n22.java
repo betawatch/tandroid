@@ -1,83 +1,44 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class n22 implements ai8 {
-    public boolean a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ b32 d;
+public final /* synthetic */ class n22 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d42 b;
+    public final /* synthetic */ boolean c;
 
-    public n22(b32 b32Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = b32Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public /* synthetic */ n22(d42 d42Var, boolean z, byte b) {
+        this.a = b;
+        this.b = d42Var;
+        this.c = z;
     }
 
-    @Override // ai8
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // ai8
-    public final void l(int i, boolean z, boolean z2) {
-        if (z) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        d42 d42Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    d42Var.F0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    d42Var.H0.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    d42Var.getClass();
+                    break;
+                } else {
+                    d42Var.E2.setVisibility(4);
+                    break;
+                }
         }
-        HashMap hashMap = this.b;
-        if (hashMap.isEmpty() || this.a) {
-            return;
-        }
-        this.a = true;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.c;
-            if (i2 >= arrayList2.size()) {
-                ((gw1) this.d.k1).u6(i, arrayList, z2);
-                return;
-            }
-            Object obj = hashMap.get(arrayList2.get(i2));
-            sga sgaVar = new sga();
-            arrayList.add(sgaVar);
-            av6 av6Var = (av6) obj;
-            String str = av6Var.h;
-            if (str != null) {
-                sgaVar.c = str;
-            } else {
-                sgaVar.l = av6Var;
-            }
-            sgaVar.e = av6Var.c;
-            sgaVar.k = av6Var.s;
-            CharSequence charSequence = av6Var.I;
-            sgaVar.d = charSequence != null ? charSequence.toString() : null;
-            sgaVar.i = av6Var.n;
-            sgaVar.j = av6Var.r;
-            sgaVar.h = av6Var.x;
-            TLRPC.BotInlineResult botInlineResult = av6Var.N;
-            if (botInlineResult != null && av6Var.H) {
-                sgaVar.m = botInlineResult;
-                sgaVar.n = av6Var.O;
-            }
-            System.currentTimeMillis();
-            i2++;
-        }
-    }
-
-    @Override // ai8
-    public final void h() {
-    }
-
-    @Override // ai8
-    public final void i(Editable editable) {
-    }
-
-    @Override // ai8
-    public final void j() {
     }
 }

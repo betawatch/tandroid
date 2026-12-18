@@ -1,43 +1,27 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class r0d implements TextWatcher {
-    public final /* synthetic */ String[] a;
-    public final /* synthetic */ kwc b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ kl0 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class r0d extends pq2 {
+    public final /* synthetic */ s0d H;
 
-    public r0d(String[] strArr, kwc kwcVar, Runnable[] runnableArr, kl0 kl0Var) {
-        this.a = strArr;
-        this.b = kwcVar;
-        this.c = runnableArr;
-        this.d = kl0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r0d(s0d s0dVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.H = s0dVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        s0d s0dVar = this.H;
+        boolean z = s0dVar.d;
+        float f = s0dVar.Q;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
-        kl0 kl0Var = this.d;
-        bm.r(kl0Var);
-        bm.g3(kl0Var, 1000L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

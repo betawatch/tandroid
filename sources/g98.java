@@ -1,127 +1,42 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.os.Build;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class g98 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u98 b;
+public final class g98 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = TLObject.FLAG_31;
 
-    public /* synthetic */ g98(u98 u98Var, byte b) {
-        this.a = b;
-        this.b = u98Var;
+    public g98(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        int indexOf;
-        byte b = this.a;
-        u98 u98Var = this.b;
-        switch (b) {
-            case 0:
-                if (!u98Var.a1 && u98Var.U0 != 0 && u98Var.Z[0].length() == u98Var.U0) {
-                    u98Var.M.callOnClick();
-                    break;
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
+                int i = this.c;
+                if (i != Integer.MIN_VALUE) {
+                    launchActivity.setRequestedOrientation(i);
+                    this.c = TLObject.FLAG_31;
+                    return;
                 }
-                break;
-            default:
-                ArrayList arrayList = u98Var.V0;
-                HashMap hashMap = u98Var.X0;
-                if (!u98Var.a1) {
-                    u98Var.a1 = true;
-                    String i = yf8.i(u98Var.Z[1].getText().toString(), false);
-                    u98Var.Z[1].setText(i);
-                    sm5 sm5Var = (sm5) u98Var.Z[2];
-                    if (i.length() == 0) {
-                        sm5Var.setHintText((String) null);
-                        sm5Var.setHint(ki6.M0(2131747014, null));
-                        u98Var.Z[0].setText(ki6.M0(2131752093, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        String str2 = i.substring(i2) + u98Var.Z[2].getText().toString();
-                                        u98Var.Z[1].setText(substring);
-                                        str = str2;
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + u98Var.Z[2].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = u98Var.Z[1];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str3 = (String) hashMap.get(i);
-                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
-                            sm5Var.setHintText((String) null);
-                            sm5Var.setHint(ki6.M0(2131747014, null));
-                            u98Var.Z[0].setText(ki6.M0(2131742316, null));
-                        } else {
-                            u98Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str4 = (String) u98Var.Y0.get(i);
-                            if (str4 != null) {
-                                sm5Var.setHintText(str4.replace('X', (char) 8211));
-                                sm5Var.setHint((CharSequence) null);
-                            }
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = u98Var.Z[1];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            sm5Var.requestFocus();
-                            sm5Var.setText(str);
-                            sm5Var.setSelection(sm5Var.length());
-                        }
-                    }
-                    u98Var.a1 = false;
-                    break;
-                }
-                break;
+                return;
+            }
+            if (this.c == Integer.MIN_VALUE) {
+                this.c = launchActivity.getRequestedOrientation();
+            }
+            if (launchActivity.getRequestedOrientation() != 1) {
+                launchActivity.setRequestedOrientation(1);
+            }
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

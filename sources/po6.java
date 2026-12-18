@@ -1,28 +1,21 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class po6 implements vf9, vd {
-    public final /* synthetic */ ro6 a;
+public final class po6 extends o8 {
+    public final /* synthetic */ vo6 p;
 
-    @Override // vf9
-    public final void g(float f, float f2, int i, View view) {
-        this.a.a0(i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public po6(vo6 vo6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = vo6Var;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        this.a.c0();
-    }
-
-    @Override // vf9
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override // vf9
-    public final void l(View view, float f, float f2) {
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.p.S0 = null;
     }
 }

@@ -1,29 +1,40 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class rud implements Serializable {
-    public final Object a;
+public abstract class rud {
+    public static final hj0 a = new hj0("GoogleSignInCommon", new String[0]);
 
-    public rud(Object obj) {
-        this.a = obj;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof rud) {
-            return mgf.a(this.a, ((rud) obj).a);
+    public static void b(Context context) {
+        sud.o1(context).w1();
+        Set set = ya5.a;
+        synchronized (set) {
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return jo4.x("Suppliers.ofInstance(", this.a.toString(), ")");
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((ya5) it.next()).b();
+        }
+        za5.a();
     }
 }

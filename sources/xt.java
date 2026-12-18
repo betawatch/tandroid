@@ -1,14 +1,17 @@
 // default package
 
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.a;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.Toast;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.RadioButton;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xt implements Runnable {
+public final /* synthetic */ class xt implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
 
@@ -17,79 +20,173 @@ public final /* synthetic */ class xt implements Runnable {
         this.b = oVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        Typeface typeface;
+        Typeface create;
+        Typeface typeface2;
+        Typeface typeface3;
         byte b = this.a;
-        byte b2 = 10;
+        int i = 0;
         o oVar = this.b;
         switch (b) {
             case 0:
-                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
-                if (currentProgress > 0.0f) {
-                    float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    gb6 gb6Var = oVar.i0.e0;
-                    gb6Var.a(true, gb6Var.getCurrentProgress() + f);
-                    bm.g3(oVar.k0, 100L);
+                if (oVar.y0[0].e()) {
+                    if (oVar.y0[0].getWebView() != null) {
+                        oVar.y0[0].getWebView().findNext(false);
+                        break;
+                    }
+                } else {
+                    oVar.U(oVar.K - 1);
                     break;
                 }
                 break;
             case 1:
-                bm.f3(new xt(oVar, b2));
-                break;
-            case 2:
-                oVar.L.a(true);
-                break;
-            case 3:
-                oVar.L.a(true);
-                break;
-            case 4:
-                bm.f3(new xt(oVar, b2));
-                break;
-            case 5:
-                oVar.a0();
-                break;
-            case 6:
-                a aVar = oVar.h0;
-                if (aVar != null) {
-                    aVar.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    oVar.K();
-                    break;
-                }
-                break;
-            case 7:
-                oVar.f0();
-                break;
-            case 8:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    kh0 kh0Var = new kh0();
-                    kh0Var.a = true;
-                    S.showAsSheet(new o8d(new ut(oVar, (byte) 3)), kh0Var);
-                    break;
-                }
-                break;
-            case 9:
-                a aVar2 = oVar.h0;
-                if (aVar2 != null && oVar.g0 != null) {
-                    aVar2.setLayerType(0, null);
-                    oVar.a0 = (byte) 0;
-                    bm.w1(oVar.M.getCurrentFocus());
-                    break;
-                }
-                break;
-            case 10:
-                oVar.d0();
-                break;
-            default:
-                try {
-                    if (oVar.g0.getParent() != null) {
-                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
+                if (oVar.y0[0].e()) {
+                    if (oVar.y0[0].getWebView() != null) {
+                        oVar.y0[0].getWebView().findNext(true);
                         break;
                     }
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
+                } else {
+                    oVar.U(oVar.K + 1);
+                    break;
+                }
+                break;
+            case 2:
+                vu vuVar = oVar.l0;
+                if (vuVar.a0) {
+                    vuVar.h(false);
+                    break;
+                } else if (vuVar.d0) {
+                    vuVar.k(false);
+                    break;
+                } else {
+                    if (oVar.G()) {
+                        m mVar = oVar.y0[0];
+                        if (mVar.s) {
+                            if (mVar.e() && mVar.getWebView() != null) {
+                                mVar.getWebView().goBack();
+                                break;
+                            }
+                        }
+                    }
+                    if (oVar.h0.size() > 1) {
+                        oVar.D();
+                        break;
+                    } else {
+                        rx rxVar = oVar.O;
+                        if (rxVar != null) {
+                            rxVar.a(false);
+                            break;
+                        } else {
+                            oVar.l(true, true);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                rx rxVar2 = oVar.O;
+                if (rxVar2 != null) {
+                    rxVar2.a(true);
+                    break;
+                }
+                break;
+            case 4:
+                int intValue = ((Integer) view.getTag()).intValue();
+                oVar.a = intValue;
+                int i2 = 0;
+                while (i2 < 2) {
+                    ((RadioButton) oVar.X0[i2].b).a(i2 == intValue, true);
+                    i2++;
+                }
+                mx mxVar = o.k1;
+                int i3 = oVar.a;
+                mxVar.getClass();
+                a.b.getSharedPreferences("articles", 0).edit().putInt("font_type", i3).commit();
+                if (i3 == 0) {
+                    typeface = Typeface.DEFAULT;
+                    Typeface q1 = cm.q1("fonts/ritalic.ttf");
+                    Typeface o = cm.o();
+                    create = cm.q1("fonts/rmediumitalic.ttf");
+                    typeface3 = q1;
+                    typeface2 = o;
+                } else {
+                    typeface = Typeface.SERIF;
+                    Typeface create2 = Typeface.create("serif", 2);
+                    Typeface create3 = Typeface.create("serif", 1);
+                    create = Typeface.create("serif", 3);
+                    typeface2 = create3;
+                    typeface3 = create2;
+                }
+                Typeface typeface4 = typeface;
+                Typeface typeface5 = create;
+                for (int i4 = 0; i4 < mxVar.t.size(); i4++) {
+                    mx.b(mxVar.t.keyAt(i4), (TextPaint) mxVar.t.valueAt(i4), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i5 = 0; i5 < mxVar.s.size(); i5++) {
+                    mx.b(mxVar.s.keyAt(i5), (TextPaint) mxVar.s.valueAt(i5), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i6 = 0; i6 < mxVar.q.size(); i6++) {
+                    mx.b(mxVar.q.keyAt(i6), (TextPaint) mxVar.q.valueAt(i6), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i7 = 0; i7 < mxVar.r.size(); i7++) {
+                    mx.b(mxVar.r.keyAt(i7), (TextPaint) mxVar.r.valueAt(i7), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i8 = 0; i8 < mxVar.u.size(); i8++) {
+                    mx.b(mxVar.u.keyAt(i8), (TextPaint) mxVar.u.valueAt(i8), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i9 = 0; i9 < mxVar.w.size(); i9++) {
+                    mx.b(mxVar.w.keyAt(i9), (TextPaint) mxVar.w.valueAt(i9), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i10 = 0; i10 < mxVar.x.size(); i10++) {
+                    mx.b(mxVar.x.keyAt(i10), (TextPaint) mxVar.x.valueAt(i10), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i11 = 0; i11 < mxVar.b.size(); i11++) {
+                    mx.b(mxVar.b.keyAt(i11), (TextPaint) mxVar.b.valueAt(i11), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i12 = 0; i12 < mxVar.c.size(); i12++) {
+                    mx.b(mxVar.c.keyAt(i12), (TextPaint) mxVar.c.valueAt(i12), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i13 = 0; i13 < mxVar.o.size(); i13++) {
+                    mx.b(mxVar.o.keyAt(i13), (TextPaint) mxVar.o.valueAt(i13), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i14 = 0; i14 < mxVar.p.size(); i14++) {
+                    mx.b(mxVar.p.keyAt(i14), (TextPaint) mxVar.p.valueAt(i14), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i15 = 0; i15 < mxVar.v.size(); i15++) {
+                    mx.b(mxVar.v.keyAt(i15), (TextPaint) mxVar.v.valueAt(i15), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i16 = 0; i16 < mxVar.y.size(); i16++) {
+                    mx.b(mxVar.y.keyAt(i16), (TextPaint) mxVar.y.valueAt(i16), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i17 = 0; i17 < mxVar.z.size(); i17++) {
+                    mx.b(mxVar.z.keyAt(i17), (TextPaint) mxVar.z.valueAt(i17), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i18 = 0; i18 < mxVar.A.size(); i18++) {
+                    mx.b(mxVar.A.keyAt(i18), (TextPaint) mxVar.A.valueAt(i18), typeface4, typeface5, typeface2, typeface3);
+                }
+                while (true) {
+                    m[] mVarArr = oVar.y0;
+                    if (i >= mVarArr.length) {
+                        break;
+                    } else {
+                        mVarArr[i].c.f();
+                        i++;
+                    }
+                }
+            default:
+                ax axVar = oVar.d;
+                if (axVar != null) {
+                    cm.g(axVar.d.getText());
+                    if (cm.F3()) {
+                        Toast.makeText(oVar.P, on6.M0(2131743714, null), 0).show();
+                    }
+                }
+                o8 o8Var = oVar.L;
+                if (o8Var != null && o8Var.isShowing()) {
+                    oVar.L.d(true);
+                    break;
                 }
                 break;
         }

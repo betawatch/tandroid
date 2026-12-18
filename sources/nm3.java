@@ -1,99 +1,146 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class nm3 extends FrameLayout {
-    public static final /* synthetic */ int M = 0;
-    public kf9 E;
-    public boolean F;
-    public el3 G;
-    public ym3 H;
-    public boolean I;
-    public final ok3 J;
-    public final ok3 K;
-    public final /* synthetic */ om3 L;
-    public km3 a;
-    public kq b;
-    public pk3 c;
-    public tk3 d;
-    public b16 e;
-    public mm3 f;
-    public int h;
-    public sk3 n;
-    public n27 r;
-    public int s;
-    public byte w;
-    public ro4 x;
-    public nk3 y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nm3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nm3(om3 om3Var, Context context) {
-        super(context);
-        this.L = om3Var;
-        this.J = new ok3(this, (byte) 1);
-        this.K = new ok3(this, (byte) 2);
+    public /* synthetic */ nm3(bp3 bp3Var, ee eeVar, TLObject tLObject, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_error tL_error, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
+        this.a = (byte) 0;
+        this.c = bp3Var;
+        this.d = eeVar;
+        this.e = tLObject;
+        this.f = user;
+        this.h = chat;
+        this.b = j;
+        this.n = tL_error;
+        this.r = tL_messages_checkHistoryImportPeer;
     }
 
-    public final boolean a() {
-        int i = this.s;
-        return i == 0 || i == 7 || i == 8;
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        z2 = ((e) this.L).isPaused;
-        if (z2) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        Object obj6 = this.d;
+        Object obj7 = this.c;
+        switch (b) {
+            case 0:
+                ((bp3) obj7).a4((ee) obj6, (TLObject) obj5, (TLRPC.User) obj4, (TLRPC.Chat) obj3, this.b, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_checkHistoryImportPeer) obj);
+                break;
+            case 1:
+                Context context = (Context) obj6;
+                f6c f6cVar = (f6c) obj5;
+                or9 or9Var = new or9(context, f6cVar, this.b, (byte[]) obj4);
+                or9Var.D0((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj7);
+                or9Var.t1 = new ir9((Runnable) obj3, (d51) obj2, context, f6cVar, (Runnable) obj);
+                or9Var.show();
+                break;
+            case 2:
+                pcb pcbVar = (pcb) obj7;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                pcbVar.getClass();
+                ((k21) obj4).c(false);
+                ((ee) obj6).dismiss();
+                if (!(((TLObject) obj5) instanceof TLRPC.TL_payments_paymentResult)) {
+                    if (tL_error != null) {
+                        if (!"BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
+                            pcbVar.j().g0(tL_error, false);
+                            break;
+                        } else {
+                            new ugb(pcbVar.getContext(), pcbVar.K0, this.b, 16, null, new gab((Object) pcbVar, (Object) charSequence, (byte) 4), 0L).show();
+                            break;
+                        }
+                    }
+                } else {
+                    int i = 0;
+                    while (true) {
+                        byte b2 = 1;
+                        if (i >= tL_starGiftUnique.attributes.size()) {
+                            TL_stars.SavedStarGift savedStarGift = pcbVar.C2;
+                            pcbVar.l2(tL_starGiftUnique, savedStarGift != null ? savedStarGift.refunded : false, null, null);
+                            cm.f3(new gab(pcbVar, tL_starGiftUnique, b2));
+                            break;
+                        } else {
+                            if (tL_starGiftUnique.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
+                                tL_starGiftUnique.attributes.remove(i);
+                                i--;
+                            }
+                            i++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                boc bocVar = (boc) obj7;
+                ug7 ug7Var = (ug7) obj6;
+                w31 w31Var = (w31) obj2;
+                bocVar.getClass();
+                TLRPC.Message message = ug7Var.k;
+                message.translatedToLanguage = (String) obj5;
+                message.translatedText = rmc.H0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
+                bocVar.getMessagesStorage().c2(w31Var.a, ug7Var.k);
+                bocVar.Q.remove(w31Var);
+                cm.g3((xp8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
+                break;
+            default:
+                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (tvc) obj);
+                break;
         }
-        ok3 ok3Var = this.K;
-        if (z) {
-            bm.r(ok3Var);
-            this.a.setItemAnimator(this.y);
-            ok3Var.run();
-        } else {
-            if (this.I) {
-                return;
-            }
-            this.I = true;
-            if (!this.y.k()) {
-                this.a.setItemAnimator(null);
-            }
-            bm.g3(ok3Var, 36L);
-        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
+    public /* synthetic */ nm3(pcb pcbVar, k21 k21Var, ee eeVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
+        this.a = (byte) 2;
+        this.c = pcbVar;
+        this.f = k21Var;
+        this.d = eeVar;
+        this.e = tLObject;
+        this.h = tL_starGiftUnique;
+        this.n = tL_error;
+        this.b = j;
+        this.r = charSequence;
     }
 
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        o45 o45Var;
-        nm3 nm3Var;
-        if (getTranslationX() != f) {
-            super.setTranslationX(f);
-            om3 om3Var = this.L;
-            if (om3Var.j3 && (nm3Var = om3Var.f0[0]) == this) {
-                om3Var.A0.j(Math.abs(nm3Var.getTranslationX()) / om3Var.f0[0].getMeasuredWidth(), om3Var.f0[1].h);
-            }
-            o45Var = ((e) om3Var).glassEngine;
-            o45Var.g();
-        }
+    public /* synthetic */ nm3(boc bocVar, ug7 ug7Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, w31 w31Var, xp8 xp8Var, long j) {
+        this.a = (byte) 3;
+        this.c = bocVar;
+        this.d = ug7Var;
+        this.e = str;
+        this.f = tL_textWithEntities;
+        this.h = tL_textWithEntities2;
+        this.n = w31Var;
+        this.r = xp8Var;
+        this.b = j;
     }
 
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        o45 o45Var;
-        if (getTranslationY() != f) {
-            o45Var = ((e) this.L).glassEngine;
-            o45Var.g();
-        }
-        super.setTranslationY(f);
+    public /* synthetic */ nm3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
+        this.f = bArr;
+        this.h = obj4;
+        this.n = obj5;
+        this.r = obj6;
     }
 }

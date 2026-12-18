@@ -1,361 +1,345 @@
 // default package
 
-import android.content.SharedPreferences;
 import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Base64;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
+import android.util.Pair;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.zip.GZIPInputStream;
-import org.telegram.messenger.a;
+import java.util.HashMap;
+import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class oq3 {
-    public static ArrayList a;
-    public static long b;
-    public static CountDownLatch c;
-    public static long d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class oq3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ TLObject f;
 
-    public static synchronized ArrayList a() {
-        synchronized (oq3.class) {
-            if (a == null) {
-                String string = oj7.e1().getString("speech_models", null);
-                if (string == null) {
-                    return null;
-                }
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    int readInt32 = serializedData.readInt32(true);
-                    ArrayList arrayList = new ArrayList(readInt32);
-                    for (int i = 0; i < readInt32; i++) {
-                        arrayList.add(TLRPC.TL_transcriptionModel.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-                    }
-                    serializedData.cleanup();
-                    a = arrayList;
-                } catch (Throwable th) {
-                    cg4.e("Dictation: speech models: cached list unreadable", th);
-                    oj7.e1().edit().remove("speech_models").apply();
-                }
-            }
-            return a;
-        }
+    public /* synthetic */ oq3(Object obj, Object obj2, int i, int i2, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = i;
+        this.e = i2;
+        this.f = tLObject;
     }
 
-    public static boolean b() {
-        lt3 q = lt3.q(ilc.k());
-        int e = a.e();
-        kt3 p = e == 1 ? q.p() : e == 2 ? q.o() : q.n();
-        return p != null && p.g;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x00e2, code lost:
-    
-        cg4.b("Dictation: speech models: " + r17 + " download stalled");
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x012f  */
-    /* JADX WARN: Removed duplicated region for block: B:89:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r4v11 */
-    /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v6, types: [java.io.File] */
-    /* JADX WARN: Type inference failed for: r4v7 */
-    /* JADX WARN: Type inference failed for: r4v8 */
-    /* JADX WARN: Type inference failed for: r4v9 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file, boolean z, nq3 nq3Var) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         int i;
-        int i2;
-        sl7 sl7Var;
-        File file2;
-        BufferedInputStream bufferedInputStream;
-        int i3 = 0;
-        if (tL_transcriptionModel != null) {
-            TLRPC.Document document = tL_transcriptionModel.document;
-            String str = "speech_doc_" + file.getName();
-            if (file.exists()) {
-                if (oj7.e1().getLong(str, 0L) != document.id) {
-                    if (!z && (!a.o() || !lt3.q(ilc.k()).p().g)) {
-                        cg4.b("Dictation: speech models: " + file.getName() + " has an update, not on Wi-Fi / auto-download");
-                        return 0;
+        byte[] bArr;
+        boolean z;
+        switch (this.a) {
+            case 0:
+                ar3 ar3Var = (ar3) this.b;
+                String str = (String) this.c;
+                int i2 = this.d;
+                int i3 = this.e;
+                TLRPC.TL_messages_search tL_messages_search = (TLRPC.TL_messages_search) this.f;
+                ArrayList arrayList = new ArrayList();
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    cu6 cu6Var = new cu6();
+                    cu6 cu6Var2 = new cu6();
+                    for (int i4 = 0; i4 < messages_messages.chats.size(); i4++) {
+                        TLRPC.Chat chat = messages_messages.chats.get(i4);
+                        cu6Var.k(chat.id, chat);
+                    }
+                    for (int i5 = 0; i5 < messages_messages.users.size(); i5++) {
+                        TLRPC.User user = messages_messages.users.get(i5);
+                        cu6Var2.k(user.id, user);
+                    }
+                    for (int i6 = 0; i6 < messages_messages.messages.size(); i6++) {
+                        ug7 ug7Var = new ug7(ar3Var.w0, messages_messages.messages.get(i6), cu6Var2, cu6Var, false, true);
+                        arrayList.add(ug7Var);
+                        ug7Var.R5(str, true);
                     }
                 }
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            int k = ilc.k();
-            xf4 H = xf4.H(k);
-            File L = xf4.L(document, null, true, true);
-            if (L.exists()) {
-                i2 = 0;
-                file2 = L;
-                i = -1;
-            } else {
-                String s = xf4.s(null, document);
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                File[] fileArr = new File[1];
-                long[] jArr = {SystemClock.elapsedRealtime()};
-                mq3 mq3Var = new mq3(s, jArr, nq3Var, fileArr, L, countDownLatch);
-                int[] iArr = {uv7.Z1, uv7.a2, uv7.b2};
-                i = -1;
-                bm.f3(new de7(k, (Object) iArr, (Object) mq3Var, (Object) H, (Object) document, (byte) 13));
-                while (true) {
-                    try {
-                        try {
-                            i2 = i3;
-                        } catch (InterruptedException unused) {
-                            i2 = i3;
+                cm.f3(new pq3(ar3Var, i2, i3, tL_error, str, tLObject, tL_messages_search, arrayList, (byte) 0));
+                return;
+            case 1:
+                boolean z2 = true;
+                ar3 ar3Var2 = (ar3) this.b;
+                String str2 = (String) this.c;
+                int i7 = this.d;
+                int i8 = this.e;
+                TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = (TLRPC.TL_messages_searchGlobal) this.f;
+                int i9 = ar3Var2.w0;
+                ArrayList arrayList2 = new ArrayList();
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
+                    cu6 cu6Var3 = new cu6();
+                    cu6 cu6Var4 = new cu6();
+                    int i10 = 0;
+                    while (i10 < messages_messages2.chats.size()) {
+                        TLRPC.Chat chat2 = messages_messages2.chats.get(i10);
+                        cu6Var3.k(chat2.id, chat2);
+                        i10++;
+                        arrayList2 = arrayList2;
+                    }
+                    ArrayList arrayList3 = arrayList2;
+                    for (int i11 = 0; i11 < messages_messages2.users.size(); i11++) {
+                        TLRPC.User user2 = messages_messages2.users.get(i11);
+                        cu6Var4.k(user2.id, user2);
+                    }
+                    int i12 = 0;
+                    while (i12 < messages_messages2.messages.size()) {
+                        cu6 cu6Var5 = cu6Var3;
+                        cu6 cu6Var6 = cu6Var4;
+                        ug7 ug7Var2 = new ug7(ar3Var2.w0, messages_messages2.messages.get(i12), cu6Var6, cu6Var5, false, true);
+                        arrayList3.add(ug7Var2);
+                        ug7Var2.R5(str2, z2);
+                        i12++;
+                        cu6Var4 = cu6Var6;
+                        cu6Var3 = cu6Var5;
+                        z2 = true;
+                    }
+                    arrayList2 = arrayList3;
+                }
+                HashSet hashSet = new HashSet();
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages3 = (TLRPC.messages_Messages) tLObject;
+                    int i13 = 0;
+                    while (i13 < messages_messages3.messages.size()) {
+                        TLRPC.Message message = messages_messages3.messages.get(i13);
+                        long B0 = ug7.B0(message);
+                        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal2 = tL_messages_searchGlobal;
+                        if (((Integer) (message.out ? ep7.s1(i9).V : ep7.s1(i9).U).get(Long.valueOf(B0))) == null) {
+                            hashSet.add(new Pair(Boolean.valueOf(message.out), Long.valueOf(B0)));
                         }
-                        try {
-                            if (countDownLatch.await(10L, TimeUnit.SECONDS)) {
-                                break;
+                        i13++;
+                        tL_messages_searchGlobal = tL_messages_searchGlobal2;
+                    }
+                }
+                pq3 pq3Var = new pq3(ar3Var2, i7, i8, tL_error, str2, tLObject, tL_messages_searchGlobal, arrayList2, (byte) 1);
+                if (hashSet.isEmpty()) {
+                    cm.f3(pq3Var);
+                    return;
+                } else {
+                    sr7.a0(i9).a.b(new l43(ar3Var2, hashSet, pq3Var, (byte) 5));
+                    return;
+                }
+            default:
+                ui4 ui4Var = (ui4) this.b;
+                ti4 ti4Var = (ti4) this.c;
+                int i14 = this.d;
+                int i15 = this.e;
+                TLObject tLObject2 = this.f;
+                if (ti4Var.k) {
+                    pj4.d("received chunk but definitely cancelled offset=" + ti4Var.e + " size=" + ti4Var.c + " token=" + ti4Var.a);
+                    return;
+                }
+                if (ti4Var.j) {
+                    pj4.d("received cancelled chunk after cancelRequests! offset=" + ti4Var.e + " size=" + ti4Var.c + " token=" + ti4Var.a);
+                }
+                if (!ui4Var.G0.contains(ti4Var)) {
+                    if (!ui4Var.H0.contains(ti4Var)) {
+                        return;
+                    }
+                    int i16 = 0;
+                    boolean z3 = false;
+                    while (i16 < ui4Var.G0.size()) {
+                        ti4 ti4Var2 = (ti4) ui4Var.G0.get(i16);
+                        if (ti4Var2 == null || ti4Var2 == ti4Var) {
+                            z = z3;
+                        } else {
+                            z = z3;
+                            if (ti4Var2.e == ti4Var.e && ti4Var2.c == ti4Var.c) {
+                                pj4.d("received cancelled chunk faster than new one! received=" + ti4Var.a + " new=" + ti4Var2.a);
+                                ArrayList arrayList4 = ui4Var.G0;
+                                if (z) {
+                                    arrayList4.remove(i16);
+                                    i16--;
+                                } else {
+                                    arrayList4.set(i16, ti4Var);
+                                    z3 = true;
+                                    i16++;
+                                }
                             }
-                            if (SystemClock.elapsedRealtime() - jArr[i2] > 120000) {
-                                break;
+                        }
+                        z3 = z;
+                        i16++;
+                    }
+                }
+                int i17 = 0;
+                while (i17 < ui4Var.H0.size()) {
+                    ti4 ti4Var3 = (ti4) ui4Var.H0.get(i17);
+                    if (ti4Var3 != null && ti4Var3 != ti4Var && ti4Var3.e == ti4Var.e && ti4Var3.c == ti4Var.c) {
+                        pj4.d("received new chunk faster than cancelled one! received=" + ti4Var.a + " cancelled=" + ti4Var3.a);
+                        ui4Var.H0.remove(i17);
+                        i17 += -1;
+                    }
+                    i17++;
+                }
+                if (g31.a) {
+                    StringBuilder sb = new StringBuilder("debug_loading: ");
+                    sb.append(ui4Var.L0.getName());
+                    sb.append(" time=");
+                    sb.append(System.currentTimeMillis() - ti4Var.b);
+                    sb.append(" dcId=");
+                    sb.append(i14);
+                    sb.append(" cdn=");
+                    sb.append(ui4Var.u0);
+                    sb.append(" conType=");
+                    sb.append(i15);
+                    sb.append(" reqId");
+                    y40.q(ti4Var.a, sb);
+                }
+                if (ti4Var == ui4Var.f0) {
+                    wz8.r(ui4Var.f0.e, new StringBuilder("frame get request completed "));
+                    ui4Var.f0 = null;
+                }
+                if (tL_error != null) {
+                    Runnable runnable = ti4Var.l;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    if (tL_error.code == -2000) {
+                        ui4Var.G0.remove(ti4Var);
+                        long j = ui4Var.Q;
+                        long j2 = ti4Var.c;
+                        ui4Var.Q = j - j2;
+                        ArrayList arrayList5 = ui4Var.O;
+                        long j3 = ti4Var.e;
+                        ui4.l(j3, j2 + j3, arrayList5);
+                        return;
+                    }
+                    if (mk4.r(tL_error.text)) {
+                        ui4Var.n(ti4Var);
+                        return;
+                    } else if ((tLObject2 instanceof TLRPC.TL_upload_getCdnFile) && tL_error.text.equals("FILE_TOKEN_INVALID")) {
+                        ui4Var.u0 = false;
+                        ui4Var.c(ti4Var, false, false);
+                        ui4Var.q(i15);
+                        return;
+                    }
+                }
+                if (tLObject instanceof TLRPC.TL_upload_fileCdnRedirect) {
+                    TLRPC.TL_upload_fileCdnRedirect tL_upload_fileCdnRedirect = (TLRPC.TL_upload_fileCdnRedirect) tLObject;
+                    if (!tL_upload_fileCdnRedirect.file_hashes.isEmpty()) {
+                        if (ui4Var.q0 == null) {
+                            ui4Var.q0 = new HashMap();
+                        }
+                        for (int i18 = 0; i18 < tL_upload_fileCdnRedirect.file_hashes.size(); i18++) {
+                            TLRPC.TL_fileHash tL_fileHash = tL_upload_fileCdnRedirect.file_hashes.get(i18);
+                            ui4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
+                        }
+                    }
+                    byte[] bArr2 = tL_upload_fileCdnRedirect.encryption_iv;
+                    if (bArr2 == null || (bArr = tL_upload_fileCdnRedirect.encryption_key) == null || bArr2.length != 16 || bArr.length != 32) {
+                        Runnable runnable2 = ti4Var.l;
+                        if (runnable2 != null) {
+                            runnable2.run();
+                        }
+                        TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
+                        tL_error2.text = "bad redirect response";
+                        tL_error2.code = 400;
+                        ui4Var.k(ti4Var, tL_error2);
+                        return;
+                    }
+                    ui4Var.u0 = true;
+                    if (ui4Var.P == null) {
+                        ArrayList arrayList6 = new ArrayList();
+                        ui4Var.P = arrayList6;
+                        arrayList6.add(new si4(0L, ui4Var.q));
+                    }
+                    ui4Var.y0 = tL_upload_fileCdnRedirect.dc_id;
+                    ui4Var.v0 = tL_upload_fileCdnRedirect.encryption_iv;
+                    ui4Var.w0 = tL_upload_fileCdnRedirect.encryption_key;
+                    ui4Var.x0 = tL_upload_fileCdnRedirect.file_token;
+                    ui4Var.c(ti4Var, false, false);
+                    ui4Var.q(i15);
+                    return;
+                }
+                if (tLObject instanceof TLRPC.TL_upload_cdnFileReuploadNeeded) {
+                    if (ui4Var.z0) {
+                        return;
+                    }
+                    ui4Var.c(ti4Var, false, false);
+                    ui4Var.z0 = true;
+                    TLRPC.TL_upload_reuploadCdnFile tL_upload_reuploadCdnFile = new TLRPC.TL_upload_reuploadCdnFile();
+                    tL_upload_reuploadCdnFile.file_token = ui4Var.x0;
+                    tL_upload_reuploadCdnFile.request_token = ((TLRPC.TL_upload_cdnFileReuploadNeeded) tLObject).request_token;
+                    ConnectionsManager.getInstance(ui4Var.R).sendRequest(tL_upload_reuploadCdnFile, new qn7((Object) ui4Var, i15, (Object) ti4Var, (byte) 6), null, null, 0, ui4Var.T, 1, true);
+                    return;
+                }
+                if (tLObject instanceof TLRPC.TL_upload_file) {
+                    ti4Var.f = (TLRPC.TL_upload_file) tLObject;
+                } else if (tLObject instanceof TLRPC.TL_upload_webFile) {
+                    TLRPC.TL_upload_webFile tL_upload_webFile = (TLRPC.TL_upload_webFile) tLObject;
+                    ti4Var.g = tL_upload_webFile;
+                    if (ui4Var.b0 == 0 && (i = tL_upload_webFile.size) != 0) {
+                        ui4Var.b0 = i;
+                    }
+                } else {
+                    ti4Var.h = (TLRPC.TL_upload_cdnFile) tLObject;
+                }
+                if (tLObject != null) {
+                    int i19 = ui4Var.b1;
+                    if (i19 == 50331648) {
+                        rjb.c(ui4Var.R).f(tLObject.networkType, 3, tLObject.getObjectSize() + 4);
+                    } else if (i19 == 33554432) {
+                        rjb.c(ui4Var.R).f(tLObject.networkType, 2, tLObject.getObjectSize() + 4);
+                    } else if (i19 == 16777216) {
+                        rjb.c(ui4Var.R).f(tLObject.networkType, 4, tLObject.getObjectSize() + 4);
+                    } else if (i19 == 67108864) {
+                        String str3 = ui4Var.P0;
+                        if (str3 == null || !(str3.toLowerCase().endsWith("mp3") || ui4Var.P0.toLowerCase().endsWith("m4a"))) {
+                            rjb.c(ui4Var.R).f(tLObject.networkType, 5, tLObject.getObjectSize() + 4);
+                        } else {
+                            rjb.c(ui4Var.R).f(tLObject.networkType, 7, tLObject.getObjectSize() + 4);
+                        }
+                    }
+                }
+                if (tL_error == null && tLObject != null) {
+                    int objectSize = tLObject.getObjectSize();
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    long j4 = ui4Var.g1;
+                    if (j4 == 0 || elapsedRealtime - ui4Var.h1 > 2000) {
+                        ui4Var.g1 = elapsedRealtime;
+                        ui4Var.i1 = 0L;
+                        ui4Var.j1 = 0;
+                    } else {
+                        long j5 = ui4Var.i1 + objectSize;
+                        ui4Var.i1 = j5;
+                        int i20 = ui4Var.j1 + 1;
+                        ui4Var.j1 = i20;
+                        if (i20 >= 2 && j5 >= 131072) {
+                            long j6 = elapsedRealtime - j4;
+                            if (j6 >= 500) {
+                                long j7 = j5 << 3;
+                                synchronized (fw3.class) {
+                                    if (j7 > 0 && j6 > 0) {
+                                        double d = (j7 * 1000.0d) / j6;
+                                        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                                        long j8 = fw3.b;
+                                        if (j8 != 0 && elapsedRealtime2 - j8 <= 60000) {
+                                            d = (d * 0.3d) + (fw3.a * 0.7d);
+                                        }
+                                        fw3.a = d;
+                                        fw3.b = elapsedRealtime2;
+                                    }
+                                }
+                                ui4Var.g1 = elapsedRealtime;
+                                ui4Var.i1 = 0L;
+                                ui4Var.j1 = 0;
                             }
-                            i3 = i2;
-                        } catch (InterruptedException unused2) {
-                            sl7Var = new sl7(k, (Object) iArr, (Object) mq3Var, (byte) 21);
-                            bm.f3(sl7Var);
-                            File file3 = fileArr[i2];
-                            if (file3 == null) {
-                            }
-                            if (file2 != null) {
-                            }
-                        }
-                    } catch (Throwable th) {
-                        bm.f3(new sl7(k, (Object) iArr, (Object) mq3Var, (byte) 21));
-                        throw th;
-                    }
-                }
-                sl7Var = new sl7(k, (Object) iArr, (Object) mq3Var, (byte) 21);
-                bm.f3(sl7Var);
-                File file32 = fileArr[i2];
-                file2 = (file32 == null && file32.exists()) ? fileArr[i2] : null;
-            }
-            if (file2 != null) {
-                return i;
-            }
-            File parentFile = file.getParentFile();
-            StringBuilder sb = new StringBuilder();
-            sb.append(file.getName());
-            ?? r4 = ".part";
-            sb.append(".part");
-            File file4 = new File(parentFile, sb.toString());
-            try {
-                try {
-                    file.getParentFile().mkdirs();
-                    bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
-                } catch (Throwable th2) {
-                    th = th2;
-                    try {
-                        cg4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
-                        return i;
-                    } finally {
-                        file4.delete();
-                        file2.delete();
-                    }
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                r4 = file;
-                cg4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
-                return i;
-            }
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file4);
-                try {
-                    bufferedInputStream.mark(2);
-                    int i4 = (bufferedInputStream.read() == 31 && bufferedInputStream.read() == 139) ? 1 : i2;
-                    bufferedInputStream.reset();
-                    InputStream gZIPInputStream = i4 != 0 ? new GZIPInputStream(bufferedInputStream, 65536) : bufferedInputStream;
-                    byte[] bArr = new byte[65536];
-                    while (true) {
-                        int read = gZIPInputStream.read(bArr);
-                        if (read <= 0) {
-                            break;
-                        }
-                        fileOutputStream.write(bArr, i2, read);
-                    }
-                    fileOutputStream.close();
-                    bufferedInputStream.close();
-                    if (!file4.renameTo(file)) {
-                        cg4.b("Dictation: speech models: couldn't store " + file.getName());
-                        return i;
-                    }
-                    oj7.e1().edit().putLong(str, document.id).apply();
-                    cg4.b("Dictation: speech models: " + file.getName() + " (" + TextUtils.join(",", tL_transcriptionModel.languages) + " v" + tL_transcriptionModel.version + "), " + file2.length() + " → " + file.length() + " bytes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
-                    return 1;
-                } catch (Throwable th4) {
-                    r4 = file;
-                    try {
-                        try {
-                            fileOutputStream.close();
-                            throw th4;
-                        } catch (Throwable th5) {
-                            th4.addSuppressed(th5);
-                            throw th4;
-                        }
-                    } catch (Throwable th6) {
-                        th = th6;
-                        Throwable th7 = th;
-                        try {
-                            bufferedInputStream.close();
-                            throw th7;
-                        } catch (Throwable th8) {
-                            th7.addSuppressed(th8);
-                            throw th7;
                         }
                     }
+                    ui4Var.h1 = elapsedRealtime;
                 }
-            } catch (Throwable th9) {
-                th = th9;
-                r4 = file;
-            }
-        } else if (!file.exists()) {
-            return -1;
-        }
-        return 0;
-    }
-
-    public static boolean d() {
-        ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - oj7.e1().getLong("speech_models_checked", 0L);
-        if (a2 == null) {
-            return true;
-        }
-        if (currentTimeMillis > (a2.isEmpty() ? 3600000L : 86400000L)) {
-            return true;
-        }
-        if (a2.isEmpty() && b == 0) {
-            return true;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(o21.c);
-        sb.append("/");
-        sb.append(DictationAsr.B0());
-        return !sb.toString().equals(oj7.e1().getString("speech_models_build", null));
-    }
-
-    public static synchronized CountDownLatch e() {
-        synchronized (oq3.class) {
-            CountDownLatch countDownLatch = c;
-            if (countDownLatch != null) {
-                return countDownLatch;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = b;
-            if (j != 0 && elapsedRealtime - j < 60000) {
-                return null;
-            }
-            int k = ilc.k();
-            if (!ilc.q(k)) {
-                return null;
-            }
-            b = elapsedRealtime;
-            CountDownLatch countDownLatch2 = new CountDownLatch(1);
-            c = countDownLatch2;
-            TLRPC.TL_messages_getTranscriptionModels tL_messages_getTranscriptionModels = new TLRPC.TL_messages_getTranscriptionModels();
-            tL_messages_getTranscriptionModels.version = DictationAsr.B0();
-            ConnectionsManager.getInstance(k).sendRequest(tL_messages_getTranscriptionModels, new tf(countDownLatch2, (byte) 20));
-            return countDownLatch2;
-        }
-    }
-
-    public static TLRPC.TL_transcriptionModel f(ArrayList arrayList, String... strArr) {
-        if (arrayList == null) {
-            return null;
-        }
-        String[] strArr2 = (String[]) strArr.clone();
-        Arrays.sort(strArr2);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.TL_transcriptionModel tL_transcriptionModel = (TLRPC.TL_transcriptionModel) obj;
-            String[] strArr3 = (String[]) tL_transcriptionModel.languages.toArray(new String[0]);
-            Arrays.sort(strArr3);
-            if (Arrays.equals(strArr2, strArr3)) {
-                return tL_transcriptionModel;
-            }
-        }
-        return null;
-    }
-
-    public static void g(File file) {
-        oj7.e1().edit().remove("speech_doc_" + file.getName()).apply();
-    }
-
-    public static boolean h() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = d;
-        if (j == 0 || elapsedRealtime - j > 60000) {
-            d = elapsedRealtime;
-            if (d()) {
-                e();
-            }
-        }
-        ArrayList a2 = a();
-        if (a2 != null) {
-            int size = a2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = a2.get(i);
-                i++;
-                if (j((TLRPC.TL_transcriptionModel) obj)) {
-                    return true;
+                ui4Var.k(ti4Var, tL_error);
+                Runnable runnable3 = ti4Var.l;
+                if (runnable3 != null) {
+                    runnable3.run();
+                    return;
                 }
-            }
+                return;
         }
-        return false;
-    }
-
-    public static boolean i(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file) {
-        if (tL_transcriptionModel == null || !file.exists()) {
-            return false;
-        }
-        SharedPreferences e1 = oj7.e1();
-        StringBuilder sb = new StringBuilder("speech_doc_");
-        sb.append(file.getName());
-        return e1.getLong(sb.toString(), 0L) != tL_transcriptionModel.document.id;
-    }
-
-    public static boolean j(TLRPC.TL_transcriptionModel tL_transcriptionModel) {
-        return (tL_transcriptionModel.languages.isEmpty() || tL_transcriptionModel.languages.contains("tinylid") || tL_transcriptionModel.languages.contains("silero-vad") || tL_transcriptionModel.languages.contains("tinypar")) ? false : true;
-    }
-
-    public static void k() {
-        CountDownLatch e = e();
-        if (e != null) {
-            new Thread(new lq3(e, (byte) 0), "DictationModels").start();
-        }
-    }
-
-    public static void l(ArrayList arrayList) {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((TLRPC.TL_transcriptionModel) obj).serializeToStream(serializedData);
-        }
-        oj7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis()).putString("speech_models_build", o21.c + "/" + DictationAsr.B0()).apply();
-        serializedData.cleanup();
     }
 }

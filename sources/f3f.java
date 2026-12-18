@@ -1,27 +1,27 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class f3f {
-    public static y56 a() {
-        x56 x56Var = (x56) cn7.c().a(x56.class);
-        zle zleVar = x56Var.b;
-        zleVar.getClass();
-        ndf ndfVar = x56Var.a;
-        y56 y56Var = new y56(zleVar, ndfVar, (Executor) x56Var.c.a.get());
-        s9d s9dVar = new s9d();
-        s9dVar.c = y56Var.f;
-        dyd dydVar = new dyd((byte) 9);
-        dydVar.c = y56.e();
-        s9dVar.d = new b4f(dydVar);
-        oy oyVar = new oy(s9dVar, 1);
-        Task task = ndfVar.e;
-        n4c.c(1, new re1(ndfVar, oyVar, dxe.c, task.isSuccessful() ? (String) task.getResult() : n96.c.a(ndfVar.g), (byte) 3));
-        ((AtomicInteger) ((zle) y56Var.d.get()).b).incrementAndGet();
-        return y56Var;
+public final class f3f extends c4 {
+    public static final Parcelable.Creator<f3f> CREATOR = new roe((byte) 27);
+    public final int a;
+    public final int b;
+
+    public f3f(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        hkf.s(parcel, r);
     }
 }

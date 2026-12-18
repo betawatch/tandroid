@@ -1,22 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import j$.util.Objects;
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class w7e {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            throw new NullPointerException("null key in entry: null=" + obj2);
-        }
-        if (obj2 != null) {
-            return;
-        }
-        throw new NullPointerException("null value in entry: " + obj + "=null");
+public final class w7e extends g5e {
+    public final /* synthetic */ d8e c;
+
+    public w7e(d8e d8eVar) {
+        this.c = d8eVar;
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        d8e d8eVar = this.c;
+        brf.a(i, d8eVar.e);
+        Object[] objArr = d8eVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // p4e
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.e;
     }
 }

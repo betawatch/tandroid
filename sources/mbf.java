@@ -1,18 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mbf implements iz7 {
-    public static final mbf a = new mbf();
+public final class mbf extends dse {
+    private static final mbf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
 
     static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+        mbf mbfVar = new mbf();
+        zzb = mbfVar;
+        dse.k(mbf.class, mbfVar);
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static /* synthetic */ void n(mbf mbfVar, int i) {
+        mbfVar.zzd |= 128;
+        mbfVar.zzl = i;
+    }
+
+    public static /* synthetic */ void o(mbf mbfVar, int i) {
+        mbfVar.zzd |= 256;
+        mbfVar.zzm = i;
+    }
+
+    public static /* synthetic */ void p(mbf mbfVar, int i) {
+        mbfVar.zzd |= 8;
+        mbfVar.zzh = i;
+    }
+
+    public static /* synthetic */ void q(mbf mbfVar, long j) {
+        mbfVar.zzd |= 16;
+        mbfVar.zzi = j;
+    }
+
+    public static /* synthetic */ void r(mbf mbfVar, long j) {
+        mbfVar.zzd |= 32;
+        mbfVar.zzj = j;
+    }
+
+    public static /* synthetic */ void s(mbf mbfVar) {
+        mbfVar.zzd |= 512;
+        mbfVar.zzn = 772604006L;
+    }
+
+    public static /* synthetic */ void t(mbf mbfVar, String str) {
+        str.getClass();
+        mbfVar.zzd |= 4;
+        mbfVar.zzg = str;
+    }
+
+    public static /* synthetic */ void u(mbf mbfVar) {
+        mbfVar.zzd |= 64;
+        mbfVar.zzk = false;
+    }
+
+    public static /* synthetic */ void v(mbf mbfVar) {
+        mbfVar.zzd |= 1;
+        mbfVar.zze = "8.0.0";
+    }
+
+    public static /* synthetic */ void w(mbf mbfVar, String str) {
+        mbfVar.zzd |= 2;
+        mbfVar.zzf = str;
+    }
+
+    public static bbf x() {
+        return (bbf) zzb.f();
+    }
+
+    @Override // dse
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new v0f(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+        }
+        if (i2 == 3) {
+            return new mbf();
+        }
+        if (i2 == 4) {
+            return new bbf(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

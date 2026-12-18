@@ -1,127 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class of0 extends Drawable implements Drawable.Callback {
-    public static int[] s;
-    public final Context a;
-    public final io b;
-    public Drawable c;
-    public Drawable d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+public final /* synthetic */ class of0 implements rf0 {
+    public final /* synthetic */ sf0 a;
+    public final /* synthetic */ nee[] b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ a36[] d;
 
-    public of0(Context context) {
-        this.a = context;
-        io ioVar = new io(false, false, false);
-        this.b = ioVar;
-        ioVar.x(bm.q1("fonts/rcondensedbold.ttf"));
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(10.0f));
-        ioVar.b = 17;
-        ioVar.setCallback(this);
-        ioVar.U = true;
-        if (s != null) {
-            return;
+    public /* synthetic */ of0(sf0 sf0Var, nee[] neeVarArr, Runnable[] runnableArr, a36[] a36VarArr) {
+        this.a = sf0Var;
+        this.b = neeVarArr;
+        this.c = runnableArr;
+        this.d = a36VarArr;
+    }
+
+    @Override // rf0
+    public final void dispose() {
+        sf0 sf0Var = this.a;
+        nee[] neeVarArr = this.b;
+        Runnable[] runnableArr = this.c;
+        a36[] a36VarArr = this.d;
+        neeVarArr[0] = null;
+        if (sf0Var.e.contains(runnableArr)) {
+            iu3 iu3Var = Utilities.e;
+            iu3Var.getClass();
+            for (Runnable runnable : runnableArr) {
+                iu3Var.a(runnable);
+            }
+            sf0Var.e.remove(runnableArr);
         }
-        s = new int[]{R.drawable.profile_level1_inner, R.drawable.profile_level1_outer, R.drawable.profile_level2_inner, R.drawable.profile_level2_outer, R.drawable.profile_level3_inner, R.drawable.profile_level3_outer, R.drawable.profile_level4_inner, R.drawable.profile_level4_outer, R.drawable.profile_level5_inner, R.drawable.profile_level5_outer, R.drawable.profile_level6_inner, R.drawable.profile_level6_outer, R.drawable.profile_level7_inner, R.drawable.profile_level7_outer, R.drawable.profile_level8_inner, R.drawable.profile_level8_outer, R.drawable.profile_level9_inner, R.drawable.profile_level9_outer, R.drawable.profile_level10_inner, R.drawable.profile_level10_outer, R.drawable.profile_level20_inner, R.drawable.profile_level20_outer, R.drawable.profile_level30_inner, R.drawable.profile_level30_outer, R.drawable.profile_level40_inner, R.drawable.profile_level40_outer, R.drawable.profile_level50_inner, R.drawable.profile_level50_outer, R.drawable.profile_level60_inner, R.drawable.profile_level60_outer, R.drawable.profile_level70_inner, R.drawable.profile_level70_outer, R.drawable.profile_level80_inner, R.drawable.profile_level80_outer, R.drawable.profile_level90_inner, R.drawable.profile_level90_outer, R.drawable.profile_level_minus_inner, R.drawable.profile_level_minus_outer};
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.d;
-        if (drawable == null || this.c == null) {
-            return;
-        }
-        drawable.draw(canvas);
-        this.c.draw(canvas);
-        canvas.save();
-        canvas.translate(getBounds().exactCenterX(), getBounds().exactCenterY());
-        this.b.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        Drawable drawable = this.c;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-        }
-        Drawable drawable2 = this.d;
-        if (drawable2 != null) {
-            drawable2.setBounds(getBounds());
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        int o = hp2.o(this.e, i);
-        if (this.e != o) {
-            this.e = o;
-            Drawable drawable = this.c;
-            if (drawable != null) {
-                drawable.setColorFilter(o, PorterDuff.Mode.MULTIPLY);
-                invalidateSelf();
+        for (a36 a36Var : a36VarArr) {
+            Bitmap bitmap = (Bitmap) sf0Var.b.remove(a36Var);
+            sf0Var.c.remove(a36Var);
+            if (bitmap != null) {
+                bitmap.recycle();
             }
         }
-        int o2 = hp2.o(this.f, i);
-        if (this.f != o2) {
-            this.f = o2;
-            if (this.c != null) {
-                this.d.setColorFilter(o2, PorterDuff.Mode.MULTIPLY);
-                invalidateSelf();
-            }
-        }
-        int o3 = hp2.o(this.h, i);
-        if (this.h != o3) {
-            this.h = o3;
-            this.b.v(o3, false);
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

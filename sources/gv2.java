@@ -1,51 +1,50 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class gv2 extends dad {
-    public final /* synthetic */ byte b;
+public final class gv2 extends f98 implements Serializable {
+    public final Comparator[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gv2(String str, x9d x9dVar, int i, byte b) {
-        super(str, x9dVar, i);
-        this.b = b;
+    public gv2(g71 g71Var, g71 g71Var2) {
+        this.a = new Comparator[]{g71Var, g71Var2};
     }
 
-    @Override // dad
-    public final void a() {
-        byte b = this.b;
-        x9d x9dVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    x9dVar.b();
-                    break;
-                } catch (y9d e) {
-                    wl4 wl4Var = x9dVar.d;
-                    wl4Var.d(e);
-                    ArrayList arrayList = (ArrayList) wl4Var.u();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        aa5 aa5Var = (aa5) obj;
-                        try {
-                            try {
-                                bm.f3(new pv6((Object) aa5Var.c, wl4Var.b, aa5Var.a, (Object) "connect error: ".concat(ba5.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            aa5Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                x9dVar.d();
-                break;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof gv2) {
+            return Arrays.equals(this.a, ((gv2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return y40.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

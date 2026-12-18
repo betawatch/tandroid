@@ -1,176 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.os.ParcelFileDescriptor;
-import android.system.ErrnoException;
-import android.system.Os;
-import android.system.OsConstants;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class bic extends kdf {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class bic extends sn9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lic b;
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            vrb.c(e2);
-            return false;
-        }
+    public /* synthetic */ bic(lic licVar, byte b) {
+        this.a = b;
+        this.b = licVar;
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
-            return;
-        }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    @Override // kdf
-    public Typeface a(Context context, as4 as4Var, Resources resources, int i) {
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (bs4 bs4Var : as4Var.a) {
-                File c2 = ldf.c(context);
-                if (c2 == null) {
-                    return null;
+    @Override // sn9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        jw3 jw3Var;
+        byte b = this.a;
+        lic licVar = this.b;
+        switch (b) {
+            case 0:
+                licVar.H0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (jw3Var = licVar.l1) != null) {
+                    jw3Var.f(i, i2);
+                    licVar.G0();
+                    break;
                 }
-                try {
-                    if (ldf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
-                        c2.delete();
-                    }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
-                }
-                c2.delete();
-                return null;
-            }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                vrb.c(e2);
-                return null;
-            }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            vrb.c(e3);
-            return null;
+                break;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // kdf
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public Typeface b(Context context, es4[] es4VarArr, int i) {
-        File file;
-        File c2;
-        Typeface createFromFile;
-        String readlink;
-        if (es4VarArr.length >= 1) {
-            try {
-                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(kdf.e(es4VarArr, i).a, "r", null);
-                if (openFileDescriptor != null) {
-                    try {
-                        try {
-                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
-                        } finally {
-                        }
-                    } catch (ErrnoException unused) {
-                    }
-                    try {
-                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
-                            file = new File(readlink);
-                            if (file == null && file.canRead()) {
-                                Typeface createFromFile2 = Typeface.createFromFile(file);
-                                openFileDescriptor.close();
-                                return createFromFile2;
-                            }
-                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                            c2 = ldf.c(context);
-                            if (c2 != null) {
-                                try {
-                                } catch (RuntimeException unused2) {
-                                } catch (Throwable th) {
-                                    c2.delete();
-                                    throw th;
-                                }
-                                if (ldf.b(c2, fileInputStream)) {
-                                    createFromFile = Typeface.createFromFile(c2.getPath());
-                                    c2.delete();
-                                    fileInputStream.close();
-                                    openFileDescriptor.close();
-                                    return createFromFile;
-                                }
-                                c2.delete();
-                            }
-                            createFromFile = null;
-                            fileInputStream.close();
-                            openFileDescriptor.close();
-                            return createFromFile;
-                        }
-                        c2 = ldf.c(context);
-                        if (c2 != null) {
-                        }
-                        createFromFile = null;
-                        fileInputStream.close();
-                        openFileDescriptor.close();
-                        return createFromFile;
-                    } finally {
-                    }
-                    file = null;
-                    if (file == null) {
-                    }
-                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                } else if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                    return null;
-                }
-            } catch (IOException unused3) {
-            }
-        }
-        return null;
     }
 }

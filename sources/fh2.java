@@ -1,45 +1,50 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class fh2 implements ResultCallback {
-    public final /* synthetic */ nzb a;
-    public final /* synthetic */ om1 b;
+public final class fh2 extends hk9 {
+    public float q1;
+    public long r1;
 
-    public fh2(nzb nzbVar, om1 om1Var) {
-        this.a = nzbVar;
-        this.b = om1Var;
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        om1 om1Var;
-        f24 f24Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            om1Var = this.b;
-            if (!hasNext) {
-                om1Var.onComplete(null);
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        long min = Math.min(16L, System.currentTimeMillis() - this.r1);
+        this.r1 = System.currentTimeMillis();
+        RectF rectF = cm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.saveLayerAlpha(rectF, (int) (this.q1 * 255.0f), 31);
+        super.draw(canvas);
+        canvas.restore();
+        if (!isEnabled()) {
+            float f = this.q1;
+            if (f != 0.0f) {
+                this.q1 = fr1.v(min, 150.0f, f, 0.0f);
+                invalidate();
+                if (this.q1 == 0.0f) {
+                    setVisibility(8);
+                    return;
+                }
                 return;
             }
-            f24Var = (f24) it.next();
-        } while (!this.a.equals(f24Var.c));
-        f24Var.k();
-        om1Var.onComplete(f24Var);
+        }
+        if (isEnabled()) {
+            float f2 = this.q1;
+            if (f2 != 1.0f) {
+                this.q1 = ny6.A(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        }
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 8 || this.q1 == 0.0f) {
+            return;
+        }
+        this.q1 = 0.0f;
     }
 }

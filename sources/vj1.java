@@ -1,143 +1,111 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.Activity;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vj1 implements ww4 {
-    public final d03 a;
-    public final int b;
-    public final g21 c;
-    public final /* synthetic */ byte d;
-    public final Object e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vj1 extends FrameLayout implements c6c {
+    public final vi8 a;
+    public final uj1 b;
+    public final t3b c;
+    public final TextView d;
+    public final TextView e;
+    public final LinearLayout f;
+    public final /* synthetic */ ck1 h;
 
-    public vj1(Object obj, d03 d03Var, int i, g21 g21Var, byte b) {
-        this.d = b;
-        this.a = d03Var;
-        this.b = i;
-        this.c = g21Var;
-        this.e = obj;
-    }
-
-    public final Object a(lq4 lq4Var, qz2 qz2Var) {
-        Object b = zpe.b(new tj1(lq4Var, this, null, (byte) 0), qz2Var);
-        return b == m03.a ? b : qjc.a;
-    }
-
-    public final String b() {
-        ArrayList arrayList = new ArrayList(4);
-        v54 v54Var = v54.a;
-        d03 d03Var = this.a;
-        if (d03Var != v54Var) {
-            arrayList.add("context=" + d03Var);
-        }
-        int i = this.b;
-        if (i != -3) {
-            arrayList.add("capacity=" + i);
-        }
-        g21 g21Var = g21.a;
-        g21 g21Var2 = this.c;
-        if (g21Var2 != g21Var) {
-            arrayList.add("onBufferOverflow=" + g21Var2);
-        }
-        return getClass().getSimpleName() + '[' + eo2.f(arrayList, ", ", null, null, null, 62) + ']';
-    }
-
-    @Override // kq4
-    public final Object g(lq4 lq4Var, qz2 qz2Var) {
-        Object a;
-        switch (this.d) {
-            case 1:
-                int i = this.b;
-                m03 m03Var = m03.a;
-                qjc qjcVar = qjc.a;
-                if (i == -3) {
-                    d03 context = qz2Var.getContext();
-                    Boolean bool = Boolean.FALSE;
-                    jp2 jp2Var = new jp2((byte) 2);
-                    d03 d03Var = this.a;
-                    d03 plus = !((Boolean) d03Var.fold(bool, jp2Var)).booleanValue() ? context.plus(d03Var) : hpe.a(context, d03Var, false);
-                    if (gy5.a(plus, context)) {
-                        a = ((kq4) this.e).g(lq4Var, qz2Var);
-                        if (a != m03Var) {
-                            a = qjcVar;
-                        }
-                        if (a != m03Var) {
-                            return qjcVar;
-                        }
-                    } else {
-                        bm2 bm2Var = bm2.b;
-                        if (gy5.a(plus.get(bm2Var), context.get(bm2Var))) {
-                            d03 context2 = qz2Var.getContext();
-                            if (!(lq4Var instanceof gha)) {
-                                lq4Var = new xq4(lq4Var, context2);
-                            }
-                            a = y6e.a(plus, lq4Var, itd.b(plus), new uj1(this, null, (byte) 1), qz2Var);
-                            if (a != m03Var) {
-                                return qjcVar;
-                            }
-                        }
-                    }
-                    return a;
-                }
-                a = a(lq4Var, qz2Var);
-                if (a != m03Var) {
-                    return qjcVar;
-                }
-                return a;
-            default:
-                return a(lq4Var, qz2Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vj1(ck1 ck1Var, Activity activity) {
+        super(activity);
+        f6c f6cVar;
+        int i;
+        f6c f6cVar2;
+        this.h = ck1Var;
+        Context context = getContext();
+        f6cVar = ((e) ck1Var).resourceProvider;
+        vi8 vi8Var = new vi8(context, f6cVar);
+        this.a = vi8Var;
+        vi8Var.setProgressToGradient(1.0f);
+        vi8Var.J = true;
+        addView(vi8Var, zdf.e(-1, -1, v18.D1));
+        Context context2 = getContext();
+        i = ((e) ck1Var).currentAccount;
+        long j = ck1Var.a;
+        f6cVar2 = ((e) ck1Var).resourceProvider;
+        uj1 uj1Var = new uj1(this, context2, i, j, f6cVar2);
+        this.b = uj1Var;
+        boolean z = ck1Var.d;
+        addView(uj1Var, zdf.d(-1, z ? 230.0f : 190.0f, 80, 0.0f, 0.0f, 0.0f, z ? 24.0f : 0.0f));
+        if (ck1Var instanceof jn5) {
+            t3b t3bVar = new t3b(getContext());
+            this.c = t3bVar;
+            t3bVar.setGravity(19);
+            int i2 = j6c.u8;
+            t3bVar.setTextColor(ck1Var.getThemedColor(i2));
+            t3bVar.setTypeface(cm.o());
+            t3bVar.l(on6.M0(2131752526, null), false);
+            t3bVar.setAlpha(0.0f);
+            a();
+            addView(t3bVar, zdf.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
+            LinearLayout linearLayout = new LinearLayout(activity);
+            this.f = linearLayout;
+            linearLayout.setOrientation(0);
+            linearLayout.setBackground(j6c.d0(j6c.p1(0.065f, -16777216), -16777216));
+            linearLayout.setGravity(17);
+            linearLayout.setPadding(cm.M(4.0f), cm.M(4.0f), cm.M(4.0f), cm.M(4.0f));
+            TextView textView = new TextView(activity);
+            this.d = textView;
+            textView.setTextSize(1, 12.0f);
+            textView.setTextColor(uj1Var.h.getTextColor());
+            TextView textView2 = new TextView(activity);
+            this.e = textView2;
+            textView2.setTextSize(1, 12.0f);
+            textView2.setTextColor((ck1Var.d && ck1Var.s == -1) ? ck1Var.getThemedColor(i2) : -1);
+            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = ck1Var.c;
+            textView.setText(cm.V2(on6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
+            textView2.setText(on6.M0(2131753340, null));
+            linearLayout.addView(textView);
+            linearLayout.addView(textView2, zdf.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, zdf.e(-1, -2, 80));
         }
     }
 
-    @Override // ww4
-    public final kq4 m(int i, g21 g21Var) {
-        g21 g21Var2;
-        d03 d03Var = this.a;
-        d03Var.getClass();
-        g21 g21Var3 = g21.a;
-        g21 g21Var4 = this.c;
-        int i2 = this.b;
-        if (g21Var != g21Var3) {
-            g21Var2 = g21Var;
+    public final void a() {
+        float f;
+        boolean z = getResources().getConfiguration().orientation == 2;
+        int i = (cm.R1() || !z) ? 20 : 18;
+        t3b t3bVar = this.c;
+        t3bVar.setTextSize(i);
+        if (cm.R1()) {
+            f = -2.0f;
         } else {
-            if (i2 != -3) {
-                if (i != -3) {
-                    if (i2 != -2) {
-                        if (i != -2) {
-                            i += i2;
-                            if (i < 0) {
-                                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            }
-                        }
-                    }
-                }
-                i = i2;
-            }
-            g21Var2 = g21Var4;
+            f = z ? 4 : 0;
         }
-        if (d03Var.equals(d03Var) && i == i2 && g21Var2 == g21Var4) {
-            return this;
-        }
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return new vj1((va3) obj, d03Var, i, g21Var2, (byte) 0);
-            default:
-                return new vj1((kq4) obj, d03Var, i, g21Var2, (byte) 1);
-        }
+        t3bVar.setTranslationY(cm.M(f));
     }
 
-    public final String toString() {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return "block[" + ((va3) obj) + "] -> " + b();
-            default:
-                return ((kq4) obj) + " -> " + b();
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.u8));
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        t3b t3bVar = this.c;
+        if (t3bVar != null) {
+            ck1 ck1Var = this.h;
+            int i = -1;
+            t3bVar.setTextColor((!ck1Var.d || ck1Var.s == -1) ? ck1Var.getThemedColor(j6c.u8) : -1);
+            if (ck1Var.d && ck1Var.s == -1) {
+                i = ck1Var.getThemedColor(j6c.u8);
+            }
+            this.e.setTextColor(i);
         }
     }
 }

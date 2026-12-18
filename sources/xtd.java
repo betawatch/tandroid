@@ -1,14 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class xtd {
-    public static final yb4 a;
-    public static final yb4[] b;
+import j$.util.Objects;
 
-    static {
-        yb4 yb4Var = new yb4("moduleinstall", 7L);
-        a = yb4Var;
-        b = new yb4[]{yb4Var};
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xtd implements ju2, z4g {
+    public final /* synthetic */ byte a;
+
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    @Override // ju2
+    public final Object x(pp2 pp2Var) {
+        switch (this.a) {
+            case 0:
+                return new eud();
+            default:
+                return new en2((byte) 0);
+        }
     }
 }

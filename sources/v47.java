@@ -1,63 +1,63 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class v47 implements c37 {
-    public final y47 a;
+public class v47 {
+    public static final v47 i = new v47(new u47());
+    public static final String j = "0";
+    public static final String k = "1";
+    public static final String l = "2";
+    public static final String m = "3";
+    public static final String n = "4";
+    public static final String o = "5";
+    public static final String p = "6";
+    public static final String q = "7";
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
 
-    public v47(y47 y47Var) {
-        this.a = y47Var;
+    public v47(u47 u47Var) {
+        this.a = ovc.n0(u47Var.a);
+        this.c = ovc.n0(u47Var.b);
+        this.b = u47Var.a;
+        this.d = u47Var.b;
+        this.e = u47Var.c;
+        this.f = u47Var.d;
+        this.g = u47Var.e;
+        this.h = u47Var.f;
+    }
+
+    public final u47 a() {
+        u47 u47Var = new u47();
+        u47Var.a = this.b;
+        u47Var.b = this.d;
+        u47Var.c = this.e;
+        u47Var.d = this.f;
+        u47Var.e = this.g;
+        u47Var.f = this.h;
+        return u47Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || obj.getClass() != v47.class) {
+        if (!(obj instanceof v47)) {
             return false;
         }
-        return Objects.equals(this.a, ((v47) obj).a);
+        v47 v47Var = (v47) obj;
+        return this.b == v47Var.b && this.d == v47Var.d && this.e == v47Var.e && this.f == v47Var.f && this.g == v47Var.g && this.h == v47Var.h;
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a);
-    }
-
-    @Override // c37
-    public final void e() {
-    }
-
-    @Override // c37
-    public final void b(int i) {
-    }
-
-    @Override // c37
-    public final void a(int i, pia piaVar) {
-    }
-
-    @Override // c37
-    public final void d(int i, m96 m96Var) {
-    }
-
-    @Override // c37
-    public final void f(int i, wo8 wo8Var) {
-    }
-
-    @Override // c37
-    public final void g(int i, pja pjaVar) {
-    }
-
-    @Override // c37
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override // c37
-    public final void h(int i, hp8 hp8Var, wo8 wo8Var, boolean z, boolean z2) {
-    }
-
-    @Override // c37
-    public final void i(int i, lja ljaVar, boolean z, boolean z2, int i2) {
+        long j2 = this.b;
+        int i2 = ((int) (j2 ^ (j2 >>> 32))) * 31;
+        long j3 = this.d;
+        return ((((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
     }
 }

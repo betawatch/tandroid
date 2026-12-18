@@ -1,53 +1,51 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ywf extends AbstractList implements RandomAccess, mvf {
-    public final kvf a;
+public final class ywf extends v4g {
+    private static final ywf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private y4g zzg;
+    private y4g zzh;
+    private d5g zzi;
+    private d5g zzj;
+    private int zzk;
 
-    public ywf(kvf kvfVar) {
-        this.a = kvfVar;
+    static {
+        ywf ywfVar = new ywf();
+        zzb = ywfVar;
+        v4g.e(ywf.class, ywfVar);
     }
 
-    @Override // mvf
-    public final Object b(int i) {
-        return this.a.b.get(i);
+    public ywf() {
+        w4g w4gVar = w4g.d;
+        this.zzg = w4gVar;
+        this.zzh = w4gVar;
+        r6g r6gVar = r6g.d;
+        this.zzi = r6gVar;
+        this.zzj = r6gVar;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        return this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return new bsd(this);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new afe(this, i);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override // mvf
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // mvf
-    public final mvf zzd() {
-        return this;
+    @Override // v4g
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new s6g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", e4g.s, "zzg", "zzh", "zzi", "zzj", "zzk", bt7.n});
+        }
+        if (i2 == 3) {
+            return new ywf();
+        }
+        if (i2 == 4) {
+            return new vye(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

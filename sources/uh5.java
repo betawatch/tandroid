@@ -1,49 +1,38 @@
 // default package
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class uh5 extends vy0 {
-    public rsc h1;
-    public sh5 i1;
-    public LinearLayout j1;
-    public TextView[] k1;
-    public float l1;
-    public int m1;
+public final class uh5 extends mn9 {
+    public final /* synthetic */ rk5 a;
 
-    public final void y0() {
-        TextView[] textViewArr = this.k1;
-        int i = this.m1;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.l1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.m1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.l1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
-                }
+    public uh5(rk5 rk5Var) {
+        this.a = rk5Var;
+    }
+
+    @Override // mn9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, zn9 zn9Var) {
+        int U = RecyclerView.U(view);
+        if (U >= 0) {
+            rect.setEmpty();
+            mk5 mk5Var = this.a.H1;
+            int i = mk5Var.K;
+            if (U < i || U >= mk5Var.L) {
+                return;
             }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
+            int i2 = U - i;
+            int i3 = rk5.t5 ? 6 : 2;
+            int i4 = i2 % i3;
+            if (i4 == 0) {
+                rect.right = cm.M(2.0f);
+            } else if (i4 == i3 - 1) {
+                rect.left = cm.M(2.0f);
+            } else {
+                rect.left = cm.M(1.0f);
+            }
         }
-        this.j1.setTranslationX(measuredWidth2);
-        this.i1.invalidate();
     }
 }

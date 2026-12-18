@@ -1,26 +1,44 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class cr1 extends zb2 {
-    public final /* synthetic */ gw1 O;
+public final /* synthetic */ class cr1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ zw1 c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cr1(gw1 gw1Var, Activity activity, int i, TLRPC.Document document, cyb cybVar) {
-        super(activity, i, document, cybVar);
-        this.O = gw1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ cr1(int i, zw1 zw1Var, boolean z) {
+        this.b = i;
+        this.c = zw1Var;
+        this.d = z;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        gw1 gw1Var = this.O;
-        float y2 = gw1Var.g1.getY() + y;
-        this.L = gw1Var.m1.getBackgroundSizeY();
-        this.K = y2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        zw1 zw1Var = this.c;
+        byte b2 = this.b;
+        switch (b) {
+            case 0:
+                zw1Var.od(b2, z);
+                break;
+            default:
+                if (b2 != 2) {
+                    zw1Var.na();
+                    zw1Var.Jc();
+                }
+                ws2.f(d51.b0(zw1Var), b2, z);
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ cr1(zw1 zw1Var, boolean z, int i) {
+        this.c = zw1Var;
+        this.d = z;
+        this.b = i;
     }
 }

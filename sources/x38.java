@@ -1,36 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class x38 extends View {
-    public final Paint a;
-    public float b;
+public final /* synthetic */ class x38 implements ToDoubleFunction {
+    public final /* synthetic */ byte a;
 
-    public x38(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(2.0f));
+    public /* synthetic */ x38(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 0.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-4.27f, -7.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override // java.util.function.ToDoubleFunction
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return t8b.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return t8b.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return t8b.U0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((v0d) obj).a;
+        }
     }
 }

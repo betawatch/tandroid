@@ -1,54 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sg6 b;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ qg6(sg6 sg6Var, byte b) {
-        this.a = b;
-        this.b = sg6Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qg6 {
+    public rv2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+
+    public final void a() {
+        boolean z = this.d;
+        rv2 rv2Var = this.a;
+        this.c = z ? rv2Var.f() : rv2Var.j();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        sg6 sg6Var = this.b;
-        switch (b) {
-            case 0:
-                sg6Var.u();
-                uv7.f(sg6Var.e).k(uv7.H2, Long.valueOf(sg6Var.s.id));
-                sg6Var.E(true);
-                break;
-            case 1:
-                sg6Var.A();
-                break;
-            case 2:
-                sg6Var.B();
-                break;
-            case 3:
-                uv7.f(sg6Var.e).k(uv7.H2, Long.valueOf(sg6Var.j()));
-                break;
-            case 4:
-            case 7:
-                sg6Var.G();
-                break;
-            case 5:
-                sg6Var.B();
-                break;
-            case 6:
-                if (!sg6Var.w) {
-                    sg6Var.x();
-                    break;
-                }
-                break;
-            case 8:
-                sg6Var.A();
-                break;
-            default:
-                sg6Var.f();
-                break;
+    public final void b(int i, View view) {
+        rv2 rv2Var = this.a;
+        int k = Integer.MIN_VALUE == rv2Var.a ? 0 : rv2Var.k() - rv2Var.a;
+        if (k >= 0) {
+            boolean z = this.d;
+            rv2 rv2Var2 = this.a;
+            if (z) {
+                int a = rv2Var2.a(view);
+                rv2 rv2Var3 = this.a;
+                this.c = (Integer.MIN_VALUE != rv2Var3.a ? rv2Var3.k() - rv2Var3.a : 0) + a;
+            } else {
+                this.c = rv2Var2.d(view);
+            }
+            this.b = i;
+            return;
         }
+        this.b = i;
+        boolean z2 = this.d;
+        rv2 rv2Var4 = this.a;
+        if (!z2) {
+            int d = rv2Var4.d(view);
+            int j = d - this.a.j();
+            this.c = d;
+            if (j > 0) {
+                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+                if (f < 0) {
+                    this.c -= Math.min(j, -f);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int f2 = (rv2Var4.f() - k) - this.a.a(view);
+        this.c = this.a.f() - f2;
+        if (f2 > 0) {
+            int b = this.c - this.a.b(view);
+            int j2 = this.a.j();
+            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
+            if (min < 0) {
+                this.c = Math.min(f2, -min) + this.c;
+            }
+        }
+    }
+
+    public final void c() {
+        this.b = -1;
+        this.c = TLObject.FLAG_31;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

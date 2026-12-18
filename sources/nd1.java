@@ -1,63 +1,68 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class nd1 {
-    public final int a;
-    public final Drawable b;
-    public final e61 c;
-    public final gn d;
-    public final gn e;
-    public final RectF f;
-    public String g;
-    public xub h;
-    public xub i;
-    public float j;
-    public boolean k;
-    public final /* synthetic */ od1 l;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class nd1 extends an0 {
+    public final /* synthetic */ byte s;
 
-    public nd1(od1 od1Var, int i) {
-        this.l = od1Var;
-        this.c = new e61(od1Var);
-        f73 f73Var = f73.h;
-        this.d = new gn(od1Var, 0L, 260L, f73Var);
-        this.e = new gn(od1Var, 0L, 260L, f73Var);
-        this.f = new RectF();
-        this.a = i;
-        this.b = od1Var.getContext().getResources().getDrawable(i < 0 ? R.drawable.caption_arrow_up : R.drawable.caption_arrow_down).mutate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nd1(int i, f6c f6cVar) {
+        super(i, f6cVar);
+        this.s = (byte) 2;
     }
 
-    public final float a() {
-        float M = bm.M(30.0f);
-        int i = this.a;
-        od1 od1Var = this.l;
-        if (i < 0) {
-            float f = M / 2.0f;
-            return Math.max(bm.M(8.0f) + f, (od1Var.h - bm.M(8.0f)) - f);
+    @Override // an0, zm0
+    public final int C1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.C1();
         }
-        return (M / 2.0f) + od1Var.n + bm.M(8.0f);
     }
 
-    public final void b(String str) {
-        xub xubVar;
-        if (TextUtils.equals(str, this.g)) {
-            return;
+    @Override // an0, zm0
+    public final int G0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.G0();
         }
-        this.g = str;
-        od1 od1Var = this.l;
-        if (str == null) {
-            xubVar = null;
-        } else {
-            xub xubVar2 = new xub(str, 14.0f, bm.o());
-            xubVar2.p = o40.d(110.0f, od1Var.getWidth(), bm.M(40.0f));
-            xubVar = xubVar2;
+    }
+
+    @Override // an0, zm0
+    public final int O() {
+        switch (this.s) {
+            case 2:
+                return c() ? 117440511 : 285212672;
+            default:
+                return super.O();
         }
-        this.h = xubVar;
-        od1Var.invalidate();
+    }
+
+    @Override // an0
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nd1(f6c f6cVar, int i, float f, byte b) {
+        super(f, i, f6cVar);
+        this.s = b;
     }
 }

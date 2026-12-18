@@ -1,10 +1,10 @@
 package org.scilab.forge.jlatexmath;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public class NewEnvironmentMacro extends NewCommandMacro {
     public static void addNewEnvironment(String str, String str2, String str3, int i) {
-        String o = jo4.o(str, "@env");
+        String q = nk4.q(str, "@env");
         StringBuilder sb = new StringBuilder();
         sb.append(str2);
         sb.append(" #");
@@ -12,15 +12,15 @@ public class NewEnvironmentMacro extends NewCommandMacro {
         sb.append(i2);
         sb.append(" ");
         sb.append(str3);
-        NewCommandMacro.addNewCommand(o, sb.toString(), i2);
+        NewCommandMacro.addNewCommand(q, sb.toString(), i2);
     }
 
     public static void addReNewEnvironment(String str, String str2, String str3, int i) {
         if (NewCommandMacro.macrocode.get(str + "@env") == null) {
-            ao0.j(jo4.x("Environment ", str, "is not defined ! Use newenvironment instead ..."));
+            pn0.i(ny6.m("Environment ", str, "is not defined ! Use newenvironment instead ..."));
             return;
         }
-        String o = jo4.o(str, "@env");
+        String q = nk4.q(str, "@env");
         StringBuilder sb = new StringBuilder();
         sb.append(str2);
         sb.append(" #");
@@ -28,6 +28,6 @@ public class NewEnvironmentMacro extends NewCommandMacro {
         sb.append(i2);
         sb.append(" ");
         sb.append(str3);
-        NewCommandMacro.addReNewCommand(o, sb.toString(), i2);
+        NewCommandMacro.addReNewCommand(q, sb.toString(), i2);
     }
 }

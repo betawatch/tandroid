@@ -1,59 +1,50 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class eu3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fu3 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class eu3 implements rkc {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    public /* synthetic */ eu3(fu3 fu3Var, byte b) {
-        this.a = b;
-        this.b = fu3Var;
+    @Override // rkc
+    public final void b(jd8 jd8Var, int i, int i2) {
+        jd8Var.O(i);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fu3 fu3Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    int i = fu3Var.x + 0;
-                    Bitmap bitmap = fu3Var.b;
-                    if (bitmap == null || bitmap.getWidth() != fu3Var.y || fu3Var.b.getHeight() != i) {
-                        Bitmap bitmap2 = fu3Var.b;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                        }
-                        fu3Var.b = Bitmap.createBitmap(fu3Var.y, i, Bitmap.Config.ARGB_8888);
-                        fu3Var.c = new Canvas(fu3Var.b);
-                    }
-                    fu3Var.b.eraseColor(0);
-                    fu3Var.c.save();
-                    fu3Var.c.translate(0.0f, 0);
-                    fu3Var.c(fu3Var.c);
-                    fu3Var.c.restore();
-                    fu3Var.b.prepareToDraw();
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    fu3Var.F = true;
-                }
-                bm.f3(fu3Var.I);
-                break;
-            default:
-                fu3Var.f = false;
-                fu3Var.g();
-                if (!fu3Var.a) {
-                    fu3Var.j();
-                    break;
-                } else if (fu3Var.w == fu3Var.K) {
-                    fu3Var.H = true;
-                    break;
-                }
-                break;
+    @Override // rkc
+    public final int c(ab3 ab3Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = ab3Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
         }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // rkc
+    public final /* synthetic */ void e(int i, jd8 jd8Var) {
+        cyb.d(this, jd8Var, i);
+    }
+
+    @Override // rkc
+    public final int f(ab3 ab3Var, int i, boolean z) {
+        return c(ab3Var, i, z);
+    }
+
+    @Override // rkc
+    public final void d(long j) {
+    }
+
+    @Override // rkc
+    public final void g(ew4 ew4Var) {
+    }
+
+    @Override // rkc
+    public final void a(long j, int i, int i2, int i3, qkc qkcVar) {
     }
 }

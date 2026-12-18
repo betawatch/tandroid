@@ -1,55 +1,16 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public final class dxc {
-    public float a;
-    public float b;
-
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = cxc.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
-        }
-        if (i == 2) {
-            return 0.0f;
-        }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        ld8.h();
-        return 0.0f;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
-        }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
-            }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
-        }
-        return displaySize;
-    }
+    public String a;
+    public int b = TLObject.FLAG_12;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public HashMap f;
 }

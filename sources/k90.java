@@ -1,46 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class k90 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public String e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
-    public w90 j;
-    public r90 k;
-    public o90 l;
-    public byte m;
+import android.os.Build;
 
-    public final l90 a() {
-        if (this.m == 1 && this.a != null && this.b != null && this.d != null && this.h != null && this.i != null) {
-            return new l90(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" sdkVersion");
-        }
-        if (this.b == null) {
-            sb.append(" gmpAppId");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" platform");
-        }
-        if (this.d == null) {
-            sb.append(" installationUuid");
-        }
-        if (this.h == null) {
-            sb.append(" buildVersion");
-        }
-        if (this.i == null) {
-            sb.append(" displayVersion");
-        }
-        vrb.b(zu2.m("Missing required properties:", sb));
-        return null;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class k90 implements j58 {
+    public static final k90 a = new k90();
+    public static final fi4 b = fi4.c("packageName");
+    public static final fi4 c = fi4.c("versionName");
+    public static final fi4 d = fi4.c("appBuildVersion");
+    public static final fi4 e = fi4.c("deviceManufacturer");
+    public static final fi4 f = fi4.c("currentProcessDetails");
+    public static final fi4 g = fi4.c("appProcessDetails");
+
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        tk tkVar = (tk) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, tkVar.a);
+        k58Var.a(c, tkVar.b);
+        k58Var.a(d, tkVar.c);
+        k58Var.a(e, Build.MANUFACTURER);
+        k58Var.a(f, tkVar.d);
+        k58Var.a(g, tkVar.e);
     }
 }

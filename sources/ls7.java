@@ -1,31 +1,53 @@
 // default package
 
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ls7 implements jf9, yz7 {
-    public final /* synthetic */ pt7 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ls7 extends c4 {
+    public static final Parcelable.Creator<ls7> CREATOR = new ird(13);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final String f;
+    public final String h;
+    public final int n;
+    public final int r;
 
-    public /* synthetic */ ls7(pt7 pt7Var) {
-        this.a = pt7Var;
+    public ls7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = j2;
+        this.f = str;
+        this.h = str2;
+        this.n = i4;
+        this.r = i5;
     }
 
-    @Override // jf9
-    public final void e() {
-        this.a.f2();
-    }
-
-    @Override // yz7
-    public final rdd r1(View view, rdd rddVar) {
-        xw5 I0 = bm.I0(rddVar, false);
-        int i = I0.d;
-        pt7 pt7Var = this.a;
-        pt7Var.H = i;
-        pt7Var.Q = rddVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        pt7Var.a2(false);
-        view.post(new os7(pt7Var, (byte) 2));
-        return rdd.b;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        hkf.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        hkf.q(parcel, 5, 8);
+        parcel.writeLong(this.e);
+        hkf.l(parcel, 6, this.f);
+        hkf.l(parcel, 7, this.h);
+        hkf.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        hkf.q(parcel, 9, 4);
+        parcel.writeInt(this.r);
+        hkf.s(parcel, r);
     }
 }

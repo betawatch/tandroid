@@ -1,11 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class wde {
-    public static final esd a = new esd();
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-    static {
-        dqe dqeVar = dqe.c;
+/* loaded from: classes.dex */
+public final class wde extends uce {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // uce
+    public final void b(x8e x8eVar, x8e x8eVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) vpe.l(j, x8eVar2);
+        int size = list.size();
+        List list2 = (List) vpe.l(j, x8eVar);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof pce ? new ece(size) : new ArrayList(size);
+            vpe.d(j, x8eVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof fpe) {
+                fpe fpeVar = (fpe) list2;
+                ece eceVar = new ece(fpeVar.a.size() + size);
+                eceVar.addAll(fpeVar);
+                arrayList = eceVar;
+            }
+            vpe.d(j, x8eVar, arrayList);
+            list2 = arrayList;
+        }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        vpe.d(j, x8eVar, list);
     }
 }

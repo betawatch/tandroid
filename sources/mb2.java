@@ -1,34 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class mb2 extends m7a {
-    public final /* synthetic */ ub2 O;
+public final /* synthetic */ class mb2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ub2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mb2(ub2 ub2Var, Context context, u1 u1Var, cyb cybVar) {
-        super(context, u1Var, cybVar, false);
-        this.O = ub2Var;
+    public /* synthetic */ mb2(ub2 ub2Var, byte b) {
+        this.a = b;
+        this.b = ub2Var;
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.O.M && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.ScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return motionEvent.getAction() != 0 ? super.onTouchEvent(motionEvent) : !this.O.M && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = bm.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ub2 ub2Var = this.b;
+        switch (b) {
+            case 0:
+                ub2Var.h.requestFocus();
+                break;
+            case 1:
+                ub2Var.h.setFocusableInTouchMode(true);
+                break;
+            case 2:
+                ub2Var.finishFragment();
+                break;
+            case 3:
+                if (ub2Var.T && !ub2Var.S) {
+                    ub2Var.S = true;
+                    v18.e().k(101, 512);
+                    ub2Var.c.setVisibility(0);
+                    ub2Var.c.setLayerType(2, null);
+                    ub2Var.q0(ub2Var.U.e);
+                    ub2Var.U.a(true, true);
+                    break;
+                }
+                break;
+            case 4:
+                l21.u(ub2Var.getParentActivity(), "https://t.me/stickers");
+                break;
+            case 5:
+                l21.u(ub2Var.getParentActivity(), on6.M0(2131752375, null));
+                break;
+            default:
+                ub2Var.l0(false);
+                break;
+        }
     }
 }

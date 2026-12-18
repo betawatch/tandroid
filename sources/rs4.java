@@ -1,46 +1,42 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewParent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class rs4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ss4 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class rs4 {
+    public final cu4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public /* synthetic */ rs4(ss4 ss4Var, byte b) {
-        this.a = b;
-        this.b = ss4Var;
+    public rs4(cu4 cu4Var) {
+        this.a = cu4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ss4 ss4Var = this.b;
-        switch (b) {
-            case 0:
-                ViewParent parent = ss4Var.d.getParent();
-                if (parent != null) {
-                    parent.requestDisallowInterceptTouchEvent(true);
-                    break;
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            cu4 cu4Var = this.a;
+            if (z || this.c || this.d || !this.e) {
+                au4 au4Var = cu4Var.b;
+                if (au4Var.e()) {
+                    au4Var.G = true;
+                    au4Var.x.start();
+                    au4Var.D.setEmpty();
+                    return;
                 }
-                break;
-            default:
-                ss4Var.a();
-                View view = ss4Var.d;
-                if (view.isEnabled() && !view.isLongClickable() && ss4Var.c()) {
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                    view.onTouchEvent(obtain);
-                    obtain.recycle();
-                    ss4Var.h = true;
-                    break;
-                }
-                break;
+                return;
+            }
+            View view = cu4Var.a;
+            pt4 pt4Var = cu4Var.l;
+            view.removeOnLayoutChangeListener(pt4Var);
+            cu4Var.a.addOnLayoutChangeListener(pt4Var);
+            cu4Var.c();
+            this.g = System.currentTimeMillis();
         }
     }
 }

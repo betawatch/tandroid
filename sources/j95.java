@@ -1,117 +1,70 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import java.util.NoSuchElementException;
-import java.util.concurrent.ExecutorService;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j95 implements l95, ny7, gs5, gz4, ho4, vd, ew2 {
-    public final /* synthetic */ byte a;
+public abstract class j95 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public /* synthetic */ j95(byte b) {
-        this.a = b;
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
     }
 
-    public static /* bridge */ /* synthetic */ BlendMode f(Object obj) {
-        return (BlendMode) obj;
-    }
-
-    public static /* synthetic */ void i() {
-        throw new AssertionError();
-    }
-
-    public static /* synthetic */ void j(Object obj, String str) {
-        throw new IllegalStateException((str + obj).toString());
-    }
-
-    public static /* synthetic */ void k(String str, int i, Object obj, int i2) {
-        throw new IndexOutOfBoundsException(str + i + obj + i2);
-    }
-
-    public static /* synthetic */ void p() {
-        throw new NoSuchElementException();
-    }
-
-    public static /* synthetic */ void q(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    @Override // l95
-    public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        return -(walletstakingprepared.value - 1000000000);
-    }
-
-    @Override // ew2
-    public final void accept(Object obj) {
-        ((ExecutorService) obj).shutdown();
-    }
-
-    @Override // gs5
-    public final boolean b(int i, int i2, int i3, int i4, int i5) {
-        switch (this.a) {
-            case 3:
-                return false;
-            default:
-                return i != 2 ? !(i2 == 65 && i3 == 80 && i4 == 73 && i5 == 67) : !(i2 == 80 && i3 == 73 && i4 == 67);
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        if (f7 <= 0.01f) {
+            return;
         }
-    }
-
-    @Override // ny7
-    public final String c(int i) {
-        switch (this.a) {
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f9 = round / 48.0f;
+            int e2 = z ? rs3.e(lq2.f(f9, -14717953, -7447553)) : lq2.f(f9, e, f);
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
         }
-        return String.format("%02d", Integer.valueOf(i));
-    }
-
-    @Override // gz4
-    public final Object n(Object obj) {
-        switch (this.a) {
-            case 14:
-                int M = bm.M(150.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(bm.M(200.0f), M, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.drawColor(gyb.v0(null, gyb.X5, false));
-                Paint paint = new Paint(1);
-                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
-                return createBitmap;
-            case 15:
-                Paint paint2 = new Paint(1);
-                paint2.setColor(-14509328);
-                int M2 = bm.M(150.0f);
-                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
-                float f = M2 / 2.0f;
-                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
-                return createBitmap2;
-            default:
-                String str = LaunchActivity.D1;
-                return new bq6();
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        switch (this.a) {
-            case 21:
-                deVar.dismiss();
-                break;
-            default:
-                deVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // ho4
-    public final boolean run() {
-        String str = LaunchActivity.D1;
-        return joa.r.length() > 0 && !joa.z;
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f10 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f10);
+        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

@@ -1,259 +1,141 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.ClipboardManager;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.utils.twidget.z;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tmc implements Runnable {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tmc implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ bnc b;
 
-    public /* synthetic */ tmc(int i, cnc[] cncVarArr) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = cncVarArr;
+    public /* synthetic */ tmc(bnc bncVar, byte b) {
+        this.a = b;
+        this.b = bncVar;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        myc mycVar;
-        CharSequence text;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Object[] objArr = 0;
-        byte b2 = 1;
-        int i = this.b;
-        Object obj = this.c;
+        bnc bncVar = this.b;
         switch (b) {
             case 0:
-                Utilities.u(i + 1, (cnc[]) obj);
+                bncVar.dismiss();
                 break;
             case 1:
-                ((gtc) obj).w.D0(i);
+                bncVar.dismiss();
                 break;
             case 2:
-                avc avcVar = (avc) obj;
-                avcVar.G.setSignalBarCount(i);
-                lxc lxcVar = avcVar.w;
-                if (i <= 1) {
-                    if (lxcVar.W != 3) {
-                        lxcVar.W = 3;
-                        ValueAnimator ofInt = ValueAnimator.ofInt(lxcVar.I, uv7.d4);
-                        lxcVar.P = ofInt;
-                        ofInt.addUpdateListener(new jxc(lxcVar, (byte) 2));
-                        lxcVar.P.setDuration(500L);
-                        lxcVar.P.start();
-                    }
-                    avcVar.G.c(true);
-                    break;
-                } else {
-                    if (lxcVar.W != 2) {
-                        lxcVar.W = 2;
-                        lxcVar.c();
-                        ValueAnimator valueAnimator = lxcVar.P;
-                        if (valueAnimator != null) {
-                            valueAnimator.removeAllUpdateListeners();
-                            lxcVar.P.cancel();
-                        }
-                        ValueAnimator ofInt2 = ValueAnimator.ofInt(lxcVar.I, 0);
-                        lxcVar.P = ofInt2;
-                        ofInt2.addUpdateListener(new jxc(lxcVar, (byte) 0));
-                        lxcVar.P.setDuration(500L);
-                        lxcVar.P.start();
-                    }
-                    avcVar.G.c(false);
-                    break;
-                }
+                bncVar.dismiss();
+                break;
             case 3:
-                myc mycVar2 = (myc) obj;
-                jyc jycVar = mycVar2.a;
-                if (mycVar2.s0) {
-                    if (i == 0) {
-                        String trim = jycVar.n.trim();
-                        if (!trim.isEmpty()) {
-                            cg4.b("VoiceLive: Edit: " + trim.length() + " chars → field");
-                            c cVar = jycVar.b;
-                            jycVar.j("edit", true);
-                            ChatActivityEnterView chatActivityEnterView = cVar.a;
-                            int i2 = ChatActivityEnterView.U7;
-                            chatActivityEnterView.K2(trim, null);
-                            break;
-                        }
-                    } else if (i == 1) {
-                        String trim2 = jycVar.n.trim();
-                        if (!trim2.isEmpty()) {
-                            cg4.b("VoiceLive: Send: " + trim2.length() + " chars as text");
-                            c cVar2 = jycVar.b;
-                            jycVar.j("send", true);
-                            ChatActivityEnterView chatActivityEnterView2 = cVar2.a;
-                            int i3 = ChatActivityEnterView.U7;
-                            chatActivityEnterView2.K2(trim2, new vw1(chatActivityEnterView2, (byte) 21));
-                            break;
-                        }
-                    } else if (i != 3) {
-                        if (i != 4) {
-                            if (i == 5) {
-                                c cVar3 = jycVar.b;
-                                if (jycVar.c == 2) {
-                                    cVar3.e();
-                                    gw1 gw1Var = cVar3.a.E3;
-                                    if (gw1Var != null) {
-                                        gw1Var.presentFragment(new oya());
-                                        break;
-                                    }
-                                }
-                            } else {
-                                RectF rectF = mycVar2.i1;
-                                float f = rectF.left;
-                                float f2 = rectF.top;
-                                float f3 = mycVar2.m1;
-                                new RectF(f, f2 + f3, rectF.right, rectF.bottom + f3);
-                                if (!jycVar.n.trim().isEmpty() && (mycVar = jycVar.h) != null) {
-                                    c cVar4 = jycVar.b;
-                                    cyc cycVar = new cyc(jycVar, b2);
-                                    ChatActivityEnterView chatActivityEnterView3 = cVar4.a;
-                                    if (chatActivityEnterView3.E3 != null) {
-                                        RectF rectF2 = new RectF();
-                                        mycVar.l(rectF2);
-                                        kyc kycVar = new kyc(mycVar, mycVar.getContext(), b2);
-                                        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams((int) rectF2.width(), (int) rectF2.height());
-                                        layoutParams.gravity = 51;
-                                        layoutParams.leftMargin = (int) (rectF2.left + mycVar.getLeft());
-                                        layoutParams.topMargin = (int) (rectF2.top + mycVar.getTop());
-                                        kycVar.setAlpha(0.0f);
-                                        chatActivityEnterView3.b2.addView(kycVar, layoutParams);
-                                        kycVar.post(new yg7((Object) cVar4, (Object) kycVar, (Object) new bw9((Object) mycVar, (byte) 20), (Object) cycVar, (Object) mycVar, (byte) 21));
-                                        break;
-                                    }
-                                }
-                            }
-                        } else if (jycVar.h != null && jycVar.c == 2) {
-                            String[] S = DictationAsr.S();
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(ki6.M0(2131744896, null));
-                            boolean C = DictationAsr.C();
-                            int i4 = C ? 0 : -1;
-                            for (int i5 = 0; i5 < S.length; i5++) {
-                                arrayList.add(zp3.t(S[i5]));
-                                if (!C && i4 < 0 && DictationAsr.G(S[i5])) {
-                                    i4 = i5 + 1;
-                                }
-                            }
-                            dyc dycVar = new dyc(jycVar, S, b2);
-                            c cVar5 = jycVar.b;
-                            myc mycVar3 = jycVar.h;
-                            ArrayList z = jyc.z(S, C, dycVar);
-                            ChatActivityEnterView chatActivityEnterView4 = cVar5.a;
-                            if (chatActivityEnterView4.E3 != null) {
-                                RectF rectF3 = new RectF();
-                                rectF3.set(mycVar3.T);
-                                if (!rectF3.isEmpty()) {
-                                    kyc kycVar2 = new kyc(mycVar3, mycVar3.getContext(), objArr == true ? 1 : 0);
-                                    FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams((int) rectF3.width(), (int) rectF3.height());
-                                    layoutParams2.gravity = 51;
-                                    layoutParams2.leftMargin = (int) (rectF3.left + mycVar3.getLeft());
-                                    layoutParams2.topMargin = (int) (rectF3.top + mycVar3.getTop());
-                                    kycVar2.setAlpha(0.0f);
-                                    chatActivityEnterView4.b2.addView(kycVar2, layoutParams2);
-                                    kycVar2.post(new pu(cVar5, kycVar2, new pv2(mycVar3), arrayList, z, i4, dycVar));
-                                    break;
-                                }
-                            }
-                        }
-                    } else if (jycVar.c == 3 && jycVar.h != null && jycVar.K != null) {
-                        cg4.b("VoiceLive: review: back to the text before the style");
-                        jycVar.n = jycVar.K;
-                        jycVar.K = null;
-                        jycVar.h.setStyleIcon(null);
-                        jycVar.h.setStyleLabel(null);
-                        jycVar.h.r(jycVar.n);
-                        break;
-                    }
+                CharSequence charSequence = bncVar.W1;
+                if (charSequence != null) {
+                    bncVar.X1.a(charSequence);
                 }
-                break;
-            case 4:
-                o1d o1dVar = (o1d) obj;
-                bm.f3(new o2c((Object) o1dVar, i, (Object) o1d.k(o1dVar.R, i), (byte) 6));
-                break;
-            case 5:
-                t2d t2dVar = (t2d) obj;
-                if (t2dVar.r && !t2dVar.y && i == t2dVar.l0) {
-                    t2dVar.postDelayed(t2dVar.m0, 500L);
-                    break;
-                }
-                break;
-            case 6:
-                v3d v3dVar = (v3d) obj;
-                ArrayList arrayList2 = v3dVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) v3dVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i6 = 0; i < arrayList2.size() && i6 < split.length; i6++) {
-                            ((a6d) arrayList2.get(i)).setText(split[i6]);
-                            i++;
-                        }
-                        v3dVar.e0();
-                        break;
-                    }
-                } catch (Exception unused) {
-                    return;
-                }
-                break;
-            case 7:
-                f5d f5dVar = (f5d) obj;
-                if (!f5dVar.r && i == f5dVar.K) {
-                    f5dVar.M = false;
-                    f5dVar.a.h3.O(true);
-                    break;
-                }
-                break;
-            case 8:
-                o9d o9dVar = (o9d) obj;
-                xpc xpcVar = o9dVar.a;
-                if (i == -1) {
-                    if (xpcVar.c0()) {
-                        xpcVar.f0();
-                        o9dVar.n();
-                    }
-                    o9dVar.K = false;
-                    break;
-                } else if (i == 1) {
-                    if (o9dVar.L) {
-                        o9dVar.L = false;
-                        xpcVar.g0();
-                        break;
-                    }
-                } else if (i != -3 && i == -2 && xpcVar.c0()) {
-                    o9dVar.L = true;
-                    xpcVar.f0();
-                    o9dVar.n();
-                    break;
-                }
+                bncVar.dismiss();
                 break;
             default:
-                try {
-                    ((z) obj).h(i);
-                    break;
-                } catch (Exception unused2) {
-                    return;
+                final bnc bncVar2 = this.b;
+                y56 I = y56.I(bncVar2.c, bncVar2.K0, view);
+                I.p0 = cm.M(450.0f);
+                int i = 0;
+                I.t = false;
+                final byte b2 = 1;
+                I.q0 = true;
+                ScrollView scrollView = new ScrollView(bncVar2.getContext());
+                LinearLayout linearLayout = new LinearLayout(bncVar2.getContext());
+                linearLayout.setOrientation(1);
+                scrollView.addView(linearLayout);
+                I.q(scrollView);
+                int i2 = 0;
+                while (i2 < bncVar2.b2.length) {
+                    bncVar2.T0(I, linearLayout, bncVar2.a2 == i2, bncVar2.c2[i2], new do7(bncVar2, i2, (byte) 29));
+                    i2++;
                 }
+                View l8Var = new l8(bncVar2.getContext(), bncVar2.K0);
+                l8Var.setTag(R.id.fit_width_tag, 1);
+                linearLayout.addView(l8Var, zdf.o(-1, 8));
+                ArrayList o = boc.o(null);
+                ArrayList n = boc.n();
+                if (!TextUtils.isEmpty(bncVar2.Z1)) {
+                    bncVar2.T0(I, linearLayout, true, rmc.A0(rmc.F0(bncVar2.Z1, null, null, false)), null);
+                }
+                int size = o.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    int i4 = i3 + 1;
+                    final tnc tncVar = (tnc) o.get(i3);
+                    if (!TextUtils.equals(tncVar.a, bncVar2.Z1)) {
+                        String str = tncVar.b;
+                        final Object[] objArr = null == true ? 1 : 0;
+                        bncVar2.T0(I, linearLayout, false, str, new Runnable() { // from class: smc
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b3 = objArr;
+                                tnc tncVar2 = tncVar;
+                                bnc bncVar3 = bncVar2;
+                                switch (b3) {
+                                    case 0:
+                                        bncVar3.U0();
+                                        String str2 = tncVar2.a;
+                                        bncVar3.Z1 = str2;
+                                        rmc.K0(str2);
+                                        bncVar3.V0();
+                                        break;
+                                    default:
+                                        bncVar3.U0();
+                                        String str3 = tncVar2.a;
+                                        bncVar3.Z1 = str3;
+                                        rmc.K0(str3);
+                                        bncVar3.V0();
+                                        break;
+                                }
+                            }
+                        });
+                    }
+                    i3 = i4;
+                }
+                View l8Var2 = new l8(bncVar2.getContext(), bncVar2.K0);
+                l8Var2.setTag(R.id.fit_width_tag, 1);
+                linearLayout.addView(l8Var2, zdf.o(-1, 8));
+                int size2 = n.size();
+                while (i < size2) {
+                    Object obj = n.get(i);
+                    i++;
+                    final tnc tncVar2 = (tnc) obj;
+                    bncVar2.T0(I, linearLayout, TextUtils.equals(tncVar2.a, bncVar2.Z1), tncVar2.b, new Runnable() { // from class: smc
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b2;
+                            tnc tncVar22 = tncVar2;
+                            bnc bncVar3 = bncVar2;
+                            switch (b3) {
+                                case 0:
+                                    bncVar3.U0();
+                                    String str2 = tncVar22.a;
+                                    bncVar3.Z1 = str2;
+                                    rmc.K0(str2);
+                                    bncVar3.V0();
+                                    break;
+                                default:
+                                    bncVar3.U0();
+                                    String str3 = tncVar22.a;
+                                    bncVar3.Z1 = str3;
+                                    rmc.K0(str3);
+                                    bncVar3.V0();
+                                    break;
+                            }
+                        }
+                    });
+                }
+                I.c0();
+                break;
         }
-    }
-
-    public /* synthetic */ tmc(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
     }
 }

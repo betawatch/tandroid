@@ -1,37 +1,80 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.Utilities;
+import android.graphics.Matrix;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class x73 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z73 b;
+public final class x73 {
+    public float a;
+    public float b;
+    public float f;
+    public float h;
+    public boolean j;
+    public final /* synthetic */ z73 l;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public float e = 1.0f;
+    public final float g = 0.0f;
+    public float i = 0.0f;
+    public final Matrix k = new Matrix();
 
-    public /* synthetic */ x73(z73 z73Var, byte b) {
-        this.a = b;
-        this.b = z73Var;
+    public x73(z73 z73Var, int i, int i2) {
+        this.l = z73Var;
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z73 z73Var = this.b;
-        switch (b) {
-            case 0:
-                z73Var.f();
-                break;
-            default:
-                z73Var.a(false);
-                z73Var.j = 0.0f;
-                md9 md9Var = z73Var.n;
-                md9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                md9Var.setSkipDraw(false);
-                z73Var.c.setVisibility(8);
-                z73Var.f();
-                break;
+    public final float a() {
+        return (this.h + this.g) % 180.0f != 0.0f ? this.a : this.b;
+    }
+
+    public final float b() {
+        return (this.h + this.g) % 180.0f != 0.0f ? this.b : this.a;
+    }
+
+    public final boolean c() {
+        return Math.abs(this.c) > 1.0E-5f || Math.abs(this.d) > 1.0E-5f || Math.abs(this.e - this.f) > 1.0E-5f || Math.abs(this.i) > 1.0E-5f || Math.abs(this.h) > 1.0E-5f;
+    }
+
+    public final void d(float f) {
+        Matrix matrix = this.k;
+        matrix.reset();
+        this.c = 0.0f;
+        this.d = 0.0f;
+        this.i = 0.0f;
+        this.h = f;
+        h();
+        float f2 = this.f;
+        this.e = f2;
+        matrix.postScale(f2, f2);
+    }
+
+    public final void e(float f) {
+        this.i += f;
+        this.k.postRotate(f, 0.0f, 0.0f);
+    }
+
+    public final void f(float f, float f2, float f3) {
+        this.e *= f;
+        this.k.postScale(f, f, f2, f3);
+    }
+
+    public final void g(float f, float f2) {
+        this.c += f;
+        this.d += f2;
+        this.k.postTranslate(f, f2);
+    }
+
+    public final void h() {
+        float f = this.h;
+        float f2 = this.g;
+        float f3 = (f + f2) % 180.0f != 0.0f ? this.b : this.a;
+        float f4 = (f + f2) % 180.0f != 0.0f ? this.a : this.b;
+        z73 z73Var = this.l;
+        if (z73Var.y) {
+            this.f = z73Var.a.getCropWidth() / f3;
+        } else {
+            this.f = Math.max(z73Var.a.getCropWidth() / f3, z73Var.a.getCropHeight() / f4);
         }
     }
 }

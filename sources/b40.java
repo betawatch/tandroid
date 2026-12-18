@@ -1,114 +1,182 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.io.File;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class b40 {
-    public final q40 b;
-    public volatile boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public final Handler a = new Handler(Looper.getMainLooper());
-    public final Object c = new Object();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public int f = 1;
+    public final uz5 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public c40 d;
+    public c40 e;
+    public boolean f;
 
-    public b40(Context context, File file, fu6 fu6Var) {
-        boolean z = false;
-        k40 k40Var = new k40(context, (byte) 0);
-        k40Var.c = file;
-        m40 m40Var = (m40) wsd.a.a();
-        if (m40Var == null) {
-            ji6.j("Noise suppression mode is required");
-            throw null;
-        }
-        k40Var.d = m40Var;
-        k40Var.a = false;
-        k40Var.e = new x37(this, fu6Var, (byte) 5);
-        k40Var.f = new vj2(this, fu6Var, z, (byte) 6);
-        k40Var.g = new wuf((byte) 13);
-        this.b = new q40(k40Var);
+    public b40(uz5 uz5Var) {
+        this.a = uz5Var;
+        c40 c40Var = c40.e;
+        this.d = c40Var;
+        this.e = c40Var;
+        this.f = false;
     }
 
-    public final boolean a() {
-        q40 q40Var = this.b;
-        q40Var.getClass();
-        q40.s();
-        t30 t30Var = null;
-        t30Var = null;
-        t30Var = null;
-        t30Var = null;
-        t30Var = null;
-        if (q40Var.G == 5 && q40Var.z != null && q40Var.r == 0 && q40Var.s == q40Var.k()) {
-            q40Var.r();
-            n40 n40Var = q40Var.z;
-            long k = q40Var.k();
-            long length = n40Var.b.length();
-            q40Var.a(n40Var, length);
-            synchronized (q40Var.l) {
-                if (n40Var.d && !n40Var.e) {
-                    n40Var.e = true;
-                    q40Var.k.execute(new f40(q40Var, n40Var, length, k, (byte) 2));
-                    File file = n40Var.b;
-                    byte[] bArr = q40Var.B;
-                    q40Var.C = new t30(file, k, bArr != null ? (byte[]) bArr.clone() : null);
-                    q40Var.u(8);
-                    q40Var.c();
-                    q40Var.v();
-                    q40Var.m("detached_preview");
-                    t30Var = q40Var.C;
-                }
+    public final c40 a(c40 c40Var) {
+        if (c40Var.equals(c40.e)) {
+            throw new f40(c40Var);
+        }
+        int i = 0;
+        while (true) {
+            uz5 uz5Var = this.a;
+            if (i >= uz5Var.size()) {
+                this.e = c40Var;
+                return c40Var;
+            }
+            g40 g40Var = (g40) uz5Var.get(i);
+            c40 g = g40Var.g(c40Var);
+            if (g40Var.isActive()) {
+                nif.q(!g.equals(c40.e));
+                c40Var = g;
+            }
+            i++;
+        }
+    }
+
+    public final void b(e40 e40Var) {
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        this.d = this.e;
+        this.f = false;
+        int i = 0;
+        while (true) {
+            uz5 uz5Var = this.a;
+            if (i >= uz5Var.size()) {
+                break;
+            }
+            g40 g40Var = (g40) uz5Var.get(i);
+            g40Var.e(e40Var);
+            if (g40Var.isActive()) {
+                d40 d40Var = new d40();
+                long j = e40Var.a;
+                d40Var.a = j;
+                d40Var.b = e40Var.b;
+                d40Var.c = e40Var.c;
+                d40Var.a = g40Var.i(j);
+                e40Var = d40Var.a();
+                arrayList.add(g40Var);
+            }
+            i++;
+        }
+        this.c = new ByteBuffer[arrayList.size()];
+        for (int i2 = 0; i2 <= c(); i2++) {
+            this.c[i2] = ((g40) arrayList.get(i2)).d();
+        }
+    }
+
+    public final int c() {
+        return this.c.length - 1;
+    }
+
+    public final ByteBuffer d() {
+        if (!f()) {
+            return g40.a;
+        }
+        ByteBuffer byteBuffer = this.c[c()];
+        if (byteBuffer.hasRemaining()) {
+            return byteBuffer;
+        }
+        g(g40.a);
+        return this.c[c()];
+    }
+
+    public final boolean e() {
+        return this.f && ((g40) this.b.get(c())).c() && !this.c[c()].hasRemaining();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof b40)) {
+            return false;
+        }
+        uz5 uz5Var = ((b40) obj).a;
+        uz5 uz5Var2 = this.a;
+        if (uz5Var2.size() != uz5Var.size()) {
+            return false;
+        }
+        for (int i = 0; i < uz5Var2.size(); i++) {
+            if (uz5Var2.get(i) != uz5Var.get(i)) {
+                return false;
             }
         }
-        if (t30Var == null) {
-            return false;
-        }
-        this.b.q();
-        this.i = true;
         return true;
     }
 
-    public final boolean b() {
-        q40 q40Var = this.b;
-        q40Var.getClass();
-        q40.s();
-        return q40Var.e().a == 5;
+    public final boolean f() {
+        return !this.b.isEmpty();
     }
 
-    public final boolean c(long j, File file) {
-        q40 q40Var = this.b;
-        q40Var.getClass();
-        q40.s();
-        byte b = 0;
-        if (q40Var.G != 1 || j <= 0 || !file.isFile() || !q40Var.g()) {
-            return false;
+    public final void g(ByteBuffer byteBuffer) {
+        boolean z;
+        for (boolean z2 = true; z2; z2 = z) {
+            z = false;
+            int i = 0;
+            while (i <= c()) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    g40 g40Var = (g40) arrayList.get(i);
+                    if (!g40Var.c()) {
+                        ByteBuffer byteBuffer2 = i > 0 ? this.c[i - 1] : byteBuffer.hasRemaining() ? byteBuffer : g40.a;
+                        long remaining = byteBuffer2.remaining();
+                        g40Var.f(byteBuffer2);
+                        this.c[i] = g40Var.d();
+                        z |= remaining - ((long) byteBuffer2.remaining()) > 0 || this.c[i].hasRemaining();
+                    } else if (!this.c[i].hasRemaining() && i < c()) {
+                        ((g40) arrayList.get(i + 1)).h();
+                    }
+                }
+                i++;
+            }
         }
-        q40Var.h.b("restore requested: file=" + file.getName() + ", durationMs=" + j);
-        synchronized (q40Var.m) {
-            q40Var.m.add(file);
+    }
+
+    public final void h() {
+        if (!f() || this.f) {
+            return;
         }
-        long j2 = q40Var.t;
-        q40Var.t = 1 + j2;
-        n40 n40Var = new n40(j2, file);
-        n40Var.c = file.length();
-        synchronized (q40Var.l) {
-            q40Var.z = n40Var;
-            q40Var.k.execute(new c40(q40Var, n40Var, file, b));
+        this.f = true;
+        ((g40) this.b.get(0)).h();
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final void i(ByteBuffer byteBuffer) {
+        if (!f() || this.f) {
+            return;
         }
-        long j3 = (j * 48000) / 1000;
-        q40Var.p = j3;
-        q40Var.r = 0L;
-        q40Var.s = q40.t(j3);
-        q40Var.u(4);
-        q40Var.p();
-        return true;
+        g(byteBuffer);
+    }
+
+    public final void j() {
+        int i = 0;
+        while (true) {
+            uz5 uz5Var = this.a;
+            if (i >= uz5Var.size()) {
+                this.b.clear();
+                this.c = new ByteBuffer[0];
+                c40 c40Var = c40.e;
+                this.d = c40Var;
+                this.e = c40Var;
+                this.f = false;
+                return;
+            }
+            g40 g40Var = (g40) uz5Var.get(i);
+            g40Var.e(e40.d);
+            g40Var.reset();
+            i++;
+        }
     }
 }

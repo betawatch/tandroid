@@ -1,51 +1,47 @@
 // default package
 
-import android.os.Looper;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class hnc {
-    public static final ExecutorService a;
+public final /* synthetic */ class hnc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boc b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ug7 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
 
-    static {
-        rf3 rf3Var = new rf3(new AtomicLong(1L), (byte) 1);
-        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), rf3Var, discardPolicy));
-        Runtime.getRuntime().addShutdownHook(new Thread(new q84(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
-        a = unconfigurableExecutorService;
+    public /* synthetic */ hnc(boc bocVar, String str, ug7 ug7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = bocVar;
+        this.c = str;
+        this.d = ug7Var;
+        this.e = j;
+        this.f = i;
     }
 
-    public static void a(Task task) {
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        task.continueWith(a, new h3c(countDownLatch, (byte) 9));
-        Looper mainLooper = Looper.getMainLooper();
-        Looper myLooper = Looper.myLooper();
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        if (mainLooper == myLooper) {
-            countDownLatch.await(3000L, timeUnit);
-        } else {
-            countDownLatch.await(4000L, timeUnit);
-        }
-        if (task.isSuccessful()) {
-            task.getResult();
-        } else {
-            if (task.isCanceled()) {
-                throw new CancellationException("Task is already canceled");
-            }
-            if (!task.isComplete()) {
-                throw new TimeoutException();
-            }
-            mja.l(task.getException());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        switch (b) {
+            case 0:
+                boc bocVar = this.b;
+                ug7 ug7Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                tdf.b(str, new lnc(bocVar, ug7Var, j, i), new lnc(bocVar, ug7Var, j, i), false);
+                break;
+            default:
+                if (str == null) {
+                    str = "und";
+                }
+                ug7 ug7Var2 = this.d;
+                ug7Var2.k.originalLanguage = str;
+                boc bocVar2 = this.b;
+                bocVar2.getMessagesStorage().c2(this.e, ug7Var2.k);
+                bocVar2.x.remove(Integer.valueOf(this.f));
+                bocVar2.f(ug7Var2);
+                break;
         }
     }
 }

@@ -1,27 +1,151 @@
 // default package
 
-import java.io.FileInputStream;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class lg4 extends rz2 {
-    public Object a;
-    public FileInputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ mg4 d;
-    public int e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class lg4 extends TextView {
+    public String a;
+    public boolean b;
+    public float c;
+    public ValueAnimator d;
+    public final TextPaint e;
+    public final Paint f;
+    public final RectF h;
+    public Drawable n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lg4(mg4 mg4Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.d = mg4Var;
+    public lg4(Context context) {
+        super(context);
+        this.e = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new RectF();
+        paint.setColor(TLObject.FLAG_31);
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return mg4.a(this.d, this);
+    public final void a(lg4 lg4Var) {
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.d = null;
+        String str = lg4Var.a;
+        boolean z = (str == null || TextUtils.equals(this.a, str)) ? false : true;
+        this.a = lg4Var.a;
+        this.b = lg4Var.b;
+        this.c = lg4Var.c;
+        if (z) {
+            super.requestLayout();
+        }
+        invalidate();
+    }
+
+    public final float b(String str) {
+        if (str == null) {
+            return 0.0f;
+        }
+        TextPaint paint = getPaint();
+        TextPaint textPaint = this.e;
+        textPaint.set(paint);
+        textPaint.setColor(getCurrentTextColor());
+        return textPaint.measureText(str) + cm.M(24.0f);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        if (this.b == z && (z2 || this.d == null)) {
+            return;
+        }
+        this.b = z;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.d = null;
+        float f = z ? 1.0f : 0.0f;
+        if (!z2 || this.a == null || !isAttachedToWindow()) {
+            this.c = f;
+            invalidate();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.c, f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new kg4(this, (byte) 0));
+        this.d.setDuration(220L);
+        this.d.setInterpolator(i83.f);
+        this.d.start();
+    }
+
+    public final void d(String str) {
+        if (!TextUtils.equals(this.a, str)) {
+            boolean z = this.a == null || b(str) > ((float) getMeasuredWidth());
+            this.a = str;
+            if (z) {
+                super.requestLayout();
+            } else {
+                invalidate();
+            }
+        }
+        c(true, true);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextPaint paint = getPaint();
+        TextPaint textPaint = this.e;
+        textPaint.set(paint);
+        textPaint.setColor(getCurrentTextColor());
+        float f = this.a == null ? 0.0f : this.c;
+        textPaint.set(getPaint());
+        textPaint.setColor(getCurrentTextColor());
+        float U1 = cm.U1(textPaint.measureText(getText().toString()) + cm.M(8.0f), b(this.a), f);
+        float height = getHeight();
+        float width = getWidth() - U1;
+        float width2 = getWidth();
+        RectF rectF = this.h;
+        rectF.set(width, 0.0f, width2, height);
+        canvas.drawRoundRect(rectF, cm.M(4.0f), cm.M(4.0f), this.f);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float f2 = height / 2.0f;
+        float B = xv2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2);
+        float centerX = rectF.centerX();
+        int alpha = textPaint.getAlpha();
+        if (f < 1.0f) {
+            String charSequence = getText().toString();
+            textPaint.setAlpha((int) ((1.0f - f) * alpha));
+            canvas.drawText(charSequence, centerX - (textPaint.measureText(charSequence) / 2.0f), B, textPaint);
+        }
+        if (f > 0.0f) {
+            if (this.n == null) {
+                this.n = getContext().getResources().getDrawable(R.drawable.video_muted).mutate();
+            }
+            float measureText = centerX - ((textPaint.measureText(this.a) + cm.M(16.0f)) / 2.0f);
+            int i = (int) measureText;
+            this.n.setBounds(i, (int) (f2 - cm.M(7.0f)), cm.M(14.0f) + i, (int) (f2 + cm.M(7.0f)));
+            this.n.setAlpha((int) (255.0f * f));
+            this.n.draw(canvas);
+            textPaint.setAlpha((int) (alpha * f));
+            canvas.drawText(this.a, measureText + cm.M(16.0f), B, textPaint);
+        }
+        textPaint.setAlpha(alpha);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        TextPaint paint = getPaint();
+        TextPaint textPaint = this.e;
+        textPaint.set(paint);
+        textPaint.setColor(getCurrentTextColor());
+        setMeasuredDimension((int) Math.ceil(Math.max(textPaint.measureText(getText().toString()) + cm.M(8.0f), b(this.a))), View.MeasureSpec.getMode(i2) == 1073741824 ? View.MeasureSpec.getSize(i2) : cm.M(16.0f));
     }
 }

@@ -1,41 +1,12 @@
 // default package
 
-import android.util.Log;
-import java.io.Writer;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cl6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
-
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
-        }
-    }
-
-    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        a();
-    }
-
-    @Override // java.io.Writer, java.io.Flushable
-    public final void flush() {
-        a();
-    }
-
-    @Override // java.io.Writer
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
-        }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class cl6 extends pg3 {
+    @Override // pg3
+    public final float A(View view) {
+        return 0.5f;
     }
 }

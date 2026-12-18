@@ -1,11 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class wke {
-    public static final /* synthetic */ int a = 0;
+public interface wke {
+    Object a();
 
-    static {
-        System.currentTimeMillis();
-    }
+    void b(Object obj);
+
+    void c(Object obj, byte[] bArr, int i, int i2, y0e y0eVar);
+
+    void d(x8e x8eVar, x8e x8eVar2);
+
+    int e(x8e x8eVar);
+
+    boolean f(x8e x8eVar, x8e x8eVar2);
+
+    boolean g(Object obj);
 }

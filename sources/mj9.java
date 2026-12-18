@@ -1,42 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mj9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nj9 b;
-
-    public /* synthetic */ mj9(nj9 nj9Var, byte b) {
-        this.a = b;
-        this.b = nj9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nj9 nj9Var = this.b;
-        switch (b) {
-            case 0:
-                pj9 pj9Var = nj9Var.b.d;
-                if (pj9Var != null) {
-                    pj9Var.postRunnable(pj9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                pj9 pj9Var2 = nj9Var.b.d;
-                if (pj9Var2 != null) {
-                    pj9Var2.postRunnable(pj9Var2.x);
-                    break;
-                }
-                break;
-            default:
-                rj9 rj9Var = nj9Var.b;
-                pj9 pj9Var3 = rj9Var.d;
-                pj9Var3.getClass();
-                pj9Var3.postRunnable(new oj9(pj9Var3, (byte) 1));
-                rj9Var.d = null;
-                break;
-        }
-    }
+public interface mj9 {
+    void c(ArrayList arrayList);
 }

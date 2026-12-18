@@ -1,42 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y8a implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LinkedHashSet b;
-    public final /* synthetic */ Runnable c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class y8a extends z8a implements Iterator {
+    public x8a a;
+    public boolean b = true;
+    public final /* synthetic */ a9a c;
 
-    public /* synthetic */ y8a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+    public y8a(a9a a9aVar) {
+        this.c = a9aVar;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
-                }
-                runnable.run();
-                break;
-            default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
-                }
-                runnable.run();
-                break;
+    @Override // z8a
+    public final void a(x8a x8aVar) {
+        x8a x8aVar2 = this.a;
+        if (x8aVar == x8aVar2) {
+            x8a x8aVar3 = x8aVar2.d;
+            this.a = x8aVar3;
+            this.b = x8aVar3 == null;
         }
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        if (this.b) {
+            return this.c.a != null;
+        }
+        x8a x8aVar = this.a;
+        return (x8aVar == null || x8aVar.c == null) ? false : true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            this.b = false;
+            x8a x8aVar = this.c.a;
+            this.a = x8aVar;
+            return x8aVar;
+        }
+        x8a x8aVar2 = this.a;
+        x8a x8aVar3 = x8aVar2 != null ? x8aVar2.c : null;
+        this.a = x8aVar3;
+        return x8aVar3;
     }
 }

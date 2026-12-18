@@ -1,73 +1,139 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Handler;
-import android.os.RemoteCallbackList;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.d;
 import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class l37 {
-    public final MediaSession a;
-    public final d b;
-    public final MediaSessionCompat$Token c;
-    public final Object d = new Object();
-    public final RemoteCallbackList e = new RemoteCallbackList();
-    public PlaybackStateCompat f;
-    public ArrayList g;
-    public MediaMetadataCompat h;
-    public byte i;
-    public int j;
-    public k37 k;
-    public z47 l;
+public final /* synthetic */ class l37 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l47 b;
+    public final /* synthetic */ boolean c;
 
-    public l37(Context context, String str) {
-        MediaSession a = a(context, str);
-        this.a = a;
-        d dVar = new d(this);
-        this.b = dVar;
-        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
-        a.setFlags(3);
+    public /* synthetic */ l37(l47 l47Var, boolean z, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = z;
     }
 
-    public MediaSession a(Context context, String str) {
-        return new MediaSession(context, str);
-    }
-
-    public final k37 b() {
-        k37 k37Var;
-        synchronized (this.d) {
-            k37Var = this.k;
-        }
-        return k37Var;
-    }
-
-    public z47 c() {
-        z47 z47Var;
-        synchronized (this.d) {
-            z47Var = this.l;
-        }
-        return z47Var;
-    }
-
-    public final void d(k37 k37Var, Handler handler) {
-        synchronized (this.d) {
-            this.k = k37Var;
-            this.a.setCallback(k37Var == null ? null : (j37) k37Var.e, handler);
-            if (k37Var != null) {
-                k37Var.c0(this, handler);
-            }
-        }
-    }
-
-    public void e(z47 z47Var) {
-        synchronized (this.d) {
-            this.l = z47Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00b9  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Throwable th;
+        int i;
+        ArrayList arrayList;
+        long j;
+        int i2;
+        boolean z;
+        int i3;
+        switch (this.a) {
+            case 0:
+                l47 l47Var = this.b;
+                boolean[] zArr = l47Var.A0;
+                boolean z2 = this.c;
+                zArr[z2 ? 1 : 0] = false;
+                l47Var.B0[z2 ? 1 : 0] = true;
+                return;
+            default:
+                l47 l47Var2 = this.b;
+                boolean z3 = this.c;
+                ArrayList arrayList2 = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                r5 = null;
+                r5 = null;
+                ArrayList arrayList3 = null;
+                long j2 = 0;
+                try {
+                    SQLiteDatabase sQLiteDatabase = l47Var2.getMessagesStorage().b;
+                    StringBuilder sb = new StringBuilder("SELECT data, unread, date, hash, premium FROM stickers_featured WHERE emoji = ");
+                    sb.append(z3 ? 1 : 0);
+                    sb.append(" AND id = ");
+                    sb.append(z3 ? 2 : 1);
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
+                    try {
+                        if (queryFinalized.next()) {
+                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                            if (byteBufferValue != null) {
+                                arrayList = new ArrayList();
+                                try {
+                                    int readInt32 = byteBufferValue.readInt32(false);
+                                    for (int i4 = 0; i4 < readInt32; i4++) {
+                                        arrayList.add(TLRPC.StickerSetCovered.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
+                                    }
+                                    byteBufferValue.reuse();
+                                    arrayList3 = arrayList;
+                                } catch (Throwable th2) {
+                                    th = th2;
+                                    i = 0;
+                                    sQLiteCursor = queryFinalized;
+                                    try {
+                                        pj4.g(th, true);
+                                        if (sQLiteCursor != null) {
+                                            sQLiteCursor.dispose();
+                                        }
+                                        i2 = i;
+                                        arrayList3 = arrayList;
+                                        j = j2;
+                                        z = 0;
+                                        l47Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
+                                        return;
+                                    } finally {
+                                    }
+                                }
+                            }
+                            NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
+                            if (byteBufferValue2 != null) {
+                                int readInt322 = byteBufferValue2.readInt32(false);
+                                for (int i5 = 0; i5 < readInt322; i5++) {
+                                    arrayList2.add(Long.valueOf(byteBufferValue2.readInt64(false)));
+                                }
+                                byteBufferValue2.reuse();
+                            }
+                            int intValue = queryFinalized.intValue(2);
+                            try {
+                                j2 = queryFinalized.longValue(3);
+                                r1 = intValue;
+                                i3 = queryFinalized.intValue(4) == 1 ? 1 : 0;
+                            } catch (Throwable th3) {
+                                i = intValue;
+                                th = th3;
+                                arrayList = arrayList3;
+                                sQLiteCursor = queryFinalized;
+                                pj4.g(th, true);
+                                if (sQLiteCursor != null) {
+                                }
+                                i2 = i;
+                                arrayList3 = arrayList;
+                                j = j2;
+                                z = 0;
+                                l47Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
+                                return;
+                            }
+                        } else {
+                            i3 = 0;
+                        }
+                        queryFinalized.dispose();
+                        i2 = r1;
+                        j = j2;
+                        z = i3;
+                    } catch (Throwable th4) {
+                        th = th4;
+                        i = 0;
+                    }
+                } catch (Throwable th5) {
+                    th = th5;
+                    i = 0;
+                    arrayList = null;
+                }
+                l47Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
+                return;
         }
     }
 }

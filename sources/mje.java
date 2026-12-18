@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mje implements iz7 {
-    public static final mje a = new mje();
+public final class mje extends b63 {
+    public final ts7 b;
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)));
+    public mje(ts7 ts7Var) {
+        super((byte) 4);
+        this.b = ts7Var;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // b63
+    public final Object a(Object obj) {
+        s4g b = a5g.b();
+        ts7 ts7Var = this.b;
+        return new wcf(ts7Var, (kwb) obj, b, new jzf(ts7Var.b()));
     }
 }

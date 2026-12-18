@@ -1,44 +1,66 @@
 // default package
 
+import android.os.SystemClock;
 import java.io.File;
-import org.telegram.messenger.MediaController;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class at3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ft3 b;
-    public final /* synthetic */ File c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class at3 implements r18 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ long[] b;
+    public final /* synthetic */ bt3 c;
+    public final /* synthetic */ File[] d;
+    public final /* synthetic */ File e;
+    public final /* synthetic */ CountDownLatch f;
 
-    public /* synthetic */ at3(ft3 ft3Var, File file, byte b) {
-        this.a = b;
-        this.b = ft3Var;
-        this.c = file;
+    public at3(String str, long[] jArr, bt3 bt3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
+        this.a = str;
+        this.b = jArr;
+        this.c = bt3Var;
+        this.d = fileArr;
+        this.e = file;
+        this.f = countDownLatch;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        ft3 ft3Var = this.b;
-        switch (b) {
-            case 0:
-                if (ft3Var.c && ft3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), ft3Var.getContext(), 1, null, null, new bt3(ft3Var, (byte) 1));
-                    break;
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        File file;
+        if (objArr.length != 0) {
+            Object obj = objArr[0];
+            String str = this.a;
+            if (str.equals(obj)) {
+                this.b[0] = SystemClock.elapsedRealtime();
+                if (i == v18.Z1) {
+                    bt3 bt3Var = this.c;
+                    if (bt3Var != null) {
+                        bt3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
+                        return;
+                    }
+                    return;
                 }
-                break;
-            case 1:
-                ft3Var.r.c(file);
-                if (ft3Var.c && ft3Var.r != null) {
-                    bm.f3(new at3(ft3Var, file, b2));
-                    break;
+                if (i == v18.a2) {
+                    if (objArr.length > 1) {
+                        Object obj2 = objArr[1];
+                        if (obj2 instanceof File) {
+                            file = (File) obj2;
+                            this.d[0] = file;
+                        }
+                    }
+                    file = this.e;
+                    this.d[0] = file;
+                } else {
+                    if (i != v18.b2) {
+                        return;
+                    }
+                    StringBuilder p = wz8.p("Dictation: speech models: ", str, " download failed (");
+                    p.append(objArr.length > 1 ? objArr[1] : "");
+                    p.append(")");
+                    pj4.b(p.toString());
+                    ep7.e1().edit().remove("speech_models_checked").apply();
                 }
-                break;
-            default:
-                MediaController.b0(file.getAbsolutePath(), ft3Var.getContext(), 0, null, null, new bt3(ft3Var, (byte) 2));
-                break;
+                this.f.countDown();
+            }
         }
     }
 }

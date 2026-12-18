@@ -1,59 +1,42 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ih2 extends fa2 {
-    public x4b E0;
+public final /* synthetic */ class ih2 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yh2 b;
 
-    @Override // fa2, lm1
-    public ImageReceiver getAvatarImage() {
-        return null;
+    public /* synthetic */ ih2(yh2 yh2Var, byte b) {
+        this.a = b;
+        this.b = yh2Var;
     }
 
-    @Override // fa2, lm1, br5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // fa2, lm1
-    public va7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // lm1
-    public bc2 getItemType() {
-        return bc2.H;
-    }
-
-    @Override // fa2, lm1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // fa2, lm1, br5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // fa2
-    public final q8 j0(db7 db7Var, boolean z) {
-        x4b x4bVar = this.E0;
-        if (x4bVar == null) {
-            x4bVar = new x4b(getCurrentAccount(), getResourcesProvider(), this);
-            this.E0 = x4bVar;
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        yh2 yh2Var = this.b;
+        switch (b) {
+            case 0:
+                yh2Var.X1 = (TL_stories.TL_premium_boostsStatus) obj;
+                yh2Var.W1 = true;
+                yh2Var.P0(true);
+                yh2Var.V1 = false;
+                break;
+            default:
+                cj1 cj1Var = (cj1) obj;
+                if (yh2Var.getContext() != null) {
+                    zw1 zw1Var = yh2Var.t1;
+                    ig6 ig6Var = new ig6(22, yh2Var.a, yh2Var.K0, yh2Var.getContext(), zw1Var);
+                    ig6Var.m1(cj1Var);
+                    ig6Var.l1(yh2Var.X1, true);
+                    ig6Var.n1(yh2Var.t1.a());
+                    ig6Var.K2 = new hh2(yh2Var, (byte) 2);
+                    ig6Var.show();
+                    break;
+                }
+                break;
         }
-        x4bVar.a(db7Var, !z);
-        return this.E0;
-    }
-
-    @Override // fa2, lm1
-    public final void w(db7 db7Var, boolean z, boolean z2) {
-        x4b x4bVar;
-        if (!z && (x4bVar = this.E0) != null) {
-            x4bVar.a(null, false);
-        }
-        super.w(db7Var, z, z2);
     }
 }

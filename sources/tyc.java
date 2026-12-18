@@ -1,46 +1,7 @@
 // default package
 
-import java.util.Random;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class tyc extends ql0 {
-    public final void g(float f, float f2) {
-        if (!bf6.e(this.r)) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            float f3 = i;
-            float f4 = this.n;
-            if (f3 >= f4) {
-                return;
-            }
-            float[] fArr = this.i;
-            float f5 = fArr[i];
-            float[] fArr2 = this.j;
-            float f6 = fArr2[i];
-            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
-            fArr[i] = f7;
-            if (f7 >= 1.0f) {
-                fArr[i] = 0.0f;
-                float[] fArr3 = this.g;
-                this.e[i] = fArr3[i];
-                float[] fArr4 = this.h;
-                this.f[i] = fArr4[i];
-                if (f2 < 1.0f) {
-                    float f8 = 360.0f / f4;
-                    float f9 = this.b;
-                    float f10 = this.a;
-                    Random random = this.m;
-                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
-                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
-                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-                } else {
-                    c(fArr3, fArr4, i);
-                }
-            }
-            i++;
-        }
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public interface tyc {
+    public static final hp9 a = uz5.u(new qyc());
 }

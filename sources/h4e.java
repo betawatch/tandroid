@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class h4e implements iz7 {
-    public static final h4e a = new h4e();
+public abstract class h4e {
+    public static final lf4 a;
+    public static final lf4[] b;
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        lf4 lf4Var = new lf4("auth_api_credentials_begin_sign_in", 9L);
+        lf4 lf4Var2 = new lf4("auth_api_credentials_sign_out", 2L);
+        a = lf4Var2;
+        b = new lf4[]{lf4Var, lf4Var2, new lf4("auth_api_credentials_authorize", 1L), new lf4("auth_api_credentials_revoke_access", 1L), new lf4("auth_api_credentials_save_password", 4L), new lf4("auth_api_credentials_get_sign_in_intent", 6L), new lf4("auth_api_credentials_save_account_linking_token", 3L), new lf4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

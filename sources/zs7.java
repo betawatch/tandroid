@@ -1,46 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zs7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pt7 b;
-    public final /* synthetic */ qt7 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum zs7 {
+    c(new int[]{0, 0, 0}, 0),
+    d(new int[]{10, 12, 14}, 1),
+    e(new int[]{9, 11, 13}, 2),
+    f(new int[]{0, 0, 0}, 3),
+    h(new int[]{8, 16, 16}, 4),
+    n(new int[]{0, 0, 0}, 7),
+    r(new int[]{8, 10, 12}, 8),
+    s(new int[]{0, 0, 0}, 5),
+    w(new int[]{0, 0, 0}, 9),
+    x(new int[]{8, 10, 12}, 13);
 
-    public /* synthetic */ zs7(pt7 pt7Var, qt7 qt7Var, byte b) {
-        this.a = b;
-        this.b = pt7Var;
-        this.c = qt7Var;
+    public final int[] a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    zs7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qt7 qt7Var = this.c;
-        pt7 pt7Var = this.b;
-        switch (b) {
-            case 0:
-                pt7Var.z0(qt7Var.g);
-                break;
-            case 1:
-                pt7Var.z0(qt7Var.h);
-                break;
-            case 2:
-                pt7Var.z0(qt7Var.d);
-                break;
-            default:
-                pt7Var.getClass();
-                if (!qt7Var.j) {
-                    qt7Var.j = true;
-                    for (int i = 0; i < 2; i++) {
-                        kt7 kt7Var = pt7Var.b[i].g;
-                        if (kt7Var != null) {
-                            kt7Var.h3.O(true);
-                        }
-                    }
-                    break;
-                }
-                break;
-        }
+    public final int a(jxc jxcVar) {
+        byte b = jxcVar.a;
+        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
     }
 }

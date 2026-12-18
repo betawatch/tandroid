@@ -1,209 +1,249 @@
 // default package
 
 import android.content.Context;
-import android.os.SystemClock;
-import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mt0 implements Runnable {
-    public final /* synthetic */ byte a = 3;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
+public final class mt0 extends View {
+    public final hn0 a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final RectF d;
+    public final RectF e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public float n;
+    public float r;
+    public float s;
+    public final /* synthetic */ nt0 w;
 
-    public /* synthetic */ mt0(de deVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, File[] fileArr, cyb cybVar, kv0 kv0Var, p pVar) {
-        this.d = deVar;
-        this.e = context;
-        this.c = i;
-        this.b = j;
-        this.f = tL_messages_preparedInlineMessage;
-        this.h = fileArr;
-        this.n = cybVar;
-        this.r = kv0Var;
-        this.s = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mt0(nt0 nt0Var, Context context, zh0 zh0Var) {
+        super(context);
+        this.w = nt0Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c = textPaint2;
+        this.d = new RectF();
+        this.e = new RectF();
+        this.s = 1.0f;
+        hn0 c = zh0Var.c.c(this, null, false);
+        this.a = c;
+        c.s(cm.M(23.0f));
+        textPaint.setTypeface(cm.o());
+        textPaint.setTextSize(cm.M(16.0f));
+        textPaint2.setTextSize(cm.M(13.0f));
+        setOnClickListener(new j1(this, (byte) 22));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0054  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        String h;
-        eb5 eb5Var;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique;
-        byte b = this.a;
-        Object obj = this.s;
-        Object obj2 = this.r;
-        Object obj3 = this.h;
-        Object obj4 = this.n;
-        Object obj5 = this.e;
-        TLObject tLObject = this.f;
-        Object obj6 = this.d;
-        switch (b) {
-            case 0:
-                ((de) obj6).dismiss();
-                new ut0((Context) obj5, this.c, this.b, (TLRPC.TL_messages_preparedInlineMessage) tLObject, ((File[]) obj3)[0], null, (cyb) obj4, (kv0) obj2, (p) obj).show();
-                break;
-            case 1:
-                ib5 ib5Var = (ib5) obj6;
-                TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj5;
-                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) tLObject;
-                b95 b95Var = (b95) obj3;
-                String str = (String) obj4;
-                byte[] bArr = (byte[]) obj2;
-                xg2 xg2Var = (xg2) obj;
-                ib5Var.getClass();
-                try {
-                } catch (Exception e) {
-                    e = e;
-                }
-                try {
-                    JSONObject f = ib5.f(b95Var, tonconnectpending.session, str, bArr, tonconnectrequest.body, ib5Var.f.getCurrentTime());
-                    b95Var = b95Var;
-                    h = null;
-                    eb5Var = new eb5(tonconnectpending, tonconnectrequest, f, str, bArr);
-                } catch (Exception e2) {
-                    e = e2;
-                    b95Var = b95Var;
-                    h = ib5.h("decode request", e);
-                    eb5Var = null;
-                    bm.f3(new lf(ib5Var, eb5Var, xg2Var, h, this.b, this.c, b95Var, (byte) 1));
-                    return;
-                }
-                bm.f3(new lf(ib5Var, eb5Var, xg2Var, h, this.b, this.c, b95Var, (byte) 1));
-            case 2:
-                k5 k5Var = (k5) obj3;
-                o26 o26Var = (o26) obj4;
-                Context context = (Context) obj5;
-                e eVar = (e) obj2;
-                TLRPC.Peer peer = (TLRPC.Peer) obj;
-                try {
-                    ((de) obj6).dismiss();
-                } catch (Exception e3) {
-                    cg4.g(e3, true);
-                }
-                if (tLObject != null) {
-                    TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
-                    if (joinaspeers.peers.size() != 1) {
-                        q26.y1 = joinaspeers.peers;
-                        long j = this.b;
-                        q26.A1 = j;
-                        q26.z1 = SystemClock.elapsedRealtime();
-                        int i = k5Var.a;
-                        q26.B1 = i;
-                        oj7.s1(i).d4(joinaspeers.chats, false);
-                        oj7.s1(k5Var.a).k4(joinaspeers.users, false);
-                        q26.A0(context, j, joinaspeers.peers, eVar, this.c, peer, o26Var);
-                        break;
-                    } else {
-                        o26Var.a(oj7.s1(k5Var.a).j1(db7.C1(joinaspeers.peers.get(0))), false, false, false);
-                        break;
-                    }
-                }
-                break;
-            default:
-                Context context2 = (Context) obj5;
-                cyb cybVar = (cyb) obj4;
-                m41 m41Var = (m41) obj3;
-                Boolean bool = (Boolean) obj2;
-                p18 p18Var = (p18) obj;
-                ((cnc) obj6).a(Boolean.FALSE);
-                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
-                int i2 = this.c;
-                if (z) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    oj7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    oj7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
-                        if (tL_starGiftUnique == null) {
-                            g7b.v(i2, false).b0(tL_starGiftUnique);
-                            km9.p0(i2, tL_starGiftUnique);
-                            if (!y18.p(tL_starGiftUnique)) {
-                                y18.u(context2, cybVar, ki6.M0(y18.f(bool, 2131749579, 2131749578, 2131749578), null), bool);
-                                break;
-                            } else {
-                                long j2 = tL_starGiftUnique.getResellAmount(jk.b).b;
-                                if (j2 > 0) {
-                                    long j3 = this.b;
-                                    if (j2 != j3) {
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context2);
-                                        String M0 = ki6.M0(2131749544, null);
-                                        de deVar = alertDialog$Builder.a;
-                                        deVar.S = M0;
-                                        deVar.U = bm.V2(ki6.a0(null, null, 2131749545, y18.j(tL_starGiftUnique), y18.k(j3), y18.k(j2)));
-                                        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                                        alertDialog$Builder.j(ki6.a0(null, null, 2131749546, y18.k(j2)), new jt6(p18Var, tL_starGiftUnique, (byte) 12));
-                                        alertDialog$Builder.o();
-                                        break;
-                                    }
-                                }
-                                y18.v(context2, i2, cybVar, m41Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
-                                break;
-                            }
-                        } else {
-                            y18.v(context2, i2, cybVar, m41Var, "STARGIFT_ONCHAIN_PRICE_CHANGED", bool);
-                            break;
-                        }
-                    }
-                }
-                tL_starGiftUnique = null;
-                if (tL_starGiftUnique == null) {
-                }
+    public static void a(Canvas canvas, View view, RectF rectF, float f, float f2, float f3) {
+        if (view == null || rectF.isEmpty() || f2 <= 0.0f) {
+            return;
+        }
+        canvas.saveLayerAlpha((rectF.left + f) - rectF.width(), (rectF.top + 0.0f) - rectF.height(), rectF.width() + rectF.right + f, rectF.height() + rectF.bottom + 0.0f, (int) (f2 * 255.0f));
+        canvas.translate(rectF.left + f, rectF.top + 0.0f);
+        canvas.scale(f3, f3, rectF.width() / 2.0f, rectF.height() / 2.0f);
+        view.draw(canvas);
+        canvas.restore();
+    }
+
+    public final void b() {
+        z2b z2bVar;
+        z2b z2bVar2;
+        z2b z2bVar3;
+        nt0 nt0Var = this.w;
+        z2bVar = ((e) nt0Var).simpleActionBar;
+        View backButton = z2bVar.getBackButton();
+        if (backButton == null || this.f == null) {
+            return;
+        }
+        z2bVar2 = ((e) nt0Var).simpleActionBar;
+        if (z2bVar2.getHeight() != 0) {
+            z2bVar3 = ((e) nt0Var).simpleActionBar;
+            float height = (backButton.getHeight() / 2.0f) + backButton.getY() + z2bVar3.getTop();
+            float height2 = backButton.getHeight();
+            float max = (Math.max(this.n, this.r) + cm.M(36.0f)) / 2.0f;
+            float f = height2 / 2.0f;
+            this.d.set((getWidth() / 2.0f) - max, height - f, (getWidth() / 2.0f) + max, height + f);
+            invalidate();
         }
     }
 
-    public /* synthetic */ mt0(de deVar, TLObject tLObject, k5 k5Var, o26 o26Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
-        this.d = deVar;
-        this.f = tLObject;
-        this.h = k5Var;
-        this.n = o26Var;
-        this.b = j;
-        this.e = context;
-        this.r = eVar;
-        this.c = i;
-        this.s = peer;
+    public final void c() {
+        String r;
+        String p;
+        nt0 nt0Var = this.w;
+        TLRPC.User X1 = nt0Var.getMessagesController().X1(Long.valueOf(nt0Var.a));
+        int themedColor = nt0Var.getThemedColor(j6c.A6);
+        TextPaint textPaint = this.b;
+        textPaint.setColor(themedColor);
+        int themedColor2 = nt0Var.getThemedColor(j6c.s6);
+        TextPaint textPaint2 = this.c;
+        textPaint2.setColor(themedColor2);
+        if (X1 == null) {
+            r = "";
+            p = null;
+        } else {
+            r = muc.r(X1);
+            p = muc.p(X1);
+        }
+        String M0 = TextUtils.isEmpty(p) ? on6.M0(2131753143, null) : y40.i("@", p);
+        float d = y40.d(156.0f, getWidth(), cm.M(40.0f));
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
+        CharSequence ellipsize2 = TextUtils.ellipsize(M0, textPaint2, d, truncateAt);
+        this.n = textPaint.measureText(ellipsize, 0, ellipsize.length());
+        this.r = textPaint2.measureText(ellipsize2, 0, ellipsize2.length());
+        int ceil = ((int) Math.ceil(this.n)) + 1;
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.f = new StaticLayout(ellipsize, textPaint, ceil, alignment, 1.0f, 0.0f, false);
+        this.h = new StaticLayout(ellipsize2, textPaint2, ((int) Math.ceil(this.r)) + 1, alignment, 1.0f, 0.0f, false);
+        b();
     }
 
-    public /* synthetic */ mt0(ib5 ib5Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, b95 b95Var, String str, byte[] bArr, xg2 xg2Var, long j, int i) {
-        this.d = ib5Var;
-        this.e = tonconnectpending;
-        this.f = tonconnectrequest;
-        this.h = b95Var;
-        this.n = str;
-        this.r = bArr;
-        this.s = xg2Var;
-        this.b = j;
-        this.c = i;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        TextPaint textPaint;
+        float f4;
+        RectF rectF;
+        float f5;
+        float f6;
+        float f7;
+        Canvas canvas2 = canvas;
+        if (this.f != null) {
+            RectF rectF2 = this.d;
+            if (rectF2.isEmpty()) {
+                return;
+            }
+            nt0 nt0Var = this.w;
+            fq fqVar = nt0Var.s;
+            RectF rectF3 = this.e;
+            if (fqVar == null) {
+                rectF3.set(rectF2);
+                f = 1.0f;
+                f2 = 1.0f;
+            } else {
+                if (!nt0Var.w) {
+                    return;
+                }
+                float f8 = nt0Var.x;
+                float interpolation = i83.g.getInterpolation(Math.min(1.0f, 1.15f * f8));
+                RectF rectF4 = (RectF) fqVar.a;
+                rectF3.set(cm.U1(rectF4.left, rectF2.left, interpolation), cm.U1(rectF4.top, rectF2.top, interpolation), cm.U1(rectF4.right, rectF2.right, interpolation), cm.U1(rectF4.bottom, rectF2.bottom, interpolation));
+                f = f8;
+                f2 = interpolation;
+            }
+            int M = cm.M(6.0f);
+            float height = rectF3.height() / 2.0f;
+            hn0 hn0Var = this.a;
+            hn0Var.s(height);
+            hn0Var.setBounds(((int) rectF3.left) - M, ((int) rectF3.top) - M, ((int) rectF3.right) + M, ((int) rectF3.bottom) + M);
+            hn0Var.draw(canvas2);
+            float centerY = rectF3.centerY() - ((this.h.getHeight() + this.f.getHeight()) / 2.0f);
+            float centerX = rectF3.centerX() - (this.n / 2.0f);
+            float centerX2 = rectF3.centerX() - (this.r / 2.0f);
+            canvas2.save();
+            canvas2.clipRect(rectF3);
+            TextPaint textPaint2 = this.c;
+            TextPaint textPaint3 = this.b;
+            if (fqVar != null) {
+                RectF rectF5 = (RectF) fqVar.c;
+                float min = 1.0f - Math.min(1.0f, 1.6f * f);
+                float f9 = rectF3.left - ((RectF) fqVar.a).left;
+                if (min > 0.0f) {
+                    f3 = 2.0f;
+                    textPaint = textPaint3;
+                    rectF = rectF5;
+                    f4 = 0.0f;
+                    a(canvas, ((ss1) fqVar.f).e, (RectF) fqVar.b, f9, min, cm.U1(1.0f, 0.6f, 1.0f - min));
+                    a(canvas, ((ss1) fqVar.f).getSubtitleTextView(), (RectF) fqVar.d, f9, min, 1.0f);
+                } else {
+                    textPaint = textPaint3;
+                    f4 = 0.0f;
+                    f3 = 2.0f;
+                    rectF = rectF5;
+                }
+                t3b titleTextView = ((ss1) fqVar.f).getTitleTextView();
+                float textSize = titleTextView.getTextPaint().getTextSize();
+                float textSize2 = textSize > f4 ? textPaint.getTextSize() / textSize : 1.0f;
+                float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
+                float centerY2 = rectF.centerY();
+                float height2 = (this.f.getHeight() / f3) + centerY;
+                float U1 = cm.U1(textWidth, rectF3.centerX(), f2);
+                float U12 = cm.U1(centerY2, height2, f2);
+                float f10 = 1.0f;
+                float min2 = Math.min(1.0f, 2.4f * f);
+                if (min2 < 1.0f) {
+                    f6 = U12;
+                    f7 = f;
+                    f5 = textSize2;
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, (int) ((1.0f - min2) * 255.0f));
+                    float U13 = cm.U1(1.0f, f5, f2);
+                    canvas2.translate(U1, f6);
+                    canvas2.scale(U13, U13);
+                    canvas2.translate(-((titleTextView.getTextWidth() / f3) + titleTextView.getPaddingLeft()), (-rectF.height()) / f3);
+                    titleTextView.draw(canvas2);
+                    canvas2.restore();
+                    f10 = 1.0f;
+                } else {
+                    f5 = textSize2;
+                    f6 = U12;
+                    f7 = f;
+                    canvas2 = canvas;
+                }
+                this.s = cm.U1(f10 / f5, f10, f2);
+                centerX = U1 - (this.n / f3);
+                centerY = f6 - (this.f.getHeight() / f3);
+                textPaint.setAlpha((int) (min2 * 255.0f));
+                textPaint2.setAlpha((int) (Math.max(0.0f, (f7 - 0.25f) / 0.75f) * 255.0f));
+            } else {
+                f3 = 2.0f;
+                textPaint3.setAlpha(v18.d4);
+                textPaint2.setAlpha(v18.d4);
+            }
+            canvas2.save();
+            canvas2.translate(centerX, centerY);
+            float f11 = this.s;
+            canvas2.scale(f11, f11, this.n / f3, this.f.getHeight() / f3);
+            this.f.draw(canvas2);
+            canvas2.restore();
+            this.s = 1.0f;
+            canvas2.save();
+            canvas2.translate(centerX2, centerY + this.f.getHeight());
+            this.h.draw(canvas2);
+            canvas2.restore();
+            canvas2.restore();
+        }
     }
 
-    public /* synthetic */ mt0(cnc cncVar, TLObject tLObject, int i, Context context, cyb cybVar, m41 m41Var, Boolean bool, long j, p18 p18Var) {
-        this.d = cncVar;
-        this.f = tLObject;
-        this.c = i;
-        this.e = context;
-        this.n = cybVar;
-        this.h = m41Var;
-        this.r = bool;
-        this.b = j;
-        this.s = p18Var;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i != i3) {
+            c();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.e.contains(motionEvent.getX(), motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return false;
     }
 }

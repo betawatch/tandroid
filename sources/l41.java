@@ -1,95 +1,128 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'e' uses external variables
-	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
-	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class l41 {
-    public static final l41 E;
-    public static final l41 F;
-    public static final l41 G;
-    public static final l41 H;
-    public static final l41 I;
-    public static final l41 J;
-    public static final /* synthetic */ l41[] K;
-    public static final l41 e;
-    public static final l41 f;
-    public static final l41 h;
-    public static final l41 n;
-    public static final l41 r;
-    public static final l41 s;
-    public static final l41 w;
-    public static final l41 x;
-    public static final l41 y;
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final k41 d;
+public final class l41 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ a41 a;
+    public final /* synthetic */ m31 b;
 
-    static {
-        k41 k41Var = k41.e;
-        l41 l41Var = new l41("PHOTO", 0, "PhotoSavedHint", 2131746906, k41Var);
-        e = l41Var;
-        l41 l41Var2 = new l41("PHOTOS", 1, "PhotosSavedHint", k41Var);
-        f = l41Var2;
-        l41 l41Var3 = new l41("VIDEO", 2, "VideoSavedHint", 2131743140, k41Var);
-        h = l41Var3;
-        l41 l41Var4 = new l41("VIDEOS", 3, "VideosSavedHint", k41Var);
-        n = l41Var4;
-        l41 l41Var5 = new l41("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748552, k41Var);
-        r = l41Var5;
-        l41 l41Var6 = new l41("LIVEPHOTOS", 5, "LivePhotosSavedHint", k41Var);
-        s = l41Var6;
-        l41 l41Var7 = new l41("MEDIA", 6, "MediaSavedHint", k41Var);
-        w = l41Var7;
-        k41 k41Var2 = k41.d;
-        l41 l41Var8 = new l41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746905, k41Var2);
-        x = l41Var8;
-        l41 l41Var9 = new l41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743139, k41Var2);
-        y = l41Var9;
-        l41 l41Var10 = new l41("GIF", 9, "GifSavedHint", 2131750421, k41.h);
-        E = l41Var10;
-        l41 l41Var11 = new l41("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750420, k41Var2);
-        F = l41Var11;
-        k41 k41Var3 = k41.f;
-        l41 l41Var12 = new l41("AUDIO", 11, "AudioSavedHint", 2131753894, k41Var3);
-        G = l41Var12;
-        l41 l41Var13 = new l41("AUDIOS", 12, "AudiosSavedHint", k41Var3);
-        H = l41Var13;
-        l41 l41Var14 = new l41("UNKNOWN", 13, "FileSavedHintLinked", 2131750787, k41Var2);
-        I = l41Var14;
-        l41 l41Var15 = new l41("UNKNOWNS", 14, "FilesSavedHintLinked", k41Var2);
-        J = l41Var15;
-        K = new l41[]{l41Var, l41Var2, l41Var3, l41Var4, l41Var5, l41Var6, l41Var7, l41Var8, l41Var9, l41Var10, l41Var11, l41Var12, l41Var13, l41Var14, l41Var15};
+    public l41(m31 m31Var, a41 a41Var) {
+        this.b = m31Var;
+        this.a = a41Var;
     }
 
-    public l41(String str, int i, String str2, k41 k41Var) {
-        this.a = str2;
-        this.d = k41Var;
-        this.b = 0;
-        this.c = true;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        m31 m31Var = this.b;
+        if (m31Var.s) {
+            return false;
+        }
+        ls4 ls4Var = a41.IN_OUT_OFFSET_Y;
+        a41 a41Var = this.a;
+        m31Var.w = a41Var.c(true);
+        m31Var.x = a41Var.c(false);
+        return true;
     }
 
-    public static l41 valueOf(String str) {
-        return (l41) Enum.valueOf(l41.class, str);
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        final byte b = 0;
+        if (Math.abs(f) <= 2000.0f) {
+            return false;
+        }
+        final byte b2 = 1;
+        m31 m31Var = this.b;
+        boolean z = (f < 0.0f && m31Var.w) || (f > 0.0f && m31Var.x);
+        float signum = Math.signum(f);
+        a41 a41Var = this.a;
+        j7b j7bVar = new j7b(a41Var, j7b.o, signum * a41Var.getWidth() * 2.0f);
+        if (!z) {
+            j7bVar.a(new dy3(this) { // from class: j41
+                public final /* synthetic */ l41 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // dy3
+                public final void a(j7b j7bVar2, boolean z2, float f3, float f4) {
+                    byte b3 = b;
+                    l41 l41Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            l41Var.b.H.b();
+                            break;
+                        default:
+                            l41Var.b.H.b();
+                            break;
+                    }
+                }
+            });
+            j7bVar.b(new z20(a41Var, (byte) 2));
+        }
+        j7bVar.m.a(1.0f);
+        j7bVar.m.b(100.0f);
+        j7bVar.a = f;
+        j7bVar.h();
+        if (z) {
+            j7b j7bVar2 = new j7b((Object) a41Var, (ls4) j7b.v, 0.0f);
+            j7bVar2.a(new dy3(this) { // from class: j41
+                public final /* synthetic */ l41 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // dy3
+                public final void a(j7b j7bVar22, boolean z2, float f3, float f4) {
+                    byte b3 = b2;
+                    l41 l41Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            l41Var.b.H.b();
+                            break;
+                        default:
+                            l41Var.b.H.b();
+                            break;
+                    }
+                }
+            });
+            j7bVar2.b(new k41());
+            j7bVar.m.a(1.0f);
+            j7bVar.m.b(10.0f);
+            j7bVar.a = f;
+            j7bVar2.h();
+        }
+        m31Var.s = true;
+        return true;
     }
 
-    public static l41[] values() {
-        return (l41[]) K.clone();
-    }
-
-    public l41(String str, int i, String str2, int i2, k41 k41Var) {
-        this.a = str2;
-        this.b = i2;
-        this.d = k41Var;
-        this.c = false;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        m31 m31Var = this.b;
+        float f3 = m31Var.h + f;
+        m31Var.h = f3;
+        float f4 = m31Var.n + f2;
+        m31Var.n = f4;
+        if (Utilities.t(0.0f, 0.0f, f3, f4) > cm.e) {
+            m31Var.r = true;
+        }
+        if (!m31Var.d) {
+            return false;
+        }
+        float f5 = m31Var.f - f;
+        m31Var.f = f5;
+        a41 a41Var = this.a;
+        a41Var.setTranslationX(f5);
+        float f6 = m31Var.f;
+        if (f6 != 0.0f && ((f6 >= 0.0f || !m31Var.w) && (f6 <= 0.0f || !m31Var.x))) {
+            return true;
+        }
+        a41Var.setAlpha(1.0f - (Math.abs(f6) / a41Var.getWidth()));
+        return true;
     }
 }

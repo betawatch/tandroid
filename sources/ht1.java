@@ -1,67 +1,224 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ht1 extends o5a {
-    public final /* synthetic */ gw1 J;
+public final class ht1 implements l03 {
+    public final /* synthetic */ zw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ht1(gw1 gw1Var, Context context, gw1 gw1Var2, int i, long j, cyb cybVar) {
-        super(context, gw1Var2, i, j, cybVar);
-        this.J = gw1Var;
+    public ht1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
-    @Override // o5a
-    public final void b(boolean z) {
-        gw1 gw1Var = this.J;
-        gw1Var.E5();
-        gw1Var.C5();
-        nt1 nt1Var = gw1Var.Yb;
-        if (nt1Var != null) {
-            nt1Var.setTranslationY(gw1Var.V9 + getCurrentHeight());
-        }
-        if (z) {
-            gw1Var.fa = true;
-            gw1Var.Qc();
+    @Override // l03
+    public final ug7 B() {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean D() {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean G(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // l03
+    public final String I(boolean z) {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // l03
+    public final y56 N(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // l03
+    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        if (inputStickerSet != null) {
+            zw1 zw1Var = this.a;
+            if (zw1Var.getParentActivity() != null) {
+                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+                tL_inputStickerSetID.id = inputStickerSet.id;
+                lmb lmbVar = new lmb(zw1Var.getParentActivity(), zw1Var, tL_inputStickerSetID, null, zw1Var.d0, zw1Var.Ka);
+                boolean b8 = zw1Var.b8();
+                lmbVar.j0 = b8;
+                lmbVar.h = b8;
+                lmbVar.b2 = z;
+                zw1Var.showDialog(lmbVar);
+            }
         }
     }
 
-    @Override // o5a
-    public final boolean f(ae9 ae9Var) {
-        int i;
-        gw1 gw1Var = this.J;
-        gw1Var.F3 = ae9Var;
-        gw1Var.G3 = ae9Var != null;
-        if (ae9Var == null) {
-            sy6 mediaDataController = gw1Var.getMediaDataController();
-            mediaDataController.Z0.clear();
-            mediaDataController.a1.clear();
-            mediaDataController.b1.clear();
-            gw1Var.Hb(false);
-            gw1Var.od(0, 0, -1);
-        }
-        gw1Var.rd();
-        gw1Var.ed();
-        gw1Var.I3 = gw1Var.k0.getSearchField().getText().toString();
-        sy6 mediaDataController2 = gw1Var.getMediaDataController();
-        String str = gw1Var.I3;
-        long j = gw1Var.l6;
-        long j2 = gw1Var.d7;
-        i = ((e) gw1Var).classGuid;
-        mediaDataController2.a2(str, j, j2, i, 0, gw1Var.s4, false, gw1Var.D3, gw1Var.E3, (TextUtils.isEmpty(gw1Var.I3) && gw1Var.F3 == null) ? false : true, gw1Var.F3);
-        bm.w1(gw1Var.k0.getSearchField());
+    @Override // l03
+    public final boolean U(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // l03
+    public final Boolean W(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean X() {
         return true;
     }
 
-    @Override // o5a
-    public final void h(boolean z) {
-        super.h(z);
-        gw1 gw1Var = this.J;
-        t7 t7Var = gw1Var.k0;
-        g(t7Var != null && t7Var.w() && a() && gw1Var.J3 == null);
+    @Override // l03
+    public final long a() {
+        return this.a.o6;
+    }
+
+    @Override // l03
+    public final boolean b() {
+        return this.a.S4();
+    }
+
+    @Override // l03
+    public final boolean d() {
+        return this.a.j4 == 1;
+    }
+
+    @Override // l03
+    public final TLRPC.TL_messageMediaPoll e() {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // l03
+    public final TLRPC.PollAnswer j() {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // l03
+    public final boolean n() {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean o(int i) {
+        return true;
+    }
+
+    @Override // l03
+    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        this.a.d0.e(document, str, obj, null, true, z, i, i2);
+    }
+
+    @Override // l03
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean y() {
+        return true;
+    }
+
+    @Override // l03
+    public final void R() {
+    }
+
+    @Override // l03
+    public final void S() {
+    }
+
+    @Override // l03
+    public final void u() {
+    }
+
+    @Override // l03
+    public final void v() {
+    }
+
+    @Override // l03
+    public final void A(String str) {
+    }
+
+    @Override // l03
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void J(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void O(goa goaVar) {
+    }
+
+    @Override // l03
+    public final void V(String str) {
+    }
+
+    @Override // l03
+    public final void q(String str) {
+    }
+
+    @Override // l03
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void w(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override // l03
+    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // l03
+    public final void m(CharSequence charSequence, String str, py1 py1Var) {
+    }
+
+    @Override // l03
+    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

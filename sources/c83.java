@@ -1,55 +1,78 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c83 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f83 b;
+public final class c83 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public float c;
+    public float d = 255.0f;
 
-    public /* synthetic */ c83(f83 f83Var, byte b) {
-        this.a = b;
-        this.b = f83Var;
+    public c83(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable != null) {
+            drawable.setCallback(new b83(this, (byte) 0));
+        }
+        if (drawable2 != null) {
+            drawable2.setCallback(new b83(this, (byte) 1));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View view;
-        byte b = this.a;
-        f83 f83Var = this.b;
-        switch (b) {
-            case 0:
-                if (f83Var.b == null && (view = f83Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        f83Var.b = (EditText) findFocus;
-                    }
-                }
-                EditText editText = f83Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || f83Var.e) {
-                        try {
-                            f83Var.performHapticFeedback(3, 2);
-                            f83Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        f83Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        f83Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (f83Var.f) {
-                            f83Var.postDelayed(f83Var.h, 50L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                f83Var.n = false;
-                f83Var.f = true;
-                f83Var.h.run();
-                break;
+    public final void a(float f) {
+        this.c = f;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i = (int) ((1.0f - this.c) * this.d);
+        Drawable drawable = this.a;
+        drawable.setAlpha(i);
+        int i2 = (int) (this.d * this.c);
+        Drawable drawable2 = this.b;
+        drawable2.setAlpha(i2);
+        if (i > 0) {
+            drawable.draw(canvas);
         }
+        if (i2 > 0) {
+            drawable2.draw(canvas);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
+        this.b.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

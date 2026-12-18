@@ -1,106 +1,62 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class fl2 extends NestedScrollView {
-    public boolean W;
-    public final /* synthetic */ jl2 a0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class fl2 implements sfa {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fl2(jl2 jl2Var, Activity activity) {
-        super(activity);
-        this.a0 = jl2Var;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        jl2 jl2Var = this.a0;
-        int scrollY = (int) ((getScrollY() + (jl2Var.m1 - jl2Var.r0)) - getTranslationY());
-        Drawable drawable = jl2Var.h1;
-        drawable.setBounds(0, scrollY, getMeasuredWidth(), bm.M(19.0f) + jl2Var.j1.getMeasuredHeight() + scrollY + jl2Var.r0);
-        drawable.draw(canvas);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            jl2 jl2Var = this.a0;
-            if (jl2Var.m1 != 0 && motionEvent.getY() < jl2Var.m1) {
-                jl2Var.dismiss();
-                return true;
-            }
+    public fl2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.y0();
+    @Override // sfa
+    public final boolean c() {
+        return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0049  */
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        jl2 jl2Var = this.a0;
-        measureChildWithMargins(jl2Var.j1, i, 0, i2, 0);
-        int measuredHeight = jl2Var.j1.getMeasuredHeight();
-        int i3 = (size / 5) * 3;
-        int i4 = size - i3;
-        if (!jl2Var.l1 && measuredHeight - i4 >= bm.M(90.0f)) {
-            if (measuredHeight >= bm.M(90.0f) + (size / 2)) {
-                int M = bm.M(108.0f) + (measuredHeight / 2);
-                if (i4 < M) {
-                    i3 = size - M;
-                }
-                if (getPaddingTop() != i3) {
-                    this.W = true;
-                    setPadding(0, i3, 0, 0);
-                    this.W = false;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-            }
+    @Override // sfa
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // sfa
+    public final rfa f(long j) {
+        long[] jArr = this.e;
+        int f = ovc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        ufa ufaVar = new ufa(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new rfa(ufaVar, ufaVar);
         }
-        i3 = size - measuredHeight;
-        if (getPaddingTop() != i3) {
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+        int i = f + 1;
+        return new rfa(ufaVar, new ufa(jArr[i], jArr2[i]));
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.y0();
+    @Override // sfa
+    public final long h() {
+        return this.f;
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.a0.I && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.W) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.a0.y0();
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

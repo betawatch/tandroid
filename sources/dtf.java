@@ -1,9 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class dtf {
-    protected int zza;
+public final class dtf {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    public abstract int a(nwf nwfVar);
+    public /* synthetic */ dtf(iff iffVar) {
+        this.a = iffVar.a;
+        this.b = iffVar.b;
+        this.c = iffVar.c;
+        this.d = iffVar.d;
+        this.e = iffVar.e;
+        this.f = iffVar.f;
+    }
 }

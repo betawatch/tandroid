@@ -1,60 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.text.style.CharacterStyle;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uo1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v06 b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ uo1(v06 v06Var, byte b) {
-        this.a = b;
-        this.b = v06Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ uo1(zw1 zw1Var, int i, int i2, CharacterStyle characterStyle, bf2 bf2Var) {
+        this.d = zw1Var;
+        this.b = i;
+        this.c = i2;
+        this.e = characterStyle;
+        this.f = bf2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        v06 v06Var = this.b;
+        Object obj = this.f;
+        byte b2 = this.c;
+        int i = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                v06Var.s();
-                break;
-            case 1:
-                v06Var.s();
-                break;
-            case 2:
-                v06Var.s();
-                break;
-            case 3:
-                o06 o06Var = v06Var.m;
-                if (o06Var != null) {
-                    bm.w1(o06Var.getContentView());
-                    break;
-                }
-                break;
-            case 4:
-                o06 o06Var2 = v06Var.m;
-                if (o06Var2 != null) {
-                    bm.w1(o06Var2.getContentView());
-                    break;
-                }
-                break;
-            case 5:
-                o06 o06Var3 = v06Var.m;
-                if (o06Var3 != null) {
-                    bm.w1(o06Var3.getContentView());
-                    break;
-                }
-                break;
-            case 6:
-                v06Var.s();
-                break;
-            case 7:
-                v06Var.s();
+                zw1 zw1Var = (zw1) obj3;
+                zw1Var.Bc = i;
+                zw1Var.Cc = b2;
+                zw1Var.Dc = (CharacterStyle) obj2;
+                ((bf2) obj).invalidate();
                 break;
             default:
-                v06Var.v();
+                ybd ybdVar = (ybd) obj;
+                cm.f3(new i4d((bcd) obj3, new xbd(((Context) obj2).getApplicationContext(), i, b2, ybdVar), ybdVar, (byte) 8));
                 break;
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ uo1(bcd bcdVar, Context context, int i, int i2, ybd ybdVar) {
+        this.d = bcdVar;
+        this.e = context;
+        this.b = i;
+        this.c = i2;
+        this.f = ybdVar;
     }
 }

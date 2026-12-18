@@ -1,19 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ube implements iz7 {
-    public static final ube a = new ube();
+public abstract class ube {
+    public abstract void a(jm0 jm0Var);
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
+    public abstract void b(h31 h31Var);
+
+    public void c(ln2 ln2Var) {
+        v(ln2Var);
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void d(e93 e93Var) {
+        v(e93Var);
+    }
+
+    public void e(j84 j84Var) {
+        v(j84Var);
+    }
+
+    public void f(bi4 bi4Var) {
+        v(bi4Var);
+    }
+
+    public void g(sq5 sq5Var) {
+        v(sq5Var);
+    }
+
+    public void h(it5 it5Var) {
+        v(it5Var);
+    }
+
+    public void i(ix5 ix5Var) {
+        v(ix5Var);
+    }
+
+    public void j(r06 r06Var) {
+        v(r06Var);
+    }
+
+    public abstract void k(zi6 zi6Var);
+
+    public void l(gj6 gj6Var) {
+        v(gj6Var);
+    }
+
+    public abstract void m(e98 e98Var);
+
+    public abstract void n(fd8 fd8Var);
+
+    public void o(z2c z2cVar) {
+        v(z2cVar);
+    }
+
+    public void p(s5c s5cVar) {
+        v(s5cVar);
+    }
+
+    public void q(ln2 ln2Var) {
+        v(ln2Var);
+    }
+
+    public void r(j84 j84Var) {
+        v(j84Var);
+    }
+
+    public void s(ix5 ix5Var) {
+        v(ix5Var);
+    }
+
+    public void t(j84 j84Var) {
+        v(j84Var);
+    }
+
+    public void u(j84 j84Var) {
+        v(j84Var);
+    }
+
+    public final void v(bv6 bv6Var) {
+        bv6 bv6Var2 = (bv6) bv6Var.c;
+        while (bv6Var2 != null) {
+            bv6 bv6Var3 = (bv6) bv6Var2.f;
+            bv6Var2.a(this);
+            bv6Var2 = bv6Var3;
         }
-        throw null;
     }
 }

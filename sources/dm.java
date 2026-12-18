@@ -1,48 +1,6 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class dm extends FrameLayout {
-    public boolean a;
-    public int b;
-    public jo c;
-    public jo d;
-
-    public jo getSubtitleTextView() {
-        return this.d;
-    }
-
-    public jo getTitle() {
-        return this.c;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        jo joVar = this.d;
-        jo joVar2 = this.c;
-        int E = ft8.E(42.0f, a.getCurrentActionBarHeight(), 2) + (this.a ? bm.m : 0);
-        int i5 = this.b;
-        if (joVar.getVisibility() != 8) {
-            joVar2.layout(i5, (bm.M(1.0f) + E) - joVar2.getPaddingTop(), joVar2.getMeasuredWidth() + i5, joVar2.getPaddingBottom() + ((bm.M(1.3f) + (joVar2.getTextHeight() + E)) - joVar2.getPaddingTop()));
-        } else {
-            joVar2.layout(i5, (bm.M(11.0f) + E) - joVar2.getPaddingTop(), joVar2.getMeasuredWidth() + i5, joVar2.getPaddingBottom() + ((bm.M(11.0f) + (joVar2.getTextHeight() + E)) - joVar2.getPaddingTop()));
-        }
-        joVar.layout(i5, bm.M(20.0f) + E, joVar.getMeasuredWidth() + i5, bm.M(24.0f) + joVar.getTextHeight() + E);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        jo joVar = this.c;
-        int paddingRight = joVar.getPaddingRight() + size;
-        int M = paddingRight - bm.M(16.0f);
-        joVar.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(joVar.getPaddingRight() + bm.M(32.0f), TLObject.FLAG_31));
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_31));
-        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class dm extends h2d {
 }

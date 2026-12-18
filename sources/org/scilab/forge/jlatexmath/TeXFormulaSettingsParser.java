@@ -6,7 +6,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import ru.noties.jlatexmath.JLatexMathAndroid;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public class TeXFormulaSettingsParser {
     public static final String CHARTODEL_MAPPING_EL = "Map";
@@ -31,15 +31,15 @@ public class TeXFormulaSettingsParser {
             String attribute2 = element.getAttribute("formula");
             String attribute3 = element.getAttribute("text");
             if (attribute.equals("")) {
-                yc3.b(RESOURCE_NAME, element.getTagName(), "char", null);
+                ie3.b(RESOURCE_NAME, element.getTagName(), "char", null);
                 return;
             }
             if (attribute2.equals("")) {
-                yc3.b(RESOURCE_NAME, element.getTagName(), "formula", null);
+                ie3.b(RESOURCE_NAME, element.getTagName(), "formula", null);
                 return;
             }
             if (attribute.length() != 1) {
-                yc3.b(RESOURCE_NAME, element.getTagName(), "char", "must have a value that contains exactly 1 character!");
+                ie3.b(RESOURCE_NAME, element.getTagName(), "char", "must have a value that contains exactly 1 character!");
                 return;
             }
             strArr[attribute.charAt(0)] = attribute2;
@@ -56,15 +56,15 @@ public class TeXFormulaSettingsParser {
             String attribute2 = element.getAttribute("symbol");
             String attribute3 = element.getAttribute("text");
             if (attribute.equals("")) {
-                yc3.b(RESOURCE_NAME, element.getTagName(), "char", null);
+                ie3.b(RESOURCE_NAME, element.getTagName(), "char", null);
                 return;
             }
             if (attribute2.equals("")) {
-                yc3.b(RESOURCE_NAME, element.getTagName(), "symbol", null);
+                ie3.b(RESOURCE_NAME, element.getTagName(), "symbol", null);
                 return;
             }
             if (attribute.length() != 1) {
-                yc3.b(RESOURCE_NAME, element.getTagName(), "char", "must have a value that contains exactly 1 character!");
+                ie3.b(RESOURCE_NAME, element.getTagName(), "char", "must have a value that contains exactly 1 character!");
                 return;
             }
             strArr[attribute.charAt(0)] = attribute2;

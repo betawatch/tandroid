@@ -1,1049 +1,899 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.ViewGroup;
+import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
+import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.CheckBoxSquare;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public class elc extends FrameLayout implements qv7, zxb {
-    public final cyb E;
-    public final ad0 F;
-    public boolean G;
-    public Object H;
-    public CharSequence I;
-    public CharSequence J;
-    public int K;
-    public boolean L;
-    public String M;
-    public String N;
-    public int O;
-    public TLRPC.FileLocation P;
-    public final int Q;
-    public int R;
-    public int S;
-    public boolean T;
-    public final v92 U;
-    public long V;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class elc extends FrameLayout implements c6c {
+    public final Drawable H;
+    public final Drawable I;
+    public final fgd J;
+    public final Paint K;
+    private final Path L;
+    public final GradientDrawable M;
+    public float N;
+    public float O;
+    public j7b P;
+    public final hfd Q;
+    public long R;
+    public ValueAnimator S;
+    public float T;
+    public boolean U;
+    public boolean V;
     public boolean W;
-    public final vc0 a;
+    public final int a;
     public boolean a0;
-    public final yva b;
+    public final f6c b;
     public boolean b0;
-    public final yva c;
+    public final ld0 c;
+    public TL_wallet.walletTransaction c0;
     public final ImageView d;
-    public final yi2 e;
-    public final CheckBoxSquare f;
-    public final ImageView h;
-    public final TextView n;
-    public final TextView r;
-    public Drawable s;
-    public final om w;
-    public final om x;
-    public ImageView y;
+    public final LinearLayout d0;
+    public final xf0 e;
+    public final xf0 e0;
+    public final ImageView f;
+    public Drawable f0;
+    public final TextView g0;
+    public final GradientDrawable h;
+    public final TextView h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public boolean l0;
+    public ShapeDrawable m0;
+    public boolean n;
+    public boolean n0;
+    public boolean o0;
+    public final stb r;
+    public final TextView s;
+    public final TextView w;
+    public final TextView x;
+    public final TextView y;
 
-    public elc(int i, int i2, cyb cybVar, Context context, boolean z, boolean z2) {
+    public elc(int i, f6c f6cVar, Context context) {
         super(context);
-        int i3;
-        int i4;
-        int i5;
-        this.Q = ilc.t0;
-        this.U = new v92(this);
-        this.E = cybVar;
-        if (z2) {
-            TextView textView = new TextView(context);
-            this.r = textView;
-            textView.setGravity(17);
-            zu2.s(textView, gyb.Bi, cybVar, 1, 14.0f);
-            textView.setBackground(yxb.f(gyb.xi, 14.0f));
-            textView.setText(ki6.M0(2131754479, null));
-            textView.setPadding(bm.M(17.0f), 0, bm.M(17.0f), 0);
-            boolean z3 = ki6.a0;
-            addView(textView, l3f.d(-2, 28.0f, (z3 ? 3 : 5) | 48, z3 ? 14.0f : 0.0f, 15.0f, z3 ? 0.0f : 14.0f, 0.0f));
-            i3 = (int) Math.ceil((textView.getPaint().measureText(textView.getText().toString()) + bm.M(48.0f)) / bm.p);
-        } else {
-            i3 = 0;
-        }
-        this.R = gyb.u0(gyb.s6, cybVar);
-        this.S = gyb.u0(gyb.Rl, cybVar);
-        this.F = new ad0((cyb) null);
-        vc0 vc0Var = new vc0((byte) 10, context, this);
-        this.a = vc0Var;
-        vc0Var.setRoundRadius(bm.M(24.0f));
-        boolean z4 = ki6.a0;
-        addView(vc0Var, l3f.d(46, 46.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : i + 7, 6.0f, z4 ? i + 7 : 0.0f, 0.0f));
-        setClipChildren(false);
-        yva yvaVar = new yva(context);
-        this.b = yvaVar;
-        izb.W(yvaVar, gyb.A6, cybVar);
-        yvaVar.setTypeface(bm.o());
-        yvaVar.setTextSize(16);
-        yvaVar.setGravity((ki6.a0 ? 5 : 3) | 48);
-        boolean z5 = ki6.a0;
-        int i6 = (z5 ? 5 : 3) | 48;
-        if (z5) {
-            i4 = (i2 == 2 ? 18 : 0) + 28 + i3;
-        } else {
-            i4 = i + 64;
-        }
-        float f = i4;
-        if (z5) {
-            i5 = i + 64;
-        } else {
-            i5 = (i2 != 2 ? 0 : 18) + 28 + i3;
-        }
-        addView(yvaVar, l3f.d(-1, 20.0f, i6, f, 10.0f, i5, 0.0f));
-        this.w = new om(bm.M(20.0f), yvaVar);
-        this.x = new om(bm.M(20.0f), yvaVar);
-        yva yvaVar2 = new yva(context);
-        this.c = yvaVar2;
-        yvaVar2.setTextSize(15);
-        yvaVar2.setGravity((ki6.a0 ? 5 : 3) | 48);
-        boolean z6 = ki6.a0;
-        addView(yvaVar2, l3f.d(-1, 20.0f, (z6 ? 5 : 3) | 48, z6 ? i3 + 28 : i + 64, 32.0f, z6 ? i + 64 : i3 + 28, 0.0f));
+        this.c = new ld0((f6c) null);
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.h = gradientDrawable;
+        this.r = new stb(this, (byte) 25);
+        this.K = new Paint(1);
+        this.L = new Path();
+        GradientDrawable gradientDrawable2 = new GradientDrawable();
+        this.M = gradientDrawable2;
+        this.Q = new hfd();
+        this.a = i;
+        this.b = f6cVar;
+        setWillNotDraw(false);
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        int i7 = gyb.g6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        izb.s(imageView, i7, cybVar, mode);
-        imageView.setVisibility(8);
-        boolean z7 = ki6.a0;
-        addView(imageView, l3f.d(-2, -2.0f, (z7 ? 5 : 3) | 16, z7 ? 0.0f : 16.0f, 0.0f, z7 ? 16.0f : 0.0f, 0.0f));
-        if (i2 == 2) {
-            CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-            this.f = checkBoxSquare;
-            boolean z8 = ki6.a0;
-            addView(checkBoxSquare, l3f.d(18, 18.0f, (z8 ? 3 : 5) | 16, z8 ? 19.0f : 0.0f, 0.0f, z8 ? 0.0f : 19.0f, 0.0f));
-        } else if (i2 == 1) {
-            yi2 yi2Var = new yi2(21, cybVar, context);
-            this.e = yi2Var;
-            yi2Var.setDrawUnchecked(false);
-            yi2Var.setDrawBackgroundAsArc(3);
-            yi2Var.b(-1, gyb.X5, gyb.e7);
-            boolean z9 = ki6.a0;
-            addView(yi2Var, l3f.d(24, 24.0f, (z9 ? 5 : 3) | 48, z9 ? 0.0f : i + 24, 36.0f, z9 ? i + 24 : 0.0f, 0.0f));
-        } else if (i2 == 3) {
-            ImageView imageView2 = new ImageView(context);
-            this.h = imageView2;
-            imageView2.setScaleType(scaleType);
-            imageView2.setImageResource(R.drawable.account_check);
-            izb.s(imageView2, gyb.xi, cybVar, mode);
-            imageView2.setVisibility(8);
-            boolean z10 = ki6.a0;
-            addView(imageView2, l3f.d(24, 24.0f, (z10 ? 3 : 5) | 16, z10 ? i + 10 : 0.0f, 0.0f, z10 ? 0.0f : i + 10, 0.0f));
-        }
-        if (z) {
-            TextView textView2 = new TextView(context);
-            this.n = textView2;
-            v9f.b(textView2, 0.05f, 1.2f);
-            textView2.setTextSize(1, 14.0f);
-            izb.X(textView2, gyb.di, cybVar);
-            textView2.setImportantForAccessibility(2);
-            boolean z11 = ki6.a0;
-            addView(textView2, l3f.d(-2, -2.0f, (z11 ? 3 : 5) | 48, z11 ? 23.0f : 0.0f, 10.0f, z11 ? 0.0f : 23.0f, 0.0f));
-        }
-        setFocusable(true);
+        addView(imageView, zdf.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
+        xf0 xf0Var = new xf0(context);
+        this.e = xf0Var;
+        xf0Var.setRoundRadius(cm.M(23.0f));
+        addView(xf0Var, zdf.d(46, 46.0f, 51, 13.0f, 12.0f, 0.0f, 15.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_mini_autodelete_timer);
+        imageView2.setColorFilter(-1);
+        imageView2.setVisibility(8);
+        gradientDrawable.setShape(1);
+        gradientDrawable.setColor(-15431455);
+        imageView2.setBackground(gradientDrawable);
+        addView(imageView2, zdf.d(20, 20.0f, 51, 41.0f, 40.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setOrientation(0);
+        addView(linearLayout, zdf.d(-1, -1.0f, v18.D1, 71.0f, 0.0f, 20.0f, 0.0f));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout2.setGravity(16);
+        linearLayout.addView(linearLayout2, zdf.l(1.0f, 0, -2));
+        TextView textView = new TextView(context);
+        this.s = textView;
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(16);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(cm.q1("fonts/rmedium.ttf"));
+        textView.setMaxWidth(cm.M(120.0f));
+        TextView m = wz8.m(linearLayout2, textView, zdf.k(0.0f, 9.0f, 0.0f, 0.0f, -1, 18), context);
+        this.w = m;
+        m.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        m.setEllipsize(truncateAt);
+        m.setIncludeFontPadding(false);
+        m.setGravity(16);
+        m.setTextSize(1, 13.0f);
+        TextView m2 = wz8.m(linearLayout2, m, zdf.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 16), context);
+        this.x = m2;
+        m2.setSingleLine(true);
+        m2.setEllipsize(truncateAt);
+        m2.setIncludeFontPadding(false);
+        m2.setGravity(16);
+        m2.setTextSize(1, 13.0f);
+        linearLayout2.addView(m2, zdf.k(0.0f, 2.0f, 0.0f, 10.0f, -1, 16));
+        LinearLayout linearLayout3 = new LinearLayout(context);
+        this.d0 = linearLayout3;
+        linearLayout3.setOrientation(0);
+        linearLayout2.addView(linearLayout3, zdf.k(0.0f, -2.0f, 0.0f, 8.0f, -2, -2));
+        xf0 xf0Var2 = new xf0(context);
+        this.e0 = xf0Var2;
+        xf0Var2.setRoundRadius(cm.M(8.0f));
+        linearLayout3.addView(xf0Var2, zdf.t(40, 40, 51, 2, 2, 6, 2));
+        LinearLayout linearLayout4 = new LinearLayout(context);
+        linearLayout4.setOrientation(1);
+        linearLayout3.addView(linearLayout4, zdf.q(0, -1, 1.0f, 51, 0, 2, 10, 2));
+        TextView textView2 = new TextView(context);
+        this.g0 = textView2;
+        wz8.w(textView2, 1, 14.0f);
+        TextView m3 = wz8.m(linearLayout4, textView2, zdf.t(-1, -2, 55, 0, 0, 0, 0), context);
+        this.h0 = m3;
+        m3.setTextSize(1, 14.0f);
+        linearLayout4.addView(m3, zdf.t(-1, -2, 55, 0, 0, 0, 0));
+        fgd fgdVar = new fgd(context);
+        this.J = fgdVar;
+        this.y = fgdVar.a;
+        Drawable e = y40.e(context, R.drawable.wallet_gram_small);
+        this.H = e;
+        e.setBounds(0, 0, cm.M(16.0f), cm.M(16.0f));
+        Drawable e2 = y40.e(context, R.drawable.wallet_nft);
+        this.I = e2;
+        e2.setBounds(0, 0, cm.M(16.0f), cm.M(16.0f));
+        linearLayout.addView(fgdVar, zdf.q(-2, -1, 0.0f, 53, 8, 0, 0, 0));
+        setClipChildren(false);
+        setClipToPadding(false);
+        gradientDrawable2.setCornerRadius(cm.M(16.0f));
+        setBackground(gradientDrawable2);
+        updateColors();
     }
 
-    public final void a(String str, boolean z, boolean z2, boolean z3, View.OnClickListener onClickListener) {
-        TextView textView = this.n;
-        if (textView == null) {
-            return;
-        }
-        int i = z2 ? gyb.mi : z ? gyb.li : (z3 && TextUtils.isEmpty(str)) ? gyb.xi : gyb.Wd;
-        cyb cybVar = this.E;
-        int u0 = gyb.u0(i, cybVar);
-        izb.X(textView, i, cybVar);
-        if (z || z2) {
-            textView.setText(str);
-            textView.setPadding(bm.M(6.0f), bm.M(0.66f), bm.M(6.0f), bm.M(1.0f));
-            textView.setTranslationX(bm.M(6.0f));
-            ShapeDrawable Y = gyb.Y(bm.M(32.0f), gyb.p1(0.12f, u0));
-            ezb K = izb.K(0.12f, i);
-            textView.setBackground(Y);
-            izb.j(textView, Y, K, null, cybVar);
-            textView.setOnClickListener(onClickListener);
-        } else if (z3 && TextUtils.isEmpty(str)) {
-            textView.setText(ki6.M0(2131754375, null));
-            textView.setPadding(bm.M(6.0f), bm.M(0.66f), bm.M(6.0f), bm.M(1.0f));
-            textView.setTranslationX(bm.M(6.0f));
-            zv9 V = gyb.V(gyb.p1(0.12f, u0), bm.M(32.0f), bm.M(32.0f));
-            ezb K2 = izb.K(0.12f, i);
-            textView.setBackground(V);
-            izb.j(textView, V, null, K2, cybVar);
-            textView.setOnClickListener(onClickListener);
-        } else {
-            textView.setText(str);
-            textView.setPadding(0, 0, 0, 0);
-            textView.setTranslationX(0.0f);
-            textView.setBackground(null);
-            textView.setOnClickListener(onClickListener);
-        }
-        textView.setVisibility((str != null || z3) ? 0 : 8);
-        if (str == null && !z3) {
-            h(0, false);
-        } else {
-            CharSequence text = textView.getText();
-            h((int) Math.ceil(textView.getPaint().measureText(text, 0, text.length())), false);
+    private void setDateBelowNft(boolean z) {
+        View view = this.x;
+        LinearLayout linearLayout = (LinearLayout) view.getParent();
+        if (linearLayout != null) {
+            int indexOfChild = linearLayout.indexOfChild(view);
+            View view2 = this.d0;
+            if ((indexOfChild > linearLayout.indexOfChild(view2)) != z) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) view.getLayoutParams();
+                LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) view2.getLayoutParams();
+                linearLayout.removeView(view);
+                linearLayout.addView(view, linearLayout.indexOfChild(view2) + (z ? 1 : 0), layoutParams);
+                layoutParams2.topMargin = cm.M(z ? 4.0f : -2.0f);
+                layoutParams2.bottomMargin = cm.M(z ? 2.0f : 8.0f);
+                layoutParams.topMargin = cm.M(2.0f);
+                layoutParams.bottomMargin = cm.M(10.0f);
+            }
         }
     }
 
-    @Override // zxb
+    private void setIconColor(tw5 tw5Var) {
+        ShapeDrawable shapeDrawable = new ShapeDrawable(new OvalShape());
+        shapeDrawable.setShaderFactory(new zkc(tw5Var));
+        this.d.setBackground(shapeDrawable);
+    }
+
+    private void setPendingProgress(float f) {
+        this.N = f;
+        this.M.setColor(j6c.p1(this.N, j6c.u0(j6c.X5, this.b)));
+        c();
+        setElevation(cm.M(8.0f) * f);
+        if (Build.VERSION.SDK_INT >= 28) {
+            setOutlineAmbientShadowColor(1493903946);
+            setOutlineSpotShadowColor(1493903946);
+        }
+        if (!this.U) {
+            f = 0.0f;
+        }
+        fgd fgdVar = this.J;
+        fgdVar.d = f;
+        if (f > 0.0f && fgdVar.c == null) {
+            add addVar = new add(40, fgdVar.getContext(), true);
+            fgdVar.c = addVar;
+            addVar.setContinuousRotation(300.0f);
+            fgdVar.addView(fgdVar.c, zdf.c(40.0f, 40));
+        }
+        add addVar2 = fgdVar.c;
+        if (addVar2 != null && f == 0.0f) {
+            addVar2.setPaused(true);
+            fgdVar.removeView(fgdVar.c);
+            fgdVar.c = null;
+        }
+        fgdVar.a();
+        fgdVar.requestLayout();
+        invalidate();
+    }
+
+    public final CharSequence a(dlc dlcVar, String str) {
+        int indexOf;
+        String a = dlcVar.a(str);
+        Typeface typeface = wbd.x;
+        if (str != null && a != null && (indexOf = a.indexOf(8230)) > 0 && indexOf < a.length() - 1) {
+            String substring = a.substring(0, indexOf);
+            String substring2 = a.substring(indexOf + 1);
+            int length = str.length();
+            if (str.startsWith(substring) && str.endsWith(substring2)) {
+                if (length >= substring2.length() + substring.length() + 4) {
+                    String substring3 = str.substring(substring.length(), substring.length() + 2);
+                    String substring4 = str.substring((length - substring2.length()) - 2, length - substring2.length());
+                    SpannableString spannableString = new SpannableString(a);
+                    spannableString.setSpan(new wbd(substring, substring3, substring4, substring2, this.b), 0, spannableString.length(), 33);
+                    return spannableString;
+                }
+            }
+        }
+        return a;
+    }
+
+    @Override // c6c
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.s6));
-        hashSet.add(Integer.valueOf(gyb.Rl));
-        hashSet.add(Integer.valueOf(gyb.X5));
-        hashSet.add(Integer.valueOf(gyb.e7));
-        hashSet.add(Integer.valueOf(gyb.mi));
-        hashSet.add(Integer.valueOf(gyb.li));
-        hashSet.add(Integer.valueOf(gyb.Wd));
+        hashSet.add(Integer.valueOf(j6c.X5));
+        hashSet.add(Integer.valueOf(j6c.A6));
+        hashSet.add(Integer.valueOf(j6c.U6));
     }
 
-    public final void b(int i, int i2) {
-        int i3;
-        float f;
-        vc0 vc0Var = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) vc0Var.getLayoutParams();
-        layoutParams.leftMargin = bm.M(ki6.a0 ? 0.0f : i + 7);
-        layoutParams.rightMargin = bm.M(ki6.a0 ? i + 7 : 0.0f);
-        vc0Var.setLayoutParams(layoutParams);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        boolean z = ki6.a0;
-        CheckBoxSquare checkBoxSquare = this.f;
-        if (z) {
-            i3 = (checkBoxSquare != null ? 18 : 0) + 28;
-        } else {
-            i3 = i + 64 + i2;
-        }
-        layoutParams2.leftMargin = bm.M(i3);
-        if (ki6.a0) {
-            f = i + 64 + i2;
-        } else {
-            f = (checkBoxSquare != null ? 18 : 0) + 28;
-        }
-        layoutParams2.rightMargin = bm.M(f);
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams3.leftMargin = bm.M(ki6.a0 ? 28.0f : i + 64 + i2);
-        layoutParams3.rightMargin = bm.M(ki6.a0 ? i + 64 + i2 : 28.0f);
-        yi2 yi2Var = this.e;
-        if (yi2Var != null) {
-            FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) yi2Var.getLayoutParams();
-            layoutParams4.leftMargin = bm.M(ki6.a0 ? 0.0f : i + 32 + i2);
-            layoutParams4.rightMargin = bm.M(ki6.a0 ? i + 32 + i2 : 0.0f);
-        }
-    }
-
-    public final void c(boolean z, boolean z2) {
-        yi2 yi2Var = this.e;
-        if (yi2Var != null) {
-            if (yi2Var.getVisibility() != 0) {
-                yi2Var.setVisibility(0);
-            }
-            yi2Var.a(z, z2);
+    public final void b(boolean z, float f) {
+        TL_wallet.walletTransaction wallettransaction;
+        add pendingDiamond;
+        float e;
+        float e2;
+        if (z && this.S != null && this.T == f) {
             return;
         }
-        CheckBoxSquare checkBoxSquare = this.f;
-        if (checkBoxSquare != null) {
-            if (checkBoxSquare.getVisibility() != 0) {
-                checkBoxSquare.setVisibility(0);
+        this.T = f;
+        ValueAnimator valueAnimator = this.S;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.S = null;
+        }
+        if (!z || f != 0.0f || this.N <= 0.0f || isAttachedToWindow()) {
+            if (z) {
+                float f2 = this.N;
+                if (f2 != f) {
+                    if (f == 0.0f && f2 > 0.0f && (wallettransaction = this.c0) != null && !wallettransaction.failed && (pendingDiamond = getPendingDiamond()) != null) {
+                        RectF a = rfd.a(pendingDiamond, this);
+                        float centerX = a.centerX();
+                        float centerY = a.centerY();
+                        hfd hfdVar = this.Q;
+                        hfdVar.getClass();
+                        float f3 = cm.p;
+                        for (int i = 0; i < 56; i++) {
+                            int i2 = i % 10;
+                            if (i2 <= 6) {
+                                e = hfdVar.e(-0.3f, 0.3f) + 3.1415927f;
+                                e2 = hfdVar.e(140.0f, 560.0f);
+                            } else if (i2 <= 8) {
+                                e = (hfdVar.e(0.5f, 1.4f) * (hfdVar.b.nextBoolean() ? 1 : -1)) + 3.1415927f;
+                                e2 = hfdVar.e(60.0f, 240.0f);
+                            } else {
+                                e = hfdVar.e(0.0f, 6.2831855f);
+                                e2 = hfdVar.e(40.0f, 160.0f);
+                            }
+                            hfdVar.a(centerX, centerY, e, e2 * f3, hfdVar.e(2.2f, 6.5f) * f3, hfdVar.e(0.8f, 1.4f), 2.4f);
+                        }
+                        this.b0 = !this.a0 && this.U;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.N, f);
+                    this.S = ofFloat;
+                    ofFloat.setDuration(260L);
+                    this.S.setInterpolator(new PathInterpolator(0.4f, 0.0f, 0.2f, 1.0f));
+                    this.S.addUpdateListener(new grb(this, (byte) 15));
+                    this.S.addListener(new ckb(this, (byte) 18));
+                    this.S.start();
+                    return;
+                }
             }
-            checkBoxSquare.a(z, z2);
-        } else {
-            ImageView imageView = this.h;
-            if (imageView != null) {
-                imageView.setVisibility(z ? 0 : 8);
-            }
+            setPendingProgress(f);
         }
     }
 
-    public final void d(Object obj, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        yva yvaVar = this.b;
-        if (obj == null && charSequence == null && charSequence2 == null) {
-            this.J = null;
-            this.I = null;
-            this.G = false;
-            this.H = null;
-            yvaVar.l("", false);
-            this.c.l("", false);
-            this.a.setImageDrawable(null);
-            return;
-        }
-        this.J = charSequence2;
-        if (charSequence != null && yvaVar != null) {
-            try {
-                charSequence = ry3.m(charSequence, yvaVar.getPaint().getFontMetricsInt(), false, null, 0);
-            } catch (Exception unused) {
-            }
-        }
-        this.I = charSequence;
-        this.G = !(obj instanceof String);
-        this.H = obj;
-        this.T = z;
-        setWillNotDraw(!z);
-        i(0);
+    public final void c() {
+        float f = (this.N * 0.035f) + 1.0f;
+        setScaleX(((this.O * 0.012f) + 1.0f) * f);
+        setScaleY((1.0f - (this.O * 0.04f)) * f);
+        setTranslationY(cm.M(4.0f) * this.O);
+        float f2 = this.O;
+        fgd fgdVar = this.J;
+        fgdVar.e = f2;
+        fgdVar.a();
     }
 
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.n4) {
-            this.b.invalidate();
+    public final void d() {
+        j7b j7bVar = this.P;
+        if (j7bVar != null) {
+            j7bVar.d();
+            this.P = null;
+        }
+        this.O = 0.0f;
+        c();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        add pendingDiamond;
+        super.dispatchDraw(canvas);
+        if (this.b0 && isAttachedToWindow() && getWindowVisibility() == 0 && (getRootView() instanceof ViewGroup) && (pendingDiamond = getPendingDiamond()) != null && pendingDiamond.getWidth() > 0 && pendingDiamond.getHeight() > 0) {
+            this.b0 = false;
+            this.a0 = true;
+            RectF a = rfd.a(pendingDiamond, (ViewGroup) getRootView());
+            LaunchActivity.a0(a.centerX(), a.centerY(), 1.5f);
+        }
+        hfd hfdVar = this.Q;
+        hfdVar.c(canvas);
+        if (hfdVar.d()) {
+            postInvalidateOnAnimation();
+        }
+        float f = this.N;
+        if (f > 0.0f) {
+            long uptimeMillis = SystemClock.uptimeMillis() - this.R;
+            int i = j6c.xi;
+            f6c f6cVar = this.b;
+            int u0 = j6c.u0(i, f6cVar);
+            Paint paint = this.K;
+            paint.setShader(null);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(j6c.u0(j6c.X5, f6cVar));
+            float f2 = 255.0f * f;
+            paint.setAlpha(Math.round(f2));
+            canvas.drawCircle(cm.M(52.0f), cm.M(51.0f), cm.M(8.0f) * f, paint);
+            paint.setColor(u0);
+            paint.setAlpha(Math.round(f2));
+            paint.setStrokeWidth(cm.M(1.6f));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStyle(Paint.Style.STROKE);
+            canvas.drawCircle(cm.M(52.0f), cm.M(51.0f), cm.M(7.0f) * f, paint);
+            e(canvas, (uptimeMillis % 1000) * 0.36f, cm.M(4.6f) * f);
+            e(canvas, ((uptimeMillis % 6000) * 0.06f) + 120.0f, cm.M(3.2f) * f);
+            float f3 = (uptimeMillis % 1600) / 1600.0f;
+            float width = getWidth() * 0.5f;
+            float g = fr1.g(width, 2.0f, getWidth(), f3, -width);
+            float f4 = width / 2.0f;
+            float f5 = g - f4;
+            float f6 = g + f4;
+            int i2 = 16777215 & u0;
+            paint.setShader(new LinearGradient(f5, 0.0f, f6, 0.0f, new int[]{i2, u0, -7346433, i2}, new float[]{0.0f, 0.45f, 0.6f, 1.0f}, Shader.TileMode.CLAMP));
+            paint.setAlpha(Math.round(f * 150.0f * ((float) Math.sin(f3 * 3.141592653589793d))));
+            paint.setStrokeWidth(cm.M(1.5f));
+            canvas.drawRoundRect(cm.M(1.0f), cm.M(1.0f), getWidth() - cm.M(1.0f), getHeight() - cm.M(1.0f), cm.M(16.0f), cm.M(16.0f), paint);
+            paint.setShader(null);
+            if (isAttachedToWindow() && isShown() && getWindowVisibility() == 0) {
+                postInvalidateOnAnimation();
+            }
         }
     }
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.W && view == this.a) {
-            bu3.a(canvas, gyb.P0, (view.getWidth() / 2.0f) + view.getX(), (view.getHeight() / 2.0f) + view.getY(), view.getHeight());
+        if (this.N <= 0.0f || !(view == this.e || view == this.d)) {
+            return super.drawChild(canvas, view, j);
         }
-        return super.drawChild(canvas, view, j);
+        int save = canvas.save();
+        this.L.rewind();
+        this.L.addCircle(cm.M(52.0f), cm.M(51.0f), cm.M(10.0f) * this.N, Path.Direction.CW);
+        canvas.clipPath(this.L, Region.Op.DIFFERENCE);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
     }
 
-    public final void e(TLRPC.User user, boolean z) {
-        d(user, null, null, z);
+    public final void e(Canvas canvas, float f, float f2) {
+        double radians = Math.toRadians(f - 90.0f);
+        canvas.drawLine(cm.M(52.0f), cm.M(51.0f), (((float) Math.cos(radians)) * f2) + cm.M(52.0f), (((float) Math.sin(radians)) * f2) + cm.M(51.0f), this.K);
     }
 
-    public final void f(fy7 fy7Var, CharSequence charSequence, boolean z) {
-        String M0;
-        Object X1;
-        boolean z2 = fy7Var.e;
-        int i = this.Q;
-        if (z2) {
-            M0 = fy7Var.c <= 0 ? fy7Var.f ? ki6.M0(2131747682, null) : ki6.M0(2131747683, null) : ki6.M0(2131747687, null);
-        } else {
-            boolean z3 = fy7Var.b;
-            int i2 = fy7Var.c;
-            int i3 = fy7Var.a;
-            int i4 = 2131747498;
-            if (i2 != 3 || i3 == Integer.MAX_VALUE) {
-                if (i2 != 0 && i2 != 1) {
-                    i4 = 2131747543;
-                } else if (z3) {
-                    M0 = ki6.M0(2131747560, null);
-                }
-                M0 = ki6.M0(i4, null);
-            } else {
-                int currentTime = i3 - ConnectionsManager.getInstance(i).getCurrentTime();
-                M0 = currentTime <= 0 ? z3 ? ki6.M0(2131747560, null) : ki6.M0(2131747498, null) : currentTime < 3600 ? ki6.a0("WillUnmuteIn", null, 2131742322, ki6.G(currentTime / 60, "Minutes", new Object[0])) : currentTime < 86400 ? ki6.a0("WillUnmuteIn", null, 2131742322, ki6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0])) : currentTime < 31536000 ? ki6.a0("WillUnmuteIn", null, 2131742322, ki6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0])) : null;
-            }
-            if (M0 == null) {
-                M0 = ki6.M0(2131747536, null);
-            }
-            if (fy7Var.f) {
-                M0 = M0.concat(", Auto");
-            }
-        }
-        if (si3.B(fy7Var.d)) {
-            TLRPC.EncryptedChat a1 = oj7.s1(i).a1(Integer.valueOf((int) (fy7Var.d & 4294967295L)));
-            if (a1 == null || (X1 = oj7.s1(i).X1(Long.valueOf(a1.user_id))) == null) {
-                return;
-            }
-            d(X1, charSequence, M0, false);
-            return;
-        }
-        if (si3.D(fy7Var.d)) {
-            Object X12 = oj7.s1(i).X1(Long.valueOf(fy7Var.d));
-            if (X12 != null) {
-                d(X12, charSequence, M0, z);
-                return;
-            }
-            return;
-        }
-        Object M02 = oj7.s1(i).M0(Long.valueOf(-fy7Var.d));
-        if (M02 != null) {
-            d(M02, charSequence, M0, z);
-        }
+    public final void f(boolean z) {
+        this.W = z;
+        fgd fgdVar = this.J;
+        fgdVar.f = z;
+        fgdVar.a();
+        b(!z, (this.V || z) ? 1.0f : 0.0f);
     }
 
-    public final void g(int i, kic kicVar, boolean z) {
-        CharSequence M0;
-        long j = kicVar.y;
-        if (j > 0) {
-            TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(j));
-            String p = wlc.p(X1);
-            if (X1 != null) {
-                d(X1, null, !TextUtils.isEmpty(p) ? o40.j("@", p) : X1.bot ? ki6.M0(2131753143, null) : X1.contact ? ki6.M0(2131750751, null) : ki6.M0(2131750678, null), z);
-                return;
-            }
-            return;
-        }
-        TLRPC.Chat M02 = oj7.s1(i).M0(Long.valueOf(-j));
-        if (M02 != null) {
-            if (M02.participants_count != 0) {
-                boolean V = bf2.V(M02);
-                int i2 = M02.participants_count;
-                M0 = V ? ki6.H(',', "Subscribers", i2) : ki6.H(',', "Members", i2);
-            } else {
-                M0 = !bf2.t0(M02) ? (!bf2.T(M02) || M02.megagroup) ? ki6.M0(2131748359, null) : ki6.M0(2131752293, null) : (!bf2.T(M02) || M02.megagroup) ? ki6.M0(2131748356, null) : ki6.M0(2131752282, null);
-            }
-            d(M02, null, M0, z);
-        }
+    public final /* synthetic */ void g(ValueAnimator valueAnimator) {
+        setPendingProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
-    public Object getCurrentObject() {
-        return this.H;
+    public add getPendingDiamond() {
+        return this.J.c;
     }
 
-    public long getDialogId() {
-        return this.V;
-    }
-
-    public CharSequence getName() {
-        return this.b.getText();
-    }
-
-    public final void h(int i, boolean z) {
-        int i2;
-        int i3;
-        int i4;
-        if (i > 0) {
-            i += bm.M(6.0f);
-        }
-        if (ki6.a0) {
-            i3 = i;
-            i2 = 0;
-        } else {
-            i2 = i;
-            i3 = 0;
-        }
-        this.b.setPadding(i3, 0, i2, 0);
-        if (z) {
-            if (ki6.a0) {
-                i4 = i;
-                i = 0;
-            } else {
-                i4 = 0;
-            }
-            this.c.setPadding(i4, 0, i, 0);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x033c  */
-    /* JADX WARN: Removed duplicated region for block: B:115:0x03da  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x03ea  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x03fb  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0403  */
-    /* JADX WARN: Removed duplicated region for block: B:129:0x03ee  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x03e3  */
-    /* JADX WARN: Removed duplicated region for block: B:133:0x0351  */
-    /* JADX WARN: Type inference failed for: r10v0 */
-    /* JADX WARN: Type inference failed for: r10v12 */
-    /* JADX WARN: Type inference failed for: r10v4, types: [android.graphics.drawable.Drawable, boolean[], int[], java.lang.String] */
-    /* JADX WARN: Type inference failed for: r10v8 */
-    /* JADX WARN: Type inference failed for: r10v9 */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0070, code lost:
+    
+        r9 = true;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void i(int i) {
-        TLRPC.User user;
-        TLRPC.Chat chat;
-        TLRPC.FileLocation fileLocation;
-        String str;
-        ?? r10;
-        mf0 mf0Var;
-        ad0 ad0Var;
-        boolean z;
-        String str2;
-        boolean z2;
-        int i2;
-        TLRPC.UserStatus userStatus;
+    public final void h(TL_wallet.walletTransaction wallettransaction, dlc dlcVar, boolean z) {
+        k88 k88Var;
         TextView textView;
-        ImageView imageView;
-        boolean z3;
-        char c;
-        String str3;
-        boolean z4;
-        TLRPC.FileLocation fileLocation2;
-        this.V = 0L;
-        this.W = false;
-        Object obj = this.H;
-        if (obj instanceof TLRPC.User) {
-            user = (TLRPC.User) obj;
-            TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
-            TLRPC.FileLocation fileLocation3 = userProfilePhoto != null ? userProfilePhoto.photo_small : null;
-            this.V = user.id;
-            fileLocation = fileLocation3;
-            chat = null;
-        } else if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-            TLRPC.ChatPhoto chatPhoto = chat2.photo;
-            TLRPC.FileLocation fileLocation4 = chatPhoto != null ? chatPhoto.photo_small : null;
-            this.V = chat2.id;
-            this.W = bf2.Y(chat2);
-            fileLocation = fileLocation4;
-            chat = chat2;
-            user = null;
-        } else {
-            user = null;
-            chat = null;
-            fileLocation = null;
+        k88 k88Var2;
+        String str;
+        int i;
+        TLRPC.WebDocument webDocument;
+        int i2 = clc.b;
+        TL_wallet.walletTransaction wallettransaction2 = this.c0;
+        boolean z2 = wallettransaction2 != null && clc.j(wallettransaction2, wallettransaction);
+        if (!z2) {
+            this.W = false;
+            this.a0 = false;
+            this.b0 = false;
+            this.R = SystemClock.uptimeMillis();
+            d();
+            this.Q.a.clear();
         }
-        String str4 = "";
-        if (i != 0) {
-            int i3 = oj7.w5;
-            boolean z5 = (i & 2) != 0 && ((fileLocation2 = this.P) == null ? fileLocation != null : !(fileLocation != null && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id));
-            if (user != null && !z5 && (i & 4) != 0) {
-                TLRPC.UserStatus userStatus2 = user.status;
-                if ((userStatus2 != null ? userStatus2.expires : 0) != this.O) {
-                    z5 = true;
-                }
-            }
-            if (z5 || this.I != null || this.N == null || (i & 1) == 0) {
-                str3 = null;
-                z4 = z5;
-            } else {
-                if (user != null) {
-                    str3 = bm.F2(bm.D2(wlc.r(user)));
-                } else {
-                    str3 = bm.F2(bm.D2(chat == null ? "" : chat.title));
-                }
-                z4 = z5;
-                if (!str3.equals(this.N)) {
-                    z4 = true;
-                }
-            }
-            if (!z4) {
-                return;
-            } else {
-                str = str3;
-            }
-        } else {
-            str = null;
+        this.c0 = wallettransaction;
+        boolean z3 = wallettransaction.pending;
+        this.V = z3 && !wallettransaction.failed;
+        boolean z4 = wallettransaction.incoming;
+        this.U = (z4 || wallettransaction.key_change || wallettransaction.nft != null) ? false : true;
+        this.j0 = z3 || wallettransaction.failed;
+        this.k0 = z4;
+        k88 c = k88.c(wallettransaction);
+        if (c != null) {
+            boolean z5 = (r9 = c.d) != 0 ? false : false;
+            this.k0 = z5;
+            this.U = false;
         }
-        boolean z6 = this.H instanceof String;
-        mf0 mf0Var2 = this.a;
-        yva yvaVar = this.c;
-        yva yvaVar2 = this.b;
-        ad0 ad0Var2 = this.F;
+        this.n0 = (c == null || wallettransaction.failed) ? false : true;
+        TextView textView2 = this.w;
+        textView2.setVisibility(0);
+        boolean z6 = wallettransaction.key_change;
+        int i3 = this.a;
+        ImageView imageView = this.d;
+        xf0 xf0Var = this.e;
+        TextView textView3 = this.s;
         if (z6) {
-            ((FrameLayout.LayoutParams) yvaVar2.getLayoutParams()).topMargin = bm.M(19.0f);
-            String str5 = (String) this.H;
-            str5.getClass();
-            char c2 = 65535;
-            switch (str5.hashCode()) {
-                case -1716307998:
-                    if (str5.equals("archived")) {
-                        c2 = 0;
-                        break;
-                    }
-                    break;
-                case -1237460524:
-                    if (str5.equals("groups")) {
-                        c2 = 1;
-                        break;
-                    }
-                    break;
-                case -1197490811:
-                    if (str5.equals("non_contacts")) {
-                        c = 2;
-                        c2 = c;
-                        break;
-                    }
-                    break;
-                case -567451565:
-                    if (str5.equals("contacts")) {
-                        c = 3;
-                        c2 = c;
-                        break;
-                    }
-                    break;
-                case -268161860:
-                    if (str5.equals("new_chats")) {
-                        c2 = 4;
-                        break;
-                    }
-                    break;
-                case 3029900:
-                    if (str5.equals("bots")) {
-                        c2 = 5;
-                        break;
-                    }
-                    break;
-                case 3496342:
-                    if (str5.equals("read")) {
-                        c2 = 6;
-                        break;
-                    }
-                    break;
-                case 104264043:
-                    if (str5.equals("muted")) {
-                        c2 = 7;
-                        break;
-                    }
-                    break;
-                case 151051367:
-                    if (str5.equals("existing_chats")) {
-                        c2 = '\b';
-                        break;
-                    }
-                    break;
-                case 1432626128:
-                    if (str5.equals("channels")) {
-                        c2 = '\t';
-                        break;
-                    }
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    ad0Var2.f(11);
-                    break;
-                case 1:
-                    ad0Var2.f(6);
-                    break;
-                case 2:
-                    ad0Var2.f(5);
-                    break;
-                case 3:
-                    ad0Var2.f(4);
-                    break;
-                case 4:
-                    ad0Var2.f(24);
-                    break;
-                case 5:
-                    ad0Var2.f(8);
-                    break;
-                case 6:
-                    ad0Var2.f(10);
-                    break;
-                case 7:
-                    ad0Var2.f(9);
-                    break;
-                case '\b':
-                    ad0Var2.f(23);
-                    break;
-                case '\t':
-                    ad0Var2.f(7);
-                    break;
-            }
-            mf0Var2.p(null, "50_50", ad0Var2);
-            this.J = "";
-            ad0Var = ad0Var2;
-            mf0Var = mf0Var2;
-            r10 = 0;
+            xf0Var.setVisibility(8);
+            setIconColor(tw5.x);
+            imageView.setImageResource(R.drawable.wallet_transaction_key);
+            textView3.setText(on6.M0(2131742596, null));
+            textView2.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? on6.M0(2131742406, null) : dlcVar.a(wallettransaction.peer.address));
+            k88Var2 = c;
+            textView = textView2;
         } else {
-            ((FrameLayout.LayoutParams) yvaVar2.getLayoutParams()).topMargin = bm.M(10.0f);
-            if (user == null) {
-                r10 = 0;
-                z = false;
-                r10 = 0;
-                if (chat != null) {
-                    ad0Var2.p(chat);
+            TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
+            boolean z7 = walletTransactionPeer instanceof TL_wallet.walletTransactionPeerUser;
+            ld0 ld0Var = this.c;
+            tw5 tw5Var = tw5.n;
+            tw5 tw5Var2 = tw5.c;
+            if (z7) {
+                k88Var = c;
+                TLRPC.User X1 = ep7.s1(i3).X1(Long.valueOf(((TL_wallet.walletTransactionPeerUser) wallettransaction.peer).user_id));
+                if (X1 != null) {
+                    xf0Var.setVisibility(0);
+                    ld0Var.q(X1);
+                    xf0Var.g(X1, ld0Var);
+                    textView3.setText(muc.r(X1));
                 } else {
-                    CharSequence charSequence = this.I;
-                    int i4 = this.K;
-                    if (charSequence != null) {
-                        long j = i4;
-                        String charSequence2 = charSequence.toString();
-                        mf0Var = mf0Var2;
-                        ad0Var = ad0Var2;
-                        ad0Var.j(j, charSequence2, null, null);
-                    } else {
-                        mf0Var = mf0Var2;
-                        long j2 = i4;
-                        ad0Var = ad0Var2;
-                        ad0Var.j(j2, "#", null, null);
+                    xf0Var.setVisibility(8);
+                    if (!this.k0) {
+                        tw5Var2 = tw5Var;
                     }
+                    setIconColor(tw5Var2);
+                    imageView.setImageResource(this.k0 ? R.drawable.wallet_transaction_in : R.drawable.wallet_transaction_out);
+                    textView3.setText(a(dlcVar, wallettransaction.peer.address));
                 }
+                textView = textView2;
             } else {
-                if (this.L && wlc.D(user)) {
-                    yvaVar2.l(ki6.M0(2131745541, null), true);
-                    yvaVar.l(null, false);
-                    ad0Var2.f(1);
-                    mf0Var2.n(null, "50_50", ad0Var2, user);
-                    ((FrameLayout.LayoutParams) yvaVar2.getLayoutParams()).topMargin = bm.M(19.0f);
-                    return;
-                }
-                z = false;
-                z = false;
-                ad0Var2.q(user);
-                TLRPC.UserStatus userStatus3 = user.status;
-                if (userStatus3 != null) {
-                    this.O = userStatus3.expires;
-                } else {
-                    this.O = 0;
-                }
-            }
-            ad0Var = ad0Var2;
-            mf0Var = mf0Var2;
-            r10 = z;
-        }
-        CharSequence charSequence3 = this.I;
-        cyb cybVar = this.E;
-        if (charSequence3 != null) {
-            this.N = r10;
-            String str6 = this.M;
-            if (str6 != null) {
-                charSequence3 = bm.x1(charSequence3, str6, cybVar);
-            }
-            if (charSequence3 != null) {
-                try {
-                    z3 = false;
-                    try {
-                        charSequence3 = ry3.m(charSequence3, yvaVar2.getPaint().getFontMetricsInt(), false, r10, 0);
-                    } catch (Exception unused) {
-                    }
-                } catch (Exception unused2) {
-                }
-                yvaVar2.l(charSequence3, z3);
-            }
-            z3 = false;
-            yvaVar2.l(charSequence3, z3);
-        } else {
-            if (user != null) {
-                String r = str == null ? wlc.r(user) : bm.F2(bm.D2(str));
-                this.N = r;
-                str2 = r;
-            } else if (chat != null) {
-                if (str == null) {
-                    str = chat.title;
-                }
-                String F2 = bm.F2(bm.D2(str));
-                this.N = F2;
-                str2 = F2;
-            } else {
-                this.N = "";
-                str2 = str4;
-            }
-            String str7 = this.M;
-            CharSequence charSequence4 = str2;
-            if (str7 != null) {
-                charSequence4 = bm.x1(str2, str7, cybVar);
-            }
-            if (charSequence4 != null) {
-                try {
-                    z2 = false;
-                    try {
-                        charSequence4 = ry3.m(charSequence4, yvaVar2.getPaint().getFontMetricsInt(), false, r10, 0);
-                    } catch (Exception unused3) {
-                    }
-                } catch (Exception unused4) {
-                }
-                yvaVar2.l(charSequence4, z2);
-            }
-            z2 = false;
-            yvaVar2.l(charSequence4, z2);
-        }
-        long c3 = user != null ? si3.c(user) : chat != null ? si3.c(chat) : 0L;
-        om omVar = this.w;
-        if (c3 == 0) {
-            omVar.g(r10, false);
-            yvaVar2.setLeftDrawable((Drawable) r10);
-        } else {
-            omVar.j(c3, false);
-            omVar.k(Integer.valueOf(gyb.u0(gyb.t9, cybVar)));
-            yvaVar2.setLeftDrawable(omVar);
-        }
-        int i5 = this.Q;
-        if (user != null) {
-            oj7.s1(i5);
-            if (oj7.F2(user) && !oj7.s1(i5).N3()) {
-                if (si3.f(user.emoji_status) != 0) {
-                    long f = si3.f(user.emoji_status);
-                    om omVar2 = this.x;
-                    omVar2.j(f, false);
-                    omVar2.k(Integer.valueOf(gyb.u0(gyb.t9, cybVar)));
-                    yvaVar2.i(omVar2);
-                } else {
-                    if (this.s == null) {
-                        this.s = getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate();
-                        clc clcVar = new clc(bm.M(14.0f), bm.M(14.0f), this.s);
-                        this.s = clcVar;
-                        izb.x(this, clcVar, gyb.t9, cybVar, PorterDuff.Mode.MULTIPLY);
-                    }
-                    yvaVar2.i(this.s);
-                }
-                yvaVar2.setRightDrawableTopPadding(-bm.M(0.5f));
-                if (this.J == null) {
-                    yvaVar.setTextColor(this.R);
-                    CharSequence charSequence5 = this.J;
-                    String str8 = this.M;
-                    if (str8 != null) {
-                        charSequence5 = bm.x1(charSequence5, str8, cybVar);
-                    }
-                    i2 = 0;
-                    yvaVar.l(charSequence5, false);
-                } else if (user == null) {
-                    i2 = 0;
-                } else if (user.bot) {
-                    yvaVar.setTextColor(this.R);
-                    if (user.bot_chat_history || ((textView = this.n) != null && textView.getVisibility() == 0)) {
-                        i2 = 0;
-                        yvaVar.l(ki6.M0(2131752921, r10), false);
+                k88Var = c;
+                if (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerChannel) {
+                    textView = textView2;
+                    TLRPC.Chat M0 = ep7.s1(i3).M0(Long.valueOf(wallettransaction.peer.channel_id));
+                    if (M0 != null) {
+                        xf0Var.setVisibility(0);
+                        ld0Var.p(M0);
+                        xf0Var.g(M0, ld0Var);
+                        textView3.setText(M0.title);
                     } else {
-                        i2 = 0;
-                        yvaVar.l(ki6.M0(2131752922, r10), false);
+                        xf0Var.setVisibility(8);
+                        if (!this.k0) {
+                            tw5Var2 = tw5Var;
+                        }
+                        setIconColor(tw5Var2);
+                        imageView.setImageResource(this.k0 ? R.drawable.wallet_transaction_in : R.drawable.wallet_transaction_out);
+                        boolean isEmpty = TextUtils.isEmpty(wallettransaction.peer.domain);
+                        TL_wallet.WalletTransactionPeer walletTransactionPeer2 = wallettransaction.peer;
+                        textView3.setText(!isEmpty ? walletTransactionPeer2.domain : a(dlcVar, walletTransactionPeer2.address));
                     }
-                } else if (user.id == ilc.h(i5).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i5).getCurrentTime()) || oj7.s1(i5).c0.containsKey(Long.valueOf(user.id)))) {
-                    i2 = 0;
-                    yvaVar.setTextColor(this.S);
-                    yvaVar.l(ki6.M0(2131747468, r10), false);
                 } else {
-                    yvaVar.setTextColor(this.R);
-                    i2 = 0;
-                    yvaVar.l(ki6.d0(i5, user, r10, r10), false);
+                    textView = textView2;
+                    if (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerTelegramGift) {
+                        xf0Var.setVisibility(8);
+                        if (this.k0) {
+                            tw5Var2 = tw5Var;
+                        }
+                        setIconColor(tw5Var2);
+                        imageView.setImageResource(this.k0 ? R.drawable.wallet_transaction_in : R.drawable.wallet_transaction_out);
+                        textView3.setText(on6.M0(2131742418, null));
+                    } else if (k88Var != null) {
+                        xf0Var.setVisibility(8);
+                        k88Var2 = k88Var;
+                        if (k88Var2.c) {
+                            tw5Var2 = tw5Var;
+                        }
+                        setIconColor(tw5Var2);
+                        imageView.setImageResource(k88Var2.b);
+                        textView3.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? on6.M0(2131742558, null) : a(dlcVar, wallettransaction.peer.address));
+                    } else {
+                        k88Var2 = k88Var;
+                        if (walletTransactionPeer instanceof alc) {
+                            xf0Var.setVisibility(8);
+                            setIconColor(tw5Var2);
+                            imageView.setImageResource(R.drawable.wallet_transaction_out);
+                            textView3.setText(TextUtils.isEmpty(wallettransaction.peer.address) ? on6.M0(2131742406, null) : a(dlcVar, wallettransaction.peer.address));
+                        } else {
+                            int i4 = R.drawable.wallet_transaction_out;
+                            if (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnramp) {
+                                TL_wallet.walletTransactionPeerOnramp wallettransactionpeeronramp = (TL_wallet.walletTransactionPeerOnramp) walletTransactionPeer;
+                                xf0Var.setVisibility(8);
+                                setIconColor(tw5Var2);
+                                if ("walt".equalsIgnoreCase(wallettransactionpeeronramp.provider_name) || "wallet".equalsIgnoreCase(wallettransactionpeeronramp.provider_name)) {
+                                    imageView.setImageResource(R.drawable.wallet_transaction_walt);
+                                    textView3.setText(on6.M0(2131742416, null));
+                                } else {
+                                    imageView.setImageResource(R.drawable.wallet_transaction_topup);
+                                    textView3.setText(on6.M0(2131742417, null));
+                                }
+                                textView.setText(q83.d(wallettransactionpeeronramp.provider_name, Locale.getDefault()));
+                            } else if (walletTransactionPeer instanceof TL_wallet.walletTransactionPeerStaking) {
+                                boolean z8 = ((TL_wallet.walletTransactionPeerStaking) walletTransactionPeer).action instanceof TL_wallet.walletStakingActionDeposit;
+                                this.k0 = !z8;
+                                xf0Var.setVisibility(8);
+                                if (!z8) {
+                                    tw5Var2 = tw5Var;
+                                }
+                                setIconColor(tw5Var2);
+                                if (!z8) {
+                                    i4 = R.drawable.wallet_transaction_in;
+                                }
+                                imageView.setImageResource(i4);
+                                textView3.setText(on6.M0(2131742457, null));
+                            } else {
+                                xf0Var.setVisibility(8);
+                                if (!this.k0) {
+                                    tw5Var2 = tw5Var;
+                                }
+                                setIconColor(tw5Var2);
+                                if (this.k0) {
+                                    i4 = R.drawable.wallet_transaction_in;
+                                }
+                                imageView.setImageResource(i4);
+                                boolean isEmpty2 = TextUtils.isEmpty(wallettransaction.peer.domain);
+                                TL_wallet.WalletTransactionPeer walletTransactionPeer3 = wallettransaction.peer;
+                                if (isEmpty2) {
+                                    textView3.setText(TextUtils.isEmpty(walletTransactionPeer3.address) ? on6.M0(2131742406, null) : a(dlcVar, wallettransaction.peer.address));
+                                } else {
+                                    textView3.setText(walletTransactionPeer3.domain);
+                                }
+                            }
+                        }
+                    }
                 }
-                imageView = this.d;
-                if (imageView.getVisibility() != 0) {
-                    imageView.setVisibility(8);
-                    imageView.setImageResource(i2);
-                } else {
-                    imageView.getVisibility();
-                }
-                this.P = fileLocation;
-                if (user == null) {
-                    mf0Var.g(user, ad0Var);
-                } else if (chat != null) {
-                    mf0Var.g(chat, ad0Var);
-                } else {
-                    mf0Var.setImageDrawable(ad0Var);
-                }
-                mf0Var.setRoundRadius(!this.W ? bm.M(12.777778f) : (chat == null || !chat.forum) ? bm.M(24.0f) : bm.M(14.0f));
-                izb.W(yvaVar2, gyb.A6, cybVar);
             }
+            k88Var2 = k88Var;
         }
-        yvaVar2.i(r10);
-        yvaVar2.setRightDrawableTopPadding(0);
-        if (this.J == null) {
+        TL_wallet.WalletTransactionPeer walletTransactionPeer4 = wallettransaction.peer;
+        boolean z9 = walletTransactionPeer4 instanceof TL_wallet.walletTransactionPeerStaking;
+        String str2 = z9 ? null : walletTransactionPeer4.address;
+        CharSequence text = textView3.getText();
+        Typeface typeface = wbd.x;
+        boolean z10 = (text instanceof Spanned) && ((wbd[]) ((Spanned) text).getSpans(0, text.length(), wbd.class)).length > 0;
+        boolean z11 = !z10 && str2 != null && TextUtils.equals(textView3.getText(), dlcVar.a(str2)) && textView3.length() > 9;
+        this.l0 = z11;
+        textView3.setSingleLine(!z11);
+        textView3.setEllipsize((this.l0 || z10) ? null : TextUtils.TruncateAt.MIDDLE);
+        textView3.setMaxWidth((this.l0 || z10) ? ConnectionsManager.DEFAULT_DATACENTER_ID : cm.M(120.0f));
+        textView3.getLayoutParams().height = (this.l0 || z10) ? -2 : cm.M(18.0f);
+        textView3.requestLayout();
+        if (wallettransaction.failed) {
+            textView.setText(on6.M0(2131742637, null));
+        } else if (k88Var2 == null) {
+            TL_wallet.WalletTransactionPeer walletTransactionPeer5 = wallettransaction.peer;
+            if (walletTransactionPeer5 instanceof alc) {
+                textView.setText(on6.M0(2131749207, null));
+            } else if (z9) {
+                TL_wallet.WalletStakingAction walletStakingAction = ((TL_wallet.walletTransactionPeerStaking) walletTransactionPeer5).action;
+                textView.setText(walletStakingAction instanceof TL_wallet.walletStakingActionDeposit ? on6.M0(2131742490, null) : walletStakingAction instanceof TL_wallet.walletStakingActionWithdrawPending ? on6.M0(2131742460, null) : on6.M0(2131742444, null));
+            } else if (!wallettransaction.key_change && !(walletTransactionPeer5 instanceof TL_wallet.walletTransactionPeerOnramp)) {
+                if ((walletTransactionPeer5 instanceof TL_wallet.walletTransactionPeerTelegramGift) && ((TL_wallet.walletTransactionPeerTelegramGift) walletTransactionPeer5).own_profile) {
+                    if (this.k0) {
+                        i = 2131742590;
+                        str = null;
+                    } else {
+                        str = null;
+                        i = 2131742589;
+                    }
+                    textView.setText(on6.M0(i, str));
+                } else {
+                    TL_wallet.nftItem nftitem = wallettransaction.nft;
+                    boolean z12 = this.k0;
+                    if (nftitem != null) {
+                        textView.setText(on6.M0(z12 ? 2131742600 : 2131742552, null));
+                    } else {
+                        textView.setText(on6.M0(z12 ? 2131742601 : 2131742553, null));
+                    }
+                }
+            }
+        } else if (wallettransaction.nft != null) {
+            textView.setVisibility(8);
+        } else {
+            textView.setText(k88Var2.b());
         }
-        imageView = this.d;
-        if (imageView.getVisibility() != 0) {
+        boolean z13 = !wallettransaction.pending && !wallettransaction.failed && z9 && ce5.c(i3).d(wallettransaction);
+        this.n = z13;
+        this.f.setVisibility(z13 ? 0 : 8);
+        boolean z14 = wallettransaction.pending;
+        TextView textView4 = this.x;
+        if (z14) {
+            textView4.setText(rtc.a(textView4, on6.M0(2131742509, null)));
+        } else if (this.n) {
+            i();
+        } else {
+            removeCallbacks(this.r);
+            int i5 = wallettransaction.date;
+            textView4.setText(i5 == 0 ? "" : on6.Q(i5));
         }
-        this.P = fileLocation;
-        if (user == null) {
+        TL_wallet.nftItem nftitem2 = wallettransaction.nft;
+        xf0 xf0Var2 = this.e0;
+        LinearLayout linearLayout = this.d0;
+        if (nftitem2 != null) {
+            linearLayout.setVisibility(0);
+            int i6 = j6c.s6;
+            f6c f6cVar = this.b;
+            int u0 = j6c.u0(i6, f6cVar);
+            Drawable drawable = this.f0;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.wallet_nft_placeholder).mutate();
+                this.f0 = drawable;
+            }
+            m7c.x(this, drawable, i6, f6cVar, PorterDuff.Mode.SRC_IN);
+            this.m0 = j6c.Y(cm.M(8.0f), j6c.p1(0.1f, u0));
+            i7c K = m7c.K(0.1f, i6);
+            nhc nhcVar = new nhc((byte) 3);
+            nhc nhcVar2 = new nhc((byte) 4);
+            int i7 = K.a;
+            float f = K.d;
+            f6c f6cVar2 = this.b;
+            int P = m7c.P(i7, -1, 2, f, f6cVar2);
+            nhcVar2.d(P, this);
+            g7c w = m7c.w(100, this);
+            w.c(i7, -1, 2, f, f6cVar2);
+            w.n = nhcVar;
+            w.o = nhcVar2;
+            w.m = false;
+            w.g = P;
+            pq2 pq2Var = new pq2(this.m0, drawable);
+            TL_wallet.nftItem nftitem3 = wallettransaction.nft;
+            TLRPC.WebDocument webDocument2 = nftitem3.image_small;
+            if (webDocument2 == null && (webDocument = nftitem3.image) != null) {
+                webDocument2 = webDocument;
+            }
+            boolean z15 = nftitem3.gift instanceof TL_stars.TL_starGiftUnique;
+            if (z15) {
+                xf0Var2.c();
+                dcb dcbVar = new dcb(xf0Var2, wallettransaction.nft.gift, 40, 0.25f);
+                dcbVar.N = cm.M(8.0f);
+                xf0Var2.setImageDrawable(dcbVar);
+            } else if (webDocument2 != null) {
+                xf0Var2.m(qy5.p(vid.c(webDocument2)), "46_46", pq2Var, wallettransaction.nft);
+            } else {
+                xf0Var2.setImageDrawable(pq2Var);
+            }
+            TL_wallet.nftItem nftitem4 = wallettransaction.nft;
+            String j = z15 ? j88.j(nftitem4.gift) : nftitem4.name;
+            TextView textView5 = this.g0;
+            textView5.setText(j);
+            textView5.setTypeface(this.n0 ? Typeface.DEFAULT : cm.o());
+            Typeface o = this.n0 ? cm.o() : Typeface.DEFAULT;
+            TextView textView6 = this.h0;
+            textView6.setTypeface(o);
+            if (this.n0) {
+                textView6.setText(k88Var2.b());
+            } else {
+                textView6.setText(on6.M0(wallettransaction.nft.isPhoneNumber() ? 2131742689 : wallettransaction.nft.isUsername() ? 2131742687 : (z15 || wallettransaction.nft.isGift()) ? 2131742691 : 2131742692, null));
+            }
+        } else {
+            linearLayout.setVisibility(8);
+            xf0Var2.c();
         }
-        mf0Var.setRoundRadius(!this.W ? bm.M(12.777778f) : (chat == null || !chat.forum) ? bm.M(24.0f) : bm.M(14.0f));
-        izb.W(yvaVar2, gyb.A6, cybVar);
+        boolean z16 = (k88Var2 == null || wallettransaction.nft == null) ? false : true;
+        this.o0 = z16;
+        setDateBelowNft(z16);
+        boolean z17 = k88Var2 == null ? wallettransaction.nft != null : k88Var2.d != 0;
+        long j2 = wallettransaction.amount;
+        Drawable drawable2 = this.H;
+        Drawable drawable3 = this.I;
+        TextView textView7 = this.y;
+        if (j2 == 0 && (wallettransaction.key_change || z9)) {
+            textView7.setVisibility(8);
+        } else if (k88Var2 != null && k88Var2.a == 9) {
+            textView7.setVisibility(8);
+        } else if (z17) {
+            textView7.setVisibility(0);
+            textView7.setCompoundDrawablesRelative(null, null, drawable3, null);
+            if (this.k0) {
+                textView7.setText(on6.M0(2131742602, null));
+            } else {
+                textView7.setText(on6.M0(2131742554, null));
+            }
+        } else {
+            textView7.setVisibility(0);
+            textView7.setCompoundDrawablesRelative(null, null, drawable2, null);
+            boolean z18 = this.k0;
+            long abs = Math.abs(k88Var2 != null ? k88Var2.e : wallettransaction.amount);
+            SpannableStringBuilder u = c.u(c.s(abs, false), 0.78571427f);
+            if (abs != 0) {
+                if (z18) {
+                    u.insert(0, (CharSequence) "+");
+                } else if (!z18) {
+                    u.insert(0, (CharSequence) "–");
+                }
+            }
+            textView7.setText(u);
+        }
+        int visibility = textView7.getVisibility();
+        fgd fgdVar = this.J;
+        fgdVar.setVisibility(visibility);
+        CharSequence text2 = textView7.getText();
+        if (z17) {
+            drawable2 = drawable3;
+        }
+        TextView textView8 = fgdVar.a;
+        textView8.setText(text2);
+        textView8.setCompoundDrawablesRelative(null, null, null, null);
+        fgdVar.b.setImageDrawable(drawable2);
+        fgdVar.f = this.W;
+        fgdVar.a();
+        b(z2, (this.V || this.W) ? 1.0f : 0.0f);
+        this.i0 = z;
+        updateColors();
+        invalidate();
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        CheckBoxSquare checkBoxSquare = this.f;
-        if (checkBoxSquare != null) {
-            checkBoxSquare.invalidate();
+    public final void i() {
+        stb stbVar = this.r;
+        removeCallbacks(stbVar);
+        if (this.n) {
+            int k = ce5.c(this.a).k();
+            this.x.setText(k > 0 ? on6.a0(null, null, 2131742467, ce5.a(k)) : on6.M0(2131742466, null));
+            if (k <= 0 || !isAttachedToWindow()) {
+                return;
+            }
+            postDelayed(stbVar, 1000L);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        uv7.e().b(this, uv7.n4);
-        this.x.a();
-        this.w.a();
+        b(true, (this.V || this.W) ? 1.0f : 0.0f);
+        if (this.n) {
+            i();
+        }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
+        removeCallbacks(this.r);
+        d();
+        this.Q.a.clear();
+        ValueAnimator valueAnimator = this.S;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.S = null;
+        }
+        this.W = false;
+        fgd fgdVar = this.J;
+        fgdVar.f = false;
+        fgdVar.a();
         super.onDetachedFromWindow();
-        uv7.e().n(this, uv7.n4);
-        this.x.b();
-        this.w.b();
-        this.U.g();
     }
 
     @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        if (this.T) {
-            canvas.drawLine(ki6.a0 ? 0.0f : bm.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(68.0f) : 0), getMeasuredHeight() - 1, gyb.h0);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.i0 || this.N >= 1.0f) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CheckBoxSquare checkBoxSquare = this.f;
-        if (checkBoxSquare == null || checkBoxSquare.getVisibility() != 0) {
-            yi2 yi2Var = this.e;
-            if (yi2Var != null && yi2Var.getVisibility() == 0) {
-                accessibilityNodeInfo.setCheckable(true);
-                accessibilityNodeInfo.setChecked(yi2Var.a.q);
-                accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-            }
-        } else {
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(checkBoxSquare.h);
-            accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        }
-        StringBuilder sb = new StringBuilder();
-        yva yvaVar = this.b;
-        if (yvaVar != null) {
-            CharSequence text = yvaVar.getText();
-            if (!TextUtils.isEmpty(text)) {
-                sb.append(text);
-            }
-        }
-        TextView textView = this.n;
-        if (textView != null && textView.getVisibility() == 0) {
-            CharSequence text2 = textView.getText();
-            if (!TextUtils.isEmpty(text2)) {
-                if (sb.length() > 0) {
-                    sb.append(", ");
-                }
-                sb.append(text2);
-            }
-        }
-        yva yvaVar2 = this.c;
-        if (yvaVar2 != null) {
-            CharSequence text3 = yvaVar2.getText();
-            if (!TextUtils.isEmpty(text3)) {
-                if (sb.length() > 0) {
-                    sb.append(", ");
-                }
-                sb.append(text3);
-            }
-        }
-        if (sb.length() > 0) {
-            accessibilityNodeInfo.setContentDescription(sb);
-        }
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.K;
+        paint.setStyle(style);
+        paint.setColor(j6c.h0.getColor());
+        paint.setAlpha(Math.round((1.0f - this.N) * j6c.h0.getAlpha()));
+        canvas.drawRect(on6.a0 ? 0.0f : cm.M(71.0f), getHeight() - 1, getWidth() - (on6.a0 ? cm.M(71.0f) : 0), getHeight(), paint);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.a0 ? 56.0f : 58.0f) + (this.T ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setAddButtonVisible(boolean z) {
-        TextView textView = this.r;
-        if (textView == null) {
-            return;
-        }
-        textView.setVisibility(z ? 0 : 8);
-    }
-
-    public void setAvatarPadding(int i) {
-        b(i, 0);
-    }
-
-    public void setCallCellStyle(int i) {
-        this.a0 = true;
-        yva yvaVar = this.b;
-        yvaVar.setTextSize(15);
-        boolean z = ki6.a0;
-        yvaVar.setLayoutParams(l3f.d(-1, 20.0f, (z ? 5 : 3) | 48, z ? 30.0f : i + 66, 10.0f, z ? i + 66 : 30.0f, 0.0f));
-        yva yvaVar2 = this.c;
-        yvaVar2.setTextSize(13);
-        boolean z2 = ki6.a0;
-        yvaVar2.setLayoutParams(l3f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 30.0f : i + 66, 32.0f, z2 ? i + 66 : 30.0f, 0.0f));
-        int M = bm.M(22.0f);
-        vc0 vc0Var = this.a;
-        vc0Var.setRoundRadius(M);
-        boolean z3 = ki6.a0;
-        vc0Var.setLayoutParams(l3f.d(44, 44.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i + 8, 6.0f, z3 ? i + 8 : 0.0f, 0.0f));
-        yi2 yi2Var = this.e;
-        if (yi2Var != null) {
-            boolean z4 = ki6.a0;
-            yi2Var.setLayoutParams(l3f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : i + 37, 32.0f, z4 ? i + 37 : 0.0f, 0.0f));
-        }
-    }
-
-    public void setCheckDisabled(boolean z) {
-        CheckBoxSquare checkBoxSquare = this.f;
-        if (checkBoxSquare != null) {
-            checkBoxSquare.setDisabled(z);
-        }
-    }
-
-    public void setCloseIcon(View.OnClickListener onClickListener) {
-        ImageView imageView = this.y;
-        if (onClickListener == null) {
-            if (imageView != null) {
-                removeView(imageView);
-                this.y = null;
-                return;
+        boolean z = this.o0;
+        LinearLayout linearLayout = this.d0;
+        int i3 = 0;
+        if (z && linearLayout.getVisibility() == 0) {
+            fgd fgdVar = this.J;
+            if (fgdVar.getVisibility() == 0) {
+                fgdVar.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31), 0);
+                i3 = -(cm.M(8.0f) + fgdVar.getMeasuredWidth());
             }
-            return;
         }
-        if (imageView == null) {
-            ImageView imageView2 = new ImageView(getContext());
-            this.y = imageView2;
-            imageView2.setScaleType(ImageView.ScaleType.CENTER);
-            v9f.a(this.y);
-            this.y.setImageResource(R.drawable.ic_close_white);
-            ImageView imageView3 = this.y;
-            int i = gyb.u6;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            cyb cybVar = this.E;
-            izb.s(imageView3, i, cybVar, mode);
-            ImageView imageView4 = this.y;
-            int i2 = gyb.c6;
-            izb.R(imageView4, gyb.c0(gyb.u0(i2, cybVar), 5, -1), null, izb.M(i2), cybVar);
-            ImageView imageView5 = this.y;
-            boolean z = ki6.a0;
-            addView(imageView5, l3f.d(30, 30.0f, (z ? 3 : 5) | 16, z ? 14.0f : 0.0f, 0.0f, z ? 0.0f : 14.0f, 0.0f));
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
+        if (layoutParams.rightMargin != i3) {
+            layoutParams.rightMargin = i3;
         }
-        this.y.setOnClickListener(onClickListener);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public void setCurrentId(int i) {
-        this.K = i;
-    }
-
-    public void setNameTypeface(Typeface typeface) {
-        this.b.setTypeface(typeface);
-    }
-
-    public void setQuery(String str) {
-        this.M = str;
-        i(0);
-    }
-
-    public void setSelfAsSavedMessages(boolean z) {
-        this.L = z;
-    }
-
-    @Override // zxb
+    @Override // c6c
     public final void updateColors() {
-        try {
-            int i = this.R;
-            int i2 = this.S;
-            cyb cybVar = this.E;
-            if (!this.b0) {
-                this.R = gyb.u0(gyb.s6, cybVar);
-                this.S = gyb.u0(gyb.Rl, cybVar);
+        int i = j6c.X5;
+        f6c f6cVar = this.b;
+        this.M.setColor(j6c.p1(this.N, j6c.u0(i, f6cVar)));
+        this.h.setStroke(cm.M(2.0f), j6c.u0(i, f6cVar));
+        int i2 = j6c.A6;
+        this.s.setTextColor(j6c.u0(i2, f6cVar));
+        this.w.setTextColor(j6c.u0(i2, f6cVar));
+        int i3 = j6c.t6;
+        this.x.setTextColor(j6c.u0(i3, f6cVar));
+        int u0 = (!this.j0 || this.V) ? this.k0 ? j6c.u0(j6c.dk, f6cVar) : j6c.u0(i2, f6cVar) : j6c.u0(i3, f6cVar);
+        this.J.a.setTextColor(u0);
+        this.I.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+        int u02 = j6c.u0(j6c.U6, f6cVar);
+        LinearLayout linearLayout = this.d0;
+        if (linearLayout.getBackground() instanceof ShapeDrawable) {
+            ShapeDrawable shapeDrawable = (ShapeDrawable) linearLayout.getBackground();
+            if (shapeDrawable.getPaint().getColor() != u02) {
+                shapeDrawable.getPaint().setColor(u02);
+                shapeDrawable.invalidateSelf();
             }
-            yva yvaVar = this.c;
-            if (yvaVar != null) {
-                int textColor = yvaVar.getTextColor();
-                if (textColor == i2 && i2 != i) {
-                    yvaVar.setTextColor(this.S);
-                } else if (textColor == i) {
-                    yvaVar.setTextColor(this.R);
-                }
-            }
-            vc0 vc0Var = this.a;
-            if (vc0Var != null) {
-                vc0Var.invalidate();
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
+        } else {
+            linearLayout.setBackground(j6c.Y(cm.M(10.0f), u02));
         }
-    }
-
-    public elc(Context context, int i, int i2, boolean z) {
-        this(i, i2, null, context, z, false);
+        this.g0.setTextColor(j6c.u0(i2, f6cVar));
+        if (!this.n0) {
+            i2 = i3;
+        }
+        this.h0.setTextColor(j6c.u0(i2, f6cVar));
     }
 }

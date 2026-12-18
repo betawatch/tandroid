@@ -1,11 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class tq9 implements mu9 {
-    public final /* synthetic */ mr9 a;
+import android.app.Activity;
+import android.widget.ImageView;
 
-    public tq9(mr9 mr9Var) {
-        this.a = mr9Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class tq9 extends o41 {
+    public final uq9 c;
+
+    public tq9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        uq9 uq9Var = new uq9();
+        this.c = uq9Var;
+        imageView.setImageDrawable(uq9Var);
+    }
+
+    @Override // a41
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        uq9 uq9Var = this.c;
+        uq9Var.getClass();
+        uq9Var.g = System.currentTimeMillis();
+        uq9Var.invalidateSelf();
+    }
+
+    @Override // a41
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        uq9 uq9Var = this.c;
+        uq9Var.g = -1L;
+        uq9Var.invalidateSelf();
     }
 }

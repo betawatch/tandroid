@@ -1,38 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+import android.content.Context;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class fh7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Runnable d;
+    public final /* synthetic */ ph7 b;
+    public final /* synthetic */ Context c;
 
-    public /* synthetic */ fh7(oj7 oj7Var, long j, Runnable runnable, byte b) {
+    public /* synthetic */ fh7(ph7 ph7Var, Context context, byte b) {
         this.a = b;
-        this.b = oj7Var;
-        this.c = j;
-        this.d = runnable;
+        this.b = ph7Var;
+        this.c = context;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        oj7 oj7Var = this.b;
+        Context context = this.c;
+        ph7 ph7Var = this.b;
         switch (b) {
             case 0:
-                oj7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                ph7Var.g0.a(false);
+                cm.f3(new fh7(ph7Var, context, (byte) 1));
                 break;
             default:
-                oj7Var.e3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
+                if (cm.F1(context)) {
+                    new m09(43, ph7Var.g0.J, context).show();
                     break;
                 }
                 break;

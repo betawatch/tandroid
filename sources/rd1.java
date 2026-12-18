@@ -1,28 +1,33 @@
 // default package
 
-import android.text.TextPaint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rd1 implements x1d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TextPaint b;
+public final class rd1 extends ImageView {
+    public final float a;
+    public final v61 b;
 
-    public /* synthetic */ rd1(TextPaint textPaint, byte b) {
-        this.a = b;
-        this.b = textPaint;
+    public rd1(Context context) {
+        super(context);
+        this.b = new v61(this);
+        this.a = 0.2f;
     }
 
-    public final float a(CharSequence charSequence) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-        }
-        return textPaint.measureText(charSequence, 0, charSequence.length());
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        float a = this.b.a(this.a);
+        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // x1d
-    public final void d(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.b.c(z);
     }
 }

@@ -1,30 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ph6 extends FrameLayout {
-    public final int a;
+public final class ph6 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ th6 b;
 
-    public ph6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, l3f.e(-2, -2, 17));
+    public /* synthetic */ ph6(th6 th6Var, byte b) {
+        this.a = b;
+        this.b = th6Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        th6 th6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!th6Var.R) {
+                    if (editable.toString().equals("0")) {
+                        th6Var.J.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                th6Var.i0(parseInt);
+                                break;
+                            } else {
+                                th6Var.j0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            th6Var.j0();
+                            return;
+                        }
+                    }
+                }
+                break;
+            default:
+                m14.l(editable, th6Var.O.getPaint().getFontMetricsInt(), false);
+                break;
+        }
     }
 
-    public ph6(Context context) {
-        this(context, bm.M(40.0f), bm.M(54.0f));
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

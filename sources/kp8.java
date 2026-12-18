@@ -1,55 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kp8 extends l2c {
-    public static final Object j = new Object();
-    public final nz6 e;
-    public final boolean f;
-    public final boolean g;
-    public final hz6 h;
-    public final long i;
+import android.graphics.drawable.Drawable;
+import android.view.WindowManager;
+import java.util.AbstractList;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
 
-    public kp8(lp8 lp8Var) {
-        this.e = lp8Var.u();
-        this.f = lp8Var.c0();
-        this.g = lp8Var.u0();
-        this.h = lp8Var.P0() ? hz6.f : null;
-        this.i = smc.T(lp8Var.z());
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kp8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
+    public final /* synthetic */ qs8 c;
+
+    public /* synthetic */ kp8(PhotoViewer photoViewer, qs8 qs8Var, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = qs8Var;
     }
 
-    @Override // l2c
-    public final int b(Object obj) {
-        return j != obj ? -1 : 0;
-    }
-
-    @Override // l2c
-    public final i2c f(int i, i2c i2cVar, boolean z) {
-        ha haVar = ha.c;
-        Object obj = j;
-        i2cVar.h(obj, obj, 0, this.i, 0L, false);
-        return i2cVar;
-    }
-
-    @Override // l2c
-    public final int h() {
-        return 1;
-    }
-
-    @Override // l2c
-    public final Object l(int i) {
-        return j;
-    }
-
-    @Override // l2c
-    public final k2c m(int i, k2c k2cVar, long j2) {
-        k2cVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
-        k2cVar.j = false;
-        return k2cVar;
-    }
-
-    @Override // l2c
-    public final int o() {
-        return 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        aya ayaVar;
+        AbstractList abstractList;
+        AbstractList abstractList2;
+        byte b = this.a;
+        qs8 qs8Var = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.l0.setImageBitmap(null);
+                if (qs8Var != null && !cm.R1() && (ayaVar = qs8Var.m) != null) {
+                    ayaVar.setImageBitmap(null);
+                }
+                try {
+                    if (photoViewer.k0.getParent() != null) {
+                        ((WindowManager) photoViewer.H.getSystemService("window")).removeView(photoViewer.k0);
+                        photoViewer.a1();
+                        break;
+                    }
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
+                break;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.r4 = null;
+                photoViewer.i0.setLayerType(0, null);
+                photoViewer.p4 = (byte) 0;
+                photoViewer.H0();
+                photoViewer.c1(qs8Var);
+                MediaController.x().D0();
+                if (photoViewer.F7 && !photoViewer.G7 && (abstractList = photoViewer.j7) != null && !(abstractList instanceof f25)) {
+                    for (Object obj : abstractList) {
+                        if (obj instanceof p07) {
+                            ((p07) obj).g();
+                        }
+                    }
+                    break;
+                }
+                break;
+            default:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.r4 = null;
+                ls8 ls8Var = photoViewer.i0;
+                if (ls8Var != null) {
+                    ls8Var.setLayerType(0, null);
+                    photoViewer.p4 = (byte) 0;
+                    photoViewer.c1(qs8Var);
+                    photoViewer.i0.setScaleX(1.0f);
+                    photoViewer.i0.setScaleY(1.0f);
+                    MediaController.x().D0();
+                    if (photoViewer.F7 && !photoViewer.G7 && (abstractList2 = photoViewer.j7) != null && !(abstractList2 instanceof f25)) {
+                        for (Object obj2 : abstractList2) {
+                            if (obj2 instanceof p07) {
+                                ((p07) obj2).g();
+                            }
+                        }
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

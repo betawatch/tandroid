@@ -1,46 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class z92 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aa2 b;
+public final class z92 extends vg6 {
+    public final /* synthetic */ f52 r;
 
-    public /* synthetic */ z92(aa2 aa2Var, byte b) {
-        this.a = b;
-        this.b = aa2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z92(f52 f52Var, Context context) {
+        super(context);
+        this.r = f52Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.R = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
+    @Override // vg6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        da2 da2Var = (da2) this.r.V;
+        return le9.g(8.0f, da2Var.O.getPaddingTop() - da2Var.d.W.c, k);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        aa2 aa2Var = this.b;
-        switch (b) {
-            case 0:
-                if (aa2Var.R == animator) {
-                    aa2Var.getSubtitleTextView().setVisibility(4);
-                    aa2Var.R = null;
-                    break;
-                }
-                break;
-            default:
-                aa2Var.R = null;
-                break;
-        }
+    @Override // vg6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

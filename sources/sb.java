@@ -3,7 +3,7 @@
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sb implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,19 +21,19 @@ public final /* synthetic */ class sb implements Runnable {
         fc fcVar = this.b;
         switch (b) {
             case 0:
-                v11.u(fcVar.getParentActivity(), ki6.M0((fcVar.Z || fcVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
+                l21.u(fcVar.getParentActivity(), on6.M0((fcVar.c0 || fcVar.e0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                fcVar.W.g(fcVar.b0.end_date != 0 ? fca.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
-                if (fcVar.b0.end_date != 0 && fcVar.e0) {
-                    bm.g3(fcVar.Y, 1000L);
+                fcVar.Z.g(fcVar.e0.end_date != 0 ? yja.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                if (fcVar.e0.end_date != 0 && fcVar.h0) {
+                    cm.g3(fcVar.b0, 1000L);
                     break;
                 }
                 break;
             default:
                 TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
-                updatestarrefprogram.bot = fcVar.getMessagesController().o1(fcVar.S);
-                TL_payments.starRefProgram starrefprogram = fcVar.b0;
+                updatestarrefprogram.bot = fcVar.getMessagesController().o1(fcVar.V);
+                TL_payments.starRefProgram starrefprogram = fcVar.e0;
                 updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
                 int i = starrefprogram.duration_months;
                 updatestarrefprogram.duration_months = i;
@@ -45,9 +45,9 @@ public final /* synthetic */ class sb implements Runnable {
                     updatestarrefprogram.flags = i2 & (-2);
                     starrefprogram.duration_months = i & (-2);
                 }
-                de deVar = new de(3, null, fcVar.getParentActivity());
-                deVar.r(150L);
-                fcVar.getConnectionsManager().sendRequest(updatestarrefprogram, new tb(fcVar, deVar, b2));
+                ee eeVar = new ee(3, null, fcVar.getParentActivity());
+                eeVar.r(150L);
+                fcVar.getConnectionsManager().sendRequest(updatestarrefprogram, new tb(fcVar, eeVar, b2));
                 break;
         }
     }

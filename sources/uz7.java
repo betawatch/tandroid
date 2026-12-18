@@ -1,82 +1,58 @@
 // default package
 
-import java.io.EOFException;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class uz7 {
-    public final vz7 a = new vz7();
-    public final v68 b = new v68(0, new byte[65025]);
-    public int c = -1;
-    public int d;
-    public boolean e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class uz7 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public final int a(int i) {
-        int i2;
-        int i3 = 0;
-        this.d = 0;
-        do {
-            int i4 = this.d;
-            int i5 = i + i4;
-            vz7 vz7Var = this.a;
-            if (i5 >= vz7Var.c) {
-                break;
-            }
-            int[] iArr = vz7Var.f;
-            this.d = i4 + 1;
-            i2 = iArr[i5];
-            i3 += i2;
-        } while (i2 == 255);
-        return i3;
+    static {
+        yqc.h(new uz7());
     }
 
-    public final boolean b(yd3 yd3Var) {
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
         int i;
-        o7f.p(yd3Var != null);
-        boolean z = this.e;
-        v68 v68Var = this.b;
-        if (z) {
-            this.e = false;
-            v68Var.K(0);
+        ov6 ov6Var = (ov6) view;
+        long j = zqcVar.y;
+        ov6Var.setDelegate(new o22((rvc) zqcVar.H, j, (byte) 11));
+        TLRPC.Chat M0 = ep7.s1(ztc.w0).M0(Long.valueOf(j));
+        ov6Var.c(M0, M0 != null ? M0.title : "", (M0 == null || (i = M0.participants_count) <= 0) ? on6.M0(2131752282, null) : on6.H(',', "Subscribers", i), z);
+    }
+
+    @Override // yqc
+    public final boolean c(zqc zqcVar, zqc zqcVar2) {
+        return zqcVar.y == zqcVar2.y;
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        ov6 ov6Var = new ov6(context, 6, 2, true, f6cVar);
+        for (int i2 = 0; i2 < ov6Var.getChildCount(); i2++) {
+            View childAt = ov6Var.getChildAt(i2);
+            if ((childAt instanceof ImageView) && on6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                layoutParams.width = cm.M(50.0f);
+                childAt.setLayoutParams(layoutParams);
+                childAt.setTranslationX(on6.a0 ? cm.M(2.7f) : -cm.M(2.7f));
+                childAt.setBackground(j6c.c0(j6c.u0(j6c.c6, f6cVar), 1, -1));
+            }
         }
-        while (!this.e) {
-            int i2 = this.c;
-            vz7 vz7Var = this.a;
-            if (i2 < 0) {
-                if (vz7Var.b(yd3Var, -1L) && vz7Var.a(yd3Var, true)) {
-                    int i3 = vz7Var.d;
-                    if ((vz7Var.a & 1) == 1 && v68Var.c == 0) {
-                        i3 += a(0);
-                        i = this.d;
-                    } else {
-                        i = 0;
-                    }
-                    try {
-                        yd3Var.l(i3, false);
-                        this.c = i;
-                        i2 = i;
-                    } catch (EOFException unused) {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            int a = a(i2);
-            int i4 = this.c + this.d;
-            if (a > 0) {
-                v68Var.c(v68Var.c + a);
-                try {
-                    yd3Var.d(v68Var.a, v68Var.c, a, false);
-                    v68Var.M(v68Var.c + a);
-                    this.e = vz7Var.f[i4 + (-1)] != 255;
-                } catch (EOFException unused2) {
-                }
-            }
-            if (i4 == vz7Var.c) {
-                i4 = -1;
-            }
-            this.c = i4;
-        }
+        return ov6Var;
+    }
+
+    @Override // yqc
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        return zqcVar.y == zqcVar2.y;
+    }
+
+    @Override // yqc
+    public final boolean f() {
         return true;
     }
 }

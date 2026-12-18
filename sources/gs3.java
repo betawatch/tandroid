@@ -1,189 +1,52 @@
 // default package
 
-import javax.security.auth.x500.X500Principal;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class gs3 {
-    public final String a;
-    public final int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public char[] g;
+public final /* synthetic */ class gs3 implements os3, r55 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ns3 b;
 
-    public gs3(X500Principal x500Principal) {
-        String name = x500Principal.getName("RFC2253");
-        this.a = name;
-        this.b = name.length();
+    public /* synthetic */ gs3(ns3 ns3Var, byte b) {
+        this.a = b;
+        this.b = ns3Var;
     }
 
-    public final int a(int i) {
-        int i2;
-        int i3;
-        int i4 = i + 1;
-        int i5 = this.b;
-        String str = this.a;
-        if (i4 >= i5) {
-            vrb.b(o40.j("Malformed DN: ", str));
-            return 0;
+    public final int a(float f, float f2) {
+        ns3 ns3Var = this.b;
+        RectF rectF = ns3Var.y;
+        if (ns3Var.p(rectF)) {
+            return ns3Var.x.a(f, f2, rectF);
         }
-        char[] cArr = this.g;
-        char c = cArr[i];
-        if (c >= '0' && c <= '9') {
-            i2 = c - '0';
-        } else if (c >= 'a' && c <= 'f') {
-            i2 = c - 'W';
-        } else {
-            if (c < 'A' || c > 'F') {
-                vrb.b(o40.j("Malformed DN: ", str));
-                return 0;
-            }
-            i2 = c - '7';
-        }
-        char c2 = cArr[i4];
-        if (c2 >= '0' && c2 <= '9') {
-            i3 = c2 - '0';
-        } else if (c2 >= 'a' && c2 <= 'f') {
-            i3 = c2 - 'W';
-        } else {
-            if (c2 < 'A' || c2 > 'F') {
-                vrb.b(o40.j("Malformed DN: ", str));
-                return 0;
-            }
-            i3 = c2 - '7';
-        }
-        return (i2 << 4) + i3;
+        return 0;
     }
 
-    public final char b() {
-        int i;
-        int i2 = this.c + 1;
-        this.c = i2;
-        int i3 = this.b;
-        if (i2 == i3) {
-            j95.q(this.a, "Unexpected end of DN: ");
-            return (char) 0;
-        }
-        char c = this.g[i2];
-        if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
-            switch (c) {
-                default:
-                    switch (c) {
-                        case uv7.v0 /* 59 */:
-                        case uv7.w0 /* 60 */:
-                        case uv7.x0 /* 61 */:
-                        case uv7.y0 /* 62 */:
-                            break;
-                        default:
-                            int a = a(i2);
-                            this.c++;
-                            if (a >= 128) {
-                                if (a < 192 || a > 247) {
-                                    return '?';
-                                }
-                                if (a <= 223) {
-                                    a &= 31;
-                                    i = 1;
-                                } else if (a <= 239) {
-                                    a &= 15;
-                                    i = 2;
-                                } else {
-                                    a &= 7;
-                                    i = 3;
-                                }
-                                for (int i4 = 0; i4 < i; i4++) {
-                                    int i5 = this.c;
-                                    int i6 = i5 + 1;
-                                    this.c = i6;
-                                    if (i6 == i3 || this.g[i6] != '\\') {
-                                        return '?';
-                                    }
-                                    int i7 = i5 + 2;
-                                    this.c = i7;
-                                    int a2 = a(i7);
-                                    this.c++;
-                                    if ((a2 & uv7.V2) != 128) {
-                                        return '?';
-                                    }
-                                    a = (a << 6) + (a2 & 63);
-                                }
-                            }
-                            return (char) a;
-                    }
-                case '*':
-                case '+':
-                case ',':
-                    return c;
-            }
-        }
-        return c;
-    }
-
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        char c;
-        char c2;
-        char c3;
-        while (true) {
-            i = this.c;
-            i2 = this.b;
-            if (i >= i2 || this.g[i] != ' ') {
+    @Override // r55
+    public final void b(Canvas canvas) {
+        byte b = this.a;
+        ns3 ns3Var = this.b;
+        switch (b) {
+            case 3:
+                e eVar = ns3Var.f;
+                eVar.a.e2.getLocationInWindow(new int[2]);
+                ns3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                eVar.a(canvas);
+                canvas.restore();
                 break;
-            }
-            this.c = i + 1;
-        }
-        if (i == i2) {
-            return null;
-        }
-        this.d = i;
-        this.c = i + 1;
-        while (true) {
-            i3 = this.c;
-            if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
+            default:
+                e eVar2 = ns3Var.f;
+                eVar2.a.e2.getLocationInWindow(new int[2]);
+                ns3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                eVar2.a(canvas);
+                canvas.restore();
                 break;
-            }
-            this.c = i3 + 1;
         }
-        String str = this.a;
-        if (i3 >= i2) {
-            vrb.b(o40.j("Unexpected end of DN: ", str));
-            return null;
-        }
-        this.e = i3;
-        if (this.g[i3] == ' ') {
-            while (true) {
-                i3 = this.c;
-                if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
-                    break;
-                }
-                this.c = i3 + 1;
-            }
-            if (this.g[i3] != '=' || i3 == i2) {
-                vrb.b(o40.j("Unexpected end of DN: ", str));
-                return null;
-            }
-        }
-        this.c = i3 + 1;
-        while (true) {
-            int i4 = this.c;
-            if (i4 >= i2 || this.g[i4] != ' ') {
-                break;
-            }
-            this.c = i4 + 1;
-        }
-        int i5 = this.e;
-        int i6 = this.d;
-        if (i5 - i6 > 4) {
-            char[] cArr = this.g;
-            if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
-                i6 += 4;
-                this.d = i6;
-            }
-        }
-        return new String(this.g, i6, i5 - i6);
     }
 }

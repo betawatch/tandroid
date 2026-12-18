@@ -1,15 +1,33 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class yv7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class yv7 extends yqc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yqc.h(new yv7());
+    }
+
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        zv7 zv7Var = (zv7) view;
+        zv7Var.a(zqcVar.d, zqcVar.A, (aqb) zqcVar.H);
+        zv7Var.b(zqcVar.e, false);
+        boolean z2 = zqcVar.f;
+        if (zv7Var.h != z2) {
+            zv7Var.h = z2;
+            zv7Var.J.a(z2);
+            zv7Var.invalidate();
         }
-        return mediaStyle;
+        zv7Var.setOnCheckboxClick(zqcVar.E);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new zv7(context, f6cVar);
     }
 }

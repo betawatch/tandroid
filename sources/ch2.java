@@ -1,667 +1,256 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
-import android.media.AudioManager;
-import android.text.SpannableString;
+import android.text.Layout;
+import android.text.StaticLayout;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.ui.o;
-import org.webrtc.MediaStreamTrack;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ch2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class ch2 extends LinearLayout {
+    public hk9 a;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public FrameLayout c;
+    public int d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public /* synthetic */ ch2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void a() {
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY(this.h + this.n + this.r);
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 4;
-        byte b3 = 3;
-        byte b4 = 1;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                uv7 f = uv7.f(((hh2) obj2).currentAccount);
-                Boolean bool = Boolean.FALSE;
-                f.k(33, (TLRPC.ChatFull) obj, 0, bool, bool);
-                break;
-            case 1:
-                by2 by2Var = (by2) obj2;
-                by2Var.E = false;
-                SharedPreferences.Editor edit = oj7.s1(by2Var.currentAccount).a4.edit();
-                String str = ((TLRPC.TL_help_inviteText) obj).message;
-                by2Var.y = str;
-                edit.putString("invitelink", str);
-                edit.putInt("invitelinktime", (int) (System.currentTimeMillis() / 1000));
-                edit.commit();
-                break;
-            case 2:
-                lt3 lt3Var = (lt3) obj2;
-                TLObject tLObject = (TLObject) obj;
-                kt3 kt3Var = lt3Var.P;
-                kt3 kt3Var2 = lt3Var.O;
-                kt3 kt3Var3 = lt3Var.N;
-                kt3 kt3Var4 = lt3Var.M;
-                kt3 kt3Var5 = lt3Var.L;
-                kt3 kt3Var6 = lt3Var.K;
-                lt3Var.F = false;
-                lt3Var.getUserConfig().b0 = System.currentTimeMillis();
-                lt3Var.getUserConfig().u(false);
-                if (tLObject != null) {
-                    TL_account.autoDownloadSettings autodownloadsettings = (TL_account.autoDownloadSettings) tLObject;
-                    kt3Var6.d(autodownloadsettings.low);
-                    kt3Var6.e = false;
-                    kt3Var5.d(autodownloadsettings.medium);
-                    kt3Var4.d(autodownloadsettings.high);
-                    int i = 0;
-                    while (i < 3) {
-                        kt3 kt3Var7 = i == 0 ? kt3Var3 : i == 1 ? kt3Var2 : kt3Var;
-                        if (kt3Var7.a(kt3Var6)) {
-                            kt3Var7.d(autodownloadsettings.low);
-                            kt3Var7.e = false;
-                        } else if (kt3Var7.a(kt3Var5)) {
-                            kt3Var7.d(autodownloadsettings.medium);
-                        } else if (kt3Var7.a(kt3Var4)) {
-                            kt3Var7.d(autodownloadsettings.high);
-                        }
-                        i++;
-                    }
-                    SharedPreferences.Editor edit2 = oj7.s1(lt3Var.currentAccount).a4.edit();
-                    edit2.putString("mobilePreset", kt3Var3.toString());
-                    edit2.putString("wifiPreset", kt3Var2.toString());
-                    edit2.putString("roamingPreset", kt3Var.toString());
-                    edit2.putString("preset0", kt3Var6.toString());
-                    edit2.putString("preset1", kt3Var5.toString());
-                    edit2.putString("preset2", kt3Var4.toString());
-                    edit2.commit();
-                    kt3Var6.toString();
-                    kt3Var5.toString();
-                    kt3Var4.toString();
-                    lt3Var.g();
-                    break;
-                }
-                break;
-            case 3:
-                lt3 lt3Var2 = (lt3) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                try {
-                    SQLitePreparedStatement executeFast = lt3Var2.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        executeFast.requery();
-                        executeFast.bindInteger(1, ((db7) arrayList.get(i2)).F0().dc_id);
-                        executeFast.bindLong(2, ((db7) arrayList.get(i2)).F0().id);
-                        executeFast.step();
-                        try {
-                            xf4.H(lt3Var2.currentAccount);
-                            xf4.O(((db7) arrayList.get(i2)).k, false, true).delete();
-                        } catch (Exception e) {
-                            cg4.g(e, true);
-                        }
-                    }
-                    executeFast.dispose();
-                    break;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-            case 4:
-                oj7.s1(((h05) obj2).currentAccount).Z3(((TLRPC.TL_payments_paymentResult) obj).updates, false);
-                break;
-            case 5:
-                oj7 oj7Var = (oj7) obj2;
-                TLRPC.Message message = (TLRPC.Message) obj;
-                tga sendMessagesHelper = oj7Var.getSendMessagesHelper();
-                sendMessagesHelper.getClass();
-                if (message.reply_markup != null) {
-                    List list = (List) sendMessagesHelper.s.remove(message.dialog_id + "_" + message.id);
-                    if (list != null) {
-                        Iterator it = list.iterator();
-                        while (it.hasNext()) {
-                            sendMessagesHelper.r.remove((String) it.next());
-                        }
-                    }
-                }
-                if (!message.out && message.dialog_id == 777000) {
-                    TLRPC.MessageAction messageAction = message.action;
-                    if (messageAction instanceof TLRPC.TL_messageActionWalletTonConnectRequest) {
-                        TLRPC.TL_messageActionWalletTonConnectRequest tL_messageActionWalletTonConnectRequest = (TLRPC.TL_messageActionWalletTonConnectRequest) messageAction;
-                        if (tL_messageActionWalletTonConnectRequest.accepted || tL_messageActionWalletTonConnectRequest.declined) {
-                            c.D(oj7Var.currentAccount).g.o(message.id, tL_messageActionWalletTonConnectRequest.session_id);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 6:
-                ki6 D0 = ki6.D0();
-                TLRPC.TL_langPackDifference tL_langPackDifference = ((TL_update.TL_updateLangPack) obj).difference;
-                int i3 = ((oj7) obj2).currentAccount;
-                if (D0.B != null) {
-                    String lowerCase = tL_langPackDifference.lang_code.replace('-', '_').toLowerCase();
-                    if (lowerCase.equals(D0.B.c) || lowerCase.equals(D0.B.e)) {
-                        D0.b1(D0.B, tL_langPackDifference, i3, false, null);
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                ki6.D0().Z0(((oj7) obj2).currentAccount, ((TL_update.TL_updateLangPackTooLong) obj).lang_code, false, null);
-                break;
-            case 8:
-                oj7 oj7Var2 = (oj7) obj2;
-                TLRPC.TL_config tL_config = (TLRPC.TL_config) obj;
-                oj7Var2.getDownloadController().s(false);
-                oj7Var2.a3(true);
-                oj7Var2.K(true);
-                oj7Var2.F3 = true;
-                oj7Var2.S2 = tL_config.megagroup_size_max;
-                oj7Var2.Q2 = tL_config.chat_size_max;
-                oj7Var2.T2 = tL_config.edit_time_limit;
-                oj7Var2.U2 = tL_config.rating_e_decay;
-                oj7Var2.Y2 = tL_config.stickers_recent_limit;
-                oj7Var2.V2 = tL_config.revoke_time_limit;
-                oj7Var2.W2 = tL_config.revoke_pm_time_limit;
-                oj7Var2.X2 = tL_config.revoke_pm_inbox;
-                oj7Var2.G3 = tL_config.fpnv_allowed;
-                String str2 = tL_config.me_url_prefix;
-                oj7Var2.P2 = str2;
-                boolean z = tL_config.force_try_ipv6;
-                if (str2.endsWith("/")) {
-                    oj7Var2.P2 = zu2.l(1, 0, oj7Var2.P2);
-                }
-                boolean startsWith = oj7Var2.P2.startsWith("https://");
-                String str3 = oj7Var2.P2;
-                if (startsWith) {
-                    oj7Var2.P2 = str3.substring(8);
-                } else if (str3.startsWith("http://")) {
-                    oj7Var2.P2 = oj7Var2.P2.substring(7);
-                }
-                oj7Var2.b3 = tL_config.call_receive_timeout_ms;
-                oj7Var2.c3 = tL_config.call_ring_timeout_ms;
-                oj7Var2.d3 = tL_config.call_connect_timeout_ms;
-                oj7Var2.e3 = tL_config.call_packet_timeout_ms;
-                oj7Var2.l3 = tL_config.message_length_max;
-                oj7Var2.m3 = tL_config.caption_length_max;
-                oj7Var2.o3 = tL_config.preload_featured_stickers;
-                String str4 = tL_config.gif_search_username;
-                if (str4 != null) {
-                    oj7Var2.r3 = str4;
-                }
-                if (oj7Var2.s3 != null) {
-                    oj7Var2.s3 = tL_config.img_search_username;
-                }
-                oj7Var2.n3 = tL_config.blocked_mode;
-                oj7Var2.t3 = tL_config.dc_txt_domain_name;
-                oj7Var2.u3 = tL_config.webfile_dc_id;
-                String str5 = tL_config.suggested_lang_code;
-                if (str5 != null) {
-                    String str6 = oj7Var2.v3;
-                    Object[] objArr = str6 == null || !str6.equals(str5);
-                    oj7Var2.v3 = tL_config.suggested_lang_code;
-                    if (objArr != false) {
-                        ki6.D0().V0(oj7Var2.currentAccount, true);
-                    }
-                }
-                gyb.k1(oj7Var2.currentAccount, false);
-                gyb.C(false);
-                if (tL_config.static_maps_provider == null) {
-                    tL_config.static_maps_provider = "telegram";
-                }
-                oj7Var2.k3 = null;
-                oj7Var2.h3 = 2;
-                oj7Var2.i3 = 0;
-                ss9.r(tL_config.static_maps_provider, new StringBuilder("map providers = "));
-                String[] split = tL_config.static_maps_provider.split(",");
-                for (int i4 = 0; i4 < split.length; i4++) {
-                    String[] split2 = split[i4].split("\\+");
-                    if (split2.length > 0) {
-                        String[] split3 = split2[0].split(":");
-                        if (split3.length > 0) {
-                            if ("yandex".equals(split3[0])) {
-                                if (i4 == 0) {
-                                    if (split2.length > 1) {
-                                        oj7Var2.h3 = 3;
-                                    } else {
-                                        oj7Var2.h3 = 1;
-                                    }
-                                }
-                                oj7Var2.i3 |= 4;
-                            } else if ("google".equals(split3[0])) {
-                                if (i4 == 0 && split2.length > 1) {
-                                    oj7Var2.h3 = 4;
-                                }
-                                oj7Var2.i3 |= 1;
-                            } else if ("telegram".equals(split3[0])) {
-                                if (i4 == 0) {
-                                    oj7Var2.h3 = 2;
-                                }
-                                oj7Var2.i3 |= 2;
-                            }
-                            if (split3.length > 1) {
-                                oj7Var2.k3 = split3[1];
-                            }
-                        }
-                    }
-                }
-                SharedPreferences.Editor edit3 = oj7Var2.a4.edit();
-                edit3.putBoolean("remoteConfigLoaded", oj7Var2.F3);
-                edit3.putInt("maxGroupCount", oj7Var2.Q2);
-                edit3.putInt("maxMegagroupCount", oj7Var2.S2);
-                edit3.putInt("maxEditTime", oj7Var2.T2);
-                edit3.putInt("ratingDecay", oj7Var2.U2);
-                edit3.putInt("maxRecentGifsCount", oj7Var2.a3);
-                edit3.putInt("maxRecentStickersCount", oj7Var2.Y2);
-                edit3.putInt("maxFaveStickersCount", oj7Var2.Z2);
-                edit3.putInt("callReceiveTimeout", oj7Var2.b3);
-                edit3.putInt("callRingTimeout", oj7Var2.c3);
-                edit3.putInt("callConnectTimeout", oj7Var2.d3);
-                edit3.putInt("callPacketTimeout", oj7Var2.e3);
-                edit3.putString("linkPrefix", oj7Var2.P2);
-                edit3.putInt("maxFolderPinnedDialogsCountDefault", oj7Var2.f3);
-                edit3.putInt("maxFolderPinnedDialogsCountPremium", oj7Var2.g3);
-                edit3.putInt("maxMessageLength", oj7Var2.l3);
-                edit3.putInt("maxCaptionLength", oj7Var2.m3);
-                edit3.putBoolean("preloadFeaturedStickers", oj7Var2.o3);
-                edit3.putInt("revokeTimeLimit", oj7Var2.V2);
-                edit3.putInt("revokeTimePmLimit", oj7Var2.W2);
-                edit3.putInt("mapProvider", oj7Var2.h3);
-                String str7 = oj7Var2.k3;
-                if (str7 != null) {
-                    edit3.putString("pk", str7);
+    public final void b() {
+        float f = (1.0f - this.f) * this.e;
+        this.b.setTranslationX(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationX(f);
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0379  */
+    @Override // android.widget.LinearLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        hk9 hk9Var;
+        float f;
+        float f2;
+        int i3 = i;
+        int i4 = this.d;
+        int makeMeasureSpec = i4 != 0 ? View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31) : i2;
+        if (this.b != null && View.MeasureSpec.getMode(i3) == Integer.MIN_VALUE) {
+            this.b.measure(0, makeMeasureSpec);
+            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) this.b.getLayoutParams();
+            if (this.b.getMeasuredWidth() + layoutParams.leftMargin + layoutParams.rightMargin > View.MeasureSpec.getSize(i3)) {
+                z = true;
+                hk9Var = this.a;
+                if (hk9Var != null || this.b == null) {
+                    super.onMeasure(i3, makeMeasureSpec);
                 } else {
-                    edit3.remove("pk");
-                }
-                edit3.putBoolean("canRevokePmInbox", oj7Var2.X2);
-                edit3.putBoolean("fpnvAllowed", oj7Var2.G3);
-                edit3.putBoolean("blockedCountry", oj7Var2.n3);
-                edit3.putString("gifSearchBot", oj7Var2.r3);
-                edit3.putString("imageSearchBot", oj7Var2.s3);
-                edit3.putString("dcDomainName2", oj7Var2.t3);
-                edit3.putInt("webFileDatacenterId", oj7Var2.u3);
-                edit3.putString("suggestedLangCode", oj7Var2.v3);
-                edit3.putBoolean("forceTryIpV6", z);
-                String str8 = tL_config.autologin_token;
-                oj7Var2.C3 = str8;
-                edit3.putString("autologinToken", str8);
-                edit3.commit();
-                oj7Var2.getConnectionsManager().setForceTryIpV6(z);
-                ki6 D02 = ki6.D0();
-                int i5 = oj7Var2.currentAccount;
-                int i6 = tL_config.lang_pack_version;
-                int i7 = tL_config.base_lang_pack_version;
-                hi6 hi6Var = D02.B;
-                if (hi6Var != null && (hi6Var.i() || D02.B.j())) {
-                    if (D02.B.g()) {
-                        int i8 = D02.B.i;
-                        if (i8 < i7) {
-                            cg4.b("LocaleController checkUpdateForCurrentRemoteLocale base version is out of date, applying (local is " + i8 + ", remote is " + i7 + ")");
-                            D02.P = true;
-                            hi6 hi6Var2 = D02.B;
-                            D02.f(hi6Var2, hi6Var2.e, false, i5, new zh6(D02, i5, (byte) 0));
+                    hk9Var.getLayoutParams().width = -2;
+                    ((LinearLayout.LayoutParams) this.a.getLayoutParams()).rightMargin = 0;
+                    this.e = 0.0f;
+                    super.onMeasure(i3, makeMeasureSpec);
+                    int measuredWidth = this.a.getMeasuredWidth();
+                    if (this.b.getSwipeBack() != null && this.b.getSwipeBack().getMeasuredWidth() > measuredWidth) {
+                        measuredWidth = this.b.getSwipeBack().getMeasuredWidth();
+                    }
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) this.b.getLayoutParams();
+                    int measuredWidth2 = this.b.getMeasuredWidth() + layoutParams2.leftMargin + layoutParams2.rightMargin;
+                    if (measuredWidth2 > measuredWidth) {
+                        measuredWidth = measuredWidth2;
+                    }
+                    if (this.a.n()) {
+                        i3 = View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30);
+                    }
+                    hk9 hk9Var2 = this.a;
+                    float f3 = 16.0f;
+                    if (hk9Var2.j1 || !hk9Var2.U0 || hk9Var2.getMeasuredWidth() <= 0) {
+                        f = 16.0f;
+                        f2 = 24.0f;
+                    } else {
+                        int z2 = y40.z(16.0f, hk9Var2.getMeasuredWidth(), cm.M(320.0f));
+                        StaticLayout staticLayout = new StaticLayout(hk9Var2.V0.getText(), hk9Var2.V0.getPaint(), z2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        hk9Var2.X0 = staticLayout.getHeight();
+                        hk9Var2.W0 = 0;
+                        int i5 = 0;
+                        while (i5 < staticLayout.getLineCount()) {
+                            hk9Var2.W0 = Math.max(hk9Var2.W0, (int) Math.ceil(staticLayout.getLineWidth(i5)));
+                            i5++;
+                            f3 = f3;
+                        }
+                        f = f3;
+                        f2 = 24.0f;
+                        if (staticLayout.getLineCount() <= 1 || hk9Var2.V0.getText().toString().contains("\n")) {
+                            hk9Var2.V0.setWidth(cm.M(f) + z2);
                         } else {
-                            cg4.b("LocaleController checkUpdateForCurrentRemoteLocale base version is up to date (local is " + i8 + ", remote is " + i7 + ")");
+                            int a = pr5.a(hk9Var2.V0.getText(), hk9Var2.V0.getPaint());
+                            StaticLayout staticLayout2 = new StaticLayout(hk9Var2.V0.getText(), hk9Var2.V0.getPaint(), a, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                            hk9Var2.X0 = staticLayout2.getHeight();
+                            hk9Var2.W0 = 0;
+                            for (int i6 = 0; i6 < staticLayout2.getLineCount(); i6++) {
+                                hk9Var2.W0 = Math.max(hk9Var2.W0, (int) Math.ceil(staticLayout2.getLineWidth(i6)));
+                            }
+                            hk9Var2.V0.setPadding(cm.M(24.0f), 0, cm.M(24.0f), 0);
+                            hk9Var2.V0.setWidth(cm.M(48.0f) + a);
                         }
-                    }
-                    int i9 = D02.B.h;
-                    if (i9 < i6) {
-                        cg4.b("LocaleController checkUpdateForCurrentRemoteLocale version is out of date, applying (local is " + i9 + ", remote is " + i6 + ")");
-                        D02.P = true;
-                        hi6 hi6Var3 = D02.B;
-                        D02.f(hi6Var3, hi6Var3.c, false, i5, new zh6(D02, i5, (byte) 1));
-                    } else {
-                        cg4.b("LocaleController checkUpdateForCurrentRemoteLocale version is up to date (local is " + i9 + ", remote is " + i6 + ")");
-                    }
-                }
-                oj7Var2.getNotificationCenter().k(uv7.K2, new Object[0]);
-                break;
-            case 9:
-                oj7 oj7Var3 = (oj7) obj2;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj;
-                oj7Var3.k4(tL_messages_invitedUsers.updates.users, false);
-                oj7Var3.d4(tL_messages_invitedUsers.updates.chats, false);
-                ArrayList<TLRPC.Chat> arrayList2 = tL_messages_invitedUsers.updates.chats;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    oj7Var3.getNotificationCenter().k(31, Long.valueOf(tL_messages_invitedUsers.updates.chats.get(0).id));
-                    dk.f(oj7Var3.currentAccount, tL_messages_invitedUsers.updates.chats.get(0), tL_messages_invitedUsers);
-                    break;
-                } else {
-                    oj7Var3.getNotificationCenter().k(32, new Object[0]);
-                    break;
-                }
-                break;
-            case 10:
-                cm7 cm7Var = (cm7) obj2;
-                db7 db7Var = (db7) obj;
-                try {
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(db7Var.k.getObjectSize());
-                    db7Var.k.serializeToStream(nativeByteBuffer);
-                    int i10 = db7Var.a == 2 ? 1 : 0;
-                    if (db7Var.f) {
-                        i10 |= 2;
-                    }
-                    SQLitePreparedStatement executeFast2 = cm7Var.b.executeFast("REPLACE INTO unread_push_messages VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    executeFast2.requery();
-                    executeFast2.bindLong(1, db7.B0(db7Var.k));
-                    executeFast2.bindInteger(2, db7Var.f1());
-                    executeFast2.bindLong(3, db7Var.k.random_id);
-                    executeFast2.bindInteger(4, db7Var.k.date);
-                    executeFast2.bindByteBuffer(5, nativeByteBuffer);
-                    CharSequence charSequence = db7Var.v;
-                    if (charSequence == null) {
-                        executeFast2.bindNull(6);
-                    } else {
-                        executeFast2.bindString(6, charSequence.toString());
-                    }
-                    String str9 = db7Var.b;
-                    if (str9 == null) {
-                        executeFast2.bindNull(7);
-                    } else {
-                        executeFast2.bindString(7, str9);
-                    }
-                    String str10 = db7Var.c;
-                    if (str10 == null) {
-                        executeFast2.bindNull(8);
-                    } else {
-                        executeFast2.bindString(8, str10);
-                    }
-                    executeFast2.bindInteger(9, i10);
-                    executeFast2.bindLong(10, db7.c2(cm7Var.currentAccount, db7Var.k, false, false));
-                    executeFast2.bindInteger(11, (db7Var.I ? 1 : 0) + (db7Var.J ? 1 : 0));
-                    executeFast2.step();
-                    nativeByteBuffer.reuse();
-                    executeFast2.dispose();
-                    break;
-                } catch (Exception e3) {
-                    cm7Var.p(e3, true);
-                    return;
-                }
-            case 11:
-                g7b.v(((tga) obj2).currentAccount, false).e0((ArrayList) obj);
-                break;
-            case 12:
-                d9c d9cVar = (d9c) obj2;
-                HashMap hashMap = (HashMap) obj;
-                HashSet hashSet = new HashSet();
-                for (bm7 bm7Var : hashMap.keySet()) {
-                    int intValue = ((Integer) hashMap.get(bm7Var)).intValue();
-                    TLRPC.TL_forumTopic f2 = d9cVar.f(-bm7Var.a, bm7Var.b);
-                    if (f2 != null) {
-                        f2.read_outbox_max_id = Math.max(f2.read_outbox_max_id, intValue);
-                        hashSet.add(Long.valueOf(-bm7Var.a));
-                        TLRPC.Message message2 = f2.topMessage;
-                        if (message2 != null && f2.read_outbox_max_id >= message2.id) {
-                            message2.unread = false;
-                        }
-                    }
-                }
-                Iterator it2 = hashSet.iterator();
-                while (it2.hasNext()) {
-                    uv7.f(d9cVar.currentAccount).k(uv7.v5, (Long) it2.next(), Boolean.TRUE);
-                }
-                break;
-            case 13:
-                d9c d9cVar2 = (d9c) obj2;
-                List list2 = (List) obj;
-                wo6 wo6Var = d9cVar2.e;
-                HashSet hashSet2 = new HashSet();
-                wo6 wo6Var2 = null;
-                for (int i11 = 0; i11 < list2.size(); i11++) {
-                    a9c a9cVar = (a9c) list2.get(i11);
-                    if (a9cVar.i) {
-                        if (wo6Var2 == null) {
-                            wo6Var2 = new wo6();
-                        }
-                        ArrayList arrayList3 = (ArrayList) wo6Var2.f(a9cVar.b);
-                        if (arrayList3 == null) {
-                            arrayList3 = new ArrayList();
-                            wo6Var2.k(a9cVar.b, arrayList3);
-                        }
-                        TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
-                        if (bf2.o0(d9cVar2.currentAccount, a9cVar.b)) {
-                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                            tL_forumTopic.from_id = tL_peerUser;
-                            tL_peerUser.user_id = a9cVar.c;
+                        int max = Math.max(cm.M(20.0f), cm.M(7.0f) + hk9Var2.X0);
+                        byte b = hk9Var2.Q0;
+                        if (b == 1 || b == 2) {
+                            max = cm.M(20.0f);
                         } else {
-                            tL_forumTopic.id = (int) a9cVar.c;
+                            hk9Var2.getLayoutParams().height = cm.M(22.0f) + cm.M(52.0f) + max;
                         }
-                        arrayList3.add(tL_forumTopic);
+                        ((FrameLayout.LayoutParams) hk9Var2.D0.getLayoutParams()).topMargin = max;
+                        ((FrameLayout.LayoutParams) hk9Var2.b.getLayoutParams()).topMargin = max;
+                        hk9Var2.j1 = true;
+                    }
+                    int totalWidth = this.a.getTotalWidth();
+                    uy8 swipeBack = this.b.getSwipeBack();
+                    ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+                    View childAt = swipeBack != null ? actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().getChildAt(0) : actionBarPopupWindow$ActionBarPopupWindowLayout.getChildAt(0);
+                    int M = cm.M(36.0f) + cm.M(f) + cm.M(f) + childAt.getMeasuredWidth();
+                    int hintTextWidth = this.a.getHintTextWidth();
+                    if (hintTextWidth > M) {
+                        M = hintTextWidth;
+                    } else if (M > measuredWidth) {
+                        M = measuredWidth;
+                    }
+                    this.a.K = cm.M(36.0f);
+                    if (this.a.n()) {
+                        this.a.getLayoutParams().width = totalWidth;
+                        this.a.K = Math.max((totalWidth - childAt.getMeasuredWidth()) - cm.M(36.0f), cm.M(36.0f));
+                    } else if (totalWidth > M) {
+                        int M2 = ((M - cm.M(f)) / cm.M(36.0f)) + 1;
+                        int M3 = cm.M(8.0f) + (cm.M(36.0f) * M2);
+                        if (cm.M(f2) + hintTextWidth > M3) {
+                            M3 = cm.M(f2) + hintTextWidth;
+                        }
+                        if (M3 <= totalWidth && M2 != this.a.getItemsCount()) {
+                            totalWidth = M3;
+                        }
+                        this.a.getLayoutParams().width = totalWidth;
                     } else {
-                        TLRPC.TL_forumTopic f3 = d9cVar2.f(-a9cVar.b, a9cVar.c);
-                        if (f3 != null) {
-                            if (a9cVar.j) {
-                                int i12 = a9cVar.e;
-                                if (i12 >= 0) {
-                                    f3.unread_count = i12;
-                                }
-                                int i13 = a9cVar.d;
-                                if (i13 >= 0) {
-                                    f3.unread_mentions_count = i13;
-                                }
-                            } else {
-                                wo6Var.l(d9c.p(f3.top_message, -a9cVar.b));
-                                f3.topMessage = a9cVar.g;
-                                f3.groupedMessages = a9cVar.h;
-                                int i14 = a9cVar.f;
-                                f3.top_message = i14;
-                                f3.unread_count = a9cVar.e;
-                                f3.unread_mentions_count = a9cVar.d;
-                                wo6Var.k(d9c.p(i14, -a9cVar.b), f3);
-                            }
-                            int i15 = a9cVar.a;
-                            if (i15 > 0) {
-                                f3.totalMessagesCount = i15;
-                            }
-                            hashSet2.add(Long.valueOf(-a9cVar.b));
+                        this.a.getLayoutParams().width = -2;
+                    }
+                    if (this.a.getMeasuredWidth() == measuredWidth && this.a.n()) {
+                        float measuredWidth3 = (measuredWidth - childAt.getMeasuredWidth()) * 0.25f;
+                        this.e = measuredWidth3;
+                        int i7 = (int) (r7.K - measuredWidth3);
+                        this.a.K = i7;
+                        if (i7 < cm.M(36.0f)) {
+                            this.e = 0.0f;
+                            this.a.K = cm.M(36.0f);
                         }
-                        if (f3 != null && a9cVar.k) {
-                            f3.totalMessagesCount = 0;
-                            d9cVar2.k(a9cVar.b, a9cVar.c);
-                        }
-                    }
-                }
-                Iterator it3 = hashSet2.iterator();
-                while (it3.hasNext()) {
-                    d9cVar2.y(((Long) it3.next()).longValue(), true);
-                }
-                if (wo6Var2 != null) {
-                    for (int i16 = 0; i16 < wo6Var2.m(); i16++) {
-                        d9cVar2.v(-wo6Var2.j(i16), (ArrayList) wo6Var2.n(i16), null);
-                    }
-                    break;
-                }
-                break;
-            case 14:
-                d9c d9cVar3 = (d9c) obj2;
-                e eVar = (e) obj;
-                d9cVar3.getClass();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getContext());
-                String M0 = ki6.M0(2131748696, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = ki6.a0(null, null, 2131748666, Integer.valueOf(oj7.s1(d9cVar3.currentAccount).n4.y1.f()));
-                alertDialog$Builder.j(ki6.M0(2131747473, null), null);
-                eVar.showDialog(deVar);
-                break;
-            case 15:
-                TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) obj;
-                uc ucVar = ((b1) obj2).n2;
-                ucVar.b.remove(tL_aiComposeTone);
-                ucVar.d();
-                ucVar.c();
-                TL_aicompose.saveTone savetone = new TL_aicompose.saveTone();
-                savetone.tone = TL_aicompose.InputAiComposeTone.from(tL_aiComposeTone);
-                savetone.unsave = true;
-                ConnectionsManager.getInstance(ucVar.a).sendRequest(savetone, null);
-                break;
-            case 16:
-                f0 f0Var = (f0) obj2;
-                TL_aicompose.TL_aiComposeTone tL_aiComposeTone2 = (TL_aicompose.TL_aiComposeTone) obj;
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(ProfileActivity.b3(tL_aiComposeTone2.author_id));
-                    f0Var.dismiss();
-                    break;
-                }
-                break;
-            case 17:
-                ((View.OnClickListener) obj).onClick((o5) obj2);
-                break;
-            case 18:
-                a aVar = (a) obj2;
-                boolean canScrollVertically = ((m7a) obj).canScrollVertically(-1);
-                boolean z2 = !canScrollVertically;
-                if (aVar.F1 != z2) {
-                    ValueAnimator valueAnimator = aVar.H1;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float f4 = aVar.G1;
-                    aVar.F1 = z2;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, canScrollVertically ? 0.0f : 1.0f);
-                    aVar.H1 = ofFloat;
-                    ofFloat.addUpdateListener(new r5(aVar, b2));
-                    aVar.H1.addListener(new t5(aVar, z2, b4));
-                    aVar.H1.setDuration(320L);
-                    aVar.H1.setInterpolator(f73.h);
-                    aVar.H1.start();
-                    break;
-                }
-                break;
-            case 19:
-                a aVar2 = (a) obj2;
-                boolean canScrollVertically2 = ((RecyclerView) obj).canScrollVertically(-1);
-                boolean z3 = !canScrollVertically2;
-                if (aVar2.F1 != z3) {
-                    ValueAnimator valueAnimator2 = aVar2.H1;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                    }
-                    float f5 = aVar2.G1;
-                    aVar2.F1 = z3;
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f5, canScrollVertically2 ? 0.0f : 1.0f);
-                    aVar2.H1 = ofFloat2;
-                    ofFloat2.addUpdateListener(new r5(aVar2, b3));
-                    aVar2.H1.addListener(new t5(aVar2, z3, null == true ? 1 : 0));
-                    aVar2.H1.setDuration(320L);
-                    aVar2.H1.setInterpolator(f73.h);
-                    aVar2.H1.start();
-                    break;
-                }
-                break;
-            case 20:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) obj2;
-                Drawable drawable = ActionBarLayout.w1;
-                actionBarLayout.c0((e) obj, false);
-                actionBarLayout.setVisibility(8);
-                View view = actionBarLayout.I0;
-                if (view != null) {
-                    view.setVisibility(8);
-                    break;
-                }
-                break;
-            case 21:
-                e eVar2 = (e) obj2;
-                e eVar3 = (e) obj;
-                Drawable drawable2 = ActionBarLayout.w1;
-                if (eVar2 != null) {
-                    eVar2.onTransitionAnimationEnd(false, false);
-                }
-                eVar3.onTransitionAnimationEnd(true, false);
-                eVar3.onBecomeFullyVisible();
-                break;
-            case 22:
-                fc fcVar = (fc) obj2;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
-                if (userFull != null) {
-                    fcVar.Z = false;
-                    TL_payments.starRefProgram starrefprogram = userFull.starref_program;
-                    fcVar.b0 = starrefprogram;
-                    if (starrefprogram == null) {
-                        fcVar.Z = true;
-                        fcVar.b0 = fcVar.F0();
-                        fcVar.a0 = null;
+                        b();
                     } else {
-                        TL_payments.starRefProgram starrefprogram2 = new TL_payments.starRefProgram();
-                        fcVar.a0 = starrefprogram2;
-                        TL_payments.starRefProgram starrefprogram3 = fcVar.b0;
-                        starrefprogram2.commission_permille = starrefprogram3.commission_permille;
-                        starrefprogram2.duration_months = starrefprogram3.duration_months;
+                        int measuredWidth4 = this.b.getSwipeBack() != null ? this.b.getSwipeBack().getMeasuredWidth() - this.b.getSwipeBack().getChildAt(0).getMeasuredWidth() : 0;
+                        if (this.a.getLayoutParams().width != -2 && this.a.getLayoutParams().width + measuredWidth4 > measuredWidth) {
+                            measuredWidth4 = cm.M(8.0f) + (measuredWidth - this.a.getLayoutParams().width);
+                        }
+                        r6 = measuredWidth4 >= 0 ? measuredWidth4 : 0;
+                        ((LinearLayout.LayoutParams) this.a.getLayoutParams()).rightMargin = r6;
+                        this.e = 0.0f;
+                        b();
                     }
+                    if (this.c != null) {
+                        boolean n = this.a.n();
+                        FrameLayout frameLayout = this.c;
+                        if (n) {
+                            frameLayout.getLayoutParams().width = cm.M(f) + childAt.getMeasuredWidth();
+                            b();
+                        } else {
+                            frameLayout.getLayoutParams().width = -1;
+                        }
+                        uy8 swipeBack2 = this.b.getSwipeBack();
+                        FrameLayout frameLayout2 = this.c;
+                        if (swipeBack2 != null) {
+                            ((LinearLayout.LayoutParams) frameLayout2.getLayoutParams()).rightMargin = cm.M(36.0f) + r6;
+                        } else {
+                            ((LinearLayout.LayoutParams) frameLayout2.getLayoutParams()).rightMargin = cm.M(36.0f);
+                        }
+                    }
+                    super.onMeasure(i3, makeMeasureSpec);
                 }
-                fcVar.L0(true);
-                break;
-            case 23:
-                ((View) obj2).postOnAnimation((be) obj);
-                break;
-            case 24:
-                il8 il8Var = (il8) obj;
-                if (((boolean[]) obj2)[0]) {
-                    il8Var.run();
-                    break;
+                if (z) {
+                    setMeasuredDimension(getMeasuredWidthAndState() | 16777216, getMeasuredHeightAndState());
                 }
-                break;
-            case 25:
-                ((gt) obj2).d0((TLRPC.TL_messages_archivedStickers) obj);
-                break;
-            case 26:
-                o oVar = (o) obj2;
-                su suVar = (su) obj;
-                px pxVar = oVar.L;
-                if (pxVar != null) {
-                    pxVar.a(true);
-                }
-                if (oVar.O0 == suVar) {
-                    oVar.O0 = null;
-                    break;
-                }
-                break;
-            case 27:
-                ((o) obj2).T0.d();
-                ((AnimatorSet) obj).start();
-                break;
-            case 28:
-                ((dw) obj2).b((SpannableString) obj);
-                break;
-            default:
-                q10.a = (AudioManager) ((Context) obj2).getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-                ((eu2) obj).e();
-                break;
+                this.d = getMeasuredHeight();
+            }
+        }
+        z = false;
+        hk9Var = this.a;
+        if (hk9Var != null) {
+        }
+        super.onMeasure(i3, makeMeasureSpec);
+        if (z) {
+        }
+        this.d = getMeasuredHeight();
+    }
+
+    public void setExpandSize(float f) {
+        this.b.setTranslationY(f);
+        this.n = f;
+        a();
+    }
+
+    public void setMaxHeight(int i) {
+        this.d = i;
+    }
+
+    public void setPopupAlpha(float f) {
+        this.b.setAlpha(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+        }
+    }
+
+    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new oa2((Object) this, (Object) actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+            uy8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            swipeBack.y.add(new bh2(this, (byte) 0));
+        }
+    }
+
+    public void setReactionsLayout(hk9 hk9Var) {
+        this.a = hk9Var;
+        if (hk9Var != null) {
+            hk9Var.setChatScrimView(this);
+        }
+    }
+
+    public void setReactionsTransitionProgress(float f) {
+        this.b.setReactionsTransitionProgress(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+            float f2 = (f * 0.5f) + 0.5f;
+            this.c.setPivotX(r0.getMeasuredWidth());
+            this.c.setPivotY(0.0f);
+            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
+            a();
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
         }
     }
 }

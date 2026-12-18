@@ -1,82 +1,53 @@
 // default package
 
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.Charset;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class v99 implements dg4 {
-    public static final Charset c = Charset.forName("UTF-8");
-    public final File a;
-    public u99 b;
+public final /* synthetic */ class v99 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aa9 b;
+    public final /* synthetic */ TL_stars.SavedStarGift c;
 
-    public v99(File file) {
-        this.a = file;
+    public /* synthetic */ v99(aa9 aa9Var, TL_stars.SavedStarGift savedStarGift, byte b) {
+        this.a = b;
+        this.b = aa9Var;
+        this.c = savedStarGift;
     }
 
-    @Override // dg4
-    public final void a() {
-        up2.b(this.b, "There was a problem closing the Crashlytics log file.");
-        this.b = null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
-    @Override // dg4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b() {
-        mg0 mg0Var;
-        byte[] bArr;
-        File file = this.a;
-        if (file.exists()) {
-            if (this.b == null) {
-                try {
-                    this.b = new u99(file);
-                } catch (IOException e) {
-                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TL_stars.SavedStarGift savedStarGift = this.c;
+        aa9 aa9Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                aa9Var.a.e.b(new v99(aa9Var, savedStarGift, b2), (String) obj);
+                break;
+            default:
+                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
+                mxa mxaVar = aa9Var.a;
+                qeb qebVar = mxaVar.e;
+                int i = tL_starGiftCollection.collection_id;
+                qebVar.getClass();
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(savedStarGift);
+                qebVar.a(i, arrayList);
+                mxaVar.f(true);
+                o3d o3dVar = mxaVar.n;
+                int i2 = tL_starGiftCollection.collection_id;
+                o3dVar.f(i2, mxaVar.e.f(i2) + 1);
+                e eVar = mxaVar.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).C3(true);
                 }
-            }
-            u99 u99Var = this.b;
-            if (u99Var != null) {
-                int[] iArr = {0};
-                int i = 16;
-                if (u99Var.c != 0) {
-                    r99 r99Var = u99Var.e;
-                    int i2 = r99Var.b;
-                    int i3 = u99Var.d.b;
-                    int i4 = r99Var.c;
-                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + u99Var.b) - i3;
-                }
-                byte[] bArr2 = new byte[i];
-                try {
-                    u99Var.a(new yt4(bArr2, iArr, (byte) 22));
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
-                }
-                mg0Var = new mg0(iArr[0], bArr2);
-                if (mg0Var != null) {
-                    bArr = null;
-                } else {
-                    int i5 = mg0Var.b;
-                    bArr = new byte[i5];
-                    System.arraycopy(mg0Var.a, 0, bArr, 0, i5);
-                }
-                if (bArr == null) {
-                    return new String(bArr, c);
-                }
-                return null;
-            }
-        }
-        mg0Var = null;
-        if (mg0Var != null) {
-        }
-        if (bArr == null) {
+                mxaVar.r();
+                d51.b0(eVar).R(savedStarGift.gift.getDocument(), cm.V2(on6.a0(null, null, 2131750320, pcb.q1(savedStarGift.gift), tL_starGiftCollection.title))).j();
+                break;
         }
     }
 }

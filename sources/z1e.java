@@ -1,141 +1,70 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class z1e extends bqd implements k2e, RandomAccess {
-    public final ArrayList b;
+public final class z1e extends q3e {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ double s;
+    public final /* synthetic */ tp9 t;
 
-    static {
-        new z1e(10).a = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z1e(tp9 tp9Var, double d, byte b) {
+        super(tp9Var, false);
+        this.r = b;
+        this.t = tp9Var;
+        this.s = d;
     }
 
-    public z1e(int i) {
-        this(new ArrayList(i));
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // bqd, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof k2e) {
-            collection = ((k2e) collection).c();
+    @Override // q3e
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        tp9 tp9Var = this.t;
+        switch (b) {
+            case 0:
+                ezd ezdVar = tp9Var.c;
+                lzd o = o();
+                ezdVar.getClass();
+                if (Double.isInfinite(d) || Double.isNaN(d)) {
+                    throw new IllegalArgumentException("Volume cannot be " + d);
+                }
+                JSONObject jSONObject = new JSONObject();
+                long l = ezdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
+                    jSONObject.put("mediaSessionId", ezdVar.p());
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("level", d);
+                    jSONObject.put("volume", jSONObject2);
+                } catch (JSONException unused) {
+                }
+                ezdVar.n(l, jSONObject.toString());
+                ezdVar.n.a(l, o);
+                return;
+            default:
+                ezd ezdVar2 = tp9Var.c;
+                lzd o2 = o();
+                if (ezdVar2.f == null) {
+                    throw new tyd();
+                }
+                JSONObject jSONObject3 = new JSONObject();
+                long l2 = ezdVar2.l();
+                try {
+                    jSONObject3.put("requestId", l2);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
+                    jSONObject3.put("playbackRate", d);
+                    mif.i(ezdVar2.f, "mediaStatus should not be null");
+                    jSONObject3.put("mediaSessionId", ezdVar2.f.b);
+                } catch (JSONException unused2) {
+                }
+                ezdVar2.n(l2, jSONObject3.toString());
+                ezdVar2.u.a(l2, o2);
+                return;
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override // k2e
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override // bqd, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // i0e
-    public final i0e f(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            ld8.h();
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new z1e(arrayList2);
-    }
-
-    @Override // k2e
-    public final k2e g() {
-        return this.a ? new zee(this) : this;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
-    
-        if (gge.a.b(r0, 0, r0.length) != false) goto L17;
-     */
-    @Override // java.util.AbstractList, java.util.List
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(int i) {
-        String str;
-        ArrayList arrayList = this.b;
-        Object obj = arrayList.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
-        }
-        if (obj instanceof atd) {
-            atd atdVar = (atd) obj;
-            str = atdVar.size() == 0 ? "" : new String(atdVar.b, atdVar.h(), atdVar.size(), azd.a);
-            int h = atdVar.h();
-            if (!gge.a.b(atdVar.b, h, atdVar.size() + h)) {
-                return str;
-            }
-        } else {
-            byte[] bArr = (byte[]) obj;
-            str = new String(bArr, azd.a);
-        }
-        arrayList.set(i, str);
-        return str;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
-        }
-        if (!(remove instanceof atd)) {
-            return new String((byte[]) remove, azd.a);
-        }
-        atd atdVar = (atd) remove;
-        return atdVar.size() == 0 ? "" : new String(atdVar.b, atdVar.h(), atdVar.size(), azd.a);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (!(obj2 instanceof atd)) {
-            return new String((byte[]) obj2, azd.a);
-        }
-        atd atdVar = (atd) obj2;
-        return atdVar.size() == 0 ? "" : new String(atdVar.b, atdVar.h(), atdVar.size(), azd.a);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
-    }
-
-    public z1e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // bqd, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
     }
 }

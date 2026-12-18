@@ -1,38 +1,108 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import java.nio.ByteBuffer;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class dj3 extends lp2 {
-    public int E;
-    public final /* synthetic */ Drawable F;
-    public final /* synthetic */ Drawable G;
-    public final /* synthetic */ dl3 H;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class dj3 {
+    public static final cv3 a = new cv3("CLOSED", (byte) 3);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dj3(dl3 dl3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.H = dl3Var;
-        this.F = drawable3;
-        this.G = drawable4;
+    public static void a(rd rdVar, rd rdVar2) {
+        boolean o0;
+        int[] iArr = {0};
+        do {
+            o0 = rdVar.o0(iArr[0]);
+            iArr[0] = iArr[0] + 1;
+            int u0 = rdVar.u0(iArr, 2);
+            if (u0 == 0) {
+                int i = ((iArr[0] + 7) & (-8)) / 8;
+                int l0 = (rdVar.l0(i) & 255) + ((rdVar.l0(i + 1) & 255) << 8);
+                int i2 = i + 4;
+                rdVar2.getClass();
+                byte[] array = ((ByteBuffer) rdVar.c).array();
+                int capacity = ((ByteBuffer) rdVar2.c).capacity();
+                int i3 = rdVar2.b + l0;
+                if (capacity < i3) {
+                    rdVar2.i0(i3 + 1024);
+                }
+                ((ByteBuffer) rdVar2.c).put(array, i2, l0);
+                rdVar2.b += l0;
+                iArr[0] = (i2 + l0) << 3;
+            } else if (u0 == 1) {
+                c(rdVar, iArr, rdVar2, rr4.e, mr4.e);
+            } else {
+                if (u0 != 2) {
+                    throw new p50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", dj3.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                }
+                jr[] jrVarArr = new jr[2];
+                ej3.d(rdVar, iArr, jrVarArr);
+                c(rdVar, iArr, rdVar2, jrVarArr[0], jrVarArr[1]);
+            }
+            if (rdVar.b <= iArr[0] / 8) {
+                o0 = true;
+            }
+        } while (!o0);
     }
 
-    @Override // lp2, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        dl3 dl3Var = this.H;
-        int i = dl3Var.b;
-        int f = dl3Var.f(i == 0 ? gyb.m8 : gyb.G8);
-        if (this.E != f) {
-            this.E = f;
-            int f2 = hp2.f(0.1f, dl3Var.f(i == 0 ? gyb.u8 : gyb.J8), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
+    public static final Object b(bga bgaVar, long j, l05 l05Var) {
+        while (true) {
+            bga bgaVar2 = bgaVar;
+            while (true) {
+                if (bgaVar2.d >= j && !bgaVar2.d()) {
+                    return bgaVar2;
+                }
+                Object objectVolatile = ey.a.getObjectVolatile(bgaVar2, jv2.a);
+                cv3 cv3Var = a;
+                if (objectVolatile == cv3Var) {
+                    return cv3Var;
+                }
+                bgaVar = (bga) ((jv2) objectVolatile);
+                if (bgaVar == null) {
+                    bga bgaVar3 = (bga) l05Var.invoke(Long.valueOf(bgaVar2.d + 1), bgaVar2);
+                    while (true) {
+                        Unsafe unsafe = ey.a;
+                        long j2 = jv2.a;
+                        if (unsafe.compareAndSwapObject(bgaVar2, j2, (Object) null, bgaVar3)) {
+                            if (bgaVar2.d()) {
+                                bgaVar2.e();
+                            }
+                            bgaVar2 = bgaVar3;
+                        } else if (unsafe.getObjectVolatile(bgaVar2, j2) != null) {
+                            break;
+                        }
+                    }
+                }
+            }
         }
-        super.draw(canvas);
+    }
+
+    public static void c(rd rdVar, int[] iArr, rd rdVar2, jr jrVar, jr jrVar2) {
+        while (true) {
+            int q = jrVar.q(rdVar, iArr);
+            if (q == 256) {
+                return;
+            }
+            if (q < 0 || q > 255) {
+                int e = ej3.e(rdVar, iArr, q);
+                int c = ej3.c(rdVar, iArr, jrVar2);
+                int i = rdVar2.b;
+                byte[] bArr = new byte[e];
+                int i2 = i - c;
+                int i3 = 0;
+                int i4 = i2;
+                while (i3 < e) {
+                    if (i <= i4) {
+                        i4 = i2;
+                    }
+                    bArr[i3] = rdVar2.l0(i4);
+                    i3++;
+                    i4++;
+                }
+                rdVar2.t0(bArr);
+            } else {
+                rdVar2.s0(q);
+            }
+        }
     }
 }

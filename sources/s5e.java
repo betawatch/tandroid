@@ -1,88 +1,18 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class s5e extends xhe {
-    private static final s5e zzb;
-    private vie zzd = jqe.e;
+public final class s5e implements j58 {
+    public static final s5e a = new s5e();
 
     static {
-        s5e s5eVar = new s5e();
-        zzb = s5eVar;
-        xhe.k(s5e.class, s5eVar);
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
     }
 
-    public static l5e n() {
-        return (l5e) zzb.f();
-    }
-
-    public static void o(s5e s5eVar, ArrayList arrayList) {
-        vie vieVar = s5eVar.zzd;
-        if (!((x7e) vieVar).a) {
-            vieVar = vieVar.zzd(vieVar.size() << 1);
-            s5eVar.zzd = vieVar;
-        }
-        Charset charset = cje.a;
-        int size = arrayList.size();
-        if (vieVar instanceof ArrayList) {
-            ((ArrayList) vieVar).ensureCapacity(vieVar.size() + size);
-        } else if (vieVar instanceof jqe) {
-            jqe jqeVar = (jqe) vieVar;
-            int i = jqeVar.c + size;
-            int length = jqeVar.b.length;
-            if (i > length) {
-                if (length != 0) {
-                    while (length < i) {
-                        length = Math.max(((length * 3) / 2) + 1, 10);
-                    }
-                    jqeVar.b = Arrays.copyOf(jqeVar.b, length);
-                } else {
-                    jqeVar.b = new Object[Math.max(i, 10)];
-                }
-            }
-        }
-        int size2 = vieVar.size();
-        int size3 = arrayList.size();
-        for (int i2 = 0; i2 < size3; i2++) {
-            Object obj = arrayList.get(i2);
-            if (obj == null) {
-                String n = jo4.n(vieVar.size() - size2, "Element at index ", " is null.");
-                int size4 = vieVar.size();
-                while (true) {
-                    size4--;
-                    if (size4 < size2) {
-                        bbd.f(n);
-                        return;
-                    }
-                    vieVar.remove(size4);
-                }
-            } else {
-                vieVar.add(obj);
-            }
-        }
-    }
-
-    @Override // xhe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new pqe(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", e5e.class});
-        }
-        if (i2 == 3) {
-            return new s5e();
-        }
-        if (i2 == 4) {
-            return new l5e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

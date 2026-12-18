@@ -1,68 +1,54 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class c3c {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class c3c extends FrameLayout {
+    public TextView a;
+    public CheckBoxSquare b;
+    public boolean c;
 
-    public c3c(String str) {
-        this.b = str;
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
     }
 
-    public static void a(b3c b3cVar) {
-        if (b3cVar != null) {
-            if (b3cVar.b < 0) {
-                c3c c3cVar = b3cVar.e;
-                int i = c3cVar.a;
-                c3cVar.a = i - 1;
-                b3cVar.d = i;
-            }
-            b3cVar.b = System.currentTimeMillis();
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(on6.a0 ? 0.0f : cm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (on6.a0 ? cm.M(20.0f) : 0), getMeasuredHeight() - 1, j6c.h0);
         }
     }
 
-    public static void b(c3c c3cVar) {
-        if (c3cVar != null) {
-            ArrayList arrayList = c3cVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - c3cVar.c;
-            StringBuilder sb = new StringBuilder(c3cVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((b3c) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            cg4.b(sb.toString());
-        }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.h);
     }
 
-    public static void c(c3c c3cVar, String str) {
-        if (c3cVar != null) {
-            c3cVar.d.add(new a3c(c3cVar, str));
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
     }
 
-    public static b3c d(c3c c3cVar, String str) {
-        if (c3cVar == null) {
-            return null;
-        }
-        b3c b3cVar = new b3c(c3cVar, str);
-        c3cVar.d.add(b3cVar);
-        return b3cVar;
+    public void setChecked(boolean z) {
+        this.b.a(z, true);
     }
 }

@@ -1,183 +1,330 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.util.SparseArray;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class rd9 extends e implements qv7 {
-    public gg9 a;
-    public nd9 b;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public s9d h;
-    public pd9 n;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class rd9 implements pe4 {
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public long h;
+    public tr4 i;
+    public re4 j;
+    public boolean k;
+    public final pbc a = new pbc(0);
+    public final jd8 c = new jd8(TLObject.FLAG_12);
+    public final SparseArray b = new SparseArray();
+    public final pd9 d = new pd9((byte) 0);
 
-    public rd9() {
-        super(null);
-        this.d = -1;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(ki6.M0(2131746029, null));
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new rw8(this, (byte) 7));
-        FrameLayout frameLayout = new FrameLayout(context);
-        gg9 gg9Var = new gg9(context, null);
-        this.a = gg9Var;
-        gg9Var.y1();
-        this.a.setSectionsDrawBackground(true);
-        ((ve3) this.a.getItemAnimator()).m = false;
-        this.a.setLayoutManager(new qb6());
-        gg9 gg9Var2 = this.a;
-        nd9 nd9Var = new nd9(this, context);
-        this.b = nd9Var;
-        gg9Var2.setAdapter(nd9Var);
-        this.a.setOnItemClickListener(new jc9(this, (byte) 2));
-        frameLayout.addView(this.a, l3f.c(-1.0f, -1));
-        this.fragmentView = frameLayout;
-        this.b.f();
-        i0();
-        return frameLayout;
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == uv7.a5) {
-                this.b.f();
-            } else if (i == uv7.k5) {
-                i0();
-                this.b.f();
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final gg9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return naf.a(new b20(this, (byte) 16), gyb.X5, gyb.A6, gyb.t6, gyb.c6, gyb.U6, gyb.v6, gyb.j7, gyb.Z5, gyb.a6, gyb.I6, gyb.J6, gyb.K6, gyb.L6);
-    }
-
-    public final void h0(View view) {
-        int i;
-        int i2;
-        if (view instanceof gc0) {
-            gc0 gc0Var = (gc0) view;
-            if (gc0Var.n && !getUserConfig().p()) {
-                showDialog(new ut8((e) this, 4, true));
-                return;
-            } else {
-                sy6.d0(this.currentAccount).d2(gc0Var.f.reaction);
-                this.a.getAdapter().m(0, this.a.getAdapter().b());
-                return;
-            }
-        }
-        if (view instanceof qd9) {
-            qd9 qd9Var = (qd9) view;
-            if (this.n == null) {
-                eaa[] eaaVarArr = new eaa[1];
-                om omVar = qd9Var.a;
-                if (omVar != null) {
-                    omVar.f();
-                    qd9Var.b();
-                    Rect rect = bm.Q;
-                    rect.set(omVar.getBounds());
-                    i2 = (-(qd9Var.getHeight() - rect.centerY())) - bm.M(16.0f);
-                    float M = bm.M(324.0f);
-                    i = rect.centerX() - ((bm.q.x - bm.M(12.0f)) - ((int) Math.min(M, r4.x * 0.95f)));
-                } else {
-                    i = 0;
-                    i2 = 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v1 */
+    /* JADX WARN: Type inference failed for: r2v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r2v4 */
+    /* JADX WARN: Type inference failed for: r2v7 */
+    /* JADX WARN: Type inference failed for: r3v1 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r3v5 */
+    @Override // pe4
+    public final int b(qe4 qe4Var, w31 w31Var) {
+        long j;
+        ?? r3;
+        ?? r2;
+        long j2;
+        x04 x04Var;
+        pd9 pd9Var = this.d;
+        pbc pbcVar = pd9Var.b;
+        this.j.getClass();
+        long j3 = ((tf3) qe4Var).c;
+        long j4 = -9223372036854775807L;
+        if (j3 != -1 && !pd9Var.d) {
+            jd8 jd8Var = pd9Var.c;
+            if (!pd9Var.f) {
+                tf3 tf3Var = (tf3) qe4Var;
+                long j5 = tf3Var.c;
+                int min = (int) Math.min(20000L, j5);
+                long j6 = j5 - min;
+                if (tf3Var.d != j6) {
+                    w31Var.a = j6;
+                    return 1;
                 }
-                od9 od9Var = new od9(this, this, getParentActivity(), Integer.valueOf(i), qd9Var, eaaVarArr);
-                String S = getMediaDataController().S();
-                if (S != null && S.startsWith("animated_")) {
-                    try {
-                        od9Var.setSelected(Long.valueOf(Long.parseLong(S.substring(9))));
-                    } catch (Exception unused) {
+                jd8Var.K(min);
+                tf3Var.f = 0;
+                tf3Var.l(jd8Var.a, 0, min, false);
+                int i = jd8Var.b;
+                int i2 = jd8Var.c - 4;
+                while (true) {
+                    if (i2 < i) {
+                        break;
+                    }
+                    if (pd9.b(i2, jd8Var.a) == 442) {
+                        jd8Var.N(i2 + 4);
+                        long c = pd9.c(jd8Var);
+                        if (c != -9223372036854775807L) {
+                            j4 = c;
+                            break;
+                        }
+                    }
+                    i2--;
+                }
+                pd9Var.h = j4;
+                pd9Var.f = true;
+                return 0;
+            }
+            if (pd9Var.h == -9223372036854775807L) {
+                pd9Var.a((tf3) qe4Var);
+                return 0;
+            }
+            if (pd9Var.e) {
+                long j7 = pd9Var.g;
+                if (j7 == -9223372036854775807L) {
+                    pd9Var.a((tf3) qe4Var);
+                    return 0;
+                }
+                pd9Var.i = pbcVar.c(pd9Var.h) - pbcVar.b(j7);
+                pd9Var.a((tf3) qe4Var);
+                return 0;
+            }
+            tf3 tf3Var2 = (tf3) qe4Var;
+            int min2 = (int) Math.min(20000L, tf3Var2.c);
+            if (tf3Var2.d != 0) {
+                w31Var.a = 0L;
+                return 1;
+            }
+            jd8Var.K(min2);
+            tf3Var2.f = 0;
+            tf3Var2.l(jd8Var.a, 0, min2, false);
+            int i3 = jd8Var.b;
+            int i4 = jd8Var.c;
+            while (true) {
+                if (i3 >= i4 - 3) {
+                    break;
+                }
+                if (pd9.b(i3, jd8Var.a) == 442) {
+                    jd8Var.N(i3 + 4);
+                    long c2 = pd9.c(jd8Var);
+                    if (c2 != -9223372036854775807L) {
+                        j4 = c2;
+                        break;
                     }
                 }
-                ArrayList arrayList = getMediaDataController().h;
-                ArrayList arrayList2 = new ArrayList(20);
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    ae9 ae9Var = new ae9();
-                    ae9Var.f = ((TLRPC.TL_availableReaction) arrayList.get(i3)).reaction;
-                    arrayList2.add(ae9Var);
-                }
-                od9Var.setRecentReactions(arrayList2);
-                od9Var.setSaveState(3);
-                od9Var.y(omVar, qd9Var);
-                pd9 pd9Var = new pd9(this, od9Var);
-                this.n = pd9Var;
-                eaaVarArr[0] = pd9Var;
-                pd9Var.showAsDropDown(qd9Var, 0, i2, 53);
-                eaaVarArr[0].a();
+                i3++;
+            }
+            pd9Var.g = j4;
+            pd9Var.e = true;
+            return 0;
+        }
+        if (this.k) {
+            j = 0;
+            r3 = 1;
+            r2 = 0;
+        } else {
+            this.k = true;
+            long j8 = pd9Var.i;
+            if (j8 != -9223372036854775807L) {
+                r2 = 0;
+                r3 = 1;
+                j = 0;
+                tr4 tr4Var = new tr4(new e4g((byte) 14), new lu4(pbcVar), j8, 1 + j8, 0L, j3, 188L, 1000);
+                this.i = tr4Var;
+                this.j.S1(tr4Var.a);
+            } else {
+                r3 = 1;
+                r2 = 0;
+                j = 0;
+                this.j.S1(new ke0(j8));
             }
         }
-    }
-
-    public final void i0() {
-        this.f = 2;
-        this.c = true;
-        if (!ilc.h(this.currentAccount).p()) {
-            this.e = -1;
-            this.d = this.f;
+        tr4 tr4Var2 = this.i;
+        if (tr4Var2 != null && tr4Var2.c != null) {
+            return tr4Var2.a((tf3) qe4Var, w31Var);
+        }
+        tf3 tf3Var3 = (tf3) qe4Var;
+        tf3Var3.f = r2;
+        long m = j3 != -1 ? j3 - tf3Var3.m() : -1L;
+        if (m != -1 && m < 4) {
+            g();
+            return -1;
+        }
+        jd8 jd8Var2 = this.c;
+        if (!tf3Var3.l(jd8Var2.a, r2, 4, r3)) {
+            g();
+            return -1;
+        }
+        jd8Var2.N(r2);
+        int m2 = jd8Var2.m();
+        if (m2 == 441) {
+            g();
+            return -1;
+        }
+        if (m2 == 442) {
+            tf3Var3.l(jd8Var2.a, r2, 10, r2);
+            jd8Var2.N(9);
+            tf3Var3.h((jd8Var2.A() & 7) + 14, r2);
+            return r2;
+        }
+        if (m2 == 443) {
+            tf3Var3.l(jd8Var2.a, r2, 2, r2);
+            jd8Var2.N(r2);
+            tf3Var3.h(jd8Var2.H() + 6, r2);
+            return r2;
+        }
+        if (((m2 & (-256)) >> 8) != r3) {
+            tf3Var3.h(r3, r2);
+            return r2;
+        }
+        int i5 = m2 & v18.d4;
+        SparseArray sparseArray = this.b;
+        qd9 qd9Var = (qd9) sparseArray.get(i5);
+        if (!this.e) {
+            if (qd9Var == null) {
+                if (i5 == 189) {
+                    x04Var = new g4("video/mp2p");
+                    this.f = r3;
+                    this.h = tf3Var3.d;
+                } else if ((m2 & v18.A3) == 192) {
+                    x04Var = new mu7(null, r2, "video/mp2p");
+                    this.f = r3;
+                    this.h = tf3Var3.d;
+                } else if ((m2 & 240) == 224) {
+                    x04Var = new dp5(null, "video/mp2p");
+                    this.g = r3;
+                    this.h = tf3Var3.d;
+                } else {
+                    x04Var = null;
+                }
+                if (x04Var != null) {
+                    x04Var.h(this.j, new mpc(i5, 256));
+                    qd9Var = new qd9(x04Var, this.a);
+                    sparseArray.put(i5, qd9Var);
+                }
+            }
+            if (tf3Var3.d > ((this.f && this.g) ? this.h + 8192 : 1048576L)) {
+                this.e = r3;
+                this.j.E0();
+            }
+        }
+        tf3Var3.l(jd8Var2.a, r2, 2, r2);
+        jd8Var2.N(r2);
+        int H = jd8Var2.H() + 6;
+        if (qd9Var == null) {
+            tf3Var3.h(H, r2);
+            return r2;
+        }
+        jd8Var2.K(H);
+        tf3Var3.f(jd8Var2.a, r2, H, r2);
+        jd8Var2.N(6);
+        x04 x04Var2 = qd9Var.a;
+        eg1 eg1Var = qd9Var.c;
+        jd8Var2.k(r2, 3, eg1Var.b);
+        eg1Var.l(r2);
+        eg1Var.n(8);
+        qd9Var.d = eg1Var.e();
+        qd9Var.e = eg1Var.e();
+        eg1Var.n(6);
+        jd8Var2.k(r2, eg1Var.f(8), eg1Var.b);
+        eg1Var.l(r2);
+        pbc pbcVar2 = qd9Var.b;
+        if (qd9Var.d) {
+            eg1Var.n(4);
+            eg1Var.n(r3);
+            eg1Var.n(r3);
+            long f = (eg1Var.f(3) << 30) | (eg1Var.f(15) << 15) | eg1Var.f(15);
+            eg1Var.n(r3);
+            if (!qd9Var.f && qd9Var.e) {
+                eg1Var.n(4);
+                eg1Var.n(r3);
+                eg1Var.n(r3);
+                eg1Var.n(r3);
+                pbcVar2.b((eg1Var.f(3) << 30) | (eg1Var.f(15) << 15) | eg1Var.f(15));
+                qd9Var.f = r3;
+            }
+            j2 = pbcVar2.b(f);
         } else {
-            this.d = -1;
-            int i = this.f;
-            this.f = i + 1;
-            this.e = i;
+            j2 = j;
+        }
+        x04Var2.g(4, j2);
+        x04Var2.b(jd8Var2);
+        x04Var2.e();
+        jd8Var2.M(jd8Var2.a.length);
+        return r2;
+    }
+
+    @Override // pe4
+    public final boolean c(qe4 qe4Var) {
+        byte[] bArr = new byte[14];
+        tf3 tf3Var = (tf3) qe4Var;
+        tf3Var.l(bArr, 0, 14, false);
+        if (442 == (((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255)) && (bArr[4] & 196) == 68 && (bArr[6] & 4) == 4 && (bArr[8] & 4) == 4 && (bArr[9] & 1) == 1 && (bArr[12] & 3) == 3) {
+            tf3Var.a(bArr[13] & 7, false);
+            tf3Var.l(bArr, 0, 3, false);
+            if (1 == (((bArr[0] & 255) << 16) | ((bArr[1] & 255) << 8) | (bArr[2] & 255))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // pe4
+    public final void d(long j, long j2) {
+        pbc pbcVar = this.a;
+        boolean z = pbcVar.e() == -9223372036854775807L;
+        if (!z) {
+            long d = pbcVar.d();
+            z = (d == -9223372036854775807L || d == 0 || d == j2) ? false : true;
+        }
+        if (z) {
+            pbcVar.g(j2);
+        }
+        tr4 tr4Var = this.i;
+        if (tr4Var != null) {
+            tr4Var.d(j2);
+        }
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            qd9 qd9Var = (qd9) sparseArray.valueAt(i);
+            qd9Var.f = false;
+            qd9Var.a.d();
+            i++;
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    @Override // pe4
+    public final List e() {
+        xu4 xu4Var = uz5.b;
+        return hp9.e;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        s9d s9dVar = this.h;
-        if (s9dVar != null) {
-            s9dVar.a();
-            this.h = null;
-        }
-        uv7 notificationCenter = getNotificationCenter();
-        notificationCenter.getClass();
-        s9d s9dVar2 = new s9d(notificationCenter, this);
-        s9dVar2.b(uv7.a5);
-        s9dVar2.b(uv7.k5);
-        this.h = s9dVar2;
-        return super.onFragmentCreate();
+    @Override // pe4
+    public final void f(re4 re4Var) {
+        this.j = re4Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        s9d s9dVar = this.h;
-        if (s9dVar != null) {
-            s9dVar.a();
-            this.h = null;
+    public final void g() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            ((qd9) sparseArray.valueAt(i)).a.f();
+            i++;
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // pe4
+    public final pe4 a() {
+        return this;
+    }
+
+    @Override // pe4
+    public final void release() {
     }
 }

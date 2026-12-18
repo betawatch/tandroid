@@ -1,199 +1,98 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jn0 implements cnc {
-    public final /* synthetic */ byte a;
+public class jn0 {
+    public final t95 a;
+    public final t95 b;
+    public final t95 c;
+    public int d;
+    public int e;
+    public oo9 f;
+    public oo9 g;
+    public s3d h;
+    public ViewGroup i;
+    public b95 j;
+    public boolean k;
 
-    public /* synthetic */ jn0(ij1 ij1Var) {
-        this.a = (byte) 3;
+    public jn0(t95 t95Var, t95 t95Var2, t95 t95Var3) {
+        this.a = t95Var;
+        this.b = t95Var2;
+        this.c = t95Var3;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        db7 messageObject;
-        db7 messageObject2;
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                if (view instanceof fb) {
-                    ((fb) view).setChecked(false);
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                break;
-            case 3:
-                ij1.g1((View) obj);
-                break;
-            case 4:
-                View view2 = (View) obj;
-                if ((view2 instanceof yd2) && (messageObject = ((yd2) view2).getMessageObject()) != null) {
-                    messageObject.M1 = true;
-                    messageObject.H = true;
-                    break;
-                }
-                break;
-            case 5:
-                View view3 = (View) obj;
-                if ((view3 instanceof yd2) && (messageObject2 = ((yd2) view3).getMessageObject()) != null) {
-                    messageObject2.M1 = true;
-                    break;
-                }
-                break;
-            case 6:
-                View view4 = (View) obj;
-                if (view4 instanceof ba9) {
-                    ((ba9) view4).c.invalidate();
-                    break;
-                }
-                break;
-            case 7:
-                View view5 = (View) obj;
-                view5.setAlpha(1.0f);
-                view5.setTranslationX(0.0f);
-                view5.setTranslationY(0.0f);
-                break;
-            case 8:
-                ((View) obj).setTranslationY(0.0f);
-                break;
-            case 9:
-                ((kj3) ((View) obj)).invalidate();
-                break;
-            case 10:
-                break;
-            case 11:
-                View view6 = (View) obj;
-                if (view6 instanceof py0) {
-                    ((py0) view6).getTextView().invalidate();
-                    break;
-                } else {
-                    view6.invalidate();
-                    break;
-                }
-            case 12:
-                ((View) obj).invalidate();
-                break;
-            case 13:
-                ((vb5) obj).a();
-                break;
-            case 14:
-                ((vb5) obj).b();
-                break;
-            case 15:
-                ((Boolean) obj).getClass();
-                break;
-            case 16:
-                break;
-            case 17:
-                View view7 = (View) obj;
-                if (view7 instanceof n77) {
-                    n77 n77Var = (n77) view7;
-                    n77Var.b.invalidate();
-                    n77Var.c.invalidate();
-                    break;
-                } else if (view7 instanceof ba9) {
-                    ((ba9) view7).c.invalidate();
-                    break;
-                } else {
-                    view7.invalidate();
-                    break;
-                }
-            case 18:
-                Long l = (Long) obj;
-                if (l != null && l.longValue() != Long.MAX_VALUE) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        S.presentFragment(ProfileActivity.b3(l.longValue()));
-                        break;
-                    }
-                } else {
-                    bm.f3(new nn6((byte) 7));
-                    break;
-                }
-                break;
-            case 19:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                break;
-            case 20:
-                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
-                break;
-            case 21:
-                RectF rectF = ProfileActivity.s7;
-                break;
-            case 22:
-                View view8 = (View) obj;
-                if (view8 instanceof ba9) {
-                    ((ba9) view8).d.a(false, true);
-                    break;
-                }
-                break;
-            case 23:
-                HashSet hashSet = (HashSet) obj;
-                String str = ki6.D0().B.f;
-                hashSet.addAll(bn9.d0());
-                SharedPreferences.Editor edit = oj7.e1().edit();
-                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
-                    edit.remove("translate_button_restricted_languages");
-                } else {
-                    edit.putStringSet("translate_button_restricted_languages", hashSet);
-                }
-                edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                bn9.s = false;
-                for (int i = 0; i < 4; i++) {
-                    try {
-                        oj7.s1(i).l4.g();
-                    } catch (Exception unused) {
-                    }
-                }
-                break;
-            case 24:
-                uv7.e().k(((Boolean) obj).booleanValue() ? 101 : uv7.m1, 4);
-                break;
-            case 25:
-                View view9 = (View) obj;
-                view9.setScaleX(1.0f);
-                view9.setScaleY(1.0f);
-                break;
-            case 26:
-                break;
-            case 27:
-                View view10 = (View) obj;
-                if (view10 instanceof xcb) {
-                    ((xcb) view10).a(true);
-                    break;
-                }
-                break;
-            default:
-                View view11 = (View) obj;
-                if (view11 instanceof xcb) {
-                    ((xcb) view11).c(true);
-                    break;
-                }
-                break;
+    public final hn0 a(View view) {
+        return c(view, null, false);
+    }
+
+    public final hn0 b(View view, zm0 zm0Var) {
+        return c(view, zm0Var, false);
+    }
+
+    public hn0 c(View view, zm0 zm0Var, boolean z) {
+        hn0 hn0Var;
+        t95 t95Var = this.c;
+        t95 t95Var2 = this.a;
+        t95 t95Var3 = this.b;
+        if (t95Var2 == t95Var3 && t95Var3 == t95Var) {
+            hn0Var = t95Var2 instanceof in0 ? ((in0) t95Var2).b() : new hn0(t95Var2, t95Var2, t95Var2);
+        } else {
+            hn0 hn0Var2 = new hn0(t95Var2, t95Var3, t95Var);
+            if (t95Var2 instanceof in0) {
+                ((in0) t95Var2).c(hn0Var2);
+            }
+            if (t95Var3 != t95Var2 && (t95Var3 instanceof in0)) {
+                ((in0) t95Var3).c(hn0Var2);
+            }
+            if (t95Var != t95Var2 && t95Var != t95Var3 && (t95Var instanceof in0)) {
+                ((in0) t95Var).c(hn0Var2);
+            }
+            hn0Var = hn0Var2;
+        }
+        if (this.k && !hn0Var.d0) {
+            hn0Var.d0 = true;
+            hn0Var.g0 = true;
+        }
+        hn0Var.q(zm0Var);
+        int i = this.d;
+        int i2 = this.e;
+        hn0Var.P = i;
+        hn0Var.Q = i2;
+        oo9 oo9Var = this.g;
+        if (oo9Var != null && view != null) {
+            oo9Var.add(view);
+        }
+        b95 b95Var = this.j;
+        if (b95Var != null && view != null) {
+            b95Var.c.add(new a95(view, hn0Var));
+        }
+        if (this.h != null && this.i != null && view != null) {
+            this.h.d(view, this.i, new n(hn0Var, new WeakReference(view), (byte) 17), z);
+        }
+        oo9 oo9Var2 = this.f;
+        if (oo9Var2 != null) {
+            oo9Var2.add(hn0Var);
+        }
+        return hn0Var;
+    }
+
+    public final void d() {
+        oo9 oo9Var = this.g;
+        if (oo9Var != null) {
+            Iterator it = oo9Var.iterator();
+            while (it.hasNext()) {
+                ((View) it.next()).invalidate();
+            }
         }
     }
 
-    public /* synthetic */ jn0(byte b) {
-        this.a = b;
+    public final void e(s3d s3dVar, ViewGroup viewGroup) {
+        this.h = s3dVar;
+        this.i = viewGroup;
     }
 }

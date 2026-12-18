@@ -1,33 +1,36 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class l5f {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((icc) obj).a.g.t;
-            if (wm7.m(str2)) {
-                return "video/mp4";
-            }
-            if (wm7.i(str2)) {
-                z = true;
-            } else if (wm7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
+    public static float[] a;
+
+    public static int a(int i, boolean z) {
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f = fArr3[1];
+        if (f > 0.1f && f <= 0.95f) {
+            if (f <= 0.5f) {
+                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
+            } else if (f > 0.8f) {
+                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
             }
         }
-        return z ? "audio/mp4" : str != null ? str : "application/mp4";
+        return Color.HSVToColor(a);
+    }
+
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

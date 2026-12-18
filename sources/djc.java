@@ -1,145 +1,104 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class djc {
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final zic f = new zic(this, 0);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class djc extends FrameLayout {
+    public final xf0 a;
+    public final Paint b;
+    public final RectF c;
+    public final hn d;
+    public cjc e;
+    public String f;
+    public rm h;
+    public int n;
+    public boolean r;
+    public final /* synthetic */ fjc s;
 
-    public djc(int i) {
-        this.a = i;
-        if (this.c || this.d) {
-            return;
-        }
-        this.d = true;
-        cm7.a0(i).a.b(new zic(this, (byte) 2));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public djc(fjc fjcVar, Context context) {
+        super(context);
+        this.s = fjcVar;
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new hn(this, 0L, 260L, i83.h);
+        setWillNotDraw(false);
+        nkf.a(this);
+        xf0 xf0Var = new xf0(context);
+        this.a = xf0Var;
+        addView(xf0Var, zdf.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    public final void a() {
-        this.b.clear();
-        d();
-        uv7.f(this.a).k(uv7.g3, new Object[0]);
-        e();
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(boolean z) {
+        boolean z2;
+        cjc cjcVar = this.e;
+        if (cjcVar != null) {
+            long j = cjcVar.a;
+            fjc fjcVar = this.s;
+            if (j == 0 ? cjcVar.b.equals(fjcVar.c0) : j == fjcVar.b0) {
+                z2 = true;
+                this.r = z2;
+                if (!z) {
+                    this.d.e(true, z2 ? 1.0f : 0.0f);
+                }
+                invalidate();
+            }
+        }
+        z2 = false;
+        this.r = z2;
+        if (!z) {
+        }
+        invalidate();
     }
 
-    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            cjc cjcVar = (cjc) arrayList.get(i);
-            if (cjcVar != null && !cjcVar.a && cjcVar.b == tL_updateNewAuthorization.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        fjc fjcVar = this.s;
+        TextPaint textPaint = fjcVar.o0;
+        f6c f6cVar = fjcVar.e;
+        float e = this.d.e(false, this.r ? 1.0f : 0.0f);
+        int u0 = j6c.u0(j6c.lk, f6cVar);
+        RectF rectF = this.c;
+        rectF.set(cm.M(3.0f), (getHeight() - cm.M(28.0f)) / 2.0f, getWidth() - cm.M(3.0f), (cm.M(28.0f) + getHeight()) / 2.0f);
+        int f = lq2.f(e, j6c.u0(j6c.I5, f6cVar), u0);
+        Paint paint = this.b;
+        paint.setColor(f);
+        canvas.drawRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), paint);
+        int f2 = lq2.f(e, j6c.u0(j6c.A6, f6cVar), j6c.u0(j6c.ok, f6cVar));
+        rm rmVar = this.h;
+        if (rmVar != null && this.n != f2) {
+            this.n = f2;
+            rmVar.setColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
         }
-        if (tL_updateNewAuthorization.unconfirmed) {
-            arrayList.add(new cjc(this, tL_updateNewAuthorization));
-        }
-        uv7.f(this.a).k(uv7.g3, new Object[0]);
-        e();
-        d();
-    }
-
-    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                arrayList.add(new cjc(this, tL_updateNewBotConnection));
-                uv7.f(this.a).k(uv7.g3, new Object[0]);
-                e();
-                d();
-                return;
-            }
-            cjc cjcVar = (cjc) arrayList.get(i);
-            if (cjcVar != null && cjcVar.a && cjcVar.c == tL_updateNewBotConnection.bot_id) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
+        if (this.f != null) {
+            textPaint.setColor(f2);
+            canvas.drawText(this.f, cm.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
         }
     }
 
-    public final void d() {
-        if (this.g) {
-            return;
-        }
-        byte b = 1;
-        if (this.d) {
-            this.e = true;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        if (this.f == null) {
+            M = cm.M(44.0f);
         } else {
-            this.g = true;
-            cm7.a0(this.a).a.b(new zic(this, b));
+            M = cm.M(15.0f) + cm.M(15.0f) + ((int) Math.ceil(this.s.o0.measureText(this.f)));
         }
-    }
-
-    public final void e() {
-        zic zicVar = this.f;
-        bm.r(zicVar);
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            j = Math.min(j, ((cjc) obj).a());
-        }
-        if (j == Long.MAX_VALUE) {
-            return;
-        }
-        bm.g3(zicVar, Math.max(0L, j * 1000));
-    }
-
-    public final void f(boolean z, ArrayList arrayList, cnc cncVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        cnc[] cncVarArr = new cnc[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            cncVarArr[i] = new t42(zArr, i, z, (cjc) arrayList2.get(i));
-        }
-        Utilities.B(new lh7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) cncVar, (byte) 24), cncVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((cjc) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
-                }
-                if (hashSet.contains(Long.valueOf(((cjc) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            if (hashSet.isEmpty()) {
-                return;
-            }
-            d();
-            uv7.f(this.a).k(uv7.g3, new Object[0]);
-            e();
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), i2);
     }
 }

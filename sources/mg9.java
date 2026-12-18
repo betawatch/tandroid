@@ -1,41 +1,57 @@
 // default package
 
-import android.database.Observable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mg9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+public class mg9 {
+    public static final mg9 d;
+    public final /* synthetic */ byte a;
+    public int b;
+    public int c;
+
+    static {
+        int i = 0;
+        d = new mg9(i, i, (byte) 0);
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).a();
+    public /* synthetic */ mg9(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final int a() {
+        int i = this.c;
+        if (i == 2) {
+            return 10;
         }
-    }
-
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        if (i == 5) {
+            return 11;
         }
-    }
-
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        if (i == 29) {
+            return 12;
         }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        if (i != 42) {
+            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
         }
+        return 16;
     }
 
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((ng9) ((Observable) this).mObservers.get(size)).f(i, i2);
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(mg9.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return cyb.h(sb, this.c, "]");
+            default:
+                return super.toString();
         }
     }
 }

@@ -1,29 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class sb0 {
-    public final Integer a;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final mc0 d;
+    public final int e;
 
-    public sb0(Integer num) {
-        this.a = num;
+    public sb0(String str, String str2, String str3, mc0 mc0Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = mc0Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof sb0) {
-            return this.a.equals(((sb0) obj).a);
+        if (!(obj instanceof sb0)) {
+            return false;
         }
-        return false;
+        sb0 sb0Var = (sb0) obj;
+        String str = sb0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        String str3 = sb0Var.b;
+        String str4 = this.b;
+        if (str4 == null) {
+            if (str3 != null) {
+                return false;
+            }
+        } else if (!str4.equals(str3)) {
+            return false;
+        }
+        String str5 = sb0Var.c;
+        String str6 = this.c;
+        if (str6 == null) {
+            if (str5 != null) {
+                return false;
+            }
+        } else if (!str6.equals(str5)) {
+            return false;
+        }
+        mc0 mc0Var = sb0Var.d;
+        mc0 mc0Var2 = this.d;
+        if (mc0Var2 == null) {
+            if (mc0Var != null) {
+                return false;
+            }
+        } else if (!mc0Var2.equals(mc0Var)) {
+            return false;
+        }
+        int i = sb0Var.e;
+        int i2 = this.e;
+        return i2 == 0 ? i == 0 : wz8.c(i2, i);
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        String str = this.a;
+        int hashCode = ((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003;
+        String str2 = this.b;
+        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        mc0 mc0Var = this.d;
+        int hashCode4 = (hashCode3 ^ (mc0Var == null ? 0 : mc0Var.hashCode())) * 1000003;
+        int i = this.e;
+        return hashCode4 ^ (i != 0 ? wz8.F(i) : 0);
     }
 
     public final String toString() {
-        return "ProductData{productId=" + this.a + "}";
+        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
+        sb.append(this.a);
+        sb.append(", fid=");
+        sb.append(this.b);
+        sb.append(", refreshToken=");
+        sb.append(this.c);
+        sb.append(", authToken=");
+        sb.append(this.d);
+        sb.append(", responseCode=");
+        int i = this.e;
+        sb.append(i != 1 ? i != 2 ? "null" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

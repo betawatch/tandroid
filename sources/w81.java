@@ -1,50 +1,42 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class w81 extends ul8 {
-    public gg9 a;
-    public final /* synthetic */ j91 b;
+public final class w81 {
+    public long a;
+    public int b;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    public w81(j91 j91Var) {
-        this.b = j91Var;
+    public w81(long j) {
+        this.a = j;
     }
 
-    @Override // ul8, am8
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        wsa wsaVar;
-        gg9 listView = this.b.getListView();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= listView.getChildCount()) {
-                wsaVar = null;
-                break;
-            }
-            View childAt = listView.getChildAt(i2);
-            if (RecyclerView.T(childAt) == i && (childAt instanceof wsa)) {
-                wsaVar = (wsa) childAt;
-                break;
-            }
-            i2++;
+    public final void a(f91 f91Var, int i) {
+        SparseArray sparseArray = this.d;
+        x81 x81Var = (x81) sparseArray.get(i, null);
+        if (x81Var == null) {
+            x81Var = new x81();
+            sparseArray.put(i, x81Var);
         }
-        if (wsaVar == null) {
-            return null;
+        long j = f91Var.c;
+        x81Var.a += j;
+        this.c += j;
+        this.b++;
+        x81Var.b.add(f91Var);
+    }
+
+    public final void b(f91 f91Var) {
+        x81 x81Var = (x81) this.d.get(f91Var.d, null);
+        if (x81Var == null || !x81Var.b.remove(f91Var)) {
+            return;
         }
-        int[] iArr = new int[2];
-        wsaVar.getLocationInWindow(iArr);
-        bm8 bm8Var = new bm8();
-        bm8Var.b = iArr[0];
-        bm8Var.c = iArr[1];
-        bm8Var.d = this.a;
-        ImageReceiver imageReceiver = wsaVar.c;
-        bm8Var.a = imageReceiver;
-        bm8Var.e = imageReceiver.p();
-        bm8Var.k = wsaVar.getScaleX();
-        return bm8Var;
+        long j = x81Var.a;
+        long j2 = f91Var.c;
+        x81Var.a = j - j2;
+        this.c -= j2;
+        this.b--;
     }
 }

@@ -1,76 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class twf {
-    public final Context a;
-    public int b;
-    public byte c = 0;
-
-    public twf(Context context) {
-        this.a = context;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
-    
-        if (r0.isEmpty() == false) goto L23;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized int a() {
-        byte b = this.c;
-        if (b != 0) {
-            return b;
-        }
-        Context context = this.a;
-        PackageManager packageManager = context.getPackageManager();
-        if (led.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-            Log.e("Metadata", "Google Play services missing or without correct permission.");
-            return 0;
-        }
-        if (!i7f.a()) {
-            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-            intent.setPackage("com.google.android.gms");
-            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-            if (queryIntentServices != null) {
+public abstract class twf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-        }
-        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-        intent2.setPackage("com.google.android.gms");
-        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
-            r2 = 2;
-            this.c = r2;
-            return r2;
-        }
-        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
-        r2 = true == i7f.a() ? (byte) 2 : (byte) 1;
-        this.c = r2;
-        return r2;
-    }
-
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = led.a(this.a).b(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String m = ny6.m(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(m), (Throwable) e);
+                    j = y40.j("<", m, " threw ", e.getClass().getName(), ">");
+                }
             }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
+            objArr[i2] = j;
+            i2++;
         }
-        return this.b;
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 }

@@ -1,61 +1,63 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class q96 {
-    private static final /* synthetic */ q96[] $VALUES;
-    public static final o96 Companion;
-    public static final q96 ON_ANY;
-    public static final q96 ON_CREATE;
-    public static final q96 ON_DESTROY;
-    public static final q96 ON_PAUSE;
-    public static final q96 ON_RESUME;
-    public static final q96 ON_START;
-    public static final q96 ON_STOP;
+import android.view.View;
 
-    static {
-        q96 q96Var = new q96("ON_CREATE", 0);
-        ON_CREATE = q96Var;
-        q96 q96Var2 = new q96("ON_START", 1);
-        ON_START = q96Var2;
-        q96 q96Var3 = new q96("ON_RESUME", 2);
-        ON_RESUME = q96Var3;
-        q96 q96Var4 = new q96("ON_PAUSE", 3);
-        ON_PAUSE = q96Var4;
-        q96 q96Var5 = new q96("ON_STOP", 4);
-        ON_STOP = q96Var5;
-        q96 q96Var6 = new q96("ON_DESTROY", 5);
-        ON_DESTROY = q96Var6;
-        q96 q96Var7 = new q96("ON_ANY", 6);
-        ON_ANY = q96Var7;
-        $VALUES = new q96[]{q96Var, q96Var2, q96Var3, q96Var4, q96Var5, q96Var6, q96Var7};
-        Companion = new o96();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q96 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ra6 b;
+
+    public /* synthetic */ q96(ra6 ra6Var, byte b) {
+        this.a = b;
+        this.b = ra6Var;
     }
 
-    public static q96 valueOf(String str) {
-        return (q96) Enum.valueOf(q96.class, str);
-    }
-
-    public static q96[] values() {
-        return (q96[]) $VALUES.clone();
-    }
-
-    public final r96 a() {
-        switch (p96.a[ordinal()]) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        ra6 ra6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ra6Var.x0) {
+                    ra6Var.y0(0);
+                    break;
+                } else {
+                    ra6Var.n0(null, true);
+                    break;
+                }
             case 1:
+                int i = ra6Var.K0;
+                ra6Var.y0(1);
+                ra6Var.postDelayed(new u96(ra6Var, b3), 350L);
+                ea6 ea6Var = new ea6(ra6Var, ra6Var.getContext(), ra6Var.u1);
+                ra6Var.E1 = ea6Var;
+                ea6Var.x1 = new x96(ra6Var);
+                ea6Var.E0(new f42(ra6Var, (byte) 4));
+                ea6Var.setOnDismissListener(new z96(ra6Var, ea6Var, i, b2));
+                ea6Var.show();
+                ra6Var.k0(true);
+                break;
             case 2:
-                return r96.c;
+                ra6Var.a0();
+                o8 o8Var = ra6Var.v1;
+                if (o8Var != null && o8Var.isShowing()) {
+                    ra6Var.v1.d(true);
+                    break;
+                }
+                break;
             case 3:
-            case 4:
-                return r96.d;
-            case 5:
-                return r96.e;
-            case 6:
-                return r96.a;
+                ra6Var.h0();
+                break;
             default:
-                throw new IllegalArgumentException(this + " has no target state");
+                ra6Var.y0(2);
+                if (!(ra6Var.w0 instanceof b4c)) {
+                    ra6Var.Z(true);
+                    break;
+                }
+                break;
         }
     }
 }

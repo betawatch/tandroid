@@ -1,282 +1,37 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.text.Layout;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qq3 {
-    public static final f73 J = new f73(0.42d, 0.0d, 0.22d, 1.0d);
-    public final int[] A;
-    public final float B;
-    public boolean C;
-    public boolean D;
-    public float E;
-    public float F;
-    public int[] G;
-    public Runnable H;
-    public boolean I;
-    public final az1 b;
-    public boolean d;
-    public long e;
-    public float f;
-    public float g;
-    public Bitmap h;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public final Paint p;
-    public final Paint q;
-    public final LinearGradient r;
-    public final LinearGradient s;
-    public final LinearGradient t;
-    public final Matrix u;
-    public int v;
-    public int w;
-    public int x;
-    public float y;
-    public float z;
-    public long a = 900;
-    public final k5b c = new k5b(2600);
-    public float[] i = new float[0];
-    public float[] j = new float[0];
-    public final Paint o = new Paint(2);
+public final /* synthetic */ class qq3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ar3 b;
 
-    public qq3(az1 az1Var) {
-        Paint paint = new Paint();
-        this.p = paint;
-        Paint paint2 = new Paint();
-        this.q = paint2;
-        this.u = new Matrix();
-        this.A = new int[2];
-        this.F = 0.06f;
-        this.b = az1Var;
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.r = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 0, -16777216, tileMode);
-        this.s = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -16777216, 0, tileMode);
-        this.t = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 16777215, -1, tileMode);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
-        this.B = bm.M(22.0f);
+    public /* synthetic */ qq3(ar3 ar3Var, byte b) {
+        this.a = b;
+        this.b = ar3Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x004b, code lost:
-    
-        if (r1 != null) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(long j) {
-        this.a = j;
-        az1 az1Var = this.b;
-        Layout layout = az1Var.getLayout();
-        this.l = 0;
-        if (layout != null && layout.getWidth() > 0 && layout.getHeight() > 0) {
-            Bitmap bitmap = null;
-            try {
-                bitmap = Bitmap.createBitmap(layout.getWidth() + bm.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(bitmap);
-                az1Var.getPaint().setColor(az1Var.getCurrentTextColor());
-                layout.draw(canvas);
-                this.l = f(1100, bitmap, false);
-            } catch (Throwable unused) {
-            }
-            bitmap.recycle();
-        }
-        this.n = 0;
-        this.m = 0;
-        this.e = SystemClock.uptimeMillis();
-        this.I = false;
-        this.d = true;
-        az1Var.invalidate();
-    }
-
-    public final boolean b(float f, float f2, int i, boolean z) {
-        c();
-        az1 az1Var = this.b;
-        Layout layout = az1Var.getLayout();
-        if (layout == null || layout.getWidth() <= 0 || layout.getHeight() <= 0) {
-            return false;
-        }
-        try {
-            this.h = Bitmap.createBitmap(layout.getWidth() + bm.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(this.h);
-            az1Var.getPaint().setColor(az1Var.getCurrentTextColor());
-            layout.draw(canvas);
-            this.w = az1Var.getScrollY();
-            this.x = Math.max(1, (az1Var.getHeight() - az1Var.getTotalPaddingTop()) - az1Var.getTotalPaddingBottom());
-            this.k = f(1200, this.h, true);
-            az1Var.getLocationInWindow(this.A);
-            this.y = (ft8.B(az1Var) ? az1Var.getOffsetY() : 0.0f) + ((az1Var.getTotalPaddingTop() + r1[1]) - this.w);
-            this.f = f;
-            this.g = f2;
-            int i2 = this.v;
-            Paint paint = this.q;
-            if (i2 != i || paint.getColorFilter() == null) {
-                this.v = i;
-                paint.setColorFilter(new PorterDuffColorFilter(this.v, PorterDuff.Mode.SRC_IN));
-            }
-            k5b k5bVar = this.c;
-            k5bVar.a();
-            k5bVar.e(z);
-            k5bVar.b = dq3.k(z);
-            k5bVar.R = bm.M(10.0f);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public final void c() {
-        this.d = false;
-        this.e = 0L;
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        this.c.a();
-    }
-
-    public final float d(float f) {
-        float interpolation = J.getInterpolation(Math.max(0.0f, Math.min(1.0f, (f * 1000.0f) / (this.a - (this.F * 1000.0f)))));
-        float f2 = this.f;
-        return jo4.z(this.g, f2, interpolation, f2);
-    }
-
-    public final void e(LinearGradient linearGradient, float f, float f2) {
-        float f3 = f / 1.3453624f;
-        Matrix matrix = this.u;
-        matrix.reset();
-        matrix.setScale(Math.max(0.01f, (f2 / 1.3453624f) - f3), 1.0f);
-        matrix.postRotate(41.987213f);
-        matrix.postTranslate(0.7432941f * f3, f3 * 0.6689647f);
-        linearGradient.setLocalMatrix(matrix);
-    }
-
-    public final int f(int i, Bitmap bitmap, boolean z) {
-        int i2;
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        int[] iArr = this.G;
-        if (iArr == null || iArr.length < width * height) {
-            iArr = new int[width * height];
-            this.G = iArr;
-        }
-        int[] iArr2 = iArr;
-        bitmap.getPixels(iArr2, 0, width, 0, 0, width, height);
-        int max = Math.max(1, Math.round(bm.p * 0.8f));
-        int i3 = 0;
-        int i4 = 0;
-        while (true) {
-            i2 = 90;
-            if (i3 >= height) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ar3 ar3Var = this.b;
+        switch (b) {
+            case 0:
+                fo4 fo4Var = ar3Var.E0;
+                if (fo4Var != null) {
+                    ((hm3) fo4Var).i(false, null, ar3Var.C0, ar3Var.D0);
+                    break;
+                }
                 break;
-            }
-            for (int i5 = 0; i5 < width; i5 += max) {
-                if ((iArr2[(i3 * width) + i5] >>> 24) > 90) {
-                    i4++;
+            default:
+                ar3Var.c = xq3.d;
+                ar3Var.M.clear();
+                int i = ar3Var.J0;
+                if (i >= 0 && i < ar3Var.b()) {
+                    ar3Var.g(ar3Var.J0);
                 }
-            }
-            i3 += max;
+                ar3Var.P();
+                break;
         }
-        float f = i4 > i ? i / i4 : 1.0f;
-        float[] fArr = z ? this.i : this.j;
-        int i6 = i + 32;
-        if (fArr.length < Math.min(i4, i6) * 3) {
-            fArr = new float[Math.min(i4, i6) * 3];
-        }
-        int i7 = 0;
-        int i8 = 0;
-        while (i7 < height) {
-            int i9 = 0;
-            while (i9 < width) {
-                if ((iArr2[(i7 * width) + i9] >>> 24) > i2) {
-                    if (z) {
-                        int i10 = this.w;
-                        if (i7 >= i10 - max) {
-                            if (i7 > i10 + this.x + max) {
-                            }
-                        }
-                    }
-                    k5b k5bVar = this.c;
-                    if (k5bVar.d() <= f) {
-                        int i11 = i8 + 1;
-                        if (i11 * 3 <= fArr.length) {
-                            float f2 = max;
-                            float d = ((k5bVar.d() - 0.5f) * f2) + i9;
-                            float d2 = ((k5bVar.d() - 0.5f) * f2) + i7;
-                            int i12 = i8 * 3;
-                            fArr[i12] = d;
-                            fArr[i12 + 1] = d2;
-                            fArr[i12 + 2] = (d2 * 0.9f) + d;
-                            i8 = i11;
-                        }
-                    }
-                }
-                i9 += max;
-                i2 = 90;
-            }
-            i7 += max;
-            i2 = 90;
-        }
-        Integer[] numArr = new Integer[i8];
-        for (int i13 = 0; i13 < i8; i13++) {
-            numArr[i13] = Integer.valueOf(i13);
-        }
-        Arrays.sort(numArr, new yo3(fArr, (byte) 2));
-        float[] copyOf = Arrays.copyOf(fArr, i8 * 3);
-        for (int i14 = 0; i14 < i8; i14++) {
-            int i15 = i14 * 3;
-            int intValue = numArr[i14].intValue() * 3;
-            fArr[i15] = copyOf[intValue];
-            fArr[i15 + 1] = copyOf[intValue + 1];
-            fArr[i15 + 2] = copyOf[intValue + 2];
-        }
-        if (z) {
-            this.i = fArr;
-            return i8;
-        }
-        this.j = fArr;
-        return i8;
-    }
-
-    public final float g() {
-        if (!this.d) {
-            return -1.0f;
-        }
-        if (this.e == 0) {
-            return 0.0f;
-        }
-        return J.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.e) / this.a));
-    }
-
-    public final long h(float f) {
-        if (this.g <= this.f) {
-            return 0L;
-        }
-        float f2 = this.a / 1000.0f;
-        float f3 = 0.0f;
-        for (int i = 0; i < 24; i++) {
-            float f4 = (f3 + f2) / 2.0f;
-            if (d(f4) < f) {
-                f3 = f4;
-            } else {
-                f2 = f4;
-            }
-        }
-        return (long) (f2 * 1000.0f);
     }
 }

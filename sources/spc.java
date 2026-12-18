@@ -1,59 +1,97 @@
 // default package
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class spc extends kf3 {
-    public final /* synthetic */ xpc d;
+public final class spc {
+    public String a;
+    public int b;
+    public boolean c;
+    public int d;
+    public boolean e;
+    public float k;
+    public String l;
+    public Layout.Alignment o;
+    public Layout.Alignment p;
+    public o3c r;
+    public String t;
+    public String u;
+    public String v;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int m = -1;
+    public int n = -1;
+    public int q = -1;
+    public float s = Float.MAX_VALUE;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public spc(xpc xpcVar, Context context) {
-        super(context);
-        this.d = xpcVar;
-    }
-
-    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
-    @Override // kf3
-    public final ed3 b(Context context) {
-        k40 k40Var = new k40(context, (byte) 2);
-        kv9 kv9Var = new kv9();
-        kv9Var.f = this.d;
-        at4 at4Var = new at4();
-        at4Var.d = new float[0];
-        at4Var.e = (byte) 3;
-        at4Var.c = new float[513];
-        at4Var.a = new float[1024];
-        at4Var.b = new float[1024];
-        int[] iArr = new int[1024];
-        at4Var.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = at4Var.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
+    public final void a(spc spcVar) {
+        int i;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        String str;
+        if (spcVar != null) {
+            if (!this.c && spcVar.c) {
+                this.b = spcVar.b;
+                this.c = true;
             }
-            i2 <<= 1;
-            i >>= 1;
+            if (this.h == -1) {
+                this.h = spcVar.h;
+            }
+            if (this.i == -1) {
+                this.i = spcVar.i;
+            }
+            if (this.a == null && (str = spcVar.a) != null) {
+                this.a = str;
+            }
+            if (this.f == -1) {
+                this.f = spcVar.f;
+            }
+            if (this.g == -1) {
+                this.g = spcVar.g;
+            }
+            if (this.n == -1) {
+                this.n = spcVar.n;
+            }
+            if (this.o == null && (alignment2 = spcVar.o) != null) {
+                this.o = alignment2;
+            }
+            if (this.p == null && (alignment = spcVar.p) != null) {
+                this.p = alignment;
+            }
+            if (this.q == -1) {
+                this.q = spcVar.q;
+            }
+            if (this.j == -1) {
+                this.j = spcVar.j;
+                this.k = spcVar.k;
+            }
+            if (this.r == null) {
+                this.r = spcVar.r;
+            }
+            if (this.s == Float.MAX_VALUE) {
+                this.s = spcVar.s;
+            }
+            if (this.t == null) {
+                this.t = spcVar.t;
+            }
+            if (this.u == null) {
+                this.u = spcVar.u;
+            }
+            if (this.v == null) {
+                this.v = spcVar.v;
+            }
+            if (!this.e && spcVar.e) {
+                this.d = spcVar.d;
+                this.e = true;
+            }
+            if (this.m != -1 || (i = spcVar.m) == -1) {
+                return;
+            }
+            this.m = i;
         }
-        at4Var.g = new float[1024];
-        at4Var.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            at4Var.g[i4] = (float) Math.sin(d);
-            at4Var.h[i4] = (float) Math.cos(d);
-        }
-        kv9Var.c = at4Var;
-        kv9Var.d = new float[1024];
-        kv9Var.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
-        kv9Var.e = allocateDirect;
-        allocateDirect.position(0);
-        k40Var.d = new y37(new w30[]{new hub(kv9Var)});
-        return k40Var.b();
     }
 }

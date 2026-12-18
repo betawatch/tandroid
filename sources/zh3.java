@@ -1,35 +1,66 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zh3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ki3 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class zh3 extends vkc {
+    public final boolean J;
+    public final boolean K;
+    public final boolean L;
+    public final boolean M;
+    public boolean N;
+    public final boolean O;
+    public final boolean P;
+    public final SparseArray Q;
+    public final SparseBooleanArray R;
 
-    public /* synthetic */ zh3(ki3 ki3Var, byte b) {
-        this.a = b;
-        this.b = ki3Var;
+    public zh3(ai3 ai3Var) {
+        d(ai3Var);
+        this.J = ai3Var.w0;
+        this.K = ai3Var.x0;
+        this.L = ai3Var.y0;
+        this.M = ai3Var.z0;
+        this.N = ai3Var.A0;
+        this.O = ai3Var.B0;
+        this.P = ai3Var.C0;
+        SparseArray sparseArray = ai3Var.D0;
+        SparseArray sparseArray2 = new SparseArray();
+        for (int i = 0; i < sparseArray.size(); i++) {
+            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+        }
+        this.Q = sparseArray2;
+        this.R = ai3Var.E0.clone();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ki3 ki3Var = this.b;
-        switch (b) {
-            case 0:
-                ki3Var.V3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3Var.invalidate();
-                break;
-            case 1:
-                ki3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3Var.invalidate();
-                break;
-            default:
-                ki3Var.y4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ki3Var.invalidate();
-                break;
-        }
+    @Override // vkc
+    public final void a(tkc tkcVar) {
+        this.H.put(tkcVar.a, tkcVar);
+    }
+
+    @Override // vkc
+    public final wkc b() {
+        return new ai3(this);
+    }
+
+    @Override // vkc
+    public final vkc c() {
+        super.c();
+        return this;
+    }
+
+    public zh3() {
+        this.Q = new SparseArray();
+        this.R = new SparseBooleanArray();
+        this.J = true;
+        this.K = true;
+        this.L = true;
+        this.M = true;
+        this.N = true;
+        this.O = true;
+        this.P = true;
     }
 }

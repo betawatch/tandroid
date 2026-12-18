@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class uc {
     public final int a;
@@ -35,7 +35,7 @@ public final class uc {
         if (!z) {
             this.e = true;
             try {
-                String string = oj7.s1(i).a4.getString("ai_styles", null);
+                String string = ep7.s1(i).d4.getString("ai_styles", null);
                 if (string != null) {
                     SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
                     TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
@@ -46,7 +46,7 @@ public final class uc {
                     }
                 }
             } catch (Exception e) {
-                cg4.g(e, true);
+                pj4.g(e, true);
             }
         }
         if (this.f >= 0 || System.currentTimeMillis() - this.g < 1800000) {
@@ -58,7 +58,7 @@ public final class uc {
     }
 
     public final void c() {
-        uv7.f(this.a).k(uv7.c4, this);
+        v18.f(this.a).k(v18.c4, this);
     }
 
     public final void d() {
@@ -67,6 +67,6 @@ public final class uc {
         tL_tones.tones.addAll(this.b);
         SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
         tL_tones.serializeToStream(serializedData);
-        oj7.s1(this.a).a4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
+        ep7.s1(this.a).d4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

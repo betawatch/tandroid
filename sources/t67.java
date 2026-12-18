@@ -1,35 +1,42 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t67 implements NativeLifecycleLock.NativePointerCallable {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class t67 extends Animation {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ VideoTrack d;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ View d;
 
-    public /* synthetic */ t67(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+    public /* synthetic */ t67(int i, int i2, View view, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
             case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
+                a77.o(i2 - ((int) ((i2 - i) * f)), view);
+                break;
             default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = v77.n0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
+                break;
         }
     }
 }

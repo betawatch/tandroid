@@ -1,102 +1,176 @@
 // default package
 
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.os.Build;
+import j$.util.Map;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class d21 extends e21 {
-    public static final List c = Arrays.asList(new d21(2), new d21(3), new d21(4), new d21(1), new d21(0));
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class d21 {
+    public final NativeInstance a;
+    public volatile boolean f;
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
+    public volatile Set d = Collections.EMPTY_SET;
+    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
+    public final HashMap g = new HashMap();
+    public final HashMap h = new HashMap();
+    public final HashMap i = new HashMap();
+    public final HashSet j = new HashSet();
 
-    public /* synthetic */ d21(byte b) {
-        this.b = b;
+    public d21(NativeInstance nativeInstance) {
+        this.a = nativeInstance;
     }
 
-    public static d21 o(int i) {
-        List list = c;
-        if (i >= 0 && i <= list.size()) {
-            return (d21) list.get(i);
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x005e, code lost:
+    
+        continue;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String c(String str) {
+        boolean z;
+        for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
+            if (!mediaCodecInfo.isEncoder()) {
+                String[] supportedTypes = mediaCodecInfo.getSupportedTypes();
+                int length = supportedTypes.length;
+                int i = 0;
+                while (true) {
+                    if (i >= length) {
+                        break;
+                    }
+                    if (supportedTypes[i].equalsIgnoreCase(str)) {
+                        if (Build.VERSION.SDK_INT >= 29) {
+                            z = mediaCodecInfo.isHardwareAccelerated();
+                        } else {
+                            String lowerCase = mediaCodecInfo.getName().toLowerCase();
+                            z = (lowerCase.startsWith("omx.google.") || lowerCase.startsWith("c2.android.") || lowerCase.contains(".sw.")) ? false : true;
+                        }
+                        if (z) {
+                            return mediaCodecInfo.getName();
+                        }
+                    } else {
+                        i++;
+                    }
+                }
+            }
         }
-        j95.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
         return null;
     }
 
-    @Override // e21
-    public final float a() {
-        return 1.0f;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
+    
+        if (r11 < r0.longValue()) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
+    
+        if (r11 <= r2.longValue()) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a(long j, v11 v11Var) {
+        if (!this.f) {
+            String str = v11Var.a;
+            if (this.d.contains(str) && !this.c.contains(str)) {
+                Long l = (Long) this.i.get(str);
+                if (l != null) {
+                }
+                le0 a = le0.a(v11Var.e, v11Var.d);
+                if (a == null || a.c <= 0) {
+                    Map.-EL.merge(this.g, v11Var.a, Long.valueOf(j), new x11((byte) 0));
+                    return false;
+                }
+                Map.-EL.merge(this.h, v11Var.a, Long.valueOf(j), new x11((byte) 0));
+                c21 c21Var = (c21) this.b.get(v11Var.a);
+                if (c21Var == null) {
+                    c21Var = new c21(this, v11Var.a);
+                    this.b.put(v11Var.a, c21Var);
+                }
+                c21 c21Var2 = c21Var;
+                byte[] bArr = v11Var.d;
+                int i = a.b;
+                c21Var2.c.post(new zj7((Object) c21Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
+                return true;
+            }
+            Long l2 = (Long) this.h.get(str);
+            if (this.j.contains(str)) {
+                if (this.b.containsKey(str)) {
+                    if (l2 != null) {
+                    }
+                }
+            }
+        }
+        Map.-EL.merge(this.g, v11Var.a, Long.valueOf(j), new x11((byte) 0));
+        return false;
     }
 
-    @Override // e21
-    public final int d() {
-        switch (this.b) {
-            case 0:
-                return R.drawable.photo_arrowshape;
-            case 1:
-                return R.drawable.msg_msgbubble;
-            case 2:
-                return R.drawable.photo_circle;
-            case 3:
-                return R.drawable.photo_rectangle;
-            default:
-                return R.drawable.photo_star;
+    public final void b(String str, Throwable th) {
+        if (g31.a) {
+            pj4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+        }
+        this.c.add(str);
+        HashSet hashSet = new HashSet(this.d);
+        hashSet.remove(str);
+        this.d = hashSet;
+        e(str);
+    }
+
+    public final void d(long j, int i, long j2) {
+        long[] jArr = {j, j2, i};
+        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
+        copyOnWriteArrayList.add(jArr);
+        long nanoTime = System.nanoTime() / 1000000;
+        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
+            copyOnWriteArrayList.remove(0);
+        }
+        Iterator it = copyOnWriteArrayList.iterator();
+        long[] jArr2 = null;
+        while (it.hasNext()) {
+            long[] jArr3 = (long[]) it.next();
+            if (jArr3[1] > nanoTime) {
+                break;
+            } else {
+                jArr2 = jArr3;
+            }
+        }
+        if (jArr2 != null) {
+            HashSet hashSet = this.j;
+            ArrayList arrayList = new ArrayList(hashSet);
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                String str = (String) obj;
+                HashMap hashMap = this.h;
+                Long l = (Long) hashMap.get(str);
+                if (l == null || jArr2[0] > l.longValue()) {
+                    hashSet.remove(str);
+                    hashMap.remove(str);
+                    this.i.remove(str);
+                    e(str);
+                }
+            }
         }
     }
 
-    @Override // e21
-    public final String h(int i) {
-        if (i == 0 || i == 1) {
-            return "shape";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
-    }
-
-    public final int l() {
-        switch (this.b) {
-            case 0:
-                return R.drawable.photo_arrowshape;
-            case 1:
-                return R.drawable.msg_msgbubble2;
-            case 2:
-                return R.drawable.photo_circle_fill;
-            case 3:
-                return R.drawable.photo_rectangle_fill;
-            default:
-                return R.drawable.photo_star_fill;
-        }
-    }
-
-    public final String m() {
-        switch (this.b) {
-            case 0:
-                return ki6.M0(2131747318, null);
-            case 1:
-                return ki6.M0(2131747316, null);
-            case 2:
-                return ki6.M0(2131747315, null);
-            case 3:
-                return ki6.M0(2131747304, null);
-            default:
-                return ki6.M0(2131747303, null);
-        }
-    }
-
-    public final int n() {
-        switch (this.b) {
-            case 0:
-                return 4;
-            case 1:
-                return 3;
-            case 2:
-                return 0;
-            case 3:
-                return 1;
-            default:
-                return 2;
+    public final void e(String str) {
+        c21 c21Var = (c21) this.b.remove(str);
+        if (c21Var != null) {
+            c21Var.c.post(new a21(c21Var, (byte) 0));
         }
     }
 }

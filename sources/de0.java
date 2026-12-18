@@ -1,41 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class de0 implements yd0 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public de0(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public class de0 extends View {
+    public final ce0 a;
+    public p09 b;
+    public y2c c;
+    public Paint d;
+
+    public de0(Context context, boolean z) {
+        super(context);
+        this.a = new ce0(this, z);
     }
 
-    public final int a() {
-        int i = this.a;
-        if (i == 1935960438) {
-            return 2;
-        }
-        if (i == 1935963489) {
-            return 1;
-        }
-        if (i == 1937012852) {
-            return 3;
-        }
-        nqd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
-        return -1;
+    public final void a(boolean z) {
+        this.a.a(z, true);
     }
 
-    @Override // yd0
-    public final int getType() {
-        return 1752331379;
+    public final void b(int i, int i2, TLObject tLObject) {
+        this.a.j(i, i2, tLObject);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.e();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.f();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        if (this.c != null) {
+            RectF rectF = cm.P;
+            rectF.set(getWidth() - cm.M(22.0f), getHeight() - cm.M(22.0f), getWidth() - cm.M(0.0f), getHeight() - cm.M(0.0f));
+            this.b.e(rectF);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (rectF.width() / 2.0f) + cm.M(1.33f), this.d);
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, this.b.f);
+            this.c.c(rectF.centerX() - (this.c.c / 2.0f), rectF.centerY(), 1.0f, -1, canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int measuredWidth = getMeasuredWidth();
+        ce0 ce0Var = this.a;
+        ce0Var.p = measuredWidth;
+        ce0Var.o = getMeasuredHeight();
+    }
+
+    public void setAvatarsTextSize(int i) {
+        this.a.h(i);
+    }
+
+    public void setCentered(boolean z) {
+        this.a.l = z;
+    }
+
+    public void setCount(int i) {
+        this.a.i(i);
+    }
+
+    public void setDelegate(Runnable runnable) {
+        this.a.j = runnable;
+    }
+
+    public void setSize(int i) {
+        this.a.s = i;
+    }
+
+    public void setStepFactor(float f) {
+        this.a.t = f;
+    }
+
+    public void setStyle(int i) {
+        ce0 ce0Var = this.a;
+        ce0Var.k = i;
+        ce0Var.d();
     }
 }

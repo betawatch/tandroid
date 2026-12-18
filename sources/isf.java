@@ -1,36 +1,39 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class isf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class isf extends v4g {
+    private static final z4g zzb = new qtd();
+    private static final isf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private y4g zzh = w4g.d;
 
-    public /* synthetic */ isf(mo2 mo2Var) {
-        this.a = (Boolean) mo2Var.b;
-        this.b = (Boolean) mo2Var.c;
-        this.c = (Boolean) mo2Var.d;
-        this.d = (Boolean) mo2Var.e;
-        this.e = (Boolean) mo2Var.f;
+    static {
+        isf isfVar = new isf();
+        zzd = isfVar;
+        v4g.e(isf.class, isfVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // v4g
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof isf)) {
-            return false;
+        if (i2 == 2) {
+            return new s6g(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", pvf.H});
         }
-        isf isfVar = (isf) obj;
-        return l6f.a(this.a, isfVar.a) && l6f.a(this.b, isfVar.b) && l6f.a(this.c, isfVar.c) && l6f.a(this.d, isfVar.d) && l6f.a(this.e, isfVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+        if (i2 == 3) {
+            return new isf();
+        }
+        if (i2 == 4) {
+            return new vye(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

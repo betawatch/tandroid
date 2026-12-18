@@ -1,34 +1,48 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kn5 {
-    public final String a;
-    public Uri c;
-    public Uri d;
-    public boolean j;
-    public Boolean o;
-    public String p;
-    public String q;
-    public String t;
-    public final HashMap b = new HashMap();
-    public long e = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public ArrayList i = new ArrayList();
-    public long k = -9223372036854775807L;
-    public long l = -9223372036854775807L;
-    public ArrayList m = new ArrayList();
-    public ArrayList n = new ArrayList();
-    public long r = -9223372036854775807L;
-    public long s = -9223372036854775807L;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kn5 implements ly4, wd, i68 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xn5 b;
 
-    public kn5(String str) {
-        this.a = str;
+    public /* synthetic */ kn5(xn5 xn5Var, byte b) {
+        this.a = b;
+        this.b = xn5Var;
+    }
+
+    @Override // i68
+    public final cod J0(View view, cod codVar) {
+        int i = cm.I0(codVar, false).d;
+        xn5 xn5Var = this.b;
+        xn5Var.q0 = i;
+        ga1 ga1Var = xn5Var.J;
+        if (ga1Var != null) {
+            ga1Var.setPadding(0, 0, 0, i);
+        }
+        xn5Var.s0();
+        xn5Var.q0();
+        return cod.b;
+    }
+
+    @Override // ly4
+    public final void a(int i) {
+        this.b.b.a(Math.min(i, r1.g0));
+    }
+
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        xn5 xn5Var = this.b;
+        switch (b) {
+            case 1:
+                xn5Var.A0();
+                break;
+            default:
+                xn5Var.finishFragment();
+                break;
+        }
     }
 }

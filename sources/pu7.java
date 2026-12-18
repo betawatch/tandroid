@@ -1,21 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pu7 implements u56, t56 {
-    public final /* synthetic */ tv0 a;
-
-    public /* synthetic */ pu7(tv0 tv0Var) {
-        this.a = tv0Var;
-    }
-
-    @Override // u56
-    public final void a(String str) {
-        bm.f3(new il7(this.a, str, (byte) 17));
-    }
-
-    @Override // t56
-    public final void k(Exception exc) {
-        bm.f3(new da7(this.a, (byte) 22));
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class pu7 {
+    public byte a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public String l;
+    public String m;
+    public int n;
+    public boolean o;
+    public String p;
 }

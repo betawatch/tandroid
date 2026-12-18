@@ -1,29 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class td6 {
-    public final qd6 a;
-    public final nnc b = new nnc(0.0f);
-    public final nnc c = new nnc(0.0f);
-    public final nnc d = new nnc(0.0f);
-    public final nnc e = new nnc(0.0f);
-    public final nnc f = new nnc(0.0f);
-    public final nnc g = new nnc(0.0f);
+import j$.util.function.Consumer$-CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
 
-    public td6(ud6 ud6Var, qd6 qd6Var) {
-        this.a = qd6Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class td6 implements Consumer {
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.G1;
     }
 
-    public final void a(int i, boolean z) {
-        nnc nncVar = this.c;
-        nnc nncVar2 = this.b;
-        if (z) {
-            nncVar2.c = i;
-            nncVar.c = i > 0 ? 1.0f : 0.0f;
-        } else {
-            nncVar2.d(i);
-            nncVar.d(i > 0 ? 1.0f : 0.0f);
-        }
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

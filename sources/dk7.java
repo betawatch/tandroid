@@ -1,150 +1,60 @@
 // default package
 
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dk7 implements Runnable {
+public final /* synthetic */ class dk7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cm7 b;
+    public final /* synthetic */ ep7 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ CountDownLatch e;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ dk7(cm7 cm7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
+    public /* synthetic */ dk7(ep7 ep7Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = cm7Var;
+        this.b = ep7Var;
         this.c = j;
-        this.d = zArr;
-        this.e = countDownLatch;
+        this.d = j2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0035, code lost:
-    
-        if (r1 == null) goto L13;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x0110  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Exception e;
-        SQLiteCursor sQLiteCursor;
-        TLRPC.ChatFull chatFull;
-        NativeByteBuffer byteBufferValue;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        SQLiteCursor sQLiteCursor2 = null;
-        CountDownLatch countDownLatch = this.e;
-        boolean[] zArr = this.d;
-        long j = this.c;
-        cm7 cm7Var = this.b;
+        long j = this.d;
+        long j2 = this.c;
         switch (b) {
             case 0:
-                try {
-                    sQLiteCursor = cm7Var.b.queryFinalized("SELECT info FROM chat_settings_v2 WHERE uid = " + j, new Object[0]);
-                    try {
-                        try {
-                            if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                                chatFull = null;
-                            } else {
-                                chatFull = TLRPC.ChatFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                byteBufferValue.reuse();
-                            }
-                            sQLiteCursor.dispose();
-                            zArr[0] = (chatFull instanceof TLRPC.TL_channelFull) && chatFull.migrated_from_chat_id != 0;
-                            countDownLatch.countDown();
-                        } catch (Exception e2) {
-                            e = e2;
-                            cm7Var.p(e, true);
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
-                            }
-                            countDownLatch.countDown();
-                            return;
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor2 = sQLiteCursor;
-                        if (sQLiteCursor2 != null) {
-                            sQLiteCursor2.dispose();
-                        }
-                        countDownLatch.countDown();
-                        throw th;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    sQLiteCursor = null;
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (sQLiteCursor2 != null) {
-                    }
-                    countDownLatch.countDown();
-                    throw th;
+                ep7 ep7Var = this.b;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    ep7Var.W3(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
                 }
-                countDownLatch.countDown();
-                return;
-            case 1:
-                try {
-                    try {
-                        long e4 = cm7Var.getUserConfig().e();
-                        sQLiteCursor2 = cm7Var.b.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + (-j) + " AND out = 0 ORDER BY mid DESC LIMIT 100", new Object[0]);
-                        while (true) {
-                            if (sQLiteCursor2.next()) {
-                                NativeByteBuffer byteBufferValue2 = sQLiteCursor2.byteBufferValue(0);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                    byteBufferValue2.reuse();
-                                    TLRPC.MessageAction messageAction = TLdeserialize.action;
-                                    if ((messageAction instanceof TLRPC.TL_messageActionChatAddUser) && messageAction.users.contains(Long.valueOf(e4))) {
-                                        zArr[0] = true;
-                                    }
-                                }
-                            }
-                        }
-                        sQLiteCursor2.dispose();
-                    } catch (Throwable th3) {
-                        if (sQLiteCursor2 != null) {
-                            sQLiteCursor2.dispose();
-                        }
-                        countDownLatch.countDown();
-                        throw th3;
-                    }
-                } catch (Exception e5) {
-                    cm7Var.p(e5, true);
-                    if (sQLiteCursor2 != null) {
-                        sQLiteCursor2.dispose();
-                    }
+                if (j != 0) {
+                    ep7Var.getMessagesStorage().u1(j);
+                    break;
                 }
-                countDownLatch.countDown();
-                return;
+                break;
             default:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = cm7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT random_id FROM randoms_v2 WHERE random_id = " + j, new Object[0]);
-                        if (sQLiteCursor2.next()) {
-                            zArr[0] = true;
-                        }
-                    } catch (Exception e6) {
-                        cm7Var.p(e6, true);
-                        break;
+                ep7 ep7Var2 = this.b;
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
+                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
+                        TLRPC.TL_dialog tL_dialog = (TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0);
+                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
+                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
+                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
+                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
+                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
+                        ep7Var2.U3(tL_messages_dialogs, null, null, tL_dialog.folder_id, 0, 1, ep7Var2.M4, false, false, false);
                     }
-                    sQLiteCursor2.dispose();
-                    countDownLatch.countDown();
-                    return;
-                } catch (Throwable th4) {
-                    if (sQLiteCursor2 != null) {
-                        sQLiteCursor2.dispose();
-                    }
-                    throw th4;
                 }
+                if (j2 != 0) {
+                    ep7Var2.getMessagesStorage().u1(j2);
+                }
+                ep7Var2.Y0.e(j);
+                break;
         }
     }
 }

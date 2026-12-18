@@ -1,77 +1,47 @@
 // default package
 
-import android.util.DisplayMetrics;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hp4 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public float b;
-    public final /* synthetic */ jp4 c;
+public final class hp4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final TLRPC.MessagesFilter e;
+    public TLObject f;
+    public fp4 g;
+    public boolean h;
 
-    public hp4(jp4 jp4Var) {
-        this.c = jp4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public hp4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
+    public final boolean a() {
+        byte b = this.d;
+        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
+    }
+
+    public final boolean b(hp4 hp4Var) {
+        if (this.d != hp4Var.d) {
+            return a() && hp4Var.a();
+        }
         return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        DisplayMetrics displayMetrics;
-        float f3;
-        jp4 jp4Var = this.c;
-        if (!jp4Var.f || jp4Var.n) {
-            return false;
-        }
-        qza qzaVar = jp4Var.c.m;
-        if ((f / 7.0f) + ((float) qzaVar.i) >= jp4Var.getWidth() / 2.0f) {
-            displayMetrics = jp4Var.getResources().getDisplayMetrics();
-            f3 = 2.1474836E9f;
-        } else {
-            displayMetrics = jp4Var.getResources().getDisplayMetrics();
-            f3 = -2.1474836E9f;
-        }
-        qzaVar.i = jp4.a(displayMetrics, f3);
-        jp4Var.d.m.i = jp4.b(jp4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) jp4Var.d.m.i));
-        jp4Var.c.h();
-        jp4Var.d.h();
-        jp4Var.h = true;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        jp4 jp4Var = this.c;
-        int i = jp4Var.G;
-        if (!jp4Var.n) {
-            bm.r(jp4Var.r);
-        }
-        if (!jp4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
-            this.a = (float) jp4Var.c.m.i;
-            this.b = (float) jp4Var.d.m.i;
-            jp4Var.f = true;
-        }
-        if (jp4Var.f && !jp4Var.n) {
-            jp4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            jp4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            jp4Var.c.h();
-            jp4Var.d.h();
-        }
-        return jp4Var.f;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        jp4 jp4Var = this.c;
-        if (jp4Var.n || jp4Var.s) {
-            return false;
-        }
-        jp4Var.c(true);
-        return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public hp4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = messagesFilter;
+        this.d = i3;
     }
 }

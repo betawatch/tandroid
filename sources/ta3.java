@@ -1,24 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ta3 extends rz2 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ ua3 c;
+public enum ta3 implements u48 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    c(2),
+    d(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF43(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF51(5);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ta3(ua3 ua3Var, qz2 qz2Var) {
-        super(qz2Var);
-        this.c = ua3Var;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    ta3(int i) {
+        this.a = i;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.c(null, this);
+    @Override // u48
+    public final int a() {
+        return this.a;
     }
 }

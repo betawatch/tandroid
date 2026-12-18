@@ -1,14 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class kwa {
-    public float a;
-    public float b;
-    public boolean c;
+public final /* synthetic */ class kwa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mwa b;
 
-    public kwa(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    public /* synthetic */ kwa(mwa mwaVar, byte b) {
+        this.a = b;
+        this.b = mwaVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        mwa mwaVar = this.b;
+        switch (b) {
+            case 0:
+                mwaVar.post(new kwa(mwaVar, b2));
+                break;
+            default:
+                mwaVar.f0.N0 = true;
+                mwaVar.L.clear();
+                mwaVar.M.clear();
+                mwaVar.N.clear();
+                mwaVar.invalidate();
+                break;
+        }
     }
 }

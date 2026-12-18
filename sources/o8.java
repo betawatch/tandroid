@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public class o8 extends PopupWindow {
     public static Method l;
@@ -32,7 +32,7 @@ public class o8 extends PopupWindow {
     public boolean g;
     public ViewTreeObserver.OnScrollChangedListener h;
     public ViewTreeObserver i;
-    public qo j;
+    public ro j;
     public View.OnTouchListener k;
 
     static {
@@ -51,7 +51,7 @@ public class o8 extends PopupWindow {
         this.b = true;
         this.c = (short) 150;
         this.f = -1L;
-        this.j = new qo((int[]) null);
+        this.j = new ro((int[]) null);
         e();
     }
 
@@ -63,11 +63,11 @@ public class o8 extends PopupWindow {
         actionBarPopupWindow$ActionBarPopupWindowLayout.setPivotX(actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth());
         actionBarPopupWindow$ActionBarPopupWindowLayout.setPivotY(0.0f);
         int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-        HashMap hashMap = actionBarPopupWindow$ActionBarPopupWindowLayout.E;
+        HashMap hashMap = actionBarPopupWindow$ActionBarPopupWindowLayout.H;
         hashMap.clear();
         int i = 0;
         for (int i2 = 0; i2 < itemsCount; i2++) {
-            View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i2);
+            View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i2);
             if (!(childAt instanceof l8)) {
                 childAt.setAlpha(0.0f);
                 if (childAt.getVisibility() == 0) {
@@ -88,12 +88,12 @@ public class o8 extends PopupWindow {
         AnimatorSet animatorSet = new AnimatorSet();
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         byte b = 3;
-        ofFloat.addUpdateListener(new g0(actionBarPopupWindow$ActionBarPopupWindowLayout, b));
+        ofFloat.addUpdateListener(new f0(actionBarPopupWindow$ActionBarPopupWindowLayout, b));
         actionBarPopupWindow$ActionBarPopupWindowLayout.a = false;
         actionBarPopupWindow$ActionBarPopupWindowLayout.b = true;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, uv7.d4), ofFloat);
-        animatorSet.setDuration((i << 4) + uv7.f2);
-        animatorSet.addListener(new h0(actionBarPopupWindow$ActionBarPopupWindowLayout, b));
+        animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, v18.d4), ofFloat);
+        animatorSet.setDuration((i << 4) + v18.f2);
+        animatorSet.addListener(new g0(actionBarPopupWindow$ActionBarPopupWindowLayout, b));
         animatorSet.start();
     }
 
@@ -179,7 +179,7 @@ public class o8 extends PopupWindow {
             animatorSet3.playTogether(ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.SCALE_Y, 0.8f), ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.SCALE_X, 0.8f), ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.ALPHA, 0.0f));
             this.a.setDuration(this.c);
         } else {
-            animatorSet3.playTogether(ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.TRANSLATION_Y, viewGroup.getTranslationY() + bm.M((actionBarPopupWindow$ActionBarPopupWindowLayout == null || !actionBarPopupWindow$ActionBarPopupWindowLayout.w) ? -5.0f : 5.0f)), ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.ALPHA, 0.0f));
+            animatorSet3.playTogether(ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.TRANSLATION_Y, viewGroup.getTranslationY() + cm.M((actionBarPopupWindow$ActionBarPopupWindowLayout == null || !actionBarPopupWindow$ActionBarPopupWindowLayout.w) ? -5.0f : 5.0f)), ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.ALPHA, 0.0f));
             this.a.setDuration(this.c);
         }
         this.a.addListener(new i8(this, b));
@@ -238,7 +238,7 @@ public class o8 extends PopupWindow {
             }
             l.invoke(this, Boolean.TRUE);
         } catch (Exception e) {
-            cg4.g(e, true);
+            pj4.g(e, true);
         }
     }
 
@@ -261,7 +261,7 @@ public class o8 extends PopupWindow {
                 actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
             }
             actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY(0.0f);
-            HashMap hashMap = actionBarPopupWindow$ActionBarPopupWindowLayout.E;
+            HashMap hashMap = actionBarPopupWindow$ActionBarPopupWindowLayout.H;
             float f = 1.0f;
             actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(1.0f);
             actionBarPopupWindow$ActionBarPopupWindowLayout.setPivotX(actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth());
@@ -270,7 +270,7 @@ public class o8 extends PopupWindow {
             hashMap.clear();
             int i2 = 0;
             for (int i3 = 0; i3 < itemsCount; i3++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i3);
+                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i3);
                 childAt.setAlpha(0.0f);
                 if (childAt.getVisibility() == 0) {
                     hashMap.put(childAt, Integer.valueOf(i2));
@@ -288,8 +288,8 @@ public class o8 extends PopupWindow {
             }
             AnimatorSet animatorSet = new AnimatorSet();
             this.a = animatorSet;
-            animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, uv7.d4));
-            this.a.setDuration((i2 << 4) + uv7.f2);
+            animatorSet.playTogether(ObjectAnimator.ofFloat(actionBarPopupWindow$ActionBarPopupWindowLayout, "backScaleY", 0.0f, f), ObjectAnimator.ofInt(actionBarPopupWindow$ActionBarPopupWindowLayout, "backAlpha", 0, v18.d4));
+            this.a.setDuration((i2 << 4) + v18.f2);
             this.a.addListener(new i8(this, b));
             this.a.start();
         }
@@ -318,7 +318,7 @@ public class o8 extends PopupWindow {
             super.showAsDropDown(view, i, i2);
             f(view);
         } catch (Exception e) {
-            cg4.g(e, true);
+            pj4.g(e, true);
         }
     }
 

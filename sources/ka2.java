@@ -1,81 +1,44 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.KeyEvent;
+import android.text.Editable;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ka2 implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ra2 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ka2 implements i72, k42 {
+    public final /* synthetic */ ta2 a;
+    public final /* synthetic */ d42 b;
 
-    public /* synthetic */ ka2(ra2 ra2Var, byte b) {
-        this.a = b;
-        this.b = ra2Var;
+    public /* synthetic */ ka2(ta2 ta2Var, d42 d42Var) {
+        this.a = ta2Var;
+        this.b = d42Var;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        evb evbVar;
-        byte b = this.a;
-        ra2 ra2Var = this.b;
-        switch (b) {
-            case 0:
-                ra2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
-                if (!ra2Var.I.keySet().equals(ra2Var.K.keySet())) {
-                    ra2Var.f0(false);
-                    break;
-                }
-                break;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                ja2 ja2Var = ra2Var.b0;
-                if (!ra2Var.h0()) {
-                    int editTextSelectionEnd = ra2Var.h.getEditTextSelectionEnd();
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ra2Var.h.getText());
-                    for (bn bnVar : (bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class)) {
-                        if (spannableStringBuilder.getSpanEnd(bnVar) == editTextSelectionEnd) {
-                            ra2Var.I.remove(Long.valueOf(bnVar.documentId));
-                            ra2Var.J.remove(Long.valueOf(bnVar.documentId));
-                            ra2Var.b.A(Long.valueOf(bnVar.documentId));
-                            if (bnVar.documentId == -1 && (evbVar = ra2Var.r) != null) {
-                                evbVar.setChecked(false);
-                                ra2Var.h.setMaxLength(ra2Var.O);
-                            }
-                            if (bool.booleanValue()) {
-                                ra2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
-                                bm.r(ja2Var);
-                                bm.g3(ja2Var, 350L);
-                                break;
-                            } else {
-                                bnVar.setRemoved(new sl7((Object) ra2Var, (Object) bnVar, editTextSelectionEnd, (byte) 17));
-                                ra2Var.d0(bnVar);
-                                ra2Var.f0(false);
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (!ra2Var.isFinishing()) {
-                    ra2Var.s.setLoading(false);
-                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
-                        ra2Var.finishFragment();
-                        break;
-                    } else {
-                        bm.g3(new kz1(ra2Var, tL_error, (byte) 21), ra2Var.X == null ? 200L : 0L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ra2Var.V = ((Integer) obj).intValue();
-                break;
+    @Override // i72
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        d42 d42Var = this.b;
+        if (messageMedia == null || messageMedia.geo == null) {
+            d42Var.V(true);
+            return;
         }
+        TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+        pageblockmap.geo = messageMedia.geo;
+        pageblockmap.zoom = 15;
+        pageblockmap.w = 600;
+        pageblockmap.h = 400;
+        ta2 ta2Var = this.a;
+        ta2Var.N.U1(pageblockmap);
+        ta2Var.r0(true);
+        d42Var.V(true);
+    }
+
+    @Override // k42
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.N.d2((ug7) arrayList.get(0));
+        }
+        this.b.V(true);
     }
 }

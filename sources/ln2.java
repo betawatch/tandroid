@@ -1,23 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class ln2 {
-    public final mn2 a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ln2 extends bv6 {
+    public final /* synthetic */ byte g;
+    public String h;
 
-    public ln2(mn2 mn2Var, int i, int i2) {
-        this.a = mn2Var;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final float a(float f) {
-        return (f / this.a.d[this.c]) * this.b;
-    }
-
-    public final float b(float f) {
-        return (f / this.a.d[this.c]) * (this.b + 1);
+    @Override // bv6
+    public final void a(ube ubeVar) {
+        switch (this.g) {
+            case 0:
+                ubeVar.c(this);
+                break;
+            default:
+                ubeVar.q(this);
+                break;
+        }
     }
 }

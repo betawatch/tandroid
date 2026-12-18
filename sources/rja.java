@@ -1,27 +1,39 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class rja {
-    public static final rja a;
-    public static final rja b;
-    public static final /* synthetic */ rja[] c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        rja rjaVar = new rja("CRASHLYTICS", 0);
-        a = rjaVar;
-        rja rjaVar2 = new rja("PERFORMANCE", 1);
-        b = rjaVar2;
-        c = new rja[]{rjaVar, rjaVar2, new rja("MATT_SAYS_HI", 2)};
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class rja extends FrameLayout {
+    public final f6c a;
+    public final TextView b;
+
+    public rja(Context context, f6c f6cVar) {
+        super(context);
+        this.a = f6cVar;
+        m7c.h(j6c.Y6, f6cVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        xv2.t(textView, 1, 14.0f);
+        m7c.X(textView, j6c.Z6, f6cVar);
+        textView.setGravity((on6.a0 ? 5 : 3) | 16);
+        addView(textView, zdf.d(-1, -1.0f, (on6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    public static rja valueOf(String str) {
-        return (rja) Enum.valueOf(rja.class, str);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(32.0f), TLObject.FLAG_30));
     }
 
-    public static rja[] values() {
-        return (rja[]) c.clone();
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        m7c.X(this.b, i, this.a);
     }
 }

@@ -1,28 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class mjb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class mjb extends yib {
+    public ar1 H;
+    public final int w;
+    public final int x;
+    public int y;
 
-    public mjb(cyb cybVar, Context context, boolean z) {
-        super(context);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        zu2.s(textView, gyb.d5, cybVar, 1, 20.0f);
-        addView(textView, l3f.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        izb.X(textView2, gyb.k5, cybVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, l3f.t(-1, -2, 55, 27, 0, 27, 13));
+    public mjb(Context context, int i, int i2, hh0 hh0Var, int i3) {
+        super(context, i2, hh0Var, null);
+        this.w = i;
+        this.x = i3;
+    }
+
+    @Override // yib
+    public final void b(ajb ajbVar) {
+        int i;
+        if (ajbVar == null || (i = this.y) < 0) {
+            return;
         }
+        ajbVar.a(this.w, this.x, i, this.H);
     }
 }

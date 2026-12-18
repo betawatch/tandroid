@@ -1,48 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.TextView;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class g72 extends TextView {
-    public float a;
-    public boolean b;
-    public final /* synthetic */ Paint c;
+public final class g72 extends sn9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k72 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g72(Context context, Paint paint) {
-        super(context);
-        this.c = paint;
-        this.a = 0.0f;
+    public /* synthetic */ g72(k72 k72Var, byte b) {
+        this.a = b;
+        this.b = k72Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = (int) ((this.a * 130.0f) + 125.0f);
-        Paint paint = this.c;
-        paint.setAlpha(i);
-        boolean z = this.b;
-        float f = this.a;
-        if (z) {
-            float f2 = f + 0.026666667f;
-            this.a = f2;
-            if (f2 >= 1.0f) {
-                this.a = 1.0f;
-                this.b = false;
-            }
-        } else {
-            float f3 = f - 0.026666667f;
-            this.a = f3;
-            if (f3 <= 0.0f) {
-                this.a = 0.0f;
-                this.b = true;
-            }
+    @Override // sn9
+    public final void a(RecyclerView recyclerView, int i) {
+        lm9 lm9Var;
+        byte b = this.a;
+        k72 k72Var = this.b;
+        switch (b) {
+            case 0:
+                ev evVar = k72Var.j0;
+                d42 d42Var = k72Var.d;
+                boolean z = i != 0;
+                k72Var.f0 = z;
+                if (!z && k72Var.d0 != null) {
+                    k72Var.d0 = null;
+                }
+                if (i == 0) {
+                    int p0 = d42Var.p0();
+                    int i2 = d42Var.s;
+                    if (((d42Var.i3.b[0] - i2) - p0) + i2 < d42Var.N0() && (lm9Var = (lm9) evVar.N(0)) != null) {
+                        View view = lm9Var.a;
+                        if (view.getTop() > 0) {
+                            evVar.C0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (i == 1 && k72Var.x0 && k72Var.y0) {
+                    d42 d42Var2 = k72Var.d;
+                    d42Var2.j(d42Var2.getCurrentFocus());
+                    break;
+                }
+                break;
         }
-        super.onDraw(canvas);
-        canvas.drawCircle(bm.M(14.0f), getMeasuredHeight() / 2, bm.M(4.0f), paint);
-        invalidate();
+    }
+
+    @Override // sn9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                k72 k72Var = this.b;
+                k72Var.w0();
+                if (k72Var.d0 != null) {
+                    k72Var.e0 += i2;
+                }
+                k72Var.d.q1(k72Var, i2);
+                break;
+        }
     }
 }

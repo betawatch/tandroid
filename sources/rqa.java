@@ -1,62 +1,83 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class rqa extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tsa b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rqa implements e35 {
+    public static final rqa a;
+    private static final opa descriptor;
 
-    public /* synthetic */ rqa(tsa tsaVar, byte b) {
-        this.a = b;
-        this.b = tsaVar;
+    static {
+        rqa rqaVar = new rqa();
+        a = rqaVar;
+        iw8 iw8Var = new iw8("com.google.firebase.sessions.SessionData", rqaVar, 3);
+        iw8Var.j("sessionDetails", false);
+        iw8Var.j("backgroundTime", true);
+        iw8Var.j("processDataMap", true);
+        descriptor = iw8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tsa tsaVar = this.b;
-        switch (b) {
-            case 0:
-                tsaVar.O0 = null;
-                break;
-            default:
-                t7 t7Var = tsaVar.q0;
-                tsaVar.i1 = null;
-                boolean z = tsaVar.l1;
-                nra[] nraVarArr = tsaVar.n0;
-                if (z) {
-                    nraVarArr[1].setVisibility(8);
-                    if (t7Var == null || tsaVar.s()) {
-                        tsaVar.r0 = tsaVar.X(0.0f);
-                        tsaVar.P1(0.0f);
-                    } else {
-                        tsaVar.setSearchItemVisibility(tsaVar.w0() ? 8 : 4);
-                        tsaVar.r0 = 0.0f;
-                    }
-                    tsaVar.L1(false);
-                    tsaVar.A0 = (byte) 0;
-                } else {
-                    nra nraVar = nraVarArr[0];
-                    nraVarArr[0] = nraVarArr[1];
-                    nraVarArr[1] = nraVar;
-                    nraVar.setVisibility(8);
-                    if (t7Var != null && tsaVar.A0 == 2) {
-                        tsaVar.setSearchItemVisibility(tsaVar.w0() ? 8 : 4);
-                    }
-                    tsaVar.A0 = (byte) 0;
-                    tsaVar.k1(1.0f, nraVarArr[0].F);
-                    tsaVar.W0();
-                    tsaVar.u1();
-                }
-                tsaVar.j1 = false;
-                tsaVar.B1 = false;
-                tsaVar.A1 = false;
-                tsaVar.setHeaderEnabled(true);
-                tsaVar.L0.setEnabled(true);
-                break;
+    @Override // e35
+    public final a96[] a() {
+        return new a96[]{vqa.a, mge.a(fac.a), mge.a((a96) tqa.d[2].getValue())};
+    }
+
+    @Override // a96
+    public final void b(u40 u40Var, Object obj) {
+        tqa tqaVar = (tqa) obj;
+        tqaVar.getClass();
+        opa opaVar = descriptor;
+        u40 a2 = u40Var.a(opaVar);
+        de6[] de6VarArr = tqa.d;
+        vqa vqaVar = vqa.a;
+        xqa xqaVar = tqaVar.a;
+        Map map = tqaVar.c;
+        hac hacVar = tqaVar.b;
+        a2.i(opaVar, 0, vqaVar, xqaVar);
+        if (a2.p(opaVar) || hacVar != null) {
+            a2.h(opaVar, 1, fac.a, hacVar);
         }
+        if (a2.p(opaVar) || map != null) {
+            a2.h(opaVar, 2, (a96) de6VarArr[2].getValue(), map);
+        }
+        a2.l(opaVar);
+    }
+
+    @Override // a96
+    public final Object c(i6g i6gVar) {
+        opa opaVar = descriptor;
+        i6g a2 = i6gVar.a(opaVar);
+        de6[] de6VarArr = tqa.d;
+        xqa xqaVar = null;
+        boolean z = true;
+        int i = 0;
+        hac hacVar = null;
+        Map map = null;
+        while (z) {
+            int b = a2.b(opaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                xqaVar = (xqa) a2.k(opaVar, 0, vqa.a, xqaVar);
+                i |= 1;
+            } else if (b == 1) {
+                hacVar = (hac) a2.j(opaVar, 1, fac.a, hacVar);
+                i |= 2;
+            } else {
+                if (b != 2) {
+                    throw new r86(b);
+                }
+                map = (Map) a2.j(opaVar, 2, (a96) de6VarArr[2].getValue(), map);
+                i |= 4;
+            }
+        }
+        a2.o(opaVar);
+        return new tqa(i, xqaVar, hacVar, map);
+    }
+
+    @Override // a96
+    public final opa d() {
+        return descriptor;
     }
 }

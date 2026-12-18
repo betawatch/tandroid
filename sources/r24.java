@@ -1,32 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.net.Socket;
+import java.util.ArrayDeque;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class r24 extends FrameLayout {
-    public final /* synthetic */ p54 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class r24 extends TimerTask {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r24(p54 p54Var, Context context) {
-        super(context);
-        this.a = p54Var;
+    public /* synthetic */ r24(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        p54 p54Var = this.a;
-        u24 u24Var = p54Var.p0;
-        if (view != p54Var.i0) {
-            return super.drawChild(canvas, view, j);
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        BasePendingResult basePendingResult;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new b24((Object) this, (byte) 3));
+                break;
+            case 1:
+                if (((ur6) obj).R != null) {
+                    cm.f3(new nd6(this, (byte) 13));
+                    break;
+                }
+                break;
+            case 2:
+                cm.f3(new p88(this, (byte) 10));
+                break;
+            case 3:
+                try {
+                    Socket socket = ((bl9) obj).a.a.g;
+                    if (socket != null) {
+                        socket.close();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
+            default:
+                t47 t47Var = (t47) obj;
+                ArrayDeque arrayDeque = (ArrayDeque) t47Var.h;
+                if (!arrayDeque.isEmpty() && ((BasePendingResult) t47Var.k) == null && t47Var.a != 0) {
+                    tp9 tp9Var = (tp9) t47Var.c;
+                    int[] e = vf1.e(arrayDeque);
+                    tp9Var.getClass();
+                    mif.e("Must be called from the main thread.");
+                    if (tp9Var.w()) {
+                        uzd uzdVar = new uzd(tp9Var, e);
+                        tp9.x(uzdVar);
+                        basePendingResult = uzdVar;
+                    } else {
+                        basePendingResult = tp9.t();
+                    }
+                    t47Var.k = basePendingResult;
+                    basePendingResult.i(new lvf(t47Var, (byte) 1));
+                    arrayDeque.clear();
+                    break;
+                }
+                break;
         }
-        canvas.save();
-        canvas.clipRect(0.0f, u24Var.getY() + u24Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
     }
 }

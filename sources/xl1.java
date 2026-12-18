@@ -1,19 +1,27 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class xl1 {
-    public static final Charset a;
+public final class xl1 {
+    public static final wl1 b = new wl1();
+    public final Object a;
 
-    static {
-        Charset charset = StandardCharsets.US_ASCII;
-        Charset charset2 = StandardCharsets.ISO_8859_1;
-        a = StandardCharsets.UTF_8;
-        Charset charset3 = StandardCharsets.UTF_16BE;
-        Charset charset4 = StandardCharsets.UTF_16LE;
-        Charset charset5 = StandardCharsets.UTF_16;
+    public final boolean equals(Object obj) {
+        if (obj instanceof xl1) {
+            return this.a.equals(((xl1) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof vl1) {
+            return ((vl1) obj).toString();
+        }
+        return "Value(" + obj + ')';
     }
 }

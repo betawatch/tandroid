@@ -1,55 +1,130 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class aqa extends rg9 {
-    public final /* synthetic */ tpa a;
-    public final /* synthetic */ tsa b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class aqa {
+    public static final jq6 b = new jq6("Session", null);
+    public final m0e a;
 
-    public aqa(tsa tsaVar, tpa tpaVar) {
-        this.b = tsaVar;
-        this.a = tpaVar;
+    public aqa(Context context, String str, String str2) {
+        m0e m0eVar;
+        try {
+            m0eVar = axd.b(context).b0(str, str2, new bwd(this));
+        } catch (RemoteException | it7 e) {
+            axd.a.a(e, "Unable to call %s on %s.", "newSessionImpl", vxd.class.getSimpleName());
+            m0eVar = null;
+        }
+        this.a = m0eVar;
     }
 
-    @Override // rg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, eh9 eh9Var) {
-        tpa tpaVar = this.a;
-        if (tpaVar.h.getAdapter() == this.b.R) {
-            int T = RecyclerView.T(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            upa upaVar = tpaVar.x;
-            upaVar.z1();
-            if (T <= upaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = bm.M(2.0f);
+    public final String a() {
+        mif.e("Must be called from the main thread.");
+        m0e m0eVar = this.a;
+        if (m0eVar != null) {
+            try {
+                zzd zzdVar = (zzd) m0eVar;
+                Parcel T = zzdVar.T(zzdVar.R(), 3);
+                String readString = T.readString();
+                T.recycle();
+                return readString;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionId", m0e.class.getSimpleName());
             }
-            rect.right = tpaVar.x.C1(T) ? 0 : bm.M(2.0f);
+        }
+        return null;
+    }
+
+    public final boolean b() {
+        mif.e("Must be called from the main thread.");
+        m0e m0eVar = this.a;
+        if (m0eVar != null) {
+            try {
+                zzd zzdVar = (zzd) m0eVar;
+                Parcel T = zzdVar.T(zzdVar.R(), 5);
+                int i = l6e.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnected", m0e.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        mif.e("Must be called from the main thread.");
+        m0e m0eVar = this.a;
+        if (m0eVar != null) {
+            try {
+                zzd zzdVar = (zzd) m0eVar;
+                Parcel T = zzdVar.T(zzdVar.R(), 6);
+                int i = l6e.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnecting", m0e.class.getSimpleName());
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i) {
+        m0e m0eVar = this.a;
+        if (m0eVar == null) {
             return;
         }
-        if (!(view instanceof wsa)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+        try {
+            zzd zzdVar = (zzd) m0eVar;
+            Parcel R = zzdVar.R();
+            R.writeInt(i);
+            zzdVar.V(R, 13);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", m0e.class.getSimpleName());
         }
-        wsa wsaVar = (wsa) view;
-        tpaVar.h.getClass();
-        int T2 = RecyclerView.T(wsaVar);
-        int i = tpaVar.x.J;
-        wsaVar.b0 = T2 < i;
-        int i2 = T2 % i;
-        wsaVar.W = i2 == 0;
-        wsaVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
+    }
+
+    public final int e() {
+        mif.e("Must be called from the main thread.");
+        m0e m0eVar = this.a;
+        if (m0eVar != null) {
+            try {
+                zzd zzdVar = (zzd) m0eVar;
+                Parcel T = zzdVar.T(zzdVar.R(), 17);
+                int readInt = T.readInt();
+                T.recycle();
+                if (readInt >= 211100000) {
+                    zzd zzdVar2 = (zzd) m0eVar;
+                    Parcel T2 = zzdVar2.T(zzdVar2.R(), 18);
+                    int readInt2 = T2.readInt();
+                    T2.recycle();
+                    return readInt2;
+                }
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionStartType", m0e.class.getSimpleName());
+            }
+        }
+        return 0;
+    }
+
+    public final ew5 f() {
+        m0e m0eVar = this.a;
+        if (m0eVar != null) {
+            try {
+                zzd zzdVar = (zzd) m0eVar;
+                Parcel T = zzdVar.T(zzdVar.R(), 1);
+                ew5 T2 = l58.T(T.readStrongBinder());
+                T.recycle();
+                return T2;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getWrappedObject", m0e.class.getSimpleName());
+            }
+        }
+        return null;
     }
 }

@@ -1,59 +1,31 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class k2a extends j2a {
-    public byte d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k2a implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n2a b;
 
-    public static k2a d(String str, SharedPreferences sharedPreferences) {
-        k2a k2aVar = new k2a();
-        k2aVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        k2aVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        k2aVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return k2aVar;
+    public /* synthetic */ k2a(n2a n2aVar, byte b) {
+        this.a = b;
+        this.b = n2aVar;
     }
 
-    @Override // j2a
-    public final void b() {
-        super.b();
-        t9f.f(this.d);
-    }
-
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(ki6.M0(2131745560, null));
-            }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(ki6.M0(2131745553, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(bm.j0(this.c, true, false));
-                    sb.append(")");
-                }
-            }
-        } else {
-            sb.append(ki6.M0(2131745561, null));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        n2a n2aVar = this.b;
+        switch (b) {
+            case 0:
+                n2aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n2aVar.g();
+                break;
+            default:
+                n2aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n2aVar.g();
+                break;
         }
-        LongSparseArray l = ilc.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
-            }
-            sb.append(ki6.G(l.size(), "Exception", Integer.valueOf(l.size())));
-        }
-        return sb;
-    }
-
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

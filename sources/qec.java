@@ -1,27 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qec implements u56, t56 {
-    public final /* synthetic */ lfc a;
-    public final /* synthetic */ db7 b;
-    public final /* synthetic */ e31 c;
-    public final /* synthetic */ kr2 d;
-
-    public /* synthetic */ qec(lfc lfcVar, db7 db7Var, e31 e31Var, kr2 kr2Var) {
-        this.a = lfcVar;
-        this.b = db7Var;
-        this.c = e31Var;
-        this.d = kr2Var;
+public enum qec extends lfc {
+    public qec() {
+        super("BeforeDoctypeName", 51);
     }
 
-    @Override // u56
-    public final void a(String str) {
-        bm.f3(new q6b((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (Object) this.d, (byte) 9));
-    }
-
-    @Override // t56
-    public final void k(Exception exc) {
-        bm.f3(new d2b((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 17));
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        mcc mccVar = vccVar.m;
+        boolean o = qm1Var.o();
+        rec recVar = lfc.t0;
+        if (o) {
+            mccVar.s();
+            vccVar.c = recVar;
+            return;
+        }
+        char d = qm1Var.d();
+        if (d == 0) {
+            vccVar.m(this);
+            mccVar.s();
+            mccVar.e.append((char) 65533);
+            vccVar.c = recVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == 65535) {
+                vccVar.l(this);
+                mccVar.s();
+                vccVar.j();
+                vccVar.c = lfc.a;
+                return;
+            }
+            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                return;
+            }
+            mccVar.s();
+            mccVar.e.append(d);
+            vccVar.c = recVar;
+        }
     }
 }

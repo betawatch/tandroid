@@ -1,55 +1,48 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.app.Activity;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class s64 extends FrameLayout {
-    public final r64 a;
-    public final TransitionSet b;
-    public boolean c;
+public final /* synthetic */ class s64 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public s64(Activity activity) {
-        super(activity);
-        this.c = false;
-        setWillNotDraw(false);
-        r64 r64Var = new r64(activity);
-        this.a = r64Var;
-        addView(r64Var, l3f.e(52, 52, 5));
-        TransitionSet transitionSet = new TransitionSet();
-        this.b = transitionSet;
-        transitionSet.setOrdering(0);
-        transitionSet.addTransition(new a6((byte) 1));
-        transitionSet.setDuration(500L);
-        transitionSet.setInterpolator((TimeInterpolator) f73.f);
+    public /* synthetic */ s64(Object obj, float f, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = i;
     }
 
-    public final void a(View.OnClickListener onClickListener, boolean z) {
-        if (this.c) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        float f = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                i84 i84Var = ((t64) obj).J;
+                try {
+                    wg6 wg6Var = new wg6(i84Var.T.getContext(), 0, f);
+                    wg6Var.a = i;
+                    i84Var.U.v0(wg6Var);
+                    break;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
+            default:
+                iia iiaVar = (iia) obj;
+                try {
+                    wg6 wg6Var2 = new wg6(iiaVar.l0.getContext(), 0, f);
+                    wg6Var2.a = i;
+                    iiaVar.v0.v0(wg6Var2);
+                    break;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                }
         }
-        this.c = true;
-        if (z) {
-            TransitionManager.beginDelayedTransition(this, this.b);
-        }
-        r64 r64Var = this.a;
-        r64Var.w = uv7.d4;
-        r64Var.n = -1;
-        r64Var.s = 0;
-        r64Var.r = bm.M(8.0f);
-        ViewGroup.LayoutParams layoutParams = r64Var.getLayoutParams();
-        layoutParams.width = -1;
-        r64Var.setLayoutParams(layoutParams);
-        bm.g3(new a34(this, onClickListener, (byte) 6), 500L);
-    }
-
-    public r64 getEndCloseView() {
-        return this.a;
     }
 }

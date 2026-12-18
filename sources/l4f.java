@@ -1,18 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class l4f {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
-    }
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    public static void b(boolean z) {
-        if (!z) {
-            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
+        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
+            return true;
+        }
+        Boolean bool2 = b;
+        if (bool2 == null) {
+            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+            b = bool2;
+        }
+        if (bool2.booleanValue()) {
+            return !iif.a() || Build.VERSION.SDK_INT >= 30;
+        }
+        return false;
     }
 }

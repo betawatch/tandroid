@@ -1,114 +1,87 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class sn0 extends na {
-    public CharSequence c;
-    public TLRPC.InputPeer d;
-    public TLRPC.Chat e;
-    public Object f;
-    public boolean g;
-    public long h;
-    public int i;
-    public int j;
-    public List k;
-    public byte l;
-    public TLObject m;
+public abstract class sn0 extends bn9 {
+    public int j3;
+    public int k3;
+    public boolean l3;
+    public int m3;
+    public boolean n3;
 
-    public static sn0 b(int i, TLRPC.Chat chat, boolean z) {
-        sn0 sn0Var = new sn0(9, false);
-        sn0Var.e = chat;
-        sn0Var.d = null;
-        sn0Var.g = z;
-        sn0Var.i = i;
-        return sn0Var;
+    public int G1() {
+        return cm.M(203.0f);
     }
 
-    public static sn0 c(CharSequence charSequence, boolean z) {
-        sn0 sn0Var = new sn0(7, false);
-        sn0Var.c = charSequence;
-        sn0Var.g = z;
-        return sn0Var;
+    public final void H1() {
+        if (getLayoutParams() == null) {
+            return;
+        }
+        if (!hwa.f()) {
+            this.j3 = 0;
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = 0;
+        } else {
+            this.j3 = G1();
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.j3;
+        }
     }
 
-    public static sn0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
-        sn0 sn0Var = new sn0(17, z);
-        sn0Var.i = i;
-        sn0Var.h = j;
-        sn0Var.m = tL_starsGiveawayOption;
-        sn0Var.g = z2;
-        return sn0Var;
+    @Override // bn9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        if (this.j3 == 0 || e1()) {
+            super.dispatchDraw(canvas);
+        } else {
+            canvas.clipRect(0, this.j3, getMeasuredWidth(), getMeasuredHeight() + this.m3);
+            super.dispatchDraw(canvas);
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static sn0 e(int i, int i2, ArrayList arrayList, boolean z) {
-        sn0 sn0Var = new sn0(11, i2 == i);
-        sn0Var.l = i;
-        sn0Var.g = z;
-        sn0Var.f = arrayList;
-        return sn0Var;
-    }
-
-    public static sn0 f(String str) {
-        sn0 sn0Var = new sn0(6, false);
-        sn0Var.c = str;
-        return sn0Var;
-    }
-
-    public static boolean g(List list, List list2) {
-        if (list != null) {
-            if (list2 == null || list.size() != list2.size()) {
-                return false;
-            }
-            for (int i = 0; i < list.size(); i++) {
-                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        if (list2 == null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override // na
-    public final boolean a(na naVar) {
-        sn0 sn0Var;
-        int i;
-        int i2;
-        if (this == naVar) {
-            return true;
-        }
-        if (sn0.class == naVar.getClass() && (i = (sn0Var = (sn0) naVar).a) == (i2 = this.a)) {
-            return i2 == 0 ? this.g == sn0Var.g : i == 17 ? this.i == sn0Var.i && this.h == sn0Var.h && this.m == sn0Var.m && this.g == sn0Var.g && this.b == sn0Var.b : i2 == 5 ? this.i == sn0Var.i && g(this.k, sn0Var.k) : i2 == 13 && this.i == sn0Var.i && TextUtils.equals(this.c, sn0Var.c);
-        }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || sn0.class != obj.getClass()) {
-            return false;
-        }
-        sn0 sn0Var = (sn0) obj;
-        int i = this.a;
-        if (i != sn0Var.a) {
-            return false;
-        }
-        if (i != 0) {
-            return i == 17 ? this.i == sn0Var.i && this.m == sn0Var.m : i == 5 ? g(this.k, sn0Var.k) : i == 13 ? TextUtils.equals(this.c, sn0Var.c) : this.e == sn0Var.e && this.f == sn0Var.f && this.d == sn0Var.d && this.m == sn0Var.m && this.g == sn0Var.g && this.i == sn0Var.i && this.j == sn0Var.j && this.h == sn0Var.h && this.l == sn0Var.l && TextUtils.equals(this.c, sn0Var.c);
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public boolean drawChild(Canvas canvas, View view, long j) {
+        if (view.getY() + view.getMeasuredHeight() >= this.j3 || this.n3 || e1()) {
+            return super.drawChild(canvas, view, j);
         }
         return true;
+    }
+
+    @Override // bn9, cu5
+    public final void e(Canvas canvas, RectF rectF) {
+        this.n3 = true;
+        super.e(canvas, rectF);
+        this.n3 = false;
+    }
+
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        H1();
+    }
+
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.l3 = true;
+        H1();
+        super.setPadding(getPaddingLeft(), this.k3 + this.j3, getPaddingRight(), getPaddingBottom());
+        this.l3 = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public void requestLayout() {
+        if (this.l3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.k3 = i2;
+        super.setPadding(i, i2 + this.j3, i3, i4);
     }
 }

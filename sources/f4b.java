@@ -1,15 +1,15 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class f4b {
+    public static final f4b b;
+    public final zr4 a = new zr4((byte) 0);
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class f4b extends b4b {
-    public final TL_stars.starGiftAttributePattern c;
-
-    public f4b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.a = stargiftattributepattern.name;
-        this.b = stargiftattributepattern.getRarityPermille();
-        this.c = stargiftattributepattern;
+    static {
+        f4b f4bVar = new f4b();
+        synchronized (f4b.class) {
+            b = f4bVar;
+        }
     }
 }

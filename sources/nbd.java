@@ -1,27 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class nbd implements vb5 {
-    public final /* synthetic */ obd a;
-    public final /* synthetic */ xbd b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ byte[] d;
+public final class nbd extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public nbd(obd obdVar, xbd xbdVar, long j, byte[] bArr) {
-        this.a = obdVar;
-        this.b = xbdVar;
-        this.c = j;
-        this.d = bArr;
+    static {
+        yqc.h(new nbd());
     }
 
-    @Override // vb5
-    public final void a() {
-        this.b.b(5, null, this.c);
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((obd) view).a(zqcVar.k, zqcVar.m, zqcVar.n);
     }
 
-    @Override // vb5
-    public final void b() {
-        this.b.b(3, null, this.c);
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new obd(context, f6cVar);
+    }
+
+    @Override // yqc
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // yqc
+    public final boolean g() {
+        return true;
     }
 }

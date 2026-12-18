@@ -1,25 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ic4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
+import android.media.metrics.LogSessionId;
+import android.os.Handler;
+import java.util.ArrayList;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ic4(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ic4 implements qq9 {
+    public final mk2 a = new mk2((byte) 11);
+    public final j04 b;
+    public final p97 c;
+    public final int d;
+    public final my e;
+    public final LogSessionId f;
+
+    public ic4(j04 j04Var, p97 p97Var, int i, my myVar, LogSessionId logSessionId) {
+        this.b = j04Var;
+        this.c = p97Var;
+        this.d = i;
+        this.e = myVar;
+        this.f = logSessionId;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ic4(int i) {
-        this.a = i;
+    @Override // qq9
+    public final qi0[] b(Handler handler, pc4 pc4Var, pc4 pc4Var2, pc4 pc4Var3, pc4 pc4Var4) {
+        ArrayList arrayList = new ArrayList();
+        j04 j04Var = this.b;
+        boolean z = j04Var.b;
+        my myVar = this.e;
+        mk2 mk2Var = this.a;
+        p97 p97Var = this.c;
+        if (!z) {
+            arrayList.add(new xb4(p97Var, mk2Var, myVar, this.f));
+        }
+        if (!j04Var.c) {
+            arrayList.add(new zb4(p97Var, this.d, mk2Var, myVar, this.f, j04Var.e));
+        }
+        return (qi0[]) arrayList.toArray(new qi0[0]);
+    }
+
+    @Override // qq9
+    public final void a(qi0 qi0Var) {
     }
 }

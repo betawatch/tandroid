@@ -1,30 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tq extends ss4 {
-    public final /* synthetic */ cr s;
-    public final /* synthetic */ fr w;
+public final class tq extends yk2 {
+    public boolean H;
+    public final sq r;
+    public Drawable s;
+    public ColorStateList w;
+    public PorterDuff.Mode x;
+    public boolean y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tq(fr frVar, fr frVar2, cr crVar) {
-        super(frVar2);
-        this.w = frVar;
-        this.s = crVar;
+    public tq(sq sqVar) {
+        super((Object) sqVar, (byte) 1);
+        this.w = null;
+        this.x = null;
+        this.y = false;
+        this.H = false;
+        this.r = sqVar;
     }
 
-    @Override // ss4
-    public final bua b() {
-        return this.s;
-    }
-
-    @Override // ss4
-    public final boolean c() {
-        fr frVar = this.w;
-        if (frVar.getInternalPopup().a()) {
-            return true;
+    @Override // yk2
+    public final void M(AttributeSet attributeSet, int i) {
+        super.M(attributeSet, R.attr.seekBarStyle);
+        sq sqVar = this.r;
+        Context context = sqVar.getContext();
+        int[] iArr = wh9.g;
+        e29 T = e29.T(context, attributeSet, iArr, R.attr.seekBarStyle);
+        TypedArray typedArray = (TypedArray) T.c;
+        c2d.k(sqVar, sqVar.getContext(), iArr, attributeSet, (TypedArray) T.c, R.attr.seekBarStyle);
+        Drawable H = T.H(0);
+        if (H != null) {
+            sqVar.setThumb(H);
         }
-        frVar.f.m(wq.b(frVar), wq.a(frVar));
-        return true;
+        Drawable G = T.G(1);
+        Drawable drawable = this.s;
+        if (drawable != null) {
+            drawable.setCallback(null);
+        }
+        this.s = G;
+        if (G != null) {
+            G.setCallback(sqVar);
+            G.setLayoutDirection(sqVar.getLayoutDirection());
+            if (G.isStateful()) {
+                G.setState(sqVar.getDrawableState());
+            }
+            g0();
+        }
+        sqVar.invalidate();
+        if (typedArray.hasValue(3)) {
+            this.x = sw3.b(typedArray.getInt(3, -1), this.x);
+            this.H = true;
+        }
+        if (typedArray.hasValue(2)) {
+            this.w = T.D(2);
+            this.y = true;
+        }
+        T.X();
+        g0();
+    }
+
+    public final void g0() {
+        Drawable drawable = this.s;
+        if (drawable != null) {
+            if (this.y || this.H) {
+                Drawable mutate = drawable.mutate();
+                this.s = mutate;
+                if (this.y) {
+                    mutate.setTintList(this.w);
+                }
+                if (this.H) {
+                    this.s.setTintMode(this.x);
+                }
+                if (this.s.isStateful()) {
+                    this.s.setState(this.r.getDrawableState());
+                }
+            }
+        }
+    }
+
+    public final void h0(Canvas canvas) {
+        if (this.s != null) {
+            int max = this.r.getMax();
+            if (max > 1) {
+                int intrinsicWidth = this.s.getIntrinsicWidth();
+                int intrinsicHeight = this.s.getIntrinsicHeight();
+                int i = intrinsicWidth >= 0 ? intrinsicWidth / 2 : 1;
+                int i2 = intrinsicHeight >= 0 ? intrinsicHeight / 2 : 1;
+                this.s.setBounds(-i, -i2, i, i2);
+                float width = ((r0.getWidth() - r0.getPaddingLeft()) - r0.getPaddingRight()) / max;
+                int save = canvas.save();
+                canvas.translate(r0.getPaddingLeft(), r0.getHeight() / 2);
+                for (int i3 = 0; i3 <= max; i3++) {
+                    this.s.draw(canvas);
+                    canvas.translate(width, 0.0f);
+                }
+                canvas.restoreToCount(save);
+            }
+        }
     }
 }

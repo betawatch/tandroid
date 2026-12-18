@@ -1,20 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class si7 extends fe2 {
+    public Runnable W;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class si7 {
-    public final TL_communities.CommunityPeer a;
-    public final TLRPC.Chat b;
-    public final TLRPC.User c;
-    public final TLRPC.Dialog d;
+    @Override // fe2, pg3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+            this.W = null;
+        }
+        ri7 ri7Var = new ri7(this, (byte) 0);
+        this.W = ri7Var;
+        cm.f3(ri7Var);
+    }
 
-    public si7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        this.a = communityPeer;
-        this.b = chat;
-        this.c = user;
-        this.d = dialog;
+    @Override // fe2
+    public final void V() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+            this.W = null;
+        }
+        if (g31.a) {
+            pj4.b("chatItemAnimator disable notifications");
+        }
+    }
+
+    @Override // fe2, pg3, ln9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            cm.r(runnable);
+        }
+        ri7 ri7Var = new ri7(this, (byte) 1);
+        this.W = ri7Var;
+        cm.f3(ri7Var);
+    }
+
+    @Override // pg3
+    public final void F() {
     }
 }

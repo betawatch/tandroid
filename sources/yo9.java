@@ -1,45 +1,31 @@
 // default package
 
-import android.os.SystemClock;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class yo9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bp9 b;
-
-    public /* synthetic */ yo9(bp9 bp9Var, byte b) {
-        this.a = b;
-        this.b = bp9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bp9 bp9Var = this.b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public class yo9 extends Handler {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yo9(Looper looper, byte b) {
+        super(looper);
         switch (b) {
-            case 0:
-                if (bp9Var.A2 >= 0) {
-                    long uptimeMillis = (bp9Var.z2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && bp9Var.isFocused()) {
-                        bp9Var.postDelayed(this, uptimeMillis);
-                        break;
-                    } else {
-                        int i = bp9Var.A2;
-                        bp9Var.A2 = -1;
-                        bp9Var.setInputType(i);
-                        break;
-                    }
-                }
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
                 break;
             default:
-                if (!gyb.f1()) {
-                    bp9Var.K();
-                    break;
-                } else {
-                    bp9Var.postDelayed(this, 100L);
-                    break;
-                }
+                Looper.getMainLooper();
+                break;
         }
+    }
+
+    public yo9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

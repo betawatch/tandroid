@@ -1,23 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class r0f {
-    public final Long a;
-    public final i0f b;
-    public final hze c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+import java.util.Iterator;
 
-    public /* synthetic */ r0f(it2 it2Var) {
-        this.a = (Long) it2Var.a;
-        this.b = (i0f) it2Var.b;
-        this.c = (hze) it2Var.c;
-        this.d = (Integer) it2Var.d;
-        this.e = (Integer) it2Var.e;
-        this.f = (Integer) it2Var.f;
-        this.g = (Integer) it2Var.h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class r0f {
+    public static final void a(i13 i13Var, Throwable th) {
+        Throwable runtimeException;
+        Iterator it = m13.a.iterator();
+        while (it.hasNext()) {
+            try {
+                ((zk) it.next()).c(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    v6f.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
+        }
+        try {
+            v6f.a(th, new jk3(i13Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

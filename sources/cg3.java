@@ -1,192 +1,133 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Map;
+import android.net.Uri;
+import android.os.SystemClock;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class cg3 extends mcc {
-    public static final cg3 F0 = new cg3(new bg3());
-    public static final String G0;
-    public static final String H0;
-    public static final String I0;
-    public static final String J0;
-    public static final String K0;
-    public static final String L0;
-    public static final String M0;
-    public static final String N0;
-    public static final String O0;
-    public static final String P0;
-    public static final String Q0;
-    public static final String R0;
-    public static final String S0;
-    public static final String T0;
-    public static final String U0;
-    public static final String V0;
-    public static final String W0;
-    public static final String X0;
-    public static final String Y0;
-    public final boolean A0;
-    public final boolean B0;
-    public final boolean C0;
-    public final SparseArray D0;
-    public final SparseBooleanArray E0;
-    public final boolean w0;
-    public final boolean x0;
-    public final boolean y0;
-    public final boolean z0;
+public final class cg3 {
+    public final us5 a;
+    public final HashMap b;
+    public final boolean c;
+    public final /* synthetic */ dg3 d;
 
-    static {
-        String str = smc.a;
-        G0 = "rs";
-        H0 = "rt";
-        I0 = "ru";
-        J0 = "rv";
-        K0 = "rw";
-        L0 = "rx";
-        M0 = "ry";
-        N0 = "rz";
-        O0 = "s0";
-        P0 = "s1";
-        Q0 = "s2";
-        R0 = "s3";
-        S0 = "s4";
-        T0 = "s5";
-        U0 = "s6";
-        V0 = "s7";
-        W0 = "s8";
-        X0 = "s9";
-        Y0 = "sa";
-    }
-
-    public cg3(bg3 bg3Var) {
-        super(bg3Var);
-        this.w0 = bg3Var.J;
-        this.x0 = bg3Var.K;
-        this.y0 = bg3Var.L;
-        this.z0 = bg3Var.M;
-        this.A0 = bg3Var.N;
-        this.B0 = bg3Var.O;
-        this.C0 = bg3Var.P;
-        this.D0 = bg3Var.Q;
-        this.E0 = bg3Var.R;
-    }
-
-    @Override // mcc
-    public final lcc a() {
-        return new bg3(this);
-    }
-
-    @Override // mcc
-    public final Bundle c() {
-        Bundle c = super.c();
-        c.putBoolean(G0, this.w0);
-        c.putBoolean(H0, false);
-        c.putBoolean(I0, this.x0);
-        c.putBoolean(U0, false);
-        c.putBoolean(J0, this.y0);
-        c.putBoolean(K0, false);
-        c.putBoolean(L0, false);
-        c.putBoolean(M0, false);
-        c.putBoolean(V0, false);
-        c.putBoolean(Y0, this.z0);
-        c.putBoolean(W0, this.A0);
-        c.putBoolean(N0, this.B0);
-        c.putBoolean(O0, false);
-        c.putBoolean(P0, this.C0);
-        c.putBoolean(X0, false);
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        SparseArray sparseArray = new SparseArray();
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray2 = this.D0;
-            if (i >= sparseArray2.size()) {
-                SparseBooleanArray sparseBooleanArray = this.E0;
-                int[] iArr = new int[sparseBooleanArray.size()];
-                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                    iArr[i2] = sparseBooleanArray.keyAt(i2);
-                }
-                c.putIntArray(T0, iArr);
-                return c;
-            }
-            int keyAt = sparseArray2.keyAt(i);
-            for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
-                if (entry.getValue() != null) {
-                    rfc.e();
-                    return null;
-                }
-                arrayList2.add((ecc) entry.getKey());
-                arrayList.add(Integer.valueOf(keyAt));
-            }
-            c.putIntArray(Q0, j1f.e(arrayList));
-            c.putParcelableArrayList(R0, n41.c(arrayList2, new y41((byte) 5)));
-            SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
-            if (sparseArray.size() > 0) {
-                sparseArray.keyAt(0);
-                zu2.t(sparseArray.valueAt(0));
-                throw null;
-            }
-            c.putSparseParcelableArray(S0, sparseArray3);
-            i++;
+    public cg3(dg3 dg3Var, us5 us5Var, boolean z) {
+        this.d = dg3Var;
+        this.a = us5Var;
+        HashMap hashMap = new HashMap();
+        xsc it = us5Var.a().iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            Uri uri = (Uri) us5Var.b.get(str);
+            uri.getClass();
+            hashMap.put(uri, new bg3(this.d, uri, str));
         }
+        this.b = hashMap;
+        this.c = z;
     }
 
-    @Override // mcc
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    public final boolean a(long j, Uri uri, String str) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        nif.q(hashMap.containsKey(uri));
+        bg3 bg3Var = (bg3) hashMap.get(uri);
+        bg3Var.getClass();
+        bg3Var.r = SystemClock.elapsedRealtime() + j;
+        dg3 dg3Var = this.d;
+        yr5 yr5Var = dg3Var.y;
+        if ((!(yr5Var != null && yr5Var.k && str == null) && f(str, false)) || !((uri2 = dg3Var.L) == null || uri.equals(uri2))) {
             return true;
         }
-        if (obj != null && cg3.class == obj.getClass()) {
-            cg3 cg3Var = (cg3) obj;
-            if (super.equals(cg3Var) && this.w0 == cg3Var.w0 && this.x0 == cg3Var.x0 && this.y0 == cg3Var.y0 && this.z0 == cg3Var.z0 && this.A0 == cg3Var.A0 && this.B0 == cg3Var.B0 && this.C0 == cg3Var.C0) {
-                SparseBooleanArray sparseBooleanArray = cg3Var.E0;
-                SparseBooleanArray sparseBooleanArray2 = this.E0;
-                int size = sparseBooleanArray2.size();
-                if (sparseBooleanArray.size() == size) {
-                    int i = 0;
-                    while (true) {
-                        if (i >= size) {
-                            SparseArray sparseArray = cg3Var.D0;
-                            SparseArray sparseArray2 = this.D0;
-                            int size2 = sparseArray2.size();
-                            if (sparseArray.size() == size2) {
-                                for (int i2 = 0; i2 < size2; i2++) {
-                                    int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
-                                    if (indexOfKey >= 0) {
-                                        Map map = (Map) sparseArray2.valueAt(i2);
-                                        Map map2 = (Map) sparseArray.valueAt(indexOfKey);
-                                        if (map2.size() == map.size()) {
-                                            for (Map.Entry entry : map.entrySet()) {
-                                                ecc eccVar = (ecc) entry.getKey();
-                                                if (map2.containsKey(eccVar) && Objects.equals(entry.getValue(), map2.get(eccVar))) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                return true;
-                            }
-                        } else {
-                            if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
-                                break;
-                            }
-                            i++;
-                        }
-                    }
-                }
+        uz5 uz5Var = dg3Var.H;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        for (int i = 0; i < uz5Var.size(); i++) {
+            Uri b = ((us5) uz5Var.get(i)).b();
+            cg3 cg3Var = (cg3) dg3Var.d.get(b);
+            cg3Var.getClass();
+            if (!cg3Var.c(elapsedRealtime, b)) {
+                dg3Var.L = b;
+                cg3Var.d(b, dg3Var.d(b));
+                return true;
             }
         }
         return false;
     }
 
-    @Override // mcc
-    public final int hashCode() {
-        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
+    public final js5 b(Uri uri) {
+        HashMap hashMap = this.b;
+        nif.q(hashMap.containsKey(uri));
+        bg3 bg3Var = (bg3) hashMap.get(uri);
+        bg3Var.getClass();
+        return bg3Var.e;
+    }
+
+    public final boolean c(long j, Uri uri) {
+        HashMap hashMap = this.b;
+        nif.q(hashMap.containsKey(uri));
+        bg3 bg3Var = (bg3) hashMap.get(uri);
+        bg3Var.getClass();
+        return j <= bg3Var.r;
+    }
+
+    public final void d(Uri uri, Uri uri2) {
+        HashMap hashMap = this.b;
+        nif.q(hashMap.containsKey(uri));
+        bg3 bg3Var = (bg3) hashMap.get(uri);
+        bg3Var.getClass();
+        bg3Var.c(uri2);
+    }
+
+    public final void e(Uri uri, boolean z) {
+        HashMap hashMap = this.b;
+        nif.q(hashMap.containsKey(uri));
+        bg3 bg3Var = (bg3) hashMap.get(uri);
+        bg3Var.getClass();
+        bg3Var.c(z ? bg3Var.a() : bg3Var.a);
+    }
+
+    public final boolean f(String str, boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        us5 us5Var = this.a;
+        HashMap hashMap = this.b;
+        if (str == null) {
+            Iterator it = hashMap.values().iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    str = null;
+                    break;
+                }
+                bg3 bg3Var = (bg3) it.next();
+                if (!bg3Var.b.contains(us5Var.d) && elapsedRealtime > bg3Var.r) {
+                    str = (String) bg3Var.b.iterator().next();
+                    break;
+                }
+            }
+        } else {
+            for (bg3 bg3Var2 : hashMap.values()) {
+                if (bg3Var2.b.contains(str)) {
+                    bg3Var2.r = 0L;
+                }
+            }
+        }
+        if (str == null) {
+            return false;
+        }
+        Uri b = us5Var.b();
+        nif.q(us5Var.b.containsKey(str));
+        us5Var.d = str;
+        Uri b2 = us5Var.b();
+        dg3 dg3Var = this.d;
+        if (b.equals(dg3Var.L)) {
+            dg3Var.h(b2, z);
+        }
+        bg3 bg3Var3 = (bg3) hashMap.get(b);
+        bg3Var3.getClass();
+        bg3 bg3Var4 = (bg3) hashMap.get(b2);
+        bg3Var4.getClass();
+        bg3Var4.x = bg3Var3.x;
+        bg3Var3.x = false;
+        return true;
     }
 }

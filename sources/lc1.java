@@ -1,22 +1,24 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class lc1 extends qc1 {
+    public final /* synthetic */ mc1 l0;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class lc1 extends js2 {
-    public static final /* synthetic */ long c = cy.a.objectFieldOffset(lc1.class.getDeclaredField("_resumed$volatile"));
-    private volatile /* synthetic */ int _resumed$volatile;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lc1(mc1 mc1Var, int i) {
+        super(i);
+        this.l0 = mc1Var;
+    }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public lc1(jc1 jc1Var, Throwable th, boolean z) {
-        super(th, z);
-        if (th == null) {
-            th = new CancellationException("Continuation " + jc1Var + " was cancelled normally");
-        }
-        this._resumed$volatile = 0;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void finishFragment() {
+        setFinishing(true);
+        this.l0.dismiss();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void removeSelfFromStack() {
+        this.l0.dismiss();
     }
 }

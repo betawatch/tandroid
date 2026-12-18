@@ -1,49 +1,133 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class odf {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                e75 a = e75.a(context);
-                if (packageInfo != null) {
-                    if (!e75.b(packageInfo, false)) {
-                        if (e75.b(packageInfo, true)) {
-                            if (!a75.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
+public abstract class odf extends r3f {
+    private static Map<Object, odf> zzd = new ConcurrentHashMap();
+    protected qpf zzb;
+    private int zzc;
+
+    public odf() {
+        this.zza = 0;
+        this.zzb = qpf.f;
+        this.zzc = -1;
     }
 
-    public static boolean b(int i, Context context, String str) {
+    public static Object e(Method method, odf odfVar, Object... objArr) {
         try {
-            AppOpsManager appOpsManager = (AppOpsManager) led.a(context).a.getSystemService("appops");
-            if (appOpsManager == null) {
-                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+            return method.invoke(odfVar, objArr);
+        } catch (IllegalAccessException e) {
+            nhc.k("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
             }
-            appOpsManager.checkPackage(i, str);
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            nhc.k("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
+        }
+    }
+
+    public static odf f(Class cls) {
+        odf odfVar = zzd.get(cls);
+        if (odfVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                odfVar = zzd.get(cls);
+            } catch (ClassNotFoundException e) {
+                au3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (odfVar != null) {
+            return odfVar;
+        }
+        try {
+            odf odfVar2 = (odf) ((odf) jqf.a.allocateInstance(cls)).d(6);
+            if (odfVar2 != null) {
+                zzd.put(cls, odfVar2);
+                return odfVar2;
+            }
+            wzb.a();
+            return null;
+        } catch (InstantiationException e2) {
+            ffa.o(e2);
+            return null;
+        }
+    }
+
+    public static void g(Class cls, odf odfVar) {
+        zzd.put(cls, odfVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [aff, xdf] */
+    public static aff i() {
+        return xdf.d;
+    }
+
+    @Override // r3f
+    public final void b(int i) {
+        this.zzc = i;
+    }
+
+    @Override // r3f
+    public final int c() {
+        return this.zzc;
+    }
+
+    public abstract Object d(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
-        } catch (SecurityException unused) {
+        }
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
+        fmf fmfVar = fmf.c;
+        fmfVar.getClass();
+        return fmfVar.a(getClass()).f(this, (odf) obj);
+    }
+
+    public final int h() {
+        int i = this.zzc;
+        if (i != -1) {
+            return i;
+        }
+        fmf fmfVar = fmf.c;
+        fmfVar.getClass();
+        int zzb = fmfVar.a(getClass()).zzb(this);
+        this.zzc = zzb;
+        return zzb;
+    }
+
+    public final int hashCode() {
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        fmf fmfVar = fmf.c;
+        fmfVar.getClass();
+        int g = fmfVar.a(getClass()).g(this);
+        this.zza = g;
+        return g;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        wae.c(this, sb, 0);
+        return sb.toString();
     }
 }

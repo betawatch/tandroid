@@ -1,101 +1,77 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
+import android.os.SystemClock;
+import android.util.Pair;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class y44 extends ImageView {
-    public int a;
-    public qm b;
-    public boolean c;
-    public bn d;
-    public d44 e;
-    public final xt5[] f;
-    public float h;
-    public ValueAnimator n;
+public final /* synthetic */ class y44 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public y44(Context context) {
-        super(context);
-        this.f = new xt5[2];
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = gyb.c6;
-        zv9 V = gyb.V(gyb.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));
-        ezb M = izb.M(i);
-        setBackground(V);
-        izb.j(this, V, null, M, null);
+    public /* synthetic */ y44(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    public final void a(ny3 ny3Var, boolean z) {
-        setImageDrawable(ny3Var);
-        this.c = z;
-    }
-
-    public bn getSpan() {
-        return this.d;
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.h;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / bm.r) / 100.0f) + f;
-                this.h = min;
-                this.h = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
-            }
+    @Override // yvc
+    public final void a(Object obj) {
+        int i;
+        long j;
+        byte b = this.a;
+        long j2 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ResultCallback resultCallback = (ResultCallback) obj2;
+                jgd jgdVar = (jgd) obj;
+                if (resultCallback != null) {
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), jgdVar));
+                    break;
+                }
+                break;
+            case 1:
+                lkb lkbVar = (lkb) obj2;
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null) {
+                    v18.f(ztc.w0).d(new exa((Object) lkbVar, (Object) tL_messages_emojiGroups, this.b, (byte) 4));
+                    break;
+                }
+                break;
+            case 2:
+                prb prbVar = (prb) obj2;
+                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
+                ee eeVar = prbVar.K;
+                if (eeVar != null) {
+                    eeVar.b(350L);
+                    prbVar.K = null;
+                }
+                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
+                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
+                    while (i < tL_channels_channelParticipants.participants.size()) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                        TLRPC.Peer peer = channelParticipant.peer;
+                        if (peer != null) {
+                            j = gl3.n(peer);
+                            i = j < 0 ? i + 1 : 0;
+                        } else {
+                            j = channelParticipant.user_id;
+                        }
+                        tL_chatParticipant.user_id = j;
+                        tL_chatParticipants.participants.add(tL_chatParticipant);
+                    }
+                    prbVar.e(j2, tL_chatParticipants);
+                    break;
+                }
+                break;
+            default:
+                cm.g3(new gyc((s8d) obj2, (String) obj, (byte) 22), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
+                break;
         }
-        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
-        canvas.save();
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.n) != null) {
-                valueAnimator.removeAllListeners();
-                this.n.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.h;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.n = ofFloat;
-                ofFloat.addUpdateListener(new h02(this, (byte) 26));
-                this.n.addListener(new zi2(this, (byte) 20));
-                o40.p(5.0f, this.n);
-                this.n.setDuration(350L);
-                this.n.start();
-            }
-        }
-    }
-
-    public void setSpan(bn bnVar) {
-        this.d = bnVar;
     }
 }

@@ -1,55 +1,92 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'd' uses external variables
-	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
-	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class o02 {
-    public static final o02 d;
-    public static final o02 e;
-    public static final /* synthetic */ o02[] f;
-    public final n02 a;
-    public final n02 b;
-    public final int c;
+public final class o02 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    static {
-        n02 n02Var = n02.a;
-        n02 n02Var2 = n02.b;
-        o02 o02Var = new o02("VOICE_TO_VIDEO", 0, n02Var, n02Var2, R.raw.voice_and_video);
-        d = o02Var;
-        n02 n02Var3 = n02.c;
-        n02 n02Var4 = n02.d;
-        o02 o02Var2 = new o02("STICKER_TO_KEYBOARD", 1, n02Var3, n02Var4, R.raw.sticker_to_keyboard);
-        n02 n02Var5 = n02.e;
-        o02 o02Var3 = new o02("SMILE_TO_KEYBOARD", 2, n02Var5, n02Var4, R.raw.smile_to_keyboard);
-        o02 o02Var4 = new o02("VIDEO_TO_VOICE", 3, n02Var2, n02Var, R.raw.voice_and_video);
-        e = o02Var4;
-        o02 o02Var5 = new o02("KEYBOARD_TO_STICKER", 4, n02Var4, n02Var3, R.raw.keyboard_to_sticker);
-        n02 n02Var6 = n02.f;
-        f = new o02[]{o02Var, o02Var2, o02Var3, o02Var4, o02Var5, new o02("KEYBOARD_TO_GIF", 5, n02Var4, n02Var6, R.raw.keyboard_to_gif), new o02("KEYBOARD_TO_SMILE", 6, n02Var4, n02Var5, R.raw.keyboard_to_smile), new o02("GIF_TO_KEYBOARD", 7, n02Var6, n02Var4, R.raw.gif_to_keyboard), new o02("GIF_TO_SMILE", 8, n02Var6, n02Var5, R.raw.gif_to_smile), new o02("SMILE_TO_GIF", 9, n02Var5, n02Var6, R.raw.smile_to_gif), new o02("SMILE_TO_STICKER", 10, n02Var5, n02Var3, R.raw.smile_to_sticker), new o02("STICKER_TO_SMILE", 11, n02Var3, n02Var5, R.raw.sticker_to_smile)};
+    public o02(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
+        this.f = chatActivityEnterView;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    public o02(String str, int i, n02 n02Var, n02 n02Var2, int i2) {
-        this.a = n02Var;
-        this.b = n02Var2;
-        this.c = i2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        float f;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        boolean z = this.a;
+        if (z) {
+            float f2 = ChatActivityEnterView.j9;
+            chatActivityEnterView.i0();
+        }
+        zoa zoaVar = chatActivityEnterView.t0;
+        if (zoaVar != null) {
+            zoaVar.setVisibility(z ? 0 : 8);
+            chatActivityEnterView.t0.setAlpha(this.d);
+            chatActivityEnterView.t0.setTranslationX(this.e);
+            f = chatActivityEnterView.t0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.U0.setTranslationX(f);
+        chatActivityEnterView.K = f;
+        chatActivityEnterView.C2();
+        chatActivityEnterView.requestLayout();
     }
 
-    public static o02 valueOf(String str) {
-        return (o02) Enum.valueOf(o02.class, str);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        if (this.a) {
+            return;
+        }
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        zoa zoaVar = chatActivityEnterView.t0;
+        if (zoaVar != null) {
+            zoaVar.setVisibility(8);
+        }
+        chatActivityEnterView.U0.setTranslationX(0.0f);
+        chatActivityEnterView.K = 0.0f;
+        chatActivityEnterView.C2();
     }
 
-    public static o02[] values() {
-        return (o02[]) f.clone();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        float f;
+        boolean z = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        if (z) {
+            float f2 = ChatActivityEnterView.j9;
+            chatActivityEnterView.i0();
+            chatActivityEnterView.t0.setVisibility(0);
+        }
+        zoa zoaVar = chatActivityEnterView.t0;
+        if (zoaVar != null) {
+            zoaVar.setAlpha(this.b);
+            chatActivityEnterView.t0.setTranslationX(this.c);
+            f = chatActivityEnterView.t0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.U0.setTranslationX(f);
+        chatActivityEnterView.K = f;
+        chatActivityEnterView.C2();
+        dr0 dr0Var = chatActivityEnterView.p0;
+        if (dr0Var == null || dr0Var.getTag() != null) {
+            return;
+        }
+        chatActivityEnterView.F0.clear();
     }
 }

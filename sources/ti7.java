@@ -1,101 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ti7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+public final class ti7 extends bf2 {
+    public int qe;
+    public int re;
+    public int se;
+    public final /* synthetic */ ui7 te;
 
-    public ti7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ti7(ui7 ui7Var, Context context, int i, f6c f6cVar) {
+        super(context, i, true, null, f6cVar);
+        this.te = ui7Var;
+        this.qe = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.re = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.se = -1;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) oj7.s1(k5Var.a).T.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
+    @Override // bf2
+    public final a7b b3() {
+        return a7b.d(1, this, this.te.I);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.s2(r13)) == false) goto L33;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
-        TLRPC.Chat M0;
-        int i = k5Var.a;
-        if (!oj7.s1(i).D2(j) && !this.i.contains(Long.valueOf(j))) {
-            if (!this.h.contains(Long.valueOf(j))) {
-                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
-                    oj7 s1 = oj7.s1(i);
-                    by2 r = by2.r(i);
-                    if ((this.g & 32) == 0 || !s1.p2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
-                        if (!z && (this.g & 64) != 0) {
-                        }
-                        if (j > 0) {
-                            TLRPC.User X1 = s1.X1(Long.valueOf(j));
-                            if (X1 != null) {
-                                if (!X1.bot) {
-                                }
-                            }
-                        } else if (j < 0 && (M0 = s1.M0(Long.valueOf(-j))) != null) {
-                            if (bf2.Y(M0)) {
-                                int i2 = this.g;
-                                int i3 = oj7.x5;
-                                if ((i2 & i3) == i3) {
-                                }
-                            } else if (bf2.X(i, M0) || (!bf2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
+    @Override // android.view.View
+    public final boolean isPressed() {
         return false;
     }
 
-    public final boolean c() {
-        int i = this.g;
-        int i2 = oj7.w5;
-        return (i & 512) > 0;
-    }
-
-    public final boolean d() {
-        return this.a == 0;
-    }
-
-    public final boolean e() {
-        if (!c()) {
-            return false;
+    @Override // bf2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.Hb.x0 || i2 == 0 || this.qe == Integer.MAX_VALUE || i4 == 0 || this.re == Integer.MAX_VALUE) {
+            return;
         }
-        int i = this.g;
-        int i2 = oj7.w5;
-        return (i & 1024) > 0;
+        if (this.se == (getMessageObject() == null ? 0 : getMessageObject().f1())) {
+            if (!this.te.D0) {
+                setTranslationY(-(i2 - this.qe));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(i83.h).start();
+            }
+            this.qe = getTop();
+            this.re = getBottom();
+            this.se = getMessageObject() != null ? getMessageObject().f1() : 0;
+        }
     }
 }

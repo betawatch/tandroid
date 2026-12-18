@@ -1,67 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.p;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qb8 extends FrameLayout {
-    public final Paint a;
-    public float b;
-    public pza c;
-    public final /* synthetic */ p d;
+public final /* synthetic */ class qb8 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ic8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qb8(p pVar, Context context) {
-        super(context);
-        this.d = pVar;
-        this.a = new Paint(1);
-        setWillNotDraw(false);
+    public /* synthetic */ qb8(ic8 ic8Var, byte b) {
+        this.a = b;
+        this.b = ic8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        pza pzaVar = this.c;
-        if (pzaVar != null) {
-            pzaVar.d();
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ic8 ic8Var = this.b;
+        switch (b) {
+            case 0:
+                ic8Var.s0(false);
+                break;
+            default:
+                ic8Var.s0(false);
+                break;
         }
-        float f = z ? 1.0f : 0.0f;
-        if (!z2) {
-            this.b = f;
-            TextView textView = this.d.V;
-            if (textView != null) {
-                textView.setAlpha((f * 0.2f) + 0.8f);
-            }
-            invalidate();
-            return;
-        }
-        float f2 = this.b;
-        if (f2 == f) {
-            return;
-        }
-        pza pzaVar2 = new pza(new vo4(f2 * 100.0f));
-        qza qzaVar = new qza(f * 100.0f);
-        qzaVar.b(z ? 500.0f : 650.0f);
-        qzaVar.a(1.0f);
-        pzaVar2.m = qzaVar;
-        this.c = pzaVar2;
-        pzaVar2.b(new p20(this, (byte) 10));
-        this.c.a(new qx0(this, (byte) 7));
-        this.c.h();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = gyb.I6;
-        p pVar = this.d;
-        canvas.drawColor(pVar.getThemedColor(i));
-        int themedColor = pVar.getThemedColor(gyb.Ni);
-        Paint paint = this.a;
-        paint.setColor(themedColor);
-        canvas.drawCircle(ki6.a0 ? getWidth() - bm.M(28.0f) : bm.M(28.0f), -bm.M(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

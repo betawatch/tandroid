@@ -1,39 +1,39 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import androidx.media3.effect.SingleInputVideoGraph$Factory;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tv7 implements qv7 {
-    public final uv7 a;
-    public final WeakReference b;
-    public final int c;
+public final class tv7 implements bzc {
+    public final /* synthetic */ byte a;
+    public final ryc b;
 
-    public tv7(uv7 uv7Var, qv7 qv7Var) {
-        this.a = uv7Var;
-        this.b = new WeakReference(qv7Var);
-        this.c = System.identityHashCode(qv7Var);
+    public tv7() {
+        this.a = (byte) 1;
+        this.b = new jv8();
     }
 
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        qv7 qv7Var = (qv7) this.b.get();
-        if (qv7Var != null) {
-            qv7Var.didReceivedNotification(i, i2, objArr);
-        } else {
-            this.a.n(this, i);
+    @Override // bzc
+    public final dzc a(Context context, rp2 rp2Var, czc czcVar, Executor executor, long j, boolean z) {
+        byte b = this.a;
+        ryc rycVar = this.b;
+        switch (b) {
+            case 0:
+                return new uv7(context, (ui3) rycVar, rp2Var, czcVar, executor, z);
+            default:
+                try {
+                    return ((bzc) SingleInputVideoGraph$Factory.class.getConstructor(ryc.class).newInstance((jv8) rycVar)).a(context, rp2Var, czcVar, executor, j, z);
+                } catch (Exception e) {
+                    ffa.o(e);
+                    return null;
+                }
         }
     }
 
-    public final boolean equals(Object obj) {
-        qv7 qv7Var;
-        if (this != obj) {
-            return (obj instanceof tv7) && (qv7Var = (qv7) this.b.get()) != null && qv7Var == ((tv7) obj).b.get();
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c;
+    public tv7(ui3 ui3Var) {
+        this.a = (byte) 0;
+        this.b = ui3Var;
     }
 }

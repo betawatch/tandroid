@@ -1,52 +1,43 @@
 // default package
 
 import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class tl extends CharacterStyle {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class tl extends ClickableSpan {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ f6c c;
+    public final /* synthetic */ Runnable d;
 
-    public tl(wa9 wa9Var) {
-        this.a = (byte) 1;
-        this.b = wa9Var;
+    public tl(int i, int i2, f6c f6cVar, Runnable runnable) {
+        this.a = i;
+        this.b = i2;
+        this.c = f6cVar;
+        this.d = runnable;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                textPaint.setTypeface(bm.o());
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(gyb.u0(gyb.h6, (cyb) obj));
-                textPaint.setAlpha(alpha);
-                break;
-            case 1:
-                textPaint.setColor(gyb.s(gyb.p1(0.55f, textPaint.getColor()), gyb.p1(0.4f, ((wa9) obj).J)));
-                break;
-            case 2:
-                textPaint.setColor(gyb.s(gyb.p1(0.55f, textPaint.getColor()), gyb.p1(0.4f, gyb.u0(gyb.xi, ((jv9) obj).a))));
-                break;
-            case 3:
-                textPaint.setColor(((qzc) obj).t0);
-                break;
-            default:
-                float[] fArr = ((y1d) obj).b0;
-                int i = -9577217;
-                if (fArr != null) {
-                    i = hp2.f(fArr[8], g3d.p(-9577217, 0, fArr), g3d.p(-9577217, 3, fArr));
-                }
-                textPaint.setColor(i);
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        Runnable runnable = this.d;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 
-    public /* synthetic */ tl(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.a;
+        textPaint.setUnderlineText(i == 4);
+        int i2 = this.b;
+        if (i2 >= 0) {
+            textPaint.setColor(j6c.u0(i2, this.c));
+        }
+        if (i == 2) {
+            textPaint.setTypeface(cm.o());
+        }
     }
 }

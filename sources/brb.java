@@ -1,147 +1,109 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class brb implements et6 {
-    public final MediaCodec a;
-    public final cp6 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class brb extends FrameLayout {
+    public final hn a;
+    public float b;
+    private final Path c;
+    public final /* synthetic */ urb d;
 
-    public brb(MediaCodec mediaCodec, cp6 cp6Var) {
-        this.a = mediaCodec;
-        this.b = cp6Var;
-        if (Build.VERSION.SDK_INT < 35 || cp6Var == null) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public brb(urb urbVar, Context context) {
+        super(context);
+        this.d = urbVar;
+        this.a = new hn(250L, this, i83.h);
+        this.c = new Path();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float paddingTop;
+        float y;
+        urb urbVar = this.d;
+        View[] viewPages = urbVar.k1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        int i = 0;
+        while (i < viewPages.length) {
+            View view = viewPages[i];
+            if (view != null) {
+                prb prbVar = (prb) view;
+                float i2 = Utilities.i(1.0f - Math.abs(prbVar.getTranslationX() / prbVar.getMeasuredWidth()), 1.0f, f);
+                float f2 = this.b;
+                bn9 bn9Var = prbVar.f;
+                FrameLayout frameLayout = prbVar.e;
+                ug6 ug6Var = prbVar.h;
+                float f3 = (ug6Var.t || prbVar.a == 0) ? cm.q.y : f;
+                for (int i3 = 0; i3 < bn9Var.getChildCount(); i3++) {
+                    View childAt = bn9Var.getChildAt(i3);
+                    if (!ug6Var.t) {
+                        if (prbVar.a != 0) {
+                            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
+                                paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
+                                y = childAt.getTranslationY();
+                            } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
+                                paddingTop = frameLayout.getPaddingTop();
+                                y = childAt.getY();
+                            }
+                            f3 = y + paddingTop;
+                            break;
+                        }
+                        if (!(childAt instanceof orb)) {
+                            f3 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f3);
+                        }
+                    } else {
+                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
+                        float alpha = childAt.getAlpha();
+                        if (y2 < f3) {
+                            f3 = cm.U1(f3, y2, alpha);
+                        }
+                    }
+                }
+                this.b = (f3 * i2) + f2;
+                if (prbVar.getVisibility() == 0) {
+                    prbVar.k();
+                }
+            }
+            i++;
+            f = 0.0f;
         }
-        cp6Var.a(mediaCodec);
+        float e = this.a.e(false, this.b <= ((float) cm.m) ? 1.0f : 0.0f);
+        float max = Math.max(cm.m, this.b) - (cm.m * e);
+        this.b = max;
+        RectF rectF = cm.P;
+        rectF.set(urbVar.v0, max, getWidth() - urbVar.v0, cm.M(8.0f) + getHeight());
+        float X1 = cm.X1(e, cm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, X1, X1, urbVar.K1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, X1, X1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // et6
-    public final void e(int i, b73 b73Var, long j, int i2) {
-        this.a.queueSecureInputBuffer(i, 0, b73Var.i, j, i2);
-    }
-
-    @Override // et6
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override // et6
-    public final ByteBuffer getInputBuffer(int i) {
-        return this.a.getInputBuffer(i);
-    }
-
-    @Override // et6
-    public final ByteBuffer getOutputBuffer(int i) {
-        return this.a.getOutputBuffer(i);
-    }
-
-    @Override // et6
-    public final MediaFormat getOutputFormat() {
-        return this.a.getOutputFormat();
-    }
-
-    @Override // et6
-    public final void j(int i, int i2, int i3, long j) {
-        this.a.queueInputBuffer(i, 0, i2, j, i3);
-    }
-
-    @Override // et6
-    public final void k(int i) {
-        this.a.releaseOutputBuffer(i, false);
-    }
-
-    @Override // et6
-    public final void l() {
-        this.a.detachOutputSurface();
-    }
-
-    @Override // et6
-    public final void m(int i, long j) {
-        this.a.releaseOutputBuffer(i, j);
-    }
-
-    @Override // et6
-    public final int n() {
-        return this.a.dequeueInputBuffer(0L);
-    }
-
-    @Override // et6
-    public final int o(MediaCodec.BufferInfo bufferInfo) {
-        int dequeueOutputBuffer;
-        do {
-            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
-        } while (dequeueOutputBuffer == -3);
-        return dequeueOutputBuffer;
-    }
-
-    @Override // et6
-    public final boolean p(w64 w64Var) {
-        return false;
-    }
-
-    @Override // et6
-    public final void q(u1c u1cVar) {
-        u1cVar.run();
-    }
-
-    @Override // et6
-    public final void r(int i) {
-        this.a.setVideoScalingMode(i);
-    }
-
-    @Override // et6
-    public final void release() {
-        cp6 cp6Var = this.b;
-        MediaCodec mediaCodec = this.a;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 30 && i < 33) {
-                mediaCodec.stop();
-            }
-            if (i >= 35 && cp6Var != null) {
-                cp6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-        } catch (Throwable th) {
-            if (Build.VERSION.SDK_INT >= 35 && cp6Var != null) {
-                cp6Var.c(mediaCodec);
-            }
-            mediaCodec.release();
-            throw th;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        this.d.dismiss();
+        return true;
     }
 
-    @Override // et6
-    public final void s(Surface surface) {
-        this.a.setOutputSurface(surface);
-    }
-
-    @Override // et6
-    public final void setParameters(Bundle bundle) {
-        this.a.setParameters(bundle);
-    }
-
-    @Override // et6
-    public final void t(ArrayList arrayList) {
-        this.a.subscribeToVendorParameters(arrayList);
-    }
-
-    @Override // et6
-    public final void u(vt6 vt6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new my(this, vt6Var, (byte) 1), handler);
-    }
-
-    @Override // et6
-    public final void v(ArrayList arrayList) {
-        this.a.unsubscribeFromVendorParameters(arrayList);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

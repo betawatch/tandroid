@@ -1,66 +1,29 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.Arrays;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class uxc {
-    public boolean d;
-    public boolean e;
-    public int[] f;
-    public int g;
-    public int h;
-    public Rect i;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public final int[] a = new int[4];
-    public int j = -1;
-    public int k = -1;
+public final /* synthetic */ class uxc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoCapturerDevice b;
 
-    public static int a(int[] iArr, int i) {
-        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
+    public /* synthetic */ uxc(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
+        this.b = videoCapturerDevice;
     }
 
-    public static int c(int i, int i2) {
-        return (i & 16777215) | ((i2 * 17) << 24);
-    }
-
-    public final void b(nf1 nf1Var, boolean z, Rect rect, int[] iArr) {
-        int i;
-        int i2;
-        int width = rect.width();
-        int height = rect.height();
-        int i3 = !z ? 1 : 0;
-        int i4 = i3 * width;
-        while (true) {
-            int i5 = 0;
-            do {
-                int i6 = 0;
-                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
-                    if (nf1Var.b() < 4) {
-                        i = -1;
-                        i2 = 0;
-                        break;
-                    }
-                    i6 = (i6 << 4) | nf1Var.f(4);
-                }
-                i = i6 & 3;
-                i2 = i6 < 4 ? width : i6 >> 2;
-                int min = Math.min(i2, width - i5);
-                if (min > 0) {
-                    int i8 = i4 + min;
-                    Arrays.fill(iArr, i4, i8, this.a[i]);
-                    i5 += min;
-                    i4 = i8;
-                }
-            } while (i5 < width);
-            i3 += 2;
-            if (i3 >= height) {
-                return;
-            }
-            i4 = i3 * width;
-            nf1Var.c();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                break;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                break;
         }
     }
 }

@@ -1,60 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ao1 implements fw2 {
+public final /* synthetic */ class ao1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ zw1 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ ao1(gw1 gw1Var, byte b) {
+    public /* synthetic */ ao1(zw1 zw1Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = gw1Var;
+        this.b = zw1Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // fw2
-    public final void accept(Object obj) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        zw1 zw1Var = this.b;
+        switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                gw1 gw1Var = this.b;
-                if (intValue != 0) {
-                    gw1Var.kd(true);
-                    gw1Var.k(num.intValue(), 0, false, 0, true, 0);
-                    break;
-                } else {
-                    gw1Var.A1 = 0;
-                    gw1Var.kd(true);
-                    gw1Var.getMessagesController().B3(gw1Var.l6, gw1Var.c());
-                    break;
-                }
-            case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                gw1 gw1Var2 = this.b;
-                if (intValue2 != 0) {
-                    int i = gw1Var2.B1 - 1;
-                    gw1Var2.B1 = i;
-                    if (i <= 0) {
-                        gw1Var2.getMessagesController().A3(gw1Var2.l6, gw1Var2.c());
-                    }
-                    gw1Var2.jd(true);
-                    gw1Var2.k(num2.intValue(), 0, false, 0, true, 0);
-                    break;
-                } else {
-                    gw1Var2.B1 = 0;
-                    gw1Var2.jd(true);
-                    gw1Var2.getMessagesController().A3(gw1Var2.l6, gw1Var2.c());
-                    break;
-                }
+                zw1Var.Y9(j2, j);
+                break;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                gw1 gw1Var3 = this.b;
-                gw1Var3.x7 = booleanValue;
-                if (!booleanValue) {
-                    gw1Var3.M6();
-                    break;
-                }
+                zw1Var.w9(j2, j);
                 break;
         }
     }

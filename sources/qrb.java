@@ -1,83 +1,69 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_iv;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qrb implements Vector.TLDeserializer {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qrb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ uja c;
 
-    public /* synthetic */ qrb(byte b) {
+    public /* synthetic */ qrb(uja ujaVar, ArrayList arrayList, byte b) {
         this.a = b;
+        this.c = ujaVar;
+        this.b = arrayList;
     }
 
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        uja ujaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
             case 0:
-                return TLRPC.TL_chatInviteImporter.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TLRPC.DialogFilter.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TLRPC.ForumTopic.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.Dialog.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.EmojiGroup.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.TL_stickerPack.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.DialogPeer.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.TL_emojiLanguage.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.TL_readParticipantDate.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.TL_messages_searchCounter.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.TL_dialogFilterSuggested.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.TL_transcriptionModel.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TLRPC.TL_voipModel.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.TL_highScore.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.TL_missingInvitee.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.TL_messageViews.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.InlineQueryPeerType.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.TL_quickReply.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TLRPC.savedDialog.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.TL_savedReactionTag.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_searchResultsCalendarPeriod.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_searchResultPosition.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.TL_sponsoredMessage.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.TL_stickerKeyword.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TL_iv.RichMessage.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.MessagePeerVote.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.TL_bankCardOpenUrl.TLdeserialize(inputSerializedData, i, z);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ujaVar.removeView((View) arrayList.get(i));
+                }
+                ujaVar.getClass();
+                rrb rrbVar = (rrb) ujaVar.n;
+                ujaVar.h.clear();
+                ujaVar.b = null;
+                ujaVar.c = false;
+                rrbVar.b.setAllowDrawCursor(true);
+                frb frbVar = rrbVar.h;
+                if (frbVar != null) {
+                    frbVar.run();
+                }
+                if (rrbVar.P) {
+                    rrbVar.fullScroll(v18.N1);
+                    rrbVar.P = false;
+                    break;
+                }
+                break;
             default:
-                return TLRPC.TL_premiumGiftCodeOption.TLdeserialize(inputSerializedData, i, z);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ujaVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = ujaVar.h;
+                rrb rrbVar2 = (rrb) ujaVar.n;
+                arrayList2.clear();
+                ujaVar.b = null;
+                ujaVar.c = false;
+                rrbVar2.b.setAllowDrawCursor(true);
+                frb frbVar2 = rrbVar2.h;
+                if (frbVar2 != null) {
+                    frbVar2.run();
+                }
+                if (rrbVar2.P) {
+                    rrbVar2.fullScroll(v18.N1);
+                    rrbVar2.P = false;
+                    break;
+                }
+                break;
         }
     }
 }

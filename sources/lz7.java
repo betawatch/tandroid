@@ -1,7 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface lz7 {
-    void A2(Object obj);
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class lz7 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public long F;
+    public TL_feed.FeedPosition G;
+    public TL_feed.FeedPosition H;
+    public xy7 I;
+    public kz7 g;
+    public f87 h;
+    public ez7 i;
+    public FrameLayout j;
+    public nz7 k;
+    public LinearLayout l;
+    public ImageView m;
+    public TextView n;
+    public Boolean o;
+    public ViewGroup p;
+    public js4 q;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public int r = Utilities.b.nextInt(3);
+    public final HashMap J = new HashMap();
 }

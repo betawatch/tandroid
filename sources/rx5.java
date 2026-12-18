@@ -1,8 +1,19 @@
 // default package
 
-import java.util.RandomAccess;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class rx5 extends t3 implements RandomAccess {
+public final class rx5 extends ys7 implements qx5 {
+    public final lf4 f;
+
+    public rx5(tu6 tu6Var, Executor executor, lf4 lf4Var) {
+        super(tu6Var, executor);
+        this.f = lf4Var;
+    }
+
+    @Override // z88
+    public final lf4[] a() {
+        return new lf4[]{this.f};
+    }
 }

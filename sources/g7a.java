@@ -1,48 +1,28 @@
 // default package
 
-import android.view.View;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g7a implements yz7, vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j7a b;
+public final class g7a implements c8a {
+    public final /* synthetic */ r7a a;
 
-    public /* synthetic */ g7a(j7a j7aVar, byte b) {
-        this.a = b;
-        this.b = j7aVar;
+    public g7a(r7a r7aVar) {
+        this.a = r7aVar;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        j7a j7aVar = this.b;
-        switch (b) {
-            case 1:
-                de deVar2 = j7aVar.d0;
-                if (deVar2 != null) {
-                    deVar2.dismiss();
-                    break;
-                }
-                break;
-            default:
-                de deVar3 = j7aVar.d0;
-                if (deVar3 != null) {
-                    deVar3.dismiss();
-                    j7aVar.d0 = null;
-                }
-                j7aVar.dismiss();
-                break;
-        }
+    @Override // c8a
+    public final void a(int i, int i2) {
+        cm.f3(new iu(this, i / i2, (byte) 5));
     }
 
-    @Override // yz7
-    public final rdd r1(View view, rdd rddVar) {
-        xw5 I0 = bm.I0(rddVar, false);
-        j7a j7aVar = this.b;
-        j7aVar.e = I0;
-        j7aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
-        j7aVar.b.requestLayout();
-        return rdd.b;
+    @Override // c8a
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // c8a
+    public final Surface getSurface() {
+        return this.a.u0;
     }
 }

@@ -1,41 +1,16 @@
 // default package
 
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fp9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vy0 b;
-    public final /* synthetic */ Runnable c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class fp9 extends c4 {
+    public static final Parcelable.Creator<fp9> CREATOR = new k97((byte) 16);
 
-    public /* synthetic */ fp9(vy0 vy0Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = vy0Var;
-        this.c = runnable;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        vy0 vy0Var = this.b;
-        switch (b) {
-            case 0:
-                vy0Var.dismiss();
-                runnable.run();
-                break;
-            case 1:
-                vy0Var.dismiss();
-                runnable.run();
-                break;
-            default:
-                vy0Var.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        hkf.s(parcel, hkf.r(parcel, 20293));
     }
 }

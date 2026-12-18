@@ -1,32 +1,91 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cn8 implements ValueAnimator.AnimatorUpdateListener {
+public final class cn8 implements qo8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ en8 b;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ fn8 d;
 
-    public /* synthetic */ cn8(en8 en8Var, byte b) {
+    public /* synthetic */ cn8(fn8 fn8Var, HashMap hashMap, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = en8Var;
+        this.d = fn8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // qo8
+    public final void J() {
         byte b = this.a;
-        en8 en8Var = this.b;
+    }
+
+    @Override // qo8
+    public final void N(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        fn8 fn8Var = this.d;
         switch (b) {
             case 0:
-                en8Var.getClass();
-                en8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                en8Var.invalidate();
+                fn8Var.removeSelfFromStack();
+                if (!z) {
+                    fn8Var.h0(hashMap, arrayList, z2, i);
+                    break;
+                }
                 break;
             default:
-                en8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                en8Var.invalidate();
+                fn8Var.removeSelfFromStack();
+                if (!z) {
+                    fn8Var.h0(hashMap, arrayList, z2, i);
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // qo8
+    public final boolean f() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // qo8
+    public final void q() {
+        byte b = this.a;
+    }
+
+    @Override // qo8
+    public final void t(Editable editable) {
+        byte b = this.a;
+        fn8 fn8Var = this.d;
+        switch (b) {
+            case 0:
+                yz3 yz3Var = fn8Var.S;
+                fn8Var.a = editable;
+                yz3Var.setText(editable);
+                break;
+            default:
+                yz3 yz3Var2 = fn8Var.S;
+                fn8Var.a = editable;
+                yz3Var2.setText(editable);
+                break;
+        }
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void d() {
     }
 }

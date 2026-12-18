@@ -1,94 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gu0 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1;
+public final class gu0 extends bp3 {
+    public final /* synthetic */ o M4;
+    public final /* synthetic */ iu0 N4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gu0(c5a c5aVar, Context context) {
-        super(context);
-        this.N1 = (byte) 5;
+    public gu0(iu0 iu0Var, Bundle bundle, o oVar) {
+        super(bundle);
+        this.N4 = iu0Var;
+        this.M4 = oVar;
     }
 
-    @Override // cx3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 4:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+    @Override // bp3
+    public final boolean l3() {
+        return true;
+    }
+
+    @Override // bp3, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        iu0 iu0Var = this.N4;
+        if (iu0Var.W1) {
+            return;
         }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, cx3, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.N1) {
-            case 0:
-                super.onDetachedFromWindow();
-                bm.w1(this);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                bm.w1(this);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 2:
-                if (isEnabled()) {
-                    break;
-                }
-                break;
-            case 5:
-                if (isEnabled()) {
-                    motionEvent.getAction();
-                    break;
-                }
-                break;
-            case 6:
-                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
-            case 7:
-                if (motionEvent.getAction() == 0 && !bm.H3(this)) {
-                    clearFocus();
-                    requestFocus();
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gu0(Context context, byte b) {
-        super(context);
-        this.N1 = b;
+        iu0Var.W1 = true;
+        this.M4.a("USER_DECLINED", null);
     }
 }

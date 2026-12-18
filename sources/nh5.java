@@ -1,23 +1,38 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class nh5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ oh5 a;
+public final /* synthetic */ class nh5 implements rvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rk5 b;
 
-    public nh5(oh5 oh5Var) {
-        this.a = oh5Var;
+    public /* synthetic */ nh5(rk5 rk5Var, byte b) {
+        this.a = b;
+        this.b = rk5Var;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        bm.f3(new ra5(this.a, (byte) 9));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        bm.f3(new ra5(this.a, (byte) 9));
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        rk5 rk5Var = this.b;
+        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        switch (b) {
+            case 0:
+                if (updates != null) {
+                    ep7.s1(rk5Var.m1.a).Z3(updates, false);
+                } else {
+                    rk5Var.getClass();
+                }
+                cm.f3(new gh5(rk5Var, (byte) 8));
+                break;
+            default:
+                if (updates != null) {
+                    ep7.s1(rk5Var.m1.a).Z3(updates, false);
+                    break;
+                }
+                break;
+        }
     }
 }

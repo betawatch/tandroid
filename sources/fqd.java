@@ -1,34 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class fqd extends c4 {
-    public static final Parcelable.Creator<fqd> CREATOR = new hpd((byte) 7);
-    public final String a;
+public final class fqd {
+    public final byte a;
+    public final long b;
 
-    public fqd(String str) {
-        this.a = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public fqd(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof fqd) {
-            return l6f.a(this.a, ((fqd) obj).a);
+        if (obj == this) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof fqd)) {
+            return false;
+        }
+        fqd fqdVar = (fqd) obj;
+        return this.a == fqdVar.a && this.b == fqdVar.b;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 1, this.a);
-        q9f.s(parcel, r);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return ny6.p(sb, this.b, "}");
     }
 }

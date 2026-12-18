@@ -1,91 +1,89 @@
 // default package
 
-import android.graphics.Typeface;
-import android.provider.Settings;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nc5 implements Runnable {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nc5 implements rvc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xf5 b;
+    public final /* synthetic */ c b;
 
-    public /* synthetic */ nc5(xf5 xf5Var, byte b) {
+    public /* synthetic */ nc5(c cVar, byte b) {
         this.a = b;
-        this.b = xf5Var;
+        this.b = cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        xf5 xf5Var = this.b;
+        c cVar = this.b;
         switch (b) {
             case 0:
-                if (!xf5Var.d1()) {
-                    LaunchActivity launchActivity = xf5Var.X1;
-                    Typeface typeface = bm.a;
-                    if (Settings.canDrawOverlays(launchActivity)) {
-                        fh5.g0 = false;
-                        break;
-                    }
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                cVar.F = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.W();
+                    break;
                 }
                 break;
             case 1:
-                xf5Var.J0();
-                break;
-            case 2:
-                if (xf5Var.P2 != null && xf5Var.G3 && VoIPService.getSharedInstance() != null) {
-                    try {
-                        xf5Var.r1.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    sb.append(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    c.m(sb.toString());
+                    cVar.p0();
+                    break;
+                } else {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (walletState instanceof TL_wallet.TL_walletState) {
+                        TL_wallet.WalletState walletState2 = cVar.e;
+                        if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                            TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                            if (currentTimeMillis - cVar.k < 30000) {
+                                tL_walletState2.balance = tL_walletState.balance;
+                            } else {
+                                cVar.l = false;
+                            }
+                            cVar.e = walletState;
+                            cVar.Y();
+                            cVar.W();
+                            cVar.p0();
+                            break;
+                        }
                     }
-                    xf5Var.C1(1, true);
-                    bm.g3(xf5Var.l4, 80L);
-                    xf5Var.G3 = false;
-                    xf5Var.H3 = true;
-                    break;
+                    cVar.l = false;
+                    cVar.e = walletState;
+                    cVar.Y();
+                    cVar.W();
+                    cVar.p0();
                 }
-                break;
-            case 3:
-                int i = xf5Var.I3;
-                if (i == 1 || i == 2 || i == 6 || i == 5) {
-                    xf5Var.G1(true, false);
-                    break;
-                }
-            case 4:
-                xf5Var.J0();
-                xf5Var.G0();
-                xf5Var.F0();
-                xf5Var.u1.setTranslationY((-xf5Var.s3.d()) + xf5Var.b.getPaddingBottom());
-                xf5Var.v1.invalidate();
-                xf5Var.K0();
-                xf5Var.b.invalidate();
-                break;
-            case 5:
-                xf5Var.dismiss();
-                break;
-            case 6:
-                xf5Var.D1();
-                bm.g3(xf5Var.t3, 1000L);
-                break;
-            case 7:
-                ye5 ye5Var = xf5Var.g2;
-                if (ye5Var != null) {
-                    ye5Var.show();
-                    break;
-                }
-                break;
-            case 8:
-                xf5Var.i5 = null;
-                xf5Var.y1(true);
-                break;
-            case 9:
-                xf5Var.k1();
                 break;
             default:
-                oj7.s1(xf5Var.j1.a).j0(null);
-                break;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.E = -1;
+                if (updates != null) {
+                    Utilities.d.b(new hm4(cVar, updates, (byte) 25));
+                    break;
+                } else {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    sb2.append(tL_error2 != null ? tL_error2.text : "NULL_ERROR");
+                    c.m(sb2.toString());
+                    break;
+                }
         }
     }
 }

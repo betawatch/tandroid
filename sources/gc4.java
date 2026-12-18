@@ -1,94 +1,25 @@
 // default package
 
 import android.content.Context;
+import android.media.metrics.LogSessionId;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class gc4 extends jx4 {
-    public final /* synthetic */ byte j0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class gc4 {
+    public final Context a;
+    public final f63 b;
+    public final vh3 c;
+    public final LogSessionId d;
+    public final sxb e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gc4(pu8 pu8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.j0 = (byte) 4;
-    }
-
-    @Override // jx4
-    public final void g() {
-        switch (this.j0) {
-            case 4:
-                boolean z = o21.a;
-                break;
-        }
-    }
-
-    @Override // jx4
-    public final void n() {
-        switch (this.j0) {
-            case 5:
-                break;
-            default:
-                super.n();
-                break;
-        }
-    }
-
-    @Override // jx4, android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // jx4, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gc4(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.j0 = b;
-    }
-
-    private final void p() {
+    public gc4(Context context, f63 f63Var, LogSessionId logSessionId) {
+        this.a = context;
+        this.b = f63Var;
+        zh3 zh3Var = new zh3();
+        zh3Var.G = true;
+        zh3Var.N = false;
+        this.c = new vh3(new ai3(zh3Var));
+        this.d = logSessionId;
+        this.e = new f60((byte) 3);
     }
 }

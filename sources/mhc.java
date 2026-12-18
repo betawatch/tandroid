@@ -1,135 +1,79 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.Locale;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class mhc extends fg9 {
-    public final Context c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
+public final /* synthetic */ class mhc implements e6, qo7, x12, i68, sm9 {
+    public final /* synthetic */ lic a;
 
-    public mhc(TwoStepVerificationActivity twoStepVerificationActivity, Context context) {
-        this.d = twoStepVerificationActivity;
-        this.c = context;
+    public /* synthetic */ mhc(lic licVar) {
+        this.a = licVar;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return hh9Var.f == 0;
+    @Override // i68
+    public final cod J0(View view, cod codVar) {
+        int i = codVar.a.f(519).d;
+        lic licVar = this.a;
+        licVar.k1 = i;
+        hic hicVar = licVar.v0;
+        if (hicVar != null) {
+            hicVar.setPadding(0, 0, 0, i);
+        }
+        ogc ogcVar = licVar.n;
+        if (ogcVar != null) {
+            ((TextView) ogcVar.d).setTranslationY((-licVar.k1) - licVar.j1);
+        }
+        licVar.h.setTranslationY(((-licVar.b1) - licVar.k1) - licVar.j1);
+        licVar.K0();
+        return cod.b;
     }
 
-    @Override // lg9
-    public final int b() {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (twoStepVerificationActivity.x || twoStepVerificationActivity.E == null) {
-            return 0;
-        }
-        return twoStepVerificationActivity.W;
+    @Override // qo7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.S0(tL_error);
     }
 
-    @Override // lg9
-    public final int d(int i) {
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (i == twoStepVerificationActivity.L || i == twoStepVerificationActivity.O || i == twoStepVerificationActivity.V) {
-            return 1;
-        }
-        if (i == twoStepVerificationActivity.P) {
-            return 2;
-        }
-        if (i == twoStepVerificationActivity.R) {
-            return 3;
-        }
-        return i == twoStepVerificationActivity.S ? 4 : 0;
+    @Override // sm9
+    public final boolean f(float f, float f2, int i, View view) {
+        return this.a.R0(view, f);
     }
 
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        int i2;
-        int i3;
-        int i4 = hh9Var.f;
-        View view = hh9Var.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        if (i4 != 0) {
-            if (i4 == 1) {
-                qvb qvbVar = (qvb) view;
-                if (i == twoStepVerificationActivity.L) {
-                    qvbVar.setText(ki6.M0(2131745182, null));
-                    return;
-                }
-                if (i == twoStepVerificationActivity.O) {
-                    qvbVar.setText(ki6.M0(2131751101, null));
-                    return;
-                } else {
-                    if (i == twoStepVerificationActivity.V) {
-                        int max = Math.max(1, twoStepVerificationActivity.E.pending_reset_date - twoStepVerificationActivity.getConnectionsManager().getCurrentTime());
-                        qvbVar.setText(ki6.a0("RestorePasswordResetIn", null, 2131745708, max > 86400 ? ki6.G(max / 86400, "Days", new Object[0]) : max >= 3600 ? ki6.G(max / 3600, "Hours", new Object[0]) : String.format(Locale.US, "%02d:%02d", Integer.valueOf(max / 60), Integer.valueOf(max % 60))));
-                        return;
-                    }
-                    return;
-                }
+    @Override // x12
+    public final void g(boolean z, boolean z2) {
+        lic licVar = this.a;
+        licVar.Y0.j(licVar.V0.b(), z, z2);
+    }
+
+    @Override // e6
+    public final void i(Canvas canvas, float f, Rect rect, Paint paint) {
+        if (hwa.f()) {
+            lic licVar = this.a;
+            if (licVar.m1 != null) {
+                canvas.save();
+                canvas.translate(0.0f, -f);
+                licVar.m1.t(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
+                canvas.restore();
+                int alpha = paint.getAlpha();
+                paint.setAlpha(v18.H2);
+                canvas.drawRect(rect, paint);
+                paint.setAlpha(alpha);
+                return;
             }
-            return;
         }
-        ywb ywbVar = (ywb) view;
-        if (i == twoStepVerificationActivity.T || i == twoStepVerificationActivity.U) {
-            izb.X(ywbVar.getTextView(), gyb.k6, null);
-        } else {
-            izb.X(ywbVar.getTextView(), gyb.A6, null);
-        }
-        i2 = twoStepVerificationActivity.changePasswordRow;
-        if (i == i2) {
-            ywbVar.b(ki6.M0(2131752516, null), true);
-            return;
-        }
-        if (i == twoStepVerificationActivity.K) {
-            ywbVar.b(ki6.M0(2131745183, null), true);
-            return;
-        }
-        i3 = twoStepVerificationActivity.turnPasswordOffRow;
-        if (i == i3) {
-            ywbVar.b(ki6.M0(2131743500, null), true);
-            return;
-        }
-        if (i == twoStepVerificationActivity.N) {
-            ywbVar.b(ki6.M0(2131752506, null), false);
-            return;
-        }
-        if (i == twoStepVerificationActivity.M) {
-            ywbVar.b(ki6.M0(2131745149, null), false);
-        } else if (i == twoStepVerificationActivity.T) {
-            ywbVar.b(ki6.M0(twoStepVerificationActivity.E.pending_reset_date == 0 ? 2131750545 : 2131745732, null), false);
-        } else if (i == twoStepVerificationActivity.U) {
-            ywbVar.b(ki6.M0(2131752546, null), false);
-        }
+        canvas.drawRect(rect, paint);
     }
 
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        View ywbVar;
-        Context context = this.c;
-        if (i != 0) {
-            TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-            if (i == 2) {
-                ywbVar = twoStepVerificationActivity.d;
-                bm.E2(ywbVar);
-            } else if (i != 3) {
-                ywbVar = i != 4 ? new qvb(context) : new cma(context, (ss9) null);
-            } else {
-                ywbVar = twoStepVerificationActivity.n;
-                bm.E2(ywbVar);
-            }
-        } else {
-            ywbVar = new ywb(context);
-        }
-        qf9 qf9Var = new qf9(ywbVar);
-        if (i != 2 && i != 3) {
-            return qf9Var;
-        }
-        qf9Var.q(false);
-        return qf9Var;
+    @Override // sm9
+    public final void e() {
+    }
+
+    @Override // sm9
+    public final void j(float f) {
     }
 }

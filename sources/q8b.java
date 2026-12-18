@@ -1,97 +1,84 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class q8b implements TextWatcher {
-    public boolean a;
-    public int b = 2;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ b38 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ o61 h;
-    public final /* synthetic */ TextView n;
-
-    public q8b(EditTextBoldCursor editTextBoldCursor, b38 b38Var, long j, boolean z, o61 o61Var, TextView textView) {
-        this.c = editTextBoldCursor;
-        this.d = b38Var;
-        this.e = j;
-        this.f = z;
-        this.h = o61Var;
-        this.n = textView;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class q8b extends yqc {
+    static {
+        yqc.h(new q8b());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        long j;
-        if (this.a) {
-            return;
-        }
-        try {
-            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
-            try {
-                if (j > oj7.s1(ilc.t0).n4.A2.f()) {
-                    this.a = true;
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    j = oj7.s1(ilc.t0).n4.A2.f();
-                    editTextBoldCursor.setText(Long.toString(j));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    b38 b38Var = this.d;
-                    int i = -this.b;
-                    this.b = i;
-                    bm.D3(i, b38Var, null);
-                }
-            } catch (Exception unused) {
-                this.a = true;
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                long j2 = this.e;
-                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
-                EditTextBoldCursor editTextBoldCursor4 = this.c;
-                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
-                this.a = false;
-                if (!this.f) {
-                }
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.n;
-                if (j != 0) {
-                }
-            }
-        } catch (Exception unused2) {
-            j = 0;
-        }
-        this.a = false;
-        if (!this.f) {
-            this.h.setEnabled(j > 0);
-        }
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.n;
-        if (j != 0) {
-            textView2.animate().alpha(0.0f).start();
-            this.n.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        this.n.setText("≈" + mj0.h().e((long) ((j / 1000.0d) * oj7.s1(ilc.t0).n4.B3.i), "USD"));
+    public static zqc i(int i, p8b p8bVar) {
+        zqc M = zqc.M(q8b.class);
+        M.v = 1;
+        M.A = i;
+        M.H = p8bVar;
+        return M;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        String str;
+        r8b r8bVar = (r8b) view;
+        p8b p8bVar = (p8b) zqcVar.H;
+        int i = zqcVar.A;
+        Integer[] numArr = new Integer[1];
+        r8bVar.s = i == 0;
+        xf0 xf0Var = r8bVar.d;
+        TextView textView = r8bVar.e;
+        l75 l75Var = r8bVar.c;
+        r8bVar.w = p8bVar;
+        if (i == 0) {
+            l75Var.e(null);
+            l75Var.f(null);
+            TL_stars.starGiftAttributeModel stargiftattributemodel = p8bVar.c;
+            textView.setText(stargiftattributemodel.name);
+            r8bVar.b(80, zqcVar.H, stargiftattributemodel.document, true);
+            xf0Var.setColorFilter(null);
+            l75Var.B = j6c.xi;
+            str = pcb.w1(stargiftattributemodel.rarity, numArr);
+        } else if (i == 1) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = p8bVar.a;
+            TL_stars.starGiftAttributePattern stargiftattributepattern = p8bVar.b;
+            l75Var.e(stargiftattributebackdrop);
+            l75Var.f(stargiftattributepattern);
+            l75Var.B = j6c.X5;
+            textView.setText(stargiftattributebackdrop.name);
+            r8bVar.b(48, zqcVar.H, stargiftattributepattern.document, false);
+            xf0Var.setColorFilter(new PorterDuffColorFilter(lq2.o(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
+            str = pcb.w1(stargiftattributebackdrop.rarity, numArr);
+        } else if (i == 2) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = p8bVar.a;
+            TL_stars.starGiftAttributePattern stargiftattributepattern2 = p8bVar.b;
+            l75Var.e(stargiftattributebackdrop2);
+            l75Var.f(stargiftattributepattern2);
+            l75Var.B = j6c.X5;
+            textView.setText(stargiftattributepattern2.name);
+            r8bVar.b(64, zqcVar.H, stargiftattributepattern2.document, false);
+            xf0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            str = pcb.w1(stargiftattributepattern2.rarity, numArr);
+        } else {
+            str = "";
+        }
+        if (i == 0) {
+            m7c.X(textView, j6c.d5, r8bVar.a);
+        } else {
+            m7c.q(textView);
+            textView.setTextColor(-1);
+        }
+        r8bVar.f.setText(str);
+        r8bVar.h = numArr[0];
+        r8bVar.a();
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new r8b(context, f6cVar);
     }
 }

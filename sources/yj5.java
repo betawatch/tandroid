@@ -1,161 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class yj5 extends fg9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public uj5 f;
-    public String h;
-    public int n;
-    public final /* synthetic */ zj5 r;
+public final class yj5 extends t3b {
+    public LinearGradient R0;
+    public int S0;
+    public final Matrix T0;
+    public float U0;
+    public float V0;
+    public float W0;
+    public float X0;
+    public float Y0;
+    public long Z0;
+    public final /* synthetic */ rk5 a1;
 
-    public yj5(zj5 zj5Var, Context context) {
-        this.r = zj5Var;
-        this.c = context;
-        C(true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yj5(rk5 rk5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a1 = rk5Var;
+        this.T0 = new Matrix();
+        this.U0 = -1.0f;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return d(hh9Var.b()) == 0;
+    @Override // t3b
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.S0) {
+            float f = textWidth;
+            this.Y0 = 1.3f * f;
+            float textHeight = getTextHeight();
+            float f2 = f * 2.0f;
+            int v0 = j6c.v0(null, j6c.Rh, false);
+            int v02 = j6c.v0(null, j6c.Th, false);
+            int i2 = j6c.Sh;
+            this.R0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{v0, v02, j6c.v0(null, i2, false), j6c.v0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.R0);
+            this.S0 = textWidth;
+        }
     }
 
-    public final void E(String str) {
-        zj5 zj5Var = this.r;
-        if (zj5Var.O) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            gg9 gg9Var = zj5Var.d;
-            if (isEmpty) {
-                gg9Var.setBackground(null);
-            } else {
-                izb.h(gyb.X5, zj5Var.getResourceProvider(), gg9Var);
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
+    @Override // t3b, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        long j;
+        float f2;
+        float f3;
+        float i;
+        float f4;
+        if (this.R0 != null) {
+            rk5 rk5Var = this.a1;
+            bg2 bg2Var = rk5Var.S2;
+            if (bg2Var != null && bg2Var.k()) {
+                long currentTimeMillis = (rk5Var.S2.b.schedule_date * 1000) - ConnectionsManager.getInstance(rk5Var.m1.a).getCurrentTimeMillis();
+                if (currentTimeMillis < 0) {
+                    f = 1.0f;
+                } else if (currentTimeMillis < 5000) {
+                    f = 1.0f - (currentTimeMillis / 5000.0f);
+                }
+                Matrix matrix = this.T0;
+                matrix.reset();
+                matrix.postTranslate((-this.S0) * 0.7f * f, 0.0f);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                j = elapsedRealtime - this.Z0;
+                if (j > 20) {
+                    j = 17;
+                }
+                this.Z0 = elapsedRealtime;
+                f2 = this.W0;
+                if (f2 != 0.0f || this.X0 >= f2) {
+                    SecureRandom secureRandom = Utilities.b;
+                    this.W0 = secureRandom.nextInt(v18.d3) + 1500;
+                    this.X0 = 0.0f;
+                    f3 = this.U0;
+                    if (f3 == -1.0f) {
+                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                        this.U0 = f3;
+                    }
+                    this.V0 = f3;
+                    this.U0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                }
+                float f5 = j;
+                i = xv2.i(f5 * 0.02f, rk5Var.H2, 1.0f * f5, this.X0);
+                this.X0 = i;
+                f4 = this.W0;
+                if (i > f4) {
+                    this.X0 = f4;
+                    i = f4;
+                }
+                float interpolation = i83.g.getInterpolation(i / f4);
+                float f6 = this.Y0;
+                float f7 = this.V0;
+                matrix.postTranslate(((((this.U0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
+                this.R0.setLocalMatrix(matrix);
+                invalidate();
             }
+            f = 0.0f;
+            Matrix matrix2 = this.T0;
+            matrix2.reset();
+            matrix2.postTranslate((-this.S0) * 0.7f * f, 0.0f);
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            j = elapsedRealtime2 - this.Z0;
+            if (j > 20) {
+            }
+            this.Z0 = elapsedRealtime2;
+            f2 = this.W0;
+            if (f2 != 0.0f) {
+            }
+            SecureRandom secureRandom2 = Utilities.b;
+            this.W0 = secureRandom2.nextInt(v18.d3) + 1500;
+            this.X0 = 0.0f;
+            f3 = this.U0;
+            if (f3 == -1.0f) {
+            }
+            this.V0 = f3;
+            this.U0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
+            float f52 = j;
+            i = xv2.i(f52 * 0.02f, rk5Var.H2, 1.0f * f52, this.X0);
+            this.X0 = i;
+            f4 = this.W0;
+            if (i > f4) {
+            }
+            float interpolation2 = i83.g.getInterpolation(i / f4);
+            float f62 = this.Y0;
+            float f72 = this.V0;
+            matrix2.postTranslate(((((this.U0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);
+            this.R0.setLocalMatrix(matrix2);
+            invalidate();
         }
-        if (this.n != 0) {
-            zj5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
-        }
-        uj5 uj5Var = this.f;
-        if (uj5Var != null) {
-            bm.r(uj5Var);
-            this.f = null;
-        }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        zcb zcbVar = zj5Var.b;
-        if (isEmpty2) {
-            zcbVar.setVisibility(8);
-            zj5Var.b.e(false, true);
-            return;
-        }
-        int visibility = zcbVar.getVisibility();
-        zcb zcbVar2 = zj5Var.b;
-        if (visibility != 0) {
-            zcbVar2.setVisibility(0);
-            zj5Var.b.e(true, false);
-        } else {
-            zcbVar2.e(true, true);
-        }
-        uj5 uj5Var2 = new uj5(this, str, (byte) 2);
-        this.f = uj5Var2;
-        bm.g3(uj5Var2, 300L);
-    }
-
-    @Override // lg9
-    public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty() ? 1 : 0);
-    }
-
-    @Override // lg9
-    public final long c(int i) {
-        if (d(i) != 0) {
-            return -1L;
-        }
-        ArrayList arrayList = i > this.d.size() ? this.e : this.d;
-        if (i > this.d.size()) {
-            i = (i - this.d.size()) - 1;
-        }
-        return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        return this.d.size() == i ? 1 : 0;
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        ArrayList arrayList;
-        if (d(i) != 0) {
-            return;
-        }
-        boolean z = i > this.d.size();
-        if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
-        }
-        qdb qdbVar = (qdb) hh9Var.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
-        qdbVar.d(tL_messages_stickerSet, i != arrayList.size() - 1, !z);
-        String str = this.h;
-        String lowerCase = str != null ? str.toLowerCase(Locale.ROOT) : "";
-        zj5 zj5Var = this.r;
-        cyb resourceProvider = zj5Var.getResourceProvider();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        String str2 = stickerSet.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str2.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(stickerSet.title);
-            spannableString.setSpan(new fs4(gyb.k6, resourceProvider), indexOf, lowerCase.length() + indexOf, 0);
-            qdbVar.b.setText(spannableString);
-        }
-        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf2 != -1) {
-            String str3 = stickerSet.emojis ? "t.me/addemoji/" : "t.me/addstickers/";
-            int length = str3.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str3 + stickerSet.short_name);
-            spannableString2.setSpan(new fs4(gyb.k6, resourceProvider), length, lowerCase.length() + length, 0);
-            qdbVar.c.setText(spannableString2);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = zj5Var.r;
-        qdbVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : zj5Var.e0(zj5Var.w) != null ? zj5Var.e0(zj5Var.w).id : 0L), false);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        qdb qdbVar;
-        if (i != 0) {
-            int i2 = gyb.v6;
-            zj5 zj5Var = this.r;
-            yl5 yl5Var = new yl5(this.c, i2, 21, 0, 0, false, false, zj5Var.getResourceProvider());
-            yl5Var.setText(ki6.M0(zj5Var.O ? 2131752078 : 2131752077, null));
-            qdbVar = yl5Var;
-        } else {
-            qdb qdbVar2 = new qdb(this.c, 3);
-            izb.h(gyb.X5, null, qdbVar2);
-            qdbVar = qdbVar2;
-        }
-        qdbVar.setLayoutParams(new tg9(-1, -2));
-        return new qf9(qdbVar);
+        super.onDraw(canvas);
     }
 }

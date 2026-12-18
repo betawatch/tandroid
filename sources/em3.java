@@ -1,101 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class em3 extends Drawable {
+public final /* synthetic */ class em3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public Paint b;
-    public RectF c;
+    public final /* synthetic */ bp3 b;
 
-    public em3(byte b) {
+    public /* synthetic */ em3(bp3 bp3Var, byte b) {
         this.a = b;
+        this.b = bp3Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bp3 bp3Var = this.b;
         switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
             case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - bm.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.b);
+                bp3Var.b5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, bm.M(30.0f), bm.M(30.0f));
-                canvas.drawRoundRect(rectF2, bm.O(8.0f), bm.O(8.0f), this.b);
+                bp3Var.h5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
+                bp3Var.f5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            case 1:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.b.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public em3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
     }
 }

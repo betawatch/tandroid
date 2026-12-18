@@ -1,104 +1,38 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class es0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b32 b;
+public final class es0 {
+    public final ArrayList a = new ArrayList();
+    public int b;
 
-    public /* synthetic */ es0(b32 b32Var, byte b) {
-        this.a = b;
-        this.b = b32Var;
+    public final void a() {
+        this.a.add(new fs0[]{new hs0(4, 2131753052, 0)});
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        p22 p22Var;
-        v72 v72Var;
-        byte b = this.a;
-        boolean z = false;
-        b32 b32Var = this.b;
-        switch (b) {
-            case 0:
-                b32Var.hide();
-                break;
-            case 1:
-                mx3 mx3Var = b32Var.h1 ? b32Var.Y1 : b32Var.N1;
-                b32Var.Z0(mx3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(mx3Var.getText().toString().trim()));
-                break;
-            case 2:
-                b32Var.s1(false);
-                break;
-            case 3:
-                b32Var.s1(true);
-                break;
-            case 4:
-                b32Var.s3 = false;
-                b32Var.i1();
-                break;
-            case 5:
-                b32Var.y = null;
-                b32Var.E = (byte) 0;
-                b32Var.d();
-                break;
-            case 6:
-                b32 b32Var2 = this.b;
-                wy1 wy1Var = b32Var2.m1;
-                long i = wy1Var != null ? wy1Var.i() : 0L;
-                d22 d22Var = b32Var2.R1;
-                b32Var2.W1 = i;
-                d22Var.setEffect(i);
-                p22 p22Var2 = b32Var2.H1;
-                if (p22Var2 == b32Var2.p1 || p22Var2 == b32Var2.w1) {
-                    z = b32Var2.R0(false, 0, 0, i, b32Var2.w0());
-                } else if (!p22Var2.X(false, 0, 0, i, b32Var2.w0())) {
-                    b32Var2.dismiss();
+    public final void b(rd rdVar) {
+        if (rdVar != null) {
+            fs0[][] fs0VarArr = (fs0[][]) rdVar.c;
+            int length = fs0VarArr.length;
+            for (int i = 0; i < length; i++) {
+                int length2 = fs0VarArr[i].length;
+                fs0[] fs0VarArr2 = new fs0[length2];
+                for (int i2 = 0; i2 < length2; i2++) {
+                    fs0VarArr2[i2] = fs0VarArr[i][i2];
                 }
-                wy1 wy1Var2 = b32Var2.m1;
-                if (wy1Var2 != null) {
-                    wy1Var2.f(!z);
-                    b32Var2.m1 = null;
-                    break;
+                ArrayList arrayList = this.a;
+                arrayList.add(fs0VarArr2);
+                if ((rdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                    this.b |= 1 << (arrayList.size() - 1);
                 }
-                break;
-            case 7:
-                b32Var.z2 = null;
-                p22 p22Var3 = b32Var.H1;
-                if (p22Var3 != b32Var.p1 && (p22Var = b32Var.I1) != (v72Var = b32Var.w1) && p22Var3 != p22Var && p22Var3 != v72Var) {
-                    b32Var.d.removeView(p22Var3);
-                }
-                b32Var.H1.setVisibility(8);
-                b32Var.H1.C();
-                b32Var.I1.V();
-                p22 p22Var4 = b32Var.I1;
-                b32Var.H1 = p22Var4;
-                b32Var.I1 = null;
-                int[] iArr = b32Var.f3.b;
-                iArr[0] = iArr[1];
-                if (b32Var.A3 == null && b32Var.z3 != b32.j1(p22Var4)) {
-                    b32Var.B(b32Var.H1);
-                }
-                b32Var.M0();
-                b32Var.p1(b32Var.H1);
-                b32Var.T0(b32Var.h1, false);
-                b32Var.F(true);
-                b32Var.V();
-                b32Var.Y3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                b32Var.q1(b32Var.H1, 0);
-                break;
-            default:
-                b32Var.W(true);
-                e eVar = b32Var.k1;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    break;
-                }
-                break;
+            }
         }
+    }
+
+    public final rd c() {
+        ArrayList arrayList = this.a;
+        return new rd((fs0[][]) arrayList.toArray(new fs0[arrayList.size()][]), this.b, (byte) 2);
     }
 }

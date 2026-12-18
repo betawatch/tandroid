@@ -1,116 +1,244 @@
 // default package
 
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.Components.q;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l20 implements Runnable {
+public final /* synthetic */ class l20 implements n7c {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p30 b;
-    public final /* synthetic */ db7 c;
-    public final /* synthetic */ v06 d;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ l20(p30 p30Var, v06 v06Var, db7 db7Var, byte b) {
+    public /* synthetic */ l20(Object obj, byte b) {
         this.a = b;
-        this.b = p30Var;
-        this.d = v06Var;
-        this.c = db7Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList t;
-        TLRPC.TL_document tL_document;
+    @Override // n7c
+    public final void a(float f) {
         byte b = this.a;
-        v06 v06Var = this.d;
-        db7 db7Var = this.c;
-        p30 p30Var = this.b;
+    }
+
+    @Override // n7c
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                p30Var.G0(db7Var, true, new k20(p30Var, v06Var, (byte) 4), false);
+                ((z30) obj).y0();
                 break;
             case 1:
-                long e = ilc.h(p30Var.a).e();
-                int i = ilc.t0;
-                int i2 = p30Var.a;
-                if (i != i2) {
-                    p30Var.v2.N0(i2);
-                }
-                if (db7Var.f1() < 0) {
-                    if (db7Var.F0() instanceof TLRPC.TL_document) {
-                        tL_document = (TLRPC.TL_document) db7Var.F0();
-                        t = null;
-                    }
-                    v06Var.v();
-                    zu2.u(null, 2131753895, new m41((FrameLayout) p30Var.b, p30Var.H0), R.raw.saved_messages, 36);
+                nk3 nk3Var = ((c91) obj).d0;
+                if (nk3Var != null) {
+                    nk3Var.n0(j6c.v0(null, j6c.b5, false));
                     break;
-                } else {
-                    t = jo4.t(db7Var);
-                    tL_document = null;
                 }
-                int i3 = p30Var.a;
-                if (t != null) {
-                    tga.B(i3).p0(t, e, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-                } else {
-                    tga B = tga.B(i3);
-                    rga e2 = rga.e(tL_document, null, db7Var.k.attachPath, e, null, null, null, null, null, true, 0, 0, 0, p30Var.l2, false);
-                    e = e;
-                    B.q0(e2);
-                }
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    m41.b0(Q).Q(R.raw.forward, 36, e == ilc.h(p30Var.a).e() ? ki6.M0(2131750449, null) : e > 0 ? ki6.a0(null, null, 2131750448, si3.s(e)) : ki6.a0(null, null, 2131750453, si3.s(e))).j();
-                }
-                v06Var.v();
-                zu2.u(null, 2131753895, new m41((FrameLayout) p30Var.b, p30Var.H0), R.raw.saved_messages, 36);
+                break;
             case 2:
-                p30Var.F0(db7Var);
-                v06Var.v();
+                ((zw1) obj).Bb();
                 break;
             case 3:
-                v06Var.v();
-                p30Var.B0(db7Var);
+                ((k72) obj).e0();
                 break;
             case 4:
-                v06Var.v();
-                p30Var.K0(db7Var);
+                ((ng2) obj).h.f();
                 break;
             case 5:
-                p30Var.G0(db7Var, false, new l20(p30Var, db7Var, v06Var, (byte) 8), false);
+                q qVar = (q) obj;
+                t7 t7Var = qVar.M;
+                t7Var.setIconColor(j6c.u0(j6c.A6, qVar.h0));
+                j6c.A1(j6c.u0(j6c.C5, qVar.h0), t7Var.getBackground());
+                t7Var.O(j6c.u0(j6c.y8, qVar.h0), false);
+                t7Var.O(j6c.u0(j6c.z8, qVar.h0), true);
+                t7Var.I(j6c.u0(j6c.A8, qVar.h0));
                 break;
             case 6:
-                v06Var.v();
-                p30Var.B0(db7Var);
+                bp3 bp3Var = (bp3) obj;
+                io3 io3Var = bp3Var.G0;
+                if (io3Var != null) {
+                    s6 actionMode = io3Var.getActionMode();
+                    if (actionMode != null) {
+                        m7c.h(j6c.q8, bp3Var.getResourceProvider(), actionMode);
+                    }
+                    t7 speedItem = bp3Var.G0.getSpeedItem();
+                    if (speedItem != null) {
+                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(bp3Var.getThemedColor(j6c.s8), PorterDuff.Mode.SRC_IN));
+                        break;
+                    }
+                }
                 break;
             case 7:
-                v06Var.v();
-                p30Var.K0(db7Var);
+                ((yb5) obj).F0();
+                break;
+            case 8:
+                ((o36) obj).h0(true);
+                break;
+            case 9:
+                ((ut6) obj).Y1();
+                break;
+            case 10:
+                ((fw6) obj).k0();
+                break;
+            case 11:
+                ((ej7) obj).j0();
+                break;
+            case 12:
+                ((qj8) obj).R0();
+                break;
+            case 13:
+                ((jy8) obj).C0();
+                break;
+            case 14:
+                ((PremiumPreviewFragment) obj).H0();
+                break;
+            case 15:
+                RectF rectF = ProfileActivity.v7;
+                ((ProfileActivity) obj).Y3();
+                break;
+            case 16:
+                ((mk9) obj).b.f();
+                break;
+            case 17:
+                aea aeaVar = ((io3) obj).D0;
+                if (aeaVar != null) {
+                    aeaVar.setTextColor(j6c.v0(null, j6c.s8, false));
+                    break;
+                }
+                break;
+            case 18:
+                ((Runnable) obj).run();
+                break;
+            case 19:
+                ((njb) obj).A0();
+                break;
+            case 20:
+                ((lmb) obj).M0(false);
+                break;
+            case 21:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                for (int i = 0; i < themeActivity.b.getChildCount(); i++) {
+                    View childAt = themeActivity.b.getChildAt(i);
+                    if (childAt instanceof ps) {
+                        ((ps) childAt).getAdapter().f();
+                    } else if (childAt instanceof ui8) {
+                        ((ui8) childAt).updateColors();
+                    }
+                }
+                for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
+                    View S = themeActivity.b.S(i2);
+                    if (S instanceof ps) {
+                        ((ps) S).getAdapter().f();
+                    } else if (S instanceof ui8) {
+                        ((ui8) S).updateColors();
+                    }
+                }
+                for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
+                    View Z = themeActivity.b.Z(i3);
+                    if (Z instanceof ps) {
+                        ((ps) Z).getAdapter().f();
+                    } else if (Z instanceof ui8) {
+                        ((ui8) Z).updateColors();
+                    }
+                }
+                for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
+                    View R = themeActivity.b.R(i4);
+                    if (R instanceof ps) {
+                        ((ps) R).getAdapter().f();
+                    } else if (R instanceof ui8) {
+                        ((ui8) R).updateColors();
+                    }
+                }
+                break;
+            case 22:
+                ((f9c) obj).a1();
+                break;
+            case 23:
+                ((ufc) obj).g0();
                 break;
             default:
-                jj7 jj7Var = p30Var.l2;
-                TLRPC.Document a = jj7Var.a();
-                jj7Var.c.remove(db7Var);
-                if (jj7Var.a() != a) {
-                    jj7Var.e();
-                }
-                p30Var.m2.remove(db7Var);
-                p30Var.p1.f();
-                v06Var.v();
-                p30Var.J0(false);
-                zu2.u(null, 2131753897, new m41((FrameLayout) p30Var.b, p30Var.H0), R.raw.ic_delete, 36);
+                ((epc) obj).d();
                 break;
         }
     }
 
-    public /* synthetic */ l20(p30 p30Var, db7 db7Var, v06 v06Var, byte b) {
-        this.a = b;
-        this.b = p30Var;
-        this.c = db7Var;
-        this.d = v06Var;
+    private final void A(float f) {
+    }
+
+    private final void c(float f) {
+    }
+
+    private final void d(float f) {
+    }
+
+    private final void e(float f) {
+    }
+
+    private final void f(float f) {
+    }
+
+    private final void g(float f) {
+    }
+
+    private final void h(float f) {
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(float f) {
+    }
+
+    private final void l(float f) {
+    }
+
+    private final void m(float f) {
+    }
+
+    private final void n(float f) {
+    }
+
+    private final void o(float f) {
+    }
+
+    private final void p(float f) {
+    }
+
+    private final void q(float f) {
+    }
+
+    private final void r(float f) {
+    }
+
+    private final void s(float f) {
+    }
+
+    private final void t(float f) {
+    }
+
+    private final void u(float f) {
+    }
+
+    private final void v(float f) {
+    }
+
+    private final void w(float f) {
+    }
+
+    private final void x(float f) {
+    }
+
+    private final void y(float f) {
+    }
+
+    private final void z(float f) {
     }
 }

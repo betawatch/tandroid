@@ -1,62 +1,6 @@
 // default package
 
-import j$.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zy9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ez9 b;
-
-    public /* synthetic */ zy9(ez9 ez9Var, byte b) {
-        this.a = b;
-        this.b = ez9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ez9 ez9Var = this.b;
-        switch (b) {
-            case 0:
-                r0a r0aVar = ez9Var.V;
-                if (r0aVar != null && ez9Var.X) {
-                    ez9Var.X = false;
-                    g11 g11Var = r0aVar.e;
-                    Objects.requireNonNull(g11Var);
-                    r0aVar.b.post(new p01(g11Var, (byte) 7));
-                    break;
-                } else if (!ez9Var.w && ez9Var.P != null && r0aVar == null) {
-                    ez9Var.V = new r0a(ez9Var.e, ez9Var.f, ez9Var.k(), new dz9(ez9Var));
-                    s0a s0aVar = new s0a();
-                    ez9Var.W = s0aVar;
-                    bz9 bz9Var = ez9Var.Q;
-                    if (bz9Var != null) {
-                        CopyOnWriteArrayList copyOnWriteArrayList = s0aVar.a;
-                        if (!copyOnWriteArrayList.contains(bz9Var)) {
-                            copyOnWriteArrayList.add(bz9Var);
-                        }
-                    }
-                    ez9Var.V.l(ez9Var.W, null);
-                    r0a r0aVar2 = ez9Var.V;
-                    float f = ez9Var.H;
-                    r0aVar2.getClass();
-                    r0aVar2.b.post(new gu(r0aVar2, f, (byte) 5));
-                    ez9Var.V.k(a.o());
-                    r0a r0aVar3 = ez9Var.V;
-                    r0aVar3.getClass();
-                    r0aVar3.b.post(new iz9(r0aVar3, (byte) 3));
-                    break;
-                }
-                break;
-            case 1:
-                ez9Var.C(true);
-                break;
-            default:
-                ez9Var.C(true);
-                break;
-        }
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public interface zy9 {
 }

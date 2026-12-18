@@ -1,54 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xy3 implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b04 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xy3 {
+    public static final xy3 a;
+    public static final xy3 b;
+    public static final xy3 c;
+    public static final /* synthetic */ xy3[] d;
 
-    public /* synthetic */ xy3(b04 b04Var, byte b) {
-        this.a = b;
-        this.b = b04Var;
+    static {
+        xy3 xy3Var = new xy3("NONE", 0);
+        a = xy3Var;
+        xy3 xy3Var2 = new xy3("VERTICAL", 1);
+        b = xy3Var2;
+        xy3 xy3Var3 = new xy3("FULL", 2);
+        c = xy3Var3;
+        d = new xy3[]{xy3Var, xy3Var2, xy3Var3};
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        b04 b04Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                my0 my0Var = b04Var.c;
-                boolean z = b04Var.q1;
-                boolean z2 = b04Var.d;
-                if (z != z2) {
-                    b04Var.q1 = z2;
-                    my0Var.clearAnimation();
-                    float f = 0.0f;
-                    if (b04Var.d) {
-                        int i = bm.q.y;
-                        int i2 = b04Var.e;
-                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - b04Var.t1, (-i2) / 3.0f));
-                    }
-                    my0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
-                    break;
-                }
-                break;
-            case 1:
-                rs1 rs1Var = b04Var.l1;
-                if (!rs1Var.r() && rs1Var.getCurrentPosition() != num.intValue()) {
-                    rs1Var.E(num.intValue());
-                    a04 a04Var = b04Var.m1;
-                    a04Var.G = num.intValue();
-                    a04Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int intValue = num.intValue();
-                int i3 = b04.y1;
-                b04Var.C0(intValue);
-                break;
-        }
+    public static xy3 valueOf(String str) {
+        return (xy3) Enum.valueOf(xy3.class, str);
+    }
+
+    public static xy3[] values() {
+        return (xy3[]) d.clone();
     }
 }

@@ -1,27 +1,50 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class fo3 extends ki3 {
-    public final /* synthetic */ byte a5;
+public final class fo3 implements ck, jy4 {
+    public final /* synthetic */ bp3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fo3(om3 om3Var, Context context, boolean z, int i, cyb cybVar) {
-        super(om3Var, context, z, i, cybVar);
-        this.a5 = (byte) 2;
+    public /* synthetic */ fo3(bp3 bp3Var) {
+        this.a = bp3Var;
     }
 
-    @Override // ki3
-    public final boolean X() {
-        byte b = this.a5;
-        return false;
+    @Override // ck
+    public final void B(int i, int i2, boolean z) {
+        bp3 bp3Var = this.a;
+        ArrayList arrayList = bp3Var.N2;
+        bp3Var.P2 = i;
+        bp3Var.Q2 = i2;
+        bp3Var.R2 = false;
+        if (bp3Var.H2 == null || arrayList.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            arrayList2.add(rr7.a(((Long) bp3Var.N2.get(i3)).longValue(), 0L));
+        }
+        bp3Var.H2.t(bp3Var, arrayList2, bp3Var.G1.getFieldText(), false, z, i, i2, null);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fo3(byte b, Context context, boolean z) {
-        super(context, z);
-        this.a5 = b;
+    public final void a(hp4 hp4Var) {
+        bp3 bp3Var = this.a;
+        if (bp3Var.v3) {
+            io3 io3Var = bp3Var.G0;
+            if (io3Var != null) {
+                io3Var.G0.remove(hp4Var);
+                io3 io3Var2 = bp3Var.G0;
+                String obj = bp3Var.n0.getSearchField().getText().toString();
+                View currentView = io3Var2.getCurrentView();
+                boolean z = TextUtils.isEmpty(io3Var2.Q0) ? true : !io3Var2.k0;
+                io3Var2.Q0 = obj;
+                io3Var2.P(currentView, io3Var2.getCurrentPosition(), obj, z);
+            }
+            bp3Var.C5(true, null, null, false, true);
+            bp3Var.c0.a.l(bp3Var.b0.r);
+        }
     }
 }

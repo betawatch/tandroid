@@ -1,39 +1,27 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dc3 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class dc3 extends w03 {
+    public Object a;
+    public pc3 b;
+    public lt2 c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ pc3 e;
+    public int f;
 
-    public /* synthetic */ dc3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dc3(pc3 pc3Var, w03 w03Var) {
+        super(w03Var);
+        this.e = pc3Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 != this.b) {
-                    joa.v(i2);
-                    break;
-                } else {
-                    joa.v(-1);
-                    break;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 != this.b) {
-                    joa.v(i3);
-                    break;
-                } else {
-                    joa.v(-1);
-                    break;
-                }
-        }
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.d(null, this);
     }
 }

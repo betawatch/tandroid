@@ -1,84 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class l31 extends z21 {
-    public final jb9 a;
-    public TextView b;
-    public int c;
+public final /* synthetic */ class l31 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w41 b;
 
-    public l31(Context context, cyb cybVar) {
-        super(context, cybVar);
-        jb9 jb9Var = new jb9(context);
-        this.a = jb9Var;
-        jb9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(jb9Var, l3f.h(56.0f, 48.0f, 8388627));
-        k31 k31Var = new k31(context, null, (byte) 0);
-        k31Var.setDisablePaddingsOffset(true);
-        this.b = k31Var;
-        uv7.i(k31Var);
-        this.b.setSingleLine();
-        this.b.setTypeface(Typeface.SANS_SERIF);
-        this.b.setTextSize(1, 15.0f);
-        this.b.setEllipsize(TextUtils.TruncateAt.END);
-        this.b.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        addView(this.b, l3f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        izb.G(this.b, gyb.pj, cybVar);
-        setTextColor(getThemedColor(gyb.qj));
-        setBackground(getThemedColor(gyb.oj));
+    public /* synthetic */ l31(w41 w41Var, byte b) {
+        this.a = b;
+        this.b = w41Var;
     }
 
-    public final void g(int i, int i2, int i3, String... strArr) {
-        jb9 jb9Var = this.a;
-        jb9Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            jb9Var.h(this.c, str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w41 w41Var = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = w41Var.h;
+                a41 a41Var = w41Var.e;
+                s31 s31Var = w41Var.q;
+                if (s31Var != null && !a41Var.top) {
+                    s31Var.b(0.0f);
+                    w41Var.q.c(w41Var);
+                }
+                a41Var.transitionRunningExit = false;
+                a41Var.onExitTransitionEnd();
+                a41Var.onHide();
+                frameLayout.removeView(w41Var.f);
+                frameLayout.removeOnLayoutChangeListener(w41Var.c);
+                a41Var.onDetach();
+                Runnable runnable = w41Var.w;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                FrameLayout frameLayout2 = w41Var.h;
+                frameLayout2.removeView(w41Var.f);
+                frameLayout2.removeOnLayoutChangeListener(w41Var.c);
+                break;
+            default:
+                w41Var.b();
+                break;
         }
-    }
-
-    @Override // i31
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
-    }
-
-    public final void h(int i, String... strArr) {
-        g(i, 32, 32, strArr);
-    }
-
-    public final void i(TLRPC.Document document, String... strArr) {
-        jb9 jb9Var = this.a;
-        jb9Var.setAutoRepeat(true);
-        jb9Var.g(36, 36, document);
-        for (String str : strArr) {
-            jb9Var.h(this.c, str);
-        }
-    }
-
-    @Override // i31
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
-    }
-
-    public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(l3f.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
-    }
-
-    public void setTextColor(int i) {
-        this.c = i;
-        this.b.setTextColor(i);
-    }
-
-    public l31(int i, int i2, cyb cybVar, Context context) {
-        this(context, cybVar);
-        setBackground(i);
-        setTextColor(i2);
     }
 }

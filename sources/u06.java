@@ -1,14 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class u06 extends uz5 {
+    public final /* synthetic */ d06 c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public interface u06 {
-    void d(RectF rectF);
+    public u06(d06 d06Var) {
+        this.c = d06Var;
+    }
 
-    void e(Canvas canvas, float f);
+    @Override // java.util.List
+    public final Object get(int i) {
+        d06 d06Var = this.c;
+        switch (d06Var.d) {
+            case 0:
+                g58 g58Var = ((np9) d06Var.e).e;
+                nif.j(i, g58Var.c);
+                return new f58(g58Var, i);
+            default:
+                g58 g58Var2 = ((np9) d06Var.e).e;
+                nif.j(i, g58Var2.c);
+                return g58Var2.a[i];
+        }
+    }
 
-    void setScrimHidden(boolean z);
+    @Override // pz5
+    public final boolean m() {
+        return this.c.m();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.size();
+    }
 }

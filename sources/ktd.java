@@ -1,57 +1,63 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class ktd extends BasePendingResult {
-    public ejd o;
-    public final boolean p;
-    public final /* synthetic */ xi9 q;
+public final class ktd implements Handler.Callback {
+    public final d99 a;
+    public final yo9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ktd(xi9 xi9Var, boolean z) {
-        super(null);
-        this.q = xi9Var;
-        this.p = z;
+    public ktd(Looper looper, d99 d99Var) {
+        this.a = d99Var;
+        this.n = new yo9(looper, this);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ gn9 d(Status status) {
-        return new tsd(status, (byte) 1);
+    public final void a(xa5 xa5Var) {
+        mif.h(xa5Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(xa5Var)) {
+                String valueOf = String.valueOf(xa5Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(xa5Var);
+            }
+        }
     }
 
-    public abstract void n();
-
-    public final dpd o() {
-        ejd ejdVar = this.o;
-        if (ejdVar != null) {
-            return ejdVar;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i);
+            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+            return false;
         }
-        ejd ejdVar2 = new ejd((Object) this, (byte) 3);
-        this.o = ejdVar2;
-        return ejdVar2;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (it.hasNext()) {
-                throw g37.l(it);
-            }
-            Iterator it2 = this.q.i.iterator();
-            while (it2.hasNext()) {
-                ((wi9) it2.next()).f();
+        wa5 wa5Var = (wa5) message.obj;
+        synchronized (this.r) {
+            if (this.e && this.a.z() && this.b.contains(wa5Var)) {
+                wa5Var.onConnected(null);
             }
         }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (jod unused) {
-            a(new tsd(new Status(2100, null, null, null), (byte) 1));
-        }
+        return true;
     }
 }

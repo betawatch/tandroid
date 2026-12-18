@@ -1,21 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface nwf {
-    void a(Object obj);
-
-    boolean b(puf pufVar, puf pufVar2);
-
-    void c(Object obj, Object obj2);
-
-    int d(puf pufVar);
-
-    int e(puf pufVar);
-
-    boolean f(Object obj);
-
-    void g(Object obj, vle vleVar);
-
-    puf zzc();
+public abstract class nwf {
+    public static /* synthetic */ boolean a(Unsafe unsafe, v1g v1gVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(v1gVar, j, obj, obj2)) {
+            if (unsafe.getObject(v1gVar, j) != obj && unsafe.getObject(v1gVar, j) != obj) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

@@ -1,36 +1,88 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class ak0 {
-    public final int a;
-    public final CharSequence b;
+    public Object a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public ak0(int i, CharSequence charSequence) {
-        this.a = i;
-        this.b = charSequence;
+    public ak0(Context context, yj0 yj0Var, iga igaVar) {
+        this.a = context;
+        this.c = yj0Var;
+        this.d = igaVar;
+        this.e = new h1g(this, true);
+        this.f = new h1g(this, false);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ak0)) {
-            return false;
+    public final void a() {
+        this.a = null;
+        if (((hma) this.f) != null) {
+            Utilities.e.a((hma) this.f);
         }
-        ak0 ak0Var = (ak0) obj;
-        if (this.a != ak0Var.a) {
-            return false;
+        Bitmap bitmap = (Bitmap) this.c;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            ((Bitmap) this.c).recycle();
         }
-        CharSequence charSequence = ak0Var.b;
-        CharSequence charSequence2 = this.b;
-        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
-        String charSequence4 = charSequence != null ? charSequence.toString() : null;
-        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
+        this.c = null;
     }
 
-    public final int hashCode() {
-        Integer valueOf = Integer.valueOf(this.a);
-        CharSequence charSequence = this.b;
-        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
+    public final Bitmap b(sy5 sy5Var) {
+        if (sy5Var == null) {
+            return null;
+        }
+        return c(sy5Var.c, sy5Var.a, sy5Var.e, 0, false);
+    }
+
+    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return null;
+        }
+        if (TextUtils.equals((String) this.a, str)) {
+            Bitmap bitmap2 = (Bitmap) this.c;
+            if (bitmap2 != null) {
+                return bitmap2;
+            }
+            if (((hma) this.f) != null) {
+                return null;
+            }
+        }
+        if (((hma) this.f) != null) {
+            Utilities.e.a((hma) this.f);
+        }
+        this.a = str;
+        iu3 iu3Var = Utilities.e;
+        hma hmaVar = new hma(this, bitmap, i, i2, str, z);
+        this.f = hmaVar;
+        iu3Var.b(hmaVar);
+        return (Bitmap) this.c;
+    }
+
+    public final Bitmap d(ImageReceiver imageReceiver) {
+        if (imageReceiver == null) {
+            return null;
+        }
+        return c(imageReceiver.m(), imageReceiver.U, imageReceiver.Y, imageReceiver.Z, false);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public ak0(int i, Runnable runnable) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.b = i;
+        this.e = runnable;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 }

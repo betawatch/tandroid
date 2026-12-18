@@ -1,24 +1,32 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class a56 extends b04 {
-    public final /* synthetic */ m56 z1;
+public final class a56 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b56 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a56(m56 m56Var, Context context, n46 n46Var) {
-        super(n46Var, context, false, false);
-        this.z1 = m56Var;
+    public /* synthetic */ a56(b56 b56Var, byte b) {
+        this.a = b;
+        this.b = b56Var;
     }
 
-    @Override // b04
-    public final boolean z0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        b56 b56Var = this.b;
+        switch (b) {
+            case 0:
+                b56Var.e.W1 = null;
+                b56Var.requestLayout();
+                break;
+            default:
+                b56Var.e.W1 = null;
+                b56Var.a = false;
+                break;
         }
-        td1 td1Var = this.z1.A1;
-        return td1Var != null && td1Var.c();
     }
 }

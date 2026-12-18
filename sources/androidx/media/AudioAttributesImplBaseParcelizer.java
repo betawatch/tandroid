@@ -1,22 +1,22 @@
 package androidx.media;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplBaseParcelizer {
-    public static AudioAttributesImplBase read(loc locVar) {
+    public static AudioAttributesImplBase read(kxc kxcVar) {
         AudioAttributesImplBase audioAttributesImplBase = new AudioAttributesImplBase();
-        audioAttributesImplBase.a = locVar.f(audioAttributesImplBase.a, 1);
-        audioAttributesImplBase.b = locVar.f(audioAttributesImplBase.b, 2);
-        audioAttributesImplBase.c = locVar.f(audioAttributesImplBase.c, 3);
-        audioAttributesImplBase.d = locVar.f(audioAttributesImplBase.d, 4);
+        audioAttributesImplBase.a = kxcVar.f(audioAttributesImplBase.a, 1);
+        audioAttributesImplBase.b = kxcVar.f(audioAttributesImplBase.b, 2);
+        audioAttributesImplBase.c = kxcVar.f(audioAttributesImplBase.c, 3);
+        audioAttributesImplBase.d = kxcVar.f(audioAttributesImplBase.d, 4);
         return audioAttributesImplBase;
     }
 
-    public static void write(AudioAttributesImplBase audioAttributesImplBase, loc locVar) {
-        locVar.getClass();
-        locVar.j(audioAttributesImplBase.a, 1);
-        locVar.j(audioAttributesImplBase.b, 2);
-        locVar.j(audioAttributesImplBase.c, 3);
-        locVar.j(audioAttributesImplBase.d, 4);
+    public static void write(AudioAttributesImplBase audioAttributesImplBase, kxc kxcVar) {
+        kxcVar.getClass();
+        kxcVar.j(audioAttributesImplBase.a, 1);
+        kxcVar.j(audioAttributesImplBase.b, 2);
+        kxcVar.j(audioAttributesImplBase.c, 3);
+        kxcVar.j(audioAttributesImplBase.d, 4);
     }
 }

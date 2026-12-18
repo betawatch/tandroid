@@ -1,39 +1,98 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class bba extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final /* synthetic */ dba d;
+public final class bba extends Drawable {
+    public int a = v18.d4;
+    public final /* synthetic */ ci6 b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ bf2 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ Bitmap f;
+    public final /* synthetic */ RectF g;
+    public final /* synthetic */ Paint h;
+    public final /* synthetic */ Paint i;
+    public final /* synthetic */ StaticLayout j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bba(dba dbaVar, Context context) {
-        super(context);
-        this.d = dbaVar;
-        this.a = new Paint(1);
-        this.b = gyb.u0(gyb.b5, dbaVar.H0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(68.0f), new int[]{gyb.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public bba(ci6 ci6Var, int[] iArr, bf2 bf2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
+        this.b = ci6Var;
+        this.c = iArr;
+        this.d = bf2Var;
+        this.e = iArr2;
+        this.f = bitmap;
+        this.g = rectF;
+        this.h = paint;
+        this.i = paint2;
+        this.j = staticLayout;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int u0 = gyb.u0(gyb.b5, this.d.H0);
-        if (u0 != this.b) {
-            this.b = u0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(68.0f), new int[]{gyb.p1(0.0f, u0), u0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.a <= 0) {
+            return;
         }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        RectF rectF = cm.P;
+        rectF.set(getBounds());
+        float f = rectF.left;
+        CornerPathEffect cornerPathEffect = ci6.w;
+        rectF.left = f - (cm.M(5.0f) / 2.0f);
+        canvas.save();
+        canvas.saveLayerAlpha(rectF, this.a, 31);
+        int[] iArr = this.c;
+        canvas.translate(iArr[0], iArr[1]);
+        ci6 ci6Var = this.b;
+        bf2 bf2Var = this.d;
+        if (bf2Var == null || !bf2Var.K0()) {
+            canvas.drawPath(ci6Var, this.i);
+        } else {
+            sf7 sf7Var = bf2Var.T6;
+            if (sf7Var == null || sf7Var.c == null) {
+                canvas.translate(-iArr[0], -iArr[1]);
+                int[] iArr2 = this.e;
+                canvas.translate(iArr2[0], bf2Var.getPaddingTop() + iArr2[1]);
+                bf2Var.L0(canvas, true, false);
+                canvas.translate(-iArr2[0], (-iArr2[1]) - bf2Var.getPaddingTop());
+                canvas.translate(iArr[0], iArr[1]);
+            } else {
+                canvas.save();
+                bf2Var.setBackgroundTopY(true);
+                canvas.translate(0.0f, -bf2Var.T6.r);
+                canvas.drawPaint(bf2Var.T6.c);
+                canvas.restore();
+            }
+            Bitmap bitmap = this.f;
+            if (bitmap != null) {
+                canvas.save();
+                RectF rectF2 = this.g;
+                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
+                canvas.restore();
+            }
+        }
+        canvas.clipPath(ci6Var);
+        this.j.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

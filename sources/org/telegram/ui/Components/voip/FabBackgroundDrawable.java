@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public class FabBackgroundDrawable extends Drawable {
     public final Paint a = new Paint(1);
@@ -31,7 +31,7 @@ public class FabBackgroundDrawable extends Drawable {
             canvas.drawBitmap(bitmap, getBounds().centerX() - (this.c.getWidth() / 2), getBounds().centerY() - (this.c.getHeight() / 2), this.b);
         }
         float f = min / 2;
-        canvas.drawCircle(f, f, r0 - bm.M(4.0f), this.a);
+        canvas.drawCircle(f, f, r0 - cm.M(4.0f), this.a);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -41,7 +41,7 @@ public class FabBackgroundDrawable extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final boolean getPadding(Rect rect) {
-        int M = bm.M(4.0f);
+        int M = cm.M(4.0f);
         rect.set(M, M, M, M);
         return true;
     }
@@ -55,7 +55,7 @@ public class FabBackgroundDrawable extends Drawable {
         }
         this.c = Bitmap.createBitmap(min, min, Bitmap.Config.ALPHA_8);
         float f = min / 2;
-        new Canvas(this.c).drawCircle(f, f, r4 - bm.M(4.0f), new Paint(1));
+        new Canvas(this.c).drawCircle(f, f, r4 - cm.M(4.0f), new Paint(1));
     }
 
     public void setColor(int i) {

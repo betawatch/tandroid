@@ -1,14 +1,24 @@
 // default package
 
-import java.util.LinkedHashSet;
+import android.util.Log;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class gqd {
-    public final LinkedHashSet a = new LinkedHashSet();
-    public final j27 b;
-
-    public gqd(j27 j27Var) {
-        this.b = j27Var;
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
+        }
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

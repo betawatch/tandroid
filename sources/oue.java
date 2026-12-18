@@ -1,47 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class oue extends mve {
-    public final long a;
+public final class oue implements j58 {
+    public static final oue a = new oue();
 
-    public oue(long j) {
-        this.a = j;
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        mve mveVar = (mve) obj;
-        if (zza() != mveVar.zza()) {
-            return zza() - mveVar.zza();
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((oue) mveVar).a);
-        if (abs < abs2) {
-            return -1;
-        }
-        return abs > abs2 ? 1 : 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && oue.class == obj.getClass() && this.a == ((oue) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // mve
-    public final int zza() {
-        return mve.c(this.a >= 0 ? (byte) 0 : (byte) 32);
+        throw null;
     }
 }

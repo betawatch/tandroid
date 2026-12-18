@@ -1,17 +1,38 @@
 // default package
 
-import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface rr7 {
-    void k(int i, View view);
+public final class rr7 {
+    public long a;
+    public long b;
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public static rr7 a(long j, long j2) {
+        rr7 rr7Var = new rr7();
+        rr7Var.a = j;
+        rr7Var.b = j2;
+        return rr7Var;
+    }
 
-    boolean n(View view, View view2, int i, int i2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && rr7.class == obj.getClass()) {
+            rr7 rr7Var = (rr7) obj;
+            if (this.a == rr7Var.a && this.b == rr7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    void q(View view, View view2, int i, int i2);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
 
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+    }
 }

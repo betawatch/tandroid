@@ -1,134 +1,227 @@
 // default package
 
-import android.content.ActivityNotFoundException;
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.util.Log;
-import android.view.View;
-import android.view.Window;
-import org.telegram.messenger.a;
+import java.io.EOFException;
+import java.io.InterruptedIOException;
+import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tf3 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final /* synthetic */ Object c;
+public final class tf3 implements qe4 {
+    public final ab3 b;
+    public final long c;
+    public long d;
+    public int f;
+    public int h;
+    public byte[] e = new byte[65536];
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    public tf3(w7c w7cVar) {
-        this.a = (byte) 2;
-        this.c = w7cVar;
-        Context context = w7cVar.a.getContext();
-        CharSequence charSequence = w7cVar.h;
-        y8 y8Var = new y8();
-        y8Var.e = TLObject.FLAG_12;
-        y8Var.g = TLObject.FLAG_12;
-        y8Var.l = null;
-        y8Var.m = null;
-        y8Var.n = false;
-        y8Var.o = false;
-        y8Var.p = 16;
-        y8Var.i = context;
-        y8Var.a = charSequence;
-        this.b = y8Var;
+    static {
+        h57.a("media3.extractor");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00b9  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00be  */
-    @Override // android.view.View.OnClickListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                if (!om3.F4) {
-                    om3.F4 = true;
-                    SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                    String str = "Blue";
-                    String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (gyb.O0(string) == null || gyb.O0(string).o()) {
-                        string = "Blue";
-                    }
-                    String str2 = "Dark Blue";
-                    String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (gyb.O0(string2) == null || !gyb.O0(string2).o()) {
-                        string2 = "Dark Blue";
-                    }
-                    fyb fybVar = gyb.I;
-                    if (!string.equals(string2)) {
-                        str2 = string2;
-                    } else if (fybVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                        str2 = string2;
-                        boolean o = gyb.I.o();
-                        boolean z = !o;
-                        fyb O0 = o ? gyb.O0(str2) : gyb.O0(str);
-                        gb9 gb9Var = ((vf3) this.c).d;
-                        gb9Var.L(o ? gb9Var.e[0] - 1 : 0);
-                        ((vf3) this.c).e.getImageView().d();
-                        int[] iArr = {(((vf3) this.c).e.getImageView().getMeasuredWidth() / 2) + r6, ss9.v(3.0f, ((vf3) this.c).e.getImageView().getMeasuredHeight() / 2, r6)};
-                        ((vf3) this.c).e.getImageView().getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        int i2 = iArr[1];
-                        uv7.e().k(uv7.y4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), ((vf3) this.c).e.getImageView(), ((vf3) this.c).e, new ty2((Object) this, this.b, (byte) 26));
-                        break;
-                    }
-                    str = string;
-                    boolean o2 = gyb.I.o();
-                    boolean z2 = !o2;
-                    if (o2) {
-                    }
-                    gb9 gb9Var2 = ((vf3) this.c).d;
-                    gb9Var2.L(o2 ? gb9Var2.e[0] - 1 : 0);
-                    ((vf3) this.c).e.getImageView().d();
-                    int[] iArr2 = {(((vf3) this.c).e.getImageView().getMeasuredWidth() / 2) + i, ss9.v(3.0f, ((vf3) this.c).e.getImageView().getMeasuredHeight() / 2, i2)};
-                    ((vf3) this.c).e.getImageView().getLocationInWindow(iArr2);
-                    int i3 = iArr2[0];
-                    int i22 = iArr2[1];
-                    uv7.e().k(uv7.y4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(z2), ((vf3) this.c).e.getImageView(), ((vf3) this.c).e, new ty2((Object) this, this.b, (byte) 26));
-                }
-                break;
-            case 1:
-                q17 q17Var = (q17) this.c;
-                s17 s17Var = q17Var.z.r;
-                p27 p27Var = (p27) this.b;
-                s17Var.E = p27Var;
-                p27Var.l();
-                q17Var.w.setVisibility(4);
-                q17Var.x.setVisibility(0);
-                break;
-            case 2:
-                w7c w7cVar = (w7c) this.c;
-                Window.Callback callback = w7cVar.k;
-                if (callback != null && w7cVar.l) {
-                    callback.onMenuItemSelected(0, (y8) this.b);
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ((Context) this.b).startActivity((Intent) this.c);
-                    break;
-                } catch (ActivityNotFoundException e) {
-                    Log.e("DeferredLifecycleHelper", "Failed to start resolution intent", e);
-                    return;
-                }
+    public tf3(ab3 ab3Var, long j, long j2) {
+        this.b = ab3Var;
+        this.d = j;
+        this.c = j2;
+    }
+
+    public final boolean a(int i, boolean z) {
+        b(i);
+        int i2 = this.h - this.f;
+        while (i2 < i) {
+            tf3 tf3Var = this;
+            int i3 = i;
+            boolean z2 = z;
+            i2 = tf3Var.d(this.e, this.f, i3, i2, z2);
+            if (i2 == -1) {
+                return false;
+            }
+            tf3Var.h = tf3Var.f + i2;
+            this = tf3Var;
+            i = i3;
+            z = z2;
+        }
+        this.f += i;
+        return true;
+    }
+
+    public final void b(int i) {
+        int i2 = this.f + i;
+        byte[] bArr = this.e;
+        if (i2 > bArr.length) {
+            this.e = Arrays.copyOf(this.e, ovc.j(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
         }
     }
 
-    public /* synthetic */ tf3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public final int c(int i, int i2, byte[] bArr) {
+        tf3 tf3Var;
+        int min;
+        b(i2);
+        int i3 = this.h;
+        int i4 = this.f;
+        int i5 = i3 - i4;
+        if (i5 == 0) {
+            tf3Var = this;
+            min = tf3Var.d(this.e, i4, i2, 0, true);
+            if (min == -1) {
+                return -1;
+            }
+            tf3Var.h += min;
+        } else {
+            tf3Var = this;
+            min = Math.min(i2, i5);
+        }
+        System.arraycopy(tf3Var.e, tf3Var.f, bArr, i, min);
+        tf3Var.f += min;
+        return min;
     }
 
-    public tf3(Context context, Intent intent) {
-        this.a = (byte) 3;
-        this.b = context;
-        this.c = intent;
+    public final int d(byte[] bArr, int i, int i2, int i3, boolean z) {
+        if (Thread.interrupted()) {
+            throw new InterruptedIOException();
+        }
+        int read = this.b.read(bArr, i + i3, i2 - i3);
+        if (read != -1) {
+            return i3 + read;
+        }
+        if (i3 == 0 && z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // qe4
+    public final void e(int i, int i2, byte[] bArr) {
+        l(bArr, i, i2, false);
+    }
+
+    @Override // qe4
+    public final boolean f(byte[] bArr, int i, int i2, boolean z) {
+        int min;
+        int i3 = this.h;
+        if (i3 == 0) {
+            min = 0;
+        } else {
+            min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            i(min);
+        }
+        int i4 = min;
+        while (i4 < i2 && i4 != -1) {
+            i4 = d(bArr, i, i2, i4, z);
+        }
+        if (i4 != -1) {
+            this.d += i4;
+        }
+        return i4 != -1;
+    }
+
+    public final int g(int i) {
+        tf3 tf3Var;
+        int min = Math.min(this.h, i);
+        i(min);
+        if (min == 0) {
+            byte[] bArr = this.a;
+            tf3Var = this;
+            min = tf3Var.d(bArr, 0, Math.min(i, bArr.length), 0, true);
+        } else {
+            tf3Var = this;
+        }
+        if (min != -1) {
+            tf3Var.d += min;
+        }
+        return min;
+    }
+
+    @Override // qe4
+    public final long getLength() {
+        return this.c;
+    }
+
+    @Override // qe4
+    public final long getPosition() {
+        return this.d;
+    }
+
+    public final boolean h(int i, boolean z) {
+        int min = Math.min(this.h, i);
+        i(min);
+        int i2 = min;
+        while (i2 < i && i2 != -1) {
+            byte[] bArr = this.a;
+            i2 = d(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
+        }
+        if (i2 != -1) {
+            this.d += i2;
+        }
+        return i2 != -1;
+    }
+
+    public final void i(int i) {
+        int i2 = this.h - i;
+        this.h = i2;
+        this.f = 0;
+        byte[] bArr = this.e;
+        byte[] bArr2 = i2 < bArr.length - TLObject.FLAG_19 ? new byte[65536 + i2] : bArr;
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        this.e = bArr2;
+    }
+
+    @Override // qe4
+    public final boolean l(byte[] bArr, int i, int i2, boolean z) {
+        if (!a(i2, z)) {
+            return false;
+        }
+        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
+        return true;
+    }
+
+    @Override // qe4
+    public final long m() {
+        return this.d + this.f;
+    }
+
+    @Override // qe4
+    public final void n(int i) {
+        a(i, false);
+    }
+
+    @Override // ab3
+    public final int read(byte[] bArr, int i, int i2) {
+        tf3 tf3Var;
+        int i3 = this.h;
+        int i4 = 0;
+        if (i3 != 0) {
+            int min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            i(min);
+            i4 = min;
+        }
+        if (i4 == 0) {
+            tf3Var = this;
+            i4 = tf3Var.d(bArr, i, i2, 0, true);
+        } else {
+            tf3Var = this;
+        }
+        if (i4 != -1) {
+            tf3Var.d += i4;
+        }
+        return i4;
+    }
+
+    @Override // qe4
+    public final void readFully(byte[] bArr, int i, int i2) {
+        f(bArr, i, i2, false);
+    }
+
+    @Override // qe4
+    public final void t() {
+        this.f = 0;
+    }
+
+    @Override // qe4
+    public final void v(int i) {
+        h(i, false);
     }
 }

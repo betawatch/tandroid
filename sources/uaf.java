@@ -1,52 +1,24 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class uaf {
-    public static String a(String str, Object... objArr) {
-        int indexOf;
-        String sb;
-        String valueOf = String.valueOf(str);
-        int i = 0;
-        for (int i2 = 0; i2 < objArr.length; i2++) {
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = ft8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
-        int i3 = 0;
-        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
-            sb2.append((CharSequence) valueOf, i3, indexOf);
-            sb2.append(objArr[i]);
-            i3 = indexOf + 2;
-            i++;
+        return null;
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
         }
-        sb2.append((CharSequence) valueOf, i3, valueOf.length());
-        if (i < objArr.length) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
     }
 }

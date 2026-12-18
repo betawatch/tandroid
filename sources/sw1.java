@@ -1,61 +1,32 @@
 // default package
 
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class sw1 extends LinearLayout {
-    public ImageView a;
-    public TextView b;
-    public Space c;
-    public boolean d;
+public final /* synthetic */ class sw1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rt7 b;
 
-    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = imageView;
-            addView(imageView, layoutParams);
-        }
+    public /* synthetic */ sw1(rt7 rt7Var, byte b) {
+        this.a = b;
+        this.b = rt7Var;
     }
 
-    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
-        if (this.c == null) {
-            this.c = space;
-            addView(space, layoutParams);
-        }
-    }
-
-    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = textView;
-            addView(textView, layoutParams);
-        }
-    }
-
-    public abstract void d();
-
-    public ImageView getImageView() {
-        return this.a;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    public void setEditButton(boolean z) {
-        this.d = z;
-    }
-
-    public void setOnlyIconMode(boolean z) {
-        TextView textView = this.b;
-        if (textView != null) {
-            textView.setVisibility(z ? 8 : 0);
-        }
-        Space space = this.c;
-        if (space != null) {
-            space.setVisibility(z ? 8 : 0);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        rt7 rt7Var = this.b;
+        switch (b) {
+            case 0:
+                rt7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                rt7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                rt7Var.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
     }
 }

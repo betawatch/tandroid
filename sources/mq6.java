@@ -1,44 +1,32 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mq6 implements wf9, vd {
-    public final /* synthetic */ yq6 a;
+public final /* synthetic */ class mq6 implements wd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ut6 b;
 
-    public /* synthetic */ mq6(yq6 yq6Var) {
-        this.a = yq6Var;
+    public /* synthetic */ mq6(ut6 ut6Var, byte b) {
+        this.a = b;
+        this.b = ut6Var;
     }
 
-    @Override // wf9
-    public final boolean c(int i, View view) {
-        yq6 yq6Var = this.a;
-        if ((i < yq6Var.E || i >= yq6Var.F) && (i < yq6Var.I || i >= yq6Var.J)) {
-            return false;
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        ut6 ut6Var = this.b;
+        switch (b) {
+            case 0:
+                ut6Var.b[ut6Var.a].d();
+                ut6Var.G1(true, true);
+                break;
+            default:
+                ut6Var.r0 = true;
+                if (ut6Var.a != 0) {
+                    ut6Var.S1(0, true, null, true);
+                    break;
+                }
+                break;
         }
-        ((vq6) view).y.callOnClick();
-        try {
-            view.performHapticFeedback(0, 2);
-            return true;
-        } catch (Exception unused) {
-            return true;
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
-        yq6 yq6Var = this.a;
-        tL_messages_deleteRevokedExportedChatInvites.peer = yq6Var.getMessagesController().j1(-yq6Var.n);
-        long j = yq6Var.f;
-        if (j == yq6Var.getUserConfig().e()) {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = yq6Var.getMessagesController().q1(yq6Var.getUserConfig().f());
-        } else {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = yq6Var.getMessagesController().o1(j);
-        }
-        yq6Var.d0 = true;
-        yq6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new jq6(yq6Var, (byte) 0));
     }
 }

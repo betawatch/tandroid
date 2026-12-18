@@ -1,161 +1,58 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class uk9 extends Fragment {
-    public static final /* synthetic */ int b = 0;
-    public nx8 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class uk9 extends tk9 {
+    public final /* synthetic */ wk9 g0;
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final tk9 Companion = new tk9();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            tk9.a(activity);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_CREATE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_RESUME);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_START);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_DESTROY);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_PAUSE);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = uk9.b;
-            sk9.a(activity, q96.ON_STOP);
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uk9(wk9 wk9Var, tk9 tk9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(tk9Var, wk9Var.l, wk9Var.w, reactionCount, z, wk9Var.y);
+        this.g0 = wk9Var;
     }
 
-    public final void a(q96 q96Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            sk9.a(activity, q96Var);
+    @Override // tk9
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override // tk9
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override // tk9
+    public final xpa l() {
+        return this.g0.K;
+    }
+
+    @Override // tk9
+    public final boolean m() {
+        return this.g0.x.T3();
+    }
+
+    @Override // tk9
+    public final boolean n() {
+        wk9 wk9Var = this.g0;
+        int f1 = wk9Var.x.f1();
+        long d1 = wk9Var.x.d1();
+        rk9 rk9Var = rk9.B;
+        if (rk9Var == null) {
+            return false;
         }
-    }
-
-    @Override // android.app.Fragment
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(q96.ON_CREATE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        a(q96.ON_DESTROY);
-        this.a = null;
-    }
-
-    @Override // android.app.Fragment
-    public final void onPause() {
-        super.onPause();
-        a(q96.ON_PAUSE);
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        nx8 nx8Var = this.a;
-        if (nx8Var != null) {
-            ((ox8) nx8Var.b).a();
+        int i = rk9Var.a;
+        if (i != 2 && i != 0) {
+            return false;
         }
-        a(q96.ON_RESUME);
+        long j = rk9Var.o;
+        return ((j != 0 && d1 == j) || f1 == rk9Var.n) && rk9Var.p.equals(this.r);
     }
 
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        nx8 nx8Var = this.a;
-        if (nx8Var != null) {
-            ox8 ox8Var = (ox8) nx8Var.b;
-            int i = ox8Var.a + 1;
-            ox8Var.a = i;
-            if (i == 1 && ox8Var.d) {
-                ox8Var.f.e(q96.ON_START);
-                ox8Var.d = false;
-            }
-        }
-        a(q96.ON_START);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        a(q96.ON_STOP);
+    @Override // tk9
+    public final void o() {
+        this.g0.E.remove(this.r);
     }
 }

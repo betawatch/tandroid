@@ -1,112 +1,31 @@
 // default package
 
-import android.os.Environment;
-import android.provider.MediaStore;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import android.util.Log;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class sy4 {
-    public static volatile sy4 n;
-    public static final jj2 o = new jj2((byte) 2);
-    public final ty4 b;
-    public oy4 d;
-    public boolean e;
-    public boolean f;
-    public boolean i;
-    public boolean j;
-    public final a01 l;
-    public volatile boolean m;
-    public final ur3 a = new ur3("galleryStore", 10);
-    public final ArrayList c = new ArrayList();
-    public int g = -1;
-    public final ArrayList h = new ArrayList();
-    public final ll4 k = new ll4(this, 14);
+public abstract class sy4 {
+    public static final ry4 a = ry4.a;
 
-    public sy4() {
-        String str;
-        a01 a01Var = new a01();
-        a01Var.a = -1L;
-        a01Var.b = -4611686018427387904L;
-        this.l = a01Var;
-        try {
-            str = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath() + "/Camera/";
-        } catch (Exception e) {
-            cg4.g(e, true);
-            str = null;
-        }
-        this.b = new ty4(new r67(a.b), new ny4(ki6.M0(2131754284, null), ki6.M0(2131754277, null), ki6.M0(2131754272, null), ki6.M0(2131748909, null), o), str);
-    }
-
-    public static sy4 a() {
-        sy4 sy4Var;
-        sy4 sy4Var2 = n;
-        if (sy4Var2 != null) {
-            return sy4Var2;
-        }
-        synchronized (sy4.class) {
-            sy4Var = n;
-            if (sy4Var == null) {
-                sy4Var = new sy4();
-                n = sy4Var;
+    public static ry4 a(ax4 ax4Var) {
+        while (ax4Var != null) {
+            if (ax4Var.t()) {
+                ax4Var.p();
             }
+            ax4Var = ax4Var.Q;
         }
-        return sy4Var;
+        return a;
     }
 
-    public final void b(int i) {
-        int i2 = 1;
-        this.e = true;
-        if (!this.j) {
-            this.j = true;
-            o73 o73Var = new o73(this, (byte) 1);
-            try {
-                a.b.getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, o73Var);
-                a.b.getContentResolver().registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, o73Var);
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
+    public static void b(iy4 iy4Var) {
+        if (dy4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(iy4Var.a.getClass().getName()), iy4Var);
         }
-        if (this.d == null && !this.f) {
-            i2 = 2;
-        }
-        d(i2, i);
     }
 
-    public final void c(ry4 ry4Var) {
-        this.c.remove(ry4Var);
-    }
-
-    public final void d(int i, int i2) {
-        if (i2 != 0) {
-            Integer valueOf = Integer.valueOf(i2);
-            ArrayList arrayList = this.h;
-            if (!arrayList.contains(valueOf)) {
-                arrayList.add(Integer.valueOf(i2));
-            }
-        }
-        this.g = Math.max(this.g, i);
-        if (this.f) {
-            return;
-        }
-        e();
-    }
-
-    public final void e() {
-        int i = this.g;
-        if (i < 0) {
-            return;
-        }
-        this.g = -1;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
-        }
-        arrayList.clear();
-        this.f = true;
-        this.a.postRunnable(new de7((Object) this, i, (Object) this.d, this.c.toArray(new ry4[0]), (Object) iArr, (byte) 15));
+    public static final void c(ax4 ax4Var, String str) {
+        str.getClass();
+        b(new iy4(ax4Var, "Attempting to reuse fragment " + ax4Var + " with previous ID " + str));
+        a(ax4Var).getClass();
     }
 }

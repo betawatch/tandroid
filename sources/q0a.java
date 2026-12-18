@@ -1,13 +1,40 @@
 // default package
 
-import android.view.Surface;
+import android.text.Layout;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public interface q0a {
-    void a(int i, int i2);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class q0a implements cv7 {
+    public final r0a a;
+    public final c1c b;
 
-    boolean b();
+    public q0a(r0a r0aVar, c1c c1cVar) {
+        this.a = r0aVar;
+        this.b = c1cVar;
+    }
 
-    Surface getSurface();
+    @Override // cv7
+    public final Layout a() {
+        b1c b1cVar = this.b.b;
+        if (b1cVar == null) {
+            return null;
+        }
+        return b1cVar.a();
+    }
+
+    @Override // cv7
+    public final boolean e() {
+        return this.a.Q;
+    }
+
+    @Override // cv7
+    public final View f() {
+        return null;
+    }
+
+    @Override // cv7
+    public final String g() {
+        return this.a.P;
+    }
 }

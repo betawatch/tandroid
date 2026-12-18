@@ -1,41 +1,31 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class sv2 extends rv2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ sv2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
+    public final tv2 u(fw2 fw2Var) {
+        double d = this.d;
+        r(d >= this.e && d <= this.f, Double.valueOf(d));
+        tv2 tv2Var = new tv2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(fw2Var, tv2Var);
+        return tv2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
-                break;
-            default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
-                break;
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+        } else {
+            throw new IllegalArgumentException("precision " + d);
         }
     }
 
-    public /* synthetic */ sv2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

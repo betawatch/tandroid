@@ -1,31 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ia4 extends jic {
-    static {
-        jic.h(new ia4());
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ia4 {
+    public final ga4 a = new ga4();
+    public final ga4 b = new ga4();
+    public final ha4 c = new ha4();
+    public final ha4 d = new ha4();
+    public final ha4 e = new ha4();
+
+    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+            return;
+        }
+        if (!ephemeralMessage.welcome) {
+            this.d.a.add(ephemeralMessage);
+            return;
+        }
+        TLRPC.TL_message b = ja4.b(ephemeralMessage);
+        ug7 ug7Var = new ug7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+        b.flags |= 32768;
+        this.b.a(ephemeralMessage, b, ug7Var);
     }
 
-    public static kic i(String str, CharSequence charSequence, int i) {
-        kic M = kic.M(ia4.class);
-        M.b = false;
-        M.A = i;
-        M.m = str;
-        M.n = charSequence;
-        return M;
-    }
-
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((ja4) view).a(kicVar.A, kicVar.m, kicVar.n);
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new ja4(0, cybVar, context);
+    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else {
+            if (!ephemeralMessage.welcome) {
+                this.c.a.add(ephemeralMessage);
+                return;
+            }
+            TLRPC.TL_message b = ja4.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new ug7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+        }
     }
 }

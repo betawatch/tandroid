@@ -1,80 +1,65 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kga {
-    public String a;
-    public TLRPC.InputPeer g;
-    public long h;
-    public long i;
-    public long j;
-    public long k;
-    public int l;
-    public double m;
-    public long n;
-    public long o;
-    public final /* synthetic */ tga q;
-    public ArrayList b = new ArrayList();
-    public final HashSet c = new HashSet();
-    public final HashMap d = new HashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList f = new ArrayList();
-    public int p = ConnectionsManager.DEFAULT_DATACENTER_ID;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kga implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iia b;
 
-    public kga(tga tgaVar) {
-        this.q = tgaVar;
+    public /* synthetic */ kga(iia iiaVar, byte b) {
+        this.a = b;
+        this.b = iiaVar;
     }
 
-    public final void a(String str, long j, float f) {
-        this.d.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.e;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            this.i = ((Long) ((Map.Entry) it.next()).getValue()).longValue() + this.i;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!str.equals(this.a)) {
-            long j2 = this.i;
-            if (j2 != this.o) {
-                if (elapsedRealtime != this.n) {
-                    double d = (j2 - r2) / ((elapsedRealtime - r4) / 1000.0d);
-                    double d2 = this.m;
-                    if (d2 == 0.0d) {
-                        this.m = d;
-                    } else {
-                        d = (d * 0.01d) + (0.99d * d2);
-                        this.m = d;
-                    }
-                    this.p = (int) (((this.h - j2) * 1000) / d);
-                    this.o = j2;
-                    this.n = elapsedRealtime;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        iia iiaVar = this.b;
+        switch (b) {
+            case 0:
+                iiaVar.getClass();
+                iiaVar.D(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                cha chaVar = iiaVar.e0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iiaVar.setTranslationY((1.0f - floatValue) * cm.M(8.0f));
+                View view = iiaVar.q0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
                 }
-            }
+                q92 q92Var = iiaVar.r0;
+                if (q92Var != null) {
+                    q92Var.setAlpha(floatValue * floatValue);
+                }
+                chaVar.setAlpha(floatValue);
+                chaVar.invalidate();
+                iiaVar.invalidate();
+                break;
+            case 2:
+                iiaVar.k();
+                break;
+            default:
+                View view2 = iiaVar.x0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int s = j6c.s(j6c.u0(j6c.A8, iiaVar.d1), lq2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = iiaVar.q0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                }
+                q92 q92Var2 = iiaVar.r0;
+                if (q92Var2 != null) {
+                    q92Var2.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                    break;
+                }
+                break;
         }
-        int i = (int) ((this.i / this.h) * 100.0f);
-        if (this.l != i) {
-            this.l = i;
-            this.q.getNotificationCenter().k(uv7.x1, Long.valueOf(this.j));
-        }
-    }
-
-    public final void b(int i) {
-        tga tgaVar = this.q;
-        if (i == 100) {
-            tgaVar.E.l(this.j);
-        }
-        tgaVar.getNotificationCenter().k(uv7.x1, Long.valueOf(this.j));
     }
 }

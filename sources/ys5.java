@@ -1,91 +1,73 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.Utilities;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ys5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ut5 b;
-    public final /* synthetic */ String c;
+public final class ys5 extends m9a {
+    public final Map K;
+    public vw3 L;
 
-    public /* synthetic */ ys5(ut5 ut5Var, String str, byte b) {
-        this.a = b;
-        this.b = ut5Var;
-        this.c = str;
+    public ys5(re3 re3Var, dx3 dx3Var, ax3 ax3Var, Map map) {
+        super(re3Var, dx3Var, ax3Var);
+        this.K = map;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ut5 ut5Var = this.b;
-        switch (b) {
-            case 0:
-                it5 it5Var = (it5) ut5Var.g.get(str);
-                if (it5Var != null) {
-                    pt5 pt5Var = it5Var.t;
-                    if (pt5Var != null) {
-                        pt5 pt5Var2 = new pt5(ut5Var, pt5Var.a, pt5Var.c);
-                        it5Var.t = pt5Var2;
-                        ut5Var.n.add(pt5Var2);
-                    }
-                    ut5Var.R(false);
-                    break;
-                }
-                break;
-            case 1:
-                it5 it5Var2 = (it5) ut5Var.g.get(str);
-                if (it5Var2 != null) {
-                    ht5 ht5Var = it5Var2.s;
-                    if (ht5Var != null) {
-                        ht5 ht5Var2 = new ht5(ut5Var, ht5Var.a);
-                        it5Var2.s = ht5Var2;
-                        ut5Var.o.add(ht5Var2);
-                    }
-                    ut5Var.Q(false);
-                    break;
-                }
-                break;
-            case 2:
-                it5 it5Var3 = (it5) ut5Var.g.get(str);
-                if (it5Var3 != null) {
-                    it5Var3.c(null, null);
-                    break;
-                }
-                break;
-            case 3:
-                ut5Var.w.remove(str);
-                break;
-            default:
-                String x = ut5.x(str, "jpg");
-                String str2 = Utilities.a(str) + "." + x;
-                File file = new File(xf4.A(4), str2);
-                if (!file.exists()) {
-                    vt5 g = vt5.g(str);
-                    it5 it5Var4 = new it5(ut5Var);
-                    it5Var4.m = 1;
-                    it5Var4.d = Utilities.a(str);
-                    it5Var4.f = null;
-                    it5Var4.i = g;
-                    it5Var4.g = x;
-                    it5Var4.j = null;
-                    byte b2 = g.p;
-                    if (b2 != 0) {
-                        it5Var4.l = b2;
-                    }
-                    it5Var4.e = str2;
-                    ut5Var.g.put(str2, it5Var4);
-                    it5Var4.q = new File(xf4.A(4), jo4.o(Utilities.a(g.g), "_temp.jpg"));
-                    it5Var4.p = file;
-                    ht5 ht5Var3 = new ht5(ut5Var, it5Var4);
-                    it5Var4.s = ht5Var3;
-                    ut5Var.o.add(ht5Var3);
-                    ut5Var.Q(false);
-                    break;
-                }
-                break;
+    @Override // m9a
+    public final ew4 q(ew4 ew4Var) {
+        vw3 vw3Var;
+        vw3 vw3Var2 = this.L;
+        if (vw3Var2 == null) {
+            vw3Var2 = ew4Var.x;
         }
+        if (vw3Var2 != null && (vw3Var = (vw3) this.K.get(vw3Var2.c)) != null) {
+            vw3Var2 = vw3Var;
+        }
+        es7 es7Var = ew4Var.m;
+        es7 es7Var2 = null;
+        if (es7Var != null) {
+            cs7[] cs7VarArr = es7Var.a;
+            int length = cs7VarArr.length;
+            int i = 0;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    i2 = -1;
+                    break;
+                }
+                cs7 cs7Var = cs7VarArr[i2];
+                if ((cs7Var instanceof r29) && "com.apple.streaming.transportStreamTimestamp".equals(((r29) cs7Var).b)) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 != -1) {
+                if (length != 1) {
+                    cs7[] cs7VarArr2 = new cs7[length - 1];
+                    while (i < length) {
+                        if (i != i2) {
+                            cs7VarArr2[i < i2 ? i : i - 1] = cs7VarArr[i];
+                        }
+                        i++;
+                    }
+                    es7Var2 = new es7(cs7VarArr2);
+                }
+            }
+            if (vw3Var2 == ew4Var.x || es7Var != ew4Var.m) {
+                dw4 a = ew4Var.a();
+                a.w = vw3Var2;
+                a.l = es7Var;
+                ew4Var = new ew4(a);
+            }
+            return super.q(ew4Var);
+        }
+        es7Var = es7Var2;
+        if (vw3Var2 == ew4Var.x) {
+        }
+        dw4 a2 = ew4Var.a();
+        a2.w = vw3Var2;
+        a2.l = es7Var;
+        ew4Var = new ew4(a2);
+        return super.q(ew4Var);
     }
 }

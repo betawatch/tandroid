@@ -1,111 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class d9d extends TLObject {
-    public long a = System.currentTimeMillis();
-    public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
-    public Bitmap i;
-    public byte[] j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d9d implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f9d b;
 
-    public static d9d a(uw0 uw0Var) {
-        d9d d9dVar = new d9d();
-        String K0 = bm.K0(uw0Var.getUrl(), true);
-        d9dVar.b = K0;
-        if (TextUtils.isEmpty(K0)) {
-            return null;
-        }
-        if (uw0Var.K) {
-            d9dVar.c = uw0Var.L;
-        }
-        d9dVar.d = uw0Var.r;
-        if (uw0Var.s) {
-            d9dVar.e = uw0Var.x;
-        }
-        if (uw0Var.w) {
-            d9dVar.f = uw0Var.y;
-        }
-        if (uw0Var.N) {
-            d9dVar.i = uw0Var.P;
-        }
-        return d9dVar;
+    public /* synthetic */ d9d(f9d f9dVar, byte b) {
+        this.a = b;
+        this.b = f9dVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-        } else {
-            this.j = inputSerializedData.readByteArray(z);
-            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        if (str == null) {
-            str = "";
-        }
-        outputSerializedData.writeString(str);
-        String str2 = this.c;
-        if (str2 == null) {
-            str2 = "";
-        }
-        outputSerializedData.writeString(str2);
-        String str3 = this.d;
-        outputSerializedData.writeString(str3 != null ? str3 : "");
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
-            return;
-        }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
-        }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
-        } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
-        }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            cg4.g(e, true);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        byte b2 = 2;
+        f9d f9dVar = this.b;
+        switch (b) {
+            case 0:
+                f9dVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f9dVar.k.invalidate();
+                if (f9dVar.n > 1.0f && f9dVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(cm.M(12.0f), 0);
+                    f9dVar.r = ofInt;
+                    ofInt.addUpdateListener(new d9d(f9dVar, b2));
+                    f9dVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    f9dVar.r.start();
+                    break;
+                }
+                break;
+            case 1:
+                f9dVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                f9dVar.k.invalidate();
+                break;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (f9dVar.i <= f9dVar.o / 2) {
+                    intValue = -intValue;
+                }
+                f9dVar.p = intValue;
+                f9dVar.k.invalidate();
+                break;
         }
     }
 }

@@ -1,104 +1,51 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class yjc extends pa4 {
-    public final /* synthetic */ byte X;
-    public final Object Y;
+public final class yjc extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yjc() {
-        super(100, false);
-        this.X = (byte) 2;
-        this.Y = new kwa();
+    static {
+        yqc.h(new yjc());
     }
 
-    @Override // pa4
-    public final kwa B1(int i) {
-        switch (this.X) {
-            case 2:
-                kwa kwaVar = (kwa) this.Y;
-                kwaVar.b = 100.0f;
-                kwaVar.a = 100.0f;
-                return kwaVar;
-            default:
-                return super.B1(i);
-        }
-    }
-
-    @Override // dc5, sg9
-    public final void S(yj2 yj2Var, eh9 eh9Var, View view, v4 v4Var) {
-        switch (this.X) {
-            case 2:
-                super.S(yj2Var, eh9Var, view, v4Var);
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-                pv2 pv2Var = collectionItemInfo != null ? new pv2(collectionItemInfo) : null;
-                if (pv2Var != null) {
-                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) pv2Var.a;
-                    if (collectionItemInfo2.isHeading()) {
-                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.S(yj2Var, eh9Var, view, v4Var);
-                break;
-        }
-    }
-
-    @Override // qb6
-    public final int V0(eh9 eh9Var) {
-        byte b = this.X;
-        Object obj = this.Y;
-        switch (b) {
-            case 0:
-                if (!((akc) obj).j3) {
-                    break;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        zjc zjcVar = (zjc) view;
+        boolean z2 = false;
+        if (zqcVar.s) {
+            zjcVar.f();
+        } else {
+            Object obj = zqcVar.H;
+            if (obj == null) {
+                if (zqcVar.d == -2) {
+                    zjcVar.c();
                 } else {
-                    break;
+                    zjcVar.d((zqcVar.z & 1) != 0, zqcVar.r, zqcVar.e);
                 }
-            case 1:
-                if (!((akc) obj).j3) {
-                    break;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = zqcVar.J;
+                long j = zqcVar.y;
+                if (z3) {
+                    zjcVar.b(j, (TLRPC.TL_forumTopic) obj, zqcVar.e);
                 } else {
-                    break;
+                    zjcVar.g(j, (TLRPC.TL_forumTopic) obj, zqcVar.e);
                 }
+            }
         }
-        return super.V0(eh9Var);
+        zjcVar.P = dfe.a(zqcVar.z, 8) ? cm.M(10.0f) : 0;
+        if (qscVar != null && qscVar.o3 && zjcVar.s) {
+            z2 = true;
+        }
+        zjcVar.setReorder(z2);
     }
 
-    @Override // qb6
-    public final void y0(eh9 eh9Var, int[] iArr) {
-        switch (this.X) {
-            case 2:
-                super.y0(eh9Var, iArr);
-                iArr[1] = Math.max(iArr[1], xsa.a(1) << 1);
-                break;
-            default:
-                super.y0(eh9Var, iArr);
-                break;
-        }
-    }
-
-    @Override // sg9
-    public final int z() {
-        switch (this.X) {
-            case 2:
-                return 0;
-            default:
-                return super.z();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yjc(akc akcVar, int i, byte b) {
-        super(i, false);
-        this.X = b;
-        this.Y = akcVar;
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new zjc(i, f6cVar, context);
     }
 }

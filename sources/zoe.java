@@ -1,19 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class zoe implements iz7 {
-    public static final zoe a = new zoe();
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class zoe extends AsyncTask {
+    public static final jq6 c = new jq6("FetchBitmapTask", null);
+    public final y7f a;
+    public final pp2 b;
+
+    public zoe(Context context, int i, int i2, pp2 pp2Var) {
+        y7f y7fVar;
+        this.b = pp2Var;
+        Context applicationContext = context.getApplicationContext();
+        bwd bwdVar = new bwd(this);
+        jq6 jq6Var = axd.a;
+        try {
+            vxd b = axd.b(applicationContext.getApplicationContext());
+            l58 l58Var = new l58(applicationContext.getApplicationContext());
+            Parcel T = b.T(b.R(), 8);
+            int readInt = T.readInt();
+            T.recycle();
+            y7fVar = readInt >= 233700000 ? b.d0(l58Var, new l58(this), bwdVar, i, i2) : b.c0(new l58(this), bwdVar, i, i2);
+        } catch (RemoteException | it7 e) {
+            axd.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", vxd.class.getSimpleName());
+            y7fVar = null;
+        }
+        this.a = y7fVar;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Uri uri;
+        y7f y7fVar;
+        Uri[] uriArr = (Uri[]) objArr;
+        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (y7fVar = this.a) != null) {
+            try {
+                dwe dweVar = (dwe) y7fVar;
+                Parcel R = dweVar.R();
+                l6e.c(R, uri);
+                Parcel T = dweVar.T(R, 1);
+                Bitmap bitmap = (Bitmap) l6e.a(T, Bitmap.CREATOR);
+                T.recycle();
+                return bitmap;
+            } catch (RemoteException e) {
+                c.a(e, "Unable to call %s on %s.", "doFetch", y7f.class.getSimpleName());
+            }
         }
-        throw null;
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        pp2 pp2Var = this.b;
+        if (pp2Var != null) {
+            ivd ivdVar = (ivd) pp2Var.f;
+            if (ivdVar != null) {
+                ivdVar.h(bitmap);
+            }
+            pp2Var.e = null;
+        }
     }
 }

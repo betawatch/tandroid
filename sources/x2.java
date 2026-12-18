@@ -1,57 +1,41 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class x2 extends w2 implements ListIterator {
-    public final /* synthetic */ z2 d;
+public final class x2 extends y2 implements RandomAccess {
+    public final y2 a;
+    public final int b;
+    public final int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x2(z2 z2Var, int i) {
-        super(z2Var);
-        this.d = z2Var;
-        int h = z2Var.h();
-        if (i < 0 || i > h) {
-            wu3.g(o40.i(i, h, "index: ", ", size: "));
-            throw null;
-        }
+    public x2(y2 y2Var, int i, int i2) {
+        this.a = y2Var;
         this.b = i;
+        pbe.a(i, i2, y2Var.f());
+        this.c = i2 - i;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // y2
+    public final int f() {
+        return this.c;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.b > 0;
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            j95.p();
+    @Override // java.util.List
+    public final Object get(int i) {
+        int i2 = this.c;
+        if (i < 0 || i >= i2) {
+            au3.e(y40.h(i, i2, "index: ", ", size: "));
             return null;
         }
-        int i = this.b - 1;
-        this.b = i;
-        return this.d.get(i);
+        return this.a.get(this.b + i);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.b - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    @Override // y2, java.util.List
+    public final List subList(int i, int i2) {
+        pbe.a(i, i2, this.c);
+        int i3 = this.b;
+        return new x2(this.a, i + i3, i3 + i2);
     }
 }

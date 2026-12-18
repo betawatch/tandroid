@@ -1,117 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class s58 extends LinearLayout {
-    public final TextView a;
-    public final r58 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final /* synthetic */ u58 r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class s58 extends c4 {
+    public static final Parcelable.Creator<s58> CREATOR = new x5g((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s58(u58 u58Var, Context context) {
-        super(context);
-        this.r = u58Var;
-        setOrientation(0);
-        int i = gyb.c6;
-        gr5 gr5Var = u58Var.h1;
-        setBackground(gyb.c0(gyb.u0(i, gr5Var), 2, -1));
-        r58 r58Var = new r58(this, context);
-        this.b = r58Var;
-        addView(r58Var, l3f.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = gyb.y8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        izb.s(imageView2, i2, gr5Var, mode);
-        r58Var.addView(this.c, l3f.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        izb.s(this.d, i2, gr5Var, mode);
-        this.d.setVisibility(8);
-        r58Var.addView(this.d, l3f.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        izb.X(textView, i2, gr5Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, l3f.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(R.drawable.msg_text_check);
-        imageView4.setScaleType(scaleType);
-        izb.s(imageView4, gyb.b7, gr5Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, l3f.o(50, -1));
-    }
-
-    public final void a(int i, boolean z, boolean z2) {
-        if (!z2) {
-            this.c.setImageResource(i);
+    public s58(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i >= 3) {
+            this.c = commonWalletObject;
             return;
         }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.h = null;
-            a(i, false, false);
-            return;
-        }
-        this.f = z;
-        this.d.setImageResource(i);
-        this.d.setVisibility(0);
-        this.d.setAlpha(1.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new k30((byte) 7, this, z));
-        this.h.addListener(new e48(this, (byte) 1));
-        this.h.setInterpolator(f73.h);
-        this.h.setDuration(420L);
-        this.h.start();
+        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+        commonWalletObject2.a = str;
+        this.c = commonWalletObject2;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.View
-    public final boolean performClick() {
-        u58 u58Var = this.r;
-        o8 o8Var = u58Var.i1;
-        if (o8Var != null && o8Var.isShowing()) {
-            u58Var.i1.d(true);
-        }
-        return super.performClick();
-    }
-
-    public void setIcon(int i) {
-        a(i, true, false);
-    }
-
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        this.n.setVisibility(z ? 0 : 8);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.l(parcel, 3, this.b);
+        hkf.k(parcel, 4, this.c, i);
+        hkf.s(parcel, r);
     }
 }

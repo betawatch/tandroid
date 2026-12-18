@@ -1,67 +1,67 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class pee extends jkd {
-    public final IBinder g;
-    public final /* synthetic */ rh0 h;
+public final class pee {
+    public static final jq6 j = new jq6("ConnectivityMonitor", null);
+    public final n2g a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final iee b = new iee(this);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pee(rh0 rh0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.h = rh0Var;
-        this.g = iBinder;
+    public pee(Context context, n2g n2gVar) {
+        this.a = n2gVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
     }
 
-    @Override // jkd
-    public final boolean a() {
-        IBinder iBinder = this.g;
-        try {
-            n7f.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            rh0 rh0Var = this.h;
-            String l = rh0Var.l();
-            u89 u89Var = rh0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = rh0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d == null || this.e == null) {
+                return;
             }
-            IInterface b = rh0Var.b(iBinder);
-            if (b == null || !(rh0Var.y(2, 4, b) || rh0Var.y(3, 4, b))) {
-                return false;
+            j.b("a new network is available", new Object[0]);
+            if (this.d.containsKey(network)) {
+                this.e.remove(network);
             }
-            rh0Var.z = null;
-            Bundle g = rh0Var.g();
-            if (u89Var == null) {
-                return true;
-            }
-            ((i65) u89Var.b).onConnected(g);
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
+            this.d.put(network, linkProperties);
+            this.e.add(network);
+            b();
         }
     }
 
-    @Override // jkd
-    public final void b(mv2 mv2Var) {
-        rh0 rh0Var = this.h;
-        lv8 lv8Var = rh0Var.u;
-        if (lv8Var != null) {
-            ((j65) lv8Var.b).onConnectionFailed(mv2Var);
+    public final void b() {
+        if (this.a == null) {
+            return;
         }
-        rh0Var.s(mv2Var);
+        synchronized (this.i) {
+            Iterator it = this.i.iterator();
+            while (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                if (!this.a.a.isShutdown()) {
+                    this.a.execute(new cee((Object) this, (byte) 1));
+                }
+            }
+        }
     }
 }

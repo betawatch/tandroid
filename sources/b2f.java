@@ -1,19 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class b2f implements iz7 {
-    public static final b2f a = new b2f();
+import android.os.Parcel;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
+/* loaded from: classes.dex */
+public final class b2f extends fi0 {
+    public final nje q;
+
+    public b2f(nje njeVar, esd esdVar) {
+        super(om2.j, esdVar);
+        this.q = njeVar;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // fi0
+    public final void n(oa5 oa5Var) {
+        nje njeVar = this.q;
+        adf adfVar = (adf) oa5Var;
+        v7f v7fVar = new v7f(this);
+        try {
+            u2f u2fVar = njeVar.r;
+            int c = u2fVar.c();
+            byte[] bArr = new byte[c];
+            nue.b(u2fVar, bArr, c);
+            njeVar.b = bArr;
+            kvf kvfVar = (kvf) adfVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = m6e.a;
+            obtain.writeStrongBinder(v7fVar);
+            obtain.writeInt(1);
+            njeVar.writeToParcel(obtain, 0);
+            try {
+                kvfVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
+            }
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
         }
-        throw null;
     }
 }

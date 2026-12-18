@@ -1,42 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class cgc {
-    public final /* synthetic */ lgc a;
-    public final /* synthetic */ ogc b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class cgc extends x3d {
+    public boolean a = false;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ dgc c;
 
-    public cgc(ogc ogcVar, lgc lgcVar) {
-        this.b = ogcVar;
-        this.a = lgcVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public cgc(dgc dgcVar, int i) {
+        this.c = dgcVar;
+        this.b = i;
     }
 
-    public final int a() {
-        return this.b.s.w;
+    @Override // x3d, w3d
+    public final void a() {
+        this.a = true;
     }
 
-    public final void b(boolean z) {
-        ogc ogcVar = this.b;
-        egc egcVar = ogcVar.n;
-        if (z) {
-            lg9 adapter = egcVar.getAdapter();
-            afb afbVar = ogcVar.w;
-            if (adapter == afbVar) {
-                return;
-            } else {
-                egcVar.setAdapter(afbVar);
-            }
-        } else {
-            lg9 adapter2 = egcVar.getAdapter();
-            ngc ngcVar = ogcVar.s;
-            if (adapter2 == ngcVar) {
-                return;
-            } else {
-                egcVar.setAdapter(ngcVar);
-            }
+    @Override // x3d, w3d
+    public final void b() {
+        this.c.a.setVisibility(0);
+    }
+
+    @Override // w3d
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        if (egcVar.getAdapter().b() > 0) {
-            ogcVar.r.h1(0, bm.M(58.0f) + (-egcVar.getPaddingTop()) + ogcVar.F, false);
-        }
+        this.c.a.setVisibility(this.b);
     }
 }

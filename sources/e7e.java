@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class e7e {
-    public static final boolean a(char c, char c2, boolean z) {
-        if (c == c2) {
-            return true;
+public final class e7e extends ClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            return super.loadClass(str, z);
         }
-        if (!z) {
-            return false;
+        if (!Log.isLoggable("CloudMessengerCompat", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("CloudMessengerCompat", 3))) {
+            return ide.class;
         }
-        char upperCase = Character.toUpperCase(c);
-        char upperCase2 = Character.toUpperCase(c2);
-        return upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2);
+        Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+        return ide.class;
     }
 }

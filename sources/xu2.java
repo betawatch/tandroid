@@ -1,115 +1,98 @@
 // default package
 
-import android.content.SharedPreferences;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
+import android.os.Handler;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class xu2 extends ou2 {
-    public final Set d;
-    public final int e;
-    public volatile Set f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class xu2 extends ni0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    public xu2(String str, Set set, int i) {
-        super(str);
-        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-        this.d = unmodifiableSet;
-        this.e = i;
-        this.f = unmodifiableSet;
-    }
-
-    @Override // ou2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonArray) {
-            TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
-            HashSet hashSet = new HashSet();
-            int size = tL_jsonArray.value.size();
-            for (int i = 0; i < size; i++) {
-                TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
-                if (jSONValue2 instanceof TLRPC.TL_jsonNumber) {
-                    double d = ((TLRPC.TL_jsonNumber) jSONValue2).value;
-                    if (d == Math.rint(d) && Math.abs(d) < 9.223372036854776E18d) {
-                        hashSet.add(Long.valueOf((long) d));
-                    }
-                } else if (jSONValue2 instanceof TLRPC.TL_jsonString) {
-                    String str = ((TLRPC.TL_jsonString) jSONValue2).value;
-                    Long l = null;
-                    if (str != null) {
-                        try {
-                            l = Long.valueOf(Long.parseLong(str));
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    if (l != null) {
-                        hashSet.add(l);
-                    }
-                }
-            }
-            if (!hashSet.equals(this.f)) {
-                this.f = DesugarCollections.unmodifiableSet(hashSet);
-                HashSet hashSet2 = new HashSet();
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    hashSet2.add(Long.toString(((Long) it.next()).longValue()));
-                }
-                editor.putStringSet(e(), hashSet2);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // ou2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2 || this.f.equals(this.d)) {
-            return false;
-        }
-        this.f = this.d;
-        editor.remove(e());
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0033 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0019 A[SYNTHETIC] */
-    @Override // ou2
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(SharedPreferences sharedPreferences) {
-        Long valueOf;
-        try {
-            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
-            if (stringSet == null) {
-                this.f = this.d;
-                return;
-            }
-            HashSet hashSet = new HashSet();
-            for (String str : stringSet) {
-                if (str != null) {
-                    try {
-                        valueOf = Long.valueOf(Long.parseLong(str));
-                    } catch (NumberFormatException unused) {
-                    }
-                    if (valueOf == null) {
-                        hashSet.add(valueOf);
-                    }
-                }
-                valueOf = null;
-                if (valueOf == null) {
-                }
-            }
-            this.f = DesugarCollections.unmodifiableSet(hashSet);
-        } catch (ClassCastException e) {
-            cg4.g(e, true);
-            this.f = this.d;
+    @Override // ni0
+    public final void e() {
+        for (wu2 wu2Var : this.i.values()) {
+            wu2Var.a.d(wu2Var.b);
         }
     }
 
-    public final String toString() {
-        return this.a + "=" + this.f;
+    @Override // ni0
+    public final void g() {
+        for (wu2 wu2Var : this.i.values()) {
+            wu2Var.a.f(wu2Var.b);
+        }
+    }
+
+    @Override // ni0
+    public void k() {
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            ((wu2) it.next()).a.k();
+        }
+    }
+
+    @Override // ni0
+    public void q() {
+        HashMap hashMap = this.i;
+        for (wu2 wu2Var : hashMap.values()) {
+            ni0 ni0Var = wu2Var.a;
+            vu2 vu2Var = wu2Var.c;
+            ni0Var.p(wu2Var.b);
+            ni0Var.s(vu2Var);
+            ni0Var.r(vu2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract sb7 u(Integer num, sb7 sb7Var);
+
+    public abstract void x(Integer num, ni0 ni0Var, uac uacVar);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [tb7, uu2] */
+    public final void y(final Integer num, ni0 ni0Var) {
+        HashMap hashMap = this.i;
+        nif.f(!hashMap.containsKey(num));
+        ?? r1 = new tb7() { // from class: uu2
+            @Override // tb7
+            public final void a(ni0 ni0Var2, uac uacVar) {
+                xu2.this.x(num, ni0Var2, uacVar);
+            }
+        };
+        vu2 vu2Var = new vu2(this, num);
+        hashMap.put(num, new wu2(ni0Var, r1, vu2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        ni0Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) ni0Var.c.d;
+        vb7 vb7Var = new vb7();
+        vb7Var.a = handler;
+        vb7Var.b = vu2Var;
+        copyOnWriteArrayList.add(vb7Var);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList2 = ni0Var.d.c;
+        zw3 zw3Var = new zw3();
+        zw3Var.a = handler2;
+        zw3Var.b = vu2Var;
+        copyOnWriteArrayList2.add(zw3Var);
+        wv8 wv8Var = this.g;
+        wv8Var.getClass();
+        ve3 ve3Var = this.h;
+        ve3Var.getClass();
+        ni0Var.l(r1, wv8Var, ve3Var);
+        if (this.b.isEmpty()) {
+            ni0Var.d(r1);
+        }
+    }
+
+    public long v(long j, Integer num) {
+        return j;
+    }
+
+    public int w(int i, Integer num) {
+        return i;
     }
 }

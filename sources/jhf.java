@@ -1,27 +1,19 @@
 // default package
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class jhf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = y0e.b;
-            }
-        } else {
-            if (!(collection instanceof rzd)) {
-                return false;
-            }
-            obj = ((rzd) collection).s;
+public final class jhf implements j58 {
+    public static final jhf a = new jhf();
+
+    static {
+        cyb.w(cyb.n(i8e.class, new d6e(1)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return comparator.equals(obj);
+        throw null;
     }
 }

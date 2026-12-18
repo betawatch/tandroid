@@ -1,270 +1,176 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public class ul8 implements am8 {
-    @Override // am8
-    public CharSequence B(int i) {
-        return null;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class ul8 extends FrameLayout {
+    public final gd0 a;
+    public final zg0 b;
+    public final TextView[] c;
+    public gi9 d;
+    public final wl8 e;
+    public Paint f;
+    public float h;
+    public boolean n;
+    public boolean r;
+    public ValueAnimator s;
+
+    public ul8(Context context, wl8 wl8Var) {
+        super(context);
+        this.c = new TextView[2];
+        this.e = wl8Var;
+        gd0 gd0Var = new gd0((byte) 8, context, this);
+        this.a = gd0Var;
+        gd0Var.setRoundRadius(cm.M(16.0f));
+        addView(gd0Var, zdf.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
+        setClipChildren(false);
+        zg0 zg0Var = new zg0(context, (byte) 3);
+        this.b = zg0Var;
+        zg0Var.setTextSize(14);
+        zg0Var.setTypeface(cm.o());
+        zg0Var.setMaxLines(1);
+        zg0Var.setEllipsizeByGradient(cm.M(4.0f));
+        zg0Var.setPivotX(0.0f);
+        v18.i(zg0Var);
+        addView(zg0Var, zdf.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new TextView(context);
+            this.c[i].setTextSize(1, 12.0f);
+            this.c[i].setMaxLines(1);
+            this.c[i].setSingleLine(true);
+            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            this.c[i].setTextColor(-1);
+            this.c[i].setPadding(cm.M(3.0f), 0, cm.M(3.0f), cm.M(1.0f));
+            addView(this.c[i], zdf.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
+        }
+        this.b.setTextColor(-1);
     }
 
-    @Override // am8
-    public int D(int i, bpc bpcVar) {
-        return -1;
+    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
+        boolean z2;
+        float f2;
+        unb unbVar;
+        wl8 wl8Var = this.e;
+        if ((wl8Var == null || wl8Var.b == null) && this.h == 0.0f) {
+            return;
+        }
+        if (wl8Var == null || (unbVar = wl8Var.b) == null || unbVar.M) {
+            if (this.n) {
+                this.n = false;
+                this.r = this.d.f < 0.2f;
+            }
+            if (!this.r) {
+                this.h = Utilities.i(this.h - ((1000.0f / cm.r) / 300.0f), 1.0f, 0.0f);
+            }
+            z2 = true;
+            f2 = 1.0f;
+        } else {
+            this.h = 1.0f;
+            f2 = unbVar.h;
+            if (!this.n) {
+                this.n = true;
+            }
+            z2 = false;
+        }
+        gi9 gi9Var = this.d;
+        gd0 gd0Var = this.a;
+        if (gi9Var == null) {
+            gi9 gi9Var2 = new gi9(gd0Var);
+            this.d = gi9Var2;
+            gi9Var2.d(null, true, false);
+        }
+        this.d.q = 0;
+        ImageReceiver imageReceiver = gd0Var.getImageReceiver();
+        float e = le9.e(1.0f, this.h, cm.M(6.0f), cm.M(3.0f));
+        this.d.f((int) (rectF.left - e), (int) (rectF.top - e), (int) (rectF.right + e), (int) (rectF.bottom + e));
+        this.d.e(true, z2 ? 1.0f : Utilities.i(f2, 1.0f, 0.0f));
+        if (this.r && z2 && this.d.f >= 0.9f) {
+            this.h = Utilities.i(this.h - ((1000.0f / cm.r) / 300.0f), 1.0f, 0.0f);
+        }
+        if (z) {
+            if (f != 1.0f) {
+                Paint t = mob.t(imageReceiver, false);
+                t.setAlpha((int) (this.h * 255.0f));
+                gi9 gi9Var3 = this.d;
+                gi9Var3.r = t;
+                gi9Var3.a(canvas);
+            }
+            if (this.f == null) {
+                Paint paint = new Paint(1);
+                this.f = paint;
+                paint.setColor(-1);
+                this.f.setStrokeWidth(cm.M(2.0f));
+                this.f.setStyle(Paint.Style.STROKE);
+                this.f.setStrokeCap(Paint.Cap.ROUND);
+            }
+            this.f.setAlpha((int) (255.0f * f * this.h));
+            gi9 gi9Var4 = this.d;
+            gi9Var4.r = this.f;
+            gi9Var4.a(canvas);
+        }
     }
 
-    @Override // am8
-    public int G() {
-        return 0;
+    public final void b(CharSequence charSequence, boolean z) {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.s = null;
+        }
+        TextView[] textViewArr = this.c;
+        if (!z) {
+            textViewArr[0].setVisibility(0);
+            textViewArr[0].setAlpha(1.0f);
+            textViewArr[0].setText(charSequence);
+            textViewArr[1].setVisibility(8);
+            textViewArr[1].setAlpha(0.0f);
+            return;
+        }
+        textViewArr[1].setOnClickListener(null);
+        textViewArr[1].setText(textViewArr[0].getText());
+        textViewArr[1].setVisibility(0);
+        textViewArr[1].setAlpha(1.0f);
+        textViewArr[1].setTranslationY(0.0f);
+        textViewArr[0].setText(charSequence);
+        textViewArr[0].setVisibility(0);
+        textViewArr[0].setAlpha(0.0f);
+        textViewArr[0].setTranslationY(-cm.M(4.0f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new yk6(this, (byte) 13));
+        this.s.addListener(new ra8(this, (byte) 7));
+        this.s.setInterpolator(i83.h);
+        this.s.setDuration(340L);
+        this.s.start();
     }
 
-    @Override // am8
-    public boolean H() {
-        return true;
-    }
-
-    @Override // am8
-    public boolean J() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
         return false;
     }
 
-    @Override // am8
-    public boolean K() {
-        return this instanceof gu1;
+    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
+        TextView[] textViewArr = this.c;
+        textViewArr[0].setOnClickListener(onClickListener);
+        textViewArr[0].setClickable(onClickListener != null);
+        textViewArr[0].setBackground(onClickListener == null ? null : j6c.c0(822083583, 7, -1));
     }
 
-    @Override // am8
-    public bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override // am8
-    public boolean N() {
-        return true;
-    }
-
-    @Override // am8
-    public boolean O() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean P() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean Q() {
-        return this instanceof ieb;
-    }
-
-    @Override // am8
-    public int R(Object obj) {
-        return -1;
-    }
-
-    @Override // am8
-    public int S(int i) {
-        return -1;
-    }
-
-    @Override // am8
-    public boolean T() {
-        return !(this instanceof bu1);
-    }
-
-    @Override // am8
-    public final boolean U() {
-        return !(this instanceof du1);
-    }
-
-    @Override // am8
-    public db7 V() {
-        return null;
-    }
-
-    @Override // am8
-    public long a() {
-        return 0L;
-    }
-
-    @Override // am8
-    public boolean a0() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean b() {
-        return false;
-    }
-
-    @Override // am8
-    public String c0() {
-        return null;
-    }
-
-    @Override // am8
-    public ArrayList d() {
-        return null;
-    }
-
-    @Override // am8
-    public CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override // am8
-    public boolean h() {
-        return !(this instanceof bu1);
-    }
-
-    @Override // am8
-    public boolean i() {
-        return false;
-    }
-
-    @Override // am8
-    public yt5 k(int i) {
-        return null;
-    }
-
-    @Override // am8
-    public boolean l() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean o() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean p() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean q() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean s() {
-        return !(this instanceof bb2);
-    }
-
-    @Override // am8
-    public boolean t() {
-        return !(this instanceof a72);
-    }
-
-    @Override // am8
-    public HashMap u() {
-        return null;
-    }
-
-    @Override // am8
-    public boolean v() {
-        return false;
-    }
-
-    @Override // am8
-    public boolean w(int i) {
-        return false;
-    }
-
-    @Override // am8
-    public int x() {
-        return -1;
-    }
-
-    @Override // am8
-    public boolean y() {
-        return !(this instanceof s12);
-    }
-
-    @Override // am8
-    public boolean z() {
-        return false;
-    }
-
-    @Override // am8
-    public void A(int i) {
-    }
-
-    @Override // am8
-    public void C() {
-    }
-
-    @Override // am8
-    public void E(boolean z) {
-    }
-
-    @Override // am8
-    public void F() {
-    }
-
-    @Override // am8
-    public void I() {
-    }
-
-    @Override // am8
-    public void W() {
-    }
-
-    @Override // am8
-    public void X(int i) {
-    }
-
-    @Override // am8
-    public void Y(gw1 gw1Var) {
-    }
-
-    @Override // am8
-    public void Z(int i) {
-    }
-
-    @Override // am8
-    public void b0(int i) {
-    }
-
-    @Override // am8
-    public void c(bpc bpcVar) {
-    }
-
-    @Override // am8
-    public void e() {
-    }
-
-    @Override // am8
-    public void f(CharSequence charSequence) {
-    }
-
-    @Override // am8
-    public void j() {
-    }
-
-    @Override // am8
-    public void m() {
-    }
-
-    @Override // am8
-    public void n() {
-    }
-
-    @Override // am8
-    public void r() {
-    }
-
-    @Override // am8
-    public void g(String str, String str2, boolean z) {
-    }
-
-    @Override // am8
-    public void L(int i, bpc bpcVar, boolean z, int i2, int i3, boolean z2) {
+    public void setSubtitle(CharSequence charSequence) {
+        b(charSequence, false);
     }
 }

@@ -1,23 +1,59 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public abstract class h9f {
-    public static StaticLayout a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class h9f extends hvd {
+    public rqe b;
 
-    public static yn9 a(int i, int i2, int i3, int i4) {
-        Rect rect = new Rect(i, i2, i3, i4);
-        StaticLayout staticLayout = a;
-        if (staticLayout == null) {
-            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            a = staticLayout2;
-            staticLayout = staticLayout2;
+    @Override // hvd
+    public final void T(f3f f3fVar) {
+        String str;
+        int i = f3fVar.a;
+        switch (i) {
+            case 4000:
+                str = "TARGET_NODE_NOT_CONNECTED";
+                break;
+            case 4001:
+                str = "DUPLICATE_LISTENER";
+                break;
+            case 4002:
+                str = "UNKNOWN_LISTENER";
+                break;
+            case 4003:
+                str = "DATA_ITEM_TOO_LARGE";
+                break;
+            case 4004:
+                str = "INVALID_TARGET_NODE";
+                break;
+            case 4005:
+                str = "ASSET_UNAVAILABLE";
+                break;
+            case 4006:
+                str = "DUPLICATE_CAPABILITY";
+                break;
+            case 4007:
+                str = "UNKNOWN_CAPABILITY";
+                break;
+            case 4008:
+                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
+                break;
+            case 4009:
+                str = "UNSUPPORTED_BY_TARGET";
+                break;
+            case 4010:
+                str = "ACCOUNT_KEY_CREATION_FAILED";
+                break;
+            default:
+                str = rpe.a(i);
+                break;
         }
-        return new yn9(staticLayout, rect);
+        nse nseVar = new nse(new Status(i, str, null, null), f3fVar.b);
+        rqe rqeVar = this.b;
+        if (rqeVar != null) {
+            rqeVar.a(nseVar);
+            this.b = null;
+        }
     }
 }

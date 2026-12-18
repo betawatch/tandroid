@@ -1,7 +1,219 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.graphics.RectF;
+import android.provider.Settings;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.b0;
+import org.telegram.ui.v;
+import org.telegram.ui.z;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class pr8 {
-    public float a;
+public final /* synthetic */ class pr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ pr8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = ((dq8) obj).a;
+                photoViewer.K2 = false;
+                b0d b0dVar = photoViewer.J2;
+                if (b0dVar != null) {
+                    b0dVar.g0();
+                }
+                photoViewer.L2 = null;
+                break;
+            case 1:
+                PhotoViewer photoViewer2 = ((v) ((ra8) obj).b).r;
+                photoViewer2.u7.e();
+                Runnable runnable = photoViewer2.r4;
+                if (runnable != null) {
+                    runnable.run();
+                    photoViewer2.r4 = null;
+                }
+                photoViewer2.H1(true);
+                break;
+            case 2:
+                PhotoViewer photoViewer3 = ((gr8) obj).b;
+                Runnable runnable2 = photoViewer3.r4;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    photoViewer3.r4 = null;
+                    break;
+                }
+                break;
+            case 3:
+                ((gs8) obj).y.e(true);
+                break;
+            case 4:
+                ((ks8) obj).d = true;
+                break;
+            case 5:
+                z zVar = (z) obj;
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zVar.a.R0.getLayoutParams();
+                ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
+                int E = wz8.E(34.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer4 = zVar.a;
+                int i = E + (!photoViewer4.s ? cm.m : 0);
+                if (i != layoutParams.topMargin) {
+                    layoutParams.topMargin = i;
+                    photoViewer4.R0.setLayoutParams(layoutParams);
+                }
+                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) zVar.a.S0.getLayoutParams();
+                int E2 = wz8.E(40.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
+                PhotoViewer photoViewer5 = zVar.a;
+                int i2 = E2 + (photoViewer5.s ? 0 : cm.m);
+                if (layoutParams2.topMargin != i2) {
+                    layoutParams2.topMargin = i2;
+                    photoViewer5.S0.setLayoutParams(layoutParams2);
+                    break;
+                }
+                break;
+            case 6:
+                ((ws8) obj).h = null;
+                break;
+            case 7:
+                ws8 ws8Var = (ws8) ((lu4) obj).c;
+                ws8Var.d.p0(ws8Var.e, false);
+                break;
+            case 8:
+                yr8 yr8Var = (yr8) obj;
+                if (yr8Var.y) {
+                    yr8Var.h("pollPosition();");
+                }
+                if (yr8Var.K) {
+                    cm.g3(yr8Var.P, 500L);
+                    break;
+                }
+                break;
+            case 9:
+                vg3 vg3Var = (vg3) obj;
+                ArrayList arrayList = (ArrayList) vg3Var.c;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    zt8 zt8Var = (zt8) arrayList.get(i3);
+                    nt4 nt4Var = zt8Var.e;
+                    if (nt4Var != null && zt8Var.c == 1 && nt4Var.i && !nt4Var.O) {
+                        if ((!nt4Var.d && nt4Var.b.t() && Settings.canDrawOverlays(nt4Var.c)) != nt4Var.h) {
+                            nt4Var.m();
+                            nt4Var.a();
+                        }
+                    }
+                }
+                vg3Var.d();
+                break;
+            case 10:
+                ((wt8) obj).e0();
+                break;
+            case 11:
+                zt8 zt8Var2 = (zt8) obj;
+                if (zt8Var2.c == 1) {
+                    zt8Var2.a.h0();
+                    break;
+                }
+                break;
+            case 12:
+                ((lv8) obj).u--;
+                break;
+            case 13:
+                ((dw8) obj).f();
+                break;
+            case 14:
+                cm.H3(((lw8) obj).a);
+                break;
+            case 15:
+                ((m09) ((j09) obj).c).x0();
+                break;
+            case 16:
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
+                premiumPreviewFragment.showDialog(new bp5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (x0) null));
+                break;
+            case 17:
+                u19 u19Var = (u19) obj;
+                int size = 1073741823 - (1073741823 % u19Var.j3.size());
+                ug6 ug6Var = u19Var.k3;
+                u19Var.x3 = size;
+                ug6Var.g1(size, (u19Var.getMeasuredHeight() - u19Var.getChildAt(0).getMeasuredHeight()) >> 1);
+                u19Var.G1(null, false);
+                break;
+            case 18:
+                ((gtb) obj).r();
+                break;
+            case 19:
+                g49 g49Var = (g49) obj;
+                gf6 gf6Var = g49Var.f;
+                if (g49Var.b == 0) {
+                    g49Var.c = true;
+                    gf6Var.e(ue6.ON_PAUSE);
+                }
+                if (g49Var.a == 0 && g49Var.c) {
+                    gf6Var.e(ue6.ON_STOP);
+                    g49Var.d = true;
+                    break;
+                }
+                break;
+            case 20:
+                RectF rectF = ProfileActivity.v7;
+                ((t49) obj).a(0);
+                break;
+            case 21:
+                s59 s59Var = (s59) obj;
+                s59Var.Y0(s59Var.getTabProgress());
+                break;
+            case 22:
+                v59 v59Var = (v59) obj;
+                v59Var.G.getNotificationCenter().j(v59Var.F);
+                break;
+            case 23:
+                ProfileActivity profileActivity = (ProfileActivity) ((gfa) obj).c;
+                if (profileActivity.w5 != 1.0f) {
+                    e69 e69Var = profileActivity.r0;
+                    while (e69Var.H0.k(r2) != e69Var.getRealCount() - 1) {
+                        r2++;
+                    }
+                    e69Var.x(r2, true);
+                    break;
+                }
+                break;
+            case 24:
+                ProfileActivity profileActivity2 = ((z69) obj).b;
+                RectF rectF2 = ProfileActivity.v7;
+                profileActivity2.getMessagesController().s5(profileActivity2.h1, 0, true, new es2(profileActivity2, true, b2));
+                break;
+            case 25:
+                ((w79) obj).c();
+                break;
+            case 26:
+                ((n89) obj).a();
+                break;
+            case 27:
+                k89 k89Var = (k89) obj;
+                k89Var.f.add(k89Var.c);
+                k89Var.a();
+                break;
+            case 28:
+                Runnable[] runnableArr = (Runnable[]) obj;
+                runnableArr[0].run();
+                runnableArr[0] = null;
+                break;
+            default:
+                ((ab9) obj).invalidate();
+                break;
+        }
+    }
 }

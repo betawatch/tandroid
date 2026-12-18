@@ -1,51 +1,29 @@
 // default package
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tcd extends ptc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vcd b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class tcd {
+    public final ucd a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile scd e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    public /* synthetic */ tcd(vcd vcdVar, byte b) {
-        this.a = b;
-        this.b = vcdVar;
-    }
-
-    @Override // otc
-    public final void c() {
-        View view;
-        byte b = this.a;
-        vcd vcdVar = this.b;
-        switch (b) {
-            case 0:
-                if (vcdVar.o && (view = vcdVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    vcdVar.d.setTranslationY(0.0f);
-                }
-                vcdVar.d.setVisibility(8);
-                vcdVar.d.setTransitioning(false);
-                vcdVar.s = null;
-                vj2 vj2Var = vcdVar.k;
-                if (vj2Var != null) {
-                    vj2Var.A(vcdVar.j);
-                    vcdVar.j = null;
-                    vcdVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = vcdVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = vrc.a;
-                    lrc.c(actionBarOverlayLayout);
-                    break;
-                }
-                break;
-            default:
-                vcdVar.s = null;
-                vcdVar.d.requestLayout();
-                break;
-        }
+    public tcd(ucd ucdVar, Surface surface, int i) {
+        this.a = ucdVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

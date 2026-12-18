@@ -1,50 +1,53 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class n24 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class n24 extends lkb {
+    public final /* synthetic */ boolean L3;
+    public final /* synthetic */ o24 M3;
 
-    public /* synthetic */ n24(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n24(o24 o24Var, Context context, int i, f6c f6cVar, boolean z) {
+        super(i, f6cVar, context);
+        this.M3 = o24Var;
+        this.L3 = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((p54) obj).P(false, z2, z);
-                break;
-            case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                break;
-            case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
-                break;
-            case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
-                break;
-            case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((vmc) obj, z2, z);
-                break;
-            default:
-                ((hza) ((hzc) obj).c).j(z2, z);
-                break;
+    @Override // lkb
+    public final ikb[] L1(ikb[] ikbVarArr) {
+        if (ikbVarArr != null && this.L3) {
+            int i = 0;
+            while (true) {
+                if (i >= ikbVarArr.length) {
+                    i = -1;
+                    break;
+                }
+                ikb ikbVar = ikbVarArr[i];
+                if (ikbVar != null && ikbVar.b) {
+                    break;
+                }
+                i++;
+            }
+            if (i >= 0) {
+                int length = ikbVarArr.length;
+                ikb[] ikbVarArr2 = new ikb[length];
+                ikbVarArr2[0] = ikbVarArr[i];
+                int i2 = 1;
+                while (i2 < length) {
+                    ikbVarArr2[i2] = ikbVarArr[i2 <= i ? i2 - 1 : i2];
+                    i2++;
+                }
+                return ikbVarArr2;
+            }
         }
+        return ikbVarArr;
+    }
+
+    @Override // lkb
+    public final void O1(int i) {
+        super.O1(i);
+        this.M3.d(false);
     }
 }

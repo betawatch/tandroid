@@ -1,43 +1,35 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zwd implements OnCompleteListener, Runnable {
-    public static final di9 d = new di9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public c3e b;
-    public Task c;
+public final class zwd extends c4 {
+    public static final Parcelable.Creator<zwd> CREATOR = new evd((byte) 18);
+    public final String a;
 
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
-        }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        c3e c3eVar = this.b;
-        if (c3eVar != null) {
-            Task task = this.c;
-            int i = c3e.d;
-            c3eVar.a(task);
-        }
+    public zwd(String str) {
+        mif.h(str);
+        this.a = str;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    public final boolean equals(Object obj) {
+        if (obj instanceof zwd) {
+            return this.a.equals(((zwd) obj).a);
+        }
+        return false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.s(parcel, r);
     }
 }

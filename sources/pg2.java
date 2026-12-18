@@ -1,44 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class pg2 implements s0c {
-    public final /* synthetic */ vg2 a;
+public final class pg2 extends xf0 {
+    Path K;
+    public final /* synthetic */ b7b L;
+    public final /* synthetic */ qg2 M;
 
-    public pg2(vg2 vg2Var) {
-        this.a = vg2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pg2(qg2 qg2Var, Context context, b7b b7bVar) {
+        super(context);
+        this.M = qg2Var;
+        this.L = b7bVar;
+        this.K = new Path();
     }
 
-    @Override // s0c
-    public final void N(boolean z) {
-        vg2 vg2Var = this.a;
-        gw1 gw1Var = vg2Var.q1;
-        vg2Var.C1 = !vg2Var.C1;
-        if (vg2Var.B1 != null) {
-            vg2Var.E1 = true;
-            gw1Var.w7 = true;
-            TLRPC.WallPaper wallPaper = vg2Var.E0() ? null : vg2Var.n1.g;
-            f24 f24Var = vg2Var.B1.a;
-            boolean z2 = f24Var.a;
-            ew1 ew1Var = vg2Var.n1;
-            if (z2) {
-                ew1Var.r(null, wallPaper, z, Boolean.valueOf(vg2Var.C1), false);
-            } else {
-                ew1Var.r(f24Var, wallPaper, z, Boolean.valueOf(vg2Var.C1), false);
-            }
-            gw1Var.w7 = false;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.M.h) {
+            this.K.rewind();
+            RectF rectF = cm.P;
+            ImageReceiver imageReceiver = this.a;
+            rectF.set(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), this.a.w());
+            this.K.addRoundRect(rectF, cm.M(2.0f), cm.M(2.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.K);
+            int o = lq2.o(-1, 82);
+            b7b b7bVar = this.L;
+            b7bVar.h(o);
+            ImageReceiver imageReceiver2 = this.a;
+            b7bVar.setBounds((int) imageReceiver2.O0, (int) imageReceiver2.P0, (int) imageReceiver2.v(), (int) this.a.w());
+            b7bVar.draw(canvas);
+            invalidate();
+            canvas.restore();
         }
-    }
-
-    @Override // s0c
-    public final boolean a() {
-        return this.a.C1;
-    }
-
-    @Override // s0c
-    public final boolean p() {
-        return true;
     }
 }

@@ -1,6 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface zr4 {
+public final class zr4 {
+    public final ArrayList a;
+
+    public zr4(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new ArrayList();
+                break;
+            default:
+                this.a = new ArrayList();
+                break;
+        }
+    }
+
+    public final void a(StringBuilder sb) {
+        sb.append(((Boolean) nk4.n(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    }
+
+    public final void b(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            a(sb);
+        }
+    }
 }

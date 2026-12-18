@@ -1,31 +1,19 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fs0 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ps0 b;
-
-    public /* synthetic */ fs0(ps0 ps0Var, byte b) {
-        this.a = b;
-        this.b = ps0Var;
+public abstract class fs0 {
+    public int a() {
+        return 1;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ps0 ps0Var = this.b;
-        switch (b) {
-            case 0:
-                npa npaVar = ps0Var.a0;
-                rfb rfbVar = ps0Var.a;
-                npaVar.a(rfbVar == null ? "" : rfbVar.E);
-                break;
-            default:
-                ps0Var.a0.b(ps0Var.a.E);
-                break;
-        }
+    public long b() {
+        return 0L;
     }
+
+    public int c() {
+        return 0;
+    }
+
+    public abstract String d();
 }

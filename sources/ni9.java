@@ -1,59 +1,48 @@
 // default package
 
-import java.util.Map;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ni9 extends nv5 {
-    public final transient fv5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+public final class ni9 extends l71 {
+    public final long d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ni9(fv5 fv5Var, Object[] objArr, int i, int i2) {
-        this.d = fv5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public ni9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    @Override // vu5, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
+    public final long e() {
+        return this.d - this.b;
+    }
+
+    @Override // l71, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
         }
-        return false;
+        return -1;
     }
 
-    @Override // vu5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    @Override // l71, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
+        }
+        return super.skip(j);
     }
 
-    @Override // vu5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final fkc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // nv5
-    public final bv5 r() {
-        return new mi9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.h;
+    @Override // l71, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

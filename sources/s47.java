@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class s47 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x47 b;
-    public final /* synthetic */ lp8 c;
+import android.net.Uri;
 
-    public /* synthetic */ s47(x47 x47Var, lp8 lp8Var, byte b) {
-        this.a = b;
-        this.b = x47Var;
-        this.c = lp8Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class s47 {
+    public static final String b;
+    public final Uri a;
+
+    static {
+        String str = ovc.a;
+        b = "0";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lp8 lp8Var = this.c;
-        x47 x47Var = this.b;
-        switch (b) {
-            case 0:
-                x47Var.p.S(x47Var.f0(lp8Var));
-                x47Var.l.w(lp8Var.q().a(17) ? lp8Var.y0() : l2c.a);
-                break;
-            default:
-                x47Var.p.S(x47Var.f0(lp8Var));
-                break;
+    public s47(hn4 hn4Var) {
+        this.a = (Uri) hn4Var.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof s47) && this.a.equals(((s47) obj).a);
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
     }
 }

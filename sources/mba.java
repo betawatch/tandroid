@@ -1,17 +1,27 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mba implements cnc {
-    public final /* synthetic */ boolean a;
+public final class mba {
+    public static final mba a;
+    public static final mba b;
+    public static final /* synthetic */ mba[] c;
 
-    @Override // cnc
-    public final void a(Object obj) {
-        View view = (View) obj;
-        if (view instanceof fca) {
-            ((fca) view).g(this.a, true);
-        }
+    static {
+        mba mbaVar = new mba("LINE", 0);
+        a = mbaVar;
+        mba mbaVar2 = new mba("TAB", 1);
+        b = mbaVar2;
+        c = new mba[]{mbaVar, mbaVar2};
+    }
+
+    public static mba valueOf(String str) {
+        return (mba) Enum.valueOf(mba.class, str);
+    }
+
+    public static mba[] values() {
+        return (mba[]) c.clone();
     }
 }

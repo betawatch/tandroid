@@ -1,70 +1,33 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jr8 extends wz0 {
-    public vjc O1;
-    public final hbb P1;
-    public boolean Q1;
-    public int R1;
+public final class jr8 extends w0d {
+    public final /* synthetic */ PhotoViewer l0;
 
-    public jr8(Activity activity, cyb cybVar, TL_stats.TL_statsPollStats tL_statsPollStats) {
-        super(activity, null, true, false, 2, cybVar);
-        o0(gyb.u0(gyb.U6, cybVar));
-        this.w = true;
-        this.h = false;
-        this.B1 = false;
-        this.A1 = bm.M(12.0f);
-        this.P1 = vbb.h0(tL_statsPollStats.votes_graph, ki6.M0(2131746761, null), 2, false);
-        gg9 gg9Var = this.j1;
-        int i = this.s0;
-        gg9Var.setPadding(i, 0, i, bm.n);
-        this.j1.setClipToPadding(false);
-        this.j1.setSections(true);
-        s6 x = this.k1.x();
-        x.a(-1, R.drawable.ic_close_white);
-        x.setTranslationX(-bm.M(5.0f));
-        this.O1.O(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jr8(PhotoViewer photoViewer, Context context, op8 op8Var) {
+        super(context, op8Var);
+        this.l0 = photoViewer;
     }
 
-    public static int T0(int i, long j, int i2, y0 y0Var) {
-        TL_stats.TL_statsGetPollStats tL_statsGetPollStats = new TL_stats.TL_statsGetPollStats();
-        tL_statsGetPollStats.peer = oj7.s1(i).j1(j);
-        tL_statsGetPollStats.msg_id = i2;
-        return ConnectionsManager.getInstance(i).sendRequestTyped(tL_statsGetPollStats, new tc((byte) 0), new ir8(y0Var, (byte) 1));
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.i9;
+        this.l0.R2();
     }
 
-    @Override // wz0
-    public final fg9 B0(gg9 gg9Var) {
-        vjc vjcVar = new vjc(gg9Var, getContext(), this.a, 0, true, new ir8(this, (byte) 0), this.H0);
-        this.O1 = vjcVar;
-        vjcVar.r = false;
-        return vjcVar;
-    }
-
-    @Override // wz0
-    public final CharSequence E0() {
-        return ki6.M0(2131746762, null);
-    }
-
-    @Override // vy0
-    public final void l0() {
-        super.l0();
-        try {
-            int u0 = gyb.u0(gyb.U6, this.H0);
-            if (this.Q1 && u0 == this.R1) {
-                return;
-            }
-            this.Q1 = true;
-            this.R1 = u0;
-            o0(u0);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.i9;
+            this.l0.R2();
         }
     }
 }

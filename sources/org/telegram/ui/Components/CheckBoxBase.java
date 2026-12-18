@@ -15,7 +15,7 @@ import android.graphics.Shader;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public class CheckBoxBase {
     public static Paint I;
@@ -23,10 +23,10 @@ public class CheckBoxBase {
     public int A;
     public float B;
     public String C;
-    public aj2 D;
-    public ca7 E;
-    public cyb F;
-    public gz4 G;
+    public dk2 D;
+    public sf7 E;
+    public f6c F;
+    public h35 G;
     public long H;
     public View a;
     public final Paint d;
@@ -53,19 +53,19 @@ public class CheckBoxBase {
     private Path j = new Path();
     public boolean k = true;
     public float m = 1.0f;
-    public int r = gyb.e7;
+    public int r = j6c.e7;
 
-    public CheckBoxBase(int i, cyb cybVar, View view) {
-        int i2 = gyb.Wc;
+    public CheckBoxBase(int i, f6c f6cVar, View view) {
+        int i2 = j6c.Wc;
         this.s = i2;
         this.t = i2;
-        this.u = gyb.b5;
+        this.u = j6c.b5;
         this.v = 0.0f;
         this.w = 1.0f;
         this.z = true;
-        this.G = new p32((byte) 11);
+        this.G = new dz1((byte) 14);
         this.H = 200L;
-        this.F = cybVar;
+        this.F = f6cVar;
         this.a = view;
         this.B = i;
         if (I == null) {
@@ -77,11 +77,11 @@ public class CheckBoxBase {
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(1.9f));
+        paint.setStrokeWidth(cm.M(1.9f));
         Paint paint2 = new Paint(1);
         this.f = paint2;
         paint2.setStyle(style);
-        paint2.setStrokeWidth(bm.M(1.2f));
+        paint2.setStrokeWidth(cm.M(1.2f));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x0044  */
@@ -124,20 +124,20 @@ public class CheckBoxBase {
         float f7;
         float f8;
         int i10;
-        ca7 ca7Var;
+        sf7 sf7Var;
         int i11;
         int i12;
         int i13;
         RectF rectF;
         int i14;
         int i15;
-        float M = bm.M(this.B / 2.0f);
+        float M = cm.M(this.B / 2.0f);
         int i16 = this.A;
         if (i16 == 12 || i16 == 13) {
-            M = bm.M(10.0f);
+            M = cm.M(10.0f);
         } else if (i16 != 0 && i16 != 11) {
             f = M;
-            f2 = M - bm.M(0.2f);
+            f2 = M - cm.M(0.2f);
             float f9 = !this.n ? 1.0f : this.o;
             f3 = f9 < 0.5f ? 1.0f : f9 / 0.5f;
             Rect rect2 = this.b;
@@ -160,7 +160,7 @@ public class CheckBoxBase {
                 i2 = centerY;
                 f5 = f9;
                 canvas2 = canvas;
-                canvas2.saveLayerAlpha(f10 - f, f11 - f, f10 + f, f11 + f, uv7.d4, 31);
+                canvas2.saveLayerAlpha(f10 - f, f11 - f, f10 + f, f11 + f, v18.d4, 31);
             }
             i3 = this.s;
             boolean z3 = this.z;
@@ -169,10 +169,10 @@ public class CheckBoxBase {
                 if (z3) {
                     I.setColor(Color.argb((int) (this.m * 25.0f), 0, 0, 0));
                     if (this.A == 8) {
-                        paint2.setColor(gyb.u0(this.t, this.F));
+                        paint2.setColor(j6c.u0(this.t, this.F));
                     } else {
                         i4 = -1;
-                        paint2.setColor(bm.T0(f5, this.m, -1, gyb.u0(this.r, this.F)));
+                        paint2.setColor(cm.T0(f5, this.m, -1, j6c.u0(this.r, this.F)));
                     }
                 } else {
                     i4 = -1;
@@ -183,7 +183,7 @@ public class CheckBoxBase {
                         if (i17 < 0) {
                             i17 = this.r;
                         }
-                        paint2.setColor(bm.T0(f5, this.m, 16777215, gyb.u0(i17, this.F)));
+                        paint2.setColor(cm.T0(f5, this.m, 16777215, j6c.u0(i17, this.F)));
                     }
                 }
                 if (this.z || (i15 = this.A) < 0 || i15 == 12 || i15 == 13) {
@@ -195,8 +195,8 @@ public class CheckBoxBase {
                 } else if (i15 == 8 || i15 == 10 || i15 == 14) {
                     i6 = i2;
                     if (this.v > f4) {
-                        float M2 = f - bm.M(1.5f);
-                        float U1 = bm.U1(M2, this.v, this.w);
+                        float M2 = f - cm.M(1.5f);
+                        float U1 = cm.U1(M2, this.v, this.w);
                         float f12 = i;
                         float f13 = i6;
                         f6 = 1.0f;
@@ -209,15 +209,15 @@ public class CheckBoxBase {
                         f6 = 1.0f;
                         i7 = 7;
                         i5 = -1;
-                        canvas2.drawCircle(i, i6, f - bm.M(1.5f), paint);
+                        canvas2.drawCircle(i, i6, f - cm.M(1.5f), paint);
                     }
                 } else {
                     if (i15 == 6 || i15 == 7) {
                         i6 = i2;
                         float f14 = i;
                         float f15 = i6;
-                        canvas2.drawCircle(f14, f15, f - bm.M(1.0f), I);
-                        canvas2.drawCircle(f14, f15, f - bm.M(1.5f), paint2);
+                        canvas2.drawCircle(f14, f15, f - cm.M(1.0f), I);
+                        canvas2.drawCircle(f14, f15, f - cm.M(1.5f), paint2);
                         paint = paint2;
                         f6 = 1.0f;
                         i7 = 7;
@@ -230,7 +230,7 @@ public class CheckBoxBase {
                     }
                     i5 = -1;
                 }
-                I.setColor(gyb.u0(this.r, this.F));
+                I.setColor(j6c.u0(this.r, this.F));
                 i8 = this.A;
                 if (i8 != i5 && i8 != i7 && i8 != 8 && i8 != 9 && i8 != 10 && i8 != 14) {
                     if (i8 == 12 && i8 != 13) {
@@ -254,13 +254,13 @@ public class CheckBoxBase {
                                 i12 = -90;
                             } else {
                                 i11 = (int) (270.0f * f5);
-                                if (ki6.a0) {
+                                if (on6.a0) {
                                     i11 = -i11;
                                 }
                                 i12 = 90;
                             }
                             if (i18 == 6) {
-                                int u0 = gyb.u0(this.u, this.F);
+                                int u0 = j6c.u0(this.u, this.F);
                                 int alpha = Color.alpha(u0);
                                 paint.setColor(u0);
                                 paint.setAlpha((int) (alpha * f5));
@@ -268,7 +268,7 @@ public class CheckBoxBase {
                                 rectF = rectF2;
                                 i14 = i12;
                                 canvas2.drawArc(rectF, i12, i11, false, paint);
-                                int u02 = gyb.u0(gyb.R9, this.F);
+                                int u02 = j6c.u0(j6c.R9, this.F);
                                 int alpha2 = Color.alpha(u02);
                                 paint.setColor(u02);
                                 paint.setAlpha((int) (alpha2 * f5));
@@ -284,42 +284,42 @@ public class CheckBoxBase {
                             float f22 = f5 < 0.5f ? 0.0f : (f5 - 0.5f) / 0.5f;
                             int i19 = this.A;
                             if (i19 == 9) {
-                                I.setColor(gyb.u0(this.t, this.F));
+                                I.setColor(j6c.u0(this.t, this.F));
                             } else if (i19 == 11 || i19 == 6 || i19 == i7 || i19 == 10 || ((!this.z && this.s >= 0) || i19 == 14)) {
-                                I.setColor(gyb.u0(this.s, this.F));
+                                I.setColor(j6c.u0(this.s, this.F));
                             } else {
                                 int i20 = this.x;
                                 Paint paint3 = I;
                                 if (i20 != 0) {
                                     paint3.setColor(i20);
                                 } else {
-                                    paint3.setColor(gyb.u0(this.k ? gyb.c7 : gyb.d7, this.F));
+                                    paint3.setColor(j6c.u0(this.k ? j6c.c7 : j6c.d7, this.F));
                                 }
                             }
                             if (this.n) {
                                 I.setColor(paint.getColor());
                             } else if (this.h < f6) {
-                                I.setColor(hp2.f(this.h, paint.getColor(), I.getColor()));
+                                I.setColor(lq2.f(this.h, paint.getColor(), I.getColor()));
                             }
                             boolean z4 = this.y;
                             Paint paint4 = this.d;
                             if (z4 || (i10 = this.r) < 0) {
-                                paint4.setColor(gyb.u0(gyb.e7, this.F));
+                                paint4.setColor(j6c.u0(j6c.e7, this.F));
                             } else {
-                                paint4.setColor(gyb.u0(i10, this.F));
+                                paint4.setColor(j6c.u0(i10, this.F));
                             }
-                            if (this.h < f6 && gyb.I.o()) {
-                                paint4.setColor(hp2.f(this.h, I.getColor(), paint4.getColor()));
+                            if (this.h < f6 && j6c.I.o()) {
+                                paint4.setColor(lq2.f(this.h, I.getColor(), paint4.getColor()));
                             }
                             if (this.A != -1) {
-                                float M3 = bm.M(this.B) / 2.0f;
+                                float M3 = cm.M(this.B) / 2.0f;
                                 int save = canvas2.save();
                                 canvas2.translate(i - M3, i6 - M3);
                                 boolean z5 = f3 < f6;
                                 if (z5) {
-                                    canvas2.saveLayerAlpha(0.0f, 0.0f, bm.M(this.B), bm.M(this.B), uv7.d4, 31);
+                                    canvas2.saveLayerAlpha(0.0f, 0.0f, cm.M(this.B), cm.M(this.B), v18.d4, 31);
                                 }
-                                Paint paint5 = (Paint) this.G.n(null);
+                                Paint paint5 = (Paint) this.G.m(null);
                                 int i21 = this.A;
                                 if (i21 == 12 || i21 == 13) {
                                     canvas2 = canvas;
@@ -330,28 +330,28 @@ public class CheckBoxBase {
                                         paint5.setAlpha(alpha3);
                                     }
                                 } else if (this.v > 0.0f) {
-                                    float M4 = f - bm.M(0.5f);
-                                    float U12 = bm.U1(M4, this.v, this.w);
+                                    float M4 = f - cm.M(0.5f);
+                                    float U12 = cm.U1(M4, this.v, this.w);
                                     float f23 = M3 - M4;
                                     float f24 = M3 + M4;
                                     canvas.drawRoundRect(f23, f23, f24, f24, U12, U12, paint5);
                                     float f25 = (f6 - f3) * M4;
-                                    float U13 = bm.U1(f25, this.v, this.w);
+                                    float U13 = cm.U1(f25, this.v, this.w);
                                     if (!z5 || f25 <= 0.0f) {
                                         canvas2 = canvas;
                                     } else {
                                         float f26 = M3 - f25;
                                         float f27 = M3 + f25;
                                         canvas2 = canvas;
-                                        canvas2.drawRoundRect(f26, f26, f27, f27, U13, U13, gyb.ym);
+                                        canvas2.drawRoundRect(f26, f26, f27, f27, U13, U13, j6c.ym);
                                     }
                                 } else {
                                     canvas2 = canvas;
-                                    float M5 = f - bm.M(0.5f);
+                                    float M5 = f - cm.M(0.5f);
                                     canvas2.drawCircle(M3, M3, M5, paint5);
                                     float f28 = (f6 - f3) * M5;
                                     if (z5 && f28 > 0.0f) {
-                                        canvas2.drawCircle(M3, M3, f28, gyb.ym);
+                                        canvas2.drawCircle(M3, M3, f28, j6c.ym);
                                     }
                                 }
                                 canvas2.restoreToCount(save);
@@ -363,18 +363,18 @@ public class CheckBoxBase {
                                     paint6.setStyle(Paint.Style.STROKE);
                                     J.setStrokeCap(Paint.Cap.ROUND);
                                     J.setStrokeJoin(Paint.Join.ROUND);
-                                    J.setPathEffect(new DashPathEffect(new float[]{bm.M(0.66f), bm.M(4.0f)}, 0.0f));
+                                    J.setPathEffect(new DashPathEffect(new float[]{cm.M(0.66f), cm.M(4.0f)}, 0.0f));
                                 }
-                                J.setStrokeWidth(bm.M(1.66f));
-                                J.setColor(gyb.u0(gyb.G6, this.F));
-                                canvas2.drawCircle(i, i6, bm.M(9.0f), J);
+                                J.setStrokeWidth(cm.M(1.66f));
+                                J.setColor(j6c.u0(j6c.G6, this.F));
+                                canvas2.drawCircle(i, i6, cm.M(9.0f), J);
                             } else if (f22 != 0.0f) {
                                 if (this.C != null) {
                                     if (this.g == null) {
                                         i9 = 1;
                                         TextPaint textPaint = new TextPaint(1);
                                         this.g = textPaint;
-                                        textPaint.setTypeface(bm.o());
+                                        textPaint.setTypeface(cm.o());
                                     } else {
                                         i9 = 1;
                                     }
@@ -389,23 +389,23 @@ public class CheckBoxBase {
                                         f8 = 16.5f;
                                         f7 = 10.0f;
                                     }
-                                    this.g.setTextSize(bm.M(f7));
-                                    this.g.setColor(gyb.u0(this.r, this.F));
+                                    this.g.setTextSize(cm.M(f7));
+                                    this.g.setColor(j6c.u0(this.r, this.F));
                                     canvas2.save();
                                     float f29 = i;
                                     canvas2.scale(f22, f6, f29, i6);
                                     String str = this.C;
-                                    canvas2.drawText(str, f29 - (this.g.measureText(str) / 2.0f), bm.M(f8), this.g);
+                                    canvas2.drawText(str, f29 - (this.g.measureText(str) / 2.0f), cm.M(f8), this.g);
                                     canvas2.restore();
                                 } else {
                                     float f30 = f6;
                                     this.j.reset();
                                     int i22 = this.A;
                                     float f31 = i22 == -1 ? 1.4f : i22 == 5 ? 0.8f : f30;
-                                    float M6 = bm.M(9.0f * f31) * f22;
-                                    float M7 = bm.M(f31 * 4.0f) * f22;
-                                    int M8 = i - bm.M(1.5f);
-                                    int M9 = bm.M(4.0f) + i6;
+                                    float M6 = cm.M(9.0f * f31) * f22;
+                                    float M7 = cm.M(f31 * 4.0f) * f22;
+                                    int M8 = i - cm.M(1.5f);
+                                    int M9 = cm.M(4.0f) + i6;
                                     float sqrt = (float) Math.sqrt((M7 * M7) / 2.0f);
                                     float f32 = M8;
                                     float f33 = M9;
@@ -435,11 +435,11 @@ public class CheckBoxBase {
                         return;
                     }
                     paint.setStyle(Paint.Style.FILL);
-                    ca7Var = this.E;
-                    if (ca7Var == null && ca7Var.m()) {
-                        ca7 ca7Var2 = this.E;
-                        Shader shader = ca7Var2.a;
-                        Matrix matrix = ca7Var2.k;
+                    sf7Var = this.E;
+                    if (sf7Var == null && sf7Var.m()) {
+                        sf7 sf7Var2 = this.E;
+                        Shader shader = sf7Var2.a;
+                        Matrix matrix = sf7Var2.k;
                         matrix.reset();
                         this.E.a();
                         matrix.postTranslate(f4, (-this.E.r) + rect.top);
@@ -448,7 +448,7 @@ public class CheckBoxBase {
                     } else {
                         paint.setShader(null);
                     }
-                    canvas2.drawCircle(i, i6, (f - bm.M(f6)) * this.m, paint);
+                    canvas2.drawCircle(i, i6, (f - cm.M(f6)) * this.m, paint);
                     paint.setStyle(Paint.Style.STROKE);
                 }
                 f4 = 0.0f;
@@ -459,26 +459,26 @@ public class CheckBoxBase {
             } else if (z3) {
                 int i23 = this.A;
                 if (i23 == 12 || i23 == 13) {
-                    I.setColor(gyb.u0(i3, this.F));
+                    I.setColor(j6c.u0(i3, this.F));
                     I.setAlpha((int) (this.m * 255.0f));
-                    paint2.setColor(gyb.u0(this.r, this.F));
+                    paint2.setColor(j6c.u0(this.r, this.F));
                 } else if (i23 == 6 || i23 == 7) {
-                    I.setColor(gyb.u0(this.t, this.F));
-                    paint2.setColor(gyb.u0(this.r, this.F));
+                    I.setColor(j6c.u0(this.t, this.F));
+                    paint2.setColor(j6c.u0(this.r, this.F));
                 } else if (i23 == 10 || i23 == 14) {
-                    paint2.setColor(gyb.u0(this.t, this.F));
+                    paint2.setColor(j6c.u0(this.t, this.F));
                 } else {
                     Paint paint7 = I;
-                    int indexOfKey = gyb.dm.indexOfKey(gyb.Wc);
-                    paint7.setColor(((indexOfKey >= 0 ? gyb.dm.valueAt(indexOfKey) : gyb.W) & 16777215) | 671088640);
-                    paint2.setColor(gyb.u0(this.r, this.F));
+                    int indexOfKey = j6c.dm.indexOfKey(j6c.Wc);
+                    paint7.setColor(((indexOfKey >= 0 ? j6c.dm.valueAt(indexOfKey) : j6c.W) & 16777215) | 671088640);
+                    paint2.setColor(j6c.u0(this.r, this.F));
                 }
             } else {
                 int i24 = this.t;
                 if (i24 < 0) {
                     i24 = this.r;
                 }
-                paint2.setColor(bm.T0(f5, this.m, 16777215, gyb.u0(i24, this.F)));
+                paint2.setColor(cm.T0(f5, this.m, 16777215, j6c.u0(i24, this.F)));
             }
             i4 = -1;
             if (this.z) {
@@ -488,17 +488,17 @@ public class CheckBoxBase {
             i6 = i2;
             f6 = 1.0f;
             i7 = 7;
-            I.setColor(gyb.u0(this.r, this.F));
+            I.setColor(j6c.u0(this.r, this.F));
             i8 = this.A;
             if (i8 != i5) {
                 if (i8 == 12) {
                 }
                 paint.setStyle(Paint.Style.FILL);
-                ca7Var = this.E;
-                if (ca7Var == null) {
+                sf7Var = this.E;
+                if (sf7Var == null) {
                 }
                 paint.setShader(null);
-                canvas2.drawCircle(i, i6, (f - bm.M(f6)) * this.m, paint);
+                canvas2.drawCircle(i, i6, (f - cm.M(f6)) * this.m, paint);
                 paint.setStyle(Paint.Style.STROKE);
             }
             f4 = 0.0f;
@@ -533,7 +533,7 @@ public class CheckBoxBase {
         i6 = i2;
         f6 = 1.0f;
         i7 = 7;
-        I.setColor(gyb.u0(this.r, this.F));
+        I.setColor(j6c.u0(this.r, this.F));
         i8 = this.A;
         if (i8 != i5) {
         }
@@ -570,16 +570,16 @@ public class CheckBoxBase {
         this.A = i;
         Paint paint = this.f;
         if (i == 12 || i == 13) {
-            paint.setStrokeWidth(bm.M(1.0f));
+            paint.setStrokeWidth(cm.M(1.0f));
         } else if (i == 4 || i == 5) {
-            paint.setStrokeWidth(bm.M(1.9f));
+            paint.setStrokeWidth(cm.M(1.9f));
             if (i == 5) {
-                this.d.setStrokeWidth(bm.M(1.5f));
+                this.d.setStrokeWidth(cm.M(1.5f));
             }
         } else if (i == 3) {
-            paint.setStrokeWidth(bm.M(3.0f));
+            paint.setStrokeWidth(cm.M(3.0f));
         } else if (i != 0) {
-            paint.setStrokeWidth(bm.M(1.5f));
+            paint.setStrokeWidth(cm.M(1.5f));
         }
         b();
     }
@@ -599,6 +599,7 @@ public class CheckBoxBase {
     }
 
     public final void f(int i, boolean z, boolean z2) {
+        byte b = 1;
         if (i >= 0) {
             String valueOf = String.valueOf(i + 1);
             String str = this.C;
@@ -622,8 +623,8 @@ public class CheckBoxBase {
         }
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
         this.p = ofFloat;
-        ofFloat.addListener(new zi2(this, (byte) 0));
-        this.p.setInterpolator(f73.g);
+        ofFloat.addListener(new bk2(this, b));
+        this.p.setInterpolator(i83.g);
         this.p.setDuration(this.H);
         this.p.start();
     }
@@ -683,9 +684,9 @@ public class CheckBoxBase {
         if (this.o != f) {
             this.o = f;
             b();
-            aj2 aj2Var = this.D;
-            if (aj2Var != null) {
-                aj2Var.a();
+            dk2 dk2Var = this.D;
+            if (dk2Var != null) {
+                dk2Var.e();
             }
         }
     }

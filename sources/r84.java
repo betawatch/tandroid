@@ -1,57 +1,153 @@
 // default package
 
-import android.media.MediaDataSource;
-import java.io.DataInputStream;
-import java.io.IOException;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class r84 extends MediaDataSource {
-    public long a;
-    public final /* synthetic */ w84 b;
+public final class r84 implements List, Serializable, RandomAccess {
+    public static final r84 a = new r84();
 
-    public r84(w84 w84Var) {
-        this.b = w84Var;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ void add(int i, Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return -1L;
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        w84 w84Var = this.b;
-        DataInputStream dataInputStream = w84Var.a;
-        if (i2 == 0) {
-            return 0;
-        }
-        if (j >= 0) {
-            try {
-                long j2 = this.a;
-                if (j2 != j) {
-                    if (j2 < 0 || j < j2 + dataInputStream.available()) {
-                        w84Var.b(j);
-                        this.a = j;
-                    }
-                }
-                if (i2 > dataInputStream.available()) {
-                    i2 = dataInputStream.available();
-                }
-                int read = w84Var.read(bArr, i, i2);
-                if (read >= 0) {
-                    this.a += read;
-                    return read;
-                }
-            } catch (IOException unused) {
-            }
-            this.a = -1L;
-            return -1;
-        }
+    @Override // java.util.List, java.util.Collection
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final /* bridge */ boolean contains(Object obj) {
+        return false;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        return collection.isEmpty();
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean equals(Object obj) {
+        return (obj instanceof List) && ((List) obj).isEmpty();
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        throw new IndexOutOfBoundsException("Empty list doesn't contain element at index " + i + '.');
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final int hashCode() {
+        return 1;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ int indexOf(Object obj) {
         return -1;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // java.util.List, java.util.Collection
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override // java.util.List, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return q84.a;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ int lastIndexOf(Object obj) {
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final ListIterator listIterator(int i) {
+        if (i == 0) {
+            return q84.a;
+        }
+        au3.e(le9.l(i, "Index: "));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object remove(int i) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final int size() {
+        return 0;
+    }
+
+    @Override // java.util.List
+    public final List subList(int i, int i2) {
+        if (i == 0 && i2 == 0) {
+            return this;
+        }
+        au3.e(y40.h(i, i2, "fromIndex: ", ", toIndex: "));
+        return null;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        return md3.c(this, objArr);
+    }
+
+    public final String toString() {
+        return "[]";
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public final Object[] toArray() {
+        return md3.b(this);
+    }
+
+    @Override // java.util.List
+    public final ListIterator listIterator() {
+        return q84.a;
     }
 }

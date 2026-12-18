@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class mte {
-    public static final Object a(long j, qz2 qz2Var) {
-        if (j > 0) {
-            jc1 jc1Var = new jc1(1, h1f.a(qz2Var));
-            jc1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(jc1Var.e).b(j, jc1Var);
-            }
-            Object q = jc1Var.q();
-            if (q == m03.a) {
-                return q;
-            }
-        }
-        return qjc.a;
+public final class mte implements j58 {
+    public static final mte a = new mte();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
     }
 
-    public static final rg3 b(d03 d03Var) {
-        b03 b03Var = d03Var.get(bm2.b);
-        rg3 rg3Var = b03Var instanceof rg3 ? (rg3) b03Var : null;
-        return rg3Var == null ? xd3.a : rg3Var;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

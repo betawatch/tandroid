@@ -1,100 +1,88 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class tc0 extends gg9 {
-    public final ArrayList g3;
-    public final int h3;
-    public int i3;
-    public final js j3;
-    public sc0 k3;
-    public final /* synthetic */ xc0 l3;
+public final /* synthetic */ class tc0 implements wd, xp2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ id0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tc0(xc0 xc0Var, Activity activity) {
-        super(activity, null);
-        byte b;
-        this.l3 = xc0Var;
-        this.g3 = new ArrayList();
-        this.h3 = uv7.d3;
-        this.i3 = -1;
-        qb6 qb6Var = new qb6();
-        qb6Var.i1(0);
-        setLayoutManager(qb6Var);
-        int i = 0;
-        while (true) {
-            b = 1;
-            if (i >= 7) {
-                break;
-            }
-            sc0 sc0Var = new sc0();
-            int i2 = this.h3;
-            this.h3 = i2 + 1;
-            sc0Var.a = i2;
-            int[] iArr = xc0.f0[i];
-            sc0Var.c = iArr[0];
-            sc0Var.d = iArr[1];
-            sc0Var.e = iArr[2];
-            sc0Var.f = iArr[3];
-            this.g3.add(sc0Var);
-            i++;
-        }
-        for (int i3 = 0; i3 < 30; i3++) {
-            sc0 sc0Var2 = new sc0();
-            int i4 = this.h3;
-            this.h3 = i4 + 1;
-            sc0Var2.a = i4;
-            int[] iArr2 = xc0.g0[i3];
-            sc0Var2.c = iArr2[0];
-            sc0Var2.d = iArr2[1];
-            sc0Var2.e = 0;
-            sc0Var2.f = 0;
-            sc0Var2.b = true;
-            this.g3.add(sc0Var2);
-        }
-        setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
-        setClipToPadding(false);
-        this.g1 = true;
-        setOnItemClickListener(new u(this, (byte) 6));
-        js jsVar = new js(this, b);
-        this.j3 = jsVar;
-        setAdapter(jsVar);
-        setOverScrollMode(1);
+    public /* synthetic */ tc0(id0 id0Var, byte b) {
+        this.a = b;
+        this.b = id0Var;
     }
 
-    public final void G1(sc0 sc0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.g3;
-            if (i >= arrayList.size()) {
-                this.k3 = sc0Var;
-                this.i3 = 1;
-                break;
-            } else {
-                if (((sc0) arrayList.get(i)).equals(sc0Var)) {
-                    this.i3 = ((sc0) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
+    @Override // xp2
+    public final void c(int i, int i2, boolean z) {
+        id0 id0Var = this.b;
+        if (i2 == 0) {
+            dd0 dd0Var = id0Var.h0;
+            int i3 = dd0Var.c;
+            if (i3 != i && (i3 == 0 || i == 0)) {
+                dd0 a = dd0Var.a();
+                id0Var.h0 = a;
+                id0Var.a.b(a, true);
+                id0Var.B0();
             }
+            id0Var.h0.c = i;
+        } else if (i2 == 1) {
+            dd0 dd0Var2 = id0Var.h0;
+            int i4 = dd0Var2.d;
+            if (i4 != i && (i4 == 0 || i == 0)) {
+                dd0 a2 = dd0Var2.a();
+                id0Var.h0 = a2;
+                id0Var.a.b(a2, true);
+                id0Var.B0();
+            }
+            id0Var.h0.d = i;
+        } else if (i2 == 2) {
+            dd0 dd0Var3 = id0Var.h0;
+            int i5 = dd0Var3.e;
+            if (i5 != i && (i5 == 0 || i == 0)) {
+                dd0 a3 = dd0Var3.a();
+                id0Var.h0 = a3;
+                id0Var.a.b(a3, true);
+                id0Var.B0();
+            }
+            id0Var.h0.e = i;
+        } else if (i2 == 3) {
+            dd0 dd0Var4 = id0Var.h0;
+            int i6 = dd0Var4.f;
+            if (i6 != i && (i6 == 0 || i == 0)) {
+                dd0 a4 = dd0Var4.a();
+                id0Var.h0 = a4;
+                id0Var.a.b(a4, true);
+                id0Var.B0();
+            }
+            id0Var.h0.f = i;
         }
-        this.j3.f();
+        v18.e().k(v18.w4, new Object[0]);
+        id0Var.a.invalidate();
     }
 
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.j3.b();
-        xc0 xc0Var = this.l3;
-        xc0Var.P = size;
-        if (size < bm.M(39.0f)) {
-            xc0Var.P = bm.M(39.0f);
-        } else if (xc0Var.P > bm.M(150.0f)) {
-            xc0Var.P = bm.M(48.0f);
+    @Override // xp2
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        id0 id0Var = this.b;
+        switch (b) {
+            case 0:
+                id0Var.finishFragment();
+                break;
+            default:
+                id0Var.finishFragment();
+                break;
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override // xp2
+    public final void b() {
+    }
+
+    @Override // xp2
+    public final void a(boolean z) {
     }
 }

@@ -1,73 +1,118 @@
 // default package
 
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class go5 extends y1a {
-    public final Map K;
-    public hu3 L;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class go5 extends an9 {
+    public final Context c;
+    public final /* synthetic */ ho5 d;
 
-    public go5(y37 y37Var, pu3 pu3Var, mu3 mu3Var, Map map) {
-        super(y37Var, pu3Var, mu3Var);
-        this.K = map;
+    public go5(ho5 ho5Var, Context context) {
+        this.d = ho5Var;
+        this.c = context;
     }
 
-    @Override // y1a
-    public final is4 q(is4 is4Var) {
-        hu3 hu3Var;
-        hu3 hu3Var2 = this.L;
-        if (hu3Var2 == null) {
-            hu3Var2 = is4Var.x;
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        int b = co9Var.b();
+        ho5 ho5Var = this.d;
+        return b == ho5Var.r || b == ho5Var.n || b == ho5Var.s || b == 0;
+    }
+
+    @Override // gn9
+    public final int b() {
+        ho5 ho5Var = this.d;
+        if (ho5Var.e) {
+            return 0;
         }
-        if (hu3Var2 != null && (hu3Var = (hu3) this.K.get(hu3Var2.c)) != null) {
-            hu3Var2 = hu3Var;
+        return ho5Var.x;
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        ho5 ho5Var = this.d;
+        if (i == ho5Var.n || i == ho5Var.s || i == ho5Var.r) {
+            return 0;
         }
-        nm7 nm7Var = is4Var.m;
-        nm7 nm7Var2 = null;
-        if (nm7Var != null) {
-            lm7[] lm7VarArr = nm7Var.a;
-            int length = lm7VarArr.length;
-            int i = 0;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    i2 = -1;
-                    break;
+        if (i == ho5Var.w || i == ho5Var.h) {
+            return 1;
+        }
+        return i == 0 ? 2 : 0;
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        int i2 = co9Var.f;
+        View view = co9Var.a;
+        ho5 ho5Var = this.d;
+        if (i2 == 0) {
+            z4c z4cVar = (z4c) view;
+            if (i == ho5Var.n) {
+                z4cVar.b(on6.M0(2131751721, null), true);
+                return;
+            } else if (i == ho5Var.s) {
+                z4cVar.b(on6.M0(2131745056, null), false);
+                return;
+            } else {
+                if (i == ho5Var.r) {
+                    z4cVar.b(on6.M0(2131745626, null), true);
+                    return;
                 }
-                lm7 lm7Var = lm7VarArr[i2];
-                if ((lm7Var instanceof yv8) && "com.apple.streaming.transportStreamTimestamp".equals(((yv8) lm7Var).b)) {
-                    break;
-                }
-                i2++;
+                return;
             }
-            if (i2 != -1) {
-                if (length != 1) {
-                    lm7[] lm7VarArr2 = new lm7[length - 1];
-                    while (i < length) {
-                        if (i != i2) {
-                            lm7VarArr2[i < i2 ? i : i - 1] = lm7VarArr[i];
-                        }
-                        i++;
-                    }
-                    nm7Var2 = new nm7(lm7VarArr2);
-                }
-            }
-            if (hu3Var2 == is4Var.x || nm7Var != is4Var.m) {
-                hs4 a = is4Var.a();
-                a.w = hu3Var2;
-                a.l = nm7Var;
-                is4Var = new is4(a);
-            }
-            return super.q(is4Var);
         }
-        nm7Var = nm7Var2;
-        if (hu3Var2 == is4Var.x) {
+        if (i2 != 1) {
+            if (i2 == 2) {
+                a3c a3cVar = (a3c) view;
+                TLRPC.TL_chatInviteExported tL_chatInviteExported = ho5Var.f;
+                a3cVar.a.setText(tL_chatInviteExported != null ? tL_chatInviteExported.link : "error");
+                a3cVar.setWillNotDraw(true);
+                return;
+            }
+            return;
         }
-        hs4 a2 = is4Var.a();
-        a2.w = hu3Var2;
-        a2.l = nm7Var;
-        is4Var = new is4(a2);
-        return super.q(is4Var);
+        r3c r3cVar = (r3c) view;
+        if (i == ho5Var.w) {
+            r3cVar.setText("");
+            return;
+        }
+        if (i == ho5Var.h) {
+            TLRPC.Chat M0 = ho5Var.getMessagesController().M0(Long.valueOf(ho5Var.d));
+            if (!dg2.T(M0) || M0.megagroup) {
+                r3cVar.setText(on6.M0(2131748593, null));
+            } else {
+                r3cVar.setText(on6.M0(2131752352, null));
+            }
+        }
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        Context context = this.c;
+        if (i == 0) {
+            FrameLayout z4cVar = new z4c(context);
+            m7c.h(j6c.X5, null, z4cVar);
+            frameLayout = z4cVar;
+        } else if (i != 1) {
+            a3c a3cVar = new a3c(context);
+            TextView textView = new TextView(context);
+            a3cVar.a = textView;
+            m7c.X(textView, j6c.A6, null);
+            textView.setTextSize(1, 16.0f);
+            textView.setGravity((on6.a0 ? 5 : 3) | 16);
+            a3cVar.addView(textView, zdf.d(-1, -2.0f, (on6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
+            m7c.h(j6c.X5, null, a3cVar);
+            frameLayout = a3cVar;
+        } else {
+            frameLayout = new r3c(context);
+        }
+        return new lm9(frameLayout);
     }
 }

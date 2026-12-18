@@ -1,42 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class c31 extends to4 {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ c31(byte b) {
-        this.a = b;
-    }
-
-    @Override // to4
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((i31) obj).inOutOffset;
-            case 1:
-                return ((dq6) obj).O;
-            default:
-                return ((dq6) obj).N;
-        }
-    }
-
-    @Override // to4
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 0:
-                ((i31) obj).setInOutOffset(f);
-                break;
-            case 1:
-                dq6 dq6Var = (dq6) obj;
-                dq6Var.O = f;
-                dq6Var.invalidate();
-                break;
-            default:
-                dq6 dq6Var2 = (dq6) obj;
-                dq6Var2.N = f;
-                dq6Var2.invalidate();
-                break;
-        }
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class c31 {
+    public static final yl1 a = new yl1(-1, null, null, 0);
+    public static final int b = vlf.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
+    public static final int c = vlf.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
+    public static final cv3 d = new cv3("BUFFERED", (byte) 3);
+    public static final cv3 e = new cv3("SHOULD_BUFFER", (byte) 3);
+    public static final cv3 f = new cv3("S_RESUMING_BY_RCV", (byte) 3);
+    public static final cv3 g = new cv3("RESUMING_BY_EB", (byte) 3);
+    public static final cv3 h = new cv3("POISONED", (byte) 3);
+    public static final cv3 i = new cv3("DONE_RCV", (byte) 3);
+    public static final cv3 j = new cv3("INTERRUPTED_SEND", (byte) 3);
+    public static final cv3 k = new cv3("INTERRUPTED_RCV", (byte) 3);
+    public static final cv3 l = new cv3("CHANNEL_CLOSED", (byte) 3);
+    public static final cv3 m = new cv3("SUSPEND", (byte) 3);
+    public static final cv3 n = new cv3("SUSPEND_NO_WAITER", (byte) 3);
+    public static final cv3 o = new cv3("FAILED", (byte) 3);
+    public static final cv3 p = new cv3("NO_RECEIVE_RESULT", (byte) 3);
+    public static final cv3 q = new cv3("CLOSE_HANDLER_CLOSED", (byte) 3);
+    public static final cv3 r = new cv3("CLOSE_HANDLER_INVOKED", (byte) 3);
+    public static final cv3 s = new cv3("NO_CLOSE_CAUSE", (byte) 3);
 }

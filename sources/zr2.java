@@ -1,38 +1,25 @@
 // default package
 
-import java.util.Comparator;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class zr2 extends as2 {
-    public final int d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class zr2 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public zr2(int i) {
-        this.d = i;
+    static {
+        yqc.h(new zr2());
     }
 
-    @Override // as2
-    public final int e() {
-        return this.d;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        long j = zqcVar.C;
+        ((as2) view).a((int) j, (int) (j >>> 32), zqcVar.k, zqcVar.m, zqcVar.o, zqcVar.r);
     }
 
-    @Override // as2
-    public final as2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override // as2
-    public final as2 c(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // as2
-    public final as2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // as2
-    public final as2 b(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new as2(f6cVar, context, false);
     }
 }

@@ -1,27 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class fdd extends edd {
-    public fdd() {
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fdd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ rvc c;
+    public final /* synthetic */ TL_wallet.walletTransaction d;
+    public final /* synthetic */ String e;
+
+    public /* synthetic */ fdd(WalletEngine2 walletEngine2, rvc rvcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = rvcVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
-    @Override // hdd
-    public void c(int i, xw5 xw5Var) {
-        this.c.setInsets(pdd.a(i), xw5Var.d());
-    }
-
-    @Override // hdd
-    public void d(int i, xw5 xw5Var) {
-        this.c.setInsetsIgnoringVisibility(pdd.a(i), xw5Var.d());
-    }
-
-    @Override // hdd
-    public void j(int i, boolean z) {
-        this.c.setVisible(pdd.a(i), z);
-    }
-
-    public fdd(rdd rddVar) {
-        super(rddVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        rvc rvcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$emulateRotateKey$32(rvcVar, wallettransaction, str);
+                break;
+            default:
+                walletEngine2.lambda$previewTonConnect$1(rvcVar, wallettransaction, str);
+                break;
+        }
     }
 }

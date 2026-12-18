@@ -1,61 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kc7 {
-    public SpannableStringBuilder a;
-    public int b;
-    public Drawable c;
-    public float d;
-    public final int e;
-    public final int f;
-    public int g = -1;
-    public int h = -1;
-    public float i = 4.66f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kc7 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ AudioTrack c;
 
-    public kc7(int i, int i2) {
-        this.e = i;
-        this.f = i2;
+    public /* synthetic */ kc7(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
-    public final CharSequence a(Context context, cyb cybVar) {
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        int i = this.f;
-        if (spannableStringBuilder != null && this.c != null && bm.p == this.d) {
-            if (this.b != gyb.u0(i, cybVar)) {
-                Drawable drawable = this.c;
-                int u0 = gyb.u0(i, cybVar);
-                this.b = u0;
-                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-            }
-            return this.a;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$1;
+        Boolean lambda$removeTrack$7;
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
+                return lambda$addTrack$1;
+            default:
+                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
+                return lambda$removeTrack$7;
         }
-        if (context == null) {
-            return null;
-        }
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
-        this.d = bm.p;
-        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
-        this.c = mutate;
-        int u02 = gyb.u0(i, cybVar);
-        this.b = u02;
-        mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
-        int i2 = this.g;
-        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : bm.M(i2);
-        int i3 = this.h;
-        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : bm.M(i3);
-        int M = bm.M(this.i);
-        this.c.setBounds(0, M, intrinsicWidth, intrinsicHeight + M);
-        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
-        spannableStringBuilder2.setSpan(new ii3(bm.M(2.0f)), 1, 2, 33);
-        this.a = spannableStringBuilder2;
-        return spannableStringBuilder2;
     }
 }

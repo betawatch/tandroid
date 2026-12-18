@@ -1,17 +1,37 @@
 // default package
 
-import android.text.Editable;
+import android.content.Context;
+import android.media.metrics.EditingSession;
+import android.media.metrics.LogSessionId;
+import android.media.metrics.MediaMetricsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class m04 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile m04 b;
-    public static Class c;
+public final class m04 implements AutoCloseable {
+    public EditingSession a;
+    public boolean b;
 
-    @Override // android.text.Editable.Factory
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        return cls != null ? new cya(cls, charSequence) : super.newEditable(charSequence);
+    public m04(Context context) {
+        MediaMetricsManager g = nn6.g(context.getSystemService("media_metrics"));
+        if (g != null) {
+            this.a = g.createEditingSession();
+        }
+    }
+
+    public final LogSessionId a() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            return editingSession.getSessionId();
+        }
+        return null;
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            editingSession.close();
+            this.a = null;
+        }
     }
 }

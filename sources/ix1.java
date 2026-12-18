@@ -1,32 +1,72 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ix1 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public abstract class ix1 extends FrameLayout {
+    public final hx1 a;
+    public final aw5 b;
+    public View c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ ix1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public ix1(Context context, aw5 aw5Var, Bundle bundle) {
+        super(context);
+        this.e = true;
+        this.b = aw5Var;
+        hx1 hx1Var = new hx1(this, bundle);
+        this.a = hx1Var;
+        hx1Var.vb = true;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.U7;
-                chatActivityEnterView.M0 = null;
-                break;
-            default:
-                int i2 = ChatActivityEnterView.U7;
-                chatActivityEnterView.M0 = null;
-                break;
+    public void a() {
+        int i;
+        hx1 hx1Var = this.a;
+        if (hx1Var.onFragmentCreate()) {
+            this.c = hx1Var.fragmentView;
+            hx1Var.setParentLayout(this.b);
+            View view = this.c;
+            if (view == null) {
+                this.c = hx1Var.createView(getContext());
+            } else {
+                ViewGroup viewGroup = (ViewGroup) view.getParent();
+                if (viewGroup != null) {
+                    hx1Var.onRemoveFromParent();
+                    viewGroup.removeView(this.c);
+                }
+            }
+            xs1 xs1Var = hx1Var.D0;
+            if (xs1Var != null && (i = this.d) != 0) {
+                xs1Var.setPadding(0, i, 0, 0);
+            }
+            hx1Var.Ka();
+            addView(this.c, zdf.c(-1.0f, -1));
+            if (this.e) {
+                hx1Var.onResume();
+            }
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    public void setTopPadding(int i) {
+        this.d = i;
+    }
+
+    public void b(boolean z) {
     }
 }

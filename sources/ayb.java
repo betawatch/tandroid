@@ -1,27 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public enum ayb {
-    h(gyb.jg, gyb.kg, gyb.lg, gyb.yg, gyb.zg, gyb.Ag),
-    n(gyb.mg, gyb.ng, gyb.og, gyb.Bg, gyb.Cg, gyb.Dg),
-    r(gyb.pg, gyb.qg, gyb.rg, gyb.Eg, gyb.Fg, gyb.Gg),
-    s(gyb.sg, gyb.tg, gyb.ug, gyb.Hg, gyb.Ig, gyb.Jg),
-    w(gyb.vg, gyb.wg, gyb.xg, gyb.Kg, gyb.Lg, gyb.Mg);
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public interface ayb extends MenuItem {
+    ayb a(ie7 ie7Var);
 
-    ayb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-    }
+    ie7 b();
+
+    @Override // android.view.MenuItem
+    int getAlphabeticModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getContentDescription();
+
+    @Override // android.view.MenuItem
+    ColorStateList getIconTintList();
+
+    @Override // android.view.MenuItem
+    PorterDuff.Mode getIconTintMode();
+
+    @Override // android.view.MenuItem
+    int getNumericModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getTooltipText();
+
+    @Override // android.view.MenuItem
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    ayb setContentDescription(CharSequence charSequence);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override // android.view.MenuItem
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override // android.view.MenuItem
+    ayb setTooltipText(CharSequence charSequence);
 }

@@ -1,24 +1,15 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class hbf {
-    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.setResult(obj);
-        } else {
-            taskCompletionSource.setException(d2e.a(status));
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-    }
-
-    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.trySetResult(obj);
-        } else {
-            taskCompletionSource.trySetException(d2e.a(status));
-        }
+        return null;
     }
 }

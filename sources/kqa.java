@@ -1,23 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class kqa extends FragmentContextView {
-    public final /* synthetic */ tsa X0;
+public final class kqa extends jz0 {
+    public TLRPC.TL_authorization k1;
+    public SessionsActivity l1;
+    public ei9 m1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kqa(tsa tsaVar, Context context, e eVar, tsa tsaVar2, cyb cybVar) {
-        super(context, eVar, tsaVar2, false, cybVar);
-        this.X0 = tsaVar;
+    @Override // jz0, android.app.Dialog
+    public final void show() {
+        super.show();
+        this.m1.d();
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        tsa tsaVar = this.X0;
-        tsaVar.S0.j(tsaVar.T0, i == 0, true);
+    public final void x0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{on6.M0(2131751726, null)}, new ji((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
+    }
+
+    public final void y0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.k1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new hi2((byte) 0));
     }
 }

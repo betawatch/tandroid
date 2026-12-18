@@ -1,31 +1,38 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class ri3 {
-    public static final SparseArray a = new SparseArray(6);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ri3 implements oyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = charSequence instanceof SpannableStringBuilder ? (SpannableStringBuilder) charSequence : new SpannableStringBuilder(charSequence);
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
+    public /* synthetic */ ri3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // oyc
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CountDownLatch) obj).countDown();
+                break;
+            case 1:
+                sw6 sw6Var = ((x2c) obj).d;
+                sw6Var.getClass();
+                sw6Var.x();
+                nd3.c();
+                break;
+            case 2:
+                ((sw6) obj).G();
+                break;
+            default:
+                ((pu2) obj).e();
+                break;
         }
-        SparseArray sparseArray = a;
-        ip2 ip2Var = (ip2) sparseArray.get(i);
-        if (ip2Var == null) {
-            ip2Var = new ip2(i, 0);
-            ip2Var.a(gyb.Rl);
-            sparseArray.put(i, ip2Var);
-        }
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
     }
 }

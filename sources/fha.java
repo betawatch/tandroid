@@ -1,197 +1,72 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class fha extends View implements zxb {
-    public static final vva x;
-    public ImageReceiver a;
-    public ad0 b;
-    public zv9 c;
-    public Paint d;
-    public Paint e;
-    public pza f;
-    public ValueAnimator h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public int w;
+public final class fha extends kha {
+    public final /* synthetic */ int p3;
+    public final /* synthetic */ iia q3;
 
-    static {
-        vva vvaVar = new vva(new jy9((byte) 26), new jy9((byte) 27));
-        vvaVar.c = 100.0f;
-        x = vvaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fha(iia iiaVar, Context context, int i) {
+        super(iiaVar, context);
+        this.q3 = iiaVar;
+        this.p3 = i;
     }
 
-    public final void a(boolean z, boolean z2, float f) {
-        if (!z) {
-            this.n = f;
-            invalidate();
-            return;
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void p0(int i) {
+        iia iiaVar = this.q3;
+        zga zgaVar = iiaVar.j0;
+        if (i == 0) {
+            iiaVar.B1 = false;
+            if (iiaVar.a == -1 || zgaVar.getVisibility() != 0 || zgaVar.getTranslationY() <= (-cm.M(51.0f))) {
+                return;
+            }
+            iiaVar.t(zgaVar.getTranslationY() > ((float) (-cm.M(16.0f))) ? 0 : 1, 0);
         }
-        pza pzaVar = this.f;
-        if (pzaVar != null) {
-            pzaVar.d();
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.s = false;
-        this.r = false;
-        float f2 = this.n;
-        if (!z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            this.h = duration;
-            duration.setInterpolator(f73.f);
-            this.h.addUpdateListener(new gaa(this, (byte) 4));
-            this.h.addListener(new c19((Object) this, (byte) 19));
-            this.h.start();
-            return;
-        }
-        final float f3 = f2 * 100.0f;
-        pza pzaVar2 = new pza(this, x);
-        pzaVar2.b = f3;
-        pzaVar2.c = true;
-        this.f = pzaVar2;
-        final boolean z3 = f < this.n;
-        final float f4 = f * 100.0f;
-        this.s = z3;
-        this.r = !z3;
-        qza qzaVar = new qza(f4);
-        qzaVar.i = f4;
-        qzaVar.b(450.0f);
-        qzaVar.a(1.0f);
-        pzaVar2.m = qzaVar;
-        this.f.b(new rv3() { // from class: eha
-            @Override // rv3
-            public final void a(pza pzaVar3, float f5, float f6) {
-                fha fhaVar = fha.this;
-                boolean z4 = z3;
-                if (z4) {
-                    if (f5 > f3 / 2.0f || !fhaVar.s) {
-                        return;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        int i2;
+        iia iiaVar = this.q3;
+        iiaVar.f();
+        if (!iiaVar.B1) {
+            int H0 = iiaVar.v0.H0();
+            ArrayList arrayList = iiaVar.H0;
+            SparseIntArray sparseIntArray = iiaVar.A0;
+            if (H0 != -1) {
+                if (H0 > ((arrayList.size() <= 40 || iiaVar.G0) ? arrayList.size() + (iiaVar.R0 ? 1 : 0) : 40) && H0 > iiaVar.M0.size()) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= sparseIntArray.size()) {
+                            break;
+                        }
+                        int keyAt = sparseIntArray.keyAt(i3);
+                        int valueAt = sparseIntArray.valueAt(i3);
+                        w64 w64Var = valueAt >= 0 ? (w64) iiaVar.Q0.get(valueAt) : null;
+                        if (w64Var != null) {
+                            boolean z = w64Var.h;
+                            ArrayList arrayList2 = w64Var.c;
+                            int size = z ? arrayList2.size() : Math.min(24, arrayList2.size());
+                            if (H0 > keyAt && H0 <= keyAt + 1 + size) {
+                                t44 t44Var = iiaVar.h0;
+                                t44Var.j(((t44Var.H == null || !t44Var.e0) ? 0 : 1) + (t44Var.y != null ? 1 : 0) + valueAt, true);
+                            }
+                        }
+                        i3++;
                     }
-                } else if (f5 < f4 / 2.0f || !fhaVar.r) {
-                    return;
+                } else {
+                    iiaVar.h0.j(0, true);
                 }
-                fhaVar.s = !z4;
-                fhaVar.r = z4;
             }
-        });
-        this.f.a(new qx0(this, (byte) 10));
-        this.f.h();
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        this.c.setState(getDrawableState());
-    }
-
-    public float getProgress() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        this.c.jumpToCurrentState();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.d;
-        Paint paint2 = this.e;
-        canvas.save();
-        float f = 1.0f;
-        if (this.r) {
-            f = 1.0f - this.n;
-        } else if (this.s) {
-            f = this.n;
         }
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.onDraw(canvas);
-        this.a.h(canvas, null);
-        int i = (int) (this.n * 255.0f);
-        paint.setAlpha(i);
-        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
-        canvas.save();
-        paint2.setAlpha(i);
-        float strokeWidth = paint2.getStrokeWidth() + bm.M(10.0f);
-        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
-        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
-        canvas.restore();
-        this.c.setBounds(0, 0, getWidth(), getHeight());
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, TLObject.FLAG_30));
-        this.a.i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        ad0 ad0Var = this.b;
-        setContentDescription(ki6.a0("AccDescrSendAsPeer", null, 2131754770, tLObject instanceof TLRPC.User ? wlc.k((TLRPC.User) tLObject, true) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : tLObject instanceof TLRPC.ChatInvite ? ((TLRPC.ChatInvite) tLObject).title : ""));
-        ad0Var.k(tLObject);
-        this.a.U(tLObject, ad0Var, null);
-    }
-
-    public void setProgress(float f) {
-        a(true, f != 0.0f, f);
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        this.d.setColor(gyb.v0(null, gyb.Of, false));
-        this.e.setColor(gyb.v0(null, gyb.Nf, false));
-        if (this.c != null) {
-            int p1 = gyb.p1(0.2f, gyb.v0(null, gyb.X5, false));
-            if (p1 != this.w) {
-                this.w = p1;
-                gyb.F1(this.c, p1, true);
-            }
-            invalidate();
-            return;
-        }
-        this.w = gyb.p1(0.2f, gyb.v0(null, gyb.X5, false));
-        int M = bm.M(18.0f);
-        int i = this.w;
-        zv9 g0 = gyb.g0(M, M, M, M, 0, i, i);
-        this.c = g0;
-        g0.setCallback(this);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || this.c == drawable;
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
+        iiaVar.B();
+        cm.W3(iiaVar.i0, iiaVar.l0.computeVerticalScrollOffset() != 0 || (i2 = this.p3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6, 1.0f, true, true);
+        iiaVar.k();
     }
 }

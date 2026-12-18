@@ -1,31 +1,29 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xeb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yeb b;
+    public final /* synthetic */ long c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class xeb implements TextWatcher {
-    public final /* synthetic */ NumberTextView a;
-    public final /* synthetic */ web b;
-
-    public xeb(NumberTextView numberTextView, web webVar) {
-        this.a = numberTextView;
-        this.b = webVar;
+    public /* synthetic */ xeb(yeb yebVar, long j, byte b) {
+        this.a = b;
+        this.b = yebVar;
+        this.c = j;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yeb yebVar = this.b;
+        switch (b) {
+            case 0:
+                yebVar.q.c0(yebVar.b, yebVar.c, this.c, true, true, yebVar.n);
+                break;
+            default:
+                yebVar.q.c0(yebVar.b, yebVar.c, this.c, true, true, yebVar.n);
+                break;
+        }
     }
 }

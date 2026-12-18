@@ -1,57 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
+import androidx.emoji2.text.EmojiCompatInitializer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class d34 extends FrameLayout {
-    public final Paint a;
-    public final /* synthetic */ p54 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class d34 implements df6 {
+    public final /* synthetic */ we6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d34(p54 p54Var, Context context) {
-        super(context);
-        this.b = p54Var;
-        this.a = new Paint();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        p54 p54Var = this.b;
-        c34 c34Var = p54Var.C0;
-        float M = bm.M(50.0f) * p54Var.u1.o();
-        if (M > getMeasuredHeight()) {
-            return;
-        }
-        canvas.save();
-        if (M != 0.0f) {
-            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
-        }
-        int y = p54Var.y(gyb.tf);
-        Paint paint = this.a;
-        paint.setColor(y);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), c34Var.getExpandedOffset() + bm.M(36.0f), paint);
-        super.dispatchDraw(canvas);
-        if (c34Var.s != null) {
-            canvas.save();
-            float f = c34Var.d0 - c34Var.e0;
-            float f2 = c34Var.w;
-            if (f2 > 0.0f) {
-                f = ((c34Var.s.getX() - c34Var.getScrollX()) * c34Var.w) + ((1.0f - f2) * f);
-            }
-            canvas.translate(f, 0.0f);
-            c34Var.s.draw(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.b.Z();
+    public d34(EmojiCompatInitializer emojiCompatInitializer, we6 we6Var) {
+        this.a = we6Var;
     }
 }

@@ -1,6 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class kqf {
+public final class kqf {
+    public final boolean equals(Object obj) {
+        return obj == this || (obj instanceof kqf);
+    }
+
+    public final int hashCode() {
+        return 1269983555;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+    }
 }

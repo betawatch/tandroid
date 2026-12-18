@@ -1,94 +1,36 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jha implements Iterator, qz2 {
-    public byte a;
-    public Object b;
-    public qz2 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class jha {
+    public int a;
+    public ArrayList b;
+    public float c = 1.0f;
+    public final OvershootInterpolator d = new OvershootInterpolator(3.0f);
+    public final /* synthetic */ kha e;
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b == 4) {
-            return new NoSuchElementException();
-        }
-        if (b == 5) {
-            return new IllegalStateException("Iterator has failed.");
-        }
-        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+    public jha(kha khaVar) {
+        this.e = khaVar;
     }
 
-    public final void c(Object obj, cn9 cn9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = cn9Var;
-    }
-
-    @Override // qz2
-    public final d03 getContext() {
-        return v54.a;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            qz2 qz2Var = this.c;
-            qz2Var.getClass();
-            this.c = null;
-            qz2Var.resumeWith(qjc.a);
+    public final void a(Canvas canvas, Drawable drawable, rha rhaVar, float f) {
+        if (drawable != null) {
+            drawable.setAlpha((int) (f * 255.0f));
+            drawable.draw(canvas);
+            drawable.setColorFilter(this.e.o3.o1);
+        } else if ((rhaVar.r || rhaVar.S) && rhaVar.f != null) {
+            canvas.save();
+            ImageReceiver imageReceiver = rhaVar.f;
+            canvas.clipRect(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), rhaVar.f.w());
+            rhaVar.f.setAlpha(f);
+            rhaVar.f.g(canvas);
+            canvas.restore();
         }
-        if (b == 1) {
-            throw null;
-        }
-        if (b == 2 || b == 3) {
-            return true;
-        }
-        if (b == 4) {
-            return false;
-        }
-        throw a();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            if (hasNext()) {
-                return next();
-            }
-            j95.p();
-            return null;
-        }
-        if (b == 2) {
-            this.a = (byte) 1;
-            throw null;
-        }
-        if (b != 3) {
-            throw a();
-        }
-        this.a = (byte) 0;
-        Object obj = this.b;
-        this.b = null;
-        return obj;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // qz2
-    public final void resumeWith(Object obj) {
-        e9f.b(obj);
-        this.a = (byte) 4;
     }
 }

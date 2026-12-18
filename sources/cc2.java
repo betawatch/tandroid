@@ -1,34 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cc2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pc2 b;
+    public final /* synthetic */ ic2 b;
 
-    public /* synthetic */ cc2(pc2 pc2Var, byte b) {
+    public /* synthetic */ cc2(ic2 ic2Var, byte b) {
         this.a = b;
-        this.b = pc2Var;
+        this.b = ic2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        pc2 pc2Var = this.b;
+        ic2 ic2Var = this.b;
         switch (b) {
             case 0:
-                de deVar = pc2Var.r;
-                if (deVar != null) {
-                    deVar.setOnCancelListener(new lt0(pc2Var, (byte) 7));
-                    pc2Var.showDialog(pc2Var.r);
-                    break;
-                }
+                ic2Var.s0();
                 break;
             case 1:
-                pc2Var.getMessagesController().e3(0, pc2Var.F, true);
+                ic2Var.r0();
+                break;
+            case 2:
+                ic2Var.b.dismiss();
+                ic2Var.finishFragment();
+                break;
+            case 3:
+                ic2Var.Q.setChecked(ic2Var.A0.autotranslation);
                 break;
             default:
-                pc2Var.getMessagesController().e3(0, pc2Var.F, true);
+                ic2Var.e.setImageDrawable(ic2Var.r);
+                ic2Var.f0.o(R.drawable.msg_addphoto, on6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
+                TLRPC.User user = ic2Var.G0;
+                if (user != null) {
+                    user.photo = null;
+                    ic2Var.getMessagesController().j4(ic2Var.G0, true, false);
+                }
+                ic2Var.S0 = true;
+                if (ic2Var.V0 == null) {
+                    ic2Var.V0 = new bi9(R.raw.camera_outline, cm.M(50.0f), cm.M(50.0f), false, null);
+                }
+                ic2Var.f0.e.setTranslationX(-cm.M(8.0f));
+                ic2Var.f0.e.setAnimation(ic2Var.V0);
                 break;
         }
     }

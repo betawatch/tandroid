@@ -1,100 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class sv1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final /* synthetic */ gw1 c;
+public final /* synthetic */ class sv1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jw1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sv1(gw1 gw1Var, Context context) {
-        super(context);
-        this.c = gw1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
+    public /* synthetic */ sv1(jw1 jw1Var, byte b) {
+        this.a = b;
+        this.b = jw1Var;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        gw1 gw1Var = this.c;
-        arrayList.add(gw1Var.Z1);
-        arrayList.add(gw1Var.A0);
-        arrayList.add(gw1Var.Z);
-        arrayList.add(gw1Var.Z3);
-        arrayList.add(gw1Var.X1);
-        arrayList.add(gw1Var.m3);
-        arrayList.add(gw1Var.a0);
-        arrayList.add(gw1Var.y1);
-        arrayList.add(gw1Var.U);
-        arrayList.add(gw1Var.g2);
-        arrayList.removeAll(Collections.singleton(null));
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        gw1 gw1Var = this.c;
-        gw1Var.zd = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
-        }
-        arrayList.clear();
-        gw1Var.zd = false;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        gw1 gw1Var = this.c;
-        gw1Var.zd = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
-            }
-        }
-        gw1Var.zd = false;
-    }
-
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jw1 jw1Var = this.b;
+        switch (b) {
+            case 0:
+                zw1 zw1Var = jw1Var.a;
+                zw1Var.y5 = null;
+                zw1Var.z5 = null;
+                break;
+            case 1:
+                zw1 zw1Var2 = jw1Var.a;
+                new m09((e) zw1Var2, 8, true).show();
+                zw1Var2.getMessagesController().P3();
+                break;
+            case 2:
+                zw1 zw1Var3 = jw1Var.a;
+                new m09((e) zw1Var3, 8, true).show();
+                zw1Var3.getMessagesController().P3();
+                break;
+            case 3:
+                zw1 zw1Var4 = jw1Var.a;
+                new m09((e) zw1Var4, 8, true).show();
+                zw1Var4.getMessagesController().P3();
+                break;
+            case 4:
+                jw1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
+                break;
+            case 5:
+                zw1 zw1Var5 = jw1Var.a;
+                zw1Var5.y5 = null;
+                zw1Var5.z5 = null;
+                break;
+            case 6:
+                jw1Var.a.d0.q1();
+                break;
+            case 7:
+                jw1Var.a.d0.q1();
+                break;
+            case 8:
+                zw1 zw1Var6 = jw1Var.a;
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.b1 = true;
+                zw1Var6.presentFragment(themeActivity);
+                break;
+            default:
+                zw1 zw1Var7 = jw1Var.a;
+                zw1Var7.showDialog(new m09((e) zw1Var7, 39, false));
+                break;
         }
     }
 }

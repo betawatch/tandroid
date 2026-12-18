@@ -1,31 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uf1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vf1 b;
+import android.database.ContentObserver;
+import android.os.Handler;
 
-    public /* synthetic */ uf1(vf1 vf1Var, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class uf1 extends ContentObserver {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uf1(Handler handler, byte b) {
+        super(handler);
         this.a = b;
-        this.b = vf1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vf1 vf1Var = this.b;
-        switch (b) {
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        switch (this.a) {
             case 0:
-                n51 n51Var = vf1Var.a;
-                if (n51Var != null) {
-                    n51Var.d.requestFocus();
-                    bm.H3(vf1Var.a.d);
-                    break;
-                }
+                hp.C(hp.g());
                 break;
             default:
-                vf1Var.a0();
+                q7g.e.set(true);
                 break;
         }
     }

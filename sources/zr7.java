@@ -1,18 +1,35 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class zr7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final /* synthetic */ oy2 c;
-
-    public zr7(oy2 oy2Var, fd3 fd3Var, Executor executor) {
-        this.c = oy2Var;
-        this.a = new WeakReference(fd3Var);
-        this.b = executor;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class zr7 extends JSONObject {
+    public zr7(p pVar, byte b) {
+        switch (b) {
+            case 4:
+                put(TeXSymbolParser.TYPE_ATTR, "PAYMENT_GATEWAY");
+                Object obj = pVar.Q0;
+                if (obj == null) {
+                    zr7 zr7Var = new zr7();
+                    zr7Var.put("gateway", "stripe");
+                    zr7Var.put("stripe:publishableKey", pVar.n0);
+                    zr7Var.put("stripe:version", "3.5.0");
+                    put("parameters", zr7Var);
+                    break;
+                } else {
+                    put("parameters", obj);
+                    break;
+                }
+            default:
+                put(TeXSymbolParser.TYPE_ATTR, "DIRECT");
+                zr7 zr7Var2 = new zr7();
+                zr7Var2.put("protocolVersion", "ECv2");
+                zr7Var2.put("publicKey", pVar.O0);
+                put("parameters", zr7Var2);
+                break;
+        }
     }
 }

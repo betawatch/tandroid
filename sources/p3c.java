@@ -1,30 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p3c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w3c b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class p3c {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public /* synthetic */ p3c(w3c w3cVar, byte b) {
-        this.a = b;
-        this.b = w3cVar;
+    static {
+        String str = ovc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        w3c w3cVar = this.b;
-        switch (b) {
-            case 0:
-                w3cVar.b(false);
-                break;
-            case 1:
-                w3cVar.c();
-                break;
-            default:
-                w3cVar.b(false);
-                break;
-        }
+    public p3c(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

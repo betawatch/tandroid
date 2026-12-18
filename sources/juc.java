@@ -1,43 +1,54 @@
 // default package
 
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class juc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ avc b;
-    public final /* synthetic */ VoIPService c;
+public final class juc {
+    public static final juc[] f = new juc[4];
+    public final int a;
+    public final LongSparseLongArray b = new LongSparseLongArray();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final iuc e = new iuc(this);
 
-    public /* synthetic */ juc(avc avcVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = avcVar;
-        this.c = voIPService;
+    public juc(int i) {
+        this.a = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        avc avcVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new luc(avcVar, (byte) 8));
-                int i = avcVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    break;
+    public final void a(bn9 bn9Var) {
+        TLRPC.UserStatus userStatus;
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        for (int i = 0; i < bn9Var.getChildCount(); i++) {
+            View childAt = bn9Var.getChildAt(i);
+            long dialogId = childAt instanceof yk3 ? ((yk3) childAt).getDialogId() : childAt instanceof wtc ? ((wtc) childAt).getDialogId() : 0L;
+            LongSparseLongArray longSparseLongArray = this.b;
+            int i2 = this.a;
+            if (dialogId > 0) {
+                TLRPC.User X1 = ep7.s1(i2).X1(Long.valueOf(dialogId));
+                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
                 }
-                break;
-            default:
-                bm.f3(new luc(avcVar, (byte) 10));
-                int i2 = avcVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    break;
+            } else {
+                TLRPC.Chat M0 = ep7.s1(i2).M0(Long.valueOf(-dialogId));
+                if (dg2.T(M0) && !dg2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
+                    longSparseLongArray.put(dialogId, currentTimeMillis);
+                    arrayList.add(Long.valueOf(dialogId));
                 }
-                break;
+            }
         }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        this.d.addAll(arrayList);
+        iuc iucVar = this.e;
+        cm.r(iucVar);
+        cm.g3(iucVar, 300L);
     }
 }

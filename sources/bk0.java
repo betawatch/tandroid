@@ -1,39 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class bk0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ CharSequence c;
-    public final /* synthetic */ lk0 d;
+public final class bk0 {
+    public int a;
+    public int b;
+    public String c;
 
-    public /* synthetic */ bk0(lk0 lk0Var, int i, CharSequence charSequence, byte b) {
-        this.a = b;
-        this.d = lk0Var;
-        this.b = i;
-        this.c = charSequence;
+    public static g1 a() {
+        g1 g1Var = new g1();
+        g1Var.b = 0;
+        g1Var.c = "";
+        return g1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CharSequence charSequence = this.c;
-        int i = this.b;
-        lk0 lk0Var = this.d;
-        switch (b) {
-            case 0:
-                wk0 wk0Var = lk0Var.m0;
-                i4e i4eVar = wk0Var.c;
-                if (i4eVar == null) {
-                    i4eVar = new tk0();
-                    wk0Var.c = i4eVar;
-                }
-                i4eVar.a(i, charSequence);
-                break;
-            default:
-                lk0Var.U(i, charSequence);
-                break;
-        }
+    public final String toString() {
+        int i = this.a;
+        int i2 = z6e.a;
+        s8e s8eVar = l1e.c;
+        Integer valueOf = Integer.valueOf(i);
+        return ny6.n("Response Code: ", (!s8eVar.containsKey(valueOf) ? l1e.b : (l1e) s8eVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

@@ -1,21 +1,159 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class qcc extends ShapeDrawable.ShaderFactory {
-    public final /* synthetic */ bs5 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class qcc extends b66 {
+    public String e;
+    public String f;
+    public String g;
+    public final StringBuilder h;
+    public String i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public uz m;
 
-    public qcc(bs5 bs5Var) {
-        this.a = bs5Var;
+    public qcc(int i) {
+        super(i, (byte) 2);
+        this.h = new StringBuilder();
+        this.j = false;
+        this.k = false;
+        this.l = false;
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
-    public final Shader resize(int i, int i2) {
-        bs5 bs5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, bs5Var.a, bs5Var.b, Shader.TileMode.CLAMP);
+    public final void A() {
+        if (this.m == null) {
+            this.m = new uz();
+        }
+        String str = this.g;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            String trim = str.trim();
+            this.g = trim;
+            if (trim.length() > 0) {
+                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
+                uz uzVar = this.m;
+                String str2 = this.g;
+                int f = uzVar.f(str2);
+                if (f != -1) {
+                    uzVar.c[f] = sb2;
+                } else {
+                    int i = uzVar.a;
+                    int i2 = i + 1;
+                    if (i2 < i) {
+                        nn6.k("Must be true");
+                        return;
+                    }
+                    String[] strArr = uzVar.b;
+                    int length = strArr.length;
+                    if (length < i2) {
+                        int i3 = length >= 4 ? i << 1 : 4;
+                        if (i2 <= i3) {
+                            i2 = i3;
+                        }
+                        String[] strArr2 = new String[i2];
+                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
+                        uzVar.b = strArr2;
+                        String[] strArr3 = uzVar.c;
+                        String[] strArr4 = new String[i2];
+                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+                        uzVar.c = strArr4;
+                    }
+                    String[] strArr5 = uzVar.b;
+                    int i4 = uzVar.a;
+                    strArr5[i4] = str2;
+                    uzVar.c[i4] = sb2;
+                    uzVar.a = i4 + 1;
+                }
+            }
+        }
+        this.g = null;
+        this.j = false;
+        this.k = false;
+        b66.t(sb);
+        this.i = null;
+    }
+
+    @Override // b66
+    /* renamed from: B, reason: merged with bridge method [inline-methods] */
+    public qcc s() {
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        b66.t(this.h);
+        this.i = null;
+        this.j = false;
+        this.k = false;
+        this.l = false;
+        this.m = null;
+        return this;
+    }
+
+    public final void u(char c) {
+        String valueOf = String.valueOf(c);
+        String str = this.g;
+        if (str != null) {
+            valueOf = str.concat(valueOf);
+        }
+        this.g = valueOf;
+    }
+
+    public final void v(char c) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        sb.append(c);
+    }
+
+    public final void w(String str) {
+        this.k = true;
+        String str2 = this.i;
+        StringBuilder sb = this.h;
+        if (str2 != null) {
+            sb.append(str2);
+            this.i = null;
+        }
+        if (sb.length() == 0) {
+            this.i = str;
+        } else {
+            sb.append(str);
+        }
+    }
+
+    public final void x(int[] iArr) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        for (int i : iArr) {
+            sb.appendCodePoint(i);
+        }
+    }
+
+    public final void y(String str) {
+        String str2 = this.e;
+        if (str2 != null) {
+            str = str2.concat(str);
+        }
+        this.e = str;
+        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
+    }
+
+    public final String z() {
+        String str = this.e;
+        if (str != null && str.length() != 0) {
+            return this.e;
+        }
+        nn6.k("Must be false");
+        return null;
     }
 }

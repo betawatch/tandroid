@@ -1,106 +1,107 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class a4c extends View implements oo4 {
-    public final Drawable a;
-    public final int b;
-    public Bitmap c;
-    public final Paint d;
-    public final Paint e;
-    public float f;
-    public final gn h;
-    private final Path n;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class a4c extends ba4 {
+    public final Paint n;
+    private Path r;
 
-    public a4c(Activity activity) {
-        super(activity);
+    public a4c(b4c b4cVar, Context context) {
+        super(b4cVar, context);
         Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(3);
-        this.e = paint2;
-        this.h = new gn(this, 0L, 350L, f73.h);
-        this.n = new Path();
-        this.a = activity.getResources().getDrawable(R.drawable.media_dual_camera2_shadow).mutate();
-        this.b = R.drawable.media_dual_camera2;
-        paint.setColor(-1);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.c == null) {
-            this.c = BitmapFactory.decodeResource(getResources(), this.b);
+    @Override // ba4
+    public final int a(float f, float f2) {
+        float M = cm.M(1.0f);
+        float M2 = cm.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float x = fr1.x(getMeasuredHeight(), f4, 2.0f, f3);
+        if (f > f3 - M2 && f2 > x - M2 && f < f3 + M2 && f2 < x + M2) {
+            return 1;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.c;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.c = null;
-        }
+        float f5 = f3 + measuredWidth;
+        return (f <= f5 - M2 || f2 <= x - M2 || f >= f5 + M2 || f2 >= x + M2) ? 0 : 2;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
         super.onDraw(canvas);
-        float e = this.h.e(false, this.f);
-        Drawable drawable = this.a;
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        Rect rect = bm.Q;
-        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
-        if (e <= 0.0f) {
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-        } else if (e < 1.0f) {
-            canvas.save();
-            this.n.rewind();
-            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, bm.M(16.0f) * e, Path.Direction.CW);
-            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-            canvas.restore();
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
         }
-        if (e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
-            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, bm.M(16.0f) * e, this.d);
-            canvas.save();
-            Bitmap bitmap = this.c;
-            if (bitmap != null) {
-                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
-            }
-            canvas.restore();
-            canvas.restore();
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
-    }
-
-    @Override // oo4
-    public void setInvert(float f) {
-        this.a.setColorFilter(new PorterDuffColorFilter(hp2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        this.d.setColor(hp2.f(f, -1, -16777216));
-    }
-
-    public void setValue(boolean z) {
-        this.f = z ? 1.0f : 0.0f;
-        invalidate();
+        float M = cm.M(2.0f);
+        float O = cm.O(5.66f);
+        float M2 = M + O + cm.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = cm.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = cm.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - cm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - cm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v18.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (cm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + cm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

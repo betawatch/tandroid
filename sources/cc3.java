@@ -1,35 +1,26 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cc3 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fc3 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class cc3 extends w03 {
+    public pc3 a;
+    public lw7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ pc3 d;
+    public int e;
 
-    public /* synthetic */ cc3(fc3 fc3Var, byte b) {
-        this.a = b;
-        this.b = fc3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cc3(pc3 pc3Var, w03 w03Var) {
+        super(w03Var);
+        this.d = pc3Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        fc3 fc3Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                fc3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new cc3(fc3Var, b2));
-                break;
-            default:
-                fc3Var.getMessagesController().a3(true);
-                break;
-        }
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.b(this);
     }
 }

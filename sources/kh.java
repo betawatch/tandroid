@@ -1,50 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kh implements vd {
+public final /* synthetic */ class kh implements o48 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+    public final /* synthetic */ int[] b;
 
-    public /* synthetic */ kh(Context context, byte b) {
+    public /* synthetic */ kh(int[] iArr, byte b) {
         this.a = b;
-        this.b = context;
+        this.b = iArr;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // o48
+    public final String c(int i) {
         byte b = this.a;
-        Context context = this.b;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                try {
-                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 1:
-                v11.u(context, o21.g);
-                break;
-            case 2:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
+                int i2 = iArr[i];
+                return i2 == 0 ? on6.M0(2131753835, null) : i2 < 10080 ? on6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? on6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? on6.G(i2 / 44640, "Months", new Object[0]) : on6.G(i2 / 525600, "Years", new Object[0]);
             default:
-                try {
-                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+                int i3 = iArr[i];
+                return i3 == 0 ? on6.M0(2131747982, null) : i3 < 60 ? on6.G(i3, "Minutes", new Object[0]) : i3 < 1440 ? on6.G(i3 / 60, "Hours", new Object[0]) : i3 < 10080 ? on6.G(i3 / 1440, "Days", new Object[0]) : i3 < 44640 ? on6.G(i3 / 10080, "Weeks", new Object[0]) : i3 < 525600 ? on6.G(i3 / 44640, "Months", new Object[0]) : on6.G(i3 / 525600, "Years", new Object[0]);
         }
     }
 }

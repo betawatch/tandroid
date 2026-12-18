@@ -1,58 +1,22 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class axb extends MetricAffectingSpan {
-    public final int a;
-    public final zwb b;
+public final class axb extends qq5 {
+    public final ko r;
 
-    public axb(zwb zwbVar, int i) {
-        this.b = zwbVar;
-        if (i > 0) {
-            this.a = i;
-        }
-    }
-
-    public final void a(TextPaint textPaint) {
-        zwb zwbVar = this.b;
-        if (n4e.a(zwbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (n4e.a(zwbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (n4e.a(zwbVar.a, TLObject.FLAG_14)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
-
-    public final boolean b() {
-        return (this.b.a & 256) > 0;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public axb(Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        ko koVar = new ko(context, true, true, true);
+        this.r = koVar;
+        koVar.b(0.45f, 240L, i83.h);
+        koVar.setGravity(on6.a0 ? 3 : 5);
+        koVar.setTextSize(cm.M(15.0f));
+        koVar.setTypeface(cm.o());
+        m7c.U(koVar, j6c.F6, f6cVar);
+        addView(koVar, zdf.d(-2, 24.0f, (on6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        m7c.h(j6c.b5, f6cVar, this);
     }
 }

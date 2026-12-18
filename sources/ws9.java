@@ -1,39 +1,37 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ws9 extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ws9 extends c8 {
+    public final int e0;
+    public long f0;
+    public us9 g0;
 
-    static {
-        jic.h(new ws9());
+    public ws9(int i, f6c f6cVar, Context context) {
+        super(0, f6cVar, context, false, false);
+        this.e0 = i;
+        setPadding(cm.M(18.0f), 0, cm.M(18.0f), 0);
+        int i2 = j6c.y8;
+        int i3 = j6c.z8;
+        c(i2, i3);
+        h(j6c.u0(i3, f6cVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(cm.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new jd(this, (byte) 16));
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        xs9 xs9Var = (xs9) view;
-        xs9Var.set((TL_iv.RichMessage) kicVar.H);
-        xs9Var.setTranslationLoading(kicVar.e);
-    }
-
-    @Override // jic
-    public final boolean c(kic kicVar, kic kicVar2) {
-        return kicVar.d == kicVar2.d && kicVar.H == kicVar2.H && kicVar.e == kicVar2.e;
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        xs9 xs9Var = new xs9(i, cybVar, context);
-        xs9Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(16.0f));
-        return xs9Var;
-    }
-
-    @Override // jic
-    public final boolean e(kic kicVar, kic kicVar2) {
-        return kicVar.d == kicVar2.d;
+    @Override // c8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = cm.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

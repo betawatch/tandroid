@@ -1,36 +1,27 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ime extends lke {
-    public final transient ume s;
-    public final transient ome w;
+public final class ime extends c4 {
+    public static final Parcelable.Creator<ime> CREATOR = new rfe((byte) 26);
+    public final int a;
+    public final ParcelFileDescriptor b;
 
-    public ime(ume umeVar, ome omeVar) {
-        super((byte) 5);
-        this.s = umeVar;
-        this.w = omeVar;
+    public ime(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override // efd
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.s.h;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        hkf.k(parcel, 3, this.b, i | 1);
+        hkf.s(parcel, r);
     }
 }

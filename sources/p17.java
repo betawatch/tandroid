@@ -1,20 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class p17 {
-    public final Object a;
-    public final byte b;
+public final /* synthetic */ class p17 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l47 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int[] e;
 
-    public p17(Object obj) {
-        this.a = obj;
-        if (obj instanceof String) {
-            this.b = (byte) 1;
-        } else if (obj instanceof p27) {
-            this.b = (byte) 2;
-        } else {
-            ld8.h();
-            throw null;
+    public /* synthetic */ p17(l47 l47Var, long j, long j2, int[] iArr, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = j;
+        this.d = j2;
+        this.e = iArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int[] iArr = this.e;
+        long j = this.d;
+        long j2 = this.c;
+        l47 l47Var = this.b;
+        switch (b) {
+            case 0:
+                l47Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+            case 1:
+                l47Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
+            default:
+                l47Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                break;
         }
     }
 }

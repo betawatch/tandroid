@@ -1,14 +1,15 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public interface xj1 {
-    View E();
+public final class xj1 extends q9c {
+    @Override // q9c
+    public final String c() {
+        return on6.M0(2131752306, null);
+    }
 
-    void s(boolean z);
-
-    void v(RectF rectF);
+    @Override // q9c
+    public final int d() {
+        return 13;
+    }
 }

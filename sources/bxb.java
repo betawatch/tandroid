@@ -1,216 +1,154 @@
 // default package
 
-import android.graphics.Color;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bxb extends c4 {
-    public static final Parcelable.Creator<bxb> CREATOR = new m5e((byte) 6);
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public String r;
-    public int s;
-    public int w;
-    public String x;
-    public JSONObject y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class bxb implements q8 {
+    public final int a;
+    public final gb2 b;
+    public final f6c c;
+    public final bi9 d;
+    public TL_account.TL_birthday e;
+    public y2c f;
+    public y2c[] g;
+    public y2c[] h;
+    public boolean i;
+    public y2c j;
+    public final RectF k = new RectF();
+    public final Paint l = new Paint(1);
+    public final v61 m;
 
-    public bxb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.h = i6;
-        this.n = i7;
-        this.r = str;
-        this.s = i8;
-        this.w = i9;
-        this.x = str2;
-        if (str2 == null) {
-            this.y = null;
-            return;
+    public bxb(int i, gb2 gb2Var, f6c f6cVar) {
+        this.a = i;
+        this.b = gb2Var;
+        this.c = f6cVar;
+        bi9 bi9Var = new bi9(R.raw.cake, cm.M(66.0f), cm.M(66.0f), true, null);
+        this.d = bi9Var;
+        bi9Var.D(false);
+        this.m = new v61(gb2Var);
+    }
+
+    @Override // q8
+    public final void b(Canvas canvas) {
+        int M = cm.M(66.0f);
+        int width = (int) getWidth();
+        int i = (width - M) / 2;
+        int M2 = cm.M(9.0f) + M;
+        bi9 bi9Var = this.d;
+        bi9Var.setBounds(i, cm.M(9.0f), i + M, M2);
+        bi9Var.draw(canvas);
+        y2c y2cVar = this.f;
+        float f = width;
+        y2cVar.c((f - y2cVar.j()) / 2.0f, cm.M(15.0f) + M, 1.0f, -1, canvas);
+        int h = (int) (this.f.h() + cm.M(15.0f) + M + cm.M(17.0f));
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.g.length; i3++) {
+            i2 = (int) (Math.max(this.g[i3].j(), this.h[i3].j()) + cm.M(9.0f) + cm.M(9.0f) + i2);
         }
-        try {
-            this.y = new JSONObject(this.x);
-        } catch (JSONException unused) {
-            this.y = null;
-            this.x = null;
+        int i4 = (width - i2) / 2;
+        int i5 = 0;
+        int i6 = i4;
+        while (i5 < this.g.length) {
+            float max = Math.max(this.g[i5].j(), this.h[i5].j()) + cm.M(9.0f) + cm.M(9.0f);
+            float f2 = i6;
+            float f3 = (max / 2.0f) + f2;
+            int i7 = (int) (f2 + max);
+            y2c y2cVar2 = this.g[i5];
+            y2cVar2.c(f3 - (y2cVar2.j() / 2.0f), h, 0.75f, -1, canvas);
+            y2c y2cVar3 = this.h[i5];
+            y2cVar3.c(f3 - (y2cVar3.j() / 2.0f), cm.M(16.0f) + h, 1.0f, -1, canvas);
+            i5++;
+            i6 = i7;
+        }
+        if (this.i) {
+            int M3 = cm.M(38.0f) + h;
+            canvas.save();
+            float j = this.j.j() + cm.M(26.0f);
+            float M4 = cm.M(30.0f);
+            float f4 = M3;
+            RectF rectF = this.k;
+            rectF.set((f - j) / 2.0f, f4, (f + j) / 2.0f, f4 + M4);
+            float a = this.m.a(0.1f);
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            float f5 = M4 / 2.0f;
+            canvas.drawRoundRect(rectF, f5, f5, this.l);
+            this.j.c(cm.M(13.0f) + rectF.left, rectF.centerY(), 1.0f, -1, canvas);
+            canvas.restore();
         }
     }
 
-    public static final int c(String str) {
-        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
-            try {
-                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
-            } catch (NumberFormatException unused) {
-            }
-        }
-        return 0;
+    @Override // q8
+    public final void c() {
+        this.d.N(null);
     }
 
-    public static final String d(int i) {
-        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
+    @Override // q8
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("fontScale", this.a);
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("foregroundColor", d(i));
-            }
-            int i2 = this.c;
-            if (i2 != 0) {
-                jSONObject.put("backgroundColor", d(i2));
-            }
-            int i3 = this.d;
-            if (i3 == 0) {
-                jSONObject.put("edgeType", "NONE");
-            } else if (i3 == 1) {
-                jSONObject.put("edgeType", "OUTLINE");
-            } else if (i3 == 2) {
-                jSONObject.put("edgeType", "DROP_SHADOW");
-            } else if (i3 == 3) {
-                jSONObject.put("edgeType", "RAISED");
-            } else if (i3 == 4) {
-                jSONObject.put("edgeType", "DEPRESSED");
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                jSONObject.put("edgeColor", d(i4));
-            }
-            int i5 = this.f;
-            if (i5 == 0) {
-                jSONObject.put("windowType", "NONE");
-            } else if (i5 == 1) {
-                jSONObject.put("windowType", "NORMAL");
-            } else if (i5 == 2) {
-                jSONObject.put("windowType", "ROUNDED_CORNERS");
-            }
-            int i6 = this.h;
-            if (i6 != 0) {
-                jSONObject.put("windowColor", d(i6));
-            }
-            if (this.f == 2) {
-                jSONObject.put("windowRoundedCornerRadius", this.n);
-            }
-            String str = this.r;
-            if (str != null) {
-                jSONObject.put("fontFamily", str);
-            }
-            switch (this.s) {
-                case 0:
-                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
-                    break;
-                case 1:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
-                    break;
-                case 2:
-                    jSONObject.put("fontGenericFamily", "SERIF");
-                    break;
-                case 3:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
-                    break;
-                case 4:
-                    jSONObject.put("fontGenericFamily", "CASUAL");
-                    break;
-                case 5:
-                    jSONObject.put("fontGenericFamily", "CURSIVE");
-                    break;
-                case 6:
-                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
-                    break;
-            }
-            int i7 = this.w;
-            if (i7 == 0) {
-                jSONObject.put("fontStyle", "NORMAL");
-            } else if (i7 == 1) {
-                jSONObject.put("fontStyle", "BOLD");
-            } else if (i7 == 2) {
-                jSONObject.put("fontStyle", "ITALIC");
-            } else if (i7 == 3) {
-                jSONObject.put("fontStyle", "BOLD_ITALIC");
-            }
-            JSONObject jSONObject2 = this.y;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
+    @Override // q8
+    public final float f(int i) {
+        return cm.M(4.0f);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // q8
+    public final boolean g(float f, float f2, MotionEvent motionEvent) {
+        boolean contains = this.k.contains(motionEvent.getX() - f, motionEvent.getY() - f2);
+        int action = motionEvent.getAction();
+        v61 v61Var = this.m;
+        if (action == 0) {
+            v61Var.c(contains);
+        } else if (motionEvent.getAction() != 2) {
+            if (motionEvent.getAction() == 1) {
+                if (v61Var.i) {
+                    ek.l(this.b.getContext(), on6.M0(2131751631, null), on6.M0(2131751630, null), this.e, new nx9(this, (byte) 20), null, true, false, this.c).m1();
+                }
+                v61Var.c(false);
+            } else if (motionEvent.getAction() == 3) {
+                v61Var.c(false);
+            }
         }
-        if (!(obj instanceof bxb)) {
-            return false;
-        }
-        bxb bxbVar = (bxb) obj;
-        JSONObject jSONObject = this.y;
-        boolean z = jSONObject == null;
-        JSONObject jSONObject2 = bxbVar.y;
-        if (z != (jSONObject2 == null)) {
-            return false;
-        }
-        return (jSONObject == null || jSONObject2 == null || p36.a(jSONObject, jSONObject2)) && this.a == bxbVar.a && this.b == bxbVar.b && this.c == bxbVar.c && this.d == bxbVar.d && this.e == bxbVar.e && this.f == bxbVar.f && this.h == bxbVar.h && this.n == bxbVar.n && ef1.d(this.r, bxbVar.r) && this.s == bxbVar.s && this.w == bxbVar.w;
+        return v61Var.i;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
+    @Override // q8
+    public final float getHeight() {
+        return cm.M(140.0f) + ((int) this.f.h()) + (this.i ? cm.M(40.0f) : 0);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.y;
-        this.x = jSONObject == null ? null : jSONObject.toString();
-        int r = q9f.r(parcel, 20293);
-        float f = this.a;
-        q9f.q(parcel, 2, 4);
-        parcel.writeFloat(f);
-        int i2 = this.b;
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        int i3 = this.c;
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(i3);
-        int i4 = this.d;
-        q9f.q(parcel, 5, 4);
-        parcel.writeInt(i4);
-        int i5 = this.e;
-        q9f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        int i6 = this.f;
-        q9f.q(parcel, 7, 4);
-        parcel.writeInt(i6);
-        int i7 = this.h;
-        q9f.q(parcel, 8, 4);
-        parcel.writeInt(i7);
-        int i8 = this.n;
-        q9f.q(parcel, 9, 4);
-        parcel.writeInt(i8);
-        q9f.l(parcel, 10, this.r);
-        int i9 = this.s;
-        q9f.q(parcel, 11, 4);
-        parcel.writeInt(i9);
-        int i10 = this.w;
-        q9f.q(parcel, 12, 4);
-        parcel.writeInt(i10);
-        q9f.l(parcel, 13, this.x);
-        q9f.s(parcel, r);
+    @Override // q8
+    public final float getWidth() {
+        return cm.M(174.0f);
+    }
+
+    @Override // q8
+    public final void h() {
+        this.d.N(this.b);
+    }
+
+    @Override // q8
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // q8
+    public final int j() {
+        return cm.M(8.0f);
+    }
+
+    @Override // q8
+    public final void k(Canvas canvas, RectF rectF, Paint paint, Paint paint2) {
+        canvas.drawRoundRect(rectF, cm.M(16.0f), cm.M(16.0f), paint);
+    }
+
+    @Override // q8
+    public final void e(Canvas canvas) {
     }
 }

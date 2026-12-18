@@ -1,54 +1,46 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class hef {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw gff.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw gff.a();
+            }
+        } catch (gff e) {
+            throw new IllegalArgumentException(e);
         }
-        return i2;
     }
 
-    public static u89 b(v68 v68Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, v68Var, false);
-        }
-        v68Var.y((int) v68Var.r(), StandardCharsets.UTF_8);
-        long r = v68Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = v68Var.y((int) v68Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (v68Var.A() & 1) == 0) {
-            throw y68.a("framing bit expected to be set", null);
-        }
-        return new u89(strArr, (byte) 20);
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 
-    public static boolean c(int i, v68 v68Var, boolean z) {
-        if (v68Var.a() < 7) {
-            if (z) {
-                return false;
-            }
-            throw y68.a("too short header: " + v68Var.a(), null);
+    public static odf b(Object obj, Object obj2) {
+        odf odfVar = (odf) ((r3f) obj);
+        kdf kdfVar = (kdf) odfVar.d(5);
+        kdfVar.a(odfVar);
+        r3f r3fVar = (r3f) obj2;
+        if (kdfVar.a.getClass().isInstance(r3fVar)) {
+            kdfVar.a((odf) r3fVar);
+            return kdfVar.e();
         }
-        if (v68Var.A() != i) {
-            if (z) {
-                return false;
-            }
-            throw y68.a("expected header type " + Integer.toHexString(i), null);
-        }
-        if (v68Var.A() == 118 && v68Var.A() == 111 && v68Var.A() == 114 && v68Var.A() == 98 && v68Var.A() == 105 && v68Var.A() == 115) {
-            return true;
-        }
-        if (z) {
-            return false;
-        }
-        throw y68.a("expected characters 'vorbis'", null);
+        nn6.k("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

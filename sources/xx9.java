@@ -1,115 +1,93 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.r;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xx9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ iy9 b;
-    public final /* synthetic */ ey9 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ boolean f;
+public final class xx9 extends k4c {
+    public final /* synthetic */ iy9 F0;
+    public final /* synthetic */ ky9 G0;
 
-    public /* synthetic */ xx9(iy9 iy9Var, ey9 ey9Var, long j, File file, boolean z) {
-        this.b = iy9Var;
-        this.c = ey9Var;
-        this.d = j;
-        this.e = file;
-        this.f = z;
+    public xx9(ky9 ky9Var, iy9 iy9Var) {
+        this.G0 = ky9Var;
+        this.F0 = iy9Var;
     }
 
-    private final void a() {
-        iy9 iy9Var = this.b;
-        ey9 ey9Var = this.c;
-        File file = this.e;
-        long j = this.d;
-        boolean z = this.f;
-        synchronized (iy9Var.g) {
-            if (iy9Var.I || ey9Var.d || ey9Var.e) {
-                return;
+    @Override // w4c
+    public final boolean B() {
+        ky9 ky9Var = this.G0;
+        CharSequence q = ky9Var.z3.q();
+        if (q == null || q.length() == 0) {
+            return true;
+        }
+        ky9Var.m5(q);
+        return true;
+    }
+
+    @Override // w4c
+    public final void C() {
+        ky9 ky9Var = this.G0;
+        CharSequence q = ky9Var.z3.q();
+        if (q != null && q.length() > 0) {
+            ky9Var.m5(q);
+        }
+        ky9Var.H2();
+    }
+
+    @Override // k4c, w4c
+    public final void E() {
+        super.E();
+        this.F0.n();
+    }
+
+    @Override // w4c
+    public final void G() {
+        this.G0.j4();
+    }
+
+    @Override // w4c
+    public final boolean I() {
+        if (Z()) {
+            return true;
+        }
+        return this.G0.c5();
+    }
+
+    @Override // w4c
+    public final void J(float f, float f2) {
+        ky9 ky9Var = this.G0;
+        ky9Var.E3 = true;
+        ky9Var.F3 = f;
+        ky9Var.G3 = f2;
+    }
+
+    @Override // w4c
+    public final boolean i() {
+        int size;
+        ky9 ky9Var = this.G0;
+        xx9 xx9Var = ky9Var.z3;
+        ArrayList arrayList = ky9Var.x3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && xx9Var.w() && xx9Var.p0 == 0 && xx9Var.q0 == 0 && xx9Var.r0 <= 0 && xx9Var.s0 == (size = arrayList.size() - 1)) {
+            mm0 mm0Var = (mm0) arrayList.get(size);
+            String l = g2a.n(mm0Var.b) ? i2a.l(g2a.h(mm0Var.b)) : "";
+            boolean z2 = !l.isEmpty();
+            if (xx9Var.t0 == z2) {
+                if (xx9Var.u0 >= (z2 ? l.length() : g2a.y(mm0Var.b).length())) {
+                    z = true;
+                }
             }
-            ey9Var.e = true;
-            ((pub) iy9Var.e).b(ey9Var.a, file.length(), file);
-            iy9Var.i.post(new xx9(iy9Var, ey9Var, j, file, z));
         }
+        return !z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        oub oubVar;
-        oub oubVar2;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                iy9 iy9Var = this.b;
-                ey9 ey9Var = this.c;
-                long j = this.d;
-                File file = this.e;
-                boolean z = this.f;
-                int i = iy9Var.b0;
-                if (i == 10 || i == 9) {
-                    return;
-                }
-                iy9Var.x(8);
-                iy9Var.m.b("output completed: generation=" + ey9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
-                iy9Var.m("completed");
-                xl4 xl4Var = iy9Var.d;
-                long j2 = ey9Var.a;
-                r rVar = (r) xl4Var.b;
-                ix5 ix5Var = rVar.W;
-                if (ix5Var != null) {
-                    rVar.W = null;
-                    rVar.m0 = true;
-                    pub pubVar = rVar.U;
-                    if (pubVar == null) {
-                        oubVar2 = null;
-                    } else {
-                        synchronized (pubVar) {
-                            nub nubVar = (nub) pubVar.c.get(Long.valueOf(j2));
-                            if (nubVar == null || nubVar.e) {
-                                oubVar = new oub(file.length(), null, null, null, null);
-                            } else {
-                                oubVar = new oub(Math.max(nubVar.c, file.length()), nubVar.f, nubVar.g, nubVar.h, nubVar.i);
-                            }
-                        }
-                        oubVar2 = oubVar;
-                    }
-                    bpc i2 = rVar.i(file, j, oubVar2);
-                    i2.t = !z;
-                    wu6 wu6Var = new wu6(0, file.getAbsolutePath(), 0, true, 0, 0);
-                    wu6Var.x = ix5Var.c;
-                    wu6Var.y = ix5Var.d;
-                    rVar.f.I(wu6Var, i2, ix5Var.a, ix5Var.b, false, ix5Var.e);
-                    pub pubVar2 = rVar.U;
-                    if (pubVar2 != null) {
-                        pubVar2.d(false);
-                    }
-                    rVar.U = null;
-                    MediaController.y().W(false);
-                    if (rVar.b0) {
-                        rVar.b0 = false;
-                        rVar.Q = null;
-                    }
-                }
-                if (iy9Var.H) {
-                    iy9Var.s();
-                    return;
-                }
-                return;
-        }
+    @Override // w4c
+    public final int n() {
+        return this.G0.getPaddingBottom();
     }
 
-    public /* synthetic */ xx9(iy9 iy9Var, ey9 ey9Var, File file, long j, boolean z) {
-        this.b = iy9Var;
-        this.c = ey9Var;
-        this.e = file;
-        this.d = j;
-        this.f = z;
+    @Override // w4c
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

@@ -1,192 +1,217 @@
 // default package
 
-import android.R;
-import android.content.res.ColorStateList;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.util.StateSet;
-import android.view.MotionEvent;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class nc1 {
-    public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
-    public a03 a;
-    public final ArrayList b = new ArrayList();
-    public int c;
-    public boolean d;
-    public final zv9 e;
-    public final View f;
-    public final Paint g;
-    public Runnable h;
-    public boolean i;
-    public Runnable j;
-    public final p1 k;
-    public boolean l;
-    public final CornerPathEffect m;
-    public boolean n;
-    public final Paint o;
+public final class nc1 extends ViewGroup {
+    Path a;
+    public final /* synthetic */ qc1 b;
 
-    public nc1(View view) {
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.k = new p1(this, (byte) 13);
-        float M = bm.M(12.0f);
-        this.f = view;
-        CornerPathEffect cornerPathEffect = new CornerPathEffect(M);
-        this.m = cornerPathEffect;
-        paint.setPathEffect(cornerPathEffect);
-        Paint paint2 = new Paint(1);
-        this.o = paint2;
-        paint2.setFilterBitmap(true);
-        paint2.setPathEffect(new CornerPathEffect(bm.M(12.0f)));
-        paint2.setColor(-1);
-        Paint paint3 = new Paint(1);
-        paint3.setFilterBitmap(true);
-        paint3.setColor(-1);
-        zv9 zv9Var = new zv9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{gyb.v0(null, gyb.c6, false) & 436207615}), null, new mc1(this, paint3));
-        this.e = zv9Var;
-        zv9Var.setCallback(view);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nc1(qc1 qc1Var, Context context) {
+        super(context);
+        this.b = qc1Var;
+        this.a = new Path();
     }
 
-    public final void a(RectF rectF) {
-        int i = this.c + 1;
-        this.c = i;
-        ArrayList arrayList = this.b;
-        if (i > arrayList.size()) {
-            arrayList.add(new RectF());
-        }
-        ((RectF) arrayList.get(this.c - 1)).set(rectF);
+    public static RectF a(int i, int i2, int i3) {
+        RectF rectF = cm.P;
+        rectF.set(i - i3, i2 - i3, i + i3, i2 + i3);
+        return rectF;
     }
 
-    public final boolean b(MotionEvent motionEvent) {
-        Runnable runnable;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        View view = this.f;
-        p1 p1Var = this.k;
-        zv9 zv9Var = this.e;
-        if (action == 0) {
-            for (int i = 0; i < this.c; i++) {
-                float f = x;
-                float f2 = y;
-                if (((RectF) this.b.get(i)).contains(f, f2)) {
-                    this.d = true;
-                    if (zv9Var != null) {
-                        zv9Var.setHotspot(f, f2);
-                        zv9Var.setState(p);
-                    }
-                    bm.r(p1Var);
-                    if (this.l) {
-                        bm.g3(p1Var, ViewConfiguration.getLongPressTimeout());
-                    }
-                    view.invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.d) {
-                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
-                    runnable.run();
-                }
-                view.playSoundEffect(0);
-                if (zv9Var != null) {
-                    zv9Var.setState(StateSet.NOTHING);
-                }
-                this.d = false;
-                view.invalidate();
-            }
-            bm.r(p1Var);
-        } else if (motionEvent.getAction() == 2 && this.d && zv9Var != null) {
-            zv9Var.setHotspot(x, y);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        qc1 qc1Var = this.b;
+        Paint paint = qc1Var.r;
+        Paint paint2 = qc1Var.n;
+        if (!qc1Var.m0() || view != qc1Var.d) {
+            return drawChild;
         }
-        return this.d;
+        float min = Math.min(1.0f, Math.max(0.0f, (SystemClock.elapsedRealtime() - qc1Var.Q) / 75.0f));
+        if (min < 1.0f) {
+            qc1Var.fragmentView.invalidate();
+        }
+        RectF rectF = qc1Var.O;
+        RectF rectF2 = qc1Var.P;
+        RectF rectF3 = cm.P;
+        cm.Y1(min, rectF, rectF2, rectF3);
+        if (qc1Var.g0 < 1.0f) {
+            if (qc1Var.h0 == null) {
+                qc1Var.t0();
+            }
+            cm.Y1(qc1Var.g0, qc1Var.h0, rectF3, rectF3);
+        }
+        int width = (int) (rectF3.width() * view.getWidth());
+        int height = (int) (rectF3.height() * view.getHeight());
+        int centerX = (int) (rectF3.centerX() * view.getWidth());
+        int centerY = (int) (rectF3.centerY() * view.getHeight());
+        float f = qc1Var.J;
+        float f2 = (f * 0.5f) + 0.5f;
+        int i = (int) (width * f2);
+        int i2 = (int) (f2 * height);
+        int i3 = centerX - (i / 2);
+        int i4 = centerY - (i2 / 2);
+        paint2.setAlpha((int) ((1.0f - (Math.min(1.0f, f) * (1.0f - qc1Var.y))) * 255.0f));
+        float f3 = i4;
+        canvas.drawRect(0.0f, 0.0f, view.getMeasuredWidth(), f3, paint2);
+        int i5 = i4 + i2;
+        float f4 = i5;
+        canvas.drawRect(0.0f, f4, view.getMeasuredWidth(), view.getMeasuredHeight(), paint2);
+        float f5 = i3;
+        canvas.drawRect(0.0f, f3, f5, f4, paint2);
+        int i6 = i3 + i;
+        float f6 = i6;
+        canvas.drawRect(f6, f3, view.getMeasuredWidth(), f4, paint2);
+        paint2.setAlpha((int) (Math.max(0.0f, 1.0f - qc1Var.J) * 255.0f));
+        canvas.drawRect(f5, f3, f6, f4, paint2);
+        int X1 = cm.X1(Math.min(1.0f, qc1Var.J * 20.0f), 0, cm.M(4.0f));
+        int i7 = X1 / 2;
+        int X12 = cm.X1(Math.min(1.2f, (float) Math.pow(qc1Var.J, 1.7999999523162842d)), Math.min(i, i2), cm.M(20.0f));
+        paint.setAlpha((int) (Math.min(1.0f, qc1Var.J) * 255.0f));
+        this.a.reset();
+        int i8 = i4 + X12;
+        this.a.arcTo(a(i3, i8, i7), 0.0f, 180.0f);
+        float f7 = X1 * 1.5f;
+        int i9 = (int) (f5 + f7);
+        int i10 = (int) (f3 + f7);
+        int i11 = X1 << 1;
+        this.a.arcTo(a(i9, i10, i11), 180.0f, 90.0f);
+        int i12 = i3 + X12;
+        this.a.arcTo(a(i12, i4, i7), 270.0f, 180.0f);
+        this.a.lineTo(i3 + i7, i4 + i7);
+        this.a.arcTo(a(i9, i10, X1), 270.0f, -90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        this.a.reset();
+        this.a.arcTo(a(i6, i8, i7), 180.0f, -180.0f);
+        int i13 = (int) (f6 - f7);
+        this.a.arcTo(a(i13, i10, i11), 0.0f, -90.0f);
+        int i14 = i6 - X12;
+        this.a.arcTo(a(i14, i4, i7), 270.0f, -180.0f);
+        this.a.arcTo(a(i13, i10, X1), 270.0f, 90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        this.a.reset();
+        int i15 = i5 - X12;
+        this.a.arcTo(a(i3, i15, i7), 0.0f, -180.0f);
+        int i16 = (int) (f4 - f7);
+        this.a.arcTo(a(i9, i16, i11), 180.0f, -90.0f);
+        this.a.arcTo(a(i12, i5, i7), 90.0f, -180.0f);
+        this.a.arcTo(a(i9, i16, X1), 90.0f, 90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        this.a.reset();
+        this.a.arcTo(a(i6, i15, i7), 180.0f, 180.0f);
+        this.a.arcTo(a(i13, i16, i11), 0.0f, 90.0f);
+        this.a.arcTo(a(i14, i5, i7), 90.0f, 180.0f);
+        this.a.arcTo(a(i13, i16, X1), 90.0f, -90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        return drawChild;
     }
 
-    public final void c(Canvas canvas, Paint paint) {
-        int i = this.c;
-        CornerPathEffect cornerPathEffect = this.m;
-        zv9 zv9Var = this.e;
-        int i2 = 0;
-        ArrayList arrayList = this.b;
-        if (i <= 1) {
-            if (i == 1) {
-                if (zv9Var != null) {
-                    zv9Var.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
-                }
-                if (!this.n) {
-                    paint.setPathEffect(cornerPathEffect);
-                    canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
-                    return;
-                } else {
-                    paint.setPathEffect(null);
-                    float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
-                    canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
-                    return;
-                }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        int measuredHeight;
+        int M;
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        qc1 qc1Var = this.b;
+        byte b = qc1Var.b0;
+        if (b == 0) {
+            CameraView cameraView = qc1Var.d;
+            if (cameraView != null) {
+                cameraView.layout(0, 0, cameraView.getMeasuredWidth(), qc1Var.d.getMeasuredHeight());
             }
-            return;
-        }
-        if (!this.i) {
-            a03 a03Var = this.a;
-            if (a03Var == null) {
-                this.a = new a03(2);
+            qc1Var.h.setTextSize(0, i6 / 22);
+            qc1Var.h.setPadding(0, 0, 0, i6 / 15);
+            int i7 = (int) (i6 * 0.65f);
+            qc1Var.b.layout(cm.M(36.0f), i7, qc1Var.b.getMeasuredWidth() + cm.M(36.0f), qc1Var.b.getMeasuredHeight() + i7);
+        } else {
+            aVar = ((e) qc1Var).actionBar;
+            aVar2 = ((e) qc1Var).actionBar;
+            int measuredWidth = aVar2.getMeasuredWidth();
+            aVar3 = ((e) qc1Var).actionBar;
+            aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
+            CameraView cameraView2 = qc1Var.d;
+            if (cameraView2 != null) {
+                cameraView2.layout(0, 0, cameraView2.getMeasuredWidth(), qc1Var.d.getMeasuredHeight());
+            }
+            int min = (int) (Math.min(i5, i6) / 1.5f);
+            oc1 oc1Var = qc1Var.b;
+            if (b == 1) {
+                measuredHeight = ((i6 - min) / 2) - oc1Var.getMeasuredHeight();
+                M = cm.M(30.0f);
             } else {
-                a03Var.rewind();
+                measuredHeight = ((i6 - min) / 2) - oc1Var.getMeasuredHeight();
+                M = cm.M(64.0f);
             }
-            int i3 = 0;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                int i7 = this.c;
-                if (i2 >= i7) {
-                    break;
-                }
-                int i8 = i2 + 1;
-                if (i8 < i7) {
-                    float f = ((RectF) arrayList.get(i2)).right;
-                    float f2 = ((RectF) arrayList.get(i8)).right;
-                    if (Math.abs(f - f2) < bm.M(4.0f)) {
-                        RectF rectF = (RectF) arrayList.get(i8);
-                        RectF rectF2 = (RectF) arrayList.get(i2);
-                        float max = Math.max(f, f2);
-                        rectF2.right = max;
-                        rectF.right = max;
-                    }
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
-                    i3 = (int) ((RectF) arrayList.get(i2)).bottom;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
-                    i4 = (int) ((RectF) arrayList.get(i2)).right;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
-                    i5 = (int) ((RectF) arrayList.get(i2)).left;
-                }
-                if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
-                    i6 = (int) ((RectF) arrayList.get(i2)).top;
-                }
-                this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
-                if (zv9Var != null) {
-                    zv9Var.setBounds(i5, i6, i4, i3);
-                }
-                i2 = i8;
+            int i8 = measuredHeight - M;
+            qc1Var.b.layout(cm.M(36.0f), i8, qc1Var.b.getMeasuredWidth() + cm.M(36.0f), qc1Var.b.getMeasuredHeight() + i8);
+            if (b == 3) {
+                int w = le9.w(8.0f, qc1Var.b.getMeasuredHeight(), i8);
+                qc1Var.c.layout(cm.M(36.0f), w, qc1Var.c.getMeasuredWidth() + cm.M(36.0f), qc1Var.c.getMeasuredHeight() + w);
             }
-            this.a.a();
-            this.i = true;
+            qc1Var.h.layout(0, getMeasuredHeight() - qc1Var.h.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+            int measuredWidth2 = (i5 / 2) - (qc1Var.w.getMeasuredWidth() / 2);
+            int M2 = cm.M(80.0f) + wz8.g(i6, min, 2, min);
+            ImageView imageView = qc1Var.w;
+            imageView.layout(measuredWidth2, M2, imageView.getMeasuredWidth() + measuredWidth2, qc1Var.w.getMeasuredHeight() + M2);
         }
-        paint.setPathEffect(cornerPathEffect);
-        a03 a03Var2 = this.a;
-        if (a03Var2 != null) {
-            canvas.drawPath(a03Var2, paint);
+        if (b != 3) {
+            int i9 = (int) (i6 * 0.74f);
+            int i10 = (int) (i5 * 0.05f);
+            TextView textView = qc1Var.c;
+            textView.layout(i10, i9, textView.getMeasuredWidth() + i10, qc1Var.c.getMeasuredHeight() + i9);
         }
+        qc1Var.t0();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        qc1 qc1Var = this.b;
+        aVar = ((e) qc1Var).actionBar;
+        aVar.measure(i, i2);
+        byte b = qc1Var.b0;
+        CameraView cameraView = qc1Var.d;
+        if (b != 0) {
+            if (cameraView != null) {
+                cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+            }
+            qc1Var.h.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+            qc1Var.w.measure(View.MeasureSpec.makeMeasureSpec(cm.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(60.0f), TLObject.FLAG_30));
+        } else if (cameraView != null) {
+            cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size * 0.704f), TLObject.FLAG_30));
+        }
+        qc1Var.b.measure(wz8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        TextView textView = qc1Var.c;
+        if (b == 3) {
+            textView.measure(wz8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        } else {
+            textView.measure(View.MeasureSpec.makeMeasureSpec((int) (size * 0.9f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        }
+        setMeasuredDimension(size, size2);
     }
 }

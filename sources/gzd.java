@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class gzd extends Throwable {
-    public final /* synthetic */ byte a;
+import java.io.Serializable;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gzd(String str, byte b) {
-        super(str);
-        this.a = b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class gzd extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
+
+    public gzd(Object obj, m3 m3Var) {
+        super((byte) 2, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,40 +1,47 @@
 // default package
 
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class xpb extends pi3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xpb implements ypb, wgd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ File b;
 
-    @Override // pi3
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        this.s0 = false;
-        AlertDialog alertDialog2 = this.D0;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Context n = n();
-        n7f.h(n);
-        AlertDialog create = new AlertDialog.Builder(n).create();
-        this.D0 = create;
-        return create;
+    public /* synthetic */ xpb(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
-    @Override // pi3, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    @Override // wgd
+    public final InputStream a() {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 3:
+                if (file.exists()) {
+                    break;
+                }
+                break;
+            case 4:
+                if (file.exists()) {
+                    break;
+                }
+                break;
         }
+        return new FileInputStream(file);
+    }
+
+    @Override // ypb
+    public final Bitmap j(BitmapFactory.Options options) {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+        }
+        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

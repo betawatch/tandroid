@@ -1,80 +1,72 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Parcel;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Iterator;
+import java.util.concurrent.ScheduledFuture;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class emd extends fkc implements ListIterator {
-    public final int b;
-    public int c;
-    public final xmd d;
+public final /* synthetic */ class emd implements OnCompleteListener, azb, qp9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public emd(xmd xmdVar, int i) {
-        super((byte) 5);
-        int size = xmdVar.size();
-        if (i < 0 || i > size) {
-            wu3.g(lkf.c(i, size, "index"));
-            throw null;
+    public /* synthetic */ emd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // qp9
+    public final void accept(Object obj, Object obj2) {
+        uqd uqdVar = (uqd) this.b;
+        qqd qqdVar = (qqd) obj;
+        qqdVar.getClass();
+        drd drdVar = new drd((TaskCompletionSource) obj2);
+        brd brdVar = (brd) qqdVar.k();
+        jp jpVar = new jp(new st2(-1, -1, 0, true), false);
+        jpVar.c = false;
+        xqd xqdVar = (xqd) brdVar;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.firebase.pnv.internal.IFpnvService");
+        int i = ypd.a;
+        obtain.writeStrongBinder(drdVar);
+        obtain.writeInt(1);
+        uqdVar.writeToParcel(obtain, 0);
+        obtain.writeInt(1);
+        jpVar.writeToParcel(obtain, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            xqdVar.a.transact(3, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        this.b = size;
-        this.c = i;
-        this.d = xmdVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            j95.p();
-            return null;
+    @Override // azb
+    public final Object i() {
+        zjd zjdVar = (zjd) this.b;
+        Iterator it = ((Iterable) ((p8a) zjdVar.c).c(new xt9((byte) 23))).iterator();
+        while (it.hasNext()) {
+            ((re3) zjdVar.d).C((nc0) it.next(), 1, false);
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        return null;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            j95.p();
-            return null;
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                ((sod) obj).b.trySetResult(null);
+                break;
+            default:
+                ((ScheduledFuture) obj).cancel(false);
+                break;
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

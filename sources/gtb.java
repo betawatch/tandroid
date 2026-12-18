@@ -1,83 +1,65 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import android.app.Activity;
+import android.graphics.Matrix;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class gtb extends la4 {
-    public final Rect o;
-    public final /* synthetic */ itb p;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class gtb extends f29 {
+    public final /* synthetic */ qtb G0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gtb(itb itbVar, itb itbVar2) {
-        super(itbVar2);
-        this.p = itbVar;
-        this.o = new Rect();
+    public gtb(qtb qtbVar, Activity activity, tn0 tn0Var, f20 f20Var) {
+        super(activity, tn0Var, f20Var);
+        this.G0 = qtbVar;
     }
 
-    @Override // la4
-    public final int g(float f, float f2) {
-        int i;
-        itb itbVar = this.p;
-        int childCount = itbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            btb e = itbVar.e(i2);
-            if (e.k > 0 && (i = e.l) > 0) {
-                if (f >= e.p && f < r5 + r3) {
-                    if (f2 >= e.q && f2 < r2 + i) {
-                        return i2;
-                    }
+    @Override // f29
+    public final void a() {
+        aqb aqbVar = this.d;
+        if (aqbVar != null && !aqbVar.u) {
+            if (this.n != null) {
+                Matrix matrix = aqbVar.n0;
+                Matrix matrix2 = this.d0;
+                matrix2.set(matrix);
+                float width = 1.0f / getWidth();
+                int i = this.d.k0;
+                if (i < 0) {
+                    i = this.f;
                 }
+                float f = width * i;
+                float height = 1.0f / getHeight();
+                int i2 = this.d.l0;
+                if (i2 < 0) {
+                    i2 = this.h;
+                }
+                matrix2.preScale(f, height * i2);
+                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
+                Matrix matrix3 = this.n0;
+                matrix3.reset();
+                this.m0.invert(matrix3);
+                this.n.setTransform(matrix2);
+                this.n.invalidate();
             }
+            invalidate();
         }
-        return TLObject.FLAG_31;
+        this.G0.h();
     }
 
-    @Override // la4
-    public final void h(ArrayList arrayList) {
-        itb itbVar = this.p;
-        int childCount = itbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            btb e = itbVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
+    @Override // f29
+    public final void h() {
+        vsb vsbVar;
+        qtb qtbVar = this.G0;
+        aqb aqbVar = qtbVar.O1;
+        if (aqbVar == null || !aqbVar.u || !aqbVar.K || (vsbVar = qtbVar.z1) == null || vsbVar.v0 == null) {
+            return;
+        }
+        for (int i = 0; i < qtbVar.z1.v0.getChildCount(); i++) {
+            View childAt = qtbVar.z1.v0.getChildAt(i);
+            if (childAt instanceof dg7) {
+                ((dg7) childAt).s();
             }
         }
-    }
-
-    @Override // la4
-    public final void l(int i, v4 v4Var) {
-        Rect rect = this.o;
-        if (i >= 0) {
-            itb itbVar = this.p;
-            if (i < itbVar.getChildCount()) {
-                btb e = itbVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                atb atbVar = e.b;
-                CharSequence text = atbVar != null ? atbVar.getText() : null;
-                if (text == null || text.length() == 0) {
-                    text = " ";
-                }
-                v4Var.o(text);
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell == null || !pagetablecell.header) {
-                    return;
-                }
-                v4Var.k(true);
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
     }
 }

@@ -1,142 +1,82 @@
 // default package
 
-import android.view.View;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.List;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class qg9 {
-    public u89 a;
-    public ArrayList b;
-    public short c;
-    public short d;
-    public short e;
-    public short f;
-    public short g;
-    public Interpolator h;
-    public Interpolator i;
-    public Interpolator j;
-    public Interpolator k;
-    public short l;
+public final class qg9 implements qj4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public pg9 b;
 
-    public static int b(hh9 hh9Var) {
-        int i = hh9Var.l;
-        int i2 = i & 14;
-        if (hh9Var.h()) {
-            return 4;
-        }
-        if ((i & 4) != 0) {
-            return i2;
-        }
-        int i3 = hh9Var.d;
-        int b = hh9Var.b();
-        return (i3 == -1 || b == -1 || i3 == b) ? i2 : i2 | 2048;
+    public qg9(File file) {
+        this.a = file;
     }
 
-    public abstract boolean a(hh9 hh9Var, r99 r99Var, r99 r99Var2);
-
-    public boolean c(hh9 hh9Var, List list) {
-        return hh9Var.a instanceof ln3;
+    @Override // qj4
+    public final void b() {
+        yq2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
     }
 
-    public final void d(hh9 hh9Var) {
-        u89 u89Var = this.a;
-        if (u89Var != null) {
-            RecyclerView recyclerView = (RecyclerView) u89Var.b;
-            boolean z = true;
-            hh9Var.q(true);
-            View view = hh9Var.a;
-            if (hh9Var.j != null && hh9Var.k == null) {
-                hh9Var.j = null;
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
+    @Override // qj4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String c() {
+        xg0 xg0Var;
+        byte[] bArr;
+        File file = this.a;
+        if (file.exists()) {
+            if (this.b == null) {
+                try {
+                    this.b = new pg9(file);
+                } catch (IOException e) {
+                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+                }
             }
-            hh9Var.k = null;
-            if ((hh9Var.l & 16) == 0) {
-                yj2 yj2Var = recyclerView.b;
-                recyclerView.E0();
-                y37 y37Var = recyclerView.e;
-                jj2 jj2Var = (jj2) y37Var.c;
-                nx8 nx8Var = (nx8) y37Var.b;
-                int indexOfChild = ((RecyclerView) nx8Var.b).indexOfChild(view);
-                if (indexOfChild == -1) {
-                    y37Var.v0(view);
-                } else if (jj2Var.v(indexOfChild)) {
-                    jj2Var.x(indexOfChild);
-                    y37Var.v0(view);
-                    nx8Var.Q(indexOfChild);
+            pg9 pg9Var = this.b;
+            if (pg9Var != null) {
+                int[] iArr = {0};
+                int i = 16;
+                if (pg9Var.c != 0) {
+                    mg9 mg9Var = pg9Var.e;
+                    int i2 = mg9Var.b;
+                    int i3 = pg9Var.d.b;
+                    int i4 = mg9Var.c;
+                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + pg9Var.b) - i3;
+                }
+                byte[] bArr2 = new byte[i];
+                try {
+                    pg9Var.a(new lu4(bArr2, iArr, (byte) 25));
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
+                }
+                xg0Var = new xg0(iArr[0], bArr2);
+                if (xg0Var != null) {
+                    bArr = null;
                 } else {
-                    z = false;
+                    int i5 = xg0Var.b;
+                    bArr = new byte[i5];
+                    System.arraycopy(xg0Var.a, 0, bArr, 0, i5);
                 }
-                if (z) {
-                    hh9 W = RecyclerView.W(view);
-                    yj2Var.l(W);
-                    yj2Var.i(W);
+                if (bArr == null) {
+                    return new String(bArr, c);
                 }
-                recyclerView.F0(!z);
-                if (z || !hh9Var.l()) {
-                    return;
-                }
-                recyclerView.removeDetachedView(view, false);
+                return null;
             }
         }
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            gf9 gf9Var = (gf9) arrayList.get(i);
-            gf9Var.a.d(gf9Var.b, gf9Var.c, gf9Var.d, false);
+        xg0Var = null;
+        if (xg0Var != null) {
         }
-        arrayList.clear();
-    }
-
-    public abstract void f(hh9 hh9Var);
-
-    public abstract void g();
-
-    public long h() {
-        return this.c;
-    }
-
-    public long i() {
-        return Math.max(this.f, this.g);
-    }
-
-    public long j() {
-        return this.e;
-    }
-
-    public abstract boolean k();
-
-    public r99 l(eh9 eh9Var, hh9 hh9Var, int i, List list) {
-        r99 r99Var = new r99((byte) 4);
-        View view = hh9Var.a;
-        r99Var.b = view.getLeft();
-        r99Var.c = view.getTop();
-        view.getRight();
-        view.getBottom();
-        return r99Var;
-    }
-
-    public abstract void m();
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public final void n(long j) {
-        ?? r1 = (int) j;
-        this.c = r1;
-        this.e = r1;
-        this.d = r1;
-        this.f = r1;
-        this.g = r1;
-    }
-
-    public final void o(Interpolator interpolator) {
-        this.h = interpolator;
-        this.i = interpolator;
-        this.j = interpolator;
-        this.k = interpolator;
+        if (bArr == null) {
+        }
     }
 }

@@ -1,33 +1,34 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oi4 implements cnc {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class oi4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nj4 b;
+    public final /* synthetic */ ti4 b;
 
-    public /* synthetic */ oi4(nj4 nj4Var, byte b) {
+    public /* synthetic */ oi4(ti4 ti4Var, byte b) {
         this.a = b;
-        this.b = nj4Var;
+        this.b = ti4Var;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        nj4 nj4Var = this.b;
+        ti4 ti4Var = this.b;
         switch (b) {
             case 0:
-                nj4Var.finishFragment();
+                Runnable runnable = ti4Var.l;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
                 break;
-            case 1:
-            case 3:
-                nj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
-            case 2:
             default:
-                nj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                Runnable runnable2 = ti4Var.l;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    break;
+                }
                 break;
         }
     }

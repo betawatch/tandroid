@@ -1,45 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class wpf extends puf {
-    private static final wpf zzb;
-    private int zzd;
-    private String zze = "";
-    private xuf zzf;
-    private xuf zzg;
-    private boolean zzh;
+public final class wpf extends c4 {
+    public static final Parcelable.Creator<wpf> CREATOR = new cqf((byte) 6);
+    public final int a;
+    public final Bundle b;
 
-    static {
-        wpf wpfVar = new wpf();
-        zzb = wpfVar;
-        puf.e(wpf.class, wpfVar);
+    public wpf(int i, Bundle bundle) {
+        this.a = i;
+        this.b = bundle;
     }
 
-    public wpf() {
-        lwf lwfVar = lwf.d;
-        this.zzf = lwfVar;
-        this.zzg = lwfVar;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof wpf)) {
+            return false;
+        }
+        wpf wpfVar = (wpf) obj;
+        Bundle bundle = wpfVar.b;
+        if (this.a != wpfVar.a) {
+            return false;
+        }
+        Bundle bundle2 = this.b;
+        if (bundle2 == null) {
+            return bundle == null;
+        }
+        if (bundle == null || bundle2.size() != bundle.size()) {
+            return false;
+        }
+        for (String str : bundle2.keySet()) {
+            if (!bundle.containsKey(str) || !ghf.a(bundle2.getString(str), bundle.getString(str))) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final int hashCode() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
+                }
+            }
         }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", ymf.class, "zzg", bmf.class, "zzh"});
-        }
-        if (i2 == 3) {
-            return new wpf();
-        }
-        if (i2 == 4) {
-            return new pof(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.b(parcel, 2, this.b);
+        hkf.s(parcel, r);
     }
 }

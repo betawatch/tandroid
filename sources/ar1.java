@@ -1,23 +1,89 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ar1 extends m14 {
-    public final /* synthetic */ gw1 M1;
+public final /* synthetic */ class ar1 implements qvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ar1(gw1 gw1Var, e eVar, Activity activity, cyb cybVar, ArrayList arrayList) {
-        super(eVar, activity, cybVar, arrayList);
-        this.M1 = gw1Var;
+    public /* synthetic */ ar1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // m14, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.x6(false, true, 0.0f);
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    @Override // qvc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object run() {
+        View view;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return ((zw1) obj2).I8((Context) obj);
+            case 1:
+                njb njbVar = (njb) obj2;
+                ajb ajbVar = (ajb) obj;
+                int childCount = njbVar.W.getChildCount();
+                while (true) {
+                    oib oibVar = njbVar.W;
+                    if (i >= childCount) {
+                        oibVar.setItemAnimator(null);
+                        njbVar.F0.e();
+                        return null;
+                    }
+                    View childAt = oibVar.getChildAt(i);
+                    if (childAt instanceof zib) {
+                        zib zibVar = (zib) childAt;
+                        if (zibVar.r == ajbVar) {
+                            return zibVar;
+                        }
+                    }
+                    i++;
+                }
+            default:
+                ksc kscVar = (ksc) obj2;
+                Object obj3 = ((zqc) obj).H;
+                bn9 bn9Var = kscVar.d;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < kscVar.H.size()) {
+                        zqc G = kscVar.G(i2);
+                        if (G == null || G.H != obj3) {
+                            i2++;
+                        }
+                    } else {
+                        i2 = -1;
+                    }
+                }
+                if (i2 != -1) {
+                    while (i < bn9Var.getChildCount()) {
+                        view = bn9Var.getChildAt(i);
+                        int U = RecyclerView.U(view);
+                        if (U != -1 && U == i2) {
+                            if (view instanceof mjb) {
+                                return null;
+                            }
+                            return (mjb) view;
+                        }
+                        i++;
+                    }
+                }
+                view = null;
+                if (view instanceof mjb) {
+                }
+                break;
+        }
     }
 }

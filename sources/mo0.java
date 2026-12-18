@@ -1,109 +1,104 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.Configuration;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class mo0 extends vy0 {
-    public static mo0 k1;
-    public final jo0 h1;
-    public final uba i1;
-    public boolean j1;
+public final class mo0 extends View {
+    public final jo a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mo0(Activity activity, jp0 jp0Var, uba ubaVar, cyb cybVar, boolean z) {
-        super(1, cybVar, (Context) activity, true);
-        byte b = 1;
-        this.i1 = ubaVar;
-        byte b2 = 0;
-        this.u0 = false;
-        this.t0 = false;
-        this.R0 = false;
-        o0(0);
-        G();
-        bm.o3(this, hp2.h(gyb.u0(gyb.b5, this.H0)) > 0.699999988079071d);
-        this.j1 = getContext().getResources().getConfiguration().orientation == 2;
-        jo0 jo0Var = new jo0(this, getContext(), ubaVar, cybVar, jp0Var);
-        this.h1 = jo0Var;
-        jo0Var.setOverScrollMode(2);
-        jo0Var.setClipToPadding(false);
-        jo0Var.setAdapter(new ko0(jp0Var, ubaVar));
-        jo0Var.setPosition(0);
-        this.N = jo0Var;
-        jp0Var.k2 = new io0(this, b2);
-        jp0Var.i2 = new x37(this, ubaVar, (byte) 8);
-        ubaVar.l2 = new lo0(this, jp0Var, cybVar);
-        ubaVar.j2 = new io0(this, b);
-        if (!z) {
-            oj7.s1(this.a).O1().T();
+    public mo0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        jo joVar = new jo(false, false, true);
+        this.a = joVar;
+        joVar.n(0.3f, 250L, i83.h);
+        joVar.setCallback(this);
+        joVar.w(cm.M(11.5f));
+        joVar.x(cm.o());
+        joVar.u(-1);
+        joVar.t("", true, true);
+        joVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
+    }
+
+    public final void a(int i, boolean z) {
+        if (!np0.k()) {
+            i = 0;
         }
-        e41.a(this.c, new zz(b));
-    }
-
-    public static void y0(e eVar, cyb cybVar, long j, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        if (k1 != null) {
-            return;
+        if (i > 0) {
+            setVisibility(0);
         }
-        boolean z = cybVar instanceof s83;
-        e zv0Var = z ? new zv0(eVar) : eVar;
-        mo0 mo0Var = new mo0(eVar.getParentActivity(), new jp0(zv0Var, j, prepaidGiveaway), new uba(zv0Var, j), zv0Var.getResourceProvider(), z);
-        mo0Var.show();
-        k1 = mo0Var;
-    }
-
-    @Override // vy0
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // vy0
-    public final void F() {
-        super.F();
-        k1 = null;
-    }
-
-    @Override // vy0
-    public final void W(Configuration configuration) {
-        this.i1.W(configuration);
-        this.j1 = getContext().getResources().getConfiguration().orientation == 2;
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void onBackPressed() {
-        jo0 jo0Var = this.h1;
-        if (jo0Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        uba ubaVar = this.i1;
-        HashSet hashSet = ubaVar.V1;
-        int size = hashSet.size();
-        HashSet hashSet2 = ubaVar.W1;
-        if (size == hashSet2.size() && hashSet2.containsAll(hashSet) && hashSet.containsAll(hashSet2)) {
-            if (this.d) {
-                bm.w1(ubaVar.b);
+        jo joVar = this.a;
+        if (z) {
+            joVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new f0(this, (byte) 16));
+                this.c.addListener(new g0(this, (byte) 22));
+                y40.p(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
             }
-            jo0Var.E(0);
-            return;
         }
-        byte b = ubaVar.i2;
-        Context context = ubaVar.getContext();
-        cyb cybVar = ubaVar.H0;
-        pba pbaVar = new pba(ubaVar, (byte) 0);
-        pba pbaVar2 = new pba(ubaVar, (byte) 6);
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar, context);
-        String M0 = ki6.M0(2131743393, "UnsavedChanges");
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = b != 1 ? b != 2 ? b != 3 ? "" : ki6.M0(2131753583, "BoostingApplyChangesCountries") : ki6.M0(2131753584, "BoostingApplyChangesChannels") : ki6.M0(2131753582, "BoostingApplyChangesUsers");
-        alertDialog$Builder.j(ki6.M0(2131754201, "ApplyTheme"), new mh0(pbaVar, (byte) 4));
-        alertDialog$Builder.g(ki6.M0(2131751365, "Discard"), new mh0(pbaVar2, (byte) 5));
-        alertDialog$Builder.o();
+        this.d = i;
+        int length = joVar.i.length();
+        joVar.t("x" + i, z, true);
+        int length2 = joVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(cm.M(3.0f), cm.M(3.0f));
+        Rect rect = cm.Q;
+        int M = cm.M(8.0f);
+        jo joVar = this.a;
+        rect.set(0, 0, M + ((int) joVar.c()), cm.M(20.0f));
+        RectF rectF = cm.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
+        }
+        canvas.drawRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), cm.M(19.0f));
+        joVar.setBounds(rect);
+        joVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + cm.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(26.0f), TLObject.FLAG_30));
     }
 }

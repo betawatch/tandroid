@@ -1,23 +1,37 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qq1 extends m14 {
-    public final /* synthetic */ rq1 M1;
+public final /* synthetic */ class qq1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zw1 b;
+    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ TLRPC.User d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qq1(rq1 rq1Var, e eVar, Activity activity, cyb cybVar, ArrayList arrayList) {
-        super(eVar, activity, cybVar, arrayList);
-        this.M1 = rq1Var;
+    public /* synthetic */ qq1(zw1 zw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = zw1Var;
+        this.c = tL_attachMenuBot;
+        this.d = user;
     }
 
-    @Override // m14, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.p.x6(false, true, 0.0f);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        TLRPC.User user = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        zw1 zw1Var = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new vq1(zw1Var, tL_error, tL_attachMenuBot, user));
+                break;
+            default:
+                cm.f3(new vq1(zw1Var, tL_attachMenuBot, tL_error, user));
+                break;
+        }
     }
 }

@@ -1,77 +1,202 @@
 // default package
 
-import android.os.Build;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wp6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq6 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class wp6 {
+    public static final /* synthetic */ long a;
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ long c;
+    private volatile /* synthetic */ Object _next$volatile = this;
+    private volatile /* synthetic */ Object _prev$volatile = this;
+    private volatile /* synthetic */ Object _removedRef$volatile;
 
-    public /* synthetic */ wp6(bq6 bq6Var, byte b) {
-        this.a = b;
-        this.b = bq6Var;
+    static {
+        Unsafe unsafe = ey.a;
+        a = unsafe.objectFieldOffset(wp6.class.getDeclaredField("_next$volatile"));
+        b = unsafe.objectFieldOffset(wp6.class.getDeclaredField("_prev$volatile"));
+        c = unsafe.objectFieldOffset(wp6.class.getDeclaredField("_removedRef$volatile"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        p55 p55Var;
-        s55[] s55VarArr;
-        byte b = this.a;
-        bq6 bq6Var = this.b;
-        switch (b) {
-            case 0:
-                if (Build.VERSION.SDK_INT >= 31 && (p55Var = bq6Var.X) != null) {
-                    p55Var.c.d = 0L;
-                    bq6Var.Y.c.d = 0L;
-                    bq6Var.e0();
+    public final boolean c(wp6 wp6Var, int i) {
+        wp6 wp6Var2;
+        wp6 wp6Var3;
+        while (true) {
+            wp6 h = this.h();
+            if (h instanceof dj6) {
+                return (((dj6) h).d & i) == 0 && h.c(wp6Var, i);
+            }
+            Unsafe unsafe = ey.a;
+            unsafe.putObjectVolatile(wp6Var, b, h);
+            long j = a;
+            unsafe.putObjectVolatile(wp6Var, j, this);
+            while (true) {
+                Unsafe unsafe2 = ey.a;
+                wp6Var2 = this;
+                wp6Var3 = wp6Var;
+                if (unsafe2.compareAndSwapObject(h, a, wp6Var2, wp6Var3)) {
+                    wp6Var3.e(wp6Var2);
+                    return true;
+                }
+                if (unsafe2.getObjectVolatile(h, j) != wp6Var2) {
                     break;
                 }
-                break;
-            case 1:
-                bm.E2(bq6Var.U);
-                break;
-            case 2:
-                bq6Var.q0();
-                break;
-            case 3:
-                wa1.l0(bq6Var);
-                break;
-            case 4:
-                bq6Var.r0();
-                break;
-            case 5:
-                new hs7(bq6Var, bq6Var.getParentActivity()).show();
-                break;
-            case 6:
-                bq6Var.presentFragment(new wa1(zu2.j("needFinishFragment", false)));
-                break;
-            case 7:
-                bq6Var.i0();
-                break;
-            case 8:
-                bq6Var.j0(false);
-                break;
-            default:
-                if (bq6Var.getParentActivity() != null && (s55VarArr = bq6Var.O) != null) {
-                    float width = ((r0.getWidth() / 2.0f) + (bq6Var.b.getWidth() - ((s55VarArr[5].getX() + bq6Var.J.getX()) + r0.getWidth()))) / bm.p;
-                    xm5 xm5Var = new xm5(bq6Var.getParentActivity(), 3);
-                    bq6Var.U = xm5Var;
-                    xm5Var.setTranslationY(bm.M(4.0f) + (-bq6Var.P));
-                    bq6Var.U.setPadding(bm.M(7.33f), 0, bm.M(7.33f), 0);
-                    bq6Var.U.q(false);
-                    bq6Var.U.j(true);
-                    bq6Var.U.u(ki6.M0(2131743857, null));
-                    bq6Var.U.o(1.0f, (-width) + 7.33f);
-                    bq6Var.b.addView(bq6Var.U, l3f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
-                    xm5 xm5Var2 = bq6Var.U;
-                    xm5Var2.r0 = new wp6(bq6Var, (byte) 1);
-                    xm5Var2.d = 8000L;
-                    xm5Var2.w();
-                    zm5.r.b();
-                    break;
-                }
-                break;
+                this = wp6Var2;
+                wp6Var = wp6Var3;
+            }
+            this = wp6Var2;
+            wp6Var = wp6Var3;
         }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x0029, code lost:
+    
+        return r8;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final wp6 d() {
+        wp6 wp6Var;
+        Unsafe unsafe;
+        loop0: while (true) {
+            Unsafe unsafe2 = ey.a;
+            long j = b;
+            wp6 wp6Var2 = (wp6) unsafe2.getObjectVolatile(this, j);
+            wp6 wp6Var3 = null;
+            wp6 wp6Var4 = wp6Var2;
+            while (wp6Var4 != null) {
+                Unsafe unsafe3 = ey.a;
+                long j2 = a;
+                Object objectVolatile = unsafe3.getObjectVolatile(wp6Var4, j2);
+                if (objectVolatile != this) {
+                    wp6 wp6Var5 = wp6Var2;
+                    wp6Var = this;
+                    if (wp6Var.i()) {
+                        return null;
+                    }
+                    if (!(objectVolatile instanceof dq9)) {
+                        objectVolatile.getClass();
+                        wp6Var3 = wp6Var4;
+                        wp6Var4 = (wp6) objectVolatile;
+                    } else if (wp6Var3 != null) {
+                        wp6 wp6Var6 = ((dq9) objectVolatile).a;
+                        do {
+                            wp6 wp6Var7 = wp6Var4;
+                            unsafe = ey.a;
+                            boolean compareAndSwapObject = unsafe.compareAndSwapObject(wp6Var3, a, wp6Var7, wp6Var6);
+                            wp6Var4 = wp6Var7;
+                            if (compareAndSwapObject) {
+                                this = wp6Var;
+                                wp6Var4 = wp6Var3;
+                                wp6Var2 = wp6Var5;
+                                wp6Var3 = null;
+                            }
+                        } while (unsafe.getObjectVolatile(wp6Var3, j2) == wp6Var4);
+                    } else {
+                        if (wp6Var4 == null) {
+                            nhc.g();
+                            return null;
+                        }
+                        wp6Var4 = (wp6) unsafe3.getObjectVolatile(wp6Var4, j);
+                    }
+                    this = wp6Var;
+                    wp6Var2 = wp6Var5;
+                } else {
+                    if (wp6Var2 == wp6Var4) {
+                        break;
+                    }
+                    while (true) {
+                        Unsafe unsafe4 = ey.a;
+                        wp6 wp6Var8 = this;
+                        boolean compareAndSwapObject2 = unsafe4.compareAndSwapObject(wp6Var8, b, wp6Var2, wp6Var4);
+                        wp6 wp6Var9 = wp6Var2;
+                        wp6Var = wp6Var8;
+                        if (compareAndSwapObject2) {
+                            break loop0;
+                        }
+                        if (unsafe4.getObjectVolatile(wp6Var, j) == wp6Var9) {
+                            this = wp6Var;
+                            wp6Var2 = wp6Var9;
+                        }
+                    }
+                }
+                this = wp6Var;
+            }
+            nhc.g();
+            return null;
+        }
+    }
+
+    public final void e(wp6 wp6Var) {
+        wp6 wp6Var2;
+        while (true) {
+            Unsafe unsafe = ey.a;
+            long j = b;
+            wp6 wp6Var3 = (wp6) unsafe.getObjectVolatile(wp6Var, j);
+            if (this.f() != wp6Var) {
+                return;
+            }
+            while (true) {
+                Unsafe unsafe2 = ey.a;
+                wp6Var2 = this;
+                wp6 wp6Var4 = wp6Var;
+                if (unsafe2.compareAndSwapObject(wp6Var4, b, wp6Var3, wp6Var2)) {
+                    if (wp6Var2.i()) {
+                        wp6Var4.d();
+                        return;
+                    }
+                    return;
+                } else {
+                    wp6Var = wp6Var4;
+                    if (unsafe2.getObjectVolatile(wp6Var4, j) != wp6Var3) {
+                        break;
+                    } else {
+                        this = wp6Var2;
+                    }
+                }
+            }
+            this = wp6Var2;
+        }
+    }
+
+    public final Object f() {
+        return ey.a.getObjectVolatile(this, a);
+    }
+
+    public final wp6 g() {
+        Object f = f();
+        dq9 dq9Var = f instanceof dq9 ? (dq9) f : null;
+        if (dq9Var != null) {
+            return dq9Var.a;
+        }
+        f.getClass();
+        return (wp6) f;
+    }
+
+    public final wp6 h() {
+        wp6 d = d();
+        if (d != null) {
+            return d;
+        }
+        Unsafe unsafe = ey.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        while (true) {
+            wp6 wp6Var = (wp6) objectVolatile;
+            if (!wp6Var.i()) {
+                return wp6Var;
+            }
+            objectVolatile = ey.a.getObjectVolatile(wp6Var, j);
+        }
+    }
+
+    public boolean i() {
+        return f() instanceof dq9;
+    }
+
+    public String toString() {
+        return new vp6(this, md3.class, "classSimpleName", "getClassSimpleName(Ljava/lang/Object;)Ljava/lang/String;", 1) + '@' + md3.a(this);
     }
 }

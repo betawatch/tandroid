@@ -1,129 +1,69 @@
 // default package
 
-import java.util.List;
+import java.util.Collections;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ut2 implements lha {
-    public final li9 a;
-    public long b;
+public final class ut2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public ju2 f;
+    public final HashSet g;
 
-    public ut2(List list, List list2) {
-        yu5 p = bv5.p();
-        o7f.f(list.size() == list2.size());
-        for (int i = 0; i < list.size(); i++) {
-            p.c(new tt2((lha) list.get(i), (List) list2.get(i)));
-        }
-        this.a = p.f();
-        this.b = -9223372036854775807L;
-    }
-
-    @Override // lha
-    public final boolean d() {
-        int i = 0;
-        while (true) {
-            li9 li9Var = this.a;
-            if (i >= li9Var.d) {
-                return false;
-            }
-            if (((tt2) li9Var.get(i)).a.d()) {
-                return true;
-            }
-            i++;
+    public ut2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(kg9.a(cls));
+        for (Class cls2 : clsArr) {
+            pif.a(cls2, "Null interface");
+            this.b.add(kg9.a(cls2));
         }
     }
 
-    @Override // lha
-    public final long g() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (true) {
-            li9 li9Var = this.a;
-            if (i >= li9Var.d) {
-                break;
-            }
-            long g = ((tt2) li9Var.get(i)).a.g();
-            if (g != Long.MIN_VALUE) {
-                j = Math.min(j, g);
-            }
-            i++;
+    public final void a(ak3 ak3Var) {
+        if (this.b.contains(ak3Var.a)) {
+            nn6.k("Components are not allowed to depend on interfaces they themselves provide.");
+        } else {
+            this.c.add(ak3Var);
         }
-        if (j == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return j;
     }
 
-    @Override // lha
-    public final boolean u(sh6 sh6Var) {
-        boolean z;
-        boolean z2 = false;
-        do {
-            long g = g();
-            if (g == Long.MIN_VALUE) {
-                return z2;
-            }
-            int i = 0;
-            z = false;
-            while (true) {
-                li9 li9Var = this.a;
-                if (i >= li9Var.d) {
-                    break;
-                }
-                long g2 = ((tt2) li9Var.get(i)).a.g();
-                boolean z3 = g2 != Long.MIN_VALUE && g2 <= sh6Var.a;
-                if (g2 == g || z3) {
-                    z |= ((tt2) li9Var.get(i)).a.u(sh6Var);
-                }
-                i++;
-            }
-            z2 |= z;
-        } while (z);
-        return z2;
+    public final vt2 b() {
+        if (!(this.f != null)) {
+            wzb.b("Missing required property: factory.");
+            return null;
+        }
+        return new vt2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
     }
 
-    @Override // lha
-    public final long v() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        long j2 = Long.MAX_VALUE;
-        while (true) {
-            li9 li9Var = this.a;
-            if (i >= li9Var.d) {
-                break;
-            }
-            tt2 tt2Var = (tt2) li9Var.get(i);
-            long v = tt2Var.a.v();
-            bv5 bv5Var = tt2Var.b;
-            if ((bv5Var.contains(1) || bv5Var.contains(2) || bv5Var.contains(4)) && v != Long.MIN_VALUE) {
-                j = Math.min(j, v);
-            }
-            if (v != Long.MIN_VALUE) {
-                j2 = Math.min(j2, v);
-            }
-            i++;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i) {
+        if (this.d == 0) {
+            this.d = i;
+        } else {
+            wzb.b("Instantiation type has already been set.");
         }
-        if (j != Long.MAX_VALUE) {
-            this.b = j;
-            return j;
-        }
-        if (j2 == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        long j3 = this.b;
-        return j3 != -9223372036854775807L ? j3 : j2;
     }
 
-    @Override // lha
-    public final void w(long j) {
-        int i = 0;
-        while (true) {
-            li9 li9Var = this.a;
-            if (i >= li9Var.d) {
-                return;
-            }
-            ((tt2) li9Var.get(i)).w(j);
-            i++;
+    public ut2(kg9 kg9Var, kg9... kg9VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(kg9Var);
+        for (kg9 kg9Var2 : kg9VarArr) {
+            pif.a(kg9Var2, "Null interface");
         }
+        Collections.addAll(this.b, kg9VarArr);
     }
 }

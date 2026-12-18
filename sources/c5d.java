@@ -1,28 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class c5d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f5d b;
+import android.content.Context;
 
-    public /* synthetic */ c5d(f5d f5dVar, byte b) {
-        this.a = b;
-        this.b = f5dVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class c5d extends w39 {
+    public final /* synthetic */ i5d c0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c5d(i5d i5dVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.c0 = i5dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f5d f5dVar = this.b;
-        switch (b) {
-            case 0:
-                f5dVar.e0 = null;
-                break;
-            default:
-                f5dVar.getClass();
-                m41.b0(f5dVar).N(ki6.M0(2131745501, null), ki6.M0(2131751064, null)).j();
-                break;
-        }
+    @Override // w39
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        i5d i5dVar = this.c0;
+        i5dVar.c0.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], i5dVar.c0.getMeasuredWidth()};
     }
 }

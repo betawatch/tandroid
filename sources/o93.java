@@ -1,36 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.StrictMode;
+import java.util.Locale;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class o93 {
-    public final n93 a;
-    public final n93 b;
-    public final double c;
+public final class o93 implements ThreadFactory {
+    public static final ThreadFactory e = Executors.defaultThreadFactory();
+    public final AtomicLong a = new AtomicLong();
+    public final String b;
+    public final byte c;
+    public final StrictMode.ThreadPolicy d;
 
-    public o93(n93 n93Var, n93 n93Var2, double d) {
-        this.a = n93Var;
-        this.b = n93Var2;
-        this.c = d;
+    /* JADX WARN: Multi-variable type inference failed */
+    public o93(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        this.b = str;
+        this.c = i;
+        this.d = threadPolicy;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof o93)) {
-            return false;
-        }
-        o93 o93Var = (o93) obj;
-        return this.a == o93Var.a && this.b == o93Var.b && Double.compare(this.c, o93Var.c) == 0;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
-    }
-
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        Thread newThread = e.newThread(new xy2((Object) this, (Object) runnable, (byte) 23));
+        Locale locale = Locale.ROOT;
+        newThread.setName(this.b + " Thread #" + this.a.getAndIncrement());
+        return newThread;
     }
 }

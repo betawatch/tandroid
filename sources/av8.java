@@ -1,139 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.os.SystemClock;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class av8 extends View {
-    public final /* synthetic */ bv8 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class av8 {
+    public static final sb7 u = new sb7(new Object());
+    public final uac a;
+    public final sb7 b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final dc4 f;
+    public final boolean g;
+    public final okc h;
+    public final sw6 i;
+    public final List j;
+    public final sb7 k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final bv8 o;
+    public final boolean p;
+    public volatile long q;
+    public volatile long r;
+    public volatile long s;
+    public volatile long t;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public av8(bv8 bv8Var, Context context) {
-        super(context);
-        this.a = bv8Var;
+    public av8(uac uacVar, sb7 sb7Var, long j, long j2, int i, dc4 dc4Var, boolean z, okc okcVar, sw6 sw6Var, List list, sb7 sb7Var2, boolean z2, int i2, int i3, bv8 bv8Var, long j3, long j4, long j5, long j6, boolean z3) {
+        this.a = uacVar;
+        this.b = sb7Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
+        this.f = dc4Var;
+        this.g = z;
+        this.h = okcVar;
+        this.i = sw6Var;
+        this.j = list;
+        this.k = sb7Var2;
+        this.l = z2;
+        this.m = i2;
+        this.n = i3;
+        this.o = bv8Var;
+        this.q = j3;
+        this.r = j4;
+        this.s = j5;
+        this.t = j6;
+        this.p = z3;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        boolean z;
-        boolean z2;
-        super.draw(canvas);
-        bv8 bv8Var = this.a;
-        ot8 ot8Var = bv8Var.w;
-        ImageReceiver imageReceiver2 = bv8Var.c;
-        ImageReceiver imageReceiver3 = bv8Var.d;
-        if (bv8Var.s) {
-            imageReceiver2.d0(vt5.b(bv8Var.r), null, ls3.f(bv8Var.r, gyb.U6, 0.5f, null), "webp", null, 1);
-            if (db7.Y3(bv8Var.r)) {
-                imageReceiver = imageReceiver3;
-                imageReceiver.b0(vt5.d(db7.G1(bv8Var.r), bv8Var.r), "140_140", null, null, "tgs", null, 1);
-                if (!bv8Var.e) {
-                    if (bv8Var.h == 0.0f) {
-                        bv8Var.h = 1.0f;
-                        if (imageReceiver.y() != null) {
-                            imageReceiver.y().J(0, false, false);
-                        }
-                    }
-                    if (imageReceiver.y() != null) {
-                        imageReceiver.y().start();
-                    }
-                    if (imageReceiver.y() != null && imageReceiver.y().w() && ot8Var.w3) {
-                        bm.r(ot8Var.n3);
-                        bm.g3(ot8Var.n3, 0L);
-                    }
-                } else if (imageReceiver.y() != null) {
-                    imageReceiver.y().stop();
-                }
-                if (bv8Var.f) {
-                    if (imageReceiver2.y() != null) {
-                        imageReceiver2.y().stop();
-                    }
-                } else if (imageReceiver2.y() != null) {
-                    imageReceiver2.y().start();
-                }
-                z = bv8Var.f;
-                float f = bv8Var.n;
-                if (z) {
-                    if (f != 0.0f) {
-                        bv8Var.n = f - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f != 1.0f) {
-                    bv8Var.n = f + 0.10666667f;
-                    invalidate();
-                }
-                bv8Var.n = Utilities.i(bv8Var.n, 1.0f, 0.0f);
-                z2 = bv8Var.e;
-                float f2 = bv8Var.h;
-                if (z2) {
-                    if (f2 != 0.0f) {
-                        bv8Var.h = f2 - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f2 != 1.0f) {
-                    bv8Var.h = f2 + 0.10666667f;
-                    invalidate();
-                }
-                bv8Var.h = Utilities.i(bv8Var.h, 1.0f, 0.0f);
-                float f3 = ot8Var.t3 * 0.45f;
-                float f4 = 1.499267f * f3;
-                float measuredWidth = getMeasuredWidth() - f4;
-                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
-                float f5 = f4 - f3;
-                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
-                imageReceiver2.setAlpha((bv8Var.n * 0.7f) + 0.3f);
-                imageReceiver2.h(canvas, null);
-                if (bv8Var.h == 0.0f) {
-                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
-                    imageReceiver.setAlpha(bv8Var.h);
-                    imageReceiver.h(canvas, null);
-                    return;
-                }
-                return;
-            }
+    public static av8 k(sw6 sw6Var) {
+        qac qacVar = uac.a;
+        okc okcVar = okc.d;
+        xu4 xu4Var = uz5.b;
+        hp9 hp9Var = hp9.e;
+        bv8 bv8Var = bv8.d;
+        sb7 sb7Var = u;
+        return new av8(qacVar, sb7Var, -9223372036854775807L, 0L, 1, null, false, okcVar, sw6Var, hp9Var, sb7Var, false, 1, 0, bv8Var, 0L, 0L, 0L, 0L, false);
+    }
+
+    public final av8 a() {
+        return new av8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, l(), SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final av8 b(boolean z) {
+        return new av8(this.a, this.b, this.c, this.d, this.e, this.f, z, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final av8 c(sb7 sb7Var) {
+        return new av8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, sb7Var, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final av8 d(sb7 sb7Var, long j, long j2, long j3, long j4, okc okcVar, sw6 sw6Var, List list) {
+        return new av8(this.a, sb7Var, j2, j3, this.e, this.f, this.g, okcVar, sw6Var, list, this.k, this.l, this.m, this.n, this.o, this.q, j4, j, SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final av8 e(int i, int i2, boolean z) {
+        return new av8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, z, i, i2, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final av8 f(dc4 dc4Var) {
+        return new av8(this.a, this.b, this.c, this.d, this.e, dc4Var, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final av8 g(bv8 bv8Var) {
+        return new av8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, bv8Var, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final av8 h(int i) {
+        return new av8(this.a, this.b, this.c, this.d, i, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final av8 i(boolean z) {
+        return new av8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, z);
+    }
+
+    public final av8 j(uac uacVar) {
+        return new av8(uacVar, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final long l() {
+        long j;
+        long j2;
+        if (!m()) {
+            return this.s;
         }
-        imageReceiver = imageReceiver3;
-        if (!bv8Var.e) {
-        }
-        if (bv8Var.f) {
-        }
-        z = bv8Var.f;
-        float f6 = bv8Var.n;
-        if (z) {
-        }
-        bv8Var.n = Utilities.i(bv8Var.n, 1.0f, 0.0f);
-        z2 = bv8Var.e;
-        float f22 = bv8Var.h;
-        if (z2) {
-        }
-        bv8Var.h = Utilities.i(bv8Var.h, 1.0f, 0.0f);
-        float f32 = ot8Var.t3 * 0.45f;
-        float f42 = 1.499267f * f32;
-        float measuredWidth2 = getMeasuredWidth() - f42;
-        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
-        float f52 = f42 - f32;
-        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
-        imageReceiver2.setAlpha((bv8Var.n * 0.7f) + 0.3f);
-        imageReceiver2.h(canvas, null);
-        if (bv8Var.h == 0.0f) {
-        }
+        do {
+            j = this.t;
+            j2 = this.s;
+        } while (j != this.t);
+        return ovc.X(ovc.n0(j2) + ((long) ((SystemClock.elapsedRealtime() - j) * this.o.a)));
+    }
+
+    public final boolean m() {
+        return this.e == 3 && this.l && this.n == 0;
     }
 }

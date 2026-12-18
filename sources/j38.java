@@ -1,54 +1,72 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class j38 extends fg9 {
-    public z77 c;
-    public Integer d;
-    public wb e;
-    public boolean f;
-    public int h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class j38 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t38 b;
+    public final /* synthetic */ ArrayList c;
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        if (hh9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(hh9Var);
+    public /* synthetic */ j38(t38 t38Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = t38Var;
+        this.c = arrayList;
     }
 
-    @Override // lg9
-    public final int b() {
-        z77 z77Var = this.c;
-        int K = z77Var.K();
-        z77Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                t38 t38Var = this.b;
+                t38Var.x = this.c;
+                Intent intent = new Intent(a.b, (Class<?>) PopupNotificationActivity.class);
+                intent.putExtra("force", true);
+                intent.putExtra("currentAccount", t38Var.currentAccount);
+                intent.setFlags(268763140);
+                a.b.startActivity(intent);
+                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
+                break;
+            case 1:
+                t38 t38Var2 = this.b;
+                ArrayList arrayList = this.c;
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    t38Var2.w.remove(arrayList.get(i));
+                }
+                v18.e().k(v18.i4, new Object[0]);
+                break;
+            case 2:
+                t38 t38Var3 = this.b;
+                ArrayList arrayList2 = this.c;
+                int size2 = arrayList2.size();
+                for (int i2 = 0; i2 < size2; i2++) {
+                    t38Var3.w.remove(arrayList2.get(i2));
+                }
+                v18.e().k(v18.i4, new Object[0]);
+                break;
+            case 3:
+                t38 t38Var4 = this.b;
+                ArrayList arrayList3 = this.c;
+                int size3 = arrayList3.size();
+                for (int i3 = 0; i3 < size3; i3++) {
+                    t38Var4.w.remove(arrayList3.get(i3));
+                }
+                v18.e().k(v18.i4, new Object[0]);
+                break;
+            default:
+                t38 t38Var5 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size4 = arrayList4.size();
+                for (int i4 = 0; i4 < size4; i4++) {
+                    t38Var5.w.remove(arrayList4.get(i4));
+                }
+                v18.e().k(v18.i4, new Object[0]);
+                break;
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        if (i > 0) {
-            this.c.t(hh9Var, i - 1);
-        }
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        if (i != -983904) {
-            return this.c.x(viewGroup, i);
-        }
-        wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
-        this.e = wbVar;
-        return new qf9(wbVar);
     }
 }

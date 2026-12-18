@@ -1,75 +1,60 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-import android.os.Build;
-import android.security.identity.IdentityCredential;
-import java.lang.ref.WeakReference;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.TimestampAligner;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class a60 extends BiometricPrompt$AuthenticationCallback {
-    public final /* synthetic */ d60 a;
+public final /* synthetic */ class a60 implements yj6, kx2, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
 
-    public a60(d60 d60Var) {
-        this.a = d60Var;
+    public /* synthetic */ a60(byte b, long j) {
+        this.a = b;
+        this.b = j;
     }
 
-    public void onAuthenticationError(int i, CharSequence charSequence) {
-        this.a.a(i, charSequence);
+    @Override // kx2
+    public final void accept(Object obj) {
+        ((cw8) obj).c(this.b);
     }
 
-    public void onAuthenticationFailed() {
-        WeakReference weakReference = ((uk0) this.a).a;
-        if (weakReference.get() == null || !((wk0) weakReference.get()).l) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeMediaStreamTrack$12;
+        Boolean lambda$removeTrack$8;
+        Boolean lambda$removeTrack$6;
+        Boolean lambda$setTrack$0;
+        Long lambda$translateTimestamp$0;
+        switch (this.a) {
+            case 2:
+                lambda$removeMediaStreamTrack$12 = MediaStream.lambda$removeMediaStreamTrack$12(this.b, j);
+                return lambda$removeMediaStreamTrack$12;
+            case 3:
+                lambda$removeTrack$8 = MediaStream.lambda$removeTrack$8(this.b, j);
+                return lambda$removeTrack$8;
+            case 4:
+                lambda$removeTrack$6 = MediaStream.lambda$removeTrack$6(this.b, j);
+                return lambda$removeTrack$6;
+            case 5:
+                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
+                return lambda$setTrack$0;
+            default:
+                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
+                return lambda$translateTimestamp$0;
+        }
+    }
+
+    @Override // yj6
+    public final void invoke(Object obj) {
+        o50 o50Var;
+        qe3 qe3Var = (qe3) obj;
+        te3 te3Var = qe3Var.a;
+        if (qe3Var != te3Var.j || (o50Var = te3Var.n) == null) {
             return;
         }
-        wk0 wk0Var = (wk0) weakReference.get();
-        fq7 fq7Var = wk0Var.s;
-        if (fq7Var == null) {
-            fq7Var = new fq7();
-            wk0Var.s = fq7Var;
-        }
-        wk0.f(fq7Var, Boolean.TRUE);
-    }
-
-    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        BiometricPrompt.CryptoObject cryptoObject;
-        IdentityCredential b;
-        rk0 rk0Var = null;
-        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
-            Cipher d = d73.d(cryptoObject);
-            if (d != null) {
-                rk0Var = new rk0(d);
-            } else {
-                Signature f = d73.f(cryptoObject);
-                if (f != null) {
-                    rk0Var = new rk0(f);
-                } else {
-                    Mac e = d73.e(cryptoObject);
-                    if (e != null) {
-                        rk0Var = new rk0(e);
-                    } else if (Build.VERSION.SDK_INT >= 30 && (b = e73.b(cryptoObject)) != null) {
-                        rk0Var = new rk0(b);
-                    }
-                }
-            }
-        }
-        int i = Build.VERSION.SDK_INT;
-        int i2 = -1;
-        if (i >= 30) {
-            if (authenticationResult != null) {
-                i2 = c60.a(authenticationResult);
-            }
-        } else if (i != 29) {
-            i2 = 2;
-        }
-        this.a.b(new qk0(rk0Var, i2));
-    }
-
-    public void onAuthenticationHelp(int i, CharSequence charSequence) {
+        o50Var.l(this.b);
     }
 }

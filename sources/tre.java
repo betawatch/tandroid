@@ -1,25 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tre implements iz7 {
-    public static final tre a = new tre();
-    public static final se4 b = new se4("maxMs", o40.o(n4c.p(byd.class, new wvd(1))));
-    public static final se4 c = new se4("minMs", o40.o(n4c.p(byd.class, new wvd(2))));
-    public static final se4 d = new se4("avgMs", o40.o(n4c.p(byd.class, new wvd(3))));
-    public static final se4 e = new se4("firstQuartileMs", o40.o(n4c.p(byd.class, new wvd(4))));
-    public static final se4 f = new se4("medianMs", o40.o(n4c.p(byd.class, new wvd(5))));
-    public static final se4 g = new se4("thirdQuartileMs", o40.o(n4c.p(byd.class, new wvd(6))));
+public final class tre extends odf {
+    private static final tre zzj;
+    private static volatile dmf zzk;
+    private int zzc;
+    private long zze;
+    private zqe zzf;
+    private mre zzh;
+    private bre zzi;
+    private String zzd = "";
+    private String zzg = "";
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        xif xifVar = (xif) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, xifVar.a);
-        jz7Var.a(c, xifVar.b);
-        jz7Var.a(d, xifVar.c);
-        jz7Var.a(e, xifVar.d);
-        jz7Var.a(f, xifVar.e);
-        jz7Var.a(g, xifVar.f);
+    static {
+        tre treVar = new tre();
+        zzj = treVar;
+        odf.g(tre.class, treVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [dmf, java.lang.Object] */
+    @Override // odf
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
+            case 1:
+                return new tre();
+            case 2:
+                return new are(zzj);
+            case 3:
+                return new smf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            case 4:
+                return zzj;
+            case 5:
+                dmf dmfVar2 = zzk;
+                if (dmfVar2 != null) {
+                    return dmfVar2;
+                }
+                synchronized (tre.class) {
+                    dmf dmfVar3 = zzk;
+                    dmfVar = dmfVar3;
+                    if (dmfVar3 == null) {
+                        ?? jdfVar = new jdf();
+                        zzk = jdfVar;
+                        dmfVar = jdfVar;
+                    }
+                }
+                return dmfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                hpd.a();
+            case 7:
+                return null;
+        }
     }
 }

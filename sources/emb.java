@@ -1,35 +1,59 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class emb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gmb b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class emb extends d66 {
+    public int f;
+    public final /* synthetic */ lmb g;
 
-    public /* synthetic */ emb(gmb gmbVar, byte b) {
-        this.a = b;
-        this.b = gmbVar;
+    public emb(lmb lmbVar) {
+        this.g = lmbVar;
+        this.e = (byte) 15;
+        this.f = -1;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        gmb gmbVar = this.b;
-        switch (b) {
-            case 0:
-                smb smbVar = gmbVar.j0;
-                smbVar.Y = 0.0f;
-                smbVar.V();
-                break;
-            default:
-                smb smbVar2 = gmbVar.j0;
-                smbVar2.X = 0.0f;
-                smbVar2.a0 = 0.0f;
-                smbVar2.V();
-                break;
+    @Override // b66
+    public final boolean o(RecyclerView recyclerView, co9 co9Var, co9 co9Var2) {
+        int i = co9Var.f;
+        if (i == 3 || i != co9Var2.f) {
+            return false;
         }
+        lmb lmbVar = this.g;
+        if (lmbVar.L1 == null) {
+            return false;
+        }
+        int b = co9Var.b();
+        int b2 = co9Var2.b();
+        lmbVar.L1.documents.add(b2, lmbVar.L1.documents.remove(b));
+        lmbVar.m1.j(b, b2);
+        this.f = b2;
+        return true;
+    }
+
+    @Override // b66
+    public final void q(co9 co9Var, int i) {
+        lmb lmbVar = this.g;
+        if (i != 0 || lmbVar.o1 == null || this.f <= 0) {
+            if (i == 2) {
+                lmbVar.o1 = ((pkb) co9Var.a).getSticker();
+            }
+        } else {
+            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
+            tL_stickers_changeStickerPosition.position = this.f;
+            tL_stickers_changeStickerPosition.sticker = l47.c0(lmbVar.o1, "").document;
+            this.f = -1;
+            lmbVar.o1 = null;
+        }
+    }
+
+    @Override // b66
+    public final void r(co9 co9Var) {
+    }
+
+    @Override // b66
+    public final void p(RecyclerView recyclerView, co9 co9Var, co9 co9Var2, int i, int i2, int i3) {
     }
 }

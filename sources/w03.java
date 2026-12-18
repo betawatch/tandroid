@@ -1,51 +1,59 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class w03 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class w03 extends jh0 {
+    private final i13 _context;
+    private transient v03 intercepted;
 
-    public /* synthetic */ w03(byte b) {
-        this.a = b;
+    public w03(v03 v03Var) {
+        this(v03Var, v03Var != null ? v03Var.getContext() : null);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
+    @Override // v03
+    public i13 getContext() {
+        i13 i13Var = this._context;
+        i13Var.getClass();
+        return i13Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return bm.M(16.0f);
-            case 1:
-                return (int) paint.measureText(charSequence, i, i2);
-            case 2:
-                return bm.M(12.0f);
-            case 3:
-                return bm.M(12.0f);
-            default:
-                return bm.M(16.0f);
+    public final v03 intercepted() {
+        v03 v03Var = this.intercepted;
+        if (v03Var != null) {
+            return v03Var;
         }
+        l13 l13Var = (l13) getContext().get(uq5.a);
+        v03 nu3Var = l13Var != null ? new nu3(l13Var, this) : this;
+        this.intercepted = nu3Var;
+        return nu3Var;
     }
 
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // jh0
+    public void releaseIntercepted() {
+        Unsafe unsafe;
+        long j;
+        v03 v03Var = this.intercepted;
+        if (v03Var != null && v03Var != this) {
+            g13 g13Var = getContext().get(uq5.a);
+            g13Var.getClass();
+            nu3 nu3Var = (nu3) v03Var;
+            do {
+                unsafe = ey.a;
+                j = nu3.n;
+            } while (unsafe.getObjectVolatile(nu3Var, j) == hd8.b);
+            Object objectVolatile = unsafe.getObjectVolatile(nu3Var, j);
+            ad1 ad1Var = objectVolatile instanceof ad1 ? (ad1) objectVolatile : null;
+            if (ad1Var != null) {
+                ad1Var.n();
+            }
+        }
+        this.intercepted = nt2.b;
     }
 
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public w03(v03 v03Var, i13 i13Var) {
+        super(v03Var);
+        this._context = i13Var;
     }
 }

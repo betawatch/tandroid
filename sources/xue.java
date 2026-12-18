@@ -1,112 +1,28 @@
 // default package
 
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class xue extends mve {
-    public final int a;
-    public final jzd b;
+public final class xue extends xsc {
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    public xue(jzd jzdVar) {
-        jzdVar.getClass();
-        this.b = jzdVar;
-        fkc u = jzdVar.entrySet().u();
-        int i = 0;
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            int a = ((mve) entry.getKey()).a();
-            i = i < a ? a : i;
-            int a2 = ((mve) entry.getValue()).a();
-            if (i < a2) {
-                i = a2;
-            }
-        }
-        int i2 = i + 1;
-        this.a = i2;
-        if (i2 > 8) {
-            throw new in2("Exceeded cutoff limit for max depth of cbor value");
-        }
+    public xue(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
-    @Override // mve
-    public final int a() {
-        return this.a;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.b;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        int compareTo;
-        mve mveVar = (mve) obj;
-        int zza = mveVar.zza();
-        int c = mve.c((byte) -96);
-        if (c != zza) {
-            return c - mveVar.zza();
-        }
-        jzd jzdVar = ((xue) mveVar).b;
-        jzd jzdVar2 = this.b;
-        if (jzdVar2.d.size() != jzdVar.d.size()) {
-            return jzdVar2.d.size() - jzdVar.d.size();
-        }
-        fkc u = jzdVar2.entrySet().u();
-        fkc u2 = jzdVar.entrySet().u();
-        do {
-            if (!u.hasNext() && !u2.hasNext()) {
-                return 0;
-            }
-            Map.Entry entry = (Map.Entry) u.next();
-            Map.Entry entry2 = (Map.Entry) u2.next();
-            int compareTo2 = ((mve) entry.getKey()).compareTo((mve) entry2.getKey());
-            if (compareTo2 != 0) {
-                return compareTo2;
-            }
-            compareTo = ((mve) entry.getValue()).compareTo((mve) entry2.getValue());
-        } while (compareTo == 0);
-        return compareTo;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && xue.class == obj.getClass()) {
-            return this.b.equals(((xue) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(mve.c((byte) -96)), this.b});
-    }
-
-    public final String toString() {
-        jzd jzdVar = this.b;
-        if (jzdVar.isEmpty()) {
-            return "{}";
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        fkc u = jzdVar.entrySet().u();
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            linkedHashMap.put(((mve) entry.getKey()).toString().replace("\n", "\n  "), ((mve) entry.getValue()).toString().replace("\n", "\n  "));
-        }
-        fsd fsdVar = new fsd();
-        StringBuilder sb = new StringBuilder("{\n  ");
-        try {
-            hgf.a(sb, linkedHashMap.entrySet().iterator(), fsdVar);
-            sb.append("\n}");
-            return sb.toString();
-        } catch (IOException e) {
-            l57.a(e);
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            wd5.o();
             return null;
         }
-    }
-
-    @Override // mve
-    public final int zza() {
-        return mve.c((byte) -96);
+        this.b = true;
+        return this.c;
     }
 }

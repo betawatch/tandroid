@@ -1,496 +1,360 @@
 // default package
 
-import android.content.ClipboardManager;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
+import android.content.SharedPreferences;
+import android.graphics.Point;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.style.ForegroundColorSpan;
+import android.os.Build;
+import android.provider.Settings;
 import android.view.View;
-import android.widget.EditText;
-import android.widget.FrameLayout;
+import android.view.WindowManager;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.PopupWindow;
-import android.widget.TextView;
-import java.util.ArrayList;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class a6d extends FrameLayout {
-    public final Rect E;
-    public final Rect F;
-    public final int[] G;
-    public final int[] H;
-    public final ta5 I;
-    public final od J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public final TextView[] O;
-    public final EditText a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
-    public final cyb e;
-    public Runnable f;
-    public Runnable h;
-    public Runnable n;
-    public Runnable r;
-    public PopupWindow s;
-    public boolean w;
-    public LinearLayout x;
-    public ImageView y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class a6d implements VoIPService.StateListener, r18 {
+    public static boolean W = false;
+    public static a6d X;
+    public static a6d Y;
+    public static int Z;
+    public final int I;
+    public final int J;
+    public boolean K;
+    public boolean L;
+    public float M;
+    public float N;
+    public boolean O;
+    public long P;
+    public int Q;
+    public AnimatorSet S;
+    public final i8c a;
+    public final z5d b;
+    public WindowManager c;
+    public WindowManager.LayoutParams d;
+    public boolean e;
+    public final int f;
+    public final int h;
+    public final View n;
+    public final e7d r;
+    public final e7d s;
+    public float w;
+    public ValueAnimator x;
+    public final grb y = new grb(this, 23);
+    public final float[] H = new float[2];
+    public final rw R = new rw(13);
+    public final x5d T = new x5d(this, 0);
+    public final x5d U = new x5d(this, 1);
+    public final y5d V = new y5d();
 
-    public a6d(int i, cyb cybVar, Context context, boolean z) {
-        super(context);
-        this.E = new Rect();
-        this.F = new Rect();
-        this.G = new int[2];
-        this.H = new int[2];
-        byte b = 4;
-        this.I = new ta5(this, (byte) 4);
-        this.J = new od(this, b);
-        this.O = new TextView[3];
-        this.e = cybVar;
-        int M = bm.M(16.0f);
-        int i2 = gyb.U6;
-        Drawable Y = gyb.Y(M, gyb.p1(0.5f, gyb.u0(i2, cybVar)));
-        ezb K = izb.K(0.5f, i2);
-        setBackground(Y);
-        izb.j(this, Y, K, null, cybVar);
-        final byte b2 = 0;
-        setPadding(bm.M(20.0f), 0, bm.M(11.0f), 0);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(15.0f);
-        textView.setGravity(17);
-        textView.setIncludeFontPadding(false);
-        StringBuilder sb = new StringBuilder();
-        final byte b3 = 1;
-        sb.append(i + 1);
-        sb.append(".");
-        textView.setText(sb.toString());
-        izb.X(textView, gyb.u6, cybVar);
-        addView(textView, l3f.d(22, -2.0f, 16, 0.0f, 0.0f, 8.0f, 0.0f));
-        setClipChildren(false);
-        EditText editText = new EditText(context);
-        this.a = editText;
-        editText.setTextSize(16.0f);
-        editText.setGravity(16);
-        editText.setBackground(null);
-        editText.setPadding(0, bm.M(15.0f), 0, bm.M(15.0f));
-        editText.setIncludeFontPadding(false);
-        editText.setSingleLine(true);
-        editText.setImeOptions(5);
-        editText.setTypeface(Typeface.DEFAULT);
-        izb.D(editText, gyb.t6, cybVar);
-        izb.X(editText, gyb.A6, cybVar);
-        editText.setHint("");
-        editText.setOnFocusChangeListener(new cu0(this, (byte) 21));
-        editText.addTextChangedListener(new m5d(this, b3));
-        addView(editText, l3f.d(-1, -1.0f, 16, 30.0f, 0.0f, z ? 64.0f : 8.0f, 0.0f));
-        editText.setOnEditorActionListener(new hmc(this, b));
-        FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, l3f.e(-2, -2, 21));
+    public a6d(Context context, int i, int i2, boolean z) {
+        this.f = i;
+        this.h = i2;
+        float f = i2 * 0.4f;
+        int i3 = ((int) ((f * 1.05f) - f)) / 2;
+        this.J = i3;
+        float f2 = i * 0.4f;
+        int i4 = ((int) ((1.05f * f2) - f2)) / 2;
+        this.I = i4;
+        i8c i8cVar = new i8c(this, context, context.getDrawable(R.drawable.calls_pip_outershadow));
+        this.a = i8cVar;
+        i8cVar.setWillNotDraw(false);
+        i8cVar.setPadding(i4, i3, i4, i3);
+        z5d z5dVar = new z5d(this, context);
+        this.b = z5dVar;
+        e7d e7dVar = new e7d(context, false, true);
+        this.s = e7dVar;
+        e7dVar.e0 = (byte) 3;
+        e7d e7dVar2 = new e7d(context, false, true);
+        this.r = e7dVar2;
+        e7dVar2.d.setMirror(true);
+        z5dVar.addView(e7dVar);
+        z5dVar.addView(e7dVar2);
+        z5dVar.setBackgroundColor(-7829368);
+        i8cVar.addView(z5dVar);
+        i8cVar.setClipChildren(false);
+        i8cVar.setClipToPadding(false);
         if (z) {
-            TextView textView2 = new TextView(context);
-            this.c = textView2;
-            textView2.setTextSize(14.0f);
-            textView2.setTypeface(bm.o());
-            textView2.setGravity(17);
-            ft8.y(textView2, gyb.k6, cybVar, null, 2131742588);
-            textView2.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(6.0f));
-            int M2 = bm.M(28.0f);
-            int i3 = gyb.X5;
-            ShapeDrawable Y2 = gyb.Y(M2, gyb.u0(i3, cybVar));
-            ezb M3 = izb.M(i3);
-            textView2.setBackground(Y2);
-            izb.j(textView2, Y2, M3, null, cybVar);
-            textView2.setOnClickListener(new View.OnClickListener(this) { // from class: y5d
-                public final /* synthetic */ a6d b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    CharSequence text;
-                    byte b4 = b2;
-                    a6d a6dVar = this.b;
-                    switch (b4) {
-                        case 0:
-                            EditText editText2 = a6dVar.a;
-                            try {
-                                ClipboardManager clipboardManager = (ClipboardManager) a6dVar.getContext().getSystemService("clipboard");
-                                if (clipboardManager != null && clipboardManager.hasPrimaryClip() && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() > 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                                    editText2.setText(text.toString().trim());
-                                    editText2.setSelection(editText2.getText().length());
-                                    Runnable runnable = a6dVar.h;
-                                    if (runnable != null) {
-                                        runnable.run();
-                                        break;
-                                    }
-                                }
-                            } catch (Exception unused) {
-                                return;
-                            }
-                            break;
-                        default:
-                            EditText editText3 = a6dVar.a;
-                            editText3.setText("");
-                            editText3.setSelection(0);
-                            break;
-                    }
-                }
-            });
-            frameLayout.addView(textView2, l3f.e(-2, -2, 17));
-        } else {
-            this.c = null;
+            View view = new View(context);
+            this.n = view;
+            view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{lq2.o(-16777216, 76), 0}));
+            z5dVar.addView(view, -1, cm.M(60.0f));
+            ImageView imageView = new ImageView(context);
+            imageView.setImageResource(R.drawable.pip_close);
+            imageView.setPadding(cm.M(8.0f), cm.M(8.0f), cm.M(8.0f), cm.M(8.0f));
+            imageView.setContentDescription(on6.M0(2131752000, null));
+            z5dVar.addView(imageView, zdf.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
+            ImageView imageView2 = new ImageView(context);
+            imageView2.setImageResource(R.drawable.pip_enlarge);
+            imageView2.setPadding(cm.M(8.0f), cm.M(8.0f), cm.M(8.0f), cm.M(8.0f));
+            imageView2.setContentDescription(on6.M0(2131747423, null));
+            z5dVar.addView(imageView2, zdf.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
+            byte b = 18;
+            imageView.setOnClickListener(new p20(b));
+            imageView2.setOnClickListener(new n0c(this, context, b));
         }
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        izb.s(imageView, gyb.s6, cybVar, PorterDuff.Mode.SRC_IN);
-        imageView.setImageResource(R.drawable.ic_ab_close);
-        int i4 = gyb.c6;
-        zv9 c0 = gyb.c0(gyb.u0(i4, cybVar), 3, -1);
-        ezb M4 = izb.M(i4);
-        imageView.setBackground(c0);
-        izb.j(imageView, c0, null, M4, cybVar);
-        imageView.setVisibility(8);
-        imageView.setFocusable(false);
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: y5d
-            public final /* synthetic */ a6d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                CharSequence text;
-                byte b4 = b3;
-                a6d a6dVar = this.b;
-                switch (b4) {
-                    case 0:
-                        EditText editText2 = a6dVar.a;
-                        try {
-                            ClipboardManager clipboardManager = (ClipboardManager) a6dVar.getContext().getSystemService("clipboard");
-                            if (clipboardManager != null && clipboardManager.hasPrimaryClip() && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() > 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                                editText2.setText(text.toString().trim());
-                                editText2.setSelection(editText2.getText().length());
-                                Runnable runnable = a6dVar.h;
-                                if (runnable != null) {
-                                    runnable.run();
-                                    break;
-                                }
-                            }
-                        } catch (Exception unused) {
-                            return;
-                        }
-                        break;
-                    default:
-                        EditText editText3 = a6dVar.a;
-                        editText3.setText("");
-                        editText3.setSelection(0);
-                        break;
-                }
-            }
-        });
-        frameLayout.addView(imageView, l3f.e(28, 28, 17));
-        e();
-        d();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.registerStateListener(this);
+        }
+        g();
     }
 
-    public final void a() {
-        PopupWindow popupWindow = this.s;
-        if (popupWindow == null || !popupWindow.isShowing()) {
+    public static void a(LaunchActivity launchActivity) {
+        a6d a6dVar = X;
+        if (a6dVar == null || Y != null || W || a6dVar.a.getParent() == null || Settings.canDrawOverlays(launchActivity) == a6dVar.e) {
             return;
         }
-        this.s.dismiss();
+        int i = a6dVar.Q;
+        int i2 = a6dVar.f;
+        int i3 = a6dVar.h;
+        b();
+        f(launchActivity, i, i2, i3, 0);
     }
 
-    public final boolean b() {
-        String lowerCase = this.a.getText().toString().trim().toLowerCase();
-        if (lowerCase.isEmpty()) {
-            return true;
+    public static void b() {
+        if (W) {
+            return;
         }
-        for (String str : WalletEngine2.getMnemonicWordlist()) {
-            if (str.equals(lowerCase)) {
-                return true;
+        a6d a6dVar = Y;
+        if (a6dVar != null) {
+            a6dVar.c();
+        }
+        a6d a6dVar2 = X;
+        if (a6dVar2 != null) {
+            a6dVar2.c();
+        }
+        Y = null;
+        X = null;
+        b6d.d();
+    }
+
+    public static a6d d() {
+        a6d a6dVar = Y;
+        return a6dVar != null ? a6dVar : X;
+    }
+
+    public static void f(Activity activity, int i, int i2, int i3, int i4) {
+        if (X != null || VideoCapturerDevice.eglBase == null) {
+            return;
+        }
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        float f = i3;
+        float f2 = f * 0.4f;
+        float f3 = i2;
+        float f4 = 0.4f * f3;
+        layoutParams.height = (int) ((f * 0.25f) + ((((int) ((f2 * 1.05f) - f2)) / 2) << 1));
+        layoutParams.width = (int) ((f3 * 0.25f) + ((((int) ((1.05f * f4) - f4)) / 2) << 1));
+        layoutParams.gravity = 51;
+        layoutParams.format = -3;
+        if (!Settings.canDrawOverlays(activity)) {
+            layoutParams.type = 2;
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            layoutParams.type = 2038;
+        } else {
+            layoutParams.type = 2003;
+        }
+        layoutParams.flags = 16778120;
+        a6d a6dVar = new a6d(activity, i2, i3, false);
+        X = a6dVar;
+        a6dVar.e = Settings.canDrawOverlays(activity);
+        WindowManager windowManager = X.e ? (WindowManager) a.b.getSystemService("window") : (WindowManager) activity.getSystemService("window");
+        a6d a6dVar2 = X;
+        a6dVar2.Q = i;
+        a6dVar2.c = windowManager;
+        a6dVar2.d = layoutParams;
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("voippipconfig", 0);
+        float f5 = sharedPreferences.getFloat("relativeX", 1.0f);
+        float f6 = sharedPreferences.getFloat("relativeY", 0.0f);
+        a6d a6dVar3 = X;
+        a6dVar3.getClass();
+        Point point = cm.q;
+        float f7 = point.x;
+        float f8 = point.y;
+        float M = cm.M(16.0f);
+        float M2 = cm.M(16.0f);
+        float M3 = cm.M(60.0f);
+        float M4 = cm.M(16.0f);
+        float f9 = a6dVar3.f * 0.25f;
+        float f10 = a6dVar3.h * 0.25f;
+        z5d z5dVar = a6dVar3.b;
+        if (z5dVar.getMeasuredWidth() != 0) {
+            f9 = z5dVar.getMeasuredWidth();
+        }
+        if (z5dVar.getMeasuredWidth() != 0) {
+            f10 = z5dVar.getMeasuredHeight();
+        }
+        WindowManager.LayoutParams layoutParams2 = a6dVar3.d;
+        layoutParams2.x = (int) (((((f7 - M) - M2) - f9) * f5) - (a6dVar3.I - M));
+        layoutParams2.y = (int) (((((f8 - M3) - M4) - f10) * f6) - (a6dVar3.J - M3));
+        cm.Q3(a6dVar3.c, a6dVar3.a, layoutParams2);
+        v18.e().a(X, v18.E2);
+        windowManager.addView(X.a, layoutParams);
+        X.r.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), null);
+        X.s.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), X.V);
+        if (i4 == 0) {
+            X.a.setScaleX(0.5f);
+            X.a.setScaleY(0.5f);
+            X.a.setAlpha(0.0f);
+            X.a.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).start();
+            if (VoIPService.getSharedInstance() != null) {
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                a6d a6dVar4 = X;
+                sharedInstance.setSinks(a6dVar4.r.d, a6dVar4.s.d);
+            }
+        } else if (i4 == 1) {
+            X.a.setAlpha(0.0f);
+            if (VoIPService.getSharedInstance() != null) {
+                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                a6d a6dVar5 = X;
+                sharedInstance2.setBackgroundSinks(a6dVar5.r.d, a6dVar5.s.d);
             }
         }
-        return false;
+        b6d.d();
     }
 
     public final void c() {
-        Rect rect = this.E;
-        getWindowVisibleDisplayFrame(rect);
-        int[] iArr = this.G;
-        getLocationOnScreen(iArr);
-        int[] iArr2 = this.H;
-        getLocationInWindow(iArr2);
-        Rect rect2 = this.F;
-        if (!getLocalVisibleRect(rect2)) {
-            a();
-            return;
+        this.r.d.e();
+        this.s.d.e();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.unregisterStateListener(this);
         }
-        rect2.offset(iArr[0], iArr[1]);
-        if (!Rect.intersects(rect2, rect)) {
-            a();
-            return;
+        this.a.setVisibility(8);
+        if (this.a.getParent() != null) {
+            z5d z5dVar = this.b;
+            float[] fArr = this.H;
+            int i = z5d.h;
+            z5dVar.getClass();
+            Point point = cm.q;
+            float f = point.x;
+            float f2 = point.y;
+            a6d a6dVar = z5dVar.f;
+            int i2 = a6dVar.d.x;
+            z5d z5dVar2 = a6dVar.b;
+            float left = z5dVar2.getLeft() + i2;
+            float f3 = z5dVar.b;
+            fArr[0] = (left - f3) / (((f - f3) - z5dVar.c) - z5dVar2.getMeasuredWidth());
+            float top = z5dVar2.getTop() + a6dVar.d.y;
+            float f4 = z5dVar.d;
+            fArr[1] = (top - f4) / (((f2 - f4) - z5dVar.e) - z5dVar2.getMeasuredHeight());
+            fArr[0] = Math.min(1.0f, Math.max(0.0f, fArr[0]));
+            fArr[1] = Math.min(1.0f, Math.max(0.0f, fArr[1]));
+            a.b.getSharedPreferences("voippipconfig", 0).edit().putFloat("relativeX", Math.min(1.0f, Math.max(0.0f, this.H[0]))).putFloat("relativeY", Math.min(1.0f, Math.max(0.0f, this.H[1]))).apply();
+            try {
+                this.c.removeView(this.a);
+            } catch (Throwable th) {
+                pj4.g(th, true);
+            }
         }
-        LinearLayout linearLayout = (LinearLayout) this.s.getContentView();
-        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(260.0f), rect.width()), TLObject.FLAG_31), 0);
-        int measuredWidth = linearLayout.getMeasuredWidth();
-        int measuredHeight = linearLayout.getMeasuredHeight();
-        int M = bm.M(9.0f);
-        int i = ((getHeight() + iArr[1]) + M) + measuredHeight > rect.bottom ? 1 : 0;
-        if (i != 0 && (iArr[1] - M) - measuredHeight < rect.top) {
-            a();
-            return;
-        }
-        if (linearLayout.indexOfChild(this.y) != i) {
-            linearLayout.removeView(this.y);
-            linearLayout.addView(this.y, i);
-            this.y.setRotation(i != 0 ? 180.0f : 0.0f);
-        }
-        int max = Math.max(rect.left, Math.min(((getWidth() - measuredWidth) / 2) + iArr[0], rect.right - measuredWidth));
-        int height = i != 0 ? (iArr[1] - M) - measuredHeight : getHeight() + iArr[1] + M;
-        int i2 = (max + iArr2[0]) - iArr[0];
-        int i3 = (height + iArr2[1]) - iArr[1];
-        if (!this.s.isShowing()) {
-            this.s.setWidth(measuredWidth);
-            this.s.setHeight(measuredHeight);
-            this.s.showAtLocation(this, 51, i2, i3);
-            getViewTreeObserver().addOnGlobalLayoutListener(this.I);
-            getViewTreeObserver().addOnScrollChangedListener(this.J);
-        } else if (this.K != i2 || this.L != i3 || this.M != measuredWidth || this.N != measuredHeight) {
-            this.s.update(i2, i3, measuredWidth, measuredHeight);
-        }
-        this.K = i2;
-        this.L = i3;
-        this.M = measuredWidth;
-        this.N = measuredHeight;
+        v18.e().n(this, v18.E2);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0045, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r4.getPrimaryClip().getItemAt(0).getText()) != false) goto L16;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d() {
-        EditText editText = this.a;
-        boolean z = true;
-        boolean z2 = editText.getText().length() > 0;
-        try {
-            ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
-            if (clipboardManager != null && clipboardManager.hasPrimaryClip() && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() > 0) {
-            }
-        } catch (Exception unused) {
-        }
-        z = false;
-        TextView textView = this.c;
-        if (textView != null) {
-            textView.setVisibility((z2 || !z) ? 8 : 0);
-        }
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setVisibility((z2 && editText.hasFocus()) ? 0 : 8);
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v18.E2) {
+            b();
         }
     }
 
     public final void e() {
-        izb.X(this.b, this.w ? gyb.k7 : this.w || this.a.getText().length() > 0 ? gyb.A6 : gyb.u6, this.e);
-    }
-
-    public final void f(String str) {
-        if (!this.a.hasFocus() || TextUtils.isEmpty(str) || str.length() < 1 || WalletEngine2.getMnemonicWordlist().length == 0) {
-            a();
+        VoIPService sharedInstance;
+        if (this.e || whf.a(a.b) || (sharedInstance = VoIPService.getSharedInstance()) == null || !this.K) {
             return;
         }
-        ArrayList arrayList = new ArrayList();
-        byte b = 0;
-        for (String str2 : WalletEngine2.getMnemonicWordlist()) {
-            if (str2.startsWith(str) && !str2.equals(str)) {
-                arrayList.add(str2);
-                if (arrayList.size() >= 3) {
-                    break;
-                }
-            }
+        sharedInstance.setVideoState(false, 1);
+    }
+
+    public final void g() {
+        boolean z = this.b.getMeasuredWidth() != 0;
+        boolean z2 = this.L;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            this.L = sharedInstance.getRemoteVideoState() == 2;
+            this.K = sharedInstance.getVideoState(false) == 2 || sharedInstance.getVideoState(false) == 1;
+            e7d e7dVar = this.r;
+            e7dVar.d.setMirror(sharedInstance.isFrontFaceCamera());
+            e7dVar.setIsScreencast(sharedInstance.isScreencast());
+            e7dVar.d(false, 1.0f);
         }
-        if (arrayList.isEmpty()) {
-            a();
+        boolean z3 = this.L;
+        if (!z) {
+            this.w = z3 ? 1.0f : 0.0f;
             return;
         }
-        Context context = getContext();
-        PopupWindow popupWindow = this.s;
-        TextView[] textViewArr = this.O;
-        if (popupWindow == null) {
-            PopupWindow popupWindow2 = new PopupWindow(context);
-            this.s = popupWindow2;
-            popupWindow2.setOutsideTouchable(false);
-            this.s.setFocusable(false);
-            this.s.setInputMethodMode(1);
-            this.s.setBackgroundDrawable(null);
-            this.s.setElevation(bm.M(8.0f));
-            LinearLayout linearLayout = new LinearLayout(context);
-            linearLayout.setOrientation(1);
-            linearLayout.setClipToPadding(false);
-            ImageView imageView = new ImageView(context);
-            this.y = imageView;
-            imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-            this.y.setColorFilter(new PorterDuffColorFilter(-872415232, PorterDuff.Mode.SRC_IN));
-            this.y.setImageResource(R.drawable.wallet_tooltip_arrow);
-            linearLayout.addView(this.y, l3f.t(18, 9, 1, 0, 0, 0, 0));
-            LinearLayout linearLayout2 = new LinearLayout(context);
-            this.x = linearLayout2;
-            linearLayout2.setOrientation(0);
-            this.x.setGravity(16);
-            this.x.setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
-            this.x.setClipToPadding(false);
-            GradientDrawable gradientDrawable = new GradientDrawable();
-            gradientDrawable.setColor(-872415232);
-            gradientDrawable.setCornerRadius(bm.M(8.0f));
-            this.x.setBackground(gradientDrawable);
-            int i = 0;
-            while (i < 3) {
-                TextView textView = new TextView(context);
-                textView.setTextSize(14.0f);
-                textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
-                textView.setGravity(17);
-                textView.setIncludeFontPadding(false);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setMaxWidth(bm.M(140.0f));
-                textView.setPadding(bm.M(14.0f), bm.M(9.0f), bm.M(14.0f), bm.M(9.0f));
-                textView.setVisibility(8);
-                textView.setOnClickListener(new z5d(this, i, b));
-                textViewArr[i] = textView;
-                this.x.addView(textView, l3f.t(-2, -2, 16, i == 0 ? 0 : 12, 0, 0, 0));
-                i++;
+        if (z2 != z3) {
+            ValueAnimator valueAnimator = this.x;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            linearLayout.addView(this.x, l3f.o(-2, -2));
-            this.s.setContentView(linearLayout);
-            this.s.setWidth(-2);
-            this.s.setHeight(-2);
-            this.s.setOnDismissListener(new z6(this, (byte) 7));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, this.L ? 1.0f : 0.0f);
+            this.x = ofFloat;
+            ofFloat.addUpdateListener(this.y);
+            this.x.setDuration(300L).setInterpolator(i83.f);
+            this.x.start();
         }
-        int i2 = 0;
-        while (i2 < 3) {
-            TextView textView2 = textViewArr[i2];
-            if (i2 < arrayList.size()) {
-                String str3 = (String) arrayList.get(i2);
-                SpannableString spannableString = new SpannableString(str3);
-                int min = Math.min(str.length(), str3.length());
-                spannableString.setSpan(new ForegroundColorSpan(-4539718), 0, min, 33);
-                spannableString.setSpan(new ForegroundColorSpan(-1), min, str3.length(), 33);
-                textView2.setText(spannableString);
-                textView2.setBackground(i2 == 0 ? gyb.Y(bm.M(5.0f), 452984831) : null);
-                textView2.setVisibility(0);
-            } else {
-                textView2.setText("");
-                textView2.setBackground(null);
-                textView2.setVisibility(8);
-            }
-            i2++;
-        }
-        c();
     }
 
-    public String getWord() {
-        return this.a.getText().toString().trim();
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraSwitch(boolean z) {
+        g();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onMediaStateUpdated(int i, int i2) {
+        b6d.d();
+        g();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(256.0f), View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), i2);
-    }
-
-    public void setError(boolean z) {
-        if (this.w != z) {
-            this.w = z;
-            ImageView imageView = this.d;
-            EditText editText = this.a;
-            cyb cybVar = this.e;
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onScreenOnChange(boolean z) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
             if (z) {
-                int M = bm.M(16.0f);
-                int i = gyb.l7;
-                ShapeDrawable Y = gyb.Y(M, gyb.p1(0.24f, gyb.u0(i, cybVar)));
-                ezb K = izb.K(0.24f, i);
-                setBackground(Y);
-                izb.j(this, Y, K, null, cybVar);
-                int i2 = gyb.k7;
-                izb.X(this.b, i2, cybVar);
-                izb.X(editText, i2, cybVar);
-                if (imageView != null) {
-                    izb.s(imageView, i2, cybVar, PorterDuff.Mode.SRC_IN);
+                if (sharedInstance.getVideoState(false) == 1) {
+                    sharedInstance.setVideoState(false, 2);
                 }
-                bm.E3(this);
-            } else {
-                int M2 = bm.M(16.0f);
-                int i3 = gyb.U6;
-                ShapeDrawable Y2 = gyb.Y(M2, gyb.p1(0.5f, gyb.u0(i3, cybVar)));
-                ezb K2 = izb.K(0.5f, i3);
-                setBackground(Y2);
-                izb.j(this, Y2, K2, null, cybVar);
-                izb.X(editText, gyb.A6, cybVar);
-                if (imageView != null) {
-                    izb.s(imageView, gyb.s6, cybVar, PorterDuff.Mode.SRC_IN);
-                }
-                e();
-                d();
-            }
-            Runnable runnable = this.n;
-            if (runnable != null) {
-                runnable.run();
+            } else if (this.K) {
+                sharedInstance.setVideoState(false, 1);
             }
         }
     }
 
-    public void setOnErrorClearListener(Runnable runnable) {
-        this.n = runnable;
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onStateChanged(int i) {
+        if (i == 11 || i == 17 || i == 4 || i == 10) {
+            cm.g3(new f5b((byte) 13), 200L);
+        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            b();
+        } else if (i != 3 || sharedInstance.isVideoAvailable()) {
+            g();
+        } else {
+            b();
+        }
     }
 
-    public void setOnNextListener(Runnable runnable) {
-        this.r = runnable;
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onAudioSettingsChanged() {
     }
 
-    public void setOnPasteListener(Runnable runnable) {
-        this.h = runnable;
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraFirstFrameAvailable() {
     }
 
-    public void setOnTextChangedListener(Runnable runnable) {
-        this.f = runnable;
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onSignalBarsCountChanged(int i) {
     }
 
-    public void setText(String str) {
-        EditText editText = this.a;
-        editText.setText(str);
-        editText.setSelection(str.length());
-        setError(false);
-        e();
-        d();
-        a();
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onVideoAvailableChange(boolean z) {
     }
 }

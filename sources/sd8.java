@@ -1,34 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sd8 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sd8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hf8 b;
+    public final /* synthetic */ co2 b;
 
-    public /* synthetic */ sd8(hf8 hf8Var, byte b) {
+    public /* synthetic */ sd8(co2 co2Var, byte b) {
         this.a = b;
-        this.b = hf8Var;
+        this.b = co2Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hf8 hf8Var = this.b;
+        co2 co2Var = this.b;
         switch (b) {
             case 0:
-                hf8Var.i2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hf8Var.invalidate();
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hf8Var.U2 = floatValue;
-                hf8Var.S2.setTransitionProgress(floatValue);
+                co2Var.E(1.0f);
                 break;
             default:
-                hf8Var.x0(valueAnimator);
+                co2Var.E(1.0f);
                 break;
         }
     }

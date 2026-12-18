@@ -1,138 +1,87 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zf7 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class zf7 extends an9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ tn0 d;
+    public final /* synthetic */ f20 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ zb8 h;
 
-    public /* synthetic */ zf7(oj7 oj7Var, byte b) {
-        this.a = b;
-        this.b = oj7Var;
+    public zf7(zb8 zb8Var, Context context, tn0 tn0Var, f20 f20Var, boolean z) {
+        this.h = zb8Var;
+        this.c = context;
+        this.d = tn0Var;
+        this.e = f20Var;
+        this.f = z;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x005d, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0062, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00c3, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L67;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x00c8, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L57;
-     */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        TLRPC.Dialog dialog;
-        int i;
-        int i2;
-        byte b = this.a;
-        oj7 oj7Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) obj;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) obj2;
-                ti7 ti7Var = oj7Var.t4;
-                int i3 = ti7Var == null ? Integer.MIN_VALUE : ti7Var.j.get(dialog2.id, TLObject.FLAG_31);
-                ti7 ti7Var2 = oj7Var.t4;
-                int i4 = ti7Var2 == null ? Integer.MIN_VALUE : ti7Var2.j.get(dialog3.id, TLObject.FLAG_31);
-                if (!(dialog2 instanceof TLRPC.TL_dialogFolder)) {
-                    break;
-                } else {
-                    break;
-                }
-                if (i3 != Integer.MIN_VALUE) {
-                    if (i4 != Integer.MIN_VALUE) {
-                        if (i3 <= i4) {
-                            if (i3 >= i4) {
-                                return 0;
-                            }
-                        }
-                        return 1;
-                    }
-                    return -1;
-                }
-                if (i4 == Integer.MIN_VALUE) {
-                    sy6 mediaDataController = oj7Var.getMediaDataController();
-                    long i5 = si3.i(dialog2, mediaDataController.T(dialog2.id, 0L));
-                    long i6 = si3.i(dialog3, mediaDataController.T(dialog3.id, 0L));
-                    if (i5 >= i6) {
-                        if (i5 <= i6) {
-                            return 0;
-                        }
-                        return -1;
-                    }
-                }
-                return 1;
-            case 1:
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) obj;
-                TLRPC.Dialog dialog5 = (TLRPC.Dialog) obj2;
-                if (!(dialog4 instanceof TLRPC.TL_dialogFolder)) {
-                    break;
-                } else {
-                    break;
-                }
-                if (dialog4.pinned) {
-                    if (dialog5.pinned) {
-                        int i7 = dialog4.pinnedNum;
-                        int i8 = dialog5.pinnedNum;
-                        if (i7 >= i8) {
-                            if (i7 <= i8) {
-                                return 0;
-                            }
-                        }
-                        return 1;
-                    }
-                    return -1;
-                }
-                if (!dialog5.pinned) {
-                    sy6 mediaDataController2 = oj7Var.getMediaDataController();
-                    long i9 = si3.i(dialog4, mediaDataController2.T(dialog4.id, 0L));
-                    long i10 = si3.i(dialog5, mediaDataController2.T(dialog5.id, 0L));
-                    if (i9 >= i10) {
-                        if (i9 <= i10) {
-                            return 0;
-                        }
-                        return -1;
-                    }
-                }
-                return 1;
-            case 2:
-                si7 si7Var = (si7) obj2;
-                TLRPC.Dialog dialog6 = ((si7) obj).d;
-                if (dialog6 != null && (dialog = si7Var.d) != null) {
-                    return oj7Var.v4.compare(dialog6, dialog);
-                }
-                if (si7Var.d != null) {
-                    return 1;
-                }
-                return dialog6 != null ? -1 : 0;
-            case 3:
-                SparseIntArray sparseIntArray = oj7Var.H0;
-                i = sparseIntArray.get(((qu8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray.get(((qu8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                break;
-            default:
-                SparseIntArray sparseIntArray2 = oj7Var.G0;
-                i = sparseIntArray2.get(((qu8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray2.get(((qu8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                break;
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return true;
+    }
+
+    @Override // gn9
+    public final int b() {
+        return this.h.x0.size();
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        return ed2.c((ug7) this.h.x0.get((r1.size() - 1) - i)).ordinal();
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        boolean z;
+        mg7 d;
+        zb8 zb8Var = this.h;
+        ArrayList arrayList = zb8Var.x0;
+        ug7 ug7Var = (ug7) arrayList.get((arrayList.size() - 1) - i);
+        View view = co9Var.a;
+        if (!(view instanceof bf2)) {
+            if (view instanceof hn1) {
+                ((hn1) view).setMessageObject(ug7Var);
+                return;
+            }
+            return;
         }
-        return i - i2;
+        bf2 bf2Var = (bf2) view;
+        pg7 pg7Var = zb8Var.y0;
+        if (pg7Var == null || (d = pg7Var.d(ug7Var)) == null) {
+            z = false;
+        } else {
+            z = d.c != 0;
+        }
+        pg7 pg7Var2 = zb8Var.y0;
+        bf2Var.D3(ug7Var, pg7Var2, pg7Var2 != null, z, false, false);
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        bg7 bg7Var = this.h.I0;
+        ed2 ed2Var = ed2.P[i];
+        boolean b = ed2Var.b();
+        Context context = this.c;
+        if (!b) {
+            yf7 yf7Var = new yf7(this, context, ztc.w0, bg7Var);
+            yf7Var.l6 = true;
+            return new lm9(yf7Var);
+        }
+        hn1 A = hn1.A(context, ed2Var, false, bg7Var);
+        xn0 xn0Var = new xn0(this.d, A, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        textPaint.setTypeface(cm.o());
+        textPaint.setTextSize(cm.M(Math.max(16, hwa.S0) - 2));
+        textPaint.setColor(-1);
+        A.setPaintsOverride(new re3(this, textPaint, xn0Var));
+        return new lm9(A);
     }
 }

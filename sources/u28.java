@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class u28 extends vd6 {
-    public int g;
-    public char h;
+import android.app.Notification;
 
-    @Override // vd6, up6
-    public final void a(n1e n1eVar) {
-        n1eVar.m(this);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class u28 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
+        return builder.setAllowGeneratedReplies(z);
     }
 }

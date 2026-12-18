@@ -1,43 +1,36 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class wt2 extends h2 {
-    public static final /* synthetic */ yl4 f;
-    public List e;
+public final /* synthetic */ class wt2 implements vz4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        sb4 sb4Var = new sb4(wt2.class, "CompositionTimeToSample.java");
-        sb4Var.e(sb4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = sb4Var.e(sb4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
+    public /* synthetic */ wt2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = r6e.a(k1f.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new vt2(r6e.a(k1f.g(byteBuffer)), byteBuffer.getInt()));
+    @Override // vz4
+    public final Object invoke() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((fu2) obj).reportFullyDrawn();
+                return null;
+            case 1:
+                ((cr4) obj).a.await();
+                return fsc.a;
+            default:
+                ((ewc) obj).getClass();
+                UUID randomUUID = UUID.randomUUID();
+                randomUUID.getClass();
+                String uuid = randomUUID.toString();
+                uuid.getClass();
+                return uuid;
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (vt2 vt2Var : this.e) {
-            byteBuffer.putInt(vt2Var.a);
-            byteBuffer.putInt(vt2Var.b);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
     }
 }

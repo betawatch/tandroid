@@ -1,6 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface vuf extends xuf {
+public final class vuf extends v4g {
+    private static final vuf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+
+    static {
+        vuf vufVar = new vuf();
+        zzb = vufVar;
+        v4g.e(vuf.class, vufVar);
+    }
+
+    public static tuf l() {
+        return (tuf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(vuf vufVar, int i) {
+        vufVar.zzd |= 2;
+        vufVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(vuf vufVar, int i) {
+        vufVar.zze = i - 1;
+        vufVar.zzd |= 1;
+    }
+
+    @Override // v4g
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new s6g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", c5g.y, "zzf"});
+        }
+        if (i2 == 3) {
+            return new vuf();
+        }
+        if (i2 == 4) {
+            return new tuf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
 }

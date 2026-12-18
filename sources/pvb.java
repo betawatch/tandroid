@@ -1,60 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class pvb extends qvb {
-    public Drawable E;
-    public int F;
-    public boolean G;
-    public final cyb x;
-    public ColorDrawable y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class pvb extends Exception {
+    public final String a;
 
-    public pvb(Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.x = cybVar;
+    public pvb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
     }
 
-    public void setBackground(boolean z) {
-        Context context = getContext();
-        int i = z ? R.drawable.greydivider_bottom : R.drawable.greydivider;
-        int i2 = gyb.V6;
-        cyb cybVar = this.x;
-        Drawable V0 = gyb.V0(context, i, gyb.u0(i2, cybVar));
-        ColorDrawable colorDrawable = new ColorDrawable(gyb.u0(gyb.U6, cybVar));
-        this.y = colorDrawable;
-        this.E = V0;
-        lp2 lp2Var = new lp2(colorDrawable, V0, 0, 0);
-        lp2Var.x = true;
-        setBackground(lp2Var);
+    @Override // java.lang.Throwable
+    public final String toString() {
+        String str = this.a;
+        return y40.k(new StringBuilder(), super.toString(), str != null ? y40.i("; request-id: ", str) : "");
     }
 
-    @Override // qvb, zxb
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            ColorDrawable colorDrawable = this.y;
-            cyb cybVar = this.x;
-            if (colorDrawable != null) {
-                colorDrawable.setColor(gyb.u0(gyb.U6, cybVar));
-            }
-            if (this.E != null) {
-                int u0 = gyb.u0(gyb.V6, cybVar);
-                if (u0 == this.F && this.G) {
-                    return;
-                }
-                this.F = u0;
-                this.G = true;
-                this.E.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    public pvb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
     }
 }

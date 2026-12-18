@@ -1,31 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.util.Log;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class wwf {
-    public static final wwf e = new wwf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
-
-    public wwf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+public abstract class wwf {
+    public static void a(String str) {
+        if (Log.isLoggable("FirebaseAppIndex", 3) ? true : Log.isLoggable("FirebaseAppIndex", 3)) {
+            Log.d("FirebaseAppIndex", str);
         }
-        if (obj == null || !(obj instanceof wwf)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return 506991;
     }
 }

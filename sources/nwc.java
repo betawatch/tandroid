@@ -1,31 +1,70 @@
 // default package
 
-import android.media.AudioManager;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nwc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AudioManager b;
+public final class nwc implements xfa {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-    public /* synthetic */ nwc(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
+    public nwc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = dgf.a(j3 - j2, j);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                break;
-            default:
-                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
-                break;
+    @Override // xfa
+    public final long a() {
+        return this.e;
+    }
+
+    @Override // xfa
+    public final long b() {
+        return this.d;
+    }
+
+    @Override // sfa
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // xfa
+    public final long d(long j) {
+        return this.a[ovc.f(this.b, j, true)];
+    }
+
+    @Override // sfa
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // sfa
+    public final rfa f(long j) {
+        long[] jArr = this.a;
+        int f = ovc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        ufa ufaVar = new ufa(j2, jArr2[f]);
+        if (j2 >= j || f == jArr.length - 1) {
+            return new rfa(ufaVar, ufaVar);
         }
+        int i = f + 1;
+        return new rfa(ufaVar, new ufa(jArr[i], jArr2[i]));
+    }
+
+    @Override // xfa
+    public final int g() {
+        return this.f;
+    }
+
+    @Override // sfa
+    public final long h() {
+        return this.c;
     }
 }

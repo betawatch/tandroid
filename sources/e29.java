@@ -1,500 +1,1209 @@
 // default package
 
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.BlendMode;
 import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import android.graphics.SurfaceTexture;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.location.LocationManager;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
+import j$.util.DesugarCollections;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.ByteBuffer;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class e29 extends View {
-    public int E;
-    public int F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public RenderNode J;
-    public final ur5[] K;
-    public final gn L;
-    public final iw M;
-    public boolean a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class e29 implements zzc, en8, kr9, b6a, uc9, tc9, yg5, ch5, kpb, owb, OnCompleteListener, qp9 {
+    public static e29 e;
+    public final /* synthetic */ byte a;
     public final Object b;
-    public final z39[] c;
-    public final z39[] d;
-    public volatile boolean e;
-    public final Paint[] f;
-    public n29 h;
-    public int n;
-    public int r;
-    public final d29 s;
-    public final d29 w;
-    public int x;
-    public int y;
+    public Object c;
+    public Object d;
 
-    public e29(Context context) {
-        super(context);
-        this.a = Build.VERSION.SDK_INT >= 31;
-        this.b = new Object();
-        this.c = new z39[3];
-        this.d = new z39[3];
-        this.e = false;
-        Paint[] paintArr = {new Paint(), new Paint()};
-        this.f = paintArr;
-        this.s = new d29(this, (byte) 0);
-        this.w = new d29(this, (byte) 1);
-        this.x = -1;
-        this.G = false;
-        this.H = false;
-        this.I = false;
-        this.K = new ur5[3];
-        gn gnVar = new gn(this, 0L, 350L, f73.f);
-        this.L = gnVar;
-        this.M = new iw(this, (byte) 3);
-        gnVar.e(true, 1.0f);
-        if (this.a) {
-            setLayerType(2, null);
-        } else {
-            setLayerType(1, paintArr[0]);
-            setLayerType(1, paintArr[1]);
+    public e29(ArrayList arrayList) {
+        this.a = (byte) 24;
+        this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+        this.c = new long[arrayList.size() << 1];
+        for (int i = 0; i < arrayList.size(); i++) {
+            zkd zkdVar = (zkd) arrayList.get(i);
+            int i2 = i << 1;
+            long[] jArr = (long[]) this.c;
+            jArr[i2] = zkdVar.b;
+            jArr[i2 + 1] = zkdVar.c;
+        }
+        long[] jArr2 = (long[]) this.c;
+        long[] copyOf = Arrays.copyOf(jArr2, jArr2.length);
+        this.d = copyOf;
+        Arrays.sort(copyOf);
+    }
+
+    public static Object[] B(Object[] objArr, int[] iArr) {
+        int length = objArr.length;
+        Class<?> componentType = objArr.getClass().getComponentType();
+        v0c v0cVar = j1c.a0;
+        int i = -1;
+        for (int i2 : iArr) {
+            i = Math.max(i, i2);
+        }
+        Object[] objArr2 = (Object[]) Array.newInstance(componentType, i + 1);
+        for (int i3 = 0; i3 < length; i3++) {
+            objArr2[iArr[i3]] = objArr[i3];
+        }
+        return objArr2;
+    }
+
+    public static e29 C(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        e29 e29Var = new e29(sharedPreferences, scheduledThreadPoolExecutor);
+        synchronized (((ArrayDeque) e29Var.c)) {
+            ((ArrayDeque) e29Var.c).clear();
+            String string = ((SharedPreferences) e29Var.b).getString("topic_operation_queue", "");
+            if (TextUtils.isEmpty(string) || !string.contains(",")) {
+                return e29Var;
+            }
+            String[] split = string.split(",", -1);
+            if (split.length == 0) {
+                Log.e("FirebaseMessaging", "Corrupted queue. Please check the queue contents and item separator provided");
+            }
+            for (String str : split) {
+                if (!TextUtils.isEmpty(str)) {
+                    ((ArrayDeque) e29Var.c).add(str);
+                }
+            }
+            return e29Var;
         }
     }
 
-    public static void e(ImageReceiver imageReceiver, Canvas canvas, float f, float f2) {
-        if (imageReceiver == null) {
-            return;
+    public static int P(ug7 ug7Var, ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ug7 ug7Var2 = (ug7) arrayList.get(i);
+            if (ug7Var2 == ug7Var || (ug7Var2.f1() == ug7Var.f1() && ug7.B0(ug7Var2.k) == ug7.B0(ug7Var.k))) {
+                return i;
+            }
         }
-        int i = imageReceiver.X0[0];
-        imageReceiver.q0(0);
-        canvas.save();
-        canvas.translate(0.0f, f - f2);
-        imageReceiver.h(canvas, null);
-        canvas.restore();
-        canvas.save();
-        canvas.scale(1.0f, -1.0f);
-        canvas.translate(0.0f, (-f2) - f);
-        canvas.scale(1.0f, 2.0f, 0.0f, f2);
-        imageReceiver.h(canvas, null);
-        canvas.restore();
-        imageReceiver.q0(i);
+        return -1;
     }
 
-    private float getBlurRadius() {
-        int o = joa.o();
-        if (o != 1) {
-            return o != 2 ? 8.0f : 20.0f;
+    public static boolean S() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            return true;
         }
-        return 12.0f;
+        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
     }
 
-    private float getRenderNodeScale() {
-        return bm.M(1.0f);
+    public static e29 T(Context context, AttributeSet attributeSet, int[] iArr, int i) {
+        return new e29(context, context.obtainStyledAttributes(attributeSet, iArr, i, 0));
     }
 
-    public final void a(int i, Bitmap bitmap) {
-        if (i >= 2 || bitmap == null || bitmap.isRecycled()) {
-            return;
+    public static e29 w(View view) {
+        return new e29(view);
+    }
+
+    public static Object z(Task task) {
+        try {
+            return Tasks.await(task, 30L, TimeUnit.SECONDS);
+        } catch (InterruptedException e2) {
+            e = e2;
+            throw new IOException("SERVICE_NOT_AVAILABLE", e);
+        } catch (ExecutionException e3) {
+            Throwable cause = e3.getCause();
+            if (cause instanceof IOException) {
+                throw ((IOException) cause);
+            }
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            throw new IOException(e3);
+        } catch (TimeoutException e4) {
+            e = e4;
+            throw new IOException("SERVICE_NOT_AVAILABLE", e);
         }
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, this.r / 6.0f, new int[]{0, -1}, new float[]{0.0f, bm.O(56.0f) / this.r}, Shader.TileMode.CLAMP);
-        Shader.TileMode tileMode = Shader.TileMode.MIRROR;
-        this.f[i].setShader(new ComposeShader(new BitmapShader(bitmap, tileMode, tileMode), linearGradient, PorterDuff.Mode.DST_IN));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0056, code lost:
-    
-        if (r8.getHeight() == r2) goto L34;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b() {
-        an8 an8Var;
-        ur5[] ur5VarArr;
-        n29 n29Var = this.h;
-        boolean z = false;
-        if (n29Var != null && ((an8Var = n29Var.i1) == null || !an8Var.n)) {
-            int measuredWidth = (int) (n29Var.getMeasuredWidth() / 6.0f);
-            int i = (int) (this.r / 6.0f);
-            if (measuredWidth > 0 && i > 0) {
-                this.E = measuredWidth;
-                this.F = i;
-                boolean z2 = this.H;
-                z39[] z39VarArr = this.c;
-                int length = (!z2 || this.I) ? z39VarArr.length : 1;
-                this.H = false;
-                this.I = false;
-                int i2 = 0;
-                while (true) {
-                    ur5VarArr = this.K;
-                    if (i2 >= length) {
-                        break;
-                    }
-                    ur5 ur5Var = ur5VarArr[i2];
-                    if (ur5Var != null) {
-                        ur5Var.a(null);
-                    }
-                    z39 z39Var = z39VarArr[i2];
-                    if (z39Var != null) {
-                        Bitmap bitmap = z39Var.b;
-                        if (!z39Var.d) {
-                            if (bitmap.getWidth() == measuredWidth) {
+    public final String A(int i, long j, long j2, String str) {
+        ArrayList arrayList = (ArrayList) this.d;
+        ArrayList arrayList2 = (ArrayList) this.c;
+        StringBuilder sb = new StringBuilder();
+        int i2 = 0;
+        while (true) {
+            int size = arrayList2.size();
+            ArrayList arrayList3 = (ArrayList) this.b;
+            if (i2 >= size) {
+                sb.append((String) arrayList3.get(arrayList2.size()));
+                return sb.toString();
+            }
+            sb.append((String) arrayList3.get(i2));
+            if (((Integer) arrayList2.get(i2)).intValue() == 1) {
+                sb.append(str);
+            } else if (((Integer) arrayList2.get(i2)).intValue() == 2) {
+                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Long.valueOf(j)));
+            } else if (((Integer) arrayList2.get(i2)).intValue() == 3) {
+                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Integer.valueOf(i)));
+            } else if (((Integer) arrayList2.get(i2)).intValue() == 4) {
+                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Long.valueOf(j2)));
+            }
+            i2++;
+        }
+    }
+
+    public final ColorStateList D(int i) {
+        int resourceId;
+        ColorStateList g;
+        TypedArray typedArray = (TypedArray) this.c;
+        return (!typedArray.hasValue(i) || (resourceId = typedArray.getResourceId(i, 0)) == 0 || (g = ud.g((Context) this.b, resourceId)) == null) ? typedArray.getColorStateList(i) : g;
+    }
+
+    @Override // yg5
+    public final void E() {
+        m0b m0bVar = (m0b) this.d;
+        qxa qxaVar = (qxa) this.b;
+        m0bVar.G1(qxaVar, true);
+        int i = hza.T;
+        qxaVar.g();
+        qxaVar.h.invalidate();
+        b95 b95Var = m0bVar.V1;
+        if (b95Var != null) {
+            b95Var.g();
+        }
+    }
+
+    @Override // yg5
+    public final void F() {
+        ((qxa) this.b).h.O0(true);
+    }
+
+    public final Drawable G(int i) {
+        int resourceId;
+        TypedArray typedArray = (TypedArray) this.c;
+        return (!typedArray.hasValue(i) || (resourceId = typedArray.getResourceId(i, 0)) == 0) ? typedArray.getDrawable(i) : tce.a((Context) this.b, resourceId);
+    }
+
+    public final Drawable H(int i) {
+        int resourceId;
+        Drawable f;
+        if (!((TypedArray) this.c).hasValue(i) || (resourceId = ((TypedArray) this.c).getResourceId(i, 0)) == 0) {
+            return null;
+        }
+        gq a = gq.a();
+        Context context = (Context) this.b;
+        synchronized (a) {
+            f = a.a.f(resourceId, context, true);
+        }
+        return f;
+    }
+
+    public final Typeface I(int i, int i2, jr jrVar) {
+        jr jrVar2;
+        XmlPullParserException xmlPullParserException;
+        IOException iOException;
+        int resourceId = ((TypedArray) this.c).getResourceId(i, 0);
+        if (resourceId != 0) {
+            TypedValue typedValue = (TypedValue) this.d;
+            if (typedValue == null) {
+                typedValue = new TypedValue();
+                this.d = typedValue;
+            }
+            Context context = (Context) this.b;
+            ThreadLocal threadLocal = tt9.a;
+            if (!context.isRestricted()) {
+                Resources resources = context.getResources();
+                resources.getValue(resourceId, typedValue, true);
+                CharSequence charSequence = typedValue.string;
+                if (charSequence == null) {
+                    throw new Resources.NotFoundException("Resource \"" + resources.getResourceName(resourceId) + "\" (" + Integer.toHexString(resourceId) + ") is not a Font: " + typedValue);
+                }
+                String charSequence2 = charSequence.toString();
+                if (!charSequence2.startsWith("res/")) {
+                    jrVar.f();
+                    return null;
+                }
+                int i3 = typedValue.assetCookie;
+                mu6 mu6Var = pqc.b;
+                Typeface typeface = (Typeface) mu6Var.a(pqc.b(resources, resourceId, charSequence2, i3, i2));
+                byte b = 24;
+                if (typeface != null) {
+                    new Handler(Looper.getMainLooper()).post(new of9(jrVar, typeface, b));
+                    return typeface;
+                }
+                try {
+                    if (!charSequence2.toLowerCase().endsWith(".xml")) {
+                        jrVar2 = jrVar;
+                        try {
+                            int i4 = typedValue.assetCookie;
+                            Typeface d = pqc.a.d(context, resources, resourceId, charSequence2, i2);
+                            if (d != null) {
+                                mu6Var.b(pqc.b(resources, resourceId, charSequence2, i4, i2), d);
+                                new Handler(Looper.getMainLooper()).post(new of9(jrVar2, d, b));
+                            } else {
+                                jrVar2.f();
                             }
+                            return d;
+                        } catch (IOException e2) {
+                            e = e2;
+                            iOException = e;
+                            Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
+                            jrVar2.f();
+                            return null;
+                        } catch (XmlPullParserException e3) {
+                            e = e3;
+                            xmlPullParserException = e;
+                            Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
+                            jrVar2.f();
+                            return null;
                         }
                     }
-                    if (z39Var != null) {
-                        z39Var.a();
-                    }
-                    z39 z39Var2 = new z39();
-                    Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, i, Bitmap.Config.ARGB_8888);
-                    z39Var2.b = createBitmap;
-                    z39Var2.a = new Canvas(createBitmap);
-                    z39VarArr[i2] = z39Var2;
-                    if (z39VarArr[i2].e) {
-                        if (length == 1) {
-                            this.H = true;
-                        } else {
-                            this.I = true;
+                    vv4 a = c9f.a(resources.getXml(resourceId), resources);
+                    if (a != null) {
+                        try {
+                            return pqc.a(context, a, resources, resourceId, charSequence2, typedValue.assetCookie, i2, jrVar);
+                        } catch (IOException e4) {
+                            e = e4;
+                            jrVar2 = jrVar;
+                            iOException = e;
+                            Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
+                            jrVar2.f();
+                            return null;
+                        } catch (XmlPullParserException e5) {
+                            e = e5;
+                            jrVar2 = jrVar;
+                            xmlPullParserException = e;
+                            Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
+                            jrVar2.f();
+                            return null;
                         }
                     }
-                    i2++;
-                }
-                View E = this.h.E(this.x);
-                f(0, E);
-                d29 d29Var = this.w;
-                if (length == 1) {
-                    ur5 ur5Var2 = ur5VarArr[0];
-                    if (ur5Var2 != null) {
-                        ur5Var2.a(d29Var);
+                    try {
+                        Log.e("ResourcesCompat", "Failed to find font-family tag");
+                        jrVar.f();
+                        return null;
+                    } catch (IOException e6) {
+                        iOException = e6;
+                        jrVar2 = jrVar;
+                        Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
+                        jrVar2.f();
+                        return null;
+                    } catch (XmlPullParserException e7) {
+                        xmlPullParserException = e7;
+                        jrVar2 = jrVar;
+                        Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
+                        jrVar2.f();
+                        return null;
                     }
-                    return !this.H;
+                } catch (IOException e8) {
+                    e = e8;
+                    jrVar2 = jrVar;
+                } catch (XmlPullParserException e9) {
+                    e = e9;
+                    jrVar2 = jrVar;
                 }
-                View E2 = this.h.E(this.x + 1);
-                f(1, E2);
-                if (this.y == 0) {
-                    f(2, this.h.E(this.x - 1));
+            }
+        }
+        return null;
+    }
+
+    public final void J(lb5 lb5Var) {
+        try {
+            kmf kmfVar = (kmf) this.c;
+            cvd cvdVar = new cvd(lb5Var);
+            Parcel R = kmfVar.R();
+            u6e.c(R, cvdVar);
+            kmfVar.V(R, 9);
+        } catch (RemoteException e2) {
+            hpd.i(e2);
+        }
+    }
+
+    @Override // yg5
+    public final int K(Object obj) {
+        onb onbVar;
+        b0b[] b0bVarArr = ((m0b) this.d).g1;
+        gn9 adapter = ((qxa) this.b).h.getAdapter();
+        if (!(adapter instanceof j0b)) {
+            if (!(obj instanceof ug7)) {
+                return TLObject.FLAG_31;
+            }
+            int P = P((ug7) obj, b0bVarArr[0].a);
+            return P >= 0 ? b0bVarArr[0].m + P : TLObject.FLAG_31;
+        }
+        j0b j0bVar = (j0b) adapter;
+        ArrayList arrayList = j0bVar.r;
+        int indexOf = arrayList.indexOf(obj);
+        if (indexOf >= 0) {
+            return indexOf;
+        }
+        if (!(obj instanceof ug7) || (onbVar = j0bVar.s) == null) {
+            return TLObject.FLAG_31;
+        }
+        int P2 = P((ug7) obj, onbVar.i);
+        return P2 >= 0 ? arrayList.size() + P2 : TLObject.FLAG_31;
+    }
+
+    public final h2d L(xl2 xl2Var, String str) {
+        boolean isInstance;
+        h2d q;
+        k2d k2dVar = (k2d) this.c;
+        m2d m2dVar = (m2d) this.b;
+        m2dVar.getClass();
+        LinkedHashMap linkedHashMap = m2dVar.a;
+        h2d h2dVar = (h2d) linkedHashMap.get(str);
+        Class cls = xl2Var.a;
+        cls.getClass();
+        Map map = xl2.b;
+        map.getClass();
+        Integer num = (Integer) map.get(cls);
+        if (num != null) {
+            isInstance = oqc.g(num.intValue(), h2dVar);
+        } else {
+            if (cls.isPrimitive()) {
+                cls = ldf.a(po9.a(cls));
+            }
+            isInstance = cls.isInstance(h2dVar);
+        }
+        if (isInstance) {
+            if (k2dVar instanceof laa) {
+                laa laaVar = (laa) k2dVar;
+                h2dVar.getClass();
+                we6 we6Var = laaVar.d;
+                if (we6Var != null) {
+                    pp ppVar = laaVar.e;
+                    ppVar.getClass();
+                    eef.a(h2dVar, ppVar, we6Var);
                 }
-                for (ur5 ur5Var3 : ur5VarArr) {
-                    if (ur5Var3 != null) {
-                        ur5Var3.a(d29Var);
+            }
+            h2dVar.getClass();
+            return h2dVar;
+        }
+        cw7 cw7Var = new cw7((b63) this.d);
+        ((LinkedHashMap) cw7Var.a).put(pvf.e, str);
+        try {
+            q = k2dVar.q(xl2Var, cw7Var);
+        } catch (Error unused) {
+            q = k2dVar.q(xl2Var, z53.b);
+        }
+        q.getClass();
+        h2d h2dVar2 = (h2d) linkedHashMap.put(str, q);
+        if (h2dVar2 != null) {
+            h2dVar2.a();
+        }
+        return q;
+    }
+
+    @Override // yg5
+    public final void M(bh5 bh5Var) {
+        int i;
+        z32 z32Var = (z32) this.c;
+        qxa qxaVar = (qxa) this.b;
+        gn9 adapter = qxaVar.h.getAdapter();
+        if (adapter == null || ((i = adapter.b()) == 1 && adapter.d(0) == 2)) {
+            i = 0;
+        }
+        int paddingBottom = qxaVar.h.getPaddingBottom();
+        bh5Var.j = false;
+        bh5Var.k = false;
+        bh5Var.l = i;
+        bh5Var.m = 0;
+        bh5Var.n = paddingBottom;
+        int width = qxaVar.h.getWidth();
+        for (int i2 : (int[]) bh5Var.c.clone()) {
+            int d0 = m0b.d0(i2);
+            z32Var.b(width, d0, i2, d0);
+            int i3 = z32Var.c;
+            int i4 = qxaVar.h.getAdapter() instanceof j0b ? (int) (i3 * 1.25f) : i3;
+            int i5 = z32Var.b;
+            int i6 = z32Var.d;
+            int i7 = z32Var.c;
+            int i8 = z32Var.a;
+            bh5Var.p(i2, i3, i4, i5, i6, fr1.i(i8, 1, i5, i7 * i8), 0);
+        }
+    }
+
+    @Override // yg5
+    public final float N() {
+        return ((qxa) this.b).h.getPaddingTop();
+    }
+
+    @Override // yg5
+    public final int Q() {
+        return ((qxa) this.b).s.J;
+    }
+
+    @Override // yg5
+    public final void R(int i, boolean z) {
+        m0b m0bVar = (m0b) this.d;
+        qxa qxaVar = (qxa) this.b;
+        if (z) {
+            boolean l0 = m0b.l0(qxaVar.y);
+            m0bVar.d1[l0 ? 1 : 0] = i;
+            if (!l0) {
+                hwa.A(i);
+            } else if (m0bVar.W(qxaVar.y) >= 5 || m0b.y0(qxaVar.y)) {
+                hwa.E(i);
+            }
+        }
+        qxaVar.h.I1();
+        cm.Y3(qxaVar.h);
+        qxaVar.g();
+        m0bVar.G1(qxaVar, true);
+        qxaVar.h.invalidate();
+        b95 b95Var = m0bVar.V1;
+        if (b95Var != null) {
+            b95Var.g();
+        }
+    }
+
+    public final String U() {
+        String str;
+        synchronized (((ArrayDeque) this.c)) {
+            str = (String) ((ArrayDeque) this.c).peek();
+        }
+        return str;
+    }
+
+    /* JADX WARN: Finally extract failed */
+    public final void V(String str, String str2, String str3, String str4) {
+        aq4 aq4Var = (aq4) this.c;
+        if (str2 == null || str3 == null) {
+            nn6.o("FIS auth token or FIS ID is empty");
+            return;
+        }
+        aq4Var.a();
+        pq4 pq4Var = aq4Var.c;
+        String str5 = pq4Var.h;
+        aq4Var.a();
+        String str6 = pq4Var.a;
+        if (str5 == null) {
+            nn6.o("Project ID or API Key is missing");
+            return;
+        }
+        URL url = new URL(ny6.o(str, ":", str4, cyb.j("https://fcmregistrations.googleapis.com/v1/projects/", str5, "/registrations/", str3, "/topicSubscriptions/")));
+        if (S()) {
+            StringBuilder j = cyb.j("Topic ", str4, " for: ", str, " with url: ");
+            j.append(url);
+            Log.d("FirebaseMessaging", j.toString());
+        }
+        HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("x-goog-api-key", str6);
+        httpURLConnection.setRequestProperty("x-goog-firebase-installations-auth", str2);
+        httpURLConnection.setDoOutput(false);
+        try {
+            try {
+                int responseCode = httpURLConnection.getResponseCode();
+                String responseMessage = httpURLConnection.getResponseMessage();
+                try {
+                    InputStream inputStream = httpURLConnection.getInputStream();
+                    if (inputStream != null) {
+                        inputStream.close();
                     }
+                } catch (IOException unused) {
                 }
-                if ((E != null && ur5VarArr[0] == null) || (this.y != 0 && E2 != null && ur5VarArr[1] == null)) {
-                    z = true;
+                try {
+                    InputStream errorStream = httpURLConnection.getErrorStream();
+                    if (errorStream != null) {
+                        errorStream.close();
+                    }
+                } catch (IOException unused2) {
                 }
-                this.G = z;
+                httpURLConnection.disconnect();
+                if (responseCode >= 200 && responseCode < 300) {
+                    if (S()) {
+                        Log.d("FirebaseMessaging", y40.j("Topic ", str4, " for: ", str, " succeeded."));
+                        return;
+                    }
+                    return;
+                }
+                if (responseCode == 404 || responseCode == 403) {
+                    if (S()) {
+                        Log.d("FirebaseMessaging", "Topic " + str4 + " failed: " + responseMessage);
+                    }
+                    nn6.o(ny6.n("Topic ", str4, " failed: ", responseMessage));
+                    return;
+                }
+                if (responseCode >= 500) {
+                    nn6.o("INTERNAL_SERVER_ERROR");
+                    return;
+                }
+                throw new IOException("Topic " + str4 + " failed with status: " + responseCode);
+            } catch (IOException e2) {
+                throw new IOException("SERVICE_NOT_AVAILABLE", e2);
+            }
+        } catch (Throwable th) {
+            try {
+                InputStream inputStream2 = httpURLConnection.getInputStream();
+                if (inputStream2 != null) {
+                    inputStream2.close();
+                }
+            } catch (IOException unused3) {
+            }
+            try {
+                InputStream errorStream2 = httpURLConnection.getErrorStream();
+                if (errorStream2 != null) {
+                    errorStream2.close();
+                }
+            } catch (IOException unused4) {
+            }
+            httpURLConnection.disconnect();
+            throw th;
+        }
+    }
+
+    public final void W(fu9 fu9Var, Serializable serializable) {
+        EnumMap enumMap = (EnumMap) this.d;
+        if (enumMap == null) {
+            enumMap = new EnumMap(fu9.class);
+            this.d = enumMap;
+        }
+        enumMap.put((EnumMap) fu9Var, (fu9) serializable);
+    }
+
+    public final void X() {
+        ((TypedArray) this.c).recycle();
+    }
+
+    public final boolean Y(Object obj) {
+        boolean remove;
+        synchronized (((ArrayDeque) this.c)) {
+            remove = ((ArrayDeque) this.c).remove(obj);
+            if (remove) {
+                ((ScheduledThreadPoolExecutor) this.d).execute(new cla(this, (byte) 19));
+            }
+        }
+        return remove;
+    }
+
+    @Override // owb
+    public final int a(long j) {
+        long[] jArr = (long[]) this.d;
+        int b = ovc.b(jArr, j, false);
+        if (b < jArr.length) {
+            return b;
+        }
+        return -1;
+    }
+
+    @Override // qp9
+    public final void accept(Object obj, Object obj2) {
+        c5e c5eVar = (c5e) this.b;
+        String str = (String) this.c;
+        be6 be6Var = (be6) this.d;
+        l7g l7gVar = (l7g) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        mif.j("Not connected to device", c5eVar.G == 2);
+        exd exdVar = (exd) l7gVar.k();
+        Parcel R = exdVar.R();
+        R.writeString(str);
+        l6e.c(R, be6Var);
+        exdVar.W(R, 13);
+        synchronized (c5eVar.s) {
+            if (c5eVar.p != null) {
+                c5eVar.i(2477);
+            }
+            c5eVar.p = taskCompletionSource;
+        }
+    }
+
+    @Override // kr9
+    public final void b() {
+        yvc yvcVar;
+        boolean[] zArr = (boolean[]) this.b;
+        byte b = 1;
+        if (!zArr[0] && (yvcVar = (yvc) this.c) != null) {
+            zArr[0] = true;
+            yvcVar.a(Boolean.TRUE);
+        }
+        cm.g3(new h((d51) this.d, b), 200L);
+    }
+
+    @Override // yg5, ch5
+    public final int c(View view) {
+        if (!(view instanceof p0b) || !(view.getLayoutParams() instanceof on9)) {
+            return TLObject.FLAG_31;
+        }
+        ((qxa) this.b).h.getClass();
+        int U = RecyclerView.U(view);
+        return U != -1 ? U : TLObject.FLAG_31;
+    }
+
+    @Override // owb
+    public final long d(int i) {
+        long[] jArr = (long[]) this.d;
+        nif.f(i >= 0);
+        nif.f(i < jArr.length);
+        return jArr[i];
+    }
+
+    @Override // yg5
+    public final boolean g() {
+        return !((m0b) this.d).a;
+    }
+
+    @Override // uc9
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 8:
+                return new re3(((v9) obj).a, ((uc9) this.c).get(), ((ipf) this.d).get(), (byte) 17);
+            case 9:
+                return new eta((i13) ((x16) obj).a, (lac) ((tc9) this.c).get(), (pb3) ((tc9) this.d).get());
+            default:
+                return new ioc(new r9d(), new ipf((byte) 29), (jh3) ((pp2) obj).get(), (vb0) ((igc) this.c).get(), (zjd) ((zpa) this.d).get());
+        }
+    }
+
+    @Override // owb
+    public final List h(long j) {
+        List list = (List) this.b;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            long[] jArr = (long[]) this.c;
+            int i2 = i << 1;
+            if (jArr[i2] <= j && j < jArr[i2 + 1]) {
+                zkd zkdVar = (zkd) list.get(i);
+                k83 k83Var = zkdVar.a;
+                if (k83Var.e == -3.4028235E38f) {
+                    arrayList2.add(zkdVar);
+                } else {
+                    arrayList.add(k83Var);
+                }
+            }
+        }
+        Collections.sort(arrayList2, new lfa((byte) 26));
+        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+            k83 k83Var2 = ((zkd) arrayList2.get(i3)).a;
+            arrayList.add(new k83(k83Var2.a, k83Var2.b, k83Var2.c, k83Var2.d, (-1) - i3, 1, k83Var2.g, k83Var2.h, k83Var2.i, k83Var2.n, k83Var2.o, k83Var2.j, k83Var2.k, k83Var2.l, k83Var2.m, k83Var2.p, k83Var2.q, k83Var2.r));
+        }
+        return arrayList;
+    }
+
+    @Override // en8
+    public final void i(ArrayList arrayList) {
+        String str = !arrayList.isEmpty() ? ((moa) arrayList.get(0)).c : null;
+        if (str == null) {
+            return;
+        }
+        Utilities.e.b(new y49(str, (zvc) this.b, (e) this.c, (yvc) this.d));
+    }
+
+    @Override // ch5
+    public final int j() {
+        return 0;
+    }
+
+    @Override // yg5
+    public final Object k(int i) {
+        if (i < 0) {
+            return null;
+        }
+        gn9 adapter = ((qxa) this.b).h.getAdapter();
+        if (!(adapter instanceof j0b)) {
+            b0b b0bVar = ((m0b) this.d).g1[0];
+            ArrayList arrayList = b0bVar.a;
+            int i2 = i - b0bVar.m;
+            if (i2 < 0 || i2 >= arrayList.size()) {
+                return null;
+            }
+            return arrayList.get(i2);
+        }
+        j0b j0bVar = (j0b) adapter;
+        ArrayList arrayList2 = j0bVar.r;
+        if (i < arrayList2.size()) {
+            return arrayList2.get(i);
+        }
+        int size = i - arrayList2.size();
+        onb onbVar = j0bVar.s;
+        if (onbVar == null || size >= onbVar.i.size()) {
+            return null;
+        }
+        return j0bVar.s.i.get(size);
+    }
+
+    @Override // owb
+    public final int l() {
+        return ((long[]) this.d).length;
+    }
+
+    @Override // kpb
+    public final void m(ArrayList arrayList) {
+        d0d d0dVar = (d0d) this.d;
+        if (d0dVar.b == ((ppb) this.c)) {
+            d0dVar.g = arrayList;
+        }
+    }
+
+    @Override // ch5
+    public final int n() {
+        return cm.M(18.0f);
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final /* synthetic */ void onComplete(Task task) {
+        i6a i6aVar = (i6a) this.b;
+        String str = (String) this.c;
+        ScheduledFuture scheduledFuture = (ScheduledFuture) this.d;
+        j3b j3bVar = i6aVar.a;
+        synchronized (j3bVar) {
+            j3bVar.remove(str);
+        }
+        scheduledFuture.cancel(false);
+    }
+
+    @Override // zzc
+    public final void onError(b0d b0dVar, Exception exc) {
+        zrb zrbVar = ((f29) this.d).R;
+        if (zrbVar != null) {
+            zrbVar.run();
+        }
+    }
+
+    @Override // zzc
+    public final void onRenderedFirstFrame() {
+        aqb aqbVar = (aqb) this.b;
+        Runnable[] runnableArr = (Runnable[]) this.c;
+        f29 f29Var = (f29) this.d;
+        f20 f20Var = f29Var.L;
+        if (f20Var != null && f20Var.g) {
+            int i = f29Var.f;
+            int i2 = f29Var.h;
+            f20Var.d = true;
+            f20Var.e = i;
+            f20Var.f = i2;
+            k25 k25Var = (k25) f20Var.c;
+            if (k25Var != null) {
+                k25Var.a(Integer.valueOf(i), Integer.valueOf(f20Var.f));
+            }
+        }
+        Runnable runnable = runnableArr[0];
+        if (runnable == null) {
+            xxc xxcVar = f29Var.n;
+            if (xxcVar != null) {
+                if (f20Var == null || !f20Var.g) {
+                    xxcVar.animate().alpha(1.0f).setDuration(180L).withEndAction(new ik8(this, aqbVar, (byte) 24)).start();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        f29Var.post(runnable);
+        runnableArr[0] = null;
+        Bitmap bitmap = f29Var.a;
+        if (bitmap != null) {
+            bitmap.recycle();
+            if (aqbVar.M0 == f29Var.a) {
+                aqbVar.M0 = null;
+            }
+            f29Var.a = null;
+            f29Var.invalidate();
+        }
+    }
+
+    @Override // zzc
+    public final void onStateChanged(boolean z, int i) {
+        f29 f29Var = (f29) this.d;
+        b0d b0dVar = f29Var.e;
+        if (b0dVar == null) {
+            return;
+        }
+        boolean c0 = b0dVar.c0();
+        d29 d29Var = f29Var.O;
+        if (c0) {
+            cm.f3(d29Var);
+        } else {
+            cm.r(d29Var);
+        }
+    }
+
+    @Override // zzc
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        return false;
+    }
+
+    @Override // zzc
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        ((f29) this.d).h();
+    }
+
+    @Override // zzc
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        f29 f29Var = (f29) this.d;
+        aqb aqbVar = (aqb) this.b;
+        if (aqbVar != null) {
+            zpb V = f29Var.e.V(aqbVar.d1);
+            aqbVar.d1 = V;
+            xxc xxcVar = f29Var.n;
+            if (xxcVar != null) {
+                xxcVar.setHDRInfo(V);
+            }
+        }
+        int i4 = (int) (i * f);
+        f29Var.f = i4;
+        int i5 = (int) (i2 * f);
+        f29Var.h = i5;
+        if (aqbVar != null && (aqbVar.k0 != i4 || aqbVar.l0 != i5)) {
+            aqbVar.k0 = i4;
+            aqbVar.l0 = i5;
+            aqbVar.z();
+        }
+        f29Var.a();
+        xxc xxcVar2 = f29Var.n;
+        if (xxcVar2 != null) {
+            int i6 = f29Var.f;
+            int i7 = f29Var.h;
+            xxcVar2.d = i6;
+            xxcVar2.e = i7;
+            gn4 gn4Var = xxcVar2.b;
+            if (gn4Var != null) {
+                gn4Var.postRunnable(new cn4(gn4Var, i6, i7, (byte) 0));
+            }
+        }
+    }
+
+    @Override // kpb
+    public final void p(long j, long j2, boolean z) {
+        ((le1) this.b).i(j, j2, z);
+    }
+
+    @Override // ch5
+    public final void q(Canvas canvas, View view, long j) {
+        ((qxa) this.b).h.drawChild(canvas, view, j);
+    }
+
+    @Override // kpb
+    public final void r() {
+        d0d d0dVar = (d0d) this.d;
+        if (d0dVar.b != ((ppb) this.c)) {
+            return;
+        }
+        d0dVar.d();
+        d0dVar.a.a();
+    }
+
+    @Override // yg5
+    public final void t() {
+        ((qxa) this.b).h.I1();
+        m0b m0bVar = (m0b) this.d;
+        m0bVar.C();
+        b95 b95Var = m0bVar.V1;
+        if (b95Var != null) {
+            b95Var.g();
+        }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 4:
+                return (String) obj;
+            case 29:
+                StringBuilder sb = new StringBuilder(32);
+                sb.append((String) obj);
+                sb.append('{');
+                hsa hsaVar = (hsa) this.c;
+                String str = "";
+                while (true) {
+                    hsaVar = (hsa) hsaVar.c;
+                    if (hsaVar == null) {
+                        sb.append('}');
+                        return sb.toString();
+                    }
+                    Object obj2 = hsaVar.b;
+                    sb.append(str);
+                    if (obj2 == null || !obj2.getClass().isArray()) {
+                        sb.append(obj2);
+                    } else {
+                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r2.length() - 1);
+                    }
+                    str = ", ";
+                }
+                break;
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // b6a
+    public final void u(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
+        byteBuffer.position(bufferInfo.offset);
+        byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
+        allocateDirect.put(byteBuffer).flip();
+        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+        bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
+        ((ArrayList) this.b).add(allocateDirect);
+        ((ArrayList) this.c).add(bufferInfo2);
+    }
+
+    @Override // yg5
+    public final void v(float f, float f2, int i, int i2) {
+        qxa qxaVar = (qxa) this.b;
+        qxaVar.s.x1(i);
+        m0b.J1(qxaVar, qxaVar.h.getWidth());
+        qxaVar.h.e0();
+        if (i2 >= 0) {
+            f = f2;
+        } else {
+            i2 = 0;
+        }
+        qxaVar.s.g1(i2, Math.round(f) - qxaVar.h.getPaddingTop());
+    }
+
+    @Override // yg5
+    public final boolean x(float f) {
+        int i;
+        int i2;
+        qxa qxaVar = (qxa) this.b;
+        m0b m0bVar = (m0b) this.d;
+        if (qxaVar != m0bVar.b0[0] || !m0b.q0(qxaVar) || ((i = qxaVar.y) != 0 && !m0b.l0(i))) {
+            return false;
+        }
+        if ((!m0bVar.b1 || !m0b.l0(qxaVar.y)) && !m0bVar.X0 && !m0bVar.p0() && !m0bVar.s0() && !qxaVar.h.getFastScroll().n && f >= qxaVar.h.getPaddingTop() - m0b.d0(qxaVar.s.J)) {
+            gn9 adapter = qxaVar.h.getAdapter();
+            if (adapter == null || ((i2 = adapter.b()) == 1 && adapter.d(0) == 2)) {
+                i2 = 0;
+            }
+            if (i2 > 0 && !PhotoViewer.q0().V0()) {
                 return true;
             }
         }
         return false;
     }
 
-    public final void c() {
-        RenderNode renderNode;
-        n29 n29Var = this.h;
-        if (n29Var != null) {
-            iw iwVar = this.M;
-            ArrayList arrayList = n29Var.l0;
-            if (arrayList != null) {
-                arrayList.remove(iwVar);
-            }
-            this.h = null;
-        }
-        this.e = false;
-        a49.a.cancelRunnable(this.s);
-        if (Build.VERSION.SDK_INT >= 29 && (renderNode = this.J) != null) {
-            renderNode.discardDisplayList();
-            this.J = null;
-        }
-        synchronized (this.b) {
-            for (int i = 0; i < 3; i++) {
-                z39 z39Var = this.c[i];
-                if (z39Var != null) {
-                    z39Var.a();
-                    this.c[i] = null;
-                }
-                z39 z39Var2 = this.d[i];
-                if (z39Var2 != null) {
-                    z39Var2.a();
-                    this.d[i] = null;
-                }
-                ur5 ur5Var = this.K[i];
-                if (ur5Var != null) {
-                    ur5Var.a(null);
-                    this.K[i] = null;
-                }
-            }
-            this.f[0].setShader(null);
-            this.f[1].setShader(null);
-        }
+    @Override // b6a
+    public final void y(MediaFormat mediaFormat) {
+        this.d = mediaFormat;
     }
 
-    public final void d(Canvas canvas, l09 l09Var, float f, float f2, boolean z, float f3, float f4) {
-        float f5;
-        Canvas canvas2 = canvas;
-        n29 n29Var = this.h;
-        if (n29Var == null || !n29Var.isAttachedToWindow() || this.h.getVisibility() == 8) {
+    @Override // en8
+    public final void O() {
+    }
+
+    @Override // kr9
+    public final void e() {
+    }
+
+    @Override // kr9
+    public final void o() {
+    }
+
+    @Override // yg5
+    public final void s() {
+    }
+
+    @Override // zzc
+    public final void onSeekFinished(pk pkVar) {
+    }
+
+    @Override // zzc
+    public final void onSeekStarted(pk pkVar) {
+    }
+
+    public /* synthetic */ e29(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
+
+    public e29(gfa gfaVar, kmf kmfVar) {
+        this.a = (byte) 26;
+        this.c = kmfVar;
+        mif.h(gfaVar);
+        this.b = gfaVar;
+    }
+
+    public e29(String str) {
+        this.a = (byte) 29;
+        hsa hsaVar = new hsa((byte) 17, false);
+        this.c = hsaVar;
+        this.d = hsaVar;
+        this.b = str;
+    }
+
+    public e29(m2d m2dVar, k2d k2dVar, b63 b63Var) {
+        this.a = (byte) 21;
+        m2dVar.getClass();
+        k2dVar.getClass();
+        b63Var.getClass();
+        this.b = m2dVar;
+        this.c = k2dVar;
+        this.d = b63Var;
+    }
+
+    public e29(String str, Boolean bool, ef1 ef1Var, String str2) {
+        this.a = (byte) 14;
+        this.b = str;
+        this.c = str2;
+        this.d = ef1Var;
+    }
+
+    public /* synthetic */ e29(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
+
+    public e29(View view) {
+        this.a = (byte) 19;
+        this.d = view;
+        nxc nxcVar = new nxc(this, view);
+        this.b = nxcVar;
+        view.addOnLayoutChangeListener(nxcVar);
+    }
+
+    public e29(String str, gu9[] gu9VarArr) {
+        this.a = (byte) 4;
+        System.currentTimeMillis();
+        this.b = str;
+        this.c = gu9VarArr;
+        this.d = null;
+    }
+
+    public e29(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.a = (byte) 11;
+        this.c = new ArrayDeque();
+        this.b = sharedPreferences;
+        this.d = scheduledThreadPoolExecutor;
+    }
+
+    public e29(Context context, TypedArray typedArray) {
+        this.a = (byte) 13;
+        this.b = context;
+        this.c = typedArray;
+    }
+
+    public e29(Context context, LocationManager locationManager) {
+        this.a = (byte) 17;
+        this.d = new xwb();
+        this.b = context;
+        this.c = locationManager;
+    }
+
+    public e29(aq4 aq4Var, FirebaseMessaging firebaseMessaging, jq4 jq4Var) {
+        this.a = (byte) 15;
+        this.b = jq4Var;
+        this.c = aq4Var;
+        this.d = firebaseMessaging;
+    }
+
+    public e29() {
+        this.a = (byte) 7;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+    }
+
+    public e29(View view, s3d s3dVar) {
+        ViewTreeObserver viewTreeObserver;
+        ViewTreeObserver viewTreeObserver2;
+        this.a = (byte) 22;
+        jd jdVar = new jd(this, (byte) 21);
+        this.b = view;
+        this.c = s3dVar;
+        view.addOnAttachStateChangeListener(jdVar);
+        if (!view.isAttachedToWindow() || (viewTreeObserver2 = (ViewTreeObserver) this.d) == (viewTreeObserver = view.getViewTreeObserver())) {
             return;
         }
-        if (this.a && Build.VERSION.SDK_INT >= 31) {
-            if (canvas2.isHardwareAccelerated()) {
-                if (l09Var != null || getVisibility() != 0 || getAlpha() <= 0.0f) {
-                    if (l09Var != null) {
-                        float measuredWidth = f / this.h.getMeasuredWidth();
-                        float f6 = this.r * (1.0f - f3) * measuredWidth;
-                        float renderNodeScale = getRenderNodeScale() * measuredWidth;
-                        h();
-                        this.J.setPosition(0, 0, (int) Math.ceil(f / renderNodeScale), (int) Math.ceil((r6 + this.n) / renderNodeScale));
-                        RecordingCanvas beginRecording = this.J.beginRecording();
-                        float f7 = 1.0f / renderNodeScale;
-                        beginRecording.scale(f7, f7);
-                        qm qmVar = l09Var.e;
-                        e(qmVar != null ? qmVar.k : l09Var.a, beginRecording, f6, f2);
-                        if (l09Var.b0 && l09Var.W > 0.0f) {
-                            e(l09Var.V, beginRecording, f6, f2);
-                        }
-                        this.J.endRecording();
-                        this.J.setAlpha(f4);
-                        canvas2.translate(0.0f, -f6);
-                        canvas2.scale(renderNodeScale, renderNodeScale);
-                        canvas2.drawRenderNode(this.J);
-                        return;
-                    }
-                    return;
-                }
-                h();
-                ur5[] ur5VarArr = this.K;
-                ur5 ur5Var = ur5VarArr[0];
-                if (ur5Var != null) {
-                    ur5Var.a(null);
-                }
-                ur5 ur5Var2 = ur5VarArr[1];
-                if (ur5Var2 != null) {
-                    ur5Var2.a(null);
-                }
-                float renderNodeScale2 = getRenderNodeScale();
-                this.J.setPosition(0, 0, (int) Math.ceil(f / renderNodeScale2), (int) Math.ceil((this.r + this.n) / renderNodeScale2));
-                RecordingCanvas beginRecording2 = this.J.beginRecording();
-                float f8 = 1.0f / renderNodeScale2;
-                beginRecording2.scale(f8, f8);
-                beginRecording2.save();
-                beginRecording2.translate(-this.y, 0.0f);
-                g(beginRecording2, 0);
-                beginRecording2.restore();
-                if (this.y != 0) {
-                    beginRecording2.save();
-                    beginRecording2.translate((-this.y) + f, 0.0f);
-                    g(beginRecording2, 1);
-                    beginRecording2.restore();
-                }
-                this.J.endRecording();
-                this.J.setAlpha(this.L.e(false, 1.0f));
-                canvas2.save();
-                canvas2.scale(renderNodeScale2, renderNodeScale2);
-                canvas2.drawRenderNode(this.J);
-                canvas2.restore();
-                return;
+        if (viewTreeObserver2 != null) {
+            if (viewTreeObserver2.isAlive()) {
+                ((ViewTreeObserver) this.d).removeOnPreDrawListener(s3dVar);
             }
-            if (l09Var != null || bm.n0) {
-                return;
-            }
-            this.a = false;
-            setLayerType(1, this.f[0]);
-            setLayerType(1, this.f[1]);
+            this.d = null;
         }
-        if (this.I || this.H || this.G || (this.f[0].getShader() == null && this.f[1].getShader() == null && !this.e)) {
-            boolean b = b();
-            if (!this.e && b) {
-                this.e = true;
-                ur3 ur3Var = a49.a;
-                ur3Var.cancelRunnable(this.s);
-                ur3Var.postRunnable(this.s);
-            }
-        }
-        if (this.f[0].getShader() == null && this.f[1].getShader() == null) {
-            return;
-        }
-        synchronized (this.b) {
-            float f9 = f / this.E;
-            if (z) {
-                canvas2.translate(0.0f, (-f9) * this.F);
-            }
-            canvas2.scale(f9, f9);
-            float f10 = this.n / f9;
-            if (this.f[0].getShader() != null) {
-                canvas2.save();
-                canvas2.translate((-this.y) / f9, 0.0f);
-                canvas2.save();
-                canvas2.scale(1.0f, 2.0f, 0.0f, this.F);
-                float f11 = this.F;
-                f5 = 2.0f;
-                canvas2.drawRect(0.0f, f11, this.E, f11 + f10, this.f[0]);
-                canvas.restore();
-                this.f[0].setAlpha((int) (f4 * 255.0f));
-                float f12 = this.F;
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, f12 * f3, this.E, f12, this.f[0]);
-                this.f[0].setAlpha(uv7.d4);
-                canvas2.restore();
-            } else {
-                f5 = 2.0f;
-            }
-            if (this.y != 0 && this.f[1].getShader() != null) {
-                canvas2.save();
-                canvas2.translate(((-this.y) + f) / f9, 0.0f);
-                canvas2.save();
-                canvas2.scale(1.0f, f5, 0.0f, this.F);
-                float f13 = this.F;
-                canvas2.drawRect(0.0f, f13, this.E, f13 + f10, this.f[1]);
-                canvas.restore();
-                this.f[1].setAlpha((int) (f4 * 255.0f));
-                float f14 = this.F;
-                canvas.drawRect(0.0f, f14 * f3, this.E, f14, this.f[1]);
-                this.f[1].setAlpha(uv7.d4);
-                canvas.restore();
-            }
+        this.d = viewTreeObserver;
+        if (viewTreeObserver.isAlive()) {
+            viewTreeObserver.addOnPreDrawListener(s3dVar);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void f(int i, View view) {
-        z39 z39Var = this.c[i];
-        if (view != 0 && !z39Var.e) {
-            Canvas canvas = z39Var.a;
-            canvas.save();
-            canvas.scale(0.16666667f, 0.16666667f);
-            canvas.translate(0.0f, this.r - view.getMeasuredHeight());
-            view.draw(canvas);
-            canvas.restore();
-            z39Var.f = true;
-        }
-        if (i == 0 || (this.y != 0 && i == 1)) {
-            boolean z = view instanceof ur5;
-            ur5[] ur5VarArr = this.K;
-            if (z) {
-                ur5VarArr[i] = (ur5) view;
-            } else {
-                ur5VarArr[i] = null;
+    @Override // zzc
+    public final void onRenderedFirstFrame(pk pkVar) {
+    }
+
+    public e29(String str, String str2) {
+        this.a = (byte) 23;
+        this.b = str;
+        this.c = str2;
+        this.d = str2.isEmpty() ? str : ny6.m(str, "/", str2);
+    }
+
+    public e29(Object[] objArr, Object[] objArr2) {
+        this.a = (byte) 12;
+        int length = objArr.length;
+        int[] iArr = new int[length];
+        HashMap hashMap = new HashMap();
+        for (int i = 0; i < length; i++) {
+            Object obj = objArr[i];
+            Integer num = (Integer) hashMap.get(obj);
+            if (num == null) {
+                num = Integer.valueOf(hashMap.size());
+                hashMap.put(obj, num);
             }
+            iArr[i] = num.intValue();
         }
+        this.b = iArr;
+        this.c = B(objArr, iArr);
+        this.d = B(objArr2, iArr);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void g(Canvas canvas, int i) {
-        View E = this.h.E(this.x + i);
-        if (E != 0) {
-            int measuredHeight = E.getMeasuredHeight();
-            canvas.save();
-            canvas.translate(0.0f, this.r - measuredHeight);
-            E.draw(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(1.0f, -1.0f);
-            canvas.translate(0.0f, (-measuredHeight) - this.r);
-            canvas.scale(1.0f, 2.0f, 0.0f, measuredHeight);
-            E.draw(canvas);
-            canvas.restore();
-        }
-        boolean z = E instanceof ur5;
-        ur5[] ur5VarArr = this.K;
-        if (!z) {
-            ur5VarArr[i] = null;
-            return;
-        }
-        ur5 ur5Var = (ur5) E;
-        ur5VarArr[i] = ur5Var;
-        ur5Var.a(this.w);
+    public e29(m0b m0bVar, qxa qxaVar) {
+        this.a = (byte) 10;
+        this.d = m0bVar;
+        this.c = new z32();
+        this.b = qxaVar;
     }
 
-    public final void h() {
-        BlendMode blendMode;
-        if (this.J == null) {
-            float renderNodeScale = getRenderNodeScale();
-            this.J = new RenderNode("profileBlurNode");
-            float[] fArr = {0.0f, bm.O(56.0f) / this.r};
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, this.r / renderNodeScale, new int[]{0, -1}, fArr, tileMode);
-            float blurRadius = getBlurRadius();
-            RenderNode renderNode = this.J;
-            RenderEffect createBlurEffect = RenderEffect.createBlurEffect(blurRadius, blurRadius, tileMode);
-            RenderEffect createShaderEffect = RenderEffect.createShaderEffect(linearGradient);
-            blendMode = BlendMode.DST_IN;
-            renderNode.setRenderEffect(RenderEffect.createBlendModeEffect(createBlurEffect, createShaderEffect, blendMode));
-        }
-    }
-
-    public final void i(int i, int i2, int i3) {
-        synchronized (this.b) {
-            z39[] z39VarArr = this.c;
-            z39 z39Var = z39VarArr[i];
-            z39VarArr[i] = z39VarArr[i2];
-            z39VarArr[i2] = z39Var;
-            z39[] z39VarArr2 = this.d;
-            z39 z39Var2 = z39VarArr2[i];
-            z39VarArr2[i] = z39VarArr2[i2];
-            z39VarArr2[i2] = z39Var2;
-            if (i != 2) {
-                Paint[] paintArr = this.f;
-                Paint paint = paintArr[i];
-                paintArr[i] = paintArr[i2];
-                paintArr[i2] = paint;
-            } else if (z39Var2.f) {
-                a(i2, z39Var2.b);
-            }
-            if (i3 != -1) {
-                this.f[i3].setShader(null);
-                z39 z39Var3 = this.c[i3];
-                if (z39Var3 != null && !z39Var3.e && !z39Var3.d) {
-                    z39Var3.f = false;
-                    z39Var3.b.eraseColor(0);
-                }
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        d(canvas, null, this.h.getMeasuredWidth(), this.h.getMeasuredHeight(), false, 0.0f, 1.0f);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), this.r + this.n);
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-        if (f == 0.0f || !this.a) {
-            return;
-        }
-        invalidate();
-    }
-
-    public void setSize(int i) {
-        if (this.n != i) {
-            invalidate();
-        }
-        this.n = i;
-        this.r = (int) (bm.M(64.0f) * 1.5f);
-    }
-
-    public void setView(n29 n29Var) {
-        c();
-        this.h = n29Var;
-        this.x = n29Var.getCurrentItem();
-        this.y = 0;
-        n29Var.b(this.M);
+    @Override // ch5
+    public final void f(Canvas canvas, float f, float f2, float f3, float f4, boolean z) {
     }
 }

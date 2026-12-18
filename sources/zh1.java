@@ -1,1015 +1,308 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class zh1 extends k75 implements qv7 {
-    public final long S;
-    public FrameLayout T;
-    public jx4 U;
-    public n82 V;
-    public zb W;
+public final class zh1 extends gn9 {
+    public final Context c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public final /* synthetic */ ci1 n;
 
-    public zh1(long j) {
-        this.S = j;
-        this.N = true;
-        this.M = bm.M(60.0f);
+    public zh1(ci1 ci1Var, Context context) {
+        this.n = ci1Var;
+        this.c = context;
+        C(true);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x047e  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0609  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0569  */
-    /* JADX WARN: Type inference failed for: r15v24 */
-    /* JADX WARN: Type inference failed for: r15v28, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r15v35 */
+    public final void D(boolean z) {
+        this.d = 0;
+        ci1 ci1Var = this.n;
+        ArrayList arrayList = ci1Var.t0;
+        if (arrayList.isEmpty()) {
+            this.e = -1;
+            this.f = -1;
+            this.h = -1;
+            return;
+        }
+        if (ci1Var.v0) {
+            this.e = -1;
+        } else {
+            int i = this.d;
+            this.d = i + 1;
+            this.e = i;
+        }
+        int i2 = this.d;
+        this.f = i2;
+        int size = arrayList.size() + i2;
+        this.d = size;
+        this.h = size;
+    }
+
+    @Override // gn9
+    public final int b() {
+        return this.d;
+    }
+
+    @Override // gn9
+    public final long c(int i) {
+        if (i < this.f || i >= this.h) {
+            return i == this.e ? 2L : 5L;
+        }
+        ArrayList arrayList = this.n.t0;
+        return ((ug7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        if (i < this.f || i >= this.h) {
+            ed2 ed2Var = ed2.a;
+            return 4;
+        }
+        return ed2.c((ug7) this.n.t0.get((r0.size() - (i - this.f)) - 1)).ordinal();
+    }
+
+    @Override // gn9
+    public final void f() {
+        D(true);
+        try {
+            super.f();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // gn9
+    public final void g(int i) {
+        D(false);
+        try {
+            super.g(i);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // gn9
+    public final void j(int i, int i2) {
+        D(false);
+        try {
+            super.j(i, i2);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // gn9
+    public final void m(int i, int i2) {
+        D(false);
+        try {
+            super.m(i, i2);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // gn9
+    public final void p(int i, int i2) {
+        D(false);
+        try {
+            super.p(i, i2);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // gn9
+    public final void q(int i, int i2) {
+        D(false);
+        try {
+            super.q(i, i2);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x00bb, code lost:
+    
+        if (r13 != r7) goto L38;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0136  */
+    @Override // gn9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void K0(Context context, int i, final TL_payments.starRefProgram starrefprogram, long j, cyb cybVar, boolean z) {
-        long[] jArr;
-        String str;
-        ?? r15;
-        String G;
-        mf0 mf0Var;
-        TextView textView;
-        LinearLayout linearLayout;
-        if (starrefprogram == null || context == null) {
-            return;
-        }
-        final vy0 g = ss9.g(1, cybVar, context, false);
-        long[] jArr2 = {j};
-        TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(starrefprogram.bot_id));
-        LinearLayout i2 = ss9.i(context, 1);
-        i2.setPadding(bm.M(16.0f), bm.M(20.0f), bm.M(16.0f), bm.M(8.0f));
-        i2.setClipChildren(false);
-        i2.setClipToPadding(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipToPadding(false);
-        frameLayout.setClipChildren(false);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setClipToPadding(false);
-        frameLayout2.setClipChildren(false);
-        frameLayout.addView(frameLayout2, l3f.d(60, 60.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        mf0 mf0Var2 = new mf0(context);
-        mf0Var2.setRoundRadius(bm.M(30.0f));
-        ad0 ad0Var = new ad0((cyb) null);
-        ad0Var.q(X1);
-        mf0Var2.g(X1, ad0Var);
-        v9f.a(mf0Var2);
-        frameLayout2.addView(mf0Var2, l3f.e(60, 60, uv7.D1));
-        if (starrefprogram.daily_revenue_per_user.positive()) {
-            FrameLayout frameLayout3 = new FrameLayout(context);
-            int M = bm.M(10.0f);
-            int i3 = gyb.b5;
-            ShapeDrawable Y = gyb.Y(M, gyb.u0(i3, cybVar));
-            ezb M2 = izb.M(i3);
-            frameLayout3.setBackground(Y);
-            izb.j(frameLayout3, Y, M2, null, cybVar);
-            frameLayout3.setPadding(bm.M(1.33f), bm.M(1.33f), bm.M(1.33f), bm.M(1.33f));
-            TextView textView2 = new TextView(context);
-            int M3 = bm.M(10.0f);
-            int i4 = gyb.dk;
-            ShapeDrawable Y2 = gyb.Y(M3, gyb.u0(i4, cybVar));
-            ezb M4 = izb.M(i4);
-            textView2.setBackground(Y2);
-            izb.j(textView2, Y2, M4, null, cybVar);
-            textView2.setTypeface(bm.o());
-            textView2.setTextSize(1, 10.0f);
-            textView2.setPadding(bm.M(5.33f), 0, bm.M(5.33f), 0);
-            textView2.setTextColor(-1);
-            textView2.setGravity(17);
-            StringBuilder sb = new StringBuilder("⭐️ ");
-            jArr = jArr2;
-            sb.append((Object) m9b.J0(starrefprogram.daily_revenue_per_user, 1.0f, ','));
-            textView2.setText(m9b.V0(sb.toString(), 0.75f, new ip2[1]));
-            frameLayout3.addView(textView2, l3f.c(15.66f, -2));
-            frameLayout2.addView(frameLayout3, l3f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, -4.0f));
-        } else {
-            jArr = jArr2;
-        }
-        ImageView k = jo4.k(context, R.drawable.msg_arrow_avatar);
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        k.setScaleType(scaleType);
-        k.setTranslationX(-bm.M(2.0825f));
-        int i5 = gyb.y6;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        izb.s(k, i5, cybVar, mode);
-        frameLayout.addView(k, l3f.d(36, 60.0f, 17, 60.0f, 0.0f, 60.0f, 0.0f));
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        frameLayout4.setClipToPadding(false);
-        frameLayout4.setClipChildren(false);
-        frameLayout.addView(frameLayout4, l3f.d(60, 60.0f, 21, 0.0f, 0.0f, 5.66f, 0.0f));
-        mf0 mf0Var3 = new mf0(context);
-        mf0Var3.setRoundRadius(bm.M(30.0f));
-        frameLayout4.addView(mf0Var3, l3f.e(60, 60, uv7.D1));
-        FrameLayout frameLayout5 = new FrameLayout(context);
-        int M5 = bm.M(10.0f);
-        int i6 = gyb.b5;
-        Drawable Y3 = gyb.Y(M5, gyb.u0(i6, cybVar));
-        ezb M6 = izb.M(i6);
-        frameLayout5.setBackground(Y3);
-        izb.j(frameLayout5, Y3, M6, null, cybVar);
-        frameLayout5.setPadding(bm.M(1.33f), bm.M(1.33f), bm.M(1.33f), bm.M(1.33f));
-        TextView textView3 = new TextView(context);
-        int M7 = bm.M(10.0f);
-        int i7 = gyb.xi;
-        Drawable Y4 = gyb.Y(M7, gyb.u0(i7, cybVar));
-        ezb M8 = izb.M(i7);
-        textView3.setBackground(Y4);
-        izb.j(textView3, Y4, M8, null, cybVar);
-        textView3.setTypeface(bm.o());
-        textView3.setTextSize(1, 10.0f);
-        textView3.setPadding(bm.M(5.33f), 0, bm.M(5.33f), 0);
-        textView3.setTextColor(-1);
-        textView3.setGravity(17);
-        SpannableString spannableString = new SpannableString("s " + ((Object) fc.K0(starrefprogram.commission_permille)));
-        ip2 ip2Var = new ip2(R.drawable.msg_link_1, 0);
-        ip2Var.I = 0.65f;
-        ip2Var.J = 0.65f;
-        ip2Var.H = 0.7f;
-        float M9 = bm.M(-2.0f);
-        float M10 = bm.M(0.0f);
-        ip2Var.r = M9;
-        ip2Var.s = M10;
-        spannableString.setSpan(ip2Var, 0, 1, 33);
-        textView3.setText(spannableString);
-        frameLayout5.addView(textView3, l3f.c(15.66f, -2));
-        frameLayout4.addView(frameLayout5, l3f.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, -4.0f));
-        i2.addView(frameLayout, l3f.t(-2, -2, 1, 0, 0, 0, 0));
-        TextView textView4 = new TextView(context);
-        int i8 = gyb.A6;
-        izb.X(textView4, i8, cybVar);
-        textView4.setTextSize(1, 20.0f);
-        textView4.setGravity(17);
-        textView4.setText(ki6.M0(2131752463, null));
-        textView4.setTypeface(bm.o());
-        i2.addView(textView4, l3f.k(0.0f, 21.0f, 0.0f, 9.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        int M11 = bm.M(28.0f);
-        int i9 = gyb.U6;
-        ShapeDrawable Y5 = gyb.Y(M11, gyb.u0(i9, cybVar));
-        ezb M12 = izb.M(i9);
-        linearLayout2.setBackground(Y5);
-        izb.j(linearLayout2, Y5, M12, null, cybVar);
-        TextView textView5 = new TextView(context);
-        textView5.setTextSize(1, 13.0f);
-        izb.X(textView5, i8, cybVar);
-        textView5.setText(ki6.a0(null, null, 2131752462, si3.k(i, starrefprogram.bot_id)));
-        linearLayout2.addView(textView5, l3f.t(-2, -2, 16, 11, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(scaleType);
-        int i10 = gyb.l5;
-        izb.s(imageView, i10, cybVar, mode);
-        imageView.setImageResource(R.drawable.settings_arrow);
-        imageView.setScaleX(1.2f);
-        imageView.setScaleY(1.2f);
-        linearLayout2.addView(imageView, l3f.t(-2, -2, 16, 5, 0, 8, 0));
-        i2.addView(linearLayout2, l3f.t(-2, 28, 1, 4, 0, 4, 0));
-        v9f.a(linearLayout2);
-        TextView textView6 = new TextView(context);
-        izb.X(textView6, i8, cybVar);
-        textView6.setTextSize(1, 14.0f);
-        textView6.setGravity(17);
-        uv7.i(textView6);
-        SpannableString spannableString2 = new SpannableString(m9b.J0(starrefprogram.daily_revenue_per_user, 0.95f, ','));
-        spannableString2.setSpan(new hic(bm.o()), 0, spannableString2.length(), 33);
-        textView6.setText(m9b.c1(false, ki6.V(null, null, 2131752472, spannableString2), 0.725f, null));
-        TextView m = ft8.m(i2, textView6, l3f.k(0.0f, 10.0f, 0.0f, 20.0f, -1, -2), context);
-        izb.X(m, i8, cybVar);
-        m.setTextSize(1, 14.0f);
-        m.setGravity(17);
-        uv7.i(m);
-        String r = wlc.r(X1);
-        String K0 = fc.K0(starrefprogram.commission_permille);
-        int i11 = starrefprogram.duration_months;
-        if (i11 <= 0) {
-            G = ki6.M0(2131752470, null);
-        } else {
-            if (i11 < 12 || i11 % 12 != 0) {
-                str = r;
-                r15 = 0;
-                G = ki6.G(i11, "ChannelAffiliateProgramJoinText_Months", new Object[0]);
-                Object[] objArr = new Object[3];
-                objArr[r15] = str;
-                objArr[1] = K0;
-                objArr[2] = G;
-                m.setText(ry3.m(bm.V2(ki6.a0(null, null, 2131752471, objArr)), m.getPaint().getFontMetricsInt(), r15, null, r15));
-                i2.addView(m, l3f.k(0.0f, 0.0f, 0.0f, 22.0f, -1, -2));
-                if (j < 0) {
-                    TextView textView7 = new TextView(context);
-                    izb.X(textView7, i8, cybVar);
-                    textView7.setTextSize(1, 14.0f);
-                    ss9.p(textView7, 17, null, 2131752455);
-                    i2.addView(textView7, l3f.k(20.0f, 0.0f, 20.0f, 0.0f, -1, -2));
-                    LinearLayout linearLayout3 = new LinearLayout(context);
-                    linearLayout3.setOrientation(0);
-                    ShapeDrawable Y6 = gyb.Y(bm.M(28.0f), gyb.u0(i9, cybVar));
-                    ezb M13 = izb.M(i9);
-                    linearLayout3.setBackground(Y6);
-                    izb.j(linearLayout3, Y6, M13, null, cybVar);
-                    int M14 = bm.M(28.0f);
-                    int u0 = gyb.u0(i9, cybVar);
-                    int u02 = gyb.u0(i9, cybVar);
-                    int i12 = gyb.c6;
-                    int s = gyb.s(u02, gyb.u0(i12, cybVar));
-                    zv9 g0 = gyb.g0(M14, M14, M14, M14, u0, s, s);
-                    ezb M15 = izb.M(i9);
-                    ezb p = izb.p(i9, i12);
-                    linearLayout3.setBackground(g0);
-                    izb.j(linearLayout3, g0, M15, p, cybVar);
-                    mf0 mf0Var4 = new mf0(context);
-                    mf0Var4.setRoundRadius(bm.M(14.0f));
-                    linearLayout3.addView(mf0Var4, l3f.o(28, 28));
-                    TextView textView8 = new TextView(context);
-                    textView8.setTextSize(1, 13.0f);
-                    izb.X(textView8, i8, cybVar);
-                    linearLayout3.addView(textView8, l3f.t(-2, -2, 16, 6, 0, 0, 0));
-                    ImageView imageView2 = new ImageView(context);
-                    imageView2.setScaleType(scaleType);
-                    izb.s(imageView2, i10, cybVar, mode);
-                    imageView2.setImageResource(R.drawable.arrows_select);
-                    linearLayout3.addView(imageView2, l3f.t(-2, -2, 16, 2, 0, 5, 0));
-                    i2.addView(linearLayout3, l3f.t(-2, 28, 1, 0, 11, 0, 20));
-                    linearLayout = linearLayout3;
-                    mf0Var = mf0Var4;
-                    textView = textView8;
-                } else {
-                    mf0Var = null;
-                    textView = null;
-                    linearLayout = null;
-                }
-                o61 o61Var = new o61(cybVar, context, true);
-                o61Var.i(ki6.M0(2131752477, null), false, true);
-                i2.addView(o61Var, l3f.o(-1, 48));
-                id6 id6Var = new id6(context, cybVar);
-                id6Var.setText(bm.Q2(ki6.M0(2131752476, null), -1, 0, new jh1(context, (byte) 0), null));
-                id6Var.setGravity(17);
-                id6Var.setTextSize(1, 12.0f);
-                izb.X(id6Var, gyb.v6, cybVar);
-                izb.G(id6Var, gyb.Rc, cybVar);
-                i2.addView(id6Var, l3f.t(-1, -2, 49, 14, 14, 14, 6));
-                g.N = i2;
-                final byte b = 0;
-                mf0Var2.setOnClickListener(new View.OnClickListener() { // from class: kh1
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b2 = b;
-                        TL_payments.starRefProgram starrefprogram2 = starrefprogram;
-                        vy0 vy0Var = g;
-                        switch (b2) {
-                            case 0:
-                                e S = LaunchActivity.S();
-                                if (S != null) {
-                                    vy0Var.dismiss();
-                                    S.presentFragment(ProfileActivity.b3(starrefprogram2.bot_id));
-                                    break;
-                                }
-                                break;
-                            default:
-                                e S2 = LaunchActivity.S();
-                                if (S2 != null) {
-                                    vy0Var.dismiss();
-                                    Bundle bundle = new Bundle();
-                                    bundle.putLong("user_id", starrefprogram2.bot_id);
-                                    S2.presentFragment(new uh1(bundle, vy0Var));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                o61Var.setOnClickListener(new lh1(o61Var, jArr, i, starrefprogram, g, j, z, context, cybVar, X1));
-                g.setOnDismissListener(new h5((byte) 6));
-                de7 de7Var = new de7((Object) jArr, i, (Object) mf0Var3, (Object) mf0Var, (Object) textView, (byte) 7);
-                de7Var.run();
-                if (linearLayout != null) {
-                    tu0.g(i).n();
-                    tu0.g(i).o();
-                    LinearLayout linearLayout4 = linearLayout;
-                    linearLayout4.setOnClickListener(new ve(i, g, cybVar, linearLayout4, jArr, de7Var));
-                }
-                final byte b2 = 1;
-                linearLayout2.setOnClickListener(new View.OnClickListener() { // from class: kh1
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b22 = b2;
-                        TL_payments.starRefProgram starrefprogram2 = starrefprogram;
-                        vy0 vy0Var = g;
-                        switch (b22) {
-                            case 0:
-                                e S = LaunchActivity.S();
-                                if (S != null) {
-                                    vy0Var.dismiss();
-                                    S.presentFragment(ProfileActivity.b3(starrefprogram2.bot_id));
-                                    break;
-                                }
-                                break;
-                            default:
-                                e S2 = LaunchActivity.S();
-                                if (S2 != null) {
-                                    vy0Var.dismiss();
-                                    Bundle bundle = new Bundle();
-                                    bundle.putLong("user_id", starrefprogram2.bot_id);
-                                    S2.presentFragment(new uh1(bundle, vy0Var));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                g.I(i6);
-                g.show();
-            }
-            G = ki6.G(i11 / 12, "ChannelAffiliateProgramJoinText_Years", new Object[0]);
-        }
-        str = r;
-        r15 = 0;
-        Object[] objArr2 = new Object[3];
-        objArr2[r15] = str;
-        objArr2[1] = K0;
-        objArr2[2] = G;
-        m.setText(ry3.m(bm.V2(ki6.a0(null, null, 2131752471, objArr2)), m.getPaint().getFontMetricsInt(), r15, null, r15));
-        i2.addView(m, l3f.k(0.0f, 0.0f, 0.0f, 22.0f, -1, -2));
-        if (j < 0) {
-        }
-        o61 o61Var2 = new o61(cybVar, context, true);
-        o61Var2.i(ki6.M0(2131752477, null), false, true);
-        i2.addView(o61Var2, l3f.o(-1, 48));
-        id6 id6Var2 = new id6(context, cybVar);
-        id6Var2.setText(bm.Q2(ki6.M0(2131752476, null), -1, 0, new jh1(context, (byte) 0), null));
-        id6Var2.setGravity(17);
-        id6Var2.setTextSize(1, 12.0f);
-        izb.X(id6Var2, gyb.v6, cybVar);
-        izb.G(id6Var2, gyb.Rc, cybVar);
-        i2.addView(id6Var2, l3f.t(-1, -2, 49, 14, 14, 14, 6));
-        g.N = i2;
-        final byte b3 = 0;
-        mf0Var2.setOnClickListener(new View.OnClickListener() { // from class: kh1
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b22 = b3;
-                TL_payments.starRefProgram starrefprogram2 = starrefprogram;
-                vy0 vy0Var = g;
-                switch (b22) {
-                    case 0:
-                        e S = LaunchActivity.S();
-                        if (S != null) {
-                            vy0Var.dismiss();
-                            S.presentFragment(ProfileActivity.b3(starrefprogram2.bot_id));
-                            break;
-                        }
-                        break;
-                    default:
-                        e S2 = LaunchActivity.S();
-                        if (S2 != null) {
-                            vy0Var.dismiss();
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("user_id", starrefprogram2.bot_id);
-                            S2.presentFragment(new uh1(bundle, vy0Var));
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        o61Var2.setOnClickListener(new lh1(o61Var2, jArr, i, starrefprogram, g, j, z, context, cybVar, X1));
-        g.setOnDismissListener(new h5((byte) 6));
-        de7 de7Var2 = new de7((Object) jArr, i, (Object) mf0Var3, (Object) mf0Var, (Object) textView, (byte) 7);
-        de7Var2.run();
-        if (linearLayout != null) {
-        }
-        final byte b22 = 1;
-        linearLayout2.setOnClickListener(new View.OnClickListener() { // from class: kh1
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b222 = b22;
-                TL_payments.starRefProgram starrefprogram2 = starrefprogram;
-                vy0 vy0Var = g;
-                switch (b222) {
-                    case 0:
-                        e S = LaunchActivity.S();
-                        if (S != null) {
-                            vy0Var.dismiss();
-                            S.presentFragment(ProfileActivity.b3(starrefprogram2.bot_id));
-                            break;
-                        }
-                        break;
-                    default:
-                        e S2 = LaunchActivity.S();
-                        if (S2 != null) {
-                            vy0Var.dismiss();
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("user_id", starrefprogram2.bot_id);
-                            S2.presentFragment(new uh1(bundle, vy0Var));
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        g.I(i6);
-        g.show();
-    }
-
-    public static vy0 L0(Context context, int i, TL_payments.connectedBotStarRef connectedbotstarref, long j, cyb cybVar) {
-        ImageView.ScaleType scaleType;
-        LinearLayout linearLayout;
-        vy0 vy0Var;
+    public final void t(co9 co9Var, int i) {
+        bf2 bf2Var;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        long j;
+        long j2;
         int i2;
-        char c;
-        String G;
         int i3;
-        char c2;
-        String G2;
+        long j3;
+        long j4;
         int i4;
-        LinearLayout linearLayout2;
-        TL_payments.connectedBotStarRef connectedbotstarref2;
-        if (connectedbotstarref == null || context == null) {
-            return null;
-        }
-        vy0 g = ss9.g(1, cybVar, context, false);
-        TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(connectedbotstarref.bot_id));
-        LinearLayout i5 = ss9.i(context, 1);
-        i5.setPadding(bm.M(16.0f), bm.M(20.0f), bm.M(16.0f), bm.M(8.0f));
-        i5.setClipChildren(false);
-        i5.setClipToPadding(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        View view = new View(context);
-        Drawable H = gyb.H(bm.M(40.0f), gyb.u0(connectedbotstarref.revoked ? gyb.fk : gyb.xi, cybVar));
-        ezb M = izb.M(connectedbotstarref.revoked ? gyb.fk : gyb.xi);
-        view.setBackground(H);
-        izb.j(view, H, M, null, cybVar);
-        frameLayout.addView(view, l3f.d(80, 80.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        ImageView.ScaleType scaleType2 = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType2);
-        imageView.setImageResource(connectedbotstarref.revoked ? R.drawable.msg_link_2 : R.drawable.msg_limit_links);
-        imageView.setScaleX(connectedbotstarref.revoked ? 2.0f : 1.8f);
-        imageView.setScaleY(connectedbotstarref.revoked ? 2.0f : 1.8f);
-        frameLayout.addView(imageView, l3f.d(80, 80.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
-        if (connectedbotstarref.participants > 0) {
-            FrameLayout frameLayout2 = new FrameLayout(context);
-            int M2 = bm.M(50.0f);
-            int i6 = gyb.b5;
-            Drawable Y = gyb.Y(M2, gyb.u0(i6, cybVar));
-            ezb M3 = izb.M(i6);
-            frameLayout2.setBackground(Y);
-            izb.j(frameLayout2, Y, M3, null, cybVar);
-            frameLayout.addView(frameLayout2, l3f.d(-2, -2.0f, 49, 0.0f, 66.0f, 0.0f, 0.0f));
-            TextView textView = new TextView(context);
-            textView.setTypeface(bm.o());
-            textView.setTextSize(1, 12.0f);
-            Drawable Y2 = gyb.Y(bm.M(9.5f), gyb.u0(connectedbotstarref.revoked ? gyb.fk : gyb.dk, cybVar));
-            ezb M4 = izb.M(connectedbotstarref.revoked ? gyb.fk : gyb.dk);
-            textView.setBackground(Y2);
-            izb.j(textView, Y2, M4, null, cybVar);
-            textView.setTextColor(-1);
-            textView.setPadding(bm.M(6.66f), 0, bm.M(6.66f), 0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) "s ");
-            ip2 ip2Var = new ip2(R.drawable.mini_reply_user, 0);
-            ip2Var.I = 0.937f;
-            ip2Var.J = 0.937f;
-            float f = -bm.M(1.33f);
-            float M5 = bm.M(1.0f);
-            ip2Var.r = f;
-            ip2Var.s = M5;
-            ip2Var.H = 0.8f;
-            scaleType = scaleType2;
-            spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) String.valueOf(connectedbotstarref.participants));
-            textView.setText(spannableStringBuilder);
-            textView.setGravity(17);
-            frameLayout2.addView(textView, l3f.d(-1, 19.0f, uv7.D1, 1.33f, 1.33f, 1.33f, 1.33f));
-        } else {
-            scaleType = scaleType2;
-        }
-        i5.addView(frameLayout, l3f.t(-2, -2, 1, 0, 0, 0, 0));
-        TextView textView2 = new TextView(context);
-        int i7 = gyb.A6;
-        izb.X(textView2, i7, cybVar);
-        textView2.setTextSize(1, 20.0f);
-        textView2.setGravity(17);
-        textView2.setText(ki6.M0(2131752451, null));
-        textView2.setTypeface(bm.o());
-        i5.addView(textView2, l3f.k(20.0f, 16.0f, 20.0f, 9.33f, -1, -2));
-        LinearLayout linearLayout3 = new LinearLayout(context);
-        linearLayout3.setOrientation(0);
-        int M6 = bm.M(28.0f);
-        int i8 = gyb.U6;
-        ShapeDrawable Y3 = gyb.Y(M6, gyb.u0(i8, cybVar));
-        ezb M7 = izb.M(i8);
-        linearLayout3.setBackground(Y3);
-        izb.j(linearLayout3, Y3, M7, null, cybVar);
-        mf0 mf0Var = new mf0(context);
-        mf0Var.setRoundRadius(bm.M(14.0f));
-        ad0 ad0Var = new ad0((cyb) null);
-        linearLayout3.addView(mf0Var, l3f.o(28, 28));
-        TextView textView3 = new TextView(context);
-        textView3.setTextSize(1, 13.0f);
-        izb.X(textView3, i7, cybVar);
-        textView3.setText(si3.k(i, connectedbotstarref.bot_id));
-        ad0Var.q(X1);
-        mf0Var.g(X1, ad0Var);
-        linearLayout3.addView(textView3, l3f.t(-2, -2, 16, 6, 0, 0, 0));
-        ImageView imageView2 = new ImageView(context);
-        ImageView.ScaleType scaleType3 = scaleType;
-        imageView2.setScaleType(scaleType3);
-        int i9 = gyb.l5;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        izb.s(imageView2, i9, cybVar, mode);
-        imageView2.setImageResource(R.drawable.settings_arrow);
-        imageView2.setScaleX(1.2f);
-        imageView2.setScaleY(1.2f);
-        linearLayout3.addView(imageView2, l3f.t(-2, -2, 16, 5, 0, 8, 0));
-        i5.addView(linearLayout3, l3f.t(-2, 28, 1, 4, 0, 4, 0));
-        v9f.a(linearLayout3);
-        TextView textView4 = new TextView(context);
-        izb.X(textView4, i7, cybVar);
-        textView4.setTextSize(1, 14.0f);
-        textView4.setGravity(17);
-        if (connectedbotstarref.revoked) {
-            textView4.setText(bm.V2(ki6.M0(2131752453, null)));
-            vy0Var = g;
-            i2 = i9;
-            linearLayout = linearLayout3;
-        } else {
-            int i10 = connectedbotstarref.commission_permille;
-            linearLayout = linearLayout3;
-            if (j < 0) {
-                String K0 = fc.K0(i10);
-                String r = wlc.r(X1);
-                int i11 = connectedbotstarref.duration_months;
-                vy0Var = g;
-                i2 = i9;
-                if (i11 <= 0) {
-                    G2 = ki6.M0(2131752470, null);
-                    c2 = 0;
-                } else if (i11 < 12 || i11 % 12 != 0) {
-                    c2 = 0;
-                    G2 = ki6.G(i11, "ChannelAffiliateProgramJoinText_Months", new Object[0]);
-                } else {
-                    c2 = 0;
-                    G2 = ki6.G(i11 / 12, "ChannelAffiliateProgramJoinText_Years", new Object[0]);
-                }
-                Object[] objArr = new Object[3];
-                objArr[c2] = K0;
-                objArr[1] = r;
-                objArr[2] = G2;
-                ss9.q(null, null, 2131752454, objArr, textView4);
-            } else {
-                vy0Var = g;
-                i2 = i9;
-                String K02 = fc.K0(i10);
-                String r2 = wlc.r(X1);
-                int i12 = connectedbotstarref.duration_months;
-                if (i12 <= 0) {
-                    G = ki6.M0(2131752470, null);
-                    i3 = 3;
-                    c = 0;
-                } else {
-                    if (i12 < 12 || i12 % 12 != 0) {
-                        c = 0;
-                        G = ki6.G(i12, "ChannelAffiliateProgramJoinText_Months", new Object[0]);
-                    } else {
-                        c = 0;
-                        G = ki6.G(i12 / 12, "ChannelAffiliateProgramJoinText_Years", new Object[0]);
-                    }
-                    i3 = 3;
-                }
-                Object[] objArr2 = new Object[i3];
-                objArr2[c] = K02;
-                objArr2[1] = r2;
-                objArr2[2] = G;
-                ss9.q(null, null, 2131752452, objArr2, textView4);
-            }
-        }
-        i5.addView(textView4, l3f.k(20.0f, 19.0f, 20.0f, 18.0f, -1, -2));
-        if (connectedbotstarref.revoked) {
-            i4 = i8;
-            linearLayout2 = null;
-        } else {
-            TextView textView5 = new TextView(context);
-            izb.X(textView5, i7, cybVar);
-            textView5.setTextSize(1, 14.0f);
-            ss9.p(textView5, 17, null, 2131752455);
-            i5.addView(textView5, l3f.k(20.0f, 0.0f, 20.0f, 0.0f, -1, -2));
-            LinearLayout linearLayout4 = new LinearLayout(context);
-            linearLayout4.setOrientation(0);
-            Drawable Y4 = gyb.Y(bm.M(28.0f), gyb.u0(i8, cybVar));
-            ezb M8 = izb.M(i8);
-            linearLayout4.setBackground(Y4);
-            izb.j(linearLayout4, Y4, M8, null, cybVar);
-            mf0 mf0Var2 = new mf0(context);
-            mf0Var2.setRoundRadius(bm.M(14.0f));
-            ad0 ad0Var2 = new ad0((cyb) null);
-            linearLayout4.addView(mf0Var2, l3f.o(28, 28));
-            TextView textView6 = new TextView(context);
-            textView6.setTextSize(1, 13.0f);
-            izb.X(textView6, i7, cybVar);
-            if (j >= 0) {
-                TLRPC.User X12 = oj7.s1(i).X1(Long.valueOf(j));
-                ad0Var2.q(X12);
-                mf0Var2.g(X12, ad0Var2);
-                textView6.setText(wlc.r(X12));
-                i4 = i8;
-            } else {
-                i4 = i8;
-                TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(-j));
-                ad0Var2.p(M0);
-                mf0Var2.g(M0, ad0Var2);
-                textView6.setText(M0 == null ? "" : M0.title);
-            }
-            linearLayout4.addView(textView6, l3f.t(-2, -2, 16, 6, 0, 0, 0));
-            ImageView imageView3 = new ImageView(context);
-            imageView3.setScaleType(scaleType3);
-            izb.s(imageView3, i2, cybVar, mode);
-            imageView3.setImageResource(R.drawable.arrows_select);
-            linearLayout4.addView(imageView3, l3f.t(-2, -2, 16, 2, 0, 5, 0));
-            i5.addView(linearLayout4, l3f.t(-2, 28, 1, 0, 9, 0, 22));
-            linearLayout2 = linearLayout4;
-        }
-        TextView textView7 = new TextView(context);
-        textView7.setTextSize(1, 16.0f);
-        textView7.setGravity(17);
-        izb.X(textView7, i7, cybVar);
-        int M9 = bm.M(8.0f);
-        int i13 = i4;
-        int u0 = gyb.u0(i13, cybVar);
-        int u02 = gyb.u0(i13, cybVar);
-        int i14 = gyb.c6;
-        int s = gyb.s(u02, gyb.u0(i14, cybVar));
-        zv9 g0 = gyb.g0(M9, M9, M9, M9, u0, s, s);
-        ezb M10 = izb.M(i13);
-        ezb p = izb.p(i13, i14);
-        textView7.setBackground(g0);
-        izb.j(textView7, g0, M10, p, cybVar);
-        textView7.setPadding(bm.M(16.0f), bm.M(14.66f), bm.M(16.0f), bm.M(14.66f));
-        String str = connectedbotstarref.url;
-        textView7.setText((str == null || !str.startsWith("https://")) ? connectedbotstarref.url : connectedbotstarref.url.substring(8));
-        i5.addView(textView7, l3f.d(-1, -2.0f, 7, 0.0f, 0.0f, 0.0f, 12.0f));
-        o61 o61Var = new o61(cybVar, context, true);
-        if (connectedbotstarref.revoked) {
-            o61Var.i(ki6.M0(2131752456, null), false, true);
-        } else {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-            spannableStringBuilder2.append((CharSequence) "c ");
-            spannableStringBuilder2.setSpan(new ip2(R.drawable.msg_copy_filled, 0), 0, 1, 33);
-            spannableStringBuilder2.append((CharSequence) ki6.M0(2131752461, null));
-            o61Var.i(spannableStringBuilder2, false, true);
-        }
-        i5.addView(o61Var, l3f.o(-1, 48));
-        id6 id6Var = new id6(context, cybVar);
-        long j2 = connectedbotstarref.participants;
-        id6Var.setText(j2 <= 0 ? ki6.a0(null, null, 2131752459, wlc.r(X1)) : ki6.G((int) j2, "ChannelAffiliateProgramLinkOpened", wlc.r(X1)));
-        id6Var.setGravity(17);
-        id6Var.setTextSize(1, 12.0f);
-        izb.X(id6Var, gyb.v6, cybVar);
-        izb.G(id6Var, gyb.Rc, cybVar);
-        i5.addView(id6Var, l3f.t(-1, -2, 49, 14, 12, 14, 2));
-        vy0 vy0Var2 = vy0Var;
-        vy0Var2.N = i5;
-        eg7 eg7Var = new eg7(connectedbotstarref, vy0Var2, cybVar, X1, (byte) 24);
-        if (!connectedbotstarref.revoked) {
-            textView7.setOnClickListener(new x81(eg7Var, (byte) 7));
-        }
-        rh1 rh1Var = new rh1(connectedbotstarref, i, vy0Var2, context, j, cybVar, eg7Var);
-        vy0 vy0Var3 = vy0Var2;
-        o61Var.setOnClickListener(rh1Var);
-        vy0Var3.setOnDismissListener(new h5((byte) 6));
-        if (linearLayout2 != null) {
-            tu0.g(i).n();
-            tu0.g(i).o();
-            LinearLayout linearLayout5 = linearLayout2;
-            View.OnClickListener rh1Var2 = new rh1(i, vy0Var3, cybVar, linearLayout5, j, context, connectedbotstarref);
-            vy0Var3 = vy0Var3;
-            connectedbotstarref2 = connectedbotstarref;
-            linearLayout5.setOnClickListener(rh1Var2);
-        } else {
-            connectedbotstarref2 = connectedbotstarref;
-        }
-        linearLayout.setOnClickListener(new fd1((Object) vy0Var3, (Object) connectedbotstarref2, (byte) 1));
-        vy0Var3.I(gyb.b5);
-        e S = LaunchActivity.S();
-        if (!bm.R1() && S != null && !bm.v1(S)) {
-            vy0Var3.U(S);
-        }
-        vy0Var3.show();
-        return vy0Var3;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x01a0 A[LOOP:0: B:20:0x019a->B:22:0x01a0, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void E0(ArrayList arrayList, vjc vjcVar) {
-        SpannableString spannableString;
-        if (getParentActivity() == null) {
+        int i5;
+        View view = co9Var.a;
+        ci1 ci1Var = this.n;
+        ArrayList arrayList = ci1Var.t0;
+        if (i == this.e) {
+            ((ge2) view).setProgressVisible(true);
             return;
         }
-        wb wbVar = (wb) p0(getParentActivity());
-        kic kicVar = new kic(-2);
-        kicVar.c = wbVar;
-        arrayList.add(kicVar);
-        arrayList.add(dc.i(R.drawable.menu_feature_reliable, ki6.M0(2131752482, null), ki6.M0(2131752483, null)));
-        arrayList.add(dc.i(R.drawable.menu_feature_transparent, ki6.M0(2131752480, null), ki6.M0(2131752481, null)));
-        arrayList.add(dc.i(R.drawable.menu_feature_simple, ki6.M0(2131752478, null), ki6.M0(2131752479, null)));
-        arrayList.add(kic.D(1, null));
-        tu0 g = tu0.g(this.currentAccount);
-        long j = this.S;
-        qu0 d = g.d(j);
-        ArrayList arrayList2 = d.e;
-        if (!arrayList2.isEmpty() || d.c > 0) {
-            arrayList.add(kic.v(ki6.M0(2131752450, null)));
-            for (int i = 0; i < arrayList2.size(); i++) {
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) arrayList2.get(i);
-                int i2 = vh1.b;
-                kic M = kic.M(vh1.class);
-                M.H = connectedbotstarref;
-                M.s = true;
-                arrayList.add(M);
-            }
-            if (!d.d || d.g) {
-                arrayList.add(kic.p(29));
-                arrayList.add(kic.p(29));
-                arrayList.add(kic.p(29));
-            }
-            arrayList.add(kic.D(2, null));
+        if (i < this.f || i >= this.h) {
+            return;
         }
-        ru0 e = tu0.g(this.currentAccount).e(j);
-        ArrayList arrayList3 = e.e;
-        if (!arrayList3.isEmpty() || e.c > 0) {
-            String M0 = ki6.M0(2131752449, null);
-            int i3 = e.g;
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) ki6.M0(2131752448, null)).append((CharSequence) " ");
-            if (i3 == 1) {
-                spannableString = new SpannableString(ki6.M0(2131752446, null).concat("v"));
-            } else if (i3 == 2) {
-                spannableString = new SpannableString(ki6.M0(2131752445, null).concat("v"));
-            } else {
-                if (i3 == 3) {
-                    spannableString = new SpannableString(ki6.M0(2131752447, null).concat("v"));
-                }
-                int i4 = xh1.b;
-                kic M2 = kic.M(xh1.class);
-                M2.m = M0;
-                M2.n = spannableStringBuilder;
-                arrayList.add(M2);
-                for (int i5 = 0; i5 < arrayList3.size(); i5++) {
-                    Object obj = arrayList3.get(i5);
-                    int i6 = vh1.b;
-                    kic M3 = kic.M(vh1.class);
-                    M3.H = obj;
-                    M3.s = true;
-                    arrayList.add(M3);
-                }
-                if (e.d || e.h) {
-                    arrayList.add(kic.p(29));
-                    arrayList.add(kic.p(29));
-                    arrayList.add(kic.p(29));
-                }
-                arrayList.add(kic.D(3, null));
-            }
-            ip2 ip2Var = new ip2(R.drawable.arrow_more, 0);
-            ip2Var.f = true;
-            ip2Var.I = 0.6f;
-            ip2Var.J = 0.6f;
-            spannableString.setSpan(ip2Var, spannableString.length() - 1, spannableString.length(), 33);
-            spannableString.setSpan(new th1(this, i3, tu0.g(this.currentAccount).e(j)), 0, spannableString.length(), 33);
-            spannableStringBuilder.append((CharSequence) spannableString);
-            int i42 = xh1.b;
-            kic M22 = kic.M(xh1.class);
-            M22.m = M0;
-            M22.n = spannableStringBuilder;
-            arrayList.add(M22);
-            while (i5 < arrayList3.size()) {
-            }
-            if (e.d) {
-            }
-            arrayList.add(kic.p(29));
-            arrayList.add(kic.p(29));
-            arrayList.add(kic.p(29));
-            arrayList.add(kic.D(3, null));
-        }
-        arrayList.add(kic.k(this.V));
-    }
-
-    public final /* synthetic */ void F0(Context context, int i) {
-        zb zbVar = this.W;
-        if (zbVar != null) {
-            Object obj = zbVar.G(i).H;
-            if (obj instanceof TL_payments.starRefProgram) {
-                K0(context, this.currentAccount, (TL_payments.starRefProgram) obj, this.S, this.resourceProvider, false);
-            } else if (obj instanceof TL_payments.connectedBotStarRef) {
-                L0(context, this.currentAccount, (TL_payments.connectedBotStarRef) obj, this.S, this.resourceProvider);
-            }
-        }
-    }
-
-    public final void G0(TLObject tLObject, de deVar) {
-        if (tLObject instanceof TL_payments.connectedStarRefBots) {
-            TL_payments.connectedStarRefBots connectedstarrefbots = (TL_payments.connectedStarRefBots) tLObject;
-            tu0 g = tu0.g(this.currentAccount);
-            long j = this.S;
-            qu0 d = g.d(j);
-            ArrayList arrayList = d.e;
-            int i = d.a;
-            oj7.s1(i).k4(connectedstarrefbots.users, false);
-            for (int i2 = 0; i2 < connectedstarrefbots.connected_bots.size(); i2++) {
-                TL_payments.connectedBotStarRef connectedbotstarref = connectedstarrefbots.connected_bots.get(i2);
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= arrayList.size()) {
-                        break;
-                    }
-                    if (((TL_payments.connectedBotStarRef) arrayList.get(i3)).bot_id != connectedbotstarref.bot_id) {
-                        i3++;
-                    } else if (connectedbotstarref.revoked) {
-                        arrayList.remove(i3);
-                        d.c = Math.max(d.c - 1, 0);
-                    } else {
-                        arrayList.set(i3, connectedbotstarref);
-                    }
-                }
-            }
-            uv7.f(i).k(uv7.P3, Long.valueOf(d.b));
-            d.a();
-            ru0 e = tu0.g(this.currentAccount).e(j);
-            e.c = 0;
-            e.d = false;
-            e.i = false;
-            e.f = 0L;
-            e.j = null;
-            e.h = false;
-            e.a();
-            this.W.O(true);
-        }
-        deVar.dismiss();
-    }
-
-    public final void H0(TL_payments.connectedBotStarRef connectedbotstarref) {
-        de deVar = new de(3, null, getParentActivity());
-        deVar.r(200L);
-        TL_payments.editConnectedStarRefBot editconnectedstarrefbot = new TL_payments.editConnectedStarRefBot();
-        editconnectedstarrefbot.link = connectedbotstarref.url;
-        editconnectedstarrefbot.peer = oj7.s1(this.currentAccount).j1(this.S);
-        editconnectedstarrefbot.revoked = true;
-        getConnectionsManager().sendRequest(editconnectedstarrefbot, new km(this, deVar, (byte) 10));
-    }
-
-    public final void I0(Context context, TLRPC.User user, TL_payments.connectedBotStarRef connectedbotstarref) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, context);
-        String M0 = ki6.M0(2131748725, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = bm.V2(ki6.a0(null, null, 2131748724, wlc.r(user)));
-        alertDialog$Builder.j(ki6.M0(2131748723, null), new q11((Object) this, (Object) connectedbotstarref, (byte) 9));
-        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-        alertDialog$Builder.c(-1);
-        alertDialog$Builder.o();
-    }
-
-    public final boolean J0(Context context, View view, int i) {
-        zb zbVar = this.W;
-        if (zbVar != null) {
-            Object obj = zbVar.G(i).H;
-            if (obj instanceof TL_payments.connectedBotStarRef) {
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj;
-                TLRPC.User X1 = oj7.s1(this.currentAccount).X1(Long.valueOf(connectedbotstarref.bot_id));
-                v06 K = v06.K(this, view);
-                K.l(R.drawable.msg_bot, ki6.M0(2131746350, null), new i41(this, X1, (byte) 21), X1.bot_has_main_app);
-                K.l(R.drawable.msg_bot, ki6.M0(2131752887, null), new i41(this, connectedbotstarref, (byte) 22), !X1.bot_has_main_app);
-                K.b(R.drawable.msg_link2, ki6.M0(2131751721, null), new xw0(this, connectedbotstarref, X1, (byte) 16), false);
-                K.m(R.drawable.msg_leave, new eg7(this, context, X1, connectedbotstarref, (byte) 23), ki6.M0(2131748723, null), !connectedbotstarref.revoked, true);
-                K.Y(5);
-                K.c0();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // k75, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.H = false;
-        this.F = bm.M(238.0f);
-        byte b = 4;
-        n82 n82Var = new n82(context, b);
-        this.V = n82Var;
-        izb.h(gyb.c5, null, n82Var);
-        super.createView(context);
-        this.T = new FrameLayout(context);
-        jx4 jx4Var = new jx4(context, 1, 3);
-        this.U = jx4Var;
-        jx4Var.setImportantForAccessibility(4);
-        zw4 zw4Var = this.U.b;
-        zw4Var.z = gyb.Ok;
-        zw4Var.A = gyb.Pk;
-        zw4Var.b();
-        this.U.setStarParticlesView(this.e);
-        this.T.addView(this.U, l3f.d(uv7.T2, 190.0f, 17, 0.0f, 32.0f, 0.0f, 12.0f));
-        k0(ki6.M0(2131752441, null), bm.V2(ki6.M0(2131752442, null)), this.T, null);
-        this.c.setOnItemClickListener(new l0(this, context, b));
-        this.c.setOnItemLongClickListener(new q11((Object) this, (Object) context, (byte) 8));
-        ve3 ve3Var = new ve3();
-        ve3Var.m = false;
-        ve3Var.C = false;
-        ve3Var.o(f73.h);
-        ve3Var.n(350L);
-        this.c.setItemAnimator(ve3Var);
-        this.c.setOnScrollListener(new y(this, (byte) 14));
-        return this.fragmentView;
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        zb zbVar;
-        int i3 = uv7.P3;
-        long j = this.S;
-        if (i != i3) {
-            if (i == uv7.O3 && ((Long) objArr[0]).longValue() == j && (zbVar = this.W) != null) {
-                zbVar.O(true);
+        ug7 ug7Var = (ug7) arrayList.get((arrayList.size() - (i - this.f)) - 1);
+        if (!(view instanceof bf2)) {
+            if (view instanceof hn1) {
+                hn1 hn1Var = (hn1) view;
+                hn1Var.setMessageObject(ug7Var);
+                hn1Var.setAlpha(1.0f);
                 return;
             }
             return;
         }
-        if (((Long) objArr[0]).longValue() == j) {
-            zb zbVar2 = this.W;
-            if (zbVar2 != null) {
-                zbVar2.O(true);
+        bf2 bf2Var2 = (bf2) view;
+        bf2Var2.l6 = true;
+        int i6 = i + 1;
+        int d = d(i6);
+        int d2 = d(i - 1);
+        if (!(ug7Var.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d == co9Var.f) {
+            ug7 ug7Var2 = (ug7) arrayList.get((arrayList.size() - (i6 - this.f)) - 1);
+            z = ug7Var2.T3() == ug7Var.T3() && ug7Var2.a1() == ug7Var.a1() && Math.abs(ug7Var2.k.date - ug7Var.k.date) <= 300;
+            if (z) {
+                TLRPC.TL_forumTopic tL_forumTopic = ug7Var.j1;
+                if (tL_forumTopic == null) {
+                    i5 = ((e) ci1Var).currentAccount;
+                    j3 = ug7.e2(i5, ug7Var.k, true, false);
+                } else {
+                    j3 = tL_forumTopic.id;
+                }
+                TLRPC.TL_forumTopic tL_forumTopic2 = ug7Var2.j1;
+                if (tL_forumTopic2 == null) {
+                    i4 = ((e) ci1Var).currentAccount;
+                    bf2Var = bf2Var2;
+                    j4 = ug7.e2(i4, ug7Var2.k, true, false);
+                } else {
+                    bf2Var = bf2Var2;
+                    j4 = tL_forumTopic2.id;
+                }
+            } else {
+                bf2Var = bf2Var2;
             }
-            tu0.g(this.currentAccount).d(j).a();
+            if (d2 != co9Var.f) {
+                ug7 ug7Var3 = (ug7) arrayList.get(arrayList.size() - (i - this.f));
+                boolean z4 = !(ug7Var3.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && ug7Var3.T3() == ug7Var.T3() && ug7Var3.a1() == ug7Var.a1() && Math.abs(ug7Var3.k.date - ug7Var.k.date) <= 300;
+                if (z4) {
+                    TLRPC.TL_forumTopic tL_forumTopic3 = ug7Var.j1;
+                    if (tL_forumTopic3 == null) {
+                        i3 = ((e) ci1Var).currentAccount;
+                        z3 = true;
+                        j = ug7.e2(i3, ug7Var.k, true, false);
+                    } else {
+                        z3 = true;
+                        j = tL_forumTopic3.id;
+                    }
+                    TLRPC.TL_forumTopic tL_forumTopic4 = ug7Var3.j1;
+                    if (tL_forumTopic4 == null) {
+                        i2 = ((e) ci1Var).currentAccount;
+                        j2 = ug7.e2(i2, ug7Var3.k, z3, false);
+                    } else {
+                        j2 = tL_forumTopic4.id;
+                    }
+                    if (j != j2) {
+                        z4 = false;
+                    }
+                }
+                z2 = z4;
+            } else {
+                z2 = false;
+            }
+            bf2 bf2Var3 = bf2Var;
+            bf2Var3.D3(ug7Var, null, z, z2, false, false);
+            bf2Var3.setHighlighted(false);
+            bf2Var3.z3(ci1Var.A0);
         }
-    }
-
-    @Override // k75
-    public final lg9 l0() {
-        zb zbVar = new zb(this, this.c, getParentActivity(), this.currentAccount, this.classGuid, new c(this, (byte) 23), getResourceProvider(), (byte) 1);
-        this.W = zbVar;
-        return zbVar;
-    }
-
-    @Override // k75
-    public final c5b n0() {
-        yb ybVar = new yb(getParentActivity(), (byte) 1);
-        ybVar.c();
-        return ybVar;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        uv7.f(this.currentAccount).b(this, uv7.P3);
-        uv7.f(this.currentAccount).b(this, uv7.O3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        uv7.f(this.currentAccount).n(this, uv7.P3);
-        uv7.f(this.currentAccount).n(this, uv7.O3);
-    }
-
-    @Override // k75, org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        jx4 jx4Var = this.U;
-        if (jx4Var != null) {
-            jx4Var.setPaused(true);
-            this.U.setDialogVisible(true);
+        bf2Var = bf2Var2;
+        z = false;
+        if (d2 != co9Var.f) {
         }
+        bf2 bf2Var32 = bf2Var;
+        bf2Var32.D3(ug7Var, null, z, z2, false, false);
+        bf2Var32.setHighlighted(false);
+        bf2Var32.z3(ci1Var.A0);
     }
 
-    @Override // k75, org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        jx4 jx4Var = this.U;
-        if (jx4Var != null) {
-            jx4Var.setPaused(false);
-            this.U.setDialogVisible(false);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v13, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r6v7, types: [hn1] */
+    /* JADX WARN: Type inference failed for: r7v2, types: [jf2] */
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        f6c f6cVar;
+        ViewGroup viewGroup2;
+        int i2;
+        ViewGroup bf2Var;
+        ci1 ci1Var = this.n;
+        ArrayList arrayList = ci1Var.h;
+        ed2 ed2Var = ed2.P[i];
+        ed2 ed2Var2 = ed2.a;
+        Context context = this.c;
+        if (ed2Var == ed2Var2) {
+            if (arrayList.isEmpty()) {
+                i2 = ((e) ci1Var).currentAccount;
+                bf2Var = new bf2(context, i2);
+            } else {
+                ?? r6 = (View) arrayList.get(0);
+                arrayList.remove(0);
+                bf2Var = r6;
+            }
+            bf2 bf2Var2 = (bf2) bf2Var;
+            bf2Var2.setDelegate(new vh1(this));
+            bf2Var2.setAllowAssistant(true);
+            viewGroup2 = bf2Var;
+        } else if (ed2Var.b()) {
+            ?? A = hn1.A(context, ed2Var, false, null);
+            A.setAlwaysVisibleToUser(true);
+            A.setDelegate(new xh1(this));
+            viewGroup2 = A;
+        } else if (ed2Var == ed2.c) {
+            viewGroup2 = new mi2(context, null);
+        } else if (ed2Var == ed2.s) {
+            f6cVar = ((e) ci1Var).resourceProvider;
+            ?? jf2Var = new jf2(context, f6cVar);
+            jf2Var.setDelegate(new sud((Object) this, (byte) 16));
+            viewGroup2 = jf2Var;
+        } else {
+            viewGroup2 = new ge2(context, null);
+        }
+        return ny6.g(viewGroup2, viewGroup2, -1, -2);
+    }
+
+    @Override // gn9
+    public final void y(co9 co9Var) {
+        View view = co9Var.a;
+        byte b = 0;
+        if ((view instanceof bf2) || (view instanceof hn1)) {
+            view.getViewTreeObserver().addOnPreDrawListener(new yh1(this, view, co9Var, b));
+        }
+        if (view instanceof bf2) {
+            bf2 bf2Var = (bf2) view;
+            bf2Var.getMessageObject();
+            bf2Var.setBackgroundDrawable(null);
+            bf2Var.r3(true, false);
+            bf2Var.setHighlighted(false);
         }
     }
 }

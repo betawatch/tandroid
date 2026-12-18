@@ -1,6 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.window.OnBackInvokedCallback;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface n68 {
+public final class n68 {
+    public static final n68 a = new n68();
+
+    public final OnBackInvokedCallback a(xz4 xz4Var, xz4 xz4Var2, vz4 vz4Var, vz4 vz4Var2) {
+        xz4Var.getClass();
+        xz4Var2.getClass();
+        vz4Var.getClass();
+        vz4Var2.getClass();
+        return new m68(xz4Var, xz4Var2, vz4Var, vz4Var2);
+    }
 }

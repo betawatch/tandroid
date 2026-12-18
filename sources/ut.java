@@ -1,81 +1,98 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ut implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o b;
-
-    public /* synthetic */ ut(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
-    }
-
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                b6 b6Var = oVar.r0;
-                float f = -((Integer) obj).intValue();
-                oVar.q0 = f;
-                b6Var.setTranslationY(((1.0f - oVar.a1) * bm.M(51.0f)) + f);
-                break;
-            case 1:
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    oVar.i0.c0.setText(str);
-                    gu0 gu0Var = oVar.i0.c0;
-                    gu0Var.setSelection(gu0Var.getText().length());
-                    bm.H3(oVar.i0.c0);
+/* loaded from: classes.dex */
+public abstract class ut extends ude {
+    public static boolean a(Object[] objArr, Object obj) {
+        int i;
+        objArr.getClass();
+        if (obj == null) {
+            int length = objArr.length;
+            i = 0;
+            while (i < length) {
+                if (objArr[i] == null) {
                     break;
                 }
-                break;
-            case 2:
-                String str2 = (String) obj;
-                if (oVar.M != null && str2 != null) {
-                    oVar.i0.k(false);
-                    if (!v11.g(Uri.parse(str2), false, null)) {
-                        if (!v11.n(oVar.M, str2, false)) {
-                            m mVar = oVar.v0[0];
-                            if (mVar != null && mVar.getWebView() != null) {
-                                oVar.v0[0].getWebView().loadUrl(str2);
-                                break;
-                            } else {
-                                v11.p(str2);
-                                break;
-                            }
-                        }
-                    } else {
-                        px pxVar = oVar.L;
-                        if (pxVar != null) {
-                            pxVar.a(true);
-                        }
-                        v11.m(oVar.M, str2, false, false, null);
-                        break;
-                    }
+                i++;
+            }
+            i = -1;
+        } else {
+            int length2 = objArr.length;
+            for (int i2 = 0; i2 < length2; i2++) {
+                if (obj.equals(objArr[i2])) {
+                    i = i2;
+                    break;
                 }
-                break;
-            default:
-                w11 w11Var = (w11) obj;
-                if (oVar.M != null && w11Var != null) {
-                    oVar.i0.k(false);
-                    m mVar2 = oVar.v0[0];
-                    if (mVar2 != null && mVar2.getWebView() != null) {
-                        oVar.v0[0].getWebView().d(w11Var.c, w11Var.d);
-                        break;
-                    } else {
-                        v11.p(w11Var.c);
-                        break;
-                    }
-                }
-                break;
+            }
+            i = -1;
         }
+        return i >= 0;
+    }
+
+    public static void b(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        iArr.getClass();
+        iArr2.getClass();
+        System.arraycopy(iArr, i2, iArr2, i, i3 - i2);
+    }
+
+    public static void c(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        objArr.getClass();
+        objArr2.getClass();
+        System.arraycopy(objArr, i2, objArr2, i, i3 - i2);
+    }
+
+    public static /* synthetic */ void d(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        if ((i3 & 4) != 0) {
+            i = 0;
+        }
+        c(0, i, i2, objArr, objArr2);
+    }
+
+    public static final void e(int i, int i2, Object[] objArr) {
+        objArr.getClass();
+        Arrays.fill(objArr, i, i2, (Object) null);
+    }
+
+    public static String f(Object[] objArr) {
+        objArr.getClass();
+        StringBuilder sb = new StringBuilder();
+        sb.append((CharSequence) "[");
+        int i = 0;
+        for (Object obj : objArr) {
+            i++;
+            if (i > 1) {
+                sb.append((CharSequence) ",");
+            }
+            dvb.a(sb, obj, null);
+        }
+        sb.append((CharSequence) "]");
+        return sb.toString();
+    }
+
+    public static List g(long[] jArr) {
+        jArr.getClass();
+        int length = jArr.length;
+        if (length == 0) {
+            return r84.a;
+        }
+        int i = 0;
+        if (length == 1) {
+            return ip2.a(Long.valueOf(jArr[0]));
+        }
+        ArrayList arrayList = new ArrayList(jArr.length);
+        int length2 = jArr.length;
+        while (i < length2) {
+            i = mke.f(i, 1, jArr[i], arrayList);
+        }
+        return arrayList;
+    }
+
+    public static List h(Object[] objArr) {
+        objArr.getClass();
+        int length = objArr.length;
+        return length != 0 ? length != 1 ? new ArrayList(new kt(objArr)) : ip2.a(objArr[0]) : r84.a;
     }
 }

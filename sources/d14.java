@@ -1,134 +1,107 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class d14 extends fu3 {
-    public int N;
-    public ArrayList O;
-    public final ArrayList P = new ArrayList();
-    public final /* synthetic */ e14 Q;
+public final class d14 extends vfe {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ f14 b;
 
-    public d14(e14 e14Var) {
-        this.Q = e14Var;
+    public d14(f14 f14Var, boolean z) {
+        this.b = f14Var;
+        this.a = z;
     }
 
-    @Override // fu3
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        ArrayList arrayList = this.O;
-        if (arrayList == null) {
+    @Override // vfe, ez0
+    public final void a() {
+        String valueOf;
+        int intValue;
+        f14 f14Var = this.b;
+        RadialProgressView radialProgressView = f14Var.q1;
+        b14 b14Var = f14Var.k1;
+        vjd vjdVar = f14Var.l1;
+        if (this.a && f14Var.l1.g(f14Var.D1, null, null, f14Var.B1, true)) {
+            radialProgressView.setVisibility(4);
+            b14Var.setVisibility(4);
+            vjdVar.setVisibility(0);
             return;
         }
-        boolean z = true;
-        boolean z2 = arrayList.size() <= 3 || joa.o() == 0;
-        if (!z2) {
-            for (int i3 = 0; i3 < this.O.size(); i3++) {
-                f14 f14Var = (f14) this.O.get(i3);
-                if (f14Var.e != 0.0f || f14Var.d != null || f14Var.getTranslationX() != 0.0f || f14Var.getTranslationY() != 0.0f || f14Var.getAlpha() != 1.0f) {
-                    break;
-                }
-            }
+        radialProgressView.setVisibility(0);
+        b14Var.setVisibility(0);
+        f14Var.s1.setVisibility(0);
+        f14Var.t1.setVisibility(4);
+        b14Var.setKeepScreenOn(true);
+        vjdVar.setVisibility(4);
+        vjdVar.getControlsView().setVisibility(4);
+        vjdVar.getTextureView().setVisibility(4);
+        if (vjdVar.getTextureImageView() != null) {
+            vjdVar.getTextureImageView().setVisibility(4);
         }
-        z = z2;
-        if (!z) {
-            super.a(canvas, j, i, i2, 1.0f);
-            return;
-        }
-        i(System.currentTimeMillis());
-        d(canvas, 1.0f);
-        k();
-    }
-
-    @Override // fu3
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i >= arrayList.size()) {
+        f14Var.l1.g(null, null, null, null, false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Referer", "messenger.telegram.org");
+        try {
+            String youtubeId = vjdVar.getYoutubeId();
+            if (youtubeId == null) {
+                b14Var.loadUrl(f14Var.D1, hashMap);
                 return;
             }
-            f14 f14Var = (f14) arrayList.get(i);
-            f14Var.b.h(canvas, f14Var.a[this.L]);
-            i++;
-        }
-    }
-
-    @Override // fu3
-    public final void d(Canvas canvas, float f) {
-        qm qmVar;
-        if (this.O != null) {
-            for (int i = 0; i < this.O.size(); i++) {
-                f14 f14Var = (f14) this.O.get(i);
-                bn bnVar = f14Var.c;
-                if (bnVar != null && (qmVar = (qm) this.Q.E.h1.get(bnVar.getDocumentId())) != null && qmVar.k != null && f14Var.b != null) {
-                    qmVar.setAlpha((int) (f14Var.getAlpha() * 255.0f * f));
-                    float width = ((f14Var.getWidth() - f14Var.getPaddingLeft()) - f14Var.getPaddingRight()) / 2.0f;
-                    float height = ((f14Var.getHeight() - f14Var.getPaddingTop()) - f14Var.getPaddingBottom()) / 2.0f;
-                    float right = (f14Var.getRight() + f14Var.getLeft()) / 2.0f;
-                    float paddingTop = f14Var.getPaddingTop() + height;
-                    float f2 = f14Var.e;
-                    float f3 = f2 != 0.0f ? 1.0f * (((1.0f - f2) * 0.2f) + 0.8f) : 1.0f;
-                    qmVar.setBounds((int) (right - ((f14Var.getScaleX() * width) * f3)), (int) (paddingTop - ((f14Var.getScaleY() * height) * f3)), (int) ((f14Var.getScaleX() * width * f3) + right), (int) ((f14Var.getScaleY() * height * f3) + paddingTop));
-                    qmVar.draw(canvas);
+            f14Var.p1.setVisibility(0);
+            f14Var.w1 = true;
+            b14Var.addJavascriptInterface(new e14(f14Var), "YoutubeProxy");
+            String str = f14Var.B1;
+            if (str != null) {
+                try {
+                    Uri parse = Uri.parse(str);
+                    int i = f14Var.J1;
+                    valueOf = i > 0 ? String.valueOf(i) : null;
+                    if (valueOf == null && (valueOf = parse.getQueryParameter("t")) == null) {
+                        valueOf = parse.getQueryParameter("time_continue");
+                    }
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
+                if (valueOf != null) {
+                    if (valueOf.contains("m")) {
+                        String[] split = valueOf.split("m");
+                        intValue = (Utilities.z(split[0]).intValue() * 60) + Utilities.z(split[1]).intValue();
+                    } else {
+                        intValue = Utilities.z(valueOf).intValue();
+                    }
+                    f14Var.k1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
                 }
             }
+            intValue = 0;
+            f14Var.k1.loadDataWithBaseURL("https://messenger.telegram.org/", String.format(Locale.US, "<!DOCTYPE html><html><head><style>body { margin: 0; width:100%%; height:100%%;  background-color:#000; }html { width:100%%; height:100%%; background-color:#000; }.embed-container iframe,.embed-container object,   .embed-container embed {       position: absolute;       top: 0;       left: 0;       width: 100%% !important;       height: 100%% !important;   }   </style></head><body>   <div class=\"embed-container\">       <div id=\"player\"></div>   </div>   <script src=\"https://www.youtube.com/iframe_api\"></script>   <script>   var player;   var observer;   var videoEl;   var playing;   var posted = false;   YT.ready(function() {       player = new YT.Player(\"player\", {                              \"width\" : \"100%%\",                              \"events\" : {                              \"onReady\" : \"onReady\",                              \"onError\" : \"onError\",                              \"onStateChange\" : \"onStateChange\",                              },                              \"videoId\" : \"%1$s\",                              \"height\" : \"100%%\",                              \"playerVars\" : {                              \"start\" : %2$d,                              \"rel\" : 1,                              \"showinfo\" : 0,                              \"modestbranding\" : 0,                              \"iv_load_policy\" : 3,                              \"autohide\" : 1,                              \"autoplay\" : 1,                              \"cc_load_policy\" : 1,                              \"playsinline\" : 1,                              \"controls\" : 1                              }                            });        player.setSize(window.innerWidth, window.innerHeight);    });    function hideControls() {        playing = !videoEl.paused;       videoEl.controls = 0;       observer.observe(videoEl, {attributes: true});    }    function showControls() {        playing = !videoEl.paused;       observer.disconnect();       videoEl.controls = 1;    }    function onError(event) {       if (!posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onStateChange(event) {       if (event.data == YT.PlayerState.PLAYING && !posted) {            if (window.YoutubeProxy !== undefined) {                   YoutubeProxy.postEvent(\"loaded\", null);             }            posted = true;       }    }    function onReady(event) {       player.playVideo();    }    window.onresize = function() {       player.setSize(window.innerWidth, window.innerHeight);       player.playVideo();    }    </script></body></html>", youtubeId, Integer.valueOf(intValue)), "text/html", "UTF-8", "https://youtube.com");
+        } catch (Exception e2) {
+            pj4.g(e2, true);
         }
     }
 
-    @Override // fu3
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i >= arrayList.size()) {
-                m14 m14Var = this.Q.E;
-                Pattern pattern = m14.L1;
-                m14Var.b.invalidate();
-                return;
+    @Override // vfe, ez0
+    public final boolean b() {
+        f14 f14Var = this.b;
+        vjd vjdVar = f14Var.l1;
+        boolean z = vjdVar.a0;
+        if (z) {
+            if (z) {
+                vjdVar.a0 = false;
+                vjdVar.m();
+                vjdVar.l(false);
             }
-            ((f14) arrayList.get(i)).a[this.L].c();
-            i++;
+            return false;
         }
-    }
-
-    @Override // fu3
-    public final void i(long j) {
-        qm qmVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        m14 m14Var = this.Q.E;
-        ArrayList arrayList = this.P;
-        arrayList.clear();
-        for (int i = 0; i < this.O.size(); i++) {
-            f14 f14Var = (f14) this.O.get(i);
-            bn bnVar = f14Var.c;
-            xt5[] xt5VarArr = f14Var.a;
-            if (bnVar != null && (qmVar = (qm) m14Var.h1.get(bnVar.getDocumentId())) != null && qmVar.k != null) {
-                qmVar.s(j);
-                hm hmVar = qmVar.k;
-                int i2 = this.L;
-                xt5 Q = hmVar.Q(xt5VarArr[i2], i2);
-                xt5VarArr[i2] = Q;
-                Q.c = j;
-                qmVar.setAlpha(uv7.d4);
-                Rect rect = bm.Q;
-                rect.set(f14Var.getPaddingLeft() + f14Var.getLeft(), f14Var.getPaddingTop(), f14Var.getRight() - f14Var.getPaddingRight(), f14Var.getMeasuredHeight() - f14Var.getPaddingBottom());
-                xt5VarArr[i2].d(rect);
-                int u0 = gyb.u0(gyb.A6, m14Var.H0);
-                if (u0 != m14Var.K1 || (porterDuffColorFilter = m14Var.J1) == null) {
-                    m14Var.K1 = u0;
-                    porterDuffColorFilter = new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN);
-                    m14Var.J1 = porterDuffColorFilter;
-                }
-                qmVar.setColorFilter(porterDuffColorFilter);
-                f14Var.b = qmVar.k;
-                arrayList.add(f14Var);
-            }
+        try {
+            f14Var.r1.getWindow().clearFlags(128);
+            return true;
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return true;
         }
     }
 }

@@ -1,73 +1,40 @@
 // default package
 
-import android.graphics.Color;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class k15 implements jm0 {
-    public float a;
-    public final Object b;
+public final /* synthetic */ class k15 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l15 b;
 
-    public k15(xm0 xm0Var) {
-        this.a = 1.0f;
-        this.b = xm0Var;
+    public /* synthetic */ k15(l15 l15Var, byte b) {
+        this.a = b;
+        this.b = l15Var;
     }
 
-    @Override // jm0
-    public final int A0() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.d);
-    }
-
-    @Override // jm0
-    public final float J0() {
-        return ((xm0) this.b).r;
-    }
-
-    @Override // jm0
-    public final float K0() {
-        return ((xm0) this.b).n;
-    }
-
-    @Override // jm0
-    public final int K1() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.e);
-    }
-
-    @Override // jm0
-    public final int M() {
-        xm0 xm0Var = (xm0) this.b;
-        return xm0Var.a(xm0Var.c);
-    }
-
-    @Override // jm0
-    public final float c1() {
-        return 0.0f;
-    }
-
-    @Override // jm0
-    public final int g1() {
-        return 0;
-    }
-
-    @Override // jm0
-    public final int h1() {
-        xm0 xm0Var = (xm0) this.b;
-        int a = xm0Var.a(xm0Var.b);
-        if (this.a >= 1.0f) {
-            return a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l15 l15Var = this.b;
+        switch (b) {
+            case 0:
+                if (l15Var.d.N == l15Var) {
+                    l15Var.d.d0 = false;
+                    l15Var.d.e0 = null;
+                    l15Var.d.h();
+                    break;
+                }
+                break;
+            default:
+                if (l15Var.d.N == l15Var && !l15Var.b) {
+                    l15Var.d.d0 = true;
+                    Runnable runnable = l15Var.d.e0;
+                    l15Var.d.e0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
         }
-        return hp2.o(a, Math.round(Math.max(0.0f, this.a) * Color.alpha(a)));
-    }
-
-    @Override // jm0
-    public final int j0() {
-        return 0;
-    }
-
-    public k15(mq5 mq5Var, float f) {
-        this.b = mq5Var;
-        this.a = f;
     }
 }

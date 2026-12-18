@@ -2,20 +2,20 @@ package com.google.android.gms.vision.clearcut;
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class LoggingConnectionCallbacks implements i65, j65 {
-    @Override // i65
+public class LoggingConnectionCallbacks implements wa5, xa5 {
+    @Override // wa5
     public void onConnected(Bundle bundle) {
         throw new NoSuchMethodError();
     }
 
-    @Override // j65
-    public void onConnectionFailed(mv2 mv2Var) {
+    @Override // xa5
+    public void onConnectionFailed(sw2 sw2Var) {
         throw new NoSuchMethodError();
     }
 
-    @Override // i65
+    @Override // wa5
     public void onConnectionSuspended(int i) {
         throw new NoSuchMethodError();
     }

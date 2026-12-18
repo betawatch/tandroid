@@ -1,44 +1,71 @@
 // default package
 
-import org.telegram.messenger.camera.CameraView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bc1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView b;
+public final class bc1 {
+    public ArrayList a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public ArrayList e;
 
-    public /* synthetic */ bc1(CameraView cameraView, byte b) {
-        this.a = b;
-        this.b = cameraView;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraView cameraView = this.b;
-        switch (b) {
-            case 0:
-                cameraView.lambda$resetCamera$4();
-                break;
-            case 1:
-                cameraView.lambda$new$7();
-                break;
-            case 2:
-                cameraView.lambda$toggleDual$2();
-                break;
-            case 3:
-                cameraView.lambda$switchCamera$3();
-                break;
-            case 4:
-                cameraView.lambda$onSurfaceTextureDestroyed$5();
-                break;
-            case 5:
-                cameraView.onSurfaceTextureUpdatedInternal();
-                break;
-            default:
-                cameraView.lambda$enableDualInternal$0();
-                break;
+    public final String a(String str) {
+        String str2;
+        String str3;
+        String str4;
+        String str5 = null;
+        if (str.startsWith(this.b)) {
+            str4 = this.b;
+            str3 = str.substring(str4.length());
+        } else {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i >= size) {
+                    str2 = null;
+                    break;
+                }
+                Object obj = arrayList.get(i);
+                i++;
+                str2 = (String) obj;
+                if (str.startsWith(str2)) {
+                    break;
+                }
+            }
+            if (str2 != null) {
+                str3 = str.substring(str2.length());
+                str4 = null;
+                str5 = str2;
+            } else {
+                str3 = str;
+                str4 = null;
+            }
         }
+        ArrayList arrayList2 = this.e;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            String a = ((j8a) obj2).a(str3, str4, str5, true);
+            if (a != null) {
+                return a;
+            }
+        }
+        ArrayList arrayList3 = this.e;
+        int size3 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size3) {
+            Object obj3 = arrayList3.get(i3);
+            i3++;
+            String a2 = ((j8a) obj3).a(str3, str4, str5, false);
+            if (a2 != null) {
+                return a2;
+            }
+        }
+        return (str4 == null || str3.length() == 0) ? str : ny6.m(str4, " ", str3);
     }
 }

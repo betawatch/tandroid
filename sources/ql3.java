@@ -1,75 +1,57 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.os.Bundle;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ql3 extends UndoView {
-    public final /* synthetic */ om3 k0;
+public final /* synthetic */ class ql3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qn3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ql3(om3 om3Var, Activity activity) {
-        super(activity);
-        this.k0 = om3Var;
+    public /* synthetic */ ql3(qn3 qn3Var, byte b) {
+        this.a = b;
+        this.b = qn3Var;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            nm3[] nm3VarArr = this.k0.f0;
-            if (i >= nm3VarArr.length) {
-                return true;
-            }
-            if (nm3VarArr[i].y.k()) {
-                return false;
-            }
-            i++;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.UndoView
-    public final void g(int i, long j) {
-        if (i == 1 || i == 27) {
-            om3 om3Var = this.k0;
-            om3Var.V4(true, true);
-            if (om3Var.T1 != null) {
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= om3Var.T1.size()) {
-                        i2 = -1;
-                        break;
-                    } else if (((TLRPC.Dialog) om3Var.T1.get(i2)).id == j) {
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                if (i2 >= 0) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) om3Var.T1.remove(i2);
-                    om3Var.f0[0].d.f();
-                    bm.f3(new sl7(this, i2, dialog, (byte) 18));
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
+        byte b = this.a;
+        qn3 qn3Var = this.b;
+        switch (b) {
+            case 0:
+                bp3 bp3Var = qn3Var.S0;
+                if (!bp3Var.P || !bp3Var.C3().H()) {
+                    bp3Var.Z4(true, true);
+                    break;
                 } else {
-                    om3Var.V4(false, true);
+                    bp3Var.I0.h();
+                    break;
                 }
-            }
-            om3Var.I2();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        om3 om3Var = this.k0;
-        UndoView[] undoViewArr = om3Var.z0;
-        if (this == undoViewArr[0]) {
-            UndoView undoView = undoViewArr[1];
-            if (undoView == null || undoView.getVisibility() != 0) {
-                om3Var.w1 = Math.max(0.0f, (bm.M(8.0f) + getMeasuredHeight()) - f);
-                om3Var.v5();
-            }
+                break;
+            case 1:
+                qn3Var.S0.I0.j(0L);
+                break;
+            case 2:
+                Bundle bundle = new Bundle();
+                bp3 bp3Var2 = qn3Var.S0;
+                i = ((e) bp3Var2).currentAccount;
+                bundle.putLong("dialog_id", ztc.h(i).e());
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                bundle.putInt("start_from", 9);
+                bp3Var2.presentFragment(new uy6(bundle, null));
+                break;
+            default:
+                Bundle bundle2 = new Bundle();
+                bp3 bp3Var3 = qn3Var.S0;
+                i2 = ((e) bp3Var3).currentAccount;
+                bundle2.putLong("dialog_id", ztc.h(i2).e());
+                bundle2.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+                bp3Var3.presentFragment(new uy6(bundle2, null));
+                break;
         }
     }
 }

@@ -1,46 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fmc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rvc b;
+    public final /* synthetic */ String c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public enum fmc implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("required"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("preferred"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("discouraged");
-
-    public static final Parcelable.Creator<fmc> CREATOR = new hpd((byte) 21);
-    public final String a;
-
-    fmc(String str) {
-        this.a = str;
+    public /* synthetic */ fmc(rvc rvcVar, String str, byte b) {
+        this.a = b;
+        this.b = rvcVar;
+        this.c = str;
     }
 
-    public static fmc a(String str) {
-        for (fmc fmcVar : values()) {
-            if (str.equals(fmcVar.a)) {
-                return fmcVar;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        rvc rvcVar = this.b;
+        switch (b) {
+            case 0:
+                rvcVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                rvcVar.a(null, str);
+                break;
+            case 2:
+                rvcVar.a(null, str);
+                break;
+            default:
+                rvcVar.a(null, str);
+                break;
         }
-        throw new csd(jo4.x("User verification requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

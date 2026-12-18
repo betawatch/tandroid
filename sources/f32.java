@@ -1,36 +1,31 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f32 implements y22, anc, bnc {
-    public final /* synthetic */ l32 a;
+public final class f32 extends j12 {
+    public final /* synthetic */ d42 C0;
 
-    public /* synthetic */ f32(l32 l32Var) {
-        this.a = l32Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f32(d42 d42Var, f6c f6cVar, Context context) {
+        super(R.drawable.send_plane_24, f6cVar, context, false);
+        this.C0 = d42Var;
     }
 
-    @Override // y22
-    public final float get() {
-        l32 l32Var = this.a;
-        float bottom = l32Var.L.getBottom();
-        rm3 rm3Var = l32Var.O;
-        if (rm3Var == null) {
-            return bottom;
-        }
-        return Math.max(bottom, bm.U1(bottom, ((rm3Var.getPaddingBottom() + (rm3Var.getPaddingTop() + rm3Var.getTop())) + rm3Var.getMetadata().g.a) - bm.M(14.0f), rm3Var.getMetadata().c.a));
+    @Override // j12
+    public final boolean b() {
+        return false;
     }
 
-    @Override // bnc
-    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
-        this.a.e0(kicVar, view);
-        return Boolean.TRUE;
+    @Override // j12
+    public final boolean c() {
+        return !this.C0.g2;
     }
 
-    @Override // anc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.e0((kic) obj, (View) obj2);
+    @Override // j12
+    public final int getFillColor() {
+        return j6c.u0(j6c.M5, this.C0.a);
     }
 }

@@ -1,18 +1,27 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class tya {
-    public int g;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final Paint c = new Paint();
-    public final ArrayList e = new ArrayList();
-    public float f = 1.0f;
-    public final float h = 1000.0f / bm.r;
-    public final float[] d = new float[800];
+public final class tya extends j0b {
+    public final /* synthetic */ m0b K;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tya(m0b m0bVar, Context context) {
+        super(m0bVar, context, 0, false);
+        this.K = m0bVar;
+    }
+
+    @Override // j0b, gn9
+    public final void f() {
+        super.f();
+        m0b m0bVar = this.K;
+        hza P = m0bVar.P(8);
+        if (P != null) {
+            dya dyaVar = P.r;
+            onb onbVar = this.s;
+            dyaVar.e(onbVar != null && (onbVar.k() || (m0bVar.e0() && this.s.g() > 0)), true);
+        }
+    }
 }

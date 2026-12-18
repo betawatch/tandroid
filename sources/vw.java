@@ -1,35 +1,39 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.TextureView;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class vw {
-    public long a;
-    public Bitmap b;
+public final class vw extends VideoPlayerHolderBase {
+    public final /* synthetic */ ww a;
 
-    public static vw a(VideoPlayerHolderBase videoPlayerHolderBase, uw uwVar) {
-        vw vwVar = new vw();
-        vwVar.a = videoPlayerHolderBase.getCurrentPosition();
-        if (videoPlayerHolderBase.firstFrameRendered) {
-            TextureView textureView = uwVar.n;
-            TextureView textureView2 = uwVar.n;
-            if (textureView != null && textureView.getSurfaceTexture() != null) {
-                if (Build.VERSION.SDK_INT >= 24) {
-                    Surface surface = new Surface(textureView2.getSurfaceTexture());
-                    Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                    bm.y0(surface, createBitmap);
-                    surface.release();
-                    vwVar.b = createBitmap;
-                    return vwVar;
-                }
-                vwVar.b = textureView2.getBitmap();
-            }
+    public vw(ww wwVar) {
+        this.a = wwVar;
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final boolean needRepeat() {
+        return true;
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onRenderedFirstFrame() {
+        super.onRenderedFirstFrame();
+        if (this.firstFrameRendered) {
+            return;
         }
-        return vwVar;
+        this.firstFrameRendered = true;
+        ww wwVar = this.a;
+        wwVar.n.setAlpha(1.0f);
+        TL_iv.pageBlockVideo pageblockvideo = wwVar.P;
+        if (pageblockvideo != null) {
+            bu5 bu5Var = wwVar.a;
+            cu6 cu6Var = bu5Var.H;
+            long j = pageblockvideo.video_id;
+            xw a = xw.a(bu5Var.x, wwVar);
+            wwVar.c(a);
+            cu6Var.k(j, a);
+        }
     }
 }

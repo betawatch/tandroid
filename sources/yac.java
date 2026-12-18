@@ -1,60 +1,96 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yac implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class yac {
+    public final hn a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final /* synthetic */ fbc l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
 
-    public /* synthetic */ yac(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.g = obj6;
+    public yac(fbc fbcVar, String str, int i) {
+        this.l = fbcVar;
+        this.a = new hn(fbcVar, 0L, 600L, i83.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
+            }
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+        int min = Math.min(Math.round((((this.h * 1000) / Math.min(fbcVar.h != null ? r8.e : !fbcVar.s.isEmpty() ? fbcVar.getBaseDuration() : fbcVar.I ? fbcVar.L : this.h * 1000, fbcVar.getMaxScrollDuration())) * i) / Math.round(cm.O(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h <= 0 || this.g == null) {
+            return;
+        }
+        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
+            this.k = new FfmpegAudioWaveformLoader(str, min, new bhb(this, (byte) 7));
+        } else {
+            Utilities.h.b(new stb(this, (byte) 17));
+        }
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        xac xacVar;
-        Void lambda$emulateSendNFT$23;
-        switch (this.a) {
-            case 0:
-                Context context = (Context) this.b;
-                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
-                mm7 mm7Var = (mm7) this.d;
-                jm4 jm4Var = (jm4) this.e;
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
-                sm4 sm4Var = (sm4) this.g;
-                synchronized (xac.class) {
-                    WeakReference weakReference = xac.d;
-                    xacVar = weakReference != null ? (xac) weakReference.get() : null;
-                    if (xacVar == null) {
-                        xac xacVar2 = new xac(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
-                        xacVar2.b();
-                        xac.d = new WeakReference(xacVar2);
-                        xacVar = xacVar2;
-                    }
-                }
-                return new zac(mm7Var, xacVar, new en9(jm4Var, firebaseMessaging, sm4Var), context, scheduledThreadPoolExecutor);
-            default:
-                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (vmc) this.g);
-                return lambda$emulateSendNFT$23;
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
         }
+        Utilities.h.a(new stb(this, (byte) 17));
+        synchronized (this.i) {
+            this.j = true;
+        }
+    }
+
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
+            }
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
+            }
+        }
+        this.c += i;
+        this.l.invalidate();
     }
 }

@@ -1,50 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.os.CancellationSignal;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class d63 extends w63 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ FrameLayout R;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class d63 implements xz4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d63(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.Q = b;
-        this.R = frameLayout;
+    public /* synthetic */ d63(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // w63
-    public final int getCurrentHeight() {
-        int currentHeight;
-        int currentHeight2;
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
+    @Override // xz4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                currentHeight = ((g63) frameLayout).getCurrentHeight();
-                return currentHeight;
+                ((CancellationSignal) obj2).cancel();
+                break;
             default:
-                currentHeight2 = ((l63) frameLayout).getCurrentHeight();
-                return currentHeight2;
+                ((ad1) obj2).resumeWith(fscVar);
+                break;
         }
-    }
-
-    @Override // w63
-    public final int getCurrentWidth() {
-        int currentWidth;
-        int currentWidth2;
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                currentWidth = ((g63) frameLayout).getCurrentWidth();
-                return currentWidth;
-            default:
-                currentWidth2 = ((l63) frameLayout).getCurrentWidth();
-                return currentWidth2;
-        }
+        return fscVar;
     }
 }

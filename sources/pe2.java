@@ -1,250 +1,61 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.view.View;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pe2 implements Runnable {
+public final class pe2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ bf2 b;
 
-    public /* synthetic */ pe2(Object obj, byte b) {
+    public /* synthetic */ pe2(bf2 bf2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = bf2Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:78:0x0162  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        Bitmap bitmap2 = null;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
+        boolean A2;
+        switch (this.a) {
             case 0:
-                ((re2) obj).k();
-                break;
-            case 1:
-                ((nf2) obj).setVisibility(8);
-                break;
-            case 2:
-                dg2 dg2Var = (dg2) ((pv2) obj).a;
-                cg2 cg2Var = dg2Var.b;
-                if (cg2Var != null) {
-                    cg2Var.a(true);
-                }
-                dg2Var.a.K5(true);
-                break;
-            case 3:
-                ((ff) obj).a(0);
-                break;
-            case 4:
-                ni2 ni2Var = (ni2) obj;
-                vjc vjcVar = ni2Var.V1;
-                if (vjcVar != null) {
-                    vjcVar.O(true);
-                }
-                ni2Var.T0(true);
-                break;
-            case 5:
-                wi2 wi2Var = (wi2) ((aj9) obj).a;
-                wi2Var.c.h3.O(true);
-                wi2Var.h0();
-                break;
-            case 6:
-                ((oj2) obj).invalidateSelf();
-                break;
-            case 7:
-                ((jl2) obj).dismiss();
-                break;
-            case 8:
-                ((vn2) obj).g = -1L;
-                break;
-            case 9:
-                ((xn2) obj).a();
-                break;
-            case 10:
-                ((cs2) obj).a();
-                break;
-            case 11:
-                ((at2) obj).invalidateOptionsMenu();
-                break;
-            case 12:
-                ys2 ys2Var = (ys2) obj;
-                Runnable runnable = ys2Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                    ys2Var.b = null;
-                    break;
-                }
-                break;
-            case 13:
-                ct2.b((ct2) obj);
-                break;
-            case 14:
-                jt2 jt2Var = (jt2) obj;
-                ArrayList arrayList = jt2Var.c;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj2 = arrayList.get(i);
-                    i++;
-                    ((View) obj2).invalidate();
-                }
-                jt2Var.invalidateSelf();
-                break;
-            case 15:
-                ((xt2) obj).invalidateSelf();
-                break;
-            case 16:
-                yt2 yt2Var = (yt2) obj;
-                StringBuilder sb = new StringBuilder("emoji/compound/0_");
-                yt2Var.getClass();
-                sb.append(yt2Var.a);
-                sb.append("_");
-                String k = ss9.k(sb, yt2Var.b ? 1 : 0, ".png");
-                HashMap hashMap = ry3.a;
-                try {
-                    int i2 = bm.p > 1.0f ? 1 : 2;
-                    try {
-                        InputStream open = a.b.getAssets().open(k);
-                        BitmapFactory.Options options = new BitmapFactory.Options();
-                        options.inJustDecodeBounds = false;
-                        options.inSampleSize = i2;
-                        bitmap = BitmapFactory.decodeStream(open, null, options);
-                        try {
-                            open.close();
-                        } catch (Throwable th) {
-                            th = th;
-                            cg4.g(th, true);
-                            bitmap2 = bitmap;
-                            if (bitmap2 != null) {
-                            }
-                            yt2.f.remove(Integer.valueOf(yt2Var.c));
-                            return;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        bitmap = null;
-                    }
-                    bitmap2 = bitmap;
-                } catch (Throwable th3) {
-                    if (o21.a) {
-                        cg4.e("Error loading emoji", th3);
-                    }
-                }
-                if (bitmap2 != null) {
-                    yt2.e.put(yt2Var.c, bitmap2);
-                    fp3 fp3Var = ry3.l;
-                    bm.r(fp3Var);
-                    bm.f3(fp3Var);
-                }
-                yt2.f.remove(Integer.valueOf(yt2Var.c));
-            case 17:
-                ((k40) obj).o(true);
-                break;
-            case 18:
-                ((ez2) obj).a.d();
-                break;
-            case 19:
-                s03 s03Var = (s03) obj;
-                long j = s03Var.b;
-                if (j > 0) {
-                    long j2 = j - 1;
-                    s03Var.b = j2;
-                    s03Var.a.m(j2);
-                }
-                if (s03Var.b <= 0) {
-                    s03Var.c = false;
-                }
-                if (s03Var.c) {
-                    bm.g3(s03Var.d, 1000L);
-                    break;
-                }
-                break;
-            case 20:
-                ((i13) obj).U1.O(true);
-                break;
-            case 21:
-                a43 a43Var = ((z33) obj).c;
-                TLRPC.Peer peer = a43Var.U1;
-                e eVar = a43Var.W1;
-                r43 r43Var = new r43(eVar, peer, a43Var.X1, a43Var.P1.size() > 1, a43Var.O1);
-                if (eVar.getParentActivity() == null) {
-                    r43Var.show();
-                    break;
-                } else {
-                    eVar.showDialog(r43Var);
-                    break;
-                }
-            case 22:
-                ((i53) obj).e().M(new qz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                break;
-            case 23:
-                l63 l63Var = (l63) obj;
-                g74 g74Var = l63Var.b.J;
-                if (g74Var != null) {
-                    g74Var.b();
-                }
-                l63Var.b.k();
-                break;
-            case 24:
-                ((ValueAnimator) obj).start();
-                break;
-            case 25:
-                e eVar2 = ((v73) obj).h2.s;
-                if (!(eVar2 instanceof gw1)) {
-                    e Q = LaunchActivity.Q();
-                    if (Q != null) {
-                        Q.showDialog(new ut8(eVar2, 11, false));
-                        break;
-                    }
-                } else {
-                    eVar2.showDialog(new ut8(eVar2, 11, false));
-                    break;
-                }
-                break;
-            case 26:
-                zc3 zc3Var = (zc3) obj;
-                ok Q2 = zc3Var.Q();
-                zc3Var.V(Q2, 1028, new vc3(Q2, (byte) 9));
-                zc3Var.f.d();
-                break;
-            case 27:
-                ed3 ed3Var = (ed3) obj;
-                if (ed3Var.d0 >= 300000) {
-                    ed3Var.n.L();
-                    ed3Var.d0 = 0L;
-                    break;
-                }
-                break;
-            case 28:
-                rd3 rd3Var = (rd3) obj;
-                if (!rd3Var.c) {
-                    ju3 ju3Var = rd3Var.b;
-                    if (ju3Var != null) {
-                        ju3Var.c(rd3Var.a);
-                    }
-                    rd3Var.d.y.remove(rd3Var);
-                    rd3Var.c = true;
+                ve2 ve2Var = this.b.rb;
+                if (ve2Var != null) {
+                    ve2Var.r();
                     break;
                 }
                 break;
             default:
-                ((od3) obj).c(null);
+                bf2 bf2Var = this.b;
+                pe2 pe2Var = bf2Var.Vb;
+                ug7 ug7Var = bf2Var.W5;
+                if (ug7Var != null && (A2 = bf2Var.A2(ug7Var)) != bf2Var.n3) {
+                    bf2Var.n3 = A2;
+                    if (A2) {
+                        ug7 ug7Var2 = bf2Var.W5;
+                        bf2Var.W5 = null;
+                        bf2Var.D3(ug7Var2, bf2Var.N, bf2Var.I, bf2Var.H, bf2Var.J, false);
+                    } else {
+                        cm.g3(pe2Var, 1000L);
+                        bf2Var.Eb = true;
+                        int M = bf2Var.j7 - cm.M(91.0f);
+                        bf2Var.k3 = new StaticLayout(TextUtils.ellipsize(on6.M0(2131753951, null), j6c.B2, M, TextUtils.TruncateAt.END), j6c.B2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    }
+                }
+                if (!bf2Var.n3) {
+                    RectF rectF = bf2Var.i4;
+                    bf2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
+                    if (bf2Var.Eb) {
+                        cm.g3(pe2Var, 1000L);
+                        break;
+                    }
+                } else {
+                    bf2Var.invalidate();
+                    bf2Var.Eb = false;
+                    break;
+                }
                 break;
         }
     }

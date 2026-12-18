@@ -1,73 +1,153 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bcc {
-    public final boolean a;
-    public final String b;
-    public final gcc c;
-    public final short d;
-    public final byte[] e;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
-    
-        if (r6.equals("cbc1") == false) goto L25;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public bcc(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
-        char c = 0;
-        int i4 = 1;
-        o7f.f((i == 0) ^ (bArr2 == null));
-        this.a = z;
-        this.b = str;
-        this.d = i;
-        this.e = bArr2;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case 3046605:
-                    break;
-                case 3046671:
-                    if (str.equals("cbcs")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049879:
-                    if (str.equals("cenc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049895:
-                    if (str.equals("cens")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                    i4 = 2;
-                    break;
-                case 2:
-                case 3:
-                    break;
-                default:
-                    nqd.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
-                    break;
-            }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class bcc extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ecc b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bcc(ecc eccVar, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = eccVar;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        bf2 bf2Var;
+        switch (this.a) {
+            case 0:
+                ecc eccVar = this.b;
+                if (eccVar.y <= 0.0f || eccVar.w == null) {
+                    canvas2 = canvas;
+                } else {
+                    eccVar.x.reset();
+                    float width = getWidth() / eccVar.r.getWidth();
+                    eccVar.x.postScale(width, width);
+                    eccVar.s.setLocalMatrix(eccVar.x);
+                    eccVar.w.setAlpha((int) (eccVar.y * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), eccVar.w);
+                }
+                if (eccVar.R && (bf2Var = eccVar.O) != null) {
+                    bf2Var.i6 = eccVar.S;
+                    bf2Var.invalidate();
+                    eccVar.R = false;
+                }
+                super.dispatchDraw(canvas2);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        this.c = new gcc(i4, i2, i3, bArr);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
+                    return super.dispatchKeyEventPreIme(keyEvent);
+                }
+                this.b.b(true);
+                return true;
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 1:
+                ecc eccVar = this.b;
+                if (view != eccVar.N && view != eccVar.M) {
+                    return super.drawChild(canvas, view, j);
+                }
+                canvas.save();
+                canvas.clipRect(0.0f, cm.U1(eccVar.P, 0.0f, eccVar.y), getWidth(), cm.U1(eccVar.Q, getHeight(), eccVar.y));
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                this.b.d();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 2:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                ecc eccVar = this.b;
+                eccVar.e();
+                for (int i3 = 0; i3 < getChildCount(); i3++) {
+                    View childAt = getChildAt(i3);
+                    ViewGroup viewGroup = eccVar.W;
+                    if (childAt == viewGroup) {
+                        float f = eccVar.X;
+                        if (f > 0.0f) {
+                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                        }
+                    }
+                    ViewGroup viewGroup2 = eccVar.U;
+                    if (childAt == viewGroup2) {
+                        float f2 = eccVar.V;
+                        if (f2 > 0.0f) {
+                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                        }
+                    }
+                    hk9 hk9Var = eccVar.T;
+                    if (childAt == hk9Var) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(hk9Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    }
+                }
+                setMeasuredDimension(size, size2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onSizeChanged(i, i2, i3, i4);
+                ecc eccVar = this.b;
+                um0.d(eccVar.I, eccVar.b);
+                eccVar.J.d();
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
     }
 }

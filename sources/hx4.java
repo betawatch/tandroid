@@ -1,39 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hx4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ix4 b;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.FragmentContextView;
 
-    public /* synthetic */ hx4(ix4 ix4Var, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hx4 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ r18 c;
+
+    public /* synthetic */ hx4(r18 r18Var, float f, byte b) {
         this.a = b;
-        this.b = ix4Var;
+        this.c = r18Var;
+        this.b = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yvc
+    public final void a(Object obj) {
         byte b = this.a;
-        ix4 ix4Var = this.b;
+        float f = this.b;
+        r18 r18Var = this.c;
         switch (b) {
             case 0:
-                if (ix4Var.d.K == ix4Var) {
-                    ix4Var.d.a0 = false;
-                    ix4Var.d.b0 = null;
-                    ix4Var.d.h();
+                FragmentContextView fragmentContextView = (FragmentContextView) r18Var;
+                float[] fArr = FragmentContextView.Z0;
+                if (!((Boolean) obj).booleanValue()) {
+                    fragmentContextView.l(f, MediaController.x().y(fragmentContextView.c0), false);
                     break;
                 }
                 break;
             default:
-                if (ix4Var.d.K == ix4Var && !ix4Var.b) {
-                    ix4Var.d.a0 = true;
-                    Runnable runnable = ix4Var.d.b0;
-                    ix4Var.d.b0 = null;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
+                cm.f3(new j07((l07) r18Var, (int) y40.B(((Float) obj).floatValue(), r3.c.size(), 100.0f, f), (byte) 1));
                 break;
         }
     }

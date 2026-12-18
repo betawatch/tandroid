@@ -1,48 +1,37 @@
 // default package
 
-import java.io.InputStream;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class rb9 extends u61 {
-    public final long d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class rb9 extends View {
+    public final /* synthetic */ sb9 a;
 
-    public rb9(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rb9(sb9 sb9Var, Context context) {
+        super(context);
+        this.a = sb9Var;
     }
 
-    public final long e() {
-        return this.d - this.b;
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    @Override // u61, java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = i2 + j;
-        long j3 = this.d;
-        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
-            return super.read(bArr, i, i2);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        sb9 sb9Var = this.a;
+        RectF rectF = sb9Var.H;
+        Bitmap bitmap = sb9Var.K;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
         }
-        return -1;
-    }
-
-    @Override // u61, java.io.FilterInputStream, java.io.InputStream
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = j2 + j;
-        long j4 = this.d;
-        if (j3 > j4) {
-            j = (int) (j4 - j2);
-        }
-        return super.skip(j);
-    }
-
-    @Override // u61, java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
-        }
-        return super.read();
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawBitmap(sb9Var.K, (Rect) null, rectF, sb9Var.y);
     }
 }

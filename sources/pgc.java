@@ -1,104 +1,49 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class pgc extends ng0 {
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public byte[] m;
-    public int n;
-    public long o;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class pgc extends iia {
+    public boolean i2;
+    public final /* synthetic */ qgc j2;
 
-    @Override // ng0, w30
-    public final boolean a() {
-        return super.a() && this.n == 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pgc(qgc qgcVar, qgc qgcVar2, Activity activity) {
+        super(qgcVar2, activity, false, null, 3, null);
+        this.j2 = qgcVar;
+        this.i2 = true;
     }
 
-    @Override // ng0, w30
-    public final ByteBuffer b() {
+    @Override // iia
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
-        if (super.a() && (i = this.n) > 0) {
-            l(i).put(this.m, 0, this.n).flip();
-            this.n = 0;
-        }
-        return super.b();
-    }
-
-    @Override // w30
-    public final void d(ByteBuffer byteBuffer) {
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int i = limit - position;
-        if (i != 0) {
-            int min = Math.min(i, this.l);
-            this.o += min / this.b.d;
-            this.l -= min;
-            byteBuffer.position(position + min);
-            if (this.l > 0) {
-                return;
+        int i2;
+        qgc qgcVar = this.j2;
+        i = ((e) qgcVar).currentAccount;
+        boolean z = false;
+        if (!TextUtils.isEmpty(ztc.h(i).i0)) {
+            l47 mediaDataController = qgcVar.getMediaDataController();
+            i2 = ((e) qgcVar).currentAccount;
+            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(ztc.h(i2).i0);
+            if ((o0 == null ? 0L : o0.set.id) == l47.r0(document)) {
+                z = true;
             }
-            int i2 = i - min;
-            int length = (this.n + i2) - this.m.length;
-            ByteBuffer l = l(length);
-            int i3 = smc.i(length, 0, this.n);
-            l.put(this.m, 0, i3);
-            int i4 = smc.i(length - i3, 0, i2);
-            byteBuffer.limit(byteBuffer.position() + i4);
-            l.put(byteBuffer);
-            byteBuffer.limit(limit);
-            int i5 = i2 - i4;
-            int i6 = this.n - i3;
-            this.n = i6;
-            byte[] bArr = this.m;
-            System.arraycopy(bArr, i3, bArr, 0, i6);
-            byteBuffer.get(this.m, this.n, i5);
-            this.n += i5;
-            l.flip();
         }
+        qgcVar.n0(l, z);
     }
 
-    @Override // ng0, w30
-    public final long g(long j) {
-        return Math.max(0L, j - smc.Z(this.b.a, this.j + this.i));
-    }
-
-    @Override // ng0
-    public final s30 h(s30 s30Var) {
-        if (!smc.N(s30Var.c)) {
-            throw new v30(s30Var);
+    @Override // iia, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.i2) {
+            this.i2 = false;
+            this.j2.f.q(null);
         }
-        this.k = true;
-        return (this.i == 0 && this.j == 0) ? s30.e : s30Var;
-    }
-
-    @Override // ng0
-    public final void i() {
-        if (this.k) {
-            this.k = false;
-            int i = this.j;
-            int i2 = this.b.d;
-            this.m = new byte[i * i2];
-            this.l = this.i * i2;
-        }
-        this.n = 0;
-    }
-
-    @Override // ng0
-    public final void j() {
-        if (this.k) {
-            if (this.n > 0) {
-                this.o += r0 / this.b.d;
-            }
-            this.n = 0;
-        }
-    }
-
-    @Override // ng0
-    public final void k() {
-        this.m = smc.b;
     }
 }

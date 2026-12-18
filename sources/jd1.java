@@ -1,36 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jd1 implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ plb b;
+import com.google.android.gms.tasks.OnFailureListener;
 
-    public /* synthetic */ jd1(plb plbVar, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jd1 implements OnFailureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ld1 b;
+
+    public /* synthetic */ jd1(ld1 ld1Var, byte b) {
         this.a = b;
-        this.b = plbVar;
+        this.b = ld1Var;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
         byte b = this.a;
-        plb plbVar = this.b;
-        Integer num = (Integer) obj;
+        String str = "MSG_NULL";
+        ld1 ld1Var = this.b;
         switch (b) {
             case 0:
-                plbVar.setPeriod(num.intValue());
-                cnc cncVar = plbVar.B1;
-                if (cncVar != null) {
-                    cncVar.a(num);
-                    break;
+                pj4.e("CaptchaController: getTasksClient failure", exc);
+                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
                 }
+                sb.append(str);
+                ld1Var.a(sb.toString());
                 break;
             default:
-                cnc cncVar2 = plbVar.C1;
-                if (cncVar2 != null) {
-                    cncVar2.a(num);
-                    break;
+                pj4.e("CaptchaController: executeTask failure", exc);
+                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
                 }
+                sb2.append(str);
+                ld1Var.a(sb2.toString());
                 break;
         }
     }

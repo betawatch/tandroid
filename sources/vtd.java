@@ -1,36 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class vtd extends ntd {
-    public final f79 a;
+public final class vtd implements am8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ iga b;
 
-    public vtd(f79 f79Var) {
-        this.a = f79Var;
+    public vtd(iga igaVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(igaVar);
+        this.b = igaVar;
     }
 
-    @Override // ntd
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override // ntd
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vtd) {
-            return this.a.equals(((vtd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return jo4.x("Optional.of(", this.a.toString(), ")");
+    @Override // am8
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

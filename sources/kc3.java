@@ -1,47 +1,31 @@
 // default package
 
-import java.util.Locale;
+import java.io.Serializable;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class kc3 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+public final class kc3 extends w03 {
+    public Object a;
+    public Object b;
+    public Serializable c;
+    public mo9 d;
+    public boolean e;
     public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public long k;
-    public int l;
+    public /* synthetic */ Object h;
+    public final /* synthetic */ pc3 n;
+    public int r;
 
-    public final String toString() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        int i4 = this.d;
-        int i5 = this.e;
-        int i6 = this.f;
-        int i7 = this.g;
-        int i8 = this.h;
-        int i9 = this.i;
-        int i10 = this.j;
-        long j = this.k;
-        int i11 = this.l;
-        String str = smc.a;
-        Locale locale = Locale.US;
-        StringBuilder n = zu2.n("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
-        zu2.v(n, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
-        zu2.v(n, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
-        zu2.v(n, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
-        zu2.v(n, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
-        n.append(j);
-        n.append("\n videoFrameProcessingOffsetCount=");
-        n.append(i11);
-        n.append("\n}");
-        return n.toString();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kc3(pc3 pc3Var, w03 w03Var) {
+        super(w03Var);
+        this.n = pc3Var;
+    }
+
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.h = obj;
+        this.r |= TLObject.FLAG_31;
+        return this.n.h(false, this);
     }
 }

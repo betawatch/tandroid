@@ -1,15 +1,19 @@
 // default package
 
-import java.util.Date;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class dte {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
+public final class dte implements j58 {
+    public static final dte a = new dte();
+
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
     }
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

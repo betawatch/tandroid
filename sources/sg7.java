@@ -1,1193 +1,817 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.os.Build;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.View;
-import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sg7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class sg7 {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public float e;
+    public final ArrayList f = new ArrayList();
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final boolean l;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sg7(gw1 gw1Var, ArrayList arrayList, int i) {
-        this.a = (byte) 8;
-        this.c = gw1Var;
-        this.d = arrayList;
-        this.b = i;
-    }
-
-    private final void a() {
-        de deVar = (de) this.c;
-        View view = (View) this.d;
-        if (view instanceof fxb) {
-            fxb fxbVar = (fxb) view;
-            if (fxbVar.a) {
-                fxbVar.a = false;
-                fxbVar.invalidate();
-            }
-        }
-        if (this.b) {
-            deVar.dismiss();
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00b2, code lost:
+    /* JADX WARN: Can't wrap try/catch for region: R(15:208|(3:209|210|211)|212|(1:214)(11:244|(1:246)|216|217|218|(1:220)(1:241)|221|222|(1:240)(1:226)|(5:229|230|(1:235)|232|233)|234)|215|216|217|218|(0)(0)|221|222|(1:224)|240|(1:239)(5:229|230|(0)|232|233)|234) */
+    /* JADX WARN: Can't wrap try/catch for region: R(46:115|(1:117)|118|(1:120)(1:366)|121|(1:123)(1:365)|124|(1:126)|127|(1:364)(2:130|(35:132|133|(3:135|(1:(1:138))(1:337)|336)(2:338|(1:(5:341|(1:343)(1:349)|344|(1:346)(1:348)|347)(7:350|(1:352)(1:362)|353|(1:355)(1:361)|356|(1:358)(1:360)|359)))|139|(2:141|(1:143)(2:331|(1:333)(1:334)))(1:335)|144|(1:146)(1:(1:329)(28:330|148|(3:150|(1:309)(3:156|(1:158)(1:308)|159)|160)(5:310|(1:312)(6:315|316|317|(1:324)(1:321)|322|323)|313|314|275)|161|(1:167)|168|169|170|(1:174)|175|176|177|178|179|(1:181)|182|(1:184)|185|(3:187|(8:189|190|191|192|193|194|196|197)|203)(1:299)|204|(6:206|(17:208|209|210|211|212|(1:214)(11:244|(1:246)|216|217|218|(1:220)(1:241)|221|222|(1:240)(1:226)|(5:229|230|(1:235)|232|233)|234)|215|216|217|218|(0)(0)|221|222|(1:224)|240|(1:239)(5:229|230|(0)|232|233)|234)|249|250|(1:(1:253))(2:(1:284)|285)|254)(3:286|(5:288|(1:290)(1:297)|291|(1:293)(1:296)|294)(1:298)|295)|255|(1:257)(2:276|(3:278|(1:280)(1:282)|281))|258|(5:264|(1:266)(4:270|(1:272)|268|269)|267|268|269)|273|274|275))|147|148|(0)(0)|161|(3:163|165|167)|168|169|170|(2:172|174)|175|176|177|178|179|(0)|182|(0)|185|(0)(0)|204|(0)(0)|255|(0)(0)|258|(7:260|262|264|(0)(0)|267|268|269)|273|274|275))|363|133|(0)(0)|139|(0)(0)|144|(0)(0)|147|148|(0)(0)|161|(0)|168|169|170|(0)|175|176|177|178|179|(0)|182|(0)|185|(0)(0)|204|(0)(0)|255|(0)(0)|258|(0)|273|274|275|113) */
+    /* JADX WARN: Code restructure failed: missing block: B:243:0x053b, code lost:
     
-        if (r1 == null) goto L35;
+        r7 = 0.0f;
      */
+    /* JADX WARN: Code restructure failed: missing block: B:301:0x04a2, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:302:0x04a3, code lost:
+    
+        pj4.g(r0, true);
+        r0 = 0.0f;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:304:0x048d, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:305:0x048e, code lost:
+    
+        if (r8 == 0) goto L257;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:306:0x0490, code lost:
+    
+        r34.e = 0.0f;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:307:0x0493, code lost:
+    
+        pj4.g(r0, true);
+        r15 = 0.0f;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:101:0x01f4  */
+    /* JADX WARN: Removed duplicated region for block: B:103:0x01f9  */
+    /* JADX WARN: Removed duplicated region for block: B:106:0x020e  */
+    /* JADX WARN: Removed duplicated region for block: B:115:0x026d  */
+    /* JADX WARN: Removed duplicated region for block: B:135:0x02cd  */
+    /* JADX WARN: Removed duplicated region for block: B:141:0x035c  */
+    /* JADX WARN: Removed duplicated region for block: B:146:0x0379  */
+    /* JADX WARN: Removed duplicated region for block: B:150:0x0392  */
+    /* JADX WARN: Removed duplicated region for block: B:163:0x0449  */
+    /* JADX WARN: Removed duplicated region for block: B:172:0x0484  */
+    /* JADX WARN: Removed duplicated region for block: B:181:0x04b3  */
+    /* JADX WARN: Removed duplicated region for block: B:184:0x04b8  */
+    /* JADX WARN: Removed duplicated region for block: B:187:0x04d2  */
+    /* JADX WARN: Removed duplicated region for block: B:206:0x0506  */
+    /* JADX WARN: Removed duplicated region for block: B:220:0x0545  */
+    /* JADX WARN: Removed duplicated region for block: B:235:0x058d A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:241:0x054d  */
+    /* JADX WARN: Removed duplicated region for block: B:257:0x061b  */
+    /* JADX WARN: Removed duplicated region for block: B:260:0x0649  */
+    /* JADX WARN: Removed duplicated region for block: B:266:0x0655  */
+    /* JADX WARN: Removed duplicated region for block: B:270:0x065d  */
+    /* JADX WARN: Removed duplicated region for block: B:276:0x0622  */
+    /* JADX WARN: Removed duplicated region for block: B:286:0x05d7  */
+    /* JADX WARN: Removed duplicated region for block: B:299:0x0501  */
+    /* JADX WARN: Removed duplicated region for block: B:310:0x03f5  */
+    /* JADX WARN: Removed duplicated region for block: B:328:0x0380  */
+    /* JADX WARN: Removed duplicated region for block: B:335:0x0371  */
+    /* JADX WARN: Removed duplicated region for block: B:338:0x02ed  */
+    /* JADX WARN: Removed duplicated region for block: B:371:0x021f  */
+    /* JADX WARN: Removed duplicated region for block: B:383:0x01fb  */
+    /* JADX WARN: Removed duplicated region for block: B:384:0x01f6  */
+    /* JADX WARN: Removed duplicated region for block: B:385:0x01e0  */
+    /* JADX WARN: Removed duplicated region for block: B:396:0x0129  */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x011e  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0131  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:97:0x01da  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private final void b() {
-        a61 a61Var = (a61) this.c;
-        cm7 cm7Var = (cm7) this.d;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        SQLiteCursor sQLiteCursor = null;
+    public sg7(ug7 ug7Var, CharSequence charSequence, TextPaint textPaint, int i) {
+        boolean z;
+        boolean z2;
+        int i2;
+        int M;
+        StaticLayout m5;
+        float f;
+        int i3;
+        int M2;
+        boolean z3;
+        ArrayList arrayList;
+        boolean z4;
+        int i4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        TextPaint textPaint2;
+        int i5;
+        int c;
+        CharSequence charSequence2;
+        boolean z9;
+        boolean z10;
+        StaticLayout staticLayout;
+        int lineCount;
+        int i6;
+        int ceil;
+        float f2;
+        int i7;
+        float f3;
+        int i8;
+        int max;
+        int c2;
+        float f4;
+        float f5;
+        int i9;
+        float f6;
+        int i10;
+        int c3;
+        StaticLayout staticLayout2;
+        float lineLeft;
+        int i11;
+        int i12;
+        TLRPC.Message message;
+        ug7 ug7Var2 = ug7Var;
+        CharSequence charSequence3 = charSequence;
+        this.a = charSequence3;
+        this.c = 0;
+        boolean z11 = (ug7Var2 == null || (message = ug7Var2.k) == null || !message.noforwards) ? false : true;
+        if (ug7Var2 != null && !z11) {
+            z11 = ep7.s1(ug7Var2.K1).E2(ug7.B0(ug7Var2.k));
+        }
+        boolean z12 = z11;
+        boolean z13 = ug7Var2 != null && ug7Var2.U2() && !ug7Var2.T3() && textPaint == j6c.i2;
+        boolean z14 = charSequence3 instanceof Spanned;
+        this.g = z14 && ((xn2[]) ((Spanned) charSequence3).getSpans(0, charSequence3.length(), xn2.class)).length > 0;
+        this.j = z14 && ((qh9[]) ((Spanned) charSequence3).getSpans(0, charSequence3.length(), qh9.class)).length > 0;
+        this.l = false;
+        this.i = false;
+        if (z14) {
+            Spanned spanned = (Spanned) charSequence3;
+            rh9[] rh9VarArr = (rh9[]) spanned.getSpans(0, spanned.length(), rh9.class);
+            for (rh9 rh9Var : rh9VarArr) {
+                rh9Var.b = false;
+            }
+            z2 = rh9VarArr.length == 1 && spanned.getSpanStart(rh9VarArr[0]) == 0 && spanned.getSpanEnd(rh9VarArr[0]) == spanned.length();
+            this.l = z2;
+            xn2[] xn2VarArr = (xn2[]) spanned.getSpans(0, spanned.length(), xn2.class);
+            z = xn2VarArr.length == 1 && spanned.getSpanStart(xn2VarArr[0]) == 0 && spanned.getSpanEnd(xn2VarArr[0]) == spanned.length();
+            this.i = z;
+        } else {
+            z = false;
+            z2 = false;
+        }
         try {
-            try {
-                sQLiteCursor = cm7Var.b.queryFinalized("SELECT data FROM business_links ORDER BY order_value ASC", new Object[0]);
-                while (sQLiteCursor.next()) {
-                    NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                    arrayList.add(TL_account.TL_businessChatLink.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
-                }
-                sQLiteCursor.dispose();
-                ArrayList arrayList4 = new ArrayList();
-                ArrayList arrayList5 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) arrayList.get(i);
-                    if (!tL_businessChatLink.entities.isEmpty()) {
-                        for (int i2 = 0; i2 < tL_businessChatLink.entities.size(); i2++) {
-                            TLRPC.MessageEntity messageEntity = tL_businessChatLink.entities.get(i2);
-                            if (messageEntity instanceof TLRPC.TL_messageEntityMentionName) {
-                                arrayList4.add(Long.valueOf(((TLRPC.TL_messageEntityMentionName) messageEntity).user_id));
-                            } else if (messageEntity instanceof TLRPC.TL_inputMessageEntityMentionName) {
-                                arrayList4.add(Long.valueOf(((TLRPC.TL_inputMessageEntityMentionName) messageEntity).user_id.user_id));
+            if (z2) {
+                M = cm.M(32.0f);
+            } else {
+                if (!z) {
+                    i2 = i;
+                    m5 = ug7.m5(charSequence3, textPaint, i2, 1.0f, 0.0f, false, Layout.Alignment.ALIGN_NORMAL, ug7Var2 == null && ug7Var2.Y4());
+                    if (ug7Var2 != null && ug7Var2.j2) {
+                        i12 = ug7Var2.D == 0 ? ug7Var2.E2() ? 7 : 12 : 22;
+                        i12 = ug7Var2.e5() ? i12 - 8 : i12;
+                        if (m5.getLineCount() > i12) {
+                            String M0 = on6.M0(2131745977, null);
+                            f = 15.0f;
+                            int ceil2 = (int) Math.ceil(textPaint.measureText("… ".concat(M0)) + cm.M(1.0f));
+                            float f7 = 0.0f;
+                            for (int i13 = 0; i13 < i12; i13++) {
+                                f7 = Math.max(f7, m5.getLineRight(i13));
+                            }
+                            int i14 = i12 - 1;
+                            int lineStart = m5.getLineStart(i14);
+                            int lineEnd = m5.getLineEnd(i14) - 1;
+                            while (lineEnd >= lineStart && m5.getPrimaryHorizontal(lineEnd) >= f7 - ceil2) {
+                                lineEnd--;
+                            }
+                            while (lineEnd >= lineStart && !Character.isWhitespace(charSequence3.charAt(lineEnd))) {
+                                lineEnd--;
+                            }
+                            SpannableStringBuilder append = new SpannableStringBuilder(charSequence3.subSequence(0, lineEnd)).append((CharSequence) "… ").append((CharSequence) M0);
+                            append.setSpan(new nf7((byte) 2), append.length() - M0.length(), append.length(), 33);
+                            try {
+                                charSequence3 = append;
+                                m5 = ug7.n5(append, textPaint, i2, 0.0f, false);
+                                if (this.l) {
+                                    M2 = cm.M(32.0f);
+                                } else {
+                                    if (!this.i) {
+                                        i3 = i2;
+                                        int lineCount2 = m5.getLineCount();
+                                        z3 = Build.VERSION.SDK_INT < 24;
+                                        int ceil3 = !z3 ? 1 : (int) Math.ceil(lineCount2 / 10.0f);
+                                        arrayList = new ArrayList();
+                                        if (!(charSequence3 instanceof Spanned) && (this.j || this.g)) {
+                                            ug7.R((Spanned) charSequence3, arrayList);
+                                        } else {
+                                            if (!z3 || ceil3 == 1) {
+                                                z4 = false;
+                                                arrayList.add(new tg7(0, m5.getText().length()));
+                                                int size = arrayList.size();
+                                                this.h = z4;
+                                                this.k = z4;
+                                                this.l = z4;
+                                                int i15 = i2;
+                                                i4 = 0;
+                                                StaticLayout staticLayout3 = m5;
+                                                while (i4 < arrayList.size()) {
+                                                    rg7 rg7Var = new rg7();
+                                                    tg7 tg7Var = (tg7) arrayList.get(i4);
+                                                    boolean z15 = tg7Var.d;
+                                                    String str = tg7Var.f;
+                                                    int i16 = tg7Var.a;
+                                                    StaticLayout staticLayout4 = staticLayout3;
+                                                    int i17 = tg7Var.b;
+                                                    rg7Var.L = z15;
+                                                    rg7Var.M = tg7Var.c;
+                                                    boolean z16 = tg7Var.e;
+                                                    rg7Var.N = z16;
+                                                    if (z16) {
+                                                        rg7Var.I = ug7Var2;
+                                                    }
+                                                    rg7Var.c = i4;
+                                                    rg7Var.a = i4 == 0;
+                                                    boolean z17 = i4 == arrayList.size() + (-1);
+                                                    rg7Var.b = z17;
+                                                    if (z17) {
+                                                        this.k = rg7Var.M;
+                                                        this.h = rg7Var.L;
+                                                    }
+                                                    boolean z18 = rg7Var.a;
+                                                    if (z18 && z17) {
+                                                        z5 = z17;
+                                                        if (rg7Var.M) {
+                                                            z6 = true;
+                                                            this.l = z6;
+                                                            float f8 = 8.0f;
+                                                            if (!rg7Var.M) {
+                                                                if (!z18) {
+                                                                    f8 = 6.0f;
+                                                                } else if (z5) {
+                                                                    int M3 = cm.M(6.0f);
+                                                                    rg7Var.h = M3;
+                                                                    rg7Var.f = M3;
+                                                                }
+                                                                rg7Var.f = cm.M(f8);
+                                                                rg7Var.h = cm.M(7.0f);
+                                                            } else if (rg7Var.L) {
+                                                                if (z13) {
+                                                                    rg7Var.p(str, z12);
+                                                                    rg7Var.f = rg7Var.i() + (rg7Var.a ? 0 : cm.M(8.0f));
+                                                                    rg7Var.h = cm.M(12.0f) + (rg7Var.b ? 0 : cm.M(8.0f));
+                                                                } else {
+                                                                    rg7Var.o(i17 - i16, str, z12);
+                                                                    rg7Var.f = cm.M(4.0f) + rg7Var.Q + (rg7Var.a ? 0 : cm.M(5.0f));
+                                                                    rg7Var.h = cm.M(4.0f) + (rg7Var.b ? 0 : cm.M(7.0f)) + (rg7Var.R ? cm.M(38.0f) : 0);
+                                                                }
+                                                            }
+                                                            z7 = rg7Var.L;
+                                                            if (z7) {
+                                                                z8 = z7;
+                                                                textPaint2 = textPaint;
+                                                            } else {
+                                                                int i18 = i17 - i16;
+                                                                z8 = z7;
+                                                                textPaint2 = i18 > 220 ? j6c.l2 : i18 > 80 ? j6c.k2 : j6c.j2;
+                                                            }
+                                                            if (!rg7Var.M) {
+                                                                c = cm.M(32.0f);
+                                                            } else if (z8) {
+                                                                c = rg7Var.c();
+                                                            } else {
+                                                                i5 = i3;
+                                                                ArrayList arrayList2 = arrayList;
+                                                                if (size == 1) {
+                                                                    if (rg7Var.L && !rg7Var.M && (staticLayout4.getText() instanceof Spannable)) {
+                                                                        SpannableString b = !TextUtils.isEmpty(str) ? ao2.b(charSequence3.subSequence(i16, i17).toString(), str) : new SpannableString(charSequence3.subSequence(i16, i17));
+                                                                        rg7Var.s = i5;
+                                                                        i11 = 0;
+                                                                        staticLayout = ug7.n5(b, textPaint2, i5, 0.0f, false);
+                                                                        i15 = i5;
+                                                                    } else {
+                                                                        i11 = 0;
+                                                                        rg7Var.s = i15;
+                                                                        staticLayout = staticLayout4;
+                                                                    }
+                                                                    rg7Var.e = staticLayout;
+                                                                    rg7Var.n = i11;
+                                                                    rg7Var.r = staticLayout.getText().length();
+                                                                    rg7Var.w = staticLayout.getHeight();
+                                                                    rg7Var.J = (int) Math.min(textPaint.getTextSize() * 1.4f * 3.0f, rg7Var.w);
+                                                                } else {
+                                                                    if (i17 < i16) {
+                                                                        charSequence2 = charSequence3;
+                                                                        z9 = z12;
+                                                                        z10 = z13;
+                                                                    } else {
+                                                                        rg7Var.n = i16;
+                                                                        rg7Var.r = i17;
+                                                                        try {
+                                                                            SpannableString valueOf = (!rg7Var.L || rg7Var.M) ? SpannableString.valueOf(charSequence3.subSequence(i16, i17)) : ao2.b(charSequence3.subSequence(i16, i17).toString(), str);
+                                                                            rg7Var.s = i5;
+                                                                            StaticLayout n5 = ug7.n5(valueOf, textPaint2, i5, 0.0f, false);
+                                                                            rg7Var.e = n5;
+                                                                            rg7Var.w = n5.getHeight();
+                                                                            rg7Var.J = (int) Math.min(textPaint.getTextSize() * 1.4f * 3.0f, rg7Var.w);
+                                                                            staticLayout = staticLayout4;
+                                                                        } catch (Exception e) {
+                                                                            charSequence2 = charSequence3;
+                                                                            z9 = z12;
+                                                                            z10 = z13;
+                                                                            pj4.g(e, true);
+                                                                        }
+                                                                    }
+                                                                    staticLayout3 = staticLayout4;
+                                                                    i4++;
+                                                                    z12 = z9;
+                                                                    charSequence3 = charSequence2;
+                                                                    arrayList = arrayList2;
+                                                                    z13 = z10;
+                                                                }
+                                                                if (rg7Var.L && (rg7Var.e.getText() instanceof Spannable) && TextUtils.isEmpty(str)) {
+                                                                    ao2.c((Spannable) rg7Var.e.getText(), 0, rg7Var.e.getText().length(), str);
+                                                                }
+                                                                this.f.add(rg7Var);
+                                                                lineCount = rg7Var.e.getLineCount();
+                                                                lineLeft = rg7Var.e.getLineLeft(lineCount - 1);
+                                                                if (i4 == 0 && lineLeft >= 0.0f) {
+                                                                    this.e = lineLeft;
+                                                                }
+                                                                float f9 = lineLeft;
+                                                                float f10 = rg7Var.e.getLineWidth(lineCount - 1);
+                                                                boolean z19 = z12;
+                                                                int ceil4 = (int) Math.ceil(f10);
+                                                                ceil4 = ceil4 > i3 + 80 ? i3 : ceil4;
+                                                                i6 = size - 1;
+                                                                if (i4 == i6) {
+                                                                    this.b = ceil4;
+                                                                }
+                                                                float f11 = ceil4;
+                                                                charSequence2 = charSequence3;
+                                                                z9 = z19;
+                                                                ceil = (int) Math.ceil(Math.max(0.0f, f9) + f11);
+                                                                if (rg7Var.M) {
+                                                                    rg7Var.H = 0.0f;
+                                                                    f2 = f11;
+                                                                    int i19 = 0;
+                                                                    while (i19 < lineCount) {
+                                                                        int i20 = ceil4;
+                                                                        try {
+                                                                            staticLayout2 = staticLayout;
+                                                                            try {
+                                                                                rg7Var.H = Math.max(rg7Var.H, rg7Var.e.getLineRight(i19));
+                                                                            } catch (Exception unused) {
+                                                                                rg7Var.H = this.c;
+                                                                                i19++;
+                                                                                ceil4 = i20;
+                                                                                staticLayout = staticLayout2;
+                                                                            }
+                                                                        } catch (Exception unused2) {
+                                                                            staticLayout2 = staticLayout;
+                                                                        }
+                                                                        i19++;
+                                                                        ceil4 = i20;
+                                                                        staticLayout = staticLayout2;
+                                                                    }
+                                                                } else {
+                                                                    f2 = f11;
+                                                                }
+                                                                int i21 = ceil4;
+                                                                StaticLayout staticLayout5 = staticLayout;
+                                                                if (lineCount > 1) {
+                                                                    int i22 = i21;
+                                                                    int i23 = ceil;
+                                                                    int i24 = 0;
+                                                                    float f12 = 0.0f;
+                                                                    float f13 = 0.0f;
+                                                                    boolean z20 = false;
+                                                                    while (i24 < lineCount) {
+                                                                        int i25 = i15;
+                                                                        try {
+                                                                            f4 = rg7Var.e.getLineWidth(i24);
+                                                                        } catch (Exception unused3) {
+                                                                            f4 = 0.0f;
+                                                                        }
+                                                                        if (rg7Var.M) {
+                                                                            c3 = cm.M(32.0f);
+                                                                        } else {
+                                                                            c3 = rg7Var.L ? rg7Var.c() : c3;
+                                                                            float f14 = rg7Var.e.getLineLeft(i24);
+                                                                            float f15 = f14;
+                                                                            if (f4 <= i3 + 20) {
+                                                                                f5 = i3;
+                                                                                i9 = lineCount;
+                                                                                f6 = 0.0f;
+                                                                            } else {
+                                                                                f5 = f4;
+                                                                                i9 = lineCount;
+                                                                                f6 = f15;
+                                                                            }
+                                                                            int i26 = i23;
+                                                                            boolean z21 = z13;
+                                                                            if (f6 <= 0.0f || rg7Var.e.getParagraphDirection(i24) == -1) {
+                                                                                this.e = Math.min(this.e, f6);
+                                                                                i10 = 1;
+                                                                                rg7Var.x = (byte) (rg7Var.x | 1);
+                                                                                this.d = true;
+                                                                            } else {
+                                                                                rg7Var.x = (byte) (rg7Var.x | 2);
+                                                                                i10 = 1;
+                                                                            }
+                                                                            if (!z20 && f6 == 0.0f) {
+                                                                                try {
+                                                                                    if (rg7Var.e.getParagraphDirection(i24) != i10) {
+                                                                                    }
+                                                                                } catch (Exception unused4) {
+                                                                                }
+                                                                                z20 = true;
+                                                                            }
+                                                                            float max2 = Math.max(f13, f5);
+                                                                            float f16 = f6 + f5;
+                                                                            f12 = Math.max(f12, f16);
+                                                                            i22 = Math.max(i22, (int) Math.ceil(f5));
+                                                                            i23 = Math.max(i26, (int) Math.ceil(f16));
+                                                                            i24++;
+                                                                            f13 = max2;
+                                                                            lineCount = i9;
+                                                                            i15 = i25;
+                                                                            z13 = z21;
+                                                                        }
+                                                                        f4 += c3;
+                                                                        float f142 = rg7Var.e.getLineLeft(i24);
+                                                                        float f152 = f142;
+                                                                        if (f4 <= i3 + 20) {
+                                                                        }
+                                                                        int i262 = i23;
+                                                                        boolean z212 = z13;
+                                                                        if (f6 <= 0.0f) {
+                                                                        }
+                                                                        this.e = Math.min(this.e, f6);
+                                                                        i10 = 1;
+                                                                        rg7Var.x = (byte) (rg7Var.x | 1);
+                                                                        this.d = true;
+                                                                        if (!z20) {
+                                                                            if (rg7Var.e.getParagraphDirection(i24) != i10) {
+                                                                            }
+                                                                            z20 = true;
+                                                                        }
+                                                                        float max22 = Math.max(f13, f5);
+                                                                        float f162 = f6 + f5;
+                                                                        f12 = Math.max(f12, f162);
+                                                                        i22 = Math.max(i22, (int) Math.ceil(f5));
+                                                                        i23 = Math.max(i262, (int) Math.ceil(f162));
+                                                                        i24++;
+                                                                        f13 = max22;
+                                                                        lineCount = i9;
+                                                                        i15 = i25;
+                                                                        z13 = z212;
+                                                                    }
+                                                                    i7 = i15;
+                                                                    z10 = z13;
+                                                                    if (!z20) {
+                                                                        if (i4 == i6) {
+                                                                            this.b = i22;
+                                                                        }
+                                                                        f12 = f13;
+                                                                    } else if (i4 == i6) {
+                                                                        this.b = ceil;
+                                                                    }
+                                                                    max = Math.max(this.c, (int) Math.ceil(f12));
+                                                                    this.c = max;
+                                                                    ceil = i23;
+                                                                    f3 = 0.0f;
+                                                                } else {
+                                                                    i7 = i15;
+                                                                    z10 = z13;
+                                                                    f3 = 0.0f;
+                                                                    if (f9 > 0.0f) {
+                                                                        float min = Math.min(this.e, f9);
+                                                                        this.e = min;
+                                                                        i8 = min == 0.0f ? (int) (f2 + f9) : i21;
+                                                                        this.d = size != 1;
+                                                                        rg7Var.x = (byte) (rg7Var.x | 1);
+                                                                    } else {
+                                                                        rg7Var.x = (byte) (rg7Var.x | 2);
+                                                                        i8 = i21;
+                                                                    }
+                                                                    max = Math.max(this.c, Math.min(i3, i8));
+                                                                    this.c = max;
+                                                                }
+                                                                if (rg7Var.Y) {
+                                                                    this.c = Math.max(max, i3);
+                                                                } else {
+                                                                    y2c y2cVar = rg7Var.P;
+                                                                    if (y2cVar != null) {
+                                                                        this.c = (int) Math.max(max, Math.min(y2cVar.c + cm.M(f), rg7Var.e == null ? f3 : r5.getWidth()));
+                                                                    }
+                                                                }
+                                                                ug7Var2 = ug7Var;
+                                                                if (ug7Var != null && !ug7Var2.N0 && !ug7Var2.K2) {
+                                                                    if (rg7Var.M) {
+                                                                        c2 = rg7Var.L ? rg7Var.c() : c2;
+                                                                        b7b.b(null, rg7Var.e, -1, ceil, null, rg7Var.y);
+                                                                    } else {
+                                                                        c2 = cm.M(32.0f);
+                                                                    }
+                                                                    ceil -= c2;
+                                                                    b7b.b(null, rg7Var.e, -1, ceil, null, rg7Var.y);
+                                                                }
+                                                                staticLayout3 = staticLayout5;
+                                                                i15 = i7;
+                                                                i4++;
+                                                                z12 = z9;
+                                                                charSequence3 = charSequence2;
+                                                                arrayList = arrayList2;
+                                                                z13 = z10;
+                                                            }
+                                                            i5 = i3 - c;
+                                                            ArrayList arrayList22 = arrayList;
+                                                            if (size == 1) {
+                                                            }
+                                                            if (rg7Var.L) {
+                                                                ao2.c((Spannable) rg7Var.e.getText(), 0, rg7Var.e.getText().length(), str);
+                                                            }
+                                                            this.f.add(rg7Var);
+                                                            lineCount = rg7Var.e.getLineCount();
+                                                            lineLeft = rg7Var.e.getLineLeft(lineCount - 1);
+                                                            if (i4 == 0) {
+                                                                this.e = lineLeft;
+                                                            }
+                                                            float f92 = lineLeft;
+                                                            float f102 = rg7Var.e.getLineWidth(lineCount - 1);
+                                                            boolean z192 = z12;
+                                                            int ceil42 = (int) Math.ceil(f102);
+                                                            if (ceil42 > i3 + 80) {
+                                                            }
+                                                            i6 = size - 1;
+                                                            if (i4 == i6) {
+                                                            }
+                                                            float f112 = ceil42;
+                                                            charSequence2 = charSequence3;
+                                                            z9 = z192;
+                                                            ceil = (int) Math.ceil(Math.max(0.0f, f92) + f112);
+                                                            if (rg7Var.M) {
+                                                            }
+                                                            int i212 = ceil42;
+                                                            StaticLayout staticLayout52 = staticLayout;
+                                                            if (lineCount > 1) {
+                                                            }
+                                                            if (rg7Var.Y) {
+                                                            }
+                                                            ug7Var2 = ug7Var;
+                                                            if (ug7Var != null) {
+                                                                if (rg7Var.M) {
+                                                                }
+                                                                ceil -= c2;
+                                                                b7b.b(null, rg7Var.e, -1, ceil, null, rg7Var.y);
+                                                            }
+                                                            staticLayout3 = staticLayout52;
+                                                            i15 = i7;
+                                                            i4++;
+                                                            z12 = z9;
+                                                            charSequence3 = charSequence2;
+                                                            arrayList = arrayList22;
+                                                            z13 = z10;
+                                                        }
+                                                    } else {
+                                                        z5 = z17;
+                                                    }
+                                                    z6 = false;
+                                                    this.l = z6;
+                                                    float f82 = 8.0f;
+                                                    if (!rg7Var.M) {
+                                                    }
+                                                    z7 = rg7Var.L;
+                                                    if (z7) {
+                                                    }
+                                                    if (!rg7Var.M) {
+                                                    }
+                                                    i5 = i3 - c;
+                                                    ArrayList arrayList222 = arrayList;
+                                                    if (size == 1) {
+                                                    }
+                                                    if (rg7Var.L) {
+                                                    }
+                                                    this.f.add(rg7Var);
+                                                    lineCount = rg7Var.e.getLineCount();
+                                                    lineLeft = rg7Var.e.getLineLeft(lineCount - 1);
+                                                    if (i4 == 0) {
+                                                    }
+                                                    float f922 = lineLeft;
+                                                    float f1022 = rg7Var.e.getLineWidth(lineCount - 1);
+                                                    boolean z1922 = z12;
+                                                    int ceil422 = (int) Math.ceil(f1022);
+                                                    if (ceil422 > i3 + 80) {
+                                                    }
+                                                    i6 = size - 1;
+                                                    if (i4 == i6) {
+                                                    }
+                                                    float f1122 = ceil422;
+                                                    charSequence2 = charSequence3;
+                                                    z9 = z1922;
+                                                    ceil = (int) Math.ceil(Math.max(0.0f, f922) + f1122);
+                                                    if (rg7Var.M) {
+                                                    }
+                                                    int i2122 = ceil422;
+                                                    StaticLayout staticLayout522 = staticLayout;
+                                                    if (lineCount > 1) {
+                                                    }
+                                                    if (rg7Var.Y) {
+                                                    }
+                                                    ug7Var2 = ug7Var;
+                                                    if (ug7Var != null) {
+                                                    }
+                                                    staticLayout3 = staticLayout522;
+                                                    i15 = i7;
+                                                    i4++;
+                                                    z12 = z9;
+                                                    charSequence3 = charSequence2;
+                                                    arrayList = arrayList222;
+                                                    z13 = z10;
+                                                }
+                                                return;
+                                            }
+                                            int i27 = 0;
+                                            for (int i28 = 0; i28 < ceil3; i28++) {
+                                                int min2 = Math.min(10, lineCount2 - i27);
+                                                int lineStart2 = m5.getLineStart(i27);
+                                                int i29 = min2 + i27;
+                                                int lineEnd2 = m5.getLineEnd(i29 - 1);
+                                                if (lineEnd2 >= lineStart2) {
+                                                    arrayList.add(new tg7(lineStart2, lineEnd2));
+                                                    i27 = i29;
+                                                }
+                                            }
+                                        }
+                                        z4 = false;
+                                        int size2 = arrayList.size();
+                                        this.h = z4;
+                                        this.k = z4;
+                                        this.l = z4;
+                                        int i152 = i2;
+                                        i4 = 0;
+                                        StaticLayout staticLayout32 = m5;
+                                        while (i4 < arrayList.size()) {
+                                        }
+                                        return;
+                                    }
+                                    M2 = cm.M(f);
+                                }
+                                i3 = M2 + i2;
+                                int lineCount22 = m5.getLineCount();
+                                if (Build.VERSION.SDK_INT < 24) {
+                                }
+                                if (!z3) {
+                                }
+                                arrayList = new ArrayList();
+                                if (!(charSequence3 instanceof Spanned)) {
+                                }
+                                if (z3) {
+                                }
+                                z4 = false;
+                                arrayList.add(new tg7(0, m5.getText().length()));
+                                int size22 = arrayList.size();
+                                this.h = z4;
+                                this.k = z4;
+                                this.l = z4;
+                                int i1522 = i2;
+                                i4 = 0;
+                                StaticLayout staticLayout322 = m5;
+                                while (i4 < arrayList.size()) {
+                                }
+                                return;
+                            } catch (Exception e2) {
+                                pj4.g(e2, true);
+                                return;
                             }
                         }
                     }
+                    f = 15.0f;
+                    if (this.l) {
+                    }
+                    i3 = M2 + i2;
+                    int lineCount222 = m5.getLineCount();
+                    if (Build.VERSION.SDK_INT < 24) {
+                    }
+                    if (!z3) {
+                    }
+                    arrayList = new ArrayList();
+                    if (!(charSequence3 instanceof Spanned)) {
+                    }
+                    if (z3) {
+                    }
+                    z4 = false;
+                    arrayList.add(new tg7(0, m5.getText().length()));
+                    int size222 = arrayList.size();
+                    this.h = z4;
+                    this.k = z4;
+                    this.l = z4;
+                    int i15222 = i2;
+                    i4 = 0;
+                    StaticLayout staticLayout3222 = m5;
+                    while (i4 < arrayList.size()) {
+                    }
+                    return;
                 }
-                if (!arrayList4.isEmpty()) {
-                    cm7Var.m0(arrayList4, arrayList2, false);
-                }
-                if (!arrayList5.isEmpty()) {
-                    cm7Var.R(TextUtils.join(",", arrayList5), arrayList3);
-                }
-            } catch (Exception e) {
-                cg4.g(e, true);
+                M = cm.M(15.0f);
             }
-            sQLiteCursor.dispose();
-            bm.f3(new lh7((Object) a61Var, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, this.b, (byte) 4));
-        } finally {
-        }
-    }
-
-    private final void c() {
-        ((CameraController) this.c).lambda$initCamera$4(this.b, (Runnable) this.d);
-    }
-
-    private final void d() {
-        ((gw1) this.c).cb(this.b ? 1 : 0, (ArrayList) this.d, false, false);
-    }
-
-    private final void e() {
-        ((gw1) this.c).ad((db7) this.d, this.b);
-    }
-
-    private final void f() {
-        int i;
-        qv1 qv1Var = (qv1) this.c;
-        TLObject tLObject = (TLObject) this.d;
-        gw1 gw1Var = qv1Var.a;
-        gw1Var.Bc.b();
-        boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
-        boolean z2 = this.b;
-        if (!z) {
-            m41.b0(gw1Var).Q(R.raw.error, 36, ki6.M0(z2 ? 2131754428 : 2131754378, null)).k(true);
+            m5 = ug7.m5(charSequence3, textPaint, i2, 1.0f, 0.0f, false, Layout.Alignment.ALIGN_NORMAL, ug7Var2 == null && ug7Var2.Y4());
+            if (ug7Var2 != null) {
+                if (ug7Var2.D == 0) {
+                }
+                if (ug7Var2.e5()) {
+                }
+                if (m5.getLineCount() > i12) {
+                }
+            }
+            f = 15.0f;
+            if (this.l) {
+            }
+            i3 = M2 + i2;
+            int lineCount2222 = m5.getLineCount();
+            if (Build.VERSION.SDK_INT < 24) {
+            }
+            if (!z3) {
+            }
+            arrayList = new ArrayList();
+            if (!(charSequence3 instanceof Spanned)) {
+            }
+            if (z3) {
+            }
+            z4 = false;
+            arrayList.add(new tg7(0, m5.getText().length()));
+            int size2222 = arrayList.size();
+            this.h = z4;
+            this.k = z4;
+            this.l = z4;
+            int i152222 = i2;
+            i4 = 0;
+            StaticLayout staticLayout32222 = m5;
+            while (i4 < arrayList.size()) {
+            }
+            return;
+        } catch (Exception e3) {
+            pj4.g(e3, true);
             return;
         }
-        i = ((e) gw1Var).currentAccount;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
-        sy6.d0(i).M1(tL_messages_stickerSet, false);
-        if (gw1Var.getParentActivity() == null || gw1Var.getParentActivity() == null) {
+        i2 = i - M;
+    }
+
+    public final void a(sg7 sg7Var) {
+        if (sg7Var == null) {
             return;
         }
-        TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        tL_inputStickerSetID.access_hash = stickerSet.access_hash;
-        tL_inputStickerSetID.id = stickerSet.id;
-        if (!z2) {
-            seb sebVar = new seb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
-            boolean U7 = gw1Var.U7();
-            sebVar.g0 = U7;
-            sebVar.h = U7;
-            gw1Var.showDialog(sebVar);
-            return;
+        ArrayList arrayList = sg7Var.f;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.f;
+            if (i >= Math.min(arrayList2.size(), arrayList.size())) {
+                return;
+            }
+            ((rg7) arrayList2.get(i)).K = ((rg7) arrayList.get(i)).K;
+            i++;
         }
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(tL_inputStickerSetID);
-        m14 m14Var = new m14(gw1Var, gw1Var.getParentActivity(), gw1Var.Ga, arrayList);
-        boolean U72 = gw1Var.U7();
-        m14Var.g0 = U72;
-        m14Var.h = U72;
-        gw1Var.showDialog(m14Var);
     }
 
-    private final void g() {
-        ((b32) this.c).e0((EditTextBoldCursor) this.d, this.b, 10);
-    }
-
-    private final void h() {
-        ((vmc) this.c).a((Bitmap) this.d, Boolean.valueOf(this.b));
-    }
-
-    private final void i() {
-        rb2 rb2Var = (rb2) this.c;
-        TLRPC.TL_username tL_username = (TLRPC.TL_username) this.d;
-        tb2 tb2Var = rb2Var.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tb2Var.o2, tb2Var.getContext());
-        String M0 = ki6.M0(2131743230, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = ki6.M0(2131743231, null);
-        alertDialog$Builder.j(ki6.M0(2131747473, null), new vh((Object) rb2Var, (Object) tL_username, this.b, (byte) 6));
-        alertDialog$Builder.o();
-    }
-
-    private final void j() {
-        lc2 lc2Var = (lc2) this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) this.d;
-        pc2 pc2Var = lc2Var.y.d;
-        pc2Var.P = false;
-        if (this.b || !chat.join_request) {
-            return;
-        }
-        chat.join_request = false;
-        pc2Var.Q = true;
-        pc2Var.getMessagesController().r5(chat.id, 0L, false, false, false, new jc2(lc2Var, (byte) 1), new kc2(lc2Var, chat, (byte) 2));
-    }
-
-    private final void k() {
-        ((vp2) this.c).T0((cnc) this.d, this.b, false);
-    }
-
-    private final void l() {
-        boolean z;
-        fm3 fm3Var = (fm3) this.c;
-        ArrayList arrayList = (ArrayList) this.d;
-        om3 om3Var = fm3Var.b;
+    public final int b() {
         int i = 0;
         int i2 = 0;
         while (true) {
-            int size = arrayList.size();
-            z = this.b;
-            if (i >= size) {
-                break;
+            ArrayList arrayList = this.f;
+            if (i >= arrayList.size()) {
+                return i2;
             }
-            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i);
-            if (dialog != null) {
-                om3Var.getNotificationsController().T(dialog.id, z ? 3 : 4, 0L);
-                i2++;
-            }
+            int i3 = ((rg7) arrayList.get(i)).f;
+            rg7 rg7Var = (rg7) arrayList.get(i);
+            i2 += ((rg7Var.N && rg7Var.h()) ? rg7Var.J : rg7Var.w) + i3 + ((rg7) arrayList.get(i)).h;
             i++;
         }
-        l31 l31Var = new l31(om3Var.getParentActivity(), null);
-        l31Var.b.setText(z ? ki6.G(i2, "NotificationsMutedHintChats", new Object[0]) : ki6.G(i2, "NotificationsUnmutedHintChats", new Object[0]));
-        if (z) {
-            l31Var.h(R.raw.ic_mute, "Body Main", "Body Top", "Line", "Curve Big", "Curve Small");
-        } else {
-            l31Var.h(R.raw.ic_unmute, "BODY", "Wibe Big", "Wibe Big 3", "Wibe Small");
-        }
-        e41.g(om3Var, l31Var, 1500).j();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x009d, code lost:
-    
-        if (r6 == null) goto L32;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final void m() {
-        SQLiteDatabase sQLiteDatabase;
-        cm7 cm7Var = (cm7) this.c;
-        cnc cncVar = (cnc) this.d;
-        ArrayList arrayList = new ArrayList();
-        SQLiteCursor sQLiteCursor = null;
-        try {
-            try {
-                sQLiteDatabase = cm7Var.b;
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
-            if (sQLiteDatabase == null) {
-                return;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            StringBuilder sb = new StringBuilder("SELECT id, data, type FROM story_drafts WHERE type = ");
-            sb.append(this.b ? "2" : "0 OR type = 1");
-            sb.append(" ORDER BY date DESC");
-            sQLiteCursor = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-            while (sQLiteCursor.next()) {
-                long longValue = sQLiteCursor.longValue(0);
-                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(1);
-                if (byteBufferValue != null) {
-                    try {
-                        zt3 zt3Var = new zt3(byteBufferValue);
-                        zt3Var.a = longValue;
-                        arrayList.add(zt3Var);
-                    } catch (Exception e2) {
-                        cg4.g(e2, true);
-                        arrayList2.add(Long.valueOf(longValue));
-                    }
-                    byteBufferValue.reuse();
-                }
-            }
-            sQLiteCursor.dispose();
-            if (arrayList2.size() > 0) {
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    sQLiteDatabase.executeFast("DELETE FROM story_drafts WHERE id = " + arrayList2.get(i)).stepThis().dispose();
-                }
-            }
-            sQLiteCursor.dispose();
-            bm.f3(new xt3(cncVar, arrayList, (byte) 0));
-        } catch (Throwable th) {
-            if (sQLiteCursor != null) {
-                sQLiteCursor.dispose();
-            }
-            throw th;
-        }
-    }
-
-    private final void n() {
-        xf4 xf4Var = (xf4) this.c;
-        boolean z = this.b;
-        String str = (String) this.d;
-        oh4 oh4Var = !z ? (oh4) xf4Var.h.get(str) : (oh4) xf4Var.n.get(str);
-        xf4Var.y.remove(str);
-        if (oh4Var != null) {
-            xf4Var.n.remove(str);
-            xf4Var.e.remove(oh4Var);
-            xf4Var.f.remove(oh4Var);
-            if (oh4Var.m != 3) {
-                oh4Var.m = (byte) 2;
-                Utilities.d.b(new kh4(oh4Var, (byte) 1));
-                String str2 = oh4Var.l;
-                if (str2 == null) {
-                    Set set = c80.a;
-                } else {
-                    c80.a.remove(str2);
-                }
-                oh4Var.o.a();
-                oh4Var.b();
-            }
-        }
-    }
-
-    private final void o() {
-        ((ki4) this.c).d0((kr4) this.d, !this.b);
-    }
-
-    private final void p() {
-        ((nr4) this.c).U0((kr4) this.d, !this.b);
-    }
-
-    private final void q() {
-        cy4 cy4Var = (cy4) this.c;
-        TLObject tLObject = (TLObject) this.d;
-        ArrayList arrayList = cy4Var.c;
-        if (tLObject instanceof TLRPC.messages_BotResults) {
-            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
-            cy4Var.h = messages_botresults.next_offset;
-            if (this.b) {
-                arrayList.clear();
-            }
-            for (int i = 0; i < messages_botresults.results.size(); i++) {
-                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i);
-                TLRPC.Document document = botInlineResult.document;
-                if (document != null) {
-                    arrayList.add(document);
-                } else {
-                    TLRPC.Photo photo = botInlineResult.photo;
-                    if (photo != null) {
-                        arrayList.add(photo);
-                    } else if (botInlineResult.content != null) {
-                        arrayList.add(botInlineResult);
-                    }
-                }
-            }
-            cy4Var.d = false;
-            cy4Var.F(false);
-            cy4Var.f();
-        }
-    }
-
-    private final void r() {
-        x95 x95Var = (x95) this.c;
-        m12 m12Var = (m12) this.d;
-        boolean z = this.b;
-        if (x95Var.b) {
-            return;
-        }
-        try {
-            if (m12Var.b != ((s95) m12Var.c).l()) {
-                x95Var.c("STORAGE_CANCELED");
-                return;
-            }
-            mze.b = x95Var;
-            LaunchActivity launchActivity = LaunchActivity.I1;
-            if (launchActivity == null || launchActivity.isFinishing() || launchActivity.isDestroyed() || launchActivity.t().P()) {
-                x95Var.c("AUTH_UNAVAILABLE");
-                return;
-            }
-            x95Var.e = launchActivity;
-            try {
-                if (z) {
-                    x95Var.a();
-                } else if (Build.VERSION.SDK_INT >= 30) {
-                    x95Var.d();
-                } else {
-                    x95Var.b();
-                }
-            } catch (Exception e) {
-                cg4.g(e, true);
-                x95Var.a();
-            }
-        } catch (Exception e2) {
-            cg4.g(e2, true);
-            x95Var.c("AUTH_UNAVAILABLE");
-        }
-    }
-
-    private final void s() {
-        yg5 yg5Var = (yg5) this.c;
-        yg5 yg5Var2 = (yg5) this.d;
-        if (this.b) {
-            yg5Var.y.removeView(yg5Var2);
-        }
-        yg5Var2.setVisibility(8);
-        yg5Var.A0 = null;
-    }
-
-    private final void t() {
-        ut5 ut5Var = (ut5) this.c;
-        ImageReceiver imageReceiver = (ImageReceiver) this.d;
+    public final int c(if2 if2Var) {
         int i = 0;
+        int i2 = 0;
         while (true) {
-            int i2 = 3;
-            if (i >= 3) {
-                return;
+            ArrayList arrayList = this.f;
+            if (i >= arrayList.size()) {
+                return i2;
             }
-            if (i > 0 && !this.b) {
-                return;
-            }
-            if (i == 0) {
-                i2 = 1;
-            } else if (i == 1) {
-                i2 = 0;
-            }
-            int A = imageReceiver.A(i2);
-            if (A != 0) {
-                if (i == 0) {
-                    HashMap hashMap = ut5Var.l;
-                    SparseArray sparseArray = ut5Var.m;
-                    String str = (String) sparseArray.get(A);
-                    if (str != null) {
-                        st5 st5Var = (st5) hashMap.get(str);
-                        if (st5Var != null) {
-                            ArrayList arrayList = st5Var.c;
-                            int indexOf = arrayList.indexOf(imageReceiver);
-                            if (indexOf >= 0) {
-                                arrayList.remove(indexOf);
-                                st5Var.d.remove(indexOf);
-                            }
-                            if (arrayList.isEmpty()) {
-                                hashMap.remove(str);
-                            }
-                        }
-                        sparseArray.remove(A);
-                    }
-                }
-                it5 it5Var = (it5) ut5Var.k.get(A);
-                if (it5Var != null) {
-                    it5Var.b(imageReceiver);
-                }
-            }
+            i2 += ((rg7) arrayList.get(i)).l(if2Var) + ((rg7) arrayList.get(i)).f + ((rg7) arrayList.get(i)).h;
             i++;
         }
-    }
-
-    private final void u() {
-        LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) this.c;
-        de deVar = (de) this.d;
-        languageSelectActivity.getClass();
-        deVar.dismiss();
-        if (this.b) {
-            return;
-        }
-        bm.g3(new z56(languageSelectActivity, (byte) 2), 10L);
-    }
-
-    private final void v() {
-        int i;
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        vi0 vi0Var = (vi0) this.d;
-        String str = LaunchActivity.D1;
-        ((ApplicationLoaderImpl) a.a).getClass();
-        yi0 e = yi0.e();
-        String str2 = e.a;
-        vi0 vi0Var2 = (str2 == null || (i = e.b) == 0) ? null : new vi0(str2, i, e.c);
-        if (vi0Var2 != null) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            if (yi0.e().j) {
-                return;
-            }
-            if (this.b || vi0Var == null || (joa.Q(vi0Var2.b, vi0Var.b) && vi0Var2.a > vi0Var.a)) {
-                ((ApplicationLoaderImpl) a.a).getClass();
-                try {
-                    new tkc(launchActivity, vi0Var2).show();
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                }
-            }
-        }
-    }
-
-    private final void w() {
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        e eVar = (e) this.d;
-        String str = LaunchActivity.D1;
-        launchActivity.u0(eVar, this.b, false);
-    }
-
-    private final void x() {
-        zs6 zs6Var = (zs6) this.c;
-        zs6Var.getMessagesController().O1().r0(zs6Var.e, (ArrayList) this.d, this.b, null);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:146:0x029a, code lost:
-    
-        if (r11 != null) goto L145;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:147:0x029c, code lost:
-    
-        r11.dispose();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:148:0x029f, code lost:
-    
-        r0 = new wo6();
-        r2 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:150:0x02a9, code lost:
-    
-        if (r2 >= r1.m()) goto L378;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:151:0x02ab, code lost:
-    
-        r5 = r1.j(r2);
-        r3 = (java.util.ArrayList) r1.n(r2);
-        r8 = r3.size();
-        r11 = r4;
-        r9 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:152:0x02bb, code lost:
-    
-        if (r9 >= r8) goto L380;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:153:0x02bd, code lost:
-    
-        r12 = r3.get(r9);
-        r9 = r9 + 1;
-        r12 = (org.telegram.tgnet.tl.TL_ephemeral.EphemeralMessage) r12;
-        r13 = r12.anchor_msg_id;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:154:0x02c7, code lost:
-    
-        if (r13 == 0) goto L160;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:155:0x02c9, code lost:
-    
-        r14 = r10.o0;
-        r15 = r12.id;
-        r14 = (wo6) r14.b;
-        r4 = (android.util.SparseIntArray) r14.f(r5);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:156:0x02d9, code lost:
-    
-        if (r4 == null) goto L160;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:158:0x02e0, code lost:
-    
-        if (r4.get(r13, -1) != r15) goto L160;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:159:0x02e2, code lost:
-    
-        r4.delete(r13);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:160:0x02e9, code lost:
-    
-        if (r4.size() != 0) goto L160;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:161:0x02eb, code lost:
-    
-        r14.l(r5);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:162:0x02ee, code lost:
-    
-        r4 = r12.anchor_msg_id;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:163:0x02f0, code lost:
-    
-        if (r4 == 0) goto L383;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:165:0x02f2, code lost:
-    
-        r4 = r10.c0(r5, r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:166:0x02f7, code lost:
-    
-        if (r4 == null) goto L384;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:168:0x02f9, code lost:
-    
-        if (r11 != null) goto L166;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:169:0x02fb, code lost:
-    
-        r11 = jo4.s(r0, r5);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:170:0x0300, code lost:
-    
-        r11.add(new db7(r10.currentAccount, r4, true, true));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:176:0x030c, code lost:
-    
-        r2 = r2 + 1;
-        r4 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:179:0x0314, code lost:
-    
-        if (r0.i() != false) goto L411;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:180:0x0316, code lost:
-    
-        bm.f3(new wj7(r10, r0, 1));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:181:0x031f, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:182:?, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:188:0x0289, code lost:
-    
-        if (r11 != null) goto L145;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:306:0x0523, code lost:
-    
-        if (r13 != r10.dialog_id) goto L264;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:320:0x0540, code lost:
-    
-        if (bf2.r0(r7) != false) goto L281;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:330:0x0559, code lost:
-    
-        if (bf2.r0(r7) != false) goto L281;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Not initialized variable reg: 11, insn: 0x027b: MOVE (r5 I:??[OBJECT, ARRAY]) = (r11 I:??[OBJECT, ARRAY]) (LINE:636), block:B:208:0x027b */
-    /* JADX WARN: Removed duplicated region for block: B:198:0x0325  */
-    /* JADX WARN: Removed duplicated region for block: B:255:0x0466  */
-    /* JADX WARN: Removed duplicated region for block: B:257:0x046b  */
-    /* JADX WARN: Removed duplicated region for block: B:260:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:264:0x0479  */
-    /* JADX WARN: Removed duplicated region for block: B:266:0x047e  */
-    /* JADX WARN: Removed duplicated region for block: B:269:0x0485  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        ArrayList arrayList;
-        TLRPC.Message message;
-        int i2;
-        boolean z;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        int i3;
-        SQLitePreparedStatement sQLitePreparedStatement;
-        SQLitePreparedStatement sQLitePreparedStatement2;
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
-        SQLitePreparedStatement sQLitePreparedStatement3;
-        SQLitePreparedStatement sQLitePreparedStatement4;
-        ArrayList arrayList4;
-        SQLitePreparedStatement sQLitePreparedStatement5;
-        SQLiteCursor queryFinalized;
-        TLRPC.Message message2;
-        NativeByteBuffer byteBufferValue;
-        byte b = this.a;
-        long j = 0;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                oj7 oj7Var = (oj7) obj2;
-                TLRPC.TL_messages_dialogs tL_messages_dialogs = (TLRPC.TL_messages_dialogs) obj;
-                ConcurrentHashMap concurrentHashMap = oj7Var.S;
-                ConcurrentHashMap concurrentHashMap2 = oj7Var.R;
-                boolean z3 = this.b;
-                if (!z3) {
-                    oj7Var.o(tL_messages_dialogs.dialogs);
-                }
-                wo6 wo6Var = new wo6();
-                wo6 wo6Var2 = new wo6();
-                wo6 wo6Var3 = new wo6(tL_messages_dialogs.users.size());
-                wo6 wo6Var4 = new wo6(tL_messages_dialogs.chats.size());
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
-                for (int i4 = 0; i4 < tL_messages_dialogs.users.size(); i4++) {
-                    TLRPC.User user = tL_messages_dialogs.users.get(i4);
-                    wo6Var3.k(user.id, user);
-                }
-                for (int i5 = 0; i5 < tL_messages_dialogs.chats.size(); i5++) {
-                    TLRPC.Chat chat = tL_messages_dialogs.chats.get(i5);
-                    wo6Var4.k(chat.id, chat);
-                }
-                ArrayList arrayList5 = new ArrayList();
-                int i6 = 0;
-                while (i6 < tL_messages_dialogs.messages.size()) {
-                    TLRPC.Message message3 = tL_messages_dialogs.messages.get(i6);
-                    long j2 = oj7Var.u2;
-                    if (j2 != 0) {
-                        z = z3;
-                        arrayList2 = arrayList5;
-                        break;
-                    } else {
-                        z = z3;
-                        arrayList2 = arrayList5;
-                    }
-                    TLRPC.Peer peer = message3.peer_id;
-                    if (peer != null) {
-                        long j3 = peer.channel_id;
-                        if (j3 != 0) {
-                            TLRPC.Chat chat2 = (TLRPC.Chat) wo6Var4.f(j3);
-                            if (chat2 != null) {
-                                break;
-                            }
-                        } else {
-                            long j4 = peer.chat_id;
-                            if (j4 != 0) {
-                                TLRPC.Chat chat3 = (TLRPC.Chat) wo6Var4.f(j4);
-                                if (chat3 != null) {
-                                    if (chat3.migrated_to == null) {
-                                        break;
-                                    }
-                                    arrayList3 = arrayList2;
-                                    i3 = i6;
-                                }
-                            }
-                        }
-                        i6 = i3 + 1;
-                        arrayList5 = arrayList3;
-                        z3 = z;
-                    }
-                    i3 = i6;
-                    arrayList3 = arrayList2;
-                    db7 db7Var = new db7(oj7Var.currentAccount, message3, wo6Var3, wo6Var4, false, false);
-                    arrayList3.add(db7Var);
-                    long B0 = db7.B0(db7Var.k);
-                    ArrayList arrayList6 = (ArrayList) wo6Var2.f(B0);
-                    if (arrayList6 == null) {
-                        arrayList6 = new ArrayList(1);
-                    }
-                    arrayList6.add(db7Var);
-                    wo6Var2.k(B0, arrayList6);
-                    i6 = i3 + 1;
-                    arrayList5 = arrayList3;
-                    z3 = z;
-                }
-                boolean z4 = z3;
-                oj7Var.getFileLoader().m(arrayList5);
-                for (0; i < tL_messages_dialogs.dialogs.size(); i + 1) {
-                    TLRPC.Dialog dialog = tL_messages_dialogs.dialogs.get(i);
-                    si3.w(dialog);
-                    long j5 = oj7Var.u2;
-                    if (j5 == 0 || j5 != dialog.id) {
-                        if (si3.x(dialog)) {
-                            TLRPC.Chat chat4 = (TLRPC.Chat) wo6Var4.f(-dialog.id);
-                            i = (chat4 != null && bf2.r0(chat4)) ? i + 1 : 0;
-                        } else if (si3.y(dialog.id)) {
-                            TLRPC.Chat chat5 = (TLRPC.Chat) wo6Var4.f(-dialog.id);
-                            if (chat5 != null) {
-                                if (chat5.migrated_to == null) {
-                                    if (bf2.r0(chat5)) {
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (dialog.last_message_date == 0 && (arrayList = (ArrayList) wo6Var2.f(dialog.id)) != null) {
-                        int i7 = Integer.MIN_VALUE;
-                        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                            db7 db7Var2 = (db7) arrayList.get(i8);
-                            if (db7Var2 != null && (message = db7Var2.k) != null && (i2 = message.date) > i7) {
-                                i7 = i2;
-                            }
-                        }
-                        if (i7 > Integer.MIN_VALUE) {
-                            dialog.last_message_date = i7;
-                        }
-                    }
-                    wo6Var.k(dialog.id, dialog);
-                    longSparseIntArray.put(dialog.id, dialog.unread_count);
-                    Integer num = (Integer) concurrentHashMap2.get(Long.valueOf(dialog.id));
-                    if (num == null) {
-                        num = 0;
-                    }
-                    int i9 = dialog.read_inbox_max_id;
-                    int i10 = dialog.top_message;
-                    if (i9 > i10) {
-                        dialog.read_inbox_max_id = i10;
-                    }
-                    int intValue = num.intValue();
-                    int i11 = dialog.top_message;
-                    if (intValue > i11) {
-                        num = Integer.valueOf(i11);
-                    }
-                    concurrentHashMap2.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num.intValue(), dialog.read_inbox_max_id)));
-                    Integer num2 = (Integer) concurrentHashMap.get(Long.valueOf(dialog.id));
-                    if (num2 == null) {
-                        num2 = 0;
-                    }
-                    concurrentHashMap.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num2.intValue(), dialog.read_outbox_max_id)));
-                }
-                bm.f3(new aga((Object) oj7Var, (Object) tL_messages_dialogs, (Object) wo6Var, (Object) wo6Var2, z4, (Object) longSparseIntArray, (byte) 11));
-                return;
-            case 1:
-                cm7 cm7Var = (cm7) obj2;
-                HashMap hashMap = (HashMap) obj;
-                try {
-                    if (o21.a) {
-                        cg4.b(cm7Var.currentAccount + " save contacts to db " + hashMap.size());
-                    }
-                    cm7Var.b.executeFast("DELETE FROM user_contacts_v7 WHERE 1").stepThis().dispose();
-                    cm7Var.b.executeFast("DELETE FROM user_phones_v7 WHERE 1").stepThis().dispose();
-                    cm7Var.b.beginTransaction();
-                    SQLitePreparedStatement executeFast = cm7Var.b.executeFast("REPLACE INTO user_contacts_v7 VALUES(?, ?, ?, ?, ?)");
-                    try {
-                        sQLitePreparedStatement = cm7Var.b.executeFast("REPLACE INTO user_phones_v7 VALUES(?, ?, ?, ?)");
-                        try {
-                            Iterator it = hashMap.entrySet().iterator();
-                            while (it.hasNext()) {
-                                yx2 yx2Var = (yx2) ((Map.Entry) it.next()).getValue();
-                                ArrayList arrayList7 = yx2Var.e;
-                                ArrayList arrayList8 = yx2Var.g;
-                                if (!arrayList7.isEmpty() && !arrayList8.isEmpty()) {
-                                    executeFast.requery();
-                                    executeFast.bindString(1, yx2Var.b);
-                                    executeFast.bindInteger(2, yx2Var.a);
-                                    executeFast.bindString(3, yx2Var.i);
-                                    executeFast.bindString(4, yx2Var.j);
-                                    executeFast.bindInteger(5, yx2Var.l);
-                                    executeFast.step();
-                                    for (int i12 = 0; i12 < arrayList7.size(); i12++) {
-                                        sQLitePreparedStatement.requery();
-                                        sQLitePreparedStatement.bindString(1, yx2Var.b);
-                                        sQLitePreparedStatement.bindString(2, (String) arrayList7.get(i12));
-                                        sQLitePreparedStatement.bindString(3, (String) arrayList8.get(i12));
-                                        sQLitePreparedStatement.bindInteger(4, ((Integer) yx2Var.h.get(i12)).intValue());
-                                        sQLitePreparedStatement.step();
-                                    }
-                                }
-                            }
-                            executeFast.dispose();
-                            try {
-                                sQLitePreparedStatement.dispose();
-                                cm7Var.b.commitTransaction();
-                                if (z2) {
-                                    cm7Var.b.executeFast("DROP TABLE IF EXISTS user_contacts_v6;").stepThis().dispose();
-                                    cm7Var.b.executeFast("DROP TABLE IF EXISTS user_phones_v6;").stepThis().dispose();
-                                    cm7Var.a.b(new cl7(cm7Var, false, null == true ? 1 : 0));
-                                }
-                                sQLiteDatabase2 = cm7Var.b;
-                                if (sQLiteDatabase2 == null) {
-                                    return;
-                                }
-                            } catch (Exception e) {
-                                e = e;
-                                sQLitePreparedStatement2 = null;
-                                try {
-                                    cm7Var.p(e, true);
-                                    if (sQLitePreparedStatement2 != null) {
-                                        sQLitePreparedStatement2.dispose();
-                                    }
-                                    if (sQLitePreparedStatement != null) {
-                                        sQLitePreparedStatement.dispose();
-                                    }
-                                    sQLiteDatabase2 = cm7Var.b;
-                                    if (sQLiteDatabase2 == null) {
-                                        return;
-                                    }
-                                    sQLiteDatabase2.commitTransaction();
-                                    return;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    if (sQLitePreparedStatement2 != null) {
-                                        sQLitePreparedStatement2.dispose();
-                                    }
-                                    if (sQLitePreparedStatement != null) {
-                                        sQLitePreparedStatement.dispose();
-                                    }
-                                    sQLiteDatabase = cm7Var.b;
-                                    if (sQLiteDatabase != null) {
-                                        sQLiteDatabase.commitTransaction();
-                                    }
-                                    throw th;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                sQLitePreparedStatement2 = null;
-                                if (sQLitePreparedStatement2 != null) {
-                                }
-                                if (sQLitePreparedStatement != null) {
-                                }
-                                sQLiteDatabase = cm7Var.b;
-                                if (sQLiteDatabase != null) {
-                                }
-                                throw th;
-                            }
-                        } catch (Exception e2) {
-                            e = e2;
-                            sQLitePreparedStatement2 = executeFast;
-                            cm7Var.p(e, true);
-                            if (sQLitePreparedStatement2 != null) {
-                            }
-                            if (sQLitePreparedStatement != null) {
-                            }
-                            sQLiteDatabase2 = cm7Var.b;
-                            if (sQLiteDatabase2 == null) {
-                            }
-                            sQLiteDatabase2.commitTransaction();
-                            return;
-                        } catch (Throwable th3) {
-                            th = th3;
-                            sQLitePreparedStatement2 = executeFast;
-                            if (sQLitePreparedStatement2 != null) {
-                            }
-                            if (sQLitePreparedStatement != null) {
-                            }
-                            sQLiteDatabase = cm7Var.b;
-                            if (sQLiteDatabase != null) {
-                            }
-                            throw th;
-                        }
-                    } catch (Exception e3) {
-                        e = e3;
-                        sQLitePreparedStatement2 = executeFast;
-                        sQLitePreparedStatement = null;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        sQLitePreparedStatement2 = executeFast;
-                        sQLitePreparedStatement = null;
-                    }
-                } catch (Exception e4) {
-                    e = e4;
-                    sQLitePreparedStatement = null;
-                } catch (Throwable th5) {
-                    th = th5;
-                    sQLitePreparedStatement = null;
-                }
-                sQLiteDatabase2.commitTransaction();
-                return;
-            case 2:
-                cm7 cm7Var2 = (cm7) obj2;
-                wo6 wo6Var5 = (wo6) obj;
-                wo6 wo6Var6 = new wo6();
-                try {
-                    if (z2) {
-                        try {
-                            cm7Var2.b.beginTransaction();
-                        } catch (Exception e5) {
-                            e = e5;
-                            arrayList4 = null;
-                            sQLitePreparedStatement5 = null;
-                            cm7Var2.p(e, true);
-                            break;
-                        } catch (Throwable th6) {
-                            th = th6;
-                            sQLitePreparedStatement4 = null;
-                            if (sQLitePreparedStatement4 != null) {
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th7) {
-                    th = th7;
-                    sQLitePreparedStatement4 = sQLitePreparedStatement3;
-                }
-                try {
-                    sQLitePreparedStatement5 = cm7Var2.b.executeFast("DELETE FROM ephemeral_messages WHERE dialog_id = ? AND id = ?;");
-                    for (int i13 = 0; i13 < wo6Var5.m(); i13++) {
-                        try {
-                            long j6 = wo6Var5.j(i13);
-                            ArrayList arrayList9 = (ArrayList) wo6Var5.n(i13);
-                            if (arrayList9 != null) {
-                                wo6Var6.k(j6, cm7Var2.Y(arrayList9, j6));
-                                for (int i14 = 0; i14 < arrayList9.size(); i14++) {
-                                    sQLitePreparedStatement5.requery();
-                                    sQLitePreparedStatement5.bindLong(1, j6);
-                                    sQLitePreparedStatement5.bindInteger(2, ((Integer) arrayList9.get(i14)).intValue());
-                                    sQLitePreparedStatement5.step();
-                                }
-                            }
-                        } catch (Exception e6) {
-                            e = e6;
-                            arrayList4 = null;
-                        }
-                    }
-                    int i15 = 0;
-                    while (i15 < wo6Var5.m()) {
-                        long j7 = wo6Var5.j(i15);
-                        ArrayList arrayList10 = (ArrayList) wo6Var5.n(i15);
-                        sy6 mediaDataController = cm7Var2.getMediaDataController();
-                        bm7 a = bm7.a(j7, j);
-                        mediaDataController.getClass();
-                        long j8 = j;
-                        arrayList4 = null;
-                        try {
-                            bm.f3(new wn6((Object) mediaDataController, (Object) arrayList4, (Object) a, (byte) 7));
-                            String join = TextUtils.join(",", arrayList10);
-                            SQLiteDatabase sQLiteDatabase3 = cm7Var2.b;
-                            Locale locale = Locale.US;
-                            sQLiteDatabase3.executeFast("DELETE FROM bot_keyboard WHERE mid IN(" + join + ") AND uid = " + j7).stepThis().dispose();
-                            cm7Var2.b.executeFast("DELETE FROM bot_keyboard_topics WHERE mid IN(" + join + ") AND uid = " + j7).stepThis().dispose();
-                            i15++;
-                            j = j8;
-                        } catch (Exception e7) {
-                            e = e7;
-                            cm7Var2.p(e, true);
-                        }
-                    }
-                    arrayList4 = null;
-                    if (z2) {
-                        cm7Var2.b.commitTransaction();
-                        break;
-                    }
-                } catch (Exception e8) {
-                    e = e8;
-                    arrayList4 = null;
-                    sQLitePreparedStatement5 = null;
-                } catch (Throwable th8) {
-                    th = th8;
-                    sQLitePreparedStatement4 = null;
-                    if (sQLitePreparedStatement4 != null) {
-                        sQLitePreparedStatement4.dispose();
-                    }
-                    throw th;
-                }
-                break;
-            case 3:
-                ib ibVar = (ib) obj2;
-                String str = (String) obj;
-                za zaVar = ibVar.x;
-                ArrayList arrayList11 = ibVar.y;
-                arrayList11.clear();
-                b5a.a().getClass();
-                ArrayList arrayList12 = new ArrayList();
-                try {
-                    JSONArray jSONArray = new JSONArray(str).getJSONArray(1);
-                    for (int i16 = 0; i16 < jSONArray.length(); i16++) {
-                        arrayList12.add(jSONArray.getString(i16));
-                    }
-                } catch (Exception e9) {
-                    cg4.g(e9, false);
-                    try {
-                        JSONArray jSONArray2 = new JSONObject(str).getJSONObject("gossip").getJSONArray("results");
-                        for (int i17 = 0; i17 < jSONArray2.length(); i17++) {
-                            arrayList12.add(jSONArray2.getJSONObject(i17).getString("key"));
-                        }
-                    } catch (Exception e10) {
-                        cg4.g(e10, false);
-                        try {
-                            JSONArray jSONArray3 = new JSONArray(str);
-                            for (int i18 = 0; i18 < jSONArray3.length(); i18++) {
-                                String string = jSONArray3.getJSONObject(i18).getString("phrase");
-                                if (!TextUtils.isEmpty(string)) {
-                                    arrayList12.add(string);
-                                }
-                            }
-                        } catch (Exception e11) {
-                            cg4.g(e11, false);
-                        }
-                    }
-                }
-                arrayList11.addAll(arrayList12);
-                zaVar.h3.O(true);
-                if (z2 != (!arrayList11.isEmpty())) {
-                    zaVar.g3.g1(0, 0);
-                    return;
-                }
-                return;
-            case 4:
-                a();
-                return;
-            case 5:
-                int i19 = AnimatedPhoneNumberEditText.c2;
-                ((AnimatedPhoneNumberEditText) obj2).C((String) obj, z2);
-                return;
-            case 6:
-                b();
-                return;
-            case 7:
-                c();
-                return;
-            case 8:
-                d();
-                return;
-            case 9:
-                e();
-                return;
-            case 10:
-                f();
-                return;
-            case 11:
-                g();
-                return;
-            case 12:
-                h();
-                return;
-            case 13:
-                i();
-                return;
-            case 14:
-                j();
-                return;
-            case 15:
-                k();
-                return;
-            case 16:
-                l();
-                return;
-            case 17:
-                m();
-                return;
-            case 18:
-                n();
-                return;
-            case 19:
-                o();
-                return;
-            case 20:
-                p();
-                return;
-            case 21:
-                q();
-                return;
-            case 22:
-                r();
-                return;
-            case 23:
-                s();
-                return;
-            case 24:
-                t();
-                return;
-            case 25:
-                u();
-                return;
-            case 26:
-                v();
-                return;
-            case 27:
-                w();
-                return;
-            case 28:
-                x();
-                return;
-            default:
-                sy6 sy6Var = (sy6) obj2;
-                bm7 bm7Var = (bm7) obj;
-                try {
-                    if (bm7Var.b != 0) {
-                        SQLiteDatabase sQLiteDatabase4 = sy6Var.getMessagesStorage().b;
-                        Locale locale2 = Locale.US;
-                        queryFinalized = sQLiteDatabase4.queryFinalized("SELECT info FROM bot_keyboard_topics WHERE uid = " + bm7Var.a + " AND tid = " + bm7Var.b, new Object[0]);
-                    } else {
-                        SQLiteDatabase sQLiteDatabase5 = sy6Var.getMessagesStorage().b;
-                        Locale locale3 = Locale.US;
-                        queryFinalized = sQLiteDatabase5.queryFinalized("SELECT info FROM bot_keyboard WHERE uid = " + bm7Var.a, new Object[0]);
-                    }
-                    if (!queryFinalized.next() || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
-                        message2 = null;
-                    } else {
-                        message2 = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                        byteBufferValue.reuse();
-                    }
-                    queryFinalized.dispose();
-                    if (message2 != null || z2) {
-                        bm.f3(new fw6(sy6Var, message2, bm7Var));
-                        return;
-                    }
-                    return;
-                } catch (Exception e12) {
-                    cg4.g(e12, true);
-                    return;
-                }
-        }
-    }
-
-    public /* synthetic */ sg7(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-    }
-
-    public /* synthetic */ sg7(Object obj, boolean z, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
-        this.d = obj2;
     }
 }

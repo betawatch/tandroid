@@ -1,46 +1,36 @@
 // default package
 
-import android.view.WindowInsets;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class jdd extends idd {
-    public xw5 n;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jdd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ rvc c;
 
-    public jdd(rdd rddVar, WindowInsets windowInsets) {
-        super(rddVar, windowInsets);
-        this.n = null;
+    public /* synthetic */ jdd(AtomicBoolean atomicBoolean, rvc rvcVar, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = rvcVar;
     }
 
-    @Override // odd
-    public rdd b() {
-        return rdd.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override // odd
-    public rdd c() {
-        return rdd.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // odd
-    public final xw5 i() {
-        xw5 xw5Var = this.n;
-        if (xw5Var != null) {
-            return xw5Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rvc rvcVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, rvcVar);
+                break;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, rvcVar);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, rvcVar);
+                break;
         }
-        WindowInsets windowInsets = this.c;
-        xw5 b = xw5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
-    }
-
-    @Override // odd
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // odd
-    public void s(xw5 xw5Var) {
-        this.n = xw5Var;
     }
 }

@@ -1,41 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class p90 extends r13 {
-    public final String a;
-    public final String b;
-    public final String c;
+public final class p90 implements j58 {
+    public static final p90 a = new p90();
+    public static final fi4 b = fi4.c("sessionId");
+    public static final fi4 c = fi4.c("firstSessionId");
+    public static final fi4 d = fi4.c("sessionIndex");
+    public static final fi4 e = fi4.c("eventTimestampUs");
+    public static final fi4 f = fi4.c("dataCollectionStatus");
+    public static final fi4 g = fi4.c("firebaseInstallationId");
+    public static final fi4 h = fi4.c("firebaseAuthenticationToken");
 
-    public p90(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof r13) {
-            p90 p90Var = (p90) ((r13) obj);
-            if (this.a.equals(p90Var.a) && this.b.equals(p90Var.b) && this.c.equals(p90Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BuildIdMappingForArch{arch=");
-        sb.append(this.a);
-        sb.append(", libraryName=");
-        sb.append(this.b);
-        sb.append(", buildId=");
-        return o40.l(sb, this.c, "}");
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        fra fraVar = (fra) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, fraVar.a);
+        k58Var.a(c, fraVar.b);
+        k58Var.e(d, fraVar.c);
+        k58Var.g(e, fraVar.d);
+        k58Var.a(f, fraVar.e);
+        k58Var.a(g, fraVar.f);
+        k58Var.a(h, fraVar.g);
     }
 }

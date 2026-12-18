@@ -1,24 +1,23 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gl9 implements f3b, anc {
-    public final /* synthetic */ km9 a;
+public final class gl9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ fl9 a;
+    public final /* synthetic */ hl9 b;
 
-    public /* synthetic */ gl9(km9 km9Var) {
-        this.a = km9Var;
+    public gl9(hl9 hl9Var, fl9 fl9Var) {
+        this.b = hl9Var;
+        this.a = fl9Var;
     }
 
-    @Override // f3b
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.k0(tL_starGiftUnique, j, z);
-    }
-
-    @Override // anc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.o0((kic) obj);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        fl9 fl9Var = this.a;
+        fl9Var.setLayerType(0, null);
+        this.b.d.removeView(fl9Var);
     }
 }

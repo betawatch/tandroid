@@ -1,17 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class wtd {
-    public static final yb4 a;
-    public static final yb4 b;
-    public static final yb4[] c;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        yb4 yb4Var = new yb4("CLIENT_TELEMETRY", 1L);
-        a = yb4Var;
-        yb4 yb4Var2 = new yb4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = yb4Var2;
-        c = new yb4[]{yb4Var, yb4Var2};
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class wtd extends oa5 {
+    @Override // di0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        return queryLocalInterface instanceof xsd ? (xsd) queryLocalInterface : new xsd(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
+    }
+
+    @Override // di0
+    public final lf4[] f() {
+        return g4e.b;
+    }
+
+    @Override // di0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // di0
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    }
+
+    @Override // di0
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override // di0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // di0
+    public final boolean x() {
+        return true;
     }
 }

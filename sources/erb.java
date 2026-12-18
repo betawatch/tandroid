@@ -1,59 +1,123 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class erb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class erb extends na {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
 
-    public erb(Handler handler) {
-        this.a = handler;
+    public erb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    public static drb d() {
-        drb drbVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            drbVar = arrayList.isEmpty() ? new drb() : (drb) arrayList.remove(arrayList.size() - 1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public static erb b(String str, CharSequence charSequence, int i) {
+        erb erbVar = new erb(9, false);
+        erbVar.e = str;
+        erbVar.f = charSequence;
+        erbVar.q = i;
+        return erbVar;
+    }
+
+    public static erb c() {
+        return new erb(0, false);
+    }
+
+    public static erb d() {
+        erb erbVar = new erb(-1, false);
+        erbVar.o = -1;
+        return erbVar;
+    }
+
+    public static erb e() {
+        return new erb(1, false);
+    }
+
+    public static erb f() {
+        return new erb(2, false);
+    }
+
+    public static erb g(CharSequence charSequence) {
+        erb erbVar = new erb(6, false);
+        erbVar.e = charSequence;
+        return erbVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static erb h(int i, int i2, boolean z) {
+        erb erbVar = new erb(3, false);
+        erbVar.i = i;
+        erbVar.k = z;
+        erbVar.j = i2;
+        return erbVar;
+    }
+
+    public static erb i(TLRPC.User user, boolean z, boolean z2) {
+        erb erbVar = new erb(3, true);
+        erbVar.g = user;
+        erbVar.k = z;
+        erbVar.l = z2;
+        return erbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return drbVar;
-    }
-
-    public final drb a(int i) {
-        drb d = d();
-        d.a = this.a.obtainMessage(i);
-        return d;
-    }
-
-    public final drb b(int i, int i2, int i3) {
-        drb d = d();
-        d.a = this.a.obtainMessage(i, i2, i3);
-        return d;
-    }
-
-    public final drb c(int i, Object obj) {
-        drb d = d();
-        d.a = this.a.obtainMessage(i, obj);
-        return d;
-    }
-
-    public final void e(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void f() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void g(int i) {
-        o7f.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void h(int i) {
-        this.a.sendEmptyMessage(i);
+        if (obj == null || erb.class != obj.getClass()) {
+            return false;
+        }
+        erb erbVar = (erb) obj;
+        int i = this.a;
+        if (i != erbVar.a) {
+            return false;
+        }
+        if (i == -1 && (this.o != erbVar.o || this.p != erbVar.p)) {
+            return false;
+        }
+        if (i == 3 && (this.g != erbVar.g || this.h != erbVar.h || this.i != erbVar.i || this.j != erbVar.j || this.k != erbVar.k || this.m != erbVar.m || this.n != erbVar.n)) {
+            return false;
+        }
+        if (i == 0 && this.c != erbVar.c) {
+            return false;
+        }
+        if (i == 2 && !TextUtils.equals(this.e, erbVar.e)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.e, erbVar.e)) {
+            return false;
+        }
+        int i2 = this.a;
+        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, erbVar.e) && TextUtils.equals(this.f, erbVar.f))) {
+            return false;
+        }
+        if (this.a == 6 && (!TextUtils.equals(this.e, erbVar.e) || this.c != erbVar.c)) {
+            return false;
+        }
+        if (this.a == 7 && (this.c != erbVar.c || !TextUtils.equals(this.e, erbVar.e) || this.k != erbVar.k)) {
+            return false;
+        }
+        if (this.a != 9 || (this.q == erbVar.q && this.d == erbVar.d && TextUtils.equals(this.e, erbVar.e) && TextUtils.equals(this.f, erbVar.f))) {
+            return this.a != 10 || this.q == erbVar.q;
+        }
+        return false;
     }
 }

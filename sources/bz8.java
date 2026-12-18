@@ -1,130 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.os.Build;
+import android.text.PrecomputedText;
+import android.text.TextDirectionHeuristic;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class bz8 extends gg9 implements kgb {
-    public final /* synthetic */ ProfileActivity g3;
-    public VelocityTracker h3;
-    public final /* synthetic */ ProfileActivity i3;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class bz8 {
+    public final TextPaint a;
+    public final TextDirectionHeuristic b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bz8(ProfileActivity profileActivity, Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.i3 = profileActivity;
-        this.g3 = profileActivity;
-    }
-
-    @Override // gg9
-    public final boolean L0(View view) {
-        return view != this.i3.O;
-    }
-
-    @Override // gg9
-    public final boolean N0(View view, float f, float f2) {
-        return !(view instanceof t1);
-    }
-
-    @Override // kgb
-    public final void b(int[] iArr) {
-        a aVar;
-        aVar = ((e) this.g3).actionBar;
-        iArr[0] = aVar.getMeasuredHeight();
-        iArr[1] = getMeasuredHeight() - getPaddingBottom();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        View view = this.i3.fragmentView;
-        if (view != null) {
-            view.invalidate();
+    public bz8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
         }
+        this.a = textPaint;
+        this.b = textDirectionHeuristic;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        zy8 zy8Var = this.i3.O;
-        if (zy8Var == null || !zy8Var.r0()) {
-            return super.onInterceptTouchEvent(motionEvent);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof bz8)) {
+            return false;
+        }
+        bz8 bz8Var = (bz8) obj;
+        int i = bz8Var.c;
+        TextPaint textPaint = bz8Var.a;
+        if (this.c != i || this.d != bz8Var.d) {
+            return false;
+        }
+        TextPaint textPaint2 = this.a;
+        if (textPaint2.getTextSize() != textPaint.getTextSize() || textPaint2.getTextScaleX() != textPaint.getTextScaleX() || textPaint2.getTextSkewX() != textPaint.getTextSkewX() || textPaint2.getLetterSpacing() != textPaint.getLetterSpacing() || !TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) || textPaint2.getFlags() != textPaint.getFlags()) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
+                return false;
+            }
+        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
+            return false;
+        }
+        if (textPaint2.getTypeface() == null) {
+            if (textPaint.getTypeface() != null) {
+                return false;
+            }
+        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
+            return false;
+        }
+        return this.b == bz8Var.b;
     }
 
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        RectF rectF = ProfileActivity.s7;
-        this.i3.U3();
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        TextDirectionHeuristic textDirectionHeuristic = this.b;
+        int i2 = this.d;
+        int i3 = this.c;
+        TextPaint textPaint = this.a;
+        return i >= 24 ? Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2)) : Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
     }
 
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        View m;
-        a aVar;
-        int e2;
-        int action = motionEvent.getAction();
-        ProfileActivity profileActivity = this.i3;
-        if (action == 0) {
-            VelocityTracker velocityTracker2 = this.h3;
-            if (velocityTracker2 == null) {
-                this.h3 = VelocityTracker.obtain();
-            } else {
-                velocityTracker2.clear();
-            }
-            this.h3.addMovement(motionEvent);
-        } else if (action == 2) {
-            VelocityTracker velocityTracker3 = this.h3;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-        } else if ((action == 1 || action == 3) && (velocityTracker = this.h3) != null) {
-            if (action == 1) {
-                velocityTracker.addMovement(motionEvent);
-                this.h3.computeCurrentVelocity(1000);
-                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
-            }
-            this.h3.recycle();
-            this.h3 = null;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{");
+        StringBuilder sb2 = new StringBuilder("textSize=");
+        TextPaint textPaint = this.a;
+        sb2.append(textPaint.getTextSize());
+        sb.append(sb2.toString());
+        sb.append(", textScaleX=" + textPaint.getTextScaleX());
+        sb.append(", textSkewX=" + textPaint.getTextSkewX());
+        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
+        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 24) {
+            sb.append(", textLocale=" + textPaint.getTextLocales());
+        } else {
+            sb.append(", textLocale=" + textPaint.getTextLocale());
         }
-        boolean onTouchEvent = super.onTouchEvent(motionEvent);
-        if (action == 2) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight();
-            aVar = ((e) profileActivity).actionBar;
-            int i = currentActionBarHeight + (aVar.getOccupyStatusBar() ? bm.m : 0);
-            if (!profileActivity.o2 || profileActivity.J0) {
-                i = profileActivity.a.getMeasuredWidth();
-                e2 = profileActivity.e2();
-            } else {
-                e2 = profileActivity.o2();
-            }
-            if (profileActivity.Q1 >= (e2 + i) - 1.0f) {
-                profileActivity.l3(true);
-                onTouchEvent = false;
-            }
+        sb.append(", typeface=" + textPaint.getTypeface());
+        if (i >= 26) {
+            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
         }
-        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
-            if (profileActivity.O1) {
-                profileActivity.O1 = false;
-                profileActivity.a.P0 = true;
-            }
-            profileActivity.L3(m, profileActivity.j2);
-        }
-        return onTouchEvent;
+        sb.append(", textDir=" + this.b);
+        sb.append(", breakStrategy=" + this.c);
+        sb.append(", hyphenationFrequency=" + this.d);
+        sb.append("}");
+        return sb.toString();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void w0(View view, View view2) {
+    public bz8(PrecomputedText.Params params) {
+        this.a = params.getTextPaint();
+        this.b = params.getTextDirection();
+        this.c = params.getBreakStrategy();
+        this.d = params.getHyphenationFrequency();
     }
 }

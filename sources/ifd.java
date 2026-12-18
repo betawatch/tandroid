@@ -1,39 +1,70 @@
 // default package
 
-import j$.util.Objects;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ifd extends hfd {
-    public static final ifd s = new ifd(new Object[0]);
-    public final transient Object[] r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ifd implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nfd b;
 
-    public ifd(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    public /* synthetic */ ifd(nfd nfdVar, byte b) {
+        this.a = b;
+        this.b = nfdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        yef.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // hfd, efd
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // efd
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return 0;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        nfd nfdVar = this.b;
+        switch (b) {
+            case 0:
+                if (nfdVar.y != null) {
+                    cm.w1(nfdVar.R);
+                    nfdVar.t0(nfdVar.y, null);
+                    break;
+                }
+                break;
+            case 1:
+                if (nfdVar.y != null) {
+                    cm.w1(nfdVar.R);
+                    nfdVar.t0(nfdVar.y, null);
+                    break;
+                }
+                break;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) nfdVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(nfdVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            nfdVar.R.setText(coerceToText.toString().trim());
+                            n7 n7Var = nfdVar.R;
+                            n7Var.setSelection(n7Var.length());
+                            break;
+                        } else {
+                            nfdVar.W = false;
+                            nfdVar.w0(true);
+                            break;
+                        }
+                    } else {
+                        nfdVar.W = false;
+                        nfdVar.w0(true);
+                        break;
+                    }
+                } else {
+                    nfdVar.W = false;
+                    nfdVar.w0(true);
+                    break;
+                }
+                break;
+            default:
+                nfdVar.p0();
+                break;
+        }
     }
 }

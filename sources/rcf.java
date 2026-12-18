@@ -1,23 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface rcf {
-    boolean a(Object obj);
+public final class rcf extends c4 {
+    public static final Parcelable.Creator<rcf> CREATOR = new s7f((byte) 14);
+    public final int a;
+    public final float b;
+    public final int c;
 
-    void b(Object obj);
+    public rcf(int i, int i2, float f, int i3) {
+        if (i != 1) {
+            nn6.k("Unknown language.");
+            throw null;
+        }
+        this.a = i2;
+        this.b = f;
+        this.c = i3;
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, qqd qqdVar);
-
-    void d(h3f h3fVar, h3f h3fVar2);
-
-    void e(Object obj, zid zidVar);
-
-    boolean f(h3f h3fVar, h3f h3fVar2);
-
-    int g(h3f h3fVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(1);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 4, 4);
+        parcel.writeFloat(this.b);
+        hkf.q(parcel, 5, 4);
+        parcel.writeInt(this.c);
+        hkf.s(parcel, r);
+    }
 }

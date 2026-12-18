@@ -1,77 +1,14 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class p82 extends wq8 {
-    public final /* synthetic */ int G;
-    public final /* synthetic */ t82 H;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p82(t82 t82Var, Context context, int i, cyb cybVar, int i2) {
-        super(context, i, null, cybVar);
-        this.H = t82Var;
-        this.G = i2;
-    }
-
-    @Override // wq8
-    public final void h(a00 a00Var, ActionMode actionMode) {
-        v82 v82Var = (v82) this.H.e;
-        if (!v82Var.J && this.G == 11 && a00Var.isFocused() && a00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                gw1.D6(menu, ((gw1) v82Var.d.k1).h, false, true, true, true);
-            }
-        }
-    }
-
-    @Override // wq8
-    public final void j(boolean z) {
-        v82 v82Var = (v82) this.H.e;
-        f73 f73Var = v82.E1;
-        v82Var.q0(this, z);
-    }
-
-    @Override // wq8
-    public final void k(wq8 wq8Var) {
-        v82 v82Var = (v82) this.H.e;
-        f73 f73Var = v82.E1;
-        v82Var.r0(wq8Var);
-    }
-
-    @Override // wq8
-    public final void l(a00 a00Var) {
-        ((v82) this.H.e).d.A0(a00Var, true);
-    }
-
-    @Override // wq8
-    public final boolean m(ArrayList arrayList) {
-        v82 v82Var = (v82) this.H.e;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        a00 a00Var = this.d;
-        a00Var.getText().replace(a00Var.getSelectionStart(), a00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < v82Var.V) {
-            for (int length = v82Var.W.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = v82Var.W;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            v82Var.W[i] = (CharSequence) arrayList.remove(0);
-            v82Var.b0++;
-            i++;
-        }
-        f73 f73Var = v82.E1;
-        v82Var.C0();
-        v82Var.w0 = (v82Var.F0 + i) - 1;
-        v82Var.L.setItemAnimator(v82Var.M);
-        v82Var.K.f();
-        return true;
+public final class p82 extends kd0 {
+    @Override // kd0, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
     }
 }

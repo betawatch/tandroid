@@ -1,46 +1,35 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ge6 implements AdapterView.OnItemSelectedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ge6 implements vc9 {
+    public volatile Set a;
+    public volatile Set b;
 
-    public /* synthetic */ ge6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        vu3 vu3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1 && (vu3Var = ((le6) obj).c) != null) {
-                    vu3Var.setListSelectionHidden(false);
-                    break;
-                }
-                break;
-            default:
-                ((SearchView) obj).n(i);
-                break;
+    public final synchronized void a() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            this.b.add(((vc9) it.next()).get());
         }
+        this.a = null;
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+    @Override // vc9
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
+        }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

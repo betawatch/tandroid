@@ -1,70 +1,33 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class qu2 extends ou2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+public final class qu2 extends pu2 {
+    public final yta d;
 
-    public qu2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
+    public qu2() {
+        super((byte) 0);
+        this.d = new yta(Shader.TileMode.CLAMP);
     }
 
-    @Override // ou2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
+    @Override // chd
+    public final void v(Canvas canvas, qgd qgdVar) {
+        Paint paint = (Paint) this.a;
+        boolean r = r(qgdVar.c(), qgdVar);
+        Bitmap a = qgdVar.a();
+        yta ytaVar = this.d;
+        boolean c = r | ytaVar.c(a);
+        ytaVar.d.setLocalMatrix(qgdVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ytaVar.d, ((yta) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
-        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Float.isNaN(f) || Float.isInfinite(f)) {
-            return false;
-        }
-        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-        if (max == this.f) {
-            return false;
-        }
-        this.f = max;
-        editor.putFloat(e(), max);
-        return true;
-    }
-
-    @Override // ou2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        float f = this.f;
-        float f2 = this.d;
-        if (f == f2) {
-            return false;
-        }
-        this.f = f2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // ou2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            cg4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+        c(canvas, qgdVar);
     }
 }

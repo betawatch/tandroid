@@ -1,89 +1,122 @@
 // default package
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
+import android.content.Context;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class sn7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+public final /* synthetic */ class sn7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public sn7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public /* synthetic */ sn7(ep7 ep7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, jp1 jp1Var) {
+        this.h = ep7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = jp1Var;
     }
 
-    public final qe6 a(Callable callable) {
-        return (qe6) super.submit(callable);
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x008b, code lost:
+    
+        if (0 == 0) goto L20;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        switch (b) {
+            case 0:
+                final ep7 ep7Var = (ep7) obj3;
+                final long j = this.c;
+                final int i = this.b;
+                final int i2 = this.e;
+                final TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) obj2;
+                final jp1 jp1Var = (jp1) obj;
+                sr7 messagesStorage = ep7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                final ArrayList arrayList = new ArrayList();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT mid FROM messages_v2 WHERE uid = " + j + " AND date >= " + i + " AND date <= " + i2, new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            try {
+                                arrayList.add(Integer.valueOf(sQLiteCursor.intValue(0)));
+                            } catch (Exception e) {
+                                messagesStorage.p(e, true);
+                            }
+                        }
+                        sQLiteCursor.dispose();
+                    } catch (Throwable th) {
+                        if (0 != 0) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    messagesStorage.p(e2, true);
+                    break;
+                }
+                sQLiteCursor.dispose();
+                ep7Var.getMessagesStorage().S0(j, arrayList, false, true, 0, 0);
+                ep7Var.getMessagesStorage().W1(j, 0L, arrayList, null);
+                final long j2 = this.d;
+                final boolean z = this.f;
+                cm.f3(new Runnable() { // from class: vn7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        ep7 ep7Var2 = ep7.this;
+                        v18 notificationCenter = ep7Var2.getNotificationCenter();
+                        long j3 = j2;
+                        notificationCenter.k(v18.v, arrayList, Long.valueOf(j3), Boolean.FALSE);
+                        int i3 = tL_messages_affectedHistory.offset;
+                        jp1 jp1Var2 = jp1Var;
+                        if (i3 > 0) {
+                            ep7Var2.b0(j, j3, i, i2, z, jp1Var2);
+                        } else {
+                            jp1Var2.run();
+                        }
+                    }
+                });
+                return;
+            default:
+                VoIPGroupNotification.lambda$request$0((TLObject) obj3, this.b, this.c, this.d, this.e, this.f, (Context) obj2, (String) obj);
+                return;
+        }
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override // java.lang.AutoCloseable
-    public /* synthetic */ void close() {
-        a3.f(this);
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new tgc(Executors.callable(runnable, obj));
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return (qe6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return (qe6) super.submit(runnable, obj);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return (qe6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new tgc(callable);
+    public /* synthetic */ sn7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

@@ -1,59 +1,74 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class leb extends a16 {
-    public int f;
-    public final /* synthetic */ seb g;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class leb implements yvc {
+    public final /* synthetic */ afb a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ yvc d;
+    public final /* synthetic */ Context e;
+    public final /* synthetic */ f6c f;
+    public final /* synthetic */ boolean g;
+    public final /* synthetic */ String h;
+    public final /* synthetic */ ug7 i;
+    public final /* synthetic */ TLRPC.InputInvoice j;
+    public final /* synthetic */ TLRPC.TL_payments_paymentFormStars k;
+    public final /* synthetic */ int l;
+    public final /* synthetic */ long m;
 
-    public leb(seb sebVar) {
-        this.g = sebVar;
-        this.e = (byte) 15;
-        this.f = -1;
+    public /* synthetic */ leb(afb afbVar, long j, boolean[] zArr, yvc yvcVar, Context context, f6c f6cVar, boolean z, String str, ug7 ug7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, int i, long j2) {
+        this.a = afbVar;
+        this.b = j;
+        this.c = zArr;
+        this.d = yvcVar;
+        this.e = context;
+        this.f = f6cVar;
+        this.g = z;
+        this.h = str;
+        this.i = ug7Var;
+        this.j = inputInvoice;
+        this.k = tL_payments_paymentFormStars;
+        this.l = i;
+        this.m = j2;
     }
 
-    @Override // y06
-    public final boolean o(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2) {
-        int i = hh9Var.f;
-        if (i == 3 || i != hh9Var2.f) {
-            return false;
+    @Override // yvc
+    public final void a(Object obj) {
+        yvc yvcVar = (yvc) obj;
+        afb afbVar = this.a;
+        long j = afbVar.f.amount;
+        long j2 = this.b;
+        boolean[] zArr = this.c;
+        yvc yvcVar2 = this.d;
+        ug7 ug7Var = this.i;
+        TLRPC.InputInvoice inputInvoice = this.j;
+        TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = this.k;
+        int i = this.l;
+        if (j >= j2) {
+            afbVar.Y(ug7Var, inputInvoice, tL_payments_paymentFormStars, new kdb(afbVar, i, yvcVar, zArr, yvcVar2));
+            return;
         }
-        seb sebVar = this.g;
-        if (sebVar.I1 == null) {
-            return false;
+        boolean j5 = ep7.s1(afbVar.a).j5();
+        Context context = this.e;
+        f6c f6cVar = this.f;
+        if (j5) {
+            boolean[] zArr2 = {false};
+            ugb ugbVar = new ugb(context, f6cVar, j2, this.g ? 9 : 0, this.h, new i02(afbVar, zArr2, ug7Var, inputInvoice, tL_payments_paymentFormStars, zArr, i, yvcVar2, yvcVar), this.m);
+            ugbVar.setOnDismissListener(new jw0(afbVar, yvcVar, zArr2, zArr, yvcVar2, (byte) 3));
+            ugbVar.show();
+            return;
         }
-        int b = hh9Var.b();
-        int b2 = hh9Var2.b();
-        sebVar.I1.documents.add(b2, sebVar.I1.documents.remove(b));
-        sebVar.j1.j(b, b2);
-        this.f = b2;
-        return true;
-    }
-
-    @Override // y06
-    public final void q(hh9 hh9Var, int i) {
-        seb sebVar = this.g;
-        if (i != 0 || sebVar.l1 == null || this.f <= 0) {
-            if (i == 2) {
-                sebVar.l1 = ((xcb) hh9Var.a).getSticker();
-            }
-        } else {
-            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
-            tL_stickers_changeStickerPosition.position = this.f;
-            tL_stickers_changeStickerPosition.sticker = sy6.c0(sebVar.l1, "").document;
-            this.f = -1;
-            sebVar.l1 = null;
+        if (yvcVar != null) {
+            yvcVar.a(Boolean.FALSE);
         }
-    }
-
-    @Override // y06
-    public final void r(hh9 hh9Var) {
-    }
-
-    @Override // y06
-    public final void p(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2, int i, int i2, int i3) {
+        if (!zArr[0] && yvcVar2 != null) {
+            yvcVar2.a("cancelled");
+            zArr[0] = true;
+        }
+        afb.d0(context, f6cVar);
     }
 }

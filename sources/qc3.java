@@ -1,26 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class qc3 {
-    public final String a;
-    public final ArrayList b;
-    public final String c;
-    public Integer d;
-    public cff e;
-    public final int f;
-    public final int g;
-    public final byte h;
+    public static final z33 b = new z33();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final dr2 e = new dr2((byte) 19);
+    public final sr9 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qc3(byte[] bArr, String str, ArrayList arrayList, String str2, int i, int i2, int i3) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = str2;
-        this.f = i2;
-        this.g = i;
-        this.h = i3;
+    public qc3(sr9 sr9Var) {
+        this.a = sr9Var;
+    }
+
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            nn6.k("Invalid input received");
+            return null;
+        }
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
+            }
+        }
+        return sb.toString();
     }
 }

@@ -1,52 +1,43 @@
 // default package
 
-import android.media.LoudnessCodecController;
-import android.media.MediaCodec;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.location.Location;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class cp6 {
-    public final HashSet a = new HashSet();
-    public LoudnessCodecController b;
+public final /* synthetic */ class cp6 implements lx2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp6 b;
 
-    public final void a(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController == null || loudnessCodecController.addMediaCodec(mediaCodec)) {
-            o7f.p(this.a.add(mediaCodec));
-        }
+    public /* synthetic */ cp6(jp6 jp6Var, byte b) {
+        this.a = b;
+        this.b = jp6Var;
     }
 
-    public final void b() {
-        this.a.clear();
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-        }
-    }
-
-    public final void c(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController;
-        if (!this.a.remove(mediaCodec) || (loudnessCodecController = this.b) == null) {
-            return;
-        }
-        loudnessCodecController.removeMediaCodec(mediaCodec);
-    }
-
-    public final void d(int i) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-            this.b = null;
-        }
-        LoudnessCodecController create = LoudnessCodecController.create(i, mr3.a, new bp6());
-        this.b = create;
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            if (!create.addMediaCodec((MediaCodec) it.next())) {
-                it.remove();
-            }
+    @Override // lx2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        jp6 jp6Var = this.b;
+        switch (b) {
+            case 0:
+                jp6Var.m((Location) obj);
+                break;
+            default:
+                Integer num = (Integer) obj;
+                jp6Var.getClass();
+                int intValue = num.intValue();
+                boolean z = true;
+                if (intValue == 0) {
+                    Utilities.d.b(new ytc((byte) 25, jp6Var, z));
+                    break;
+                } else if (intValue == 1) {
+                    Utilities.d.b(new dp6(jp6Var, num, (byte) 0));
+                    break;
+                } else if (intValue == 2) {
+                    Utilities.d.b(new ap6(jp6Var, (byte) 3));
+                    break;
+                }
+                break;
         }
     }
 }

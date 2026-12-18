@@ -1,49 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class ja2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ra2 b;
+    public final /* synthetic */ ta2 b;
 
-    public /* synthetic */ ja2(ra2 ra2Var, byte b) {
+    public /* synthetic */ ja2(ta2 ta2Var, byte b) {
         this.a = b;
-        this.b = ra2Var;
+        this.b = ta2Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ra2 ra2Var = this.b;
+        ta2 ta2Var = this.b;
         switch (b) {
             case 0:
-                ra2Var.h.requestFocus();
+                ta2 ta2Var2 = this.b;
+                ta2Var2.W(true, 2147483646, 0, 0L, false);
+                ui7 ui7Var = ta2Var2.o0;
+                if (ui7Var != null) {
+                    ui7Var.f(false);
+                    ta2Var2.o0 = null;
+                    break;
+                }
                 break;
             case 1:
-                ra2Var.h.setFocusableInTouchMode(true);
+                ta2 ta2Var3 = this.b;
+                ta2Var3.W(false, 0, 0, 0L, false);
+                ui7 ui7Var2 = ta2Var3.o0;
+                if (ui7Var2 != null) {
+                    ui7Var2.f(true);
+                    ta2Var3.o0 = null;
+                    break;
+                }
                 break;
             case 2:
-                ra2Var.finishFragment();
+                if (!ztc.h(ta2Var.M).p()) {
+                    new m09(ta2Var.d.n1, ta2Var.getContext(), ta2Var.M, 43, true).show();
+                    break;
+                }
                 break;
             case 3:
-                if (ra2Var.Q && !ra2Var.P) {
-                    ra2Var.P = true;
-                    uv7.e().k(101, 512);
-                    ra2Var.c.setVisibility(0);
-                    ra2Var.c.setLayerType(2, null);
-                    ra2Var.k0(ra2Var.R.e);
-                    ra2Var.R.a(true, true);
+                if (ta2Var.d0 && ta2Var.f0 == null && ta2Var.g0 == 0) {
+                    ta2Var.p0();
                     break;
                 }
                 break;
             case 4:
-                v11.u(ra2Var.getParentActivity(), "https://t.me/stickers");
-                break;
-            case 5:
-                v11.u(ra2Var.getParentActivity(), ki6.M0(2131752375, null));
+                py9 py9Var = ta2Var.O;
+                if (py9Var != null) {
+                    py9Var.setSendEnabled(ta2Var.N.P3());
+                    break;
+                }
                 break;
             default:
-                ra2Var.f0(false);
+                ta2Var.x0();
                 break;
         }
     }

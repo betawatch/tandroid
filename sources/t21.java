@@ -1,51 +1,17 @@
 // default package
 
-import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t21 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e41 b;
-
-    public /* synthetic */ t21(e41 e41Var, byte b) {
-        this.a = b;
-        this.b = e41Var;
+public final class t21 extends v21 {
+    @Override // v21
+    public final int b() {
+        return -47814;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e41 e41Var = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = e41Var.h;
-                i31 i31Var = e41Var.e;
-                a31 a31Var = e41Var.q;
-                if (a31Var != null && !i31Var.top) {
-                    a31Var.b(0.0f);
-                    e41Var.q.c(e41Var);
-                }
-                i31Var.transitionRunningExit = false;
-                i31Var.onExitTransitionEnd();
-                i31Var.onHide();
-                frameLayout.removeView(e41Var.f);
-                frameLayout.removeOnLayoutChangeListener(e41Var.c);
-                i31Var.onDetach();
-                Runnable runnable = e41Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                FrameLayout frameLayout2 = e41Var.h;
-                frameLayout2.removeView(e41Var.f);
-                frameLayout2.removeOnLayoutChangeListener(e41Var.c);
-                break;
-            default:
-                e41Var.b();
-                break;
-        }
+    @Override // v21
+    public final int d() {
+        return R.raw.photo_pen;
     }
 }

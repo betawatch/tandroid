@@ -1,90 +1,63 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.widget.FrameLayout;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class bl8 extends m56 {
-    public boolean T1;
-    public final /* synthetic */ PhotoViewer U1;
+public final class bl8 implements gk9 {
+    public final /* synthetic */ xl8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bl8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, nu6 nu6Var, ri8 ri8Var, cyb cybVar) {
-        super(context, activity, i, bitmap, bitmap2, i2, arrayList, nu6Var, ri8Var, cybVar);
-        this.U1 = photoViewer;
+    public bl8(xl8 xl8Var) {
+        this.a = xl8Var;
     }
 
-    @Override // m56
-    public final FrameLayout getCaptionsBulletinContainer() {
-        return this.U1.f0;
+    @Override // gk9
+    public final boolean A() {
+        return true;
     }
 
-    @Override // m56
-    public final long getCaptionsTrimEnd() {
-        fk8 fk8Var = this.U1.Z7;
-        if (fk8Var == null) {
-            return 0L;
+    @Override // gk9
+    public final boolean E() {
+        return this.a.A0();
+    }
+
+    @Override // gk9
+    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        xl8 xl8Var = this.a;
+        Paint paint = xl8Var.R1;
+        fq fqVar = xl8Var.t1;
+        float f4 = -f2;
+        float f5 = -f3;
+        fqVar.j(f4, f5, xl8Var.getMeasuredWidth() + f4, xl8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) fqVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, (Paint) fqVar.a);
+            canvas.drawRect(rectF, paint);
         }
-        return (long) (fk8Var.getRightProgress() * r3.z0());
     }
 
-    @Override // m56
-    public final long getCaptionsTrimStart() {
-        fk8 fk8Var = this.U1.Z7;
-        if (fk8Var == null) {
-            return 0L;
-        }
-        return (long) (fk8Var.getLeftProgress() * r3.z0());
+    @Override // gk9
+    public final void O() {
+        ((bub) this.a.u1).b(false);
     }
 
-    @Override // m56
-    public final File getCaptionsVideoFile() {
-        int i;
-        PhotoViewer photoViewer = this.U1;
-        if (!photoViewer.s1 || photoViewer.d5 == null || (i = photoViewer.d2) == 1 || i == 11) {
-            return null;
-        }
-        return new File(photoViewer.d5);
+    @Override // gk9
+    public final boolean S() {
+        return false;
     }
 
-    @Override // m56
-    public final long getCaptionsVideoPosition() {
-        xpc xpcVar = this.U1.G2;
-        if (xpcVar != null) {
-            return xpcVar.S();
-        }
-        return 0L;
-    }
-
-    @Override // m56
-    public final int getPKeyboardHeight() {
-        g46 g46Var = this.U1.L1;
-        if (g46Var != null) {
-            return g46Var.l;
-        }
-        return 0;
-    }
-
-    @Override // m56
-    public final void k0(boolean z) {
-        PhotoViewer photoViewer = this.U1;
-        if (photoViewer.G2 != null) {
-            photoViewer.H2 = false;
-            photoViewer.m();
-            if (z) {
-                photoViewer.G2.f0();
-            } else {
-                if (photoViewer.T0()) {
-                    return;
-                }
-                photoViewer.G2.g0();
-            }
+    @Override // gk9
+    public final void z(View view, vk9 vk9Var, boolean z, boolean z2) {
+        xl8 xl8Var = this.a;
+        if (z) {
+            ek.X(xl8Var.g2, xl8Var.f1, 1, new ay1(this, z, vk9Var, view));
+        } else {
+            xl8Var.X(new ho7(this, view, vk9Var, z, z2));
         }
     }
 }

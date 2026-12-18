@@ -1,30 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uj8 implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zj8 b;
-    public final /* synthetic */ boolean c;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
 
-    public /* synthetic */ uj8(zj8 zj8Var, boolean z, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uj8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ RTCStatsCollectorCallback c;
+
+    public /* synthetic */ uj8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
         this.a = b;
-        this.b = zj8Var;
-        this.c = z;
+        this.b = peerConnection;
+        this.c = rTCStatsCollectorCallback;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
         byte b = this.a;
-        boolean z = this.c;
-        zj8 zj8Var = this.b;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                m41.F(zj8Var.b.f0, z).j();
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
                 break;
             default:
-                m41.F(zj8Var.b.f0, z).j();
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
                 break;
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        this.b.lambda$getStats$33(this.c);
     }
 }

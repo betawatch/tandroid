@@ -1,150 +1,92 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.SparseArray;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qe7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
-    public final /* synthetic */ int c;
+public class qe7 {
+    public final Context a;
+    public final de7 b;
+    public final boolean c;
+    public final int d;
+    public View e;
+    public boolean g;
+    public we7 h;
+    public ne7 i;
+    public oe7 j;
+    public int f = 8388611;
+    public final oe7 k = new oe7(this);
 
-    public /* synthetic */ qe7(oj7 oj7Var, int i, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.c = i;
+    public qe7(Context context, de7 de7Var, View view, boolean z, int i, int i2) {
+        this.a = context;
+        this.b = de7Var;
+        this.e = view;
+        this.c = z;
+        this.d = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0082  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0094  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        boolean z;
-        long j;
-        boolean z2;
-        long j2;
-        long j3;
-        int i2 = 0;
-        boolean z3 = true;
-        switch (this.a) {
-            case 0:
-                this.b.getConnectionsManager().cancelRequestsForGuid(this.c);
-                break;
-            case 1:
-                oj7 oj7Var = this.b;
-                int i3 = this.c;
-                if ((oj7Var.Q1 == null && oj7Var.R1 == null && !oj7Var.O1) || ((i = oj7Var.P1) != 0 && i3 < i)) {
-                    wo6 wo6Var = null;
-                    Utilities.d.b(new vd7(oj7Var, wo6Var, wo6Var, (byte) 2));
-                    break;
-                }
-                break;
-            case 2:
-                oj7 oj7Var2 = this.b;
-                int i4 = this.c;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                wo6 wo6Var2 = oj7Var2.D0;
-                int m = wo6Var2.m();
-                int i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                int i6 = 0;
-                while (i6 < m) {
-                    SparseArray sparseArray = (SparseArray) wo6Var2.n(i6);
-                    if (sparseArray == null) {
-                        z = z3;
-                        j = elapsedRealtime;
-                    } else {
-                        int size = sparseArray.size();
-                        int i7 = i2;
-                        while (true) {
-                            int i8 = 1000;
-                            if (i7 < size) {
-                                db7 db7Var = (db7) sparseArray.valueAt(i7);
-                                TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) db7Var.k.media).poll;
-                                int i9 = poll.close_date;
-                                boolean z4 = (i9 == 0 || poll.closed) ? false : z3;
-                                if (z4) {
-                                    if (i9 <= i4) {
-                                        z2 = z3;
-                                        j2 = elapsedRealtime;
-                                        boolean z5 = z2;
-                                        if (Math.abs(j2 - db7Var.w0) < i8) {
-                                            db7Var.w0 = j2;
-                                            TLRPC.TL_messages_getPollResults tL_messages_getPollResults = new TLRPC.TL_messages_getPollResults();
-                                            tL_messages_getPollResults.peer = oj7Var2.j1(db7.B0(db7Var.k));
-                                            tL_messages_getPollResults.msg_id = db7Var.f1();
-                                            TLRPC.Message message = db7Var.k;
-                                            if (message != null && db7Var.D == 17) {
-                                                TLRPC.MessageMedia o1 = db7.o1(message);
-                                                if (o1 instanceof TLRPC.TL_messageMediaPoll) {
-                                                    j3 = ((TLRPC.TL_messageMediaPoll) o1).poll.hash;
-                                                    tL_messages_getPollResults.poll_hash = j3;
-                                                    oj7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new fa1((byte) 6, oj7Var2, z4));
-                                                }
-                                            }
-                                            j3 = 0;
-                                            tL_messages_getPollResults.poll_hash = j3;
-                                            oj7Var2.getConnectionsManager().sendRequest(tL_messages_getPollResults, new fa1((byte) 6, oj7Var2, z4));
-                                        } else if (!db7Var.v0 && !z4) {
-                                            sparseArray.remove(db7Var.f1());
-                                            size--;
-                                            i7--;
-                                        }
-                                        i7++;
-                                        z3 = z5;
-                                        elapsedRealtime = j2;
-                                    } else {
-                                        i5 = Math.min(i5, i9 - i4);
-                                    }
-                                }
-                                z2 = z3;
-                                i8 = 30000;
-                                j2 = elapsedRealtime;
-                                boolean z52 = z2;
-                                if (Math.abs(j2 - db7Var.w0) < i8) {
-                                }
-                                i7++;
-                                z3 = z52;
-                                elapsedRealtime = j2;
-                            } else {
-                                z = z3;
-                                j = elapsedRealtime;
-                                if (i5 < 5) {
-                                    oj7Var2.F0 = Math.min(oj7Var2.F0, System.currentTimeMillis() - ((5 - i5) * 1000));
-                                }
-                                if (sparseArray.size() == 0) {
-                                    wo6Var2.l(wo6Var2.j(i6));
-                                    m--;
-                                    i6--;
-                                }
-                            }
-                        }
-                    }
-                    i6++;
-                    i2 = 0;
-                    z3 = z;
-                    elapsedRealtime = j;
-                }
-                oj7Var2.E0 = wo6Var2.m();
-                break;
-            default:
-                oj7 oj7Var3 = this.b;
-                int i10 = this.c;
-                if (i10 != 1) {
-                    oj7Var3.u4(i10);
-                    break;
-                } else {
-                    oj7Var3.j0 = false;
-                    oj7Var3.B();
-                    break;
-                }
+    public final ne7 a() {
+        ne7 ne7Var = this.i;
+        if (ne7Var == null) {
+            Context context = this.a;
+            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
+            Point point = new Point();
+            pe7.a(defaultDisplay, point);
+            int min = Math.min(point.x, point.y);
+            int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.abc_cascading_menus_min_smallest_width);
+            Context context2 = this.a;
+            if (min >= dimensionPixelSize) {
+                ne7Var = new kf1(context2, this.e, this.d, this.c);
+            } else {
+                ne7Var = new i8b(context2, this.b, this.e, this.d, this.c);
+            }
+            ne7Var.l(this.b);
+            ne7Var.r(this.k);
+            ne7Var.n(this.e);
+            ne7Var.h(this.h);
+            ne7Var.o(this.g);
+            ne7Var.p(this.f);
+            this.i = ne7Var;
         }
+        return ne7Var;
+    }
+
+    public final boolean b() {
+        ne7 ne7Var = this.i;
+        return ne7Var != null && ne7Var.a();
+    }
+
+    public void c() {
+        this.i = null;
+        oe7 oe7Var = this.j;
+        if (oe7Var != null) {
+            oe7Var.onDismiss();
+        }
+    }
+
+    public final void d(int i, int i2, boolean z, boolean z2) {
+        ne7 a = a();
+        a.s(z2);
+        if (z) {
+            int i3 = this.f;
+            View view = this.e;
+            WeakHashMap weakHashMap = c2d.a;
+            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
+                i -= this.e.getWidth();
+            }
+            a.q(i);
+            a.t(i2);
+            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
+            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
+        }
+        a.g();
     }
 }

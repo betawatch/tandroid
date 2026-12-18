@@ -1,32 +1,128 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ijc implements b03, c03 {
-    public static final ijc a = new ijc();
+public final class ijc {
+    public final Context a;
+    public final ds7 b;
+    public final e29 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final gjc g;
+    public final rt d = new rt(0);
+    public boolean f = false;
 
-    @Override // d03
-    public final Object fold(Object obj, jw4 jw4Var) {
-        return jw4Var.invoke(obj, this);
+    public ijc(ds7 ds7Var, gjc gjcVar, e29 e29Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = ds7Var;
+        this.g = gjcVar;
+        this.c = e29Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    @Override // d03
-    public final b03 get(c03 c03Var) {
-        return bpe.a(this, c03Var);
+    public static boolean a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            return true;
+        }
+        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
     }
 
-    @Override // d03
-    public final d03 minusKey(c03 c03Var) {
-        return bpe.b(this, c03Var);
+    public final void b(sgc sgcVar) {
+        synchronized (this.d) {
+            String str = sgcVar.c;
+            if (this.d.containsKey(str)) {
+                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+                if (taskCompletionSource != null) {
+                    taskCompletionSource.setResult(null);
+                }
+                if (arrayDeque.isEmpty()) {
+                    this.d.remove(str);
+                }
+            }
+        }
     }
 
-    @Override // d03
-    public final d03 plus(d03 d03Var) {
-        return bpe.c(this, d03Var);
+    public final synchronized void c(boolean z) {
+        this.f = z;
     }
 
-    @Override // b03
-    public final c03 getKey() {
-        return this;
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d() {
+        sgc a;
+        while (true) {
+            synchronized (this) {
+                a = this.g.a();
+                if (a == null) {
+                    break;
+                }
+            }
+            e29 e29Var = this.c;
+            try {
+                String str = a.b;
+                String str2 = a.a;
+                int hashCode = str.hashCode();
+                if (hashCode != 83) {
+                    if (hashCode == 85 && str.equals("U")) {
+                        iq4 iq4Var = (iq4) ((jq4) e29Var.b);
+                        String str3 = ((tb0) e29.z(iq4Var.f())).a;
+                        ((FirebaseMessaging) e29Var.d).a();
+                        e29Var.V(str2, str3, (String) e29.z(iq4Var.e()), "unsubscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
+                    }
+                } else {
+                    if (str.equals("S")) {
+                        iq4 iq4Var2 = (iq4) ((jq4) e29Var.b);
+                        String str4 = ((tb0) e29.z(iq4Var2.f())).a;
+                        ((FirebaseMessaging) e29Var.d).a();
+                        e29Var.V(str2, str4, (String) e29.z(iq4Var2.e()), "subscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                    }
+                }
+                this.g.c(a);
+                b(a);
+            } catch (IOException e) {
+                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
+                    if (e.getMessage() != null) {
+                        throw e;
+                    }
+                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
+                    return false;
+                }
+                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
+                return false;
+            }
+        }
+        if (a()) {
+            Log.d("FirebaseMessaging", "topic sync succeeded");
+        }
+        return true;
+    }
+
+    public final void e(long j) {
+        this.e.schedule(new kjc(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

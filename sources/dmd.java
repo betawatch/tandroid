@@ -1,139 +1,112 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
 import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
 
-/* loaded from: classes.dex */
-public abstract class dmd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final en9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile mld e = null;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class dmd implements ServiceConnection, IBinder.DeathRecipient {
+    public final /* synthetic */ x H;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile ow5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final m6d y = new m6d(this, (byte) 27);
 
-    public dmd(en9 en9Var, String str, Object obj) {
-        if (((Uri) en9Var.c) == null) {
-            ji6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
-            throw null;
-        }
-        this.a = en9Var;
-        String valueOf = String.valueOf((String) en9Var.b);
-        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) en9Var.d);
-        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
-        this.d = obj;
+    public dmd(x xVar, int i, boolean z, boolean z2) {
+        this.H = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        this.H.r(this, "died");
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        this.H.r(this, "died");
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onNullBinding(ComponentName componentName) {
+        this.H.r(this, "no binding");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v8, types: [ow5] */
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        nw5 nw5Var;
+        synchronized (this.H.a) {
+            if (this.n) {
+                return;
             }
-        }
-    }
-
-    public static Object c(dod dodVar) {
-        try {
-            return dodVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
             try {
-                return dodVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
-    }
-
-    public static boolean e() {
-        if (h == null) {
-            Context context = g;
-            if (context == null) {
-                return false;
-            }
-            h = Boolean.valueOf(a7f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
-        }
-        return h.booleanValue();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0092 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0093  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a() {
-        Object obj;
-        String b;
-        Object obj2 = null;
-        if (g == null) {
-            vrb.b("Must call PhenotypeFlag.init() first");
-            return null;
-        }
-        if (e() ? ((Boolean) c(new bl9("gms:phenotype:phenotype_flag:debug_bypass_phenotype", (byte) 2))).booleanValue() : false) {
-            String str = this.b;
-            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
-        } else if (((Uri) this.a.c) != null) {
-            if (this.e == null) {
-                ContentResolver contentResolver = g.getContentResolver();
-                Uri uri = (Uri) this.a.c;
-                ConcurrentHashMap concurrentHashMap = mld.h;
-                mld mldVar = (mld) concurrentHashMap.get(uri);
-                if (mldVar == null) {
-                    mldVar = new mld(contentResolver, uri);
-                    mld mldVar2 = (mld) concurrentHashMap.putIfAbsent(uri, mldVar);
-                    if (mldVar2 == null) {
-                        mldVar.a.registerContentObserver(mldVar.b, false, mldVar.c);
-                    } else {
-                        mldVar = mldVar2;
-                    }
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface == null || !(queryLocalInterface instanceof ow5)) {
+                    nw5 nw5Var2 = new nw5();
+                    nw5Var2.a = iBinder;
+                    nw5Var = nw5Var2;
+                } else {
+                    nw5Var = (ow5) queryLocalInterface;
                 }
-                this.e = mldVar;
-            }
-            String str2 = (String) c(new hza(this, this.e, (byte) 13));
-            if (str2 != null) {
-                obj = d(str2);
-                if (obj == null) {
-                    return obj;
-                }
-                String str3 = this.c;
-                if (e()) {
+                try {
                     try {
-                        b = kxf.b(g.getContentResolver(), str3);
-                    } catch (SecurityException unused) {
-                        long clearCallingIdentity = Binder.clearCallingIdentity();
-                        try {
-                            b = kxf.b(g.getContentResolver(), str3);
-                        } finally {
-                            Binder.restoreCallingIdentity(clearCallingIdentity);
+                        nw5Var.v(o.b());
+                        this.d = nw5Var;
+                        if (g31.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            sb.append(this.b ? " (app zygote)" : "");
+                            Log.d("WidgetEngine", sb.toString());
                         }
+                        if (this.r) {
+                            try {
+                                nw5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.H.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.H.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.H.p(this);
                     }
-                    if (b != null) {
-                        obj2 = d(b);
-                    }
+                } catch (RemoteException unused2) {
                 }
-                return obj2 != null ? obj2 : this.d;
+            } catch (RemoteException unused3) {
             }
-        }
-        obj = null;
-        if (obj == null) {
         }
     }
 
-    public abstract Object d(String str);
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.H.r(this, "died");
+    }
 }

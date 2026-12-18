@@ -1,190 +1,407 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import android.util.LongSparseArray;
+import android.view.KeyEvent;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.webkit.WebView;
+import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.json.JSONObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class keb extends FrameLayout {
-    public int a;
-    public final RectF b;
-    public boolean c;
-    public Boolean d;
-    public final /* synthetic */ seb e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class keb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public keb(seb sebVar, Context context) {
-        super(context);
-        this.e = sebVar;
-        this.b = new RectF();
+    public /* synthetic */ keb(TLObject tLObject, yuc yucVar, TLRPC.TL_error tL_error, String str, TLObject tLObject2) {
+        this.a = (byte) 10;
+        this.e = tLObject;
+        this.c = yucVar;
+        this.d = tL_error;
+        this.b = str;
+        this.f = tLObject2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        seb sebVar = this.e;
-        int M = bm.M(6.0f) + (sebVar.U1 - sebVar.r0);
-        int M2 = (sebVar.U1 - sebVar.r0) - bm.M(13.0f);
-        int i2 = bm.m;
-        int i3 = M2 + i2;
-        int i4 = M + i2;
-        if (this.c) {
-            int i5 = sebVar.r0;
-            int i6 = i2 << 1;
-            if (i3 + i5 < i6) {
-                i3 -= Math.min(i2, (i6 - i3) - i5);
-                f = 1.0f - Math.min(1.0f, (r3 << 1) / bm.m);
-            } else {
-                f = 1.0f;
-            }
-            int i7 = sebVar.r0;
-            int i8 = i3 + i7;
-            int i9 = bm.m;
-            i = i8 < i9 ? Math.min(i9, (i9 - i3) - i7) : 0;
-        } else {
-            i = 0;
-            f = 1.0f;
-        }
-        sebVar.q0.setBounds(0, i3, getMeasuredWidth(), getMeasuredHeight());
-        sebVar.q0.draw(canvas);
-        RectF rectF = this.b;
-        if (f != 1.0f) {
-            gyb.q0.setColor(gyb.u0(gyb.b5, sebVar.H0));
-            rectF.set(sebVar.s0, sebVar.r0 + i3, getMeasuredWidth() - sebVar.s0, bm.M(24.0f) + sebVar.r0 + i3);
-            canvas.drawRoundRect(rectF, bm.M(12.0f) * f, bm.M(12.0f) * f, gyb.q0);
-        }
-        int M3 = bm.M(36.0f);
-        rectF.set((getMeasuredWidth() - M3) / 2, i4, (getMeasuredWidth() + M3) / 2, bm.M(4.0f) + i4);
-        gyb.q0.setColor(gyb.u0(gyb.rj, sebVar.H0));
-        gyb.q0.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, (i4 - bm.m) / bm.M(16.0f))) * r1.getAlpha()));
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), gyb.q0);
-        boolean z = i > bm.m / 2;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = bm.B(gyb.u0(gyb.b5, sebVar.H0)) > 0.721f;
-            boolean z3 = bm.B(gyb.s(gyb.u0(gyb.m8, sebVar.H0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            bm.q3(sebVar.getWindow(), z2);
-        }
-        if (i > 0) {
-            gyb.q0.setColor(gyb.u0(gyb.b5, sebVar.H0));
-            canvas.drawRect(sebVar.s0, bm.m - i, getMeasuredWidth() - sebVar.s0, bm.m, gyb.q0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        byte b = this.a;
+        byte b2 = 4;
+        p pVar = null;
+        JSONObject jSONObject = null;
+        r3 = null;
+        TL_stars.SavedStarGift savedStarGift = null;
+        int i = 0;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.b;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
+            case 0:
+                afb afbVar = (afb) obj5;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
+                rvc rvcVar = (rvc) obj3;
+                TLObject tLObject = (TLObject) obj2;
+                TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = (TLRPC.TL_inputInvoiceStars) obj;
+                if (tL_error == null) {
+                    if (tLObject instanceof TLRPC.PaymentForm) {
+                        TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+                        paymentForm.invoice.recurring = true;
+                        ep7.s1(afbVar.a).k4(paymentForm.users, false);
+                        pVar = new p(paymentForm, tL_inputInvoiceStars, null);
+                    } else if (tLObject instanceof TLRPC.PaymentReceipt) {
+                        pVar = new p((TLRPC.PaymentReceipt) tLObject);
+                    }
+                    if (pVar == null) {
+                        rvcVar.a(Boolean.FALSE, "UNKNOWN_RESPONSE");
+                        break;
+                    } else {
+                        pVar.d1 = new uva(rvcVar, (byte) 10);
+                        e Q = LaunchActivity.Q();
+                        if (Q != null) {
+                            if (!cm.v1(Q)) {
+                                Q.presentFragment(pVar);
+                                break;
+                            } else {
+                                vh0 vh0Var = new vh0();
+                                vh0Var.a = true;
+                                Q.showAsSheet(pVar, vh0Var);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    rvcVar.a(Boolean.FALSE, tL_error.text);
+                    break;
+                }
+                break;
+            case 1:
+                List list = (List) obj5;
+                rvc rvcVar2 = (rvc) obj3;
+                TLRPC.TL_inputStorePaymentStarsTopup tL_inputStorePaymentStarsTopup = (TLRPC.TL_inputStorePaymentStarsTopup) obj4;
+                TL_stars.TL_starsTopupOption tL_starsTopupOption = (TL_stars.TL_starsTopupOption) obj2;
+                Activity activity = (Activity) obj;
+                if (!list.isEmpty()) {
+                    n49 n49Var = (n49) list.get(0);
+                    j49 a = n49Var.a();
+                    if (a != null) {
+                        tL_inputStorePaymentStarsTopup.currency = a.c;
+                        tL_inputStorePaymentStarsTopup.amount = (long) (Math.pow(10.0d, yj0.h().g(tL_starsTopupOption.currency)) * (a.b / 1000000.0d));
+                        yj0.h().c(n49Var.c, new fx(rvcVar2, (byte) 17));
+                        yj0.h().h = new sc5(rvcVar2, (byte) 6);
+                        pj4.b("StarsController.buy launchBillingFlow");
+                        yj0 h = yj0.h();
+                        k5 a2 = k5.a(ztc.w0);
+                        o97 o97Var = new o97();
+                        o97Var.W((n49) list.get(0));
+                        h.k(activity, a2, tL_inputStorePaymentStarsTopup, Collections.singletonList(o97Var.o()));
+                        break;
+                    } else {
+                        pj4.b("StarsController.buy queryProductDetails done: no details");
+                        cm.f3(new sc5(rvcVar2, (byte) 5));
+                        break;
+                    }
+                } else {
+                    pj4.b("StarsController.buy queryProductDetails done: no products");
+                    cm.f3(new sc5(rvcVar2, b2));
+                    break;
+                }
+            case 2:
+                TLObject tLObject2 = (TLObject) obj2;
+                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) obj3;
+                yvc yvcVar = (yvc) obj;
+                int i2 = ((afb) obj5).a;
+                ((ee) obj4).dismiss();
+                if (tLObject2 instanceof TL_stars.TL_payments_savedStarGifts) {
+                    TL_stars.TL_payments_savedStarGifts tL_payments_savedStarGifts = (TL_stars.TL_payments_savedStarGifts) tLObject2;
+                    ep7.s1(i2).k4(tL_payments_savedStarGifts.users, false);
+                    ep7.s1(i2).d4(tL_payments_savedStarGifts.chats, false);
+                    while (i < tL_payments_savedStarGifts.gifts.size()) {
+                        TL_stars.SavedStarGift savedStarGift2 = tL_payments_savedStarGifts.gifts.get(i);
+                        if (((inputSavedStarGift instanceof TL_stars.TL_inputSavedStarGiftUser) && ((TL_stars.TL_inputSavedStarGiftUser) inputSavedStarGift).msg_id == savedStarGift2.msg_id) || ((inputSavedStarGift instanceof TL_stars.TL_inputSavedStarGiftChat) && ((TL_stars.TL_inputSavedStarGiftChat) inputSavedStarGift).saved_id == savedStarGift2.saved_id)) {
+                            savedStarGift = savedStarGift2;
+                        } else {
+                            i++;
+                        }
+                    }
+                }
+                yvcVar.a(savedStarGift);
+                break;
+            case 3:
+                lmb lmbVar = (lmb) obj5;
+                String str2 = (String) obj3;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj4;
+                TLObject tLObject3 = (TLObject) obj2;
+                TextView textView = (TextView) obj;
+                lmbVar.i2 = 0;
+                String str3 = lmbVar.h2;
+                if (str3 != null && str3.equals(str2)) {
+                    if (tL_error2 != null || !(tLObject3 instanceof TLRPC.TL_boolTrue)) {
+                        textView.setText(on6.M0(2131748915, null));
+                        m7c.X(textView, j6c.j7, lmbVar.K0);
+                        lmbVar.j2 = false;
+                        break;
+                    } else {
+                        textView.setText(on6.M0(2131748920, null));
+                        m7c.X(textView, j6c.q6, lmbVar.K0);
+                        lmbVar.j2 = true;
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                TLObject tLObject4 = (TLObject) obj2;
+                ArrayList arrayList = (ArrayList) obj3;
+                LongSparseArray longSparseArray = (LongSparseArray) obj;
+                String str4 = ((TLRPC.TL_messages_getStickers) obj4).emoticon;
+                smb smbVar = ((rmb) obj5).a;
+                if (str4.equals(smbVar.V)) {
+                    smbVar.S = 0;
+                    if (tLObject4 instanceof TLRPC.TL_messages_stickers) {
+                        TLRPC.TL_messages_stickers tL_messages_stickers = (TLRPC.TL_messages_stickers) tLObject4;
+                        int size = arrayList.size();
+                        int size2 = tL_messages_stickers.stickers.size();
+                        while (i < size2) {
+                            TLRPC.Document document = tL_messages_stickers.stickers.get(i);
+                            if (longSparseArray.indexOfKey(document.id) < 0) {
+                                arrayList.add(document);
+                            }
+                            i++;
+                        }
+                        if (size != arrayList.size()) {
+                            smbVar.M.put(arrayList, smbVar.V);
+                            if (size == 0) {
+                                smbVar.N.add(arrayList);
+                            }
+                            smbVar.f();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                prb prbVar = (prb) obj5;
+                TLObject tLObject5 = (TLObject) obj2;
+                TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = (TL_phone.getGroupCallStreamRtmpUrl) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj4;
+                urb urbVar = prbVar.d0;
+                ((ee) obj3).dismiss();
+                if (!(tLObject5 instanceof TL_phone.groupCallStreamRtmpUrl)) {
+                    if (tL_error3 != null) {
+                        az0 az0Var = urbVar.c;
+                        int i3 = urb.W1;
+                        new d51(az0Var, urbVar.K0).g0(tL_error3, true);
+                        break;
+                    }
+                } else {
+                    v53[] v53VarArr = new v53[1];
+                    Context context = prbVar.getContext();
+                    int i4 = urb.W1;
+                    v53 v53Var = new v53(context, urbVar.a, getgroupcallstreamrtmpurl, (TL_phone.groupCallStreamRtmpUrl) tLObject5, urbVar.E1 ? null : new tv9(prbVar, v53VarArr, (byte) 18), new y93());
+                    v53VarArr[0] = v53Var;
+                    v53Var.show();
+                    break;
+                }
+                break;
+            case 6:
+                bxb bxbVar = (bxb) obj5;
+                TLObject tLObject6 = (TLObject) obj2;
+                TLRPC.UserFull userFull = (TLRPC.UserFull) obj3;
+                TL_account.TL_birthday tL_birthday = (TL_account.TL_birthday) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj4;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!(tLObject6 instanceof TLRPC.TL_boolTrue)) {
+                        if (userFull != null) {
+                            int i5 = userFull.flags2;
+                            if (tL_birthday == null) {
+                                userFull.flags2 = i5 & (-33);
+                            } else {
+                                userFull.flags2 = i5 | 32;
+                            }
+                            userFull.birthday = tL_birthday;
+                            sr7.a0(bxbVar.a).p2(userFull, false);
+                        }
+                        if (tL_error4 != null && (str = tL_error4.text) != null && str.startsWith("FLOOD_WAIT_")) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bxbVar.b.getContext());
+                            String M0 = on6.M0(2131746460, null);
+                            ee eeVar = alertDialog$Builder.a;
+                            eeVar.V = M0;
+                            eeVar.X = on6.M0(2131746461, null);
+                            y40.v(null, 2131747437, alertDialog$Builder, null);
+                            break;
+                        } else {
+                            xv2.v(null, 2131743401, d51.b0(S), R.raw.error, 36);
+                            break;
+                        }
+                    } else {
+                        w41 I = d51.b0(S).I(R.raw.gift, on6.M0(2131746464, null), on6.M0(2131746463, null));
+                        I.j = 5000;
+                        I.j();
+                        break;
+                    }
+                }
+                break;
+            case 7:
+                ((fbc) obj5).e((ViewGroup) obj4, (f6c) obj3, (tn0) obj2, (etb) obj);
+                break;
+            case 8:
+                ekc ekcVar = (ekc) obj5;
+                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj3;
+                y56 y56Var = (y56) obj2;
+                y56 y56Var2 = (y56) obj;
+                zw1 zw1Var = ekcVar.s;
+                if (!((ep7) obj4).p2(ekcVar.f, tL_forumTopic.id, null)) {
+                    y56Var.N(y56Var2);
+                    break;
+                } else {
+                    y56Var.v();
+                    t38.n(ekcVar.e).G(ekcVar.f, tL_forumTopic.id, false);
+                    if (d51.a(zw1Var)) {
+                        d51.z(zw1Var, 4, 0, ekcVar.h).j();
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                boc bocVar = (boc) obj5;
+                ug7 ug7Var = (ug7) obj4;
+                String str5 = (String) obj3;
+                w31 w31Var = (w31) obj2;
+                ug7Var.k.originalLanguage = str5;
+                bocVar.getMessagesStorage().c2(w31Var.a, ug7Var.k);
+                bocVar.P.remove(w31Var);
+                ((ps2) obj).a(str5);
+                break;
+            case 10:
+                yuc yucVar = (yuc) obj5;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj4;
+                String str6 = (String) obj3;
+                TLObject tLObject7 = (TLObject) obj;
+                if (!(((TLObject) obj2) instanceof TL_fragment.TL_assignUsernameResultAssigned)) {
+                    bvc.h(yucVar.m, tL_error5 != null ? tL_error5.text : null);
+                    break;
+                } else {
+                    Runnable runnable = yucVar.l;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    int i6 = yucVar.b;
+                    jz0 jz0Var = yucVar.c;
+                    String str7 = yucVar.d;
+                    String a0 = on6.a0(null, null, 2131750465, str6, tLObject7 instanceof TLRPC.User ? muc.r((TLRPC.User) tLObject7) : tLObject7 instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject7).title : on6.M0(2131750443, null));
+                    f6c f6cVar = yucVar.f;
+                    if (!jz0Var.L) {
+                        jz0Var.dismiss();
+                    }
+                    Context context2 = jz0Var.getContext();
+                    SpannableStringBuilder V2 = cm.V2(a0);
+                    TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
+                    TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
+                    tL_inputCollectibleUsername.username = str7;
+                    tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
+                    ConnectionsManager.getInstance(i6).sendRequest(tL_getCollectibleInfo, new xv0((Object) context2, str7, (Object) f6cVar, (Object) V2, (byte) 29));
+                    break;
+                }
+            case 11:
+                ((WalletEngine2) obj5).lambda$emulateSendNFT$22((AtomicBoolean) obj4, (rvc) obj3, (TL_wallet.walletTransaction) obj2, (String) obj);
+                break;
+            case 12:
+                ((WalletEngine2) obj5).lambda$prepareSend$52((tvc) obj4, (TL_wallet.sendTransfer) obj3, (String) obj2, (String) obj);
+                break;
+            default:
+                boolean[] zArr = (boolean[]) obj5;
+                WebView webView = (WebView) obj4;
+                d79 d79Var = (d79) obj3;
+                String str8 = (String) obj2;
+                ew0 ew0Var = (ew0) obj;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    boolean z = g31.a;
+                    webView.onPause();
+                    webView.destroy();
+                    cm.E2(webView);
+                    cm.E2(d79Var);
+                    try {
+                        jSONObject = new JSONObject(str8);
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                    }
+                    ew0Var.a(jSONObject);
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            seb sebVar = this.e;
-            if (sebVar.U1 != 0 && motionEvent.getY() < sebVar.U1) {
-                sebVar.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public /* synthetic */ keb(bxb bxbVar, TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+        this.a = (byte) 6;
+        this.c = bxbVar;
+        this.e = tLObject;
+        this.b = userFull;
+        this.f = tL_birthday;
+        this.d = tL_error;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.a;
-        int i6 = i3 - i;
-        seb sebVar = this.e;
-        if (i5 != i6) {
-            this.a = i6;
-            oeb oebVar = sebVar.j1;
-            if (oebVar != null && sebVar.M1 != null) {
-                oebVar.f();
-            }
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        sebVar.P0();
+    public /* synthetic */ keb(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int max;
-        int i3;
-        int i4;
-        int size = View.MeasureSpec.getSize(i2);
-        seb sebVar = this.e;
-        ArrayList arrayList = sebVar.N1;
-        sebVar.W1 = true;
-        int i5 = sebVar.s0;
-        setPadding(i5, bm.m, i5, 0);
-        sebVar.W1 = false;
-        if (sebVar.F0()) {
-            int measuredWidth = sebVar.i1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = bm.q.x;
-            }
-            sebVar.j1.d = Math.max(1, measuredWidth / bm.M(bm.R1() ? 60.0f : 45.0f));
-            int size2 = (View.MeasureSpec.getSize(i) - bm.M(36.0f)) / sebVar.j1.d;
-            sebVar.E1 = size2;
-            sebVar.F1 = size2;
-        } else {
-            sebVar.j1.d = 5;
-            sebVar.E1 = (View.MeasureSpec.getSize(i) - bm.M(36.0f)) / sebVar.j1.d;
-            sebVar.F1 = bm.M(82.0f);
-        }
-        float f = sebVar.j1.d;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) sebVar.i1.getLayoutParams();
-        if (arrayList != null) {
-            i4 = (Math.max(3, (int) Math.ceil(arrayList.size() / f)) * sebVar.F1) + bm.M(48.0f) + marginLayoutParams.bottomMargin + sebVar.r0 + bm.m;
-        } else {
-            if (sebVar.M1 != null) {
-                i3 = (sebVar.j1.n * sebVar.F1) + (sebVar.M1.size() * bm.M(60.0f)) + bm.M(8.0f) + marginLayoutParams.bottomMargin + sebVar.r0;
-                max = bm.M(24.0f);
-            } else {
-                max = (Math.max(sebVar.F0() ? 2 : 3, sebVar.I1 != null ? (int) Math.ceil(r4.documents.size() / f) : 0) * sebVar.F1) + bm.M(48.0f) + marginLayoutParams.bottomMargin + sebVar.r0;
-                i3 = bm.m;
-            }
-            i4 = i3 + max;
-        }
-        if (sebVar.F0()) {
-            i4 = (int) ((sebVar.F1 * 0.15f) + i4);
-        }
-        float f2 = size / 5.0f;
-        int i6 = ((double) i4) < ((double) f2) * 3.2d ? 0 : (int) (f2 * 2.0f);
-        if (i6 != 0 && i4 < size) {
-            i6 -= size - i4;
-        }
-        if (i6 == 0) {
-            i6 = sebVar.r0;
-        }
-        if (sebVar.M1 != null) {
-            i6 += bm.M(8.0f);
-        }
-        if (sebVar.i1.getPaddingTop() != i6) {
-            sebVar.W1 = true;
-            sebVar.i1.setPadding(bm.M(10.0f), i6, bm.M(10.0f), bm.M(8.0f));
-            sebVar.A1.setPadding(0, i6, 0, 0);
-            sebVar.W1 = false;
-        }
-        this.c = i4 >= size;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(i4, size), TLObject.FLAG_30));
+    public /* synthetic */ keb(Object obj, Object obj2, TLObject tLObject, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = tLObject;
+        this.b = obj3;
+        this.f = obj4;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.e.I && super.onTouchEvent(motionEvent);
+    public /* synthetic */ keb(Object obj, Object obj2, TLObject tLObject, TLObject tLObject2, KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = tLObject;
+        this.e = tLObject2;
+        this.f = callback;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.e.W1) {
-            return;
-        }
-        super.requestLayout();
+    public /* synthetic */ keb(prb prbVar, ee eeVar, TLObject tLObject, TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl, TLRPC.TL_error tL_error) {
+        this.a = (byte) 5;
+        this.c = prbVar;
+        this.b = eeVar;
+        this.e = tLObject;
+        this.f = getgroupcallstreamrtmpurl;
+        this.d = tL_error;
     }
 }

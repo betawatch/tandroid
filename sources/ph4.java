@@ -1,27 +1,117 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ph4 extends rz2 {
-    public FileOutputStream a;
-    public FileOutputStream b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ qh4 d;
-    public int e;
+public final class ph4 {
+    public final xh4 a;
+    public final int b;
+    public final String c;
+    public final ArrayList d = new ArrayList();
+    public final b24 e = new b24((Object) this, (byte) 17);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ph4(qh4 qh4Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.d = qh4Var;
+    public ph4(int i, String str) {
+        this.b = i;
+        this.c = qh4.i(i);
+        this.a = new xh4(new au3((byte) 27), str, this);
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.b(null, this);
+    public final void a() {
+        LinkedHashMap linkedHashMap;
+        HashMap hashMap;
+        cm.r(this.e);
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        int i = 0;
+        qh4.a(qh4.j.c(0, 0, elapsedRealtime, true));
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
+        HashMap hashMap2 = new HashMap();
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            uh4 uh4Var = (uh4) obj;
+            TLRPC.InputPeer j = qh4.j(this.b, uh4Var.c, 0L, uh4Var.a, uh4Var.b);
+            if (j != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(uh4Var.c);
+                sb.append(j instanceof TLRPC.TL_inputPeerChannelFromMessage ? "/" + uh4Var.a + ":" + uh4Var.b : "");
+                String sb2 = sb.toString();
+                if (!linkedHashMap2.containsKey(sb2)) {
+                    linkedHashMap2.put(sb2, new ArrayList());
+                }
+                ((ArrayList) linkedHashMap2.get(sb2)).add(uh4Var);
+                hashMap2.put(sb2, j);
+            }
+        }
+        arrayList.clear();
+        Iterator it = linkedHashMap2.keySet().iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            List list = (List) linkedHashMap2.get(str);
+            ArrayList arrayList2 = new ArrayList();
+            int i3 = i;
+            while (i3 < list.size()) {
+                int i4 = i3 + 100;
+                arrayList2.add(list.subList(i3, Math.min(list.size(), i4)));
+                i3 = i4;
+            }
+            int size2 = arrayList2.size();
+            int i5 = i;
+            while (i5 < size2) {
+                Object obj2 = arrayList2.get(i5);
+                i5++;
+                TLRPC.TL_messages_reportReadMetrics tL_messages_reportReadMetrics = new TLRPC.TL_messages_reportReadMetrics();
+                tL_messages_reportReadMetrics.peer = (TLRPC.InputPeer) hashMap2.get(str);
+                tL_messages_reportReadMetrics.metrics = new ArrayList<>();
+                for (uh4 uh4Var2 : (List) obj2) {
+                    TLRPC.TL_inputMessageReadMetric tL_inputMessageReadMetric = new TLRPC.TL_inputMessageReadMetric();
+                    int i6 = uh4Var2.e;
+                    rh4 rh4Var = uh4Var2.j;
+                    tL_inputMessageReadMetric.msg_id = i6;
+                    Iterator it2 = it;
+                    tL_inputMessageReadMetric.view_id = uh4Var2.d;
+                    tL_inputMessageReadMetric.time_in_view_ms = uh4Var2.f;
+                    tL_inputMessageReadMetric.active_time_in_view_ms = uh4Var2.g;
+                    tL_inputMessageReadMetric.height_to_viewport_ratio_permille = uh4Var2.h;
+                    tL_inputMessageReadMetric.seen_range_ratio_permille = uh4Var2.i;
+                    tL_inputMessageReadMetric.flags = 24;
+                    tL_inputMessageReadMetric.surface = uh4Var2.k;
+                    tL_inputMessageReadMetric.event_time = uh4Var2.l;
+                    if (rh4Var != null) {
+                        String str2 = rh4Var.c;
+                        int i7 = str2 != null ? 4 : 0;
+                        Long l = rh4Var.a;
+                        tL_inputMessageReadMetric.flags = 24 | i7 | (l != null ? 3 : 0);
+                        long longValue = l != null ? l.longValue() : 0L;
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                        tL_inputMessageReadMetric.recommendation_id = longValue;
+                        tL_inputMessageReadMetric.recommendation_rank = rh4Var.b;
+                        tL_inputMessageReadMetric.recommendation_role = str2;
+                    } else {
+                        linkedHashMap = linkedHashMap2;
+                        hashMap = hashMap2;
+                    }
+                    tL_messages_reportReadMetrics.metrics.add(tL_inputMessageReadMetric);
+                    linkedHashMap2 = linkedHashMap;
+                    hashMap2 = hashMap;
+                    it = it2;
+                }
+                qh4.k(this.c, this.b, tL_messages_reportReadMetrics, new hi2((byte) 0), elapsedRealtime + 3600);
+                linkedHashMap2 = linkedHashMap2;
+                hashMap2 = hashMap2;
+                i = 0;
+                it = it;
+            }
+        }
     }
 }

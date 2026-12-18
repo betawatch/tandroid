@@ -1,77 +1,69 @@
 // default package
 
-import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class we9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ye9 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class we9 extends gn9 {
+    public final /* synthetic */ rf9 c;
 
-    public /* synthetic */ we9(ye9 ye9Var, byte b) {
-        this.a = b;
-        this.b = ye9Var;
+    public we9(rf9 rf9Var) {
+        this.c = rf9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ye9 ye9Var = this.b;
-        switch (b) {
-            case 0:
-                ye9Var.s0 = false;
-                ye9Var.A0 = false;
-                ye9Var.w0 = SystemClock.elapsedRealtime();
-                ye9Var.v0 = true;
-                ye9Var.x0 = false;
-                ye9Var.K.c(false);
-                ye9Var.L.c(false);
-                ye9Var.M.c(false);
-                ((zkb) ye9Var.a).e(true);
-                break;
-            case 1:
-                ye9Var.R = System.currentTimeMillis();
-                ye9Var.S = 0L;
-                ye9Var.s0 = true;
-                ((zkb) ye9Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!ye9Var.s0 && !ye9Var.b()) {
-                    if (!((zkb) ye9Var.a).a.Z()) {
-                        ye9Var.x0 = false;
-                        ye9Var.K.c(false);
-                        ye9Var.L.c(false);
-                        ye9Var.M.c(false);
-                        break;
-                    } else {
-                        ye9Var.A0 = true;
-                        ye9Var.B0 = true;
-                        ((zkb) ye9Var.a).f(new we9(ye9Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!ye9Var.s0 && !ye9Var.b()) {
-                    elb elbVar = ((zkb) ye9Var.a).a.C0;
-                    if (elbVar != null) {
-                        elbVar.toggleDual();
-                    }
-                    ye9Var.d(360.0f);
-                    ye9Var.x0 = false;
-                    ye9Var.K.c(false);
-                    ye9Var.L.c(false);
-                    ye9Var.M.c(false);
-                    break;
-                }
-                break;
-            default:
-                ye9Var.R = System.currentTimeMillis();
-                ye9Var.s0 = true;
-                xe9 xe9Var = ye9Var.a;
-                ye9Var.S = 0L;
-                ((zkb) xe9Var).a.K0.a(0L, true);
-                break;
+    @Override // gn9
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        rf9 rf9Var = this.c;
+        af9 af9Var = (af9) rf9Var.n.get(rf9Var.f(i));
+        return (af9Var.b == null || i != af9Var.d) ? 1 : 0;
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        rf9 rf9Var = this.c;
+        af9 af9Var = (af9) rf9Var.n.get(rf9Var.f(i));
+        int i2 = co9Var.f;
+        View view = co9Var.a;
+        if (i2 != 0) {
+            ((xe9) view).set((TLRPC.Document) af9Var.c.get((i - af9Var.d) - (af9Var.b == null ? 0 : 1)));
+            return;
         }
+        ze9 ze9Var = (ze9) view;
+        String str = af9Var.b;
+        int i3 = (rf9Var.x || af9Var.a != 2) ? 0 : 1;
+        TextView textView = ze9Var.b;
+        TextView textView2 = ze9Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(ze9Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = cm.M(15.0f) + (i3 != 0 ? cm.M(6.0f) + cm.M(20.0f) + cm.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
+        }
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        View xe9Var;
+        rf9 rf9Var = this.c;
+        if (i == 0) {
+            xe9Var = new ze9(rf9Var, viewGroup.getContext());
+            xe9Var.setLayoutParams(new on9(-1, cm.M(44.0f)));
+        } else {
+            xe9Var = new xe9(viewGroup.getContext(), rf9Var.a);
+            xe9Var.setLayoutParams(new on9(-1, -2));
+        }
+        return new ve9(xe9Var);
     }
 }

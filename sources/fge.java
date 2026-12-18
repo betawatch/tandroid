@@ -1,31 +1,19 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class fge extends WeakReference {
-    public final int a;
+public final class fge implements j58 {
+    public static final fge a = new fge();
 
-    public fge(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == fge.class) {
-            if (this == obj) {
-                return true;
-            }
-            fge fgeVar = (fge) obj;
-            if (this.a == fgeVar.a && get() == fgeVar.get()) {
-                return true;
-            }
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw null;
     }
 }

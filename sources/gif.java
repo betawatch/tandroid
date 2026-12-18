@@ -1,57 +1,95 @@
 // default package
 
-import java.math.RoundingMode;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class gif {
-    public static int a(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
+public final class gif extends c4 {
+    public static final Parcelable.Creator<gif> CREATOR = new s7f(26);
+    public final String a;
+    public final r2g b;
+    public final int c;
+    public final byte[] d;
+
+    static {
+        ArrayList arrayList = new ArrayList();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gif(String str, r2g r2gVar, int i, byte[] bArr) {
+        String str2;
+        String str3;
+        String str4;
+        boolean z = true;
+        if (i != -1) {
+            if (i >= 0) {
+                String[] strArr = ozf.a;
+                if (i < 10) {
+                    str4 = strArr[i];
+                    if (str4 == null) {
+                        z = false;
+                    }
+                }
+            } else {
+                String[] strArr2 = ozf.a;
+            }
+            str4 = null;
+            if (str4 == null) {
+            }
         }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
+        StringBuilder sb = new StringBuilder(32);
+        sb.append("Invalid section type ");
+        sb.append(i);
+        mif.a(sb.toString(), z);
+        this.a = str;
+        this.b = r2gVar;
+        this.c = i;
+        this.d = bArr;
+        if (i != -1) {
+            if (i >= 0) {
+                String[] strArr3 = ozf.a;
+                if (i < 10) {
+                    str3 = strArr3[i];
+                    if (str3 == null) {
+                        StringBuilder sb2 = new StringBuilder(32);
+                        sb2.append("Invalid section type ");
+                        sb2.append(i);
+                        str2 = sb2.toString();
+                        if (str2 != null) {
+                            return;
+                        }
+                        nn6.k(str2);
+                        throw null;
+                    }
+                }
+            } else {
+                String[] strArr4 = ozf.a;
+            }
+            str3 = null;
+            if (str3 == null) {
+            }
         }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (nne.a[roundingMode.ordinal()]) {
-            case 1:
-                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                j95.i();
-                return 0;
+        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
+        if (str2 != null) {
         }
-        return i3 + i5;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.k(parcel, 3, this.b, i);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        hkf.c(parcel, 5, this.d);
+        hkf.s(parcel, r);
     }
 }

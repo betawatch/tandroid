@@ -1,136 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bfd {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final kgd b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final sgd i;
-    public zha m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final ogd k = new IBinder.DeathRecipient() { // from class: ogd
-        @Override // android.os.IBinder.DeathRecipient
-        public final void binderDied() {
-            bfd bfdVar = bfd.this;
-            int i = 0;
-            bfdVar.b.b("reportBinderDeath", new Object[0]);
-            if (bfdVar.j.get() != null) {
-                rfc.e();
-                return;
-            }
-            bfdVar.b.b("%s : Binder has died.", bfdVar.c);
-            ArrayList arrayList = bfdVar.d;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((mgd) obj).a(new RemoteException(String.valueOf(bfdVar.c).concat(" : Binder has died.")));
-            }
-            bfdVar.d.clear();
-            synchronized (bfdVar.f) {
-                bfdVar.e();
-            }
-        }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class bfd extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public dfd h;
+    public dfd n;
+    public final /* synthetic */ efd r;
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [ogd] */
-    public bfd(Context context, kgd kgdVar, String str, Intent intent, sgd sgdVar) {
-        this.a = context;
-        this.b = kgdVar;
-        this.c = str;
-        this.h = intent;
-        this.i = sgdVar;
+    public bfd(efd efdVar, String str, boolean z, boolean z2) {
+        this.r = efdVar;
+        this.a = str;
+        this.b = z ? efdVar.T : "";
+        this.c = z2;
     }
 
-    public static void b(bfd bfdVar, mgd mgdVar) {
-        IInterface iInterface = bfdVar.n;
-        kgd kgdVar = bfdVar.b;
-        ArrayList arrayList = bfdVar.d;
-        int i = 0;
-        if (iInterface != null || bfdVar.g) {
-            if (!bfdVar.g) {
-                mgdVar.run();
-                return;
-            } else {
-                kgdVar.b("Waiting to bind to the service.", new Object[0]);
-                arrayList.add(mgdVar);
-                return;
-            }
-        }
-        kgdVar.b("Initiate binding to the service.", new Object[0]);
-        arrayList.add(mgdVar);
-        zha zhaVar = new zha(bfdVar, (byte) 1);
-        bfdVar.m = zhaVar;
-        bfdVar.g = true;
-        if (bfdVar.a.bindService(bfdVar.h, zhaVar, 1)) {
-            return;
-        }
-        kgdVar.b("Failed to bind to the service.", new Object[0]);
-        bfdVar.g = false;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((mgd) obj).a(new cfd("Failed to bind to the service."));
-        }
-        arrayList.clear();
+    public final int a() {
+        return Math.round((efd.W.getInterpolation(this.r.M) * (this.f - r0)) + this.e);
     }
 
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
-            }
-            handler = (Handler) hashMap.get(this.c);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
-        return handler;
+        float f2 = f - this.d;
+        dfd dfdVar = this.n;
+        if (dfdVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            dfdVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
     }
 
-    public final void c(mgd mgdVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new qgd(this, mgdVar.c(), taskCompletionSource, mgdVar));
-    }
-
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        a().post(new afd(this, (byte) 1));
-    }
-
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
+        return a();
     }
 }

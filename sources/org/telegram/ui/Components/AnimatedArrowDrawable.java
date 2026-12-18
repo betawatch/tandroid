@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public class AnimatedArrowDrawable extends Drawable {
     public final Paint a;
@@ -24,7 +24,7 @@ public class AnimatedArrowDrawable extends Drawable {
         Paint paint = new Paint(1);
         this.a = paint;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.O(1.66f));
+        paint.setStrokeWidth(cm.O(1.66f));
         paint.setColor(i);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
@@ -51,9 +51,9 @@ public class AnimatedArrowDrawable extends Drawable {
         if (f2 > 0.0f) {
             float f3 = this.h;
             if (f3 > 0.0f) {
-                float O = bm.O(this.i) / 2.0f;
-                float O2 = bm.O(f2) - O;
-                float O3 = bm.O(f3) - O;
+                float O = cm.O(this.i) / 2.0f;
+                float O2 = cm.O(f2) - O;
+                float O3 = cm.O(f3) - O;
                 float f4 = O3 - O;
                 this.b.moveTo(O, O3 - (this.c * f4));
                 this.b.lineTo((O + O2) / 2.0f, (this.c * f4) + O);
@@ -63,14 +63,14 @@ public class AnimatedArrowDrawable extends Drawable {
         }
         Path path = this.b;
         if (this.f) {
-            path.moveTo(bm.M(3.0f), bm.M(6.0f) - (bm.M(2.0f) * f));
-            this.b.lineTo(bm.M(8.0f), (bm.M(2.0f) * f) + bm.M(6.0f));
-            this.b.lineTo(bm.M(13.0f), bm.M(6.0f) - (bm.M(2.0f) * f));
+            path.moveTo(cm.M(3.0f), cm.M(6.0f) - (cm.M(2.0f) * f));
+            this.b.lineTo(cm.M(8.0f), (cm.M(2.0f) * f) + cm.M(6.0f));
+            this.b.lineTo(cm.M(13.0f), cm.M(6.0f) - (cm.M(2.0f) * f));
             return;
         }
-        path.moveTo(bm.M(4.5f), (bm.M(2.0f) * this.c) + (bm.M(12.0f) - (bm.M(4.0f) * f)));
-        this.b.lineTo(bm.M(13.0f), (bm.M(2.0f) * this.c) + (bm.M(4.0f) * f) + bm.M(12.0f));
-        this.b.lineTo(bm.M(21.5f), (bm.M(2.0f) * this.c) + (bm.M(12.0f) - (bm.M(4.0f) * f)));
+        path.moveTo(cm.M(4.5f), (cm.M(2.0f) * this.c) + (cm.M(12.0f) - (cm.M(4.0f) * f)));
+        this.b.lineTo(cm.M(13.0f), (cm.M(2.0f) * this.c) + (cm.M(4.0f) * f) + cm.M(12.0f));
+        this.b.lineTo(cm.M(21.5f), (cm.M(2.0f) * this.c) + (cm.M(12.0f) - (cm.M(4.0f) * f)));
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -107,13 +107,13 @@ public class AnimatedArrowDrawable extends Drawable {
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
         float f = this.h;
-        return f > 0.0f ? bm.M(f) : bm.M(26.0f);
+        return f > 0.0f ? cm.M(f) : cm.M(26.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
         float f = this.g;
-        return f > 0.0f ? bm.M(f) : bm.M(26.0f);
+        return f > 0.0f ? cm.M(f) : cm.M(26.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -141,7 +141,7 @@ public class AnimatedArrowDrawable extends Drawable {
         Paint paint = new Paint(1);
         this.a = paint;
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStrokeWidth(cm.M(2.0f));
         paint.setColor(i);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);

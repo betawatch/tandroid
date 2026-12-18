@@ -1,246 +1,57 @@
 // default package
 
-import android.graphics.Typeface;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class t32 extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ViewGroup c;
+public final class t32 extends u32 {
+    public byte b;
+    public final /* synthetic */ d42 c;
 
-    public /* synthetic */ t32(ViewGroup viewGroup, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t32(d42 d42Var, Context context) {
+        super(context);
+        this.c = d42Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        f6c f6cVar = d42Var.a;
+        fa5 fa5Var = new fa5(context);
+        fa5Var.d = f6cVar;
+        fa5Var.U = true;
+        fa5Var.a0 = true;
+        TextView textView = fa5Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(cm.M(8.0f), 0, cm.M(8.0f), 0);
+        fa5Var.b(false);
+        fa5Var.b.setLayoutParams(zdf.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        fa5Var.x = j6c.u0(j6c.Ll, f6cVar);
+        fa5Var.s = j6c.u0(j6c.Jl, f6cVar);
+        fa5Var.w = j6c.u0(j6c.Kl, f6cVar);
+        fa5Var.a();
+        this.a = fa5Var;
+        addView(fa5Var, zdf.c(-1.0f, -1));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i, String str, ea5 ea5Var) {
+        this.a.setText(str);
+        this.a.setTabAnimation(ea5Var);
         this.b = i;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                f83 f83Var = (f83) this.c;
-                c83 c83Var = f83Var.r;
-                if (f83Var.n) {
-                    f83Var.removeCallbacks(c83Var);
-                }
-                f83Var.n = true;
-                f83Var.postDelayed(c83Var, 200L);
-                f83Var.h.run();
-                return true;
-            case 2:
-                return true;
-            default:
-                return super.onDown(motionEvent);
-        }
+    public final void b(boolean z) {
+        this.a.f(((long) this.b) == this.c.i2, z);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        uw0 uw0Var;
-        byte b = this.a;
-        ViewGroup viewGroup = this.c;
-        switch (b) {
-            case 0:
-                v32 v32Var = (v32) viewGroup;
-                if (v32Var.d || !v32Var.N) {
-                    return false;
-                }
-                if (v32Var.K && !v32Var.M) {
-                    return false;
-                }
-                if (v32Var.O && !v32Var.b(false)) {
-                    return false;
-                }
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                float x2 = motionEvent2.getX();
-                float y2 = motionEvent2.getY();
-                Typeface typeface = bm.a;
-                float f3 = x2 - x;
-                float f4 = y2 - y;
-                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-                float eventTime = motionEvent2.getEventTime() - motionEvent.getEventTime();
-                if (f2 >= bm.M(650.0f) && ((sqrt > bm.M(200.0f) || eventTime > 250.0f) && ((uw0Var = v32Var.y) == null || uw0Var.getScrollY() == 0))) {
-                    v32Var.x = true;
-                    float f5 = v32Var.r;
-                    if (f5 < v32Var.I && !v32Var.K) {
-                        v32Var.d(0.0f);
-                    } else if (v32Var.K && v32Var.M && (v32Var.R == (-v32Var.f) + v32Var.e || (f5 <= (-r7) && f2 < bm.M(1200.0f)))) {
-                        v32Var.d((-v32Var.f) + v32Var.e);
-                    } else {
-                        u32 u32Var = v32Var.G;
-                        if (u32Var != null) {
-                            u32Var.c(false);
-                        }
-                    }
-                } else {
-                    if (f2 > -700.0f) {
-                        return false;
-                    }
-                    float f6 = v32Var.r;
-                    float f7 = (-v32Var.f) + v32Var.e;
-                    if (f6 <= f7) {
-                        return false;
-                    }
-                    v32Var.x = true;
-                    v32Var.d(f7);
-                }
-                return true;
-            case 1:
-            default:
-                return super.onFling(motionEvent, motionEvent2, f, f2);
-            case 2:
-                ds8 ds8Var = (ds8) viewGroup;
-                if (!ds8Var.f && !ds8Var.h && f >= 600.0f) {
-                    ds8Var.e = false;
-                    ds8Var.h = false;
-                    ds8Var.a(0.0f, f / 6000.0f);
-                }
-                return false;
-        }
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x0195, code lost:
-    
-        if (r6.canScrollHorizontally(r19 >= 0.0f ? 1 : -1) == false) goto L97;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x01ac, code lost:
-    
-        r0.d = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x01aa, code lost:
-    
-        if ((java.lang.Math.abs(r19) * 1.5f) >= java.lang.Math.abs(r1)) goto L101;
-     */
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        uw0 uw0Var;
-        MotionEvent motionEvent3;
-        byte b = this.a;
-        int i = this.b;
-        ViewGroup viewGroup = this.c;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                v32 v32Var = (v32) viewGroup;
-                if (v32Var.T) {
-                    f3 = f2;
-                } else {
-                    float f4 = v32Var.S + f2;
-                    v32Var.S = f4;
-                    float abs = Math.abs(f4);
-                    float f5 = v32Var.U;
-                    if (abs > f5) {
-                        v32Var.T = true;
-                        float f6 = v32Var.S;
-                        f3 = f6 > 0.0f ? f6 - f5 : f6 + f5;
-                    } else {
-                        f3 = 0.0f;
-                    }
-                }
-                if (!v32Var.c && !v32Var.d && v32Var.N && (!v32Var.O || v32Var.r != (-v32Var.f) + v32Var.e || v32Var.b(false))) {
-                    if (((Boolean) v32Var.J.n(null)).booleanValue() && v32Var.r == (-v32Var.f) + v32Var.e) {
-                        v32Var.d = true;
-                    } else {
-                        float f7 = i;
-                        if (Math.abs(f3) >= f7 && Math.abs(f3) * 1.5f >= Math.abs(f) && (v32Var.r != (-v32Var.f) + v32Var.e || (uw0Var = v32Var.y) == null || (f3 < 0.0f && uw0Var.getScrollY() == 0))) {
-                            v32Var.c = true;
-                            MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < v32Var.getChildCount()) {
-                                v32Var.getChildAt(i2).dispatchTouchEvent(obtain);
-                                i2++;
-                            }
-                            obtain.recycle();
-                            return true;
-                        }
-                        uw0 uw0Var2 = v32Var.y;
-                        if (uw0Var2 != null) {
-                            break;
-                        }
-                        if (Math.abs(f) >= f7) {
-                            break;
-                        }
-                    }
-                }
-                if (v32Var.c) {
-                    if (f3 < 0.0f) {
-                        float f8 = v32Var.r;
-                        if (f8 > (-v32Var.f) + v32Var.e) {
-                            v32Var.r = f8 - f3;
-                        } else {
-                            if (v32Var.y != null) {
-                                float scrollY = r5.getScrollY() + f3;
-                                v32Var.y.setScrollY((int) q4f.a(scrollY, 0.0f, Math.max(r1.getContentHeight(), v32Var.y.getHeight()) - v32Var.e));
-                                if (scrollY < 0.0f) {
-                                    v32Var.r -= scrollY;
-                                }
-                            } else {
-                                v32Var.r = f8 - f3;
-                            }
-                        }
-                    } else if (f3 > 0.0f) {
-                        float f9 = v32Var.r - f3;
-                        v32Var.r = f9;
-                        if (v32Var.y != null && f9 < (-v32Var.f) + v32Var.e) {
-                            float scrollY2 = r1.getScrollY() - ((v32Var.r + v32Var.f) - v32Var.e);
-                            v32Var.y.setScrollY((int) q4f.a(scrollY2, 0.0f, Math.max(r3.getContentHeight(), v32Var.y.getHeight()) - v32Var.e));
-                        }
-                    }
-                    float a = q4f.a(v32Var.r, (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
-                    v32Var.r = a;
-                    if (v32Var.K && !v32Var.M) {
-                        v32Var.r = Math.min(a, (-v32Var.f) + v32Var.e);
-                    }
-                    v32Var.c();
-                }
-                return true;
-            case 1:
-                f83 f83Var = (f83) viewGroup;
-                if (f83Var.n || f83Var.f) {
-                    float f10 = i;
-                    if (Math.abs(f) >= f10 || Math.abs(f2) >= f10) {
-                        f83Var.n = false;
-                        f83Var.f = false;
-                        f83Var.removeCallbacks(f83Var.r);
-                        f83Var.removeCallbacks(f83Var.h);
-                    }
-                }
-                return false;
-            default:
-                ds8 ds8Var = (ds8) viewGroup;
-                if (ds8Var.e || ds8Var.h) {
-                    motionEvent3 = motionEvent2;
-                } else {
-                    if (ds8Var.E || ds8Var.b != 1.0f || f > (-i) || Math.abs(f) < Math.abs(1.5f * f2)) {
-                        motionEvent3 = motionEvent2;
-                    } else {
-                        motionEvent3 = motionEvent2;
-                        if (!ds8Var.d(ds8Var.getChildAt(ds8Var.b > 0.5f ? 1 : 0), motionEvent3)) {
-                            ds8Var.e = true;
-                            MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < ds8Var.getChildCount()) {
-                                ds8Var.getChildAt(i2).dispatchTouchEvent(obtain2);
-                                i2++;
-                            }
-                            obtain2.recycle();
-                        }
-                    }
-                    ds8Var.h = true;
-                }
-                if (ds8Var.e) {
-                    ds8Var.c = -1.0f;
-                    ds8Var.b = 1.0f - Math.max(0.0f, Math.min(1.0f, (motionEvent3.getX() - motionEvent.getX()) / ds8Var.getWidth()));
-                    ds8Var.c(true);
-                }
-                return ds8Var.e;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        b(false);
     }
 }

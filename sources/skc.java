@@ -1,68 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import androidx.core.widget.NestedScrollView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class skc extends NestedScrollView {
-    public boolean W;
-    public final /* synthetic */ tkc a0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class skc {
+    public final jkc a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public skc(tkc tkcVar, Context context) {
-        super(context);
-        this.a0 = tkcVar;
+    public skc(jkc jkcVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        nif.f(iArr.length == jArr2.length);
+        nif.f(jArr.length == jArr2.length);
+        nif.f(iArr2.length == jArr2.length);
+        this.a = jkcVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
+        }
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.z0();
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        int i = 0;
+        if (this.j) {
+            return ovc.f(jArr, j, false);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int g = wz8.g(length, i, 2, i);
+            if (jArr[iArr[g]] <= j) {
+                i = g + 1;
+                i2 = g;
+            } else {
+                length = g - 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
-    
-        if (r8 < (bm.M(90.0f) + (r0 / 2))) goto L6;
-     */
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        LinearLayout linearLayout = this.a0.l1;
-        measureChildWithMargins(linearLayout, i, 0, i2, 0);
-        int measuredHeight = linearLayout.getMeasuredHeight();
-        int i3 = (size / 5) << 1;
-        if (measuredHeight - (size - i3) >= bm.M(90.0f)) {
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
         }
-        i3 = size - measuredHeight;
-        if (i3 < 0) {
-            i3 = 0;
+        if (this.j) {
+            return ovc.b(jArr, j, true);
         }
-        if (getPaddingTop() != i3) {
-            this.W = true;
-            setPadding(0, i3, 0, 0);
-            this.W = false;
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int g = wz8.g(length, i, 2, i);
+            if (jArr[iArr[g]] >= j) {
+                length = g - 1;
+                i2 = g;
+            } else {
+                i = g + 1;
+            }
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.W) {
-            return;
+        if (i2 == -1) {
+            return -1;
         }
-        super.requestLayout();
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

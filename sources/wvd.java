@@ -1,49 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class wvd implements byd {
-    public final short a;
+public final class wvd extends c4 {
+    public static final Parcelable.Creator<wvd> CREATOR = new evd(10);
+    public double a;
+    public boolean b;
+    public int c;
+    public ws d;
+    public int e;
+    public h0e f;
+    public double h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wvd(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return byd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (!(obj instanceof byd)) {
+        if (!(obj instanceof wvd)) {
             return false;
         }
-        byd bydVar = (byd) obj;
-        return this.a == bydVar.zza() && vxd.a.equals(bydVar.zzb());
+        wvd wvdVar = (wvd) obj;
+        if (this.a == wvdVar.a && this.b == wvdVar.b && this.c == wvdVar.c && vf1.d(this.d, wvdVar.d) && this.e == wvdVar.e) {
+            h0e h0eVar = this.f;
+            if (vf1.d(h0eVar, h0eVar) && this.h == wvdVar.h) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (vxd.a.hashCode() ^ 2041407134);
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
     }
 
-    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + vxd.a + ')';
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
     }
 
-    @Override // byd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // byd
-    public final vxd zzb() {
-        return vxd.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        double d = this.a;
+        hkf.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        hkf.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        hkf.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        hkf.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        hkf.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        hkf.s(parcel, r);
     }
 }

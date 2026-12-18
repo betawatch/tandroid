@@ -1,22 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class sef {
-    public abstract void a();
+import java.math.RoundingMode;
 
-    public boolean b() {
-        return false;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class sef {
+    public static long a(long j, long j2) {
+        long j3 = j + j2;
+        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
+            return j3;
+        }
+        throw new ArithmeticException(ny6.p(wz8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
     }
 
-    public abstract boolean c();
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static long b(long j, long j2, RoundingMode roundingMode) {
+        roundingMode.getClass();
+        long j3 = j / j2;
+        long j4 = j - (j2 * j3);
+        if (j4 == 0) {
+            return j3;
+        }
+        int i = ((int) ((j ^ j2) >> 63)) | 1;
+        switch (zt6.a[roundingMode.ordinal()]) {
+            case 1:
+                bff.b(j4 == 0);
+                return j3;
+            case 2:
+                return j3;
+            case 3:
+                if (i >= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 4:
+                return j3 + i;
+            case 5:
+                if (i <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 6:
+            case 7:
+            case 8:
+                long abs = Math.abs(j4);
+                long abs2 = abs - (Math.abs(j2) - abs);
+                if (abs2 == 0) {
+                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
+                        return j3;
+                    }
+                } else if (abs2 <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            default:
+                wd5.i();
+                return 0L;
+        }
+    }
 
-    public abstract void e(boolean z);
+    public static long c(long j, long j2) {
+        bff.a(j, "a");
+        bff.a(j2, "b");
+        if (j == 0) {
+            return j2;
+        }
+        if (j2 == 0) {
+            return j;
+        }
+        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
+        long j3 = j >> numberOfTrailingZeros;
+        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
+        long j4 = j2 >> numberOfTrailingZeros2;
+        while (j3 != j4) {
+            long j5 = j3 - j4;
+            long j6 = (j5 >> 63) & j5;
+            long j7 = (j5 - j6) - j6;
+            j4 += j6;
+            j3 = j7 >> Long.numberOfTrailingZeros(j7);
+        }
+        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
+    }
 
-    public abstract void f();
-
-    public abstract void g();
-
-    public void d() {
+    public static long d(long j, long j2) {
+        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
+        if (numberOfLeadingZeros > 65) {
+            return j * j2;
+        }
+        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
+        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
+            long j4 = j * j2;
+            if (j == 0 || j4 / j == j2) {
+                return j4;
+            }
+        }
+        return j3;
     }
 }

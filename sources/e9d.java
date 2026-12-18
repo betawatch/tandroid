@@ -1,15 +1,31 @@
 // default package
 
-import java.util.HashMap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class e9d {
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
+public final class e9d extends AnimatorListenerAdapter {
+    public final /* synthetic */ f9d a;
 
-    public e9d(int i) {
-        this.a = i;
+    public e9d(f9d f9dVar) {
+        this.a = f9dVar;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator, boolean z) {
+        f9d f9dVar = this.a;
+        f9dVar.e = f9dVar.c;
+        f9dVar.f = f9dVar.d;
+        SecureRandom secureRandom = Utilities.b;
+        f9dVar.c = cm.M(12.0f) + secureRandom.nextInt(cm.M(16.0f));
+        f9dVar.d = cm.M(12.0f) + secureRandom.nextInt(cm.M(16.0f));
+        ValueAnimator valueAnimator = f9dVar.b;
+        if (valueAnimator != null) {
+            valueAnimator.start();
+        }
     }
 }

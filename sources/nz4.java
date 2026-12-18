@@ -1,34 +1,45 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nz4 implements lab {
-    public final gnc a;
-    public final TaskCompletionSource b;
+public enum nz4 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(0, "unknown delay"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17(1, "input"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(2, "animation"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF37(3, "layout"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(4, "draw"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF57(5, "sync"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF67(6, "cmd issue"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF81(7, "swap buffers"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(31, "GPU_DURATION", "gpu"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF115(8, "total");
 
-    public nz4(gnc gncVar, TaskCompletionSource taskCompletionSource) {
-        this.a = gncVar;
-        this.b = taskCompletionSource;
+    public final byte a;
+    public final String b;
+    public final byte c;
+    public long d;
+    public double e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    nz4(int i, String str, String str2) {
+        this.d = Long.MIN_VALUE;
+        this.e = 0.0d;
+        this.a = r4;
+        this.b = str2;
+        this.c = i;
     }
 
-    @Override // lab
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override // lab
-    public final boolean b(rb0 rb0Var) {
-        if (rb0Var.b == 4 && !this.a.a(rb0Var)) {
-            String str = rb0Var.c;
-            if (str != null) {
-                this.b.setResult(new ib0(rb0Var.e, rb0Var.f, str));
-                return true;
-            }
-            bbd.f("Null token");
-        }
-        return false;
+    nz4(int i, String str) {
+        this(24, r7, str);
     }
 }

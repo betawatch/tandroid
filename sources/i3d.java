@@ -1,29 +1,46 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i3d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f3d b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i3d implements qm9, rm9 {
+    public final /* synthetic */ o3d a;
 
-    public /* synthetic */ i3d(f3d f3dVar, byte b) {
-        this.a = b;
-        this.b = f3dVar;
+    public /* synthetic */ i3d(o3d o3dVar) {
+        this.a = o3dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f3d f3dVar = this.b;
-        switch (b) {
-            case 0:
-                f3dVar.animate().rotation(0.0f).setDuration(120L).start();
-                break;
-            default:
-                f3dVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                break;
+    @Override // qm9
+    public final boolean J(View view) {
+        return false;
+    }
+
+    @Override // rm9
+    public final boolean d(int i, View view) {
+        svc svcVar = this.a.b;
+        if (svcVar == null) {
+            return false;
         }
+        return ((Boolean) svcVar.i(Integer.valueOf(((m3d) view).a.a), view)).booleanValue();
+    }
+
+    @Override // qm9
+    public final void f(float f, float f2, int i, View view) {
+        o3d o3dVar = this.a;
+        n3d n3dVar = o3dVar.H;
+        if (n3dVar == null || n3dVar.b()) {
+            m3d m3dVar = (m3d) view;
+            if (i != o3dVar.J || o3dVar.H == null) {
+                svc svcVar = o3dVar.p0;
+                if (svcVar == null || !((Boolean) svcVar.i(Integer.valueOf(m3dVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    o3dVar.f(m3dVar.a.a, i);
+                }
+            }
+        }
+    }
+
+    @Override // qm9
+    public final void y(View view, float f, float f2) {
     }
 }

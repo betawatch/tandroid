@@ -1,25 +1,30 @@
 // default package
 
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.LatLngBounds;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class t65 implements gq5 {
-    public LatLngBounds a;
+public final class t65 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public final mq5 a() {
-        LatLngBounds latLngBounds = this.a;
-        LatLng latLng = latLngBounds.a;
-        double d = latLng.a;
-        LatLng latLng2 = latLngBounds.b;
-        double d2 = (d + latLng2.a) / 2.0d;
-        double d3 = latLng2.b;
-        double d4 = latLng.b;
-        if (d4 > d3) {
-            d3 += 360.0d;
-        }
-        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
-        return new mq5(latLng3.a, latLng3.b);
+    static {
+        yqc.h(new t65());
+    }
+
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        yja yjaVar = (yja) view;
+        yjaVar.setUser((TLRPC.User) zqcVar.H);
+        yjaVar.c(zqcVar.e, false);
+        yjaVar.setDivider(z);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        yja yjaVar = new yja(context, false, true, f6cVar, false);
+        yjaVar.setCellBackgroundVisible(false);
+        return yjaVar;
     }
 }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-final class zzfd extends fqb implements jw4 {
+final class zzfd extends gyb implements l05 {
     int zza;
     final /* synthetic */ long zzb;
     final /* synthetic */ zzfp zzc;
@@ -10,46 +10,46 @@ final class zzfd extends fqb implements jw4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfd(long j, zzfp zzfpVar, zzxn zzxnVar, qz2 qz2Var) {
-        super(2, qz2Var);
+    public zzfd(long j, zzfp zzfpVar, zzxn zzxnVar, v03 v03Var) {
+        super(2, v03Var);
         this.zzb = j;
         this.zzc = zzfpVar;
         this.zzd = zzxnVar;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        zzfd zzfdVar = new zzfd(this.zzb, this.zzc, this.zzd, qz2Var);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        zzfd zzfdVar = new zzfd(this.zzb, this.zzc, this.zzd, v03Var);
         zzfdVar.zze = obj;
         return zzfdVar;
     }
 
-    @Override // jw4
+    @Override // l05
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfd) create((zzhk) obj, (qz2) obj2)).invokeSuspend(qjc.a);
+        return ((zzfd) create((zzhk) obj, (v03) obj2)).invokeSuspend(fsc.a);
     }
 
-    @Override // yg0
+    @Override // jh0
     public final Object invokeSuspend(Object obj) {
         try {
             if (this.zza != 0) {
-                e9f.b(obj);
+                wjf.b(obj);
             } else {
-                e9f.b(obj);
+                wjf.b(obj);
                 zzhk zzhkVar = (zzhk) this.zze;
                 long j = this.zzb;
                 zzfc zzfcVar = new zzfc(zzhkVar, this.zzc, this.zzd, j, null);
                 this.zza = 1;
-                Object a = ubf.a(j, zzfcVar, this);
-                m03 m03Var = m03.a;
-                if (a == m03Var) {
-                    return m03Var;
+                Object a = jnf.a(j, zzfcVar, this);
+                r13 r13Var = r13.a;
+                if (a == r13Var) {
+                    return r13Var;
                 }
             }
-            return qjc.a;
+            return fsc.a;
         } catch (zzcg e) {
             throw e;
-        } catch (y2c e2) {
+        } catch (hbc e2) {
             throw new zzcg(zzce.zzb, zzcd.zzb, e2.getMessage(), null, 8, null);
         } catch (Exception e3) {
             throw new zzcg(zzce.zzb, zzcd.zzap, e3.getMessage(), null, 8, null);

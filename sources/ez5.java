@@ -1,55 +1,23 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ez5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ fg9 h;
+public interface ez5 {
+    boolean A();
 
-    public /* synthetic */ ez5(fg9 fg9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.h = fg9Var;
-        this.b = user;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-    }
+    void M(float f);
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        cyb cybVar;
-        byte b = this.a;
-        fg9 fg9Var = this.h;
-        switch (b) {
-            case 0:
-                oz5 oz5Var = ((jz5) fg9Var).c;
-                ztb.b(oz5Var.getContext(), oz5Var.a, -oz5Var.W1, this.b, this.c, this.d, this.e, this.f, oz5Var.H0);
-                break;
-            case 1:
-                ProfileActivity profileActivity = ((b19) fg9Var).f;
-                Activity parentActivity = profileActivity.getParentActivity();
-                i = ((e) profileActivity).currentAccount;
-                long a = profileActivity.a();
-                cybVar = ((e) profileActivity).resourceProvider;
-                ztb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, cybVar);
-                break;
-            default:
-                tsa tsaVar = ((fra) fg9Var).f;
-                ztb.b(tsaVar.getContext(), tsaVar.y1.getCurrentAccount(), tsaVar.m1, this.b, this.c, this.d, this.e, this.f, tsaVar.I1);
-                break;
-        }
-    }
+    void U(boolean z, boolean z2);
+
+    void a0();
+
+    void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+
+    boolean f();
+
+    qs8 getCloseIntoObject();
+
+    String getInitialSearchString();
 }

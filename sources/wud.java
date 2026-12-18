@@ -1,123 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class wud extends f65 {
-    public static final el6 H = new el6("CastClient", null);
-    public static final ap I = new ap("Cast.API_CXLESS", new dy5(13), snd.a);
-    public zpd A;
-    public final CastDevice B;
-    public final HashMap C;
-    public final HashMap D;
-    public final oxf E;
-    public final List F;
-    public byte G;
-    public final pud l;
-    public di9 m;
-    public boolean n;
-    public boolean o;
-    public TaskCompletionSource p;
-    public TaskCompletionSource q;
-    public final AtomicLong r;
-    public final Object s;
-    public final Object t;
-    public vs u;
-    public String v;
-    public double w;
-    public boolean x;
-    public int y;
-    public int z;
+public final class wud extends Fragment implements cf6 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final cu8 a = new cu8();
 
-    public wud(Context context, ue1 ue1Var) {
-        super(context, I, ue1Var, e65.c);
-        this.l = new pud(this);
-        this.s = new Object();
-        this.t = new Object();
-        this.F = DesugarCollections.synchronizedList(new ArrayList());
-        this.E = ue1Var.b;
-        this.B = ue1Var.a;
-        this.C = new HashMap();
-        this.D = new HashMap();
-        this.r = new AtomicLong(0L);
-        this.G = (byte) 1;
-        j();
+    @Override // cf6
+    public final void a(String str, ye6 ye6Var) {
+        this.a.a(str, ye6Var);
     }
 
-    public static void f(wud wudVar, long j, int i) {
-        TaskCompletionSource taskCompletionSource;
-        synchronized (wudVar.C) {
-            HashMap hashMap = wudVar.C;
-            Long valueOf = Long.valueOf(j);
-            taskCompletionSource = (TaskCompletionSource) hashMap.get(valueOf);
-            wudVar.C.remove(valueOf);
-        }
-        if (taskCompletionSource != null) {
-            if (i == 0) {
-                taskCompletionSource.setResult(null);
-            } else {
-                taskCompletionSource.setException(d2e.a(new Status(i, null, null, null)));
-            }
+    @Override // cf6
+    public final ye6 b(Class cls, String str) {
+        return (ye6) cls.cast(((Map) this.a.b).get(str));
+    }
+
+    @Override // android.app.Fragment
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((ye6) it.next()).dump(str, fileDescriptor, printWriter, strArr);
         }
     }
 
-    public static void g(wud wudVar, int i) {
-        synchronized (wudVar.t) {
-            TaskCompletionSource taskCompletionSource = wudVar.q;
-            if (taskCompletionSource == null) {
-                return;
-            }
-            if (i == 0) {
-                taskCompletionSource.setResult(new Status(0, null, null, null));
-            } else {
-                taskCompletionSource.setException(d2e.a(new Status(i, null, null, null)));
-            }
-            wudVar.q = null;
+    @Override // cf6
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override // android.app.Fragment
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((ye6) it.next()).onActivityResult(i, i2, intent);
         }
     }
 
-    public static Handler k(wud wudVar) {
-        di9 di9Var = wudVar.m;
-        if (di9Var != null) {
-            return di9Var;
-        }
-        di9 di9Var2 = new di9(wudVar.g, (byte) 3);
-        wudVar.m = di9Var2;
-        return di9Var2;
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
     }
 
-    public final void h() {
-        H.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.D) {
-            this.D.clear();
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.s) {
-            TaskCompletionSource taskCompletionSource = this.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setException(d2e.a(new Status(i, null, null, null)));
-            }
-            this.p = null;
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        cu8 cu8Var = this.a;
+        cu8Var.a = (byte) 5;
+        Iterator it = ((Map) cu8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ye6) it.next()).onDestroy();
         }
     }
 
-    public final void j() {
-        CastDevice castDevice = this.B;
-        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
-            return;
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        cu8 cu8Var = this.a;
+        cu8Var.a = (byte) 3;
+        Iterator it = ((Map) cu8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ye6) it.next()).onResume();
         }
-        "Chromecast Audio".equals(castDevice.e);
+    }
+
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        cu8 cu8Var = this.a;
+        cu8Var.a = (byte) 2;
+        Iterator it = ((Map) cu8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ye6) it.next()).onStart();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        cu8 cu8Var = this.a;
+        cu8Var.a = (byte) 4;
+        Iterator it = ((Map) cu8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ye6) it.next()).onStop();
+        }
     }
 }

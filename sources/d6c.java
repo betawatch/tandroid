@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public enum d6c extends e7c {
-    public d6c() {
-        super("Comment", 46);
-    }
+public enum d6c {
+    h(j6c.jg, j6c.kg, j6c.lg, j6c.yg, j6c.zg, j6c.Ag),
+    n(j6c.mg, j6c.ng, j6c.og, j6c.Bg, j6c.Cg, j6c.Dg),
+    r(j6c.pg, j6c.qg, j6c.rg, j6c.Eg, j6c.Fg, j6c.Gg),
+    s(j6c.sg, j6c.tg, j6c.ug, j6c.Hg, j6c.Ig, j6c.Jg),
+    w(j6c.vg, j6c.wg, j6c.xg, j6c.Kg, j6c.Lg, j6c.Mg);
 
-    @Override // e7c
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        d4c d4cVar = o4cVar.n;
-        char i = ul1Var.i();
-        if (i == 0) {
-            o4cVar.m(this);
-            ul1Var.a();
-            d4cVar.e.append((char) 65533);
-        } else if (i == '-') {
-            o4cVar.a(e7c.l0);
-        } else {
-            if (i != 65535) {
-                d4cVar.e.append(ul1Var.g('-', 0));
-                return;
-            }
-            o4cVar.l(this);
-            o4cVar.i();
-            o4cVar.c = e7c.a;
-        }
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+
+    d6c(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

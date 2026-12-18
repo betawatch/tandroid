@@ -1,127 +1,44 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class qwf extends oka {
-    public final /* synthetic */ e3 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qwf(e3 e3Var) {
-        super((byte) 2);
-        this.b = e3Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        try {
-            return ((wr2) this.b.d).entrySet().contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3(this.b, (char) 0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Object obj2;
-        if (!contains(obj)) {
-            return false;
-        }
-        Map.Entry entry = (Map.Entry) obj;
-        entry.getClass();
-        gnd gndVar = (gnd) this.b.e;
-        Object key = entry.getKey();
-        wr2 wr2Var = gndVar.c;
-        wr2Var.getClass();
-        try {
-            obj2 = wr2Var.remove(key);
-        } catch (ClassCastException | NullPointerException unused) {
-            obj2 = null;
-        }
-        Collection collection = (Collection) obj2;
-        if (collection == null) {
-            return true;
-        }
-        int size = collection.size();
-        collection.clear();
-        gndVar.d -= size;
-        return true;
-    }
-
-    @Override // oka, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        try {
-            if (collection != null) {
-                return ahf.a(this, collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            Iterator it = collection.iterator();
-            boolean z = false;
-            while (it.hasNext()) {
-                z |= remove(it.next());
-            }
-            return z;
-        }
-    }
-
-    @Override // oka, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        int ceil;
-        try {
-            if (collection != null) {
-                return super.retainAll(collection);
-            }
-            throw null;
-        } catch (UnsupportedOperationException unused) {
-            int size = collection.size();
-            if (size >= 3) {
-                ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+public abstract class qwf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = twf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
             } else {
-                if (size < 0) {
-                    ji6.j(ss9.j(size, "expectedSize cannot be negative but was: "));
-                    return false;
+                if (i2 < 0) {
+                    nn6.k(le9.l(i2, "negative size: "));
+                    return;
                 }
-                ceil = size + 1;
+                a = twf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-            HashSet hashSet = new HashSet(ceil);
-            for (Object obj : collection) {
-                if (contains(obj) && (obj instanceof Map.Entry)) {
-                    hashSet.add(((Map.Entry) obj).getKey());
-                }
-            }
-            gnd gndVar = (gnd) this.b.e;
-            ald aldVar = gndVar.a;
-            if (aldVar == null) {
-                aldVar = new ald(gndVar, gndVar.c);
-                gndVar.a = aldVar;
-            }
-            return aldVar.retainAll(hashSet);
+            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return ((wr2) this.b.d).size();
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            au3.e(d(i, i2, "index"));
+        }
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : twf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return twf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return twf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        nn6.k(le9.l(i2, "negative size: "));
+        return null;
     }
 }

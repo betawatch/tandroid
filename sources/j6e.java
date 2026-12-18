@@ -1,27 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class j6e extends c4 {
-    public static final Parcelable.Creator<j6e> CREATOR = new m5e((byte) 2);
-    public final int a;
-    public final ArrayList b;
-
-    public j6e(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.p(parcel, 3, this.b);
-        q9f.s(parcel, r);
-    }
+public final class j6e extends kpd {
 }

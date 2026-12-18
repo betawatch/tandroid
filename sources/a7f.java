@@ -1,49 +1,50 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class a7f {
-    public static int a(Context context, String str, int i, int i2, String str2) {
-        int noteProxyOpNoThrow;
-        if (context.checkPermission(str, i, i2) != -1) {
-            String permissionToOp = AppOpsManager.permissionToOp(str);
-            if (permissionToOp != null) {
-                if (str2 == null) {
-                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
-                    if (packagesForUid != null && packagesForUid.length > 0) {
-                        str2 = packagesForUid[0];
-                    }
-                }
-                int myUid = Process.myUid();
-                String packageName = context.getPackageName();
-                if (myUid != i2 || !Objects.equals(packageName, str2)) {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                } else if (Build.VERSION.SDK_INT >= 29) {
-                    AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
-                    noteProxyOpNoThrow = appOpsManager == null ? 1 : appOpsManager.checkOpNoThrow(permissionToOp, Binder.getCallingUid(), str2);
-                    if (noteProxyOpNoThrow == 0) {
-                        noteProxyOpNoThrow = appOpsManager != null ? appOpsManager.checkOpNoThrow(permissionToOp, i2, td.i(context)) : 1;
-                    }
-                } else {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                }
-                if (noteProxyOpNoThrow != 0) {
-                    return -2;
-                }
-            }
-            return 0;
-        }
-        return -1;
+public final class a7f extends t8f {
+    public final int e;
+    public final int f;
+
+    public a7f(byte[] bArr, int i, int i2) {
+        super(bArr);
+        t8f.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    public static int b(Context context, String str) {
-        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
+    @Override // t8f
+    public final byte f(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
+        }
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        }
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // t8f
+    public final int g() {
+        return this.f;
+    }
+
+    @Override // t8f
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // t8f
+    public final int m() {
+        return this.e;
     }
 }

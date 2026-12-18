@@ -1,54 +1,25 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class vhc extends d6 {
-    public final /* synthetic */ xhc a;
+public final class vhc extends c56 {
+    public final /* synthetic */ long t2;
+    public final /* synthetic */ xhc u2;
 
-    public vhc(xhc xhcVar) {
-        this.a = xhcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vhc(xhc xhcVar, Context context, int i, cu6 cu6Var, long j, e eVar, long j2) {
+        super(context, i, cu6Var, j, eVar, null);
+        this.u2 = xhcVar;
+        this.t2 = j2;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        ir5 ir5Var;
-        xhc xhcVar = this.a;
-        if (i == -1) {
-            if (xhcVar.J >= 0) {
-                ir5Var = ((e) xhcVar).parentLayout;
-                if (ir5Var.getFragmentStack().size() == 1) {
-                    xhcVar.I0();
-                    return;
-                }
-            }
-            xhcVar.finishFragment();
-            return;
-        }
-        if (i == 2) {
-            xhcVar.D0();
-            return;
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xhcVar.getParentActivity());
-            TL_account.Password password = xhcVar.U;
-            String M0 = (password == null || !password.has_password) ? ki6.M0(2131752553, null) : ki6.M0(2131752561, null);
-            String M02 = ki6.M0(2131752560, null);
-            String M03 = ki6.M0(2131754946, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.U = M0;
-            deVar.S = M02;
-            alertDialog$Builder.j(M03, new h3c(this, (byte) 4));
-            alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-            xhcVar.showDialog(deVar);
-            TextView textView = (TextView) deVar.d(-1);
-            if (textView != null) {
-                izb.X(textView, gyb.k7, null);
-            }
-        }
+    @Override // c56
+    public final boolean H0() {
+        TLRPC.Chat M0 = this.u2.b.getMessagesController().M0(Long.valueOf(this.t2));
+        return M0 != null && dg2.y(3, M0);
     }
 }

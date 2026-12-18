@@ -1,98 +1,237 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hd0 {
-    public final vt5 a;
-    public final vt5 b;
-    public final vt5 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final BitmapDrawable g;
-    public final Object h;
-    public final nd0[] i;
-    public final jd0 j;
+public abstract class hd0 extends FrameLayout {
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public float M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public dd0 R;
+    public final /* synthetic */ id0 S;
+    public long a;
+    public TLRPC.Document b;
+    public final gd0 c;
+    public final ac5 d;
+    public final ac5 e;
+    public float f;
+    public dd0 h;
+    public boolean n;
+    public final PorterDuffColorFilter r;
+    public final hn s;
+    public boolean w;
+    public float x;
+    public float y;
 
-    public hd0(vt5 vt5Var, vt5 vt5Var2, vt5 vt5Var3, String str, String str2, String str3, BitmapDrawable bitmapDrawable, Object obj, nd0[] nd0VarArr, jd0 jd0Var) {
-        this.a = vt5Var;
-        this.b = vt5Var2;
-        this.c = vt5Var3;
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.g = bitmapDrawable;
-        this.h = obj;
-        this.i = nd0VarArr;
-        this.j = jd0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hd0(id0 id0Var, Activity activity) {
+        super(activity);
+        this.S = id0Var;
+        this.d = new ac5();
+        this.e = new ac5();
+        this.f = 1.0f;
+        this.r = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+        this.s = new hn(200L, this, i83.g);
+        this.x = -1.0f;
+        this.L = Float.NaN;
+        gd0 gd0Var = new gd0((byte) 0, activity, this);
+        this.c = gd0Var;
+        gd0Var.getImageReceiver().M(1);
+        gd0Var.getImageReceiver().V0 = true;
+        setClipChildren(false);
+        addView(gd0Var, zdf.e(70, 70, 17));
     }
 
-    public static hd0 a(TLRPC.Chat chat, TLRPC.ChatFull chatFull, nd0... nd0VarArr) {
-        vt5 vt5Var;
-        String str;
-        TLRPC.ChatPhoto chatPhoto;
-        vt5 m = vt5.m(ilc.t0, 0, chat);
-        vt5 m2 = vt5.m(ilc.t0, 1, chat);
-        String str2 = null;
-        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        BitmapDrawable bitmapDrawable = (chat == null || (chatPhoto = chat.photo) == null) ? null : chatPhoto.strippedBitmap;
-        TLRPC.Photo photo = chatFull.chat_photo;
-        if (photo == null || photo.video_sizes.isEmpty()) {
-            vt5Var = null;
-            str = null;
+    public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {
+        float f5 = this.s.c;
+        if (f5 == 0.0f) {
+            canvas.drawCircle(f, f2, f4, paint);
+            return;
+        }
+        float U1 = cm.U1(f3, 0.0f, f5);
+        RectF rectF = cm.P;
+        rectF.set(f - f4, f2 - f4, f + f4, f2 + f4);
+        canvas.drawRoundRect(rectF, U1, U1, paint);
+    }
+
+    public final void b(dd0 dd0Var, boolean z) {
+        dd0 dd0Var2 = this.h;
+        if (dd0Var2 != null) {
+            this.e.d(dd0Var2.c, dd0Var2.d, dd0Var2.e, dd0Var2.f);
+            this.f = 0.0f;
+            this.S.n = true;
+        }
+        this.h = dd0Var;
+        this.n = z;
+        v18.e().k(v18.w4, new Object[0]);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        hd0 hd0Var;
+        Canvas canvas2;
+        this.H = getMeasuredWidth() / 2.0f;
+        this.I = getMeasuredHeight() / 2.0f;
+        id0 id0Var = this.S;
+        float measuredWidth = id0Var.W ? getMeasuredWidth() * 0.3f : cm.M(50.0f);
+        float f = this.w ? 1.0f : 0.0f;
+        hn hnVar = this.s;
+        hnVar.e(false, f);
+        float f2 = this.x;
+        if (f2 >= 0.0f) {
+            hnVar.e(true, f2);
+        }
+        float U1 = cm.U1(measuredWidth, getMeasuredWidth() / 2.0f, hnVar.c);
+        this.y = U1;
+        this.y = cm.U1(U1, cm.M(21.0f), id0Var.Q);
+        this.H = cm.U1(this.H, (getMeasuredWidth() - cm.M(12.0f)) - cm.M(21.0f), id0Var.Q);
+        canvas.save();
+        canvas.clipRect(0.0f, (-r2) / 2.0f, getMeasuredWidth(), (((id0Var.d - id0Var.c) / 2.0f) * id0Var.I) + getMeasuredHeight());
+        dd0 dd0Var = this.h;
+        if (dd0Var != null) {
+            int i = dd0Var.c;
+            int i2 = dd0Var.d;
+            int i3 = dd0Var.e;
+            int i4 = dd0Var.f;
+            ac5 ac5Var = this.d;
+            ac5Var.d(i, i2, i3, i4);
+            Paint paint = ac5Var.c;
+            float f3 = this.H;
+            float f4 = this.y;
+            float f5 = this.I;
+            ac5Var.b(f3 - f4, f5 - f4, f3 + f4, f5 + f4);
+            if (this.f != 1.0f) {
+                float f6 = this.H;
+                float f7 = this.y;
+                float f8 = f6 - f7;
+                float f9 = this.I;
+                float f10 = f9 - f7;
+                float f11 = f6 + f7;
+                float f12 = f9 + f7;
+                ac5 ac5Var2 = this.e;
+                ac5Var2.b(f8, f10, f11, f12);
+                Paint paint2 = ac5Var2.c;
+                paint2.setAlpha(v18.d4);
+                hd0Var = this;
+                hd0Var.a(canvas, this.H, this.I, measuredWidth, this.y, paint2);
+                paint.setAlpha((int) (hd0Var.f * 255.0f));
+                hd0Var.a(canvas, hd0Var.H, hd0Var.I, measuredWidth, hd0Var.y, paint);
+                float f13 = hd0Var.f + 0.064f;
+                hd0Var.f = f13;
+                if (f13 > 1.0f) {
+                    hd0Var.f = 1.0f;
+                }
+                hd0Var.invalidate();
+                canvas2 = canvas;
+            } else {
+                hd0Var = this;
+                paint.setAlpha(v18.d4);
+                canvas2 = canvas;
+                hd0Var.a(canvas2, hd0Var.H, hd0Var.I, measuredWidth, hd0Var.y, paint);
+            }
         } else {
-            TLRPC.VideoSize y = xf4.y(1000, chatFull.chat_photo.video_sizes);
-            vt5Var = vt5.j(y, chatFull.chat_photo);
-            str = xf4.s(null, y);
+            hd0Var = this;
+            canvas2 = canvas;
         }
-        if (vt5Var != null && vt5Var.p == 2) {
-            str2 = "g";
+        float U12 = cm.U1(cm.X1(hnVar.c, id0Var.W ? (int) ((measuredWidth * 2.0f) * 0.7f) : cm.M(70.0f), (int) (hd0Var.getMeasuredWidth() * 0.7f)), (int) (cm.M(42.0f) * 0.7f), id0Var.Q) / 2.0f;
+        gd0 gd0Var = hd0Var.c;
+        rm rmVar = gd0Var.e;
+        if (rmVar == null) {
+            ImageReceiver imageReceiver = gd0Var.a;
+            float f14 = hd0Var.H - U12;
+            float f15 = hd0Var.I - U12;
+            float f16 = U12 * 2.0f;
+            imageReceiver.h0(f14, f15, f16, f16);
+            gd0Var.a.p0((int) (f16 * 0.13f));
+            gd0Var.a.g(canvas2);
+            return;
         }
-        return new hd0(m, m2, vt5Var, str3, str2, str, bitmapDrawable, chat, nd0VarArr, null);
+        im imVar = rmVar.k;
+        if (imVar != null) {
+            imVar.p0((int) (2.0f * U12 * 0.13f));
+        }
+        rm rmVar2 = gd0Var.e;
+        float f17 = hd0Var.H;
+        float f18 = hd0Var.I;
+        rmVar2.setBounds((int) (f17 - U12), (int) (f18 - U12), (int) (f17 + U12), (int) (f18 + U12));
+        gd0Var.e.setColorFilter(hd0Var.r);
+        gd0Var.e.draw(canvas2);
     }
 
-    public static hd0 b(TLRPC.User user, int i, nd0... nd0VarArr) {
-        TLRPC.UserProfilePhoto userProfilePhoto;
-        vt5 m = vt5.m(ilc.t0, 0, user);
-        vt5 m2 = vt5.m(ilc.t0, 1, user);
-        BitmapDrawable bitmapDrawable = null;
-        String str = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        if (user != null && (userProfilePhoto = user.photo) != null) {
-            bitmapDrawable = userProfilePhoto.strippedBitmap;
+    public long getDuration() {
+        gd0 gd0Var = this.c;
+        ImageReceiver imageReceiver = gd0Var.getImageReceiver();
+        rm rmVar = gd0Var.e;
+        if (rmVar != null) {
+            imageReceiver = rmVar.k;
         }
-        return new hd0(m, m2, null, str, null, null, bitmapDrawable, user, nd0VarArr, new od0(i, uv7.G0, user));
+        if (imageReceiver == null || imageReceiver.x() == null) {
+            return 5000L;
+        }
+        return imageReceiver.x().n();
     }
 
-    public static hd0 c(TLRPC.User user, TLRPC.UserFull userFull, nd0... nd0VarArr) {
-        vt5 vt5Var;
-        String str;
-        TLRPC.UserProfilePhoto userProfilePhoto;
-        TLRPC.Photo photo;
-        vt5 m = vt5.m(ilc.t0, 0, userFull.user);
-        String str2 = null;
-        if (m == null && (photo = userFull.profile_photo) != null) {
-            m = vt5.i(xf4.x(photo.sizes, 500, false, null, false), userFull.profile_photo);
+    public ImageReceiver getImageReceiver() {
+        gd0 gd0Var = this.c;
+        ImageReceiver imageReceiver = gd0Var.getImageReceiver();
+        rm rmVar = gd0Var.e;
+        if (rmVar == null) {
+            return imageReceiver;
         }
-        vt5 vt5Var2 = m;
-        vt5 m2 = vt5.m(ilc.t0, 1, userFull.user);
-        String str3 = (m2 == null || !(m2.k instanceof TLRPC.TL_photoStrippedSize)) ? null : "b";
-        BitmapDrawable bitmapDrawable = (user == null || (userProfilePhoto = user.photo) == null) ? null : userProfilePhoto.strippedBitmap;
-        TLRPC.Photo photo2 = userFull.profile_photo;
-        if (photo2 == null || photo2.video_sizes.isEmpty()) {
-            vt5Var = null;
-            str = null;
+        im imVar = rmVar.k;
+        rmVar.setColorFilter(this.r);
+        return imVar;
+    }
+
+    @Override // android.view.View
+    public void invalidate() {
+        super.invalidate();
+        this.S.fragmentView.invalidate();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.S.W) {
+            super.onMeasure(i, i2);
         } else {
-            TLRPC.VideoSize y = xf4.y(1000, userFull.profile_photo.video_sizes);
-            vt5 j = vt5.j(y, userFull.profile_photo);
-            str = xf4.s(null, y);
-            vt5Var = j;
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(140.0f), TLObject.FLAG_30));
         }
-        if (vt5Var != null && vt5Var.p == 2) {
-            str2 = "g";
+    }
+
+    public void setExpanded(boolean z) {
+        im imVar;
+        if (this.w == z) {
+            return;
         }
-        return new hd0(vt5Var2, m2, vt5Var, str3, str2, str, bitmapDrawable, userFull.user, nd0VarArr, null);
+        this.w = z;
+        if (z) {
+            gd0 gd0Var = this.c;
+            rm rmVar = gd0Var.e;
+            if (rmVar != null && (imVar = rmVar.k) != null) {
+                imVar.v0(false);
+            }
+            gd0Var.a.v0(false);
+        }
+        v18.e().k(v18.w4, new Object[0]);
+        invalidate();
     }
 }

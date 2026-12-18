@@ -1,47 +1,35 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jjd extends b65 {
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class jjd extends TLObject {
+    public final ArrayList a = new ArrayList();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            kjd kjdVar = new kjd();
+            kjdVar.readParams(inputSerializedData, z);
+            if (TextUtils.isEmpty(kjdVar.b)) {
+                return;
+            }
+            this.a.add(kjdVar);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
-        return queryLocalInterface instanceof kid ? (kid) queryLocalInterface : new kid(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    @Override // rh0
-    public final yb4[] f() {
-        return xtd.b;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
-    }
-
-    @Override // rh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((kjd) arrayList.get(i)).serializeToStream(outputSerializedData);
+        }
     }
 }

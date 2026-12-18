@@ -1,35 +1,54 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.io.Serializable;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ez8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gz8 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ez8 implements dz8, Serializable {
+    public final List a;
 
-    public /* synthetic */ ez8(gz8 gz8Var, byte b) {
-        this.a = b;
-        this.b = gz8Var;
+    public ez8(List list) {
+        this.a = list;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        gz8 gz8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                gz8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new ez8(gz8Var, b2));
-                break;
-            default:
-                gz8Var.c.getMessagesController().a3(true);
-                break;
+    @Override // dz8
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
+            }
+            if (!((dz8) list.get(i)).apply(obj)) {
+                return false;
+            }
+            i++;
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ez8) {
+            return this.a.equals(((ez8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

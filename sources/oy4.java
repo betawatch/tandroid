@@ -1,358 +1,156 @@
 // default package
 
-import android.os.Build;
-import android.os.SystemClock;
-import j$.util.DesugarCollections;
-import java.io.File;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class oy4 {
-    public static final oy4 l = b(new nx4[0], new nx4[0], Collections.EMPTY_MAP, null, new ny4("", "", "", "", null), null);
-    public final nx4[] a;
-    public final nx4[] b;
-    public final Map c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public class oy4 extends ScrollView {
+    public final int a;
+    public final cu6 b;
+    public final ArrayList c;
     public final ny4 d;
-    public final kx4 e;
-    public final kx4 f;
-    public final kx4 g;
-    public final List h;
-    public final List i;
-    public final long[] j;
-    public final nx4[] k;
+    public int e;
+    public ly4 f;
+    public boolean h;
+    public int n;
 
-    public oy4(nx4[] nx4VarArr, nx4[] nx4VarArr2, Map map, ny4 ny4Var, kx4 kx4Var, kx4 kx4Var2, kx4 kx4Var3, List list, List list2) {
-        this.a = nx4VarArr;
-        this.b = nx4VarArr2;
-        this.c = map;
+    public oy4(Context context, int i) {
+        super(context);
+        this.b = new cu6();
+        this.c = new ArrayList();
+        this.a = i;
+        ny4 ny4Var = new ny4(this, context);
         this.d = ny4Var;
-        this.e = kx4Var;
-        this.f = kx4Var2;
-        this.g = kx4Var3;
-        this.h = list;
-        this.i = list2;
-        int length = nx4VarArr.length + nx4VarArr2.length;
-        long[] jArr = new long[length];
-        int i = 0;
-        while (i < length) {
-            jArr[i] = ((i < nx4VarArr.length ? nx4VarArr[i] : nx4VarArr2[i - nx4VarArr.length]).b() << 30) | i;
-            i++;
-        }
-        Arrays.sort(jArr);
-        long[] jArr2 = new long[length];
-        nx4[] nx4VarArr3 = new nx4[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            long j = jArr[i2];
-            int i3 = (int) (1073741823 & j);
-            jArr2[i2] = j >>> 30;
-            nx4VarArr3[i2] = i3 < nx4VarArr.length ? nx4VarArr[i3] : nx4VarArr2[i3 - nx4VarArr.length];
-        }
-        this.j = jArr2;
-        this.k = nx4VarArr3;
+        setVerticalScrollBarEnabled(false);
+        addView(ny4Var, zdf.c(-2.0f, -1));
     }
 
-    public static String a(String str, nx4 nx4Var, ny4 ny4Var) {
-        String str2 = nx4Var.e;
-        int lastIndexOf = str2 != null ? str2.lastIndexOf(47) : -1;
-        int i = 0;
-        String str3 = null;
-        String substring = lastIndexOf > 0 ? str2.substring(0, lastIndexOf) : null;
-        if (substring != null) {
-            jj2 jj2Var = ny4Var.e;
-            if (jj2Var != null) {
-                synchronized (jj2Var) {
-                    if (!"/sdcard".equals(substring)) {
-                        long elapsedRealtime = SystemClock.elapsedRealtime();
-                        if (((ArrayList) jj2Var.c) == null || elapsedRealtime - jj2Var.b > 10000) {
-                            jj2Var.c = bm.f1();
-                            jj2Var.b = elapsedRealtime;
-                        }
-                        while (true) {
-                            if (i >= ((ArrayList) jj2Var.c).size()) {
-                                break;
-                            }
-                            File file = (File) ((ArrayList) jj2Var.c).get(i);
-                            if (!substring.equals(file.getAbsolutePath())) {
-                                i++;
-                            } else if (i == 0) {
-                                str3 = ki6.M0(2131748909, null);
-                            } else {
-                                String f = Build.VERSION.SDK_INT >= 24 ? ui0.f(file) : null;
-                                if (f == null || f.isEmpty()) {
-                                    f = ki6.M0(2131745480, null);
-                                }
-                                str3 = f;
-                            }
-                        }
-                    } else {
-                        str3 = ki6.M0(2131748909, null);
-                    }
-                }
-            } else if (substring.matches("/storage/emulated/\\d+") || substring.equals("/sdcard")) {
-                str3 = ny4Var.d;
-            }
-            if (str3 != null) {
-                return str3;
-            }
+    public void a(eo5 eo5Var) {
+        ny4 ny4Var = this.d;
+        ArrayList arrayList = ny4Var.c;
+        oy4 oy4Var = ny4Var.r;
+        oy4Var.c.add(eo5Var);
+        if (!eo5Var.d) {
+            oy4Var.b.k(eo5Var.getUid(), eo5Var);
         }
-        if (str != null && !str.isEmpty()) {
-            return str;
+        AnimatorSet animatorSet = ny4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            ny4Var.a.setupEndValues();
+            ny4Var.a.cancel();
         }
-        if (substring != null) {
-            String substring2 = substring.substring(substring.lastIndexOf(47) + 1);
-            if (!substring2.isEmpty()) {
-                return substring2;
-            }
-        }
-        return ny4Var.d;
+        ny4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        ny4Var.a = animatorSet2;
+        animatorSet2.addListener(new my4(ny4Var, (byte) 1));
+        ny4Var.a.setDuration(150L);
+        ny4Var.d = eo5Var;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(ny4Var.d, (Property<eo5, Float>) View.SCALE_X, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(ny4Var.d, (Property<eo5, Float>) View.SCALE_Y, 0.01f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(ny4Var.d, (Property<eo5, Float>) View.ALPHA, 0.0f, 1.0f));
+        ny4Var.addView(eo5Var);
     }
 
-    public static oy4 b(nx4[] nx4VarArr, nx4[] nx4VarArr2, Map map, String str, ny4 ny4Var, oy4 oy4Var) {
-        int i;
-        my4 my4Var;
-        nx4 nx4Var;
-        String str2;
-        int i2;
-        int i3;
-        my4 my4Var2;
-        nx4 nx4Var2;
-        nx4[] nx4VarArr3 = nx4VarArr;
-        String str3 = ny4Var.a;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        int length = nx4VarArr3.length;
-        kx4 kx4Var = null;
-        my4 my4Var3 = null;
-        my4 my4Var4 = null;
-        Integer num = null;
-        Integer num2 = null;
-        int i4 = 0;
-        while (i4 < length) {
-            nx4 nx4Var3 = nx4VarArr3[i4];
-            if (my4Var3 == null) {
-                my4Var3 = new my4(1, 0, ny4Var.b, nx4Var3, nx4VarArr3.length);
-                arrayList2.add(0, my4Var3);
-            }
-            if (my4Var4 == null) {
-                my4Var2 = my4Var3;
-                i2 = length;
-                i3 = i4;
-                nx4Var2 = nx4Var3;
-                my4 my4Var5 = new my4(0, 0, str3, nx4Var2, nx4VarArr3.length + nx4VarArr2.length);
-                arrayList.add(0, my4Var5);
-                my4Var4 = my4Var5;
-            } else {
-                i2 = length;
-                i3 = i4;
-                my4Var2 = my4Var3;
-                nx4Var2 = nx4Var3;
-            }
-            my4Var2.a(nx4Var2);
-            String str4 = nx4Var2.e;
-            int i5 = nx4Var2.b;
-            my4Var4.a(nx4Var2);
-            my4 my4Var6 = (my4) hashMap.get(Integer.valueOf(i5));
-            if (my4Var6 == null) {
-                int i6 = nx4Var2.b;
-                my4Var6 = new my4(3, i6, a((String) map.get(Integer.valueOf(i6)), nx4Var2, ny4Var), nx4Var2, 16);
-                hashMap.put(Integer.valueOf(i5), my4Var6);
-                if (num != null || str == null || str4 == null || !str4.startsWith(str)) {
-                    arrayList.add(my4Var6);
-                } else {
-                    arrayList.add(0, my4Var6);
-                    num = Integer.valueOf(i5);
-                }
-            }
-            my4Var6.a(nx4Var2);
-            my4 my4Var7 = (my4) hashMap2.get(Integer.valueOf(i5));
-            if (my4Var7 == null) {
-                int i7 = nx4Var2.b;
-                my4Var7 = new my4(4, i7, a((String) map.get(Integer.valueOf(i7)), nx4Var2, ny4Var), nx4Var2, 16);
-                hashMap2.put(Integer.valueOf(i5), my4Var7);
-                if (num2 != null || str == null || str4 == null || !str4.startsWith(str)) {
-                    arrayList2.add(my4Var7);
-                } else {
-                    arrayList2.add(0, my4Var7);
-                    num2 = Integer.valueOf(i5);
-                }
-            }
-            my4Var7.a(nx4Var2);
-            i4 = i3 + 1;
-            nx4VarArr3 = nx4VarArr;
-            my4Var3 = my4Var2;
-            length = i2;
+    public void b() {
+        ny4 ny4Var = this.d;
+        ArrayList arrayList = ny4Var.c;
+        oy4 oy4Var = ny4Var.r;
+        oy4Var.h = true;
+        ArrayList arrayList2 = oy4Var.c;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        arrayList2.clear();
+        ArrayList arrayList4 = ny4Var.e;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList3);
+        for (int i = 0; i < arrayList3.size(); i++) {
+            ((eo5) arrayList3.get(i)).setOnClickListener(null);
         }
-        int length2 = nx4VarArr2.length;
-        my4 my4Var8 = null;
-        int i8 = 0;
-        while (true) {
-            if (i8 >= length2) {
-                break;
-            }
-            nx4 nx4Var4 = nx4VarArr2[i8];
-            if (my4Var8 == null) {
-                my4Var8 = new my4(2, 0, ny4Var.c, nx4Var4, nx4VarArr2.length);
-                int i9 = my4Var4 == null ? 0 : 1;
-                if (my4Var3 != null) {
-                    i9++;
-                }
-                arrayList.add(Math.min(i9, arrayList.size()), my4Var8);
-            }
-            my4 my4Var9 = my4Var8;
-            if (my4Var4 == null) {
-                i = length2;
-                my4Var = my4Var3;
-                nx4Var = nx4Var4;
-                my4 my4Var10 = new my4(0, 0, str3, nx4Var, nx4VarArr2.length);
-                arrayList.add(0, my4Var10);
-                my4Var4 = my4Var10;
-            } else {
-                i = length2;
-                my4Var = my4Var3;
-                nx4Var = nx4Var4;
-            }
-            my4Var9.a(nx4Var);
-            int i10 = nx4Var.b;
-            my4Var4.a(nx4Var);
-            my4 my4Var11 = (my4) hashMap.get(Integer.valueOf(i10));
-            if (my4Var11 == null) {
-                int i11 = nx4Var.b;
-                my4Var11 = new my4(3, i11, a((String) map.get(Integer.valueOf(i11)), nx4Var, ny4Var), nx4Var, 16);
-                hashMap.put(Integer.valueOf(i10), my4Var11);
-                if (num != null || str == null || (str2 = nx4Var.e) == null || !str2.startsWith(str)) {
-                    arrayList.add(my4Var11);
-                } else {
-                    arrayList.add(0, my4Var11);
-                    num = Integer.valueOf(i10);
-                }
-            }
-            my4Var11.a(nx4Var);
-            i8++;
-            my4Var3 = my4Var;
-            my4Var8 = my4Var9;
-            length2 = i;
+        AnimatorSet animatorSet = ny4Var.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            ny4Var.a.setupEndValues();
+            ny4Var.a.cancel();
         }
-        my4 my4Var12 = my4Var3;
-        ArrayList arrayList3 = new ArrayList(arrayList.size());
-        kx4 kx4Var2 = null;
-        kx4 kx4Var3 = null;
-        for (int i12 = 0; i12 < arrayList.size(); i12++) {
-            my4 my4Var13 = (my4) arrayList.get(i12);
-            byte b = my4Var13.a;
-            kx4 f = f(oy4Var, my4Var13.b(b == 0 || b == 3));
-            arrayList3.add(f);
-            if (my4Var13 == my4Var4) {
-                kx4Var3 = f;
-            } else if (my4Var13 == my4Var8) {
-                kx4Var2 = f;
-            }
+        ny4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        ny4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5((Object) ny4Var, (Object) arrayList3, (byte) 25));
+        arrayList.clear();
+        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+            eo5 eo5Var = (eo5) arrayList3.get(i2);
+            arrayList.add(ObjectAnimator.ofFloat(eo5Var, (Property<eo5, Float>) View.SCALE_X, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(eo5Var, (Property<eo5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+            arrayList.add(ObjectAnimator.ofFloat(eo5Var, (Property<eo5, Float>) View.ALPHA, 1.0f, 0.0f));
         }
-        ArrayList arrayList4 = new ArrayList(arrayList2.size());
-        for (int i13 = 0; i13 < arrayList2.size(); i13++) {
-            my4 my4Var14 = (my4) arrayList2.get(i13);
-            kx4 f2 = f(oy4Var, my4Var14.b(false));
-            arrayList4.add(f2);
-            if (my4Var14 == my4Var12) {
-                kx4Var = f2;
-            }
-        }
-        return new oy4(nx4VarArr, nx4VarArr2, map, ny4Var, kx4Var3, kx4Var, kx4Var2, DesugarCollections.unmodifiableList(arrayList3), DesugarCollections.unmodifiableList(arrayList4));
+        ny4Var.requestLayout();
     }
 
-    public static nx4[] e(nx4[] nx4VarArr, int i, nx4[] nx4VarArr2, int i2, int i3) {
-        nx4 nx4Var;
-        int i4;
-        nx4[] nx4VarArr3 = new nx4[(i3 - i2) + i];
-        int i5 = 0;
-        int i6 = 0;
-        while (i5 < i && i2 < i3) {
-            int i7 = i6 + 1;
-            if (nx4.a(nx4VarArr[i5], nx4VarArr2[i2]) <= 0) {
-                i4 = i5 + 1;
-                nx4Var = nx4VarArr[i5];
-            } else {
-                int i8 = i5;
-                nx4Var = nx4VarArr2[i2];
-                i2++;
-                i4 = i8;
-            }
-            nx4VarArr3[i6] = nx4Var;
-            i6 = i7;
-            i5 = i4;
+    public void c(eo5 eo5Var) {
+        ny4 ny4Var = this.d;
+        ArrayList arrayList = ny4Var.e;
+        ArrayList arrayList2 = ny4Var.c;
+        oy4 oy4Var = ny4Var.r;
+        oy4Var.h = true;
+        if (!eo5Var.d) {
+            oy4Var.b.l(eo5Var.getUid());
         }
-        while (i5 < i) {
-            nx4VarArr3[i6] = nx4VarArr[i5];
-            i6++;
-            i5++;
+        oy4Var.c.remove(eo5Var);
+        eo5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = ny4Var.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            ny4Var.a.cancel();
         }
-        while (i2 < i3) {
-            nx4VarArr3[i6] = nx4VarArr2[i2];
-            i6++;
-            i2++;
-        }
-        return nx4VarArr3;
+        ny4Var.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        ny4Var.a = animatorSet2;
+        animatorSet2.addListener(new v5((Object) ny4Var, (Object) eo5Var, (byte) 24));
+        ny4Var.a.setDuration(150L);
+        arrayList.clear();
+        arrayList.add(eo5Var);
+        arrayList2.clear();
+        arrayList2.add(ObjectAnimator.ofFloat(eo5Var, (Property<eo5, Float>) View.SCALE_X, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(eo5Var, (Property<eo5, Float>) View.SCALE_Y, 1.0f, 0.01f));
+        arrayList2.add(ObjectAnimator.ofFloat(eo5Var, (Property<eo5, Float>) View.ALPHA, 1.0f, 0.0f));
+        ny4Var.requestLayout();
     }
 
-    public static kx4 f(oy4 oy4Var, kx4 kx4Var) {
-        kx4 d = oy4Var != null ? oy4Var.d(kx4Var) : null;
-        if (d != null) {
-            nx4[] nx4VarArr = d.e;
-            nx4 nx4Var = d.d;
-            nx4 nx4Var2 = kx4Var.d;
-            nx4[] nx4VarArr2 = kx4Var.e;
-            if (nx4Var == nx4Var2 && nx4VarArr.length == nx4VarArr2.length) {
-                String str = d.c;
-                String str2 = kx4Var.c;
-                if (str != null ? str.equals(str2) : str2 == null) {
-                    for (int i = 0; i < nx4VarArr.length; i++) {
-                        if (nx4VarArr[i] == nx4VarArr2[i]) {
-                        }
-                    }
-                    return d;
-                }
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        float f = this.e;
+        float y = motionEvent.getY();
+        if (action != 0 || y <= f) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        return kx4Var;
+        return false;
     }
 
-    public final nx4 c(int i, boolean z) {
-        int binarySearch = Arrays.binarySearch(this.j, (z ? 4294967296L : 0L) | (i & 4294967295L));
-        if (binarySearch >= 0) {
-            return this.k[binarySearch];
-        }
-        return null;
+    public ViewGroup getSpansContainer() {
+        return this.d;
     }
 
-    public final kx4 d(kx4 kx4Var) {
-        if (kx4Var == null) {
-            return null;
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        if (this.h) {
+            this.h = false;
+            return false;
         }
-        byte b = kx4Var.a;
-        if (b == 0) {
-            return this.e;
-        }
-        if (b == 1) {
-            return this.f;
-        }
-        if (b == 2) {
-            return this.g;
-        }
-        List list = b == 4 ? this.i : this.h;
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            kx4 kx4Var2 = (kx4) list.get(i);
-            if (kx4Var2.a == b && kx4Var2.b == kx4Var.b) {
-                return kx4Var2;
-            }
-        }
-        return null;
+        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+        rect.top = le9.w(20.0f, this.n, rect.top);
+        rect.bottom = le9.w(50.0f, this.n, rect.bottom);
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    public void setDelegate(ly4 ly4Var) {
+        this.f = ly4Var;
     }
 }

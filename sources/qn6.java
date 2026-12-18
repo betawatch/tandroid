@@ -1,30 +1,49 @@
 // default package
 
-import java.util.TimerTask;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qn6 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rn6 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qn6 {
+    public static final qn6 b = a(new Locale[0]);
+    public final sn6 a;
 
-    public /* synthetic */ qn6(rn6 rn6Var, byte b) {
-        this.a = b;
-        this.b = rn6Var;
+    public qn6(sn6 sn6Var) {
+        this.a = sn6Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                bm.f3(new g76(this, (byte) 15));
-                break;
-            default:
-                if (this.b.U != null) {
-                    bm.f3(new g76(this, (byte) 16));
-                    break;
-                }
-                break;
+    public static qn6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new qn6(new tn6(gj0.e(localeArr))) : new qn6(new rn6(localeArr));
+    }
+
+    public static qn6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
         }
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = pn6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
+        }
+        return a(localeArr);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof qn6) {
+            return this.a.equals(((qn6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -1,21 +1,126 @@
 // default package
 
-import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tn5 {
-    public final Uri a;
-    public final is4 b;
-    public final String c;
-    public final String d;
-    public final String e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tn5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vn5 b;
+    public final /* synthetic */ String c;
 
-    public tn5(Uri uri, is4 is4Var, String str, String str2, String str3) {
-        this.a = uri;
-        this.b = is4Var;
+    public /* synthetic */ tn5(vn5 vn5Var, String str, byte b) {
+        this.a = b;
+        this.b = vn5Var;
         this.c = str;
-        this.d = str2;
-        this.e = str3;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v1, types: [on6] */
+    /* JADX WARN: Type inference failed for: r3v0 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r9v1 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v5 */
+    /* JADX WARN: Type inference failed for: r9v7 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String K;
+        String str;
+        ?? r3 = 0;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                vn5 vn5Var = this.b;
+                String str2 = this.c;
+                vn5Var.getClass();
+                cm.f3(new tn5(vn5Var, str2, b));
+                break;
+            case 1:
+                vn5 vn5Var2 = this.b;
+                String str3 = this.c;
+                ica icaVar = vn5Var2.f;
+                xn5 xn5Var = vn5Var2.M;
+                icaVar.g(str3, true, xn5Var.S || xn5Var.T, true, false, 0L, false, 0, 0);
+                iu3 iu3Var = Utilities.g;
+                tn5 tn5Var = new tn5(vn5Var2, str3, (byte) 2);
+                vn5Var2.h = tn5Var;
+                iu3Var.b(tn5Var);
+                break;
+            default:
+                vn5 vn5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = vn5Var3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    String S0 = on6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = gz2.m(r3, user.first_name, user.last_name).toLowerCase();
+                            K = muc.p(user);
+                        } else if (tLObject instanceof TLRPC.Chat) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            String str5 = chat.title;
+                            K = dg2.K(chat, r3);
+                            str = str5;
+                        } else {
+                            i2++;
+                            r3 = 0;
+                        }
+                        String S02 = on6.D0().S0(str, true, r3);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r3;
+                        int i3 = r3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str6 = strArr[i3];
+                                ?? r9 = (str.startsWith(str6) || le9.t(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || le9.t(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
+                                if (r9 != 0) {
+                                    if (r9 != 1) {
+                                        arrayList3.add(cm.s0(y40.i("@", K), null, "@" + str6));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(cm.s0(user2.first_name, user2.last_name, str6));
+                                    } else if (tLObject instanceof TLRPC.Chat) {
+                                        arrayList3.add(cm.s0(((TLRPC.Chat) tLObject).title, null, str6));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r9;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r3 = 0;
+                    }
+                    cm.f3(new dn4(vn5Var3, arrayList2, arrayList3, (byte) 21));
+                    break;
+                } else {
+                    cm.f3(new dn4(vn5Var3, new ArrayList(), new ArrayList(), (byte) 21));
+                    break;
+                }
+        }
     }
 }

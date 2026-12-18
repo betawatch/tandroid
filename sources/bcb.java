@@ -1,71 +1,83 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class bcb {
-    public final om a;
-    public lp2 b;
+    public final lcb a;
+    public gcb b;
+    public gcb c;
+    public gcb d;
+    public xbb h;
+    public xbb i;
+    public xbb j;
+    public xbb k;
+    public TL_stars.TL_starGiftUnique l;
+    public long m;
+    public u8b r;
+    public u8b s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    public bcb(int i, View view) {
-        this.a = new om(bm.M(i), view);
+    public bcb(lcb lcbVar) {
+        this.a = lcbVar;
+        lcbVar.c.addOnAttachStateChangeListener(new jd(this, (byte) 20));
     }
 
-    public final om a(TLObject tLObject, int i, boolean z) {
-        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
-    }
-
-    public final om b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
-        om omVar = this.a;
-        if (chat != null) {
-            if (chat.verified) {
-                lp2 lp2Var = this.b;
-                if (lp2Var == null) {
-                    lp2Var = new lp2(gyb.c1, gyb.g1);
-                }
-                this.b = lp2Var;
-                omVar.g(lp2Var, z);
-                omVar.k(null);
-                return omVar;
-            }
-            if (si3.f(chat.emoji_status) != 0) {
-                omVar.j(si3.f(chat.emoji_status), z);
-                omVar.k(Integer.valueOf(i));
-                return omVar;
-            }
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        xbb xbbVar = this.h;
+        if (xbbVar != null) {
+            xbbVar.a();
         }
-        if (user != null) {
-            if (user.verified) {
-                lp2 lp2Var2 = this.b;
-                if (lp2Var2 == null) {
-                    lp2Var2 = new lp2(gyb.c1, gyb.g1);
-                }
-                this.b = lp2Var2;
-                omVar.g(lp2Var2, z);
-                omVar.k(null);
-                return omVar;
-            }
-            if (si3.f(user.emoji_status) != 0) {
-                omVar.j(si3.f(user.emoji_status), z);
-                omVar.k(Integer.valueOf(i));
-                return omVar;
-            }
-            if (user.premium) {
-                omVar.g(yt8.d().e, z);
-                omVar.k(Integer.valueOf(i));
-                return omVar;
-            }
+        xbb xbbVar2 = this.i;
+        if (xbbVar2 != null) {
+            xbbVar2.a();
         }
-        omVar.g(null, z);
-        omVar.k(null);
-        return omVar;
+        xbb xbbVar3 = this.j;
+        if (xbbVar3 != null) {
+            xbbVar3.a();
+        }
+        xbb xbbVar4 = this.k;
+        if (xbbVar4 != null) {
+            xbbVar4.a();
+        }
+        c();
     }
 
-    public bcb(FrameLayout frameLayout) {
-        this(18, frameLayout);
+    public final void b() {
+        if (!this.o || this.v) {
+            return;
+        }
+        this.v = true;
+        cm.f3(new vbb(this, (byte) 1));
+    }
+
+    public final void c() {
+        if (this.o) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((zbb) obj).a();
+        }
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

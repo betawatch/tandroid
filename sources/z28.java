@@ -1,303 +1,247 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Message;
+import android.os.RemoteException;
+import android.provider.Settings;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class z28 extends ff9 implements jt3 {
-    public static final Paint I;
-    public static final Paint J;
-    public static final TextPaint K;
-    public static final TextPaint L;
-    public static final TextPaint M;
-    public static final TextPaint N;
-    public static final TextPaint O;
-    public static final TextPaint P;
-    public static final DecelerateInterpolator Q;
-    public String E;
-    public String F;
-    public String G;
-    public String H;
-    public long a;
-    public float b;
-    public float c;
-    public long d;
-    public float e;
-    public float f;
-    public boolean h;
-    public View n;
-    public db7 r;
-    public int s;
-    public boolean w;
-    public boolean x;
-    public Drawable y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class z28 implements Handler.Callback, ServiceConnection {
+    public final Context a;
+    public final Handler b;
+    public final HashMap c = new HashMap();
+    public HashSet d = new HashSet();
 
-    static {
-        Paint paint = new Paint();
-        I = paint;
-        Paint paint2 = new Paint(1);
-        J = paint2;
-        TextPaint textPaint = new TextPaint(1);
-        K = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        L = textPaint2;
-        TextPaint textPaint3 = new TextPaint(1);
-        M = textPaint3;
-        TextPaint textPaint4 = new TextPaint(1);
-        N = textPaint4;
-        TextPaint textPaint5 = new TextPaint(1);
-        O = textPaint5;
-        TextPaint textPaint6 = new TextPaint(1);
-        P = textPaint6;
-        Q = new DecelerateInterpolator();
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(-14209998);
-        textPaint.setColor(-1);
-        textPaint2.setColor(-1);
-        textPaint3.setColor(-10327179);
-        textPaint4.setColor(-10327179);
-        textPaint5.setColor(-1);
-        textPaint6.setColor(-1);
-        textPaint.setTypeface(bm.o());
-        textPaint2.setTypeface(bm.o());
-        textPaint4.setTypeface(bm.o());
-        textPaint5.setTypeface(bm.o());
-        textPaint6.setTypeface(bm.o());
+    public z28(Context context) {
+        this.a = context;
+        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper(), this);
     }
 
-    @Override // jt3
-    public final void C(boolean z) {
-        a();
+    public final void a(y28 y28Var) {
+        boolean z;
+        ArrayDeque arrayDeque = y28Var.d;
+        ComponentName componentName = y28Var.a;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
+        }
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        if (y28Var.b) {
+            z = true;
+        } else {
+            Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
+            Context context = this.a;
+            boolean bindService = context.bindService(component, this, 33);
+            y28Var.b = bindService;
+            if (bindService) {
+                y28Var.e = 0;
+            } else {
+                Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
+                context.unbindService(this);
+            }
+            z = y28Var.b;
+        }
+        if (!z || y28Var.c == null) {
+            b(y28Var);
+            return;
+        }
+        while (true) {
+            w28 w28Var = (w28) arrayDeque.peek();
+            if (w28Var == null) {
+                break;
+            }
+            try {
+                if (Log.isLoggable("NotifManCompat", 3)) {
+                    Log.d("NotifManCompat", "Sending task " + w28Var);
+                }
+                w28Var.a(y28Var.c);
+                arrayDeque.remove();
+            } catch (DeadObjectException unused) {
+                if (Log.isLoggable("NotifManCompat", 3)) {
+                    Log.d("NotifManCompat", "Remote service has died: " + componentName);
+                }
+            } catch (RemoteException e) {
+                Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+            }
+        }
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        b(y28Var);
     }
 
-    @Override // jt3
-    public final void O(String str) {
-        b(true, 1.0f);
-        a();
+    public final void b(y28 y28Var) {
+        ComponentName componentName = y28Var.a;
+        ArrayDeque arrayDeque = y28Var.d;
+        Handler handler = this.b;
+        if (handler.hasMessages(3, componentName)) {
+            return;
+        }
+        int i = y28Var.e;
+        int i2 = i + 1;
+        y28Var.e = i2;
+        if (i2 <= 6) {
+            int i3 = (1 << i) * 1000;
+            if (Log.isLoggable("NotifManCompat", 3)) {
+                Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
+            }
+            handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
+            return;
+        }
+        Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + y28Var.e + " retries");
+        arrayDeque.clear();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x004a  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x005c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        String s;
-        db7 db7Var = this.r;
-        if (db7Var != null) {
-            TLRPC.Message message = db7Var.k;
-            if (message.media != null) {
-                if (TextUtils.isEmpty(message.attachPath) || !new File(this.r.k.attachPath).exists()) {
-                    xf4.H(ilc.t0);
-                    if (!xf4.O(this.r.k, false, true).exists()) {
-                        s = xf4.s(null, this.r.F0());
-                        this.x = false;
-                        if (s != null) {
-                            this.h = false;
-                            this.w = false;
-                            this.x = true;
-                            lt3.q(this.r.K1).v(this);
-                        } else {
-                            lt3.q(this.r.K1).a(s, null, this);
-                            boolean U = xf4.H(this.r.K1).U(s);
-                            this.w = U;
-                            if (U) {
-                                this.h = true;
-                                Float s2 = ut5.z().s(s);
-                                if (s2 == null) {
-                                    s2 = Float.valueOf(0.0f);
-                                }
-                                b(false, s2.floatValue());
-                            } else {
-                                this.h = false;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        HashSet hashSet;
+        int i = message.what;
+        dw5 dw5Var = null;
+        if (i == 0) {
+            w28 w28Var = (w28) message.obj;
+            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
+            synchronized (a38.c) {
+                if (string != null) {
+                    if (!string.equals(a38.d)) {
+                        String[] split = string.split(":", -1);
+                        HashSet hashSet2 = new HashSet(split.length);
+                        for (String str : split) {
+                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
+                            if (unflattenFromString != null) {
+                                hashSet2.add(unflattenFromString.getPackageName());
                             }
                         }
-                        this.n.invalidate();
+                        a38.e = hashSet2;
+                        a38.d = string;
                     }
                 }
-                s = null;
-                this.x = false;
-                if (s != null) {
-                }
-                this.n.invalidate();
+                hashSet = a38.e;
             }
-        }
-        this.w = false;
-        this.x = true;
-        this.h = false;
-        b(false, 0.0f);
-        lt3.q(this.r.K1).v(this);
-        this.n.invalidate();
-    }
-
-    public final void b(boolean z, float f) {
-        if (z) {
-            this.c = this.e;
-        } else {
-            this.e = f;
-            this.c = f;
-        }
-        this.H = String.format("%d%%", Integer.valueOf((int) (100.0f * f)));
-        if (f != 1.0f) {
-            this.f = 1.0f;
-        }
-        this.b = f;
-        this.d = 0L;
-        this.a = System.currentTimeMillis();
-        this.n.invalidate();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        String upperCase;
-        int M2;
-        TextPaint textPaint;
-        Rect bounds = getBounds();
-        int width = bounds.width();
-        int height = bounds.height();
-        canvas.save();
-        canvas.translate(bounds.left, bounds.top);
-        canvas.drawRect(0.0f, 0.0f, width, height, I);
-        int E = ft8.E(240.0f, height, 2);
-        int E2 = ft8.E(48.0f, width, 2);
-        Drawable drawable = this.y;
-        drawable.setBounds(E2, E, bm.M(48.0f) + E2, bm.M(48.0f) + E);
-        drawable.draw(canvas);
-        canvas.drawText(this.E, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, bm.M(31.0f) + E, K);
-        canvas.drawText(this.F, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, bm.M(96.0f) + E, L);
-        canvas.drawText(this.G, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, bm.M(125.0f) + E, M);
-        if (this.x) {
-            upperCase = ki6.M0(2131747448, null);
-            textPaint = P;
-            M2 = 0;
-        } else {
-            upperCase = this.w ? ki6.M0(2131752564, null).toUpperCase() : ki6.M0(2131743814, null);
-            M2 = bm.M(28.0f);
-            textPaint = N;
-        }
-        canvas.drawText(upperCase, (width - ((int) Math.ceil(textPaint.measureText(upperCase)))) / 2, ss9.v(235.0f, E, M2), textPaint);
-        if (this.h) {
-            if (this.H != null) {
-                canvas.drawText(this.H, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, bm.M(210.0f) + E, O);
-            }
-            int E3 = ft8.E(240.0f, width, 2);
-            int M3 = bm.M(232.0f) + E;
-            Paint paint = J;
-            paint.setColor(-10327179);
-            paint.setAlpha((int) (this.f * 255.0f));
-            float f = M3;
-            canvas.drawRect(((int) (bm.M(240.0f) * this.e)) + E3, f, bm.M(240.0f) + E3, bm.M(2.0f) + M3, paint);
-            paint.setColor(-1);
-            paint.setAlpha((int) (this.f * 255.0f));
-            float f2 = E3;
-            canvas.drawRect(f2, f, (bm.M(240.0f) * this.e) + f2, bm.M(2.0f) + M3, paint);
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.a;
-            this.a = currentTimeMillis;
-            float f3 = this.e;
-            if (f3 != 1.0f) {
-                float f4 = this.b;
-                if (f3 != f4) {
-                    float f5 = this.c;
-                    float f6 = f4 - f5;
-                    if (f6 > 0.0f) {
-                        long j2 = this.d + j;
-                        this.d = j2;
-                        if (j2 >= 300) {
-                            this.e = f4;
-                            this.c = f4;
-                            this.d = 0L;
+            if (!hashSet.equals(this.d)) {
+                this.d = hashSet;
+                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
+                HashSet hashSet3 = new HashSet();
+                for (ResolveInfo resolveInfo : queryIntentServices) {
+                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
+                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+                        ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+                        if (resolveInfo.serviceInfo.permission != null) {
+                            Log.w("NotifManCompat", "Permission present on component " + componentName + ", not adding listener record.");
                         } else {
-                            this.e = (Q.getInterpolation(j2 / 300.0f) * f6) + f5;
+                            hashSet3.add(componentName);
                         }
                     }
-                    this.n.invalidate();
                 }
-            }
-            float f7 = this.e;
-            if (f7 >= 1.0f && f7 == 1.0f) {
-                float f8 = this.f;
-                if (f8 != 0.0f) {
-                    float f9 = f8 - (j / 200.0f);
-                    this.f = f9;
-                    if (f9 <= 0.0f) {
-                        this.f = 0.0f;
+                Iterator it = hashSet3.iterator();
+                while (it.hasNext()) {
+                    ComponentName componentName2 = (ComponentName) it.next();
+                    if (!this.c.containsKey(componentName2)) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Adding listener record for " + componentName2);
+                        }
+                        this.c.put(componentName2, new y28(componentName2));
                     }
-                    this.n.invalidate();
+                }
+                Iterator it2 = this.c.entrySet().iterator();
+                while (it2.hasNext()) {
+                    Map.Entry entry = (Map.Entry) it2.next();
+                    if (!hashSet3.contains(entry.getKey())) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
+                        }
+                        y28 y28Var = (y28) entry.getValue();
+                        if (y28Var.b) {
+                            this.a.unbindService(this);
+                            y28Var.b = false;
+                        }
+                        y28Var.c = null;
+                        it2.remove();
+                    }
                 }
             }
+            for (y28 y28Var2 : this.c.values()) {
+                y28Var2.d.add(w28Var);
+                a(y28Var2);
+            }
+        } else if (i == 1) {
+            x28 x28Var = (x28) message.obj;
+            ComponentName componentName3 = x28Var.a;
+            IBinder iBinder = x28Var.b;
+            y28 y28Var3 = (y28) this.c.get(componentName3);
+            if (y28Var3 != null) {
+                int i2 = cw5.a;
+                if (iBinder != null) {
+                    IInterface queryLocalInterface = iBinder.queryLocalInterface(dw5.g);
+                    if (queryLocalInterface == null || !(queryLocalInterface instanceof dw5)) {
+                        bw5 bw5Var = new bw5();
+                        bw5Var.a = iBinder;
+                        dw5Var = bw5Var;
+                    } else {
+                        dw5Var = (dw5) queryLocalInterface;
+                    }
+                }
+                y28Var3.c = dw5Var;
+                y28Var3.e = 0;
+                a(y28Var3);
+                return true;
+            }
+        } else if (i == 2) {
+            y28 y28Var4 = (y28) this.c.get((ComponentName) message.obj);
+            if (y28Var4 != null) {
+                if (y28Var4.b) {
+                    this.a.unbindService(this);
+                    y28Var4.b = false;
+                }
+                y28Var4.c = null;
+                return true;
+            }
+        } else {
+            if (i != 3) {
+                return false;
+            }
+            y28 y28Var5 = (y28) this.c.get((ComponentName) message.obj);
+            if (y28Var5 != null) {
+                a(y28Var5);
+                return true;
+            }
         }
-        canvas.restore();
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.n.getMeasuredHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.n.getMeasuredWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        return this.n.getMeasuredHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        return this.n.getMeasuredWidth();
-    }
-
-    @Override // jt3
-    public final int getObserverTag() {
-        return this.s;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -1;
-    }
-
-    @Override // jt3
-    public final void i(long j, long j2) {
-        if (!this.h) {
-            a();
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Connected to service " + componentName);
         }
-        b(true, Math.min(1.0f, j / j2));
+        this.b.obtainMessage(1, new x28(componentName, iBinder)).sendToTarget();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Drawable drawable = this.y;
-        if (drawable != null) {
-            drawable.setAlpha(i);
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Disconnected from service " + componentName);
         }
-        I.setAlpha(i);
-        K.setAlpha(i);
-        L.setAlpha(i);
-        M.setAlpha(i);
-        N.setAlpha(i);
-        O.setAlpha(i);
-        P.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    @Override // jt3
-    public final void m(long j, long j2) {
+        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

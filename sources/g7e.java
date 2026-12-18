@@ -1,27 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
+import android.os.Looper;
+import android.util.SparseArray;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class g7e extends c4 {
-    public static final Parcelable.Creator<g7e> CREATOR = new m5e((byte) 5);
-    public final int a;
-    public final ParcelFileDescriptor b;
+public final class g7e implements OnCompleteListener, Runnable {
+    public static final yo9 d = new yo9(Looper.getMainLooper());
+    public static final SparseArray e = new SparseArray(2);
+    public static final AtomicInteger f = new AtomicInteger();
+    public int a;
+    public hde b;
+    public Task c;
 
-    public g7e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+    public final void a() {
+        if (this.c == null || this.b == null) {
+            return;
+        }
+        e.delete(this.a);
+        d.removeCallbacks(this);
+        hde hdeVar = this.b;
+        if (hdeVar != null) {
+            Task task = this.c;
+            int i = hde.d;
+            hdeVar.a(task);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.k(parcel, 3, this.b, i);
-        q9f.s(parcel, r);
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        this.c = task;
+        a();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        e.delete(this.a);
     }
 }

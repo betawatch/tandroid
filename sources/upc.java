@@ -1,107 +1,57 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class upc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class upc extends pu2 {
+    public final /* synthetic */ byte d;
 
-    public upc(wpc wpcVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = wpcVar.b;
-        this.b = wpcVar.i;
-        this.c = wpcVar.j;
-        arrayList.add(wpcVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ upc(byte b) {
+        super((byte) 3);
+        this.d = b;
     }
 
-    public final wpc a() {
-        ArrayList arrayList = this.d;
-        wpc wpcVar = null;
-        if (arrayList.isEmpty()) {
-            return null;
+    @Override // chd
+    public final void v(Canvas canvas, qgd qgdVar) {
+        byte b = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bitmap a = qgdVar.a();
+                Paint paint = (Paint) this.a;
+                paint.setAlpha(qgdVar.a);
+                canvas.save();
+                canvas.concat(qgdVar.c);
+                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
+                canvas.restore();
+                b(canvas, qgdVar.c(), qgdVar);
+                break;
+            case 1:
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(qgdVar.b());
+                paint2.setAlpha(qgdVar.a);
+                canvas.drawRect(qgdVar.b, paint2);
+                b(canvas, qgdVar.c(), qgdVar);
+                break;
+            default:
+                Paint paint3 = (Paint) obj;
+                paint3.setColor(qgdVar.j);
+                paint3.setAlpha(qgdVar.a);
+                canvas.drawRect(qgdVar.b, paint3);
+                Paint paint4 = (Paint) this.c;
+                paint4.setShader(null);
+                paint4.setColor(qgdVar.e());
+                Bitmap bitmap = qgdVar.k;
+                paint4.setAlpha(qgdVar.a);
+                canvas.save();
+                canvas.concat(qgdVar.d);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
+                canvas.restore();
+                break;
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wpc wpcVar2 = (wpc) obj;
-            if (wpcVar2.b()) {
-                return wpcVar2;
-            }
-        }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            wpc wpcVar3 = (wpc) arrayList.get(i2);
-            if (wpcVar3.k < j && xpc.C0(wpcVar3.m)) {
-                j = wpcVar3.k;
-                wpcVar = wpcVar3;
-            }
-        }
-        return wpcVar != null ? wpcVar : (wpc) arrayList.get(0);
-    }
-
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
-        }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
-        }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        return Math.abs(min + (-240)) < 55 ? uv7.O3 : Math.abs(min + (-144)) < 55 ? uv7.Z1 : min;
-    }
-
-    public final String toString() {
-        String str;
-        boolean z = joa.N0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (!z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(b());
-            sb.append("p");
-            if (z2) {
-                str2 = " (" + ki6.M0(2131746092, null) + ")";
-            }
-            sb.append(str2);
-            return sb.toString();
-        }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(this.b);
-        sb2.append("x");
-        sb2.append(this.c);
-        if (z2) {
-            str = " (" + ki6.M0(2131746092, null) + ")";
-        } else {
-            str = "";
-        }
-        sb2.append(str);
-        sb2.append("\n");
-        ArrayList arrayList = this.d;
-        sb2.append(bm.j0((long) ((wpc) arrayList.get(0)).l, false, false).replace(" ", ""));
-        sb2.append("/s");
-        if (((wpc) arrayList.get(0)).m != null) {
-            str2 = ", " + ((wpc) arrayList.get(0)).m;
-        }
-        sb2.append(str2);
-        return sb2.toString();
     }
 }

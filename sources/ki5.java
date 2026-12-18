@@ -1,15 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ki5 extends pm {
-    @Override // pm, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(bm.M(-2.0f), bm.M(0.0f));
-        super.draw(canvas);
-        canvas.restore();
+public final class ki5 extends sn9 {
+    public final /* synthetic */ rk5 a;
+
+    public ki5(rk5 rk5Var) {
+        this.a = rk5Var;
+    }
+
+    @Override // sn9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        rk5 rk5Var = this.a;
+        rk5Var.b.invalidate();
+        rk5Var.S3.invalidate();
     }
 }

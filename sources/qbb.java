@@ -1,74 +1,126 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.tgnet.tl.TL_stats;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qbb {
-    public String A;
-    public boolean B;
-    public boolean C;
-    public String D;
-    public String E;
-    public String F;
-    public boolean G;
-    public boolean H;
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public String p;
-    public String q;
-    public boolean r;
-    public boolean s;
-    public String t;
-    public String u;
-    public String v;
-    public boolean w;
-    public boolean x;
-    public String y;
-    public String z;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qbb extends View implements c6c {
+    public final dcb a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public static cia a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
-        String str;
-        double d = tL_statsAbsValueAndPrev.current;
-        double d2 = tL_statsAbsValueAndPrev.previous;
-        int i = (int) (d - d2);
-        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
-        String p0 = bm.p0((int) tL_statsAbsValueAndPrev.current, 0);
-        boolean z = true;
-        if (i != 0 && abs != 0.0f) {
-            int i2 = (int) abs;
-            if (abs == i2) {
-                Locale locale = Locale.ENGLISH;
-                str = ((i > 0 ? "+" : "") + bm.p0(i, 0)) + " (" + i2 + "%)";
-            } else {
-                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + bm.p0(i, 0), Float.valueOf(abs), "%");
-            }
+    public qbb(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        l7c l7cVar = m7c.a;
+        dcb dcbVar = new dcb(this, starGift, 60, 0.27f);
+        this.a = dcbVar;
+        dcbVar.O = (byte) 3;
+        ld0 ld0Var = new ld0((f6c) null);
+        ld0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.p0(cm.M(30.0f));
+        imageReceiver.T(tLObject, ld0Var, null);
+        paint.setColor(j6c.v0(null, j6c.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(cm.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -cm.M(8.0f));
+        path.lineTo(cm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, cm.M(8.0f));
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (cm.M(156.0f) / 2);
+        int height = (getHeight() / 2) - cm.M(30.0f);
+        int M = cm.M(60.0f) + width;
+        int M2 = cm.M(60.0f) + height;
+        dcb dcbVar = this.a;
+        dcbVar.setBounds(width, height, M, M2);
+        dcbVar.draw(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (cm.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        float M3 = cm.M(60.0f);
+        float M4 = cm.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(cm.M(96.0f) + width, height, M3, M4);
+        imageReceiver.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(100.0f), TLObject.FLAG_30));
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        Paint paint = this.d;
+        try {
+            int i = j6c.y6;
+            paint.setColor(j6c.v0(null, i, false));
+            paint.setColor(j6c.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        boolean z2 = i >= 0;
-        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
-            z = false;
-        }
-        Boolean valueOf = Boolean.valueOf(z2);
-        Boolean valueOf2 = Boolean.valueOf(z);
-        cia ciaVar = new cia((byte) 16, false);
-        ciaVar.b = p0;
-        ciaVar.e = str;
-        ciaVar.c = valueOf;
-        ciaVar.d = valueOf2;
-        return ciaVar;
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public qbb(Context context, TL_stars.StarGift starGift) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        l7c l7cVar = m7c.a;
+        dcb dcbVar = new dcb(this, starGift, 60, 0.27f);
+        this.a = dcbVar;
+        dcbVar.O = (byte) 3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.p0(cm.M(30.0f));
+        imageReceiver.f0(lqa.a(60, "fragment"));
+        paint.setColor(j6c.v0(null, j6c.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(cm.M(2.33f));
+        path.rewind();
+        path.moveTo(0.0f, -cm.M(8.0f));
+        path.lineTo(cm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, cm.M(8.0f));
     }
 }

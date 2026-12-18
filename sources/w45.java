@@ -1,70 +1,182 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.lang.reflect.Array;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class w45 {
-    public static final Paint a;
-    public static final LinearGradient b;
-    public static final Matrix c;
-    public static final RectF d;
-    public static int e;
-    public static int f;
-    public static final ColorFilter[][] g;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class w45 extends Drawable {
+    public final Paint a;
+    private final Path b;
+    public boolean c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    public ValueAnimator g;
 
-    static {
+    public w45(int i) {
         Paint paint = new Paint(1);
-        a = paint;
-        Paint paint2 = new Paint(1);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
-        b = linearGradient;
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
-        c = new Matrix();
-        d = new RectF();
-        paint.setShader(linearGradient);
-        paint2.setShader(linearGradient2);
-        paint2.setStyle(Paint.Style.STROKE);
-        e = -16733772;
-        f = -14774554;
-        g = (ColorFilter[][]) Array.newInstance((Class<?>) ColorFilter.class, 2, 49);
+        this.a = paint;
+        this.b = new Path();
+        this.c = false;
+        this.d = 0.0f;
+        paint.setColor(i);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cm.M(1.33f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
-        if (f7 <= 0.01f) {
+    public final void a(Canvas canvas, float f, float f2, float f3) {
+        this.b.rewind();
+        float f4 = f3 * 4.0f;
+        float f5 = (f2 - f4) * f;
+        this.b.moveTo(18.25f * f, f5);
+        this.b.lineTo(27.0f * f, (f2 + f4) * f);
+        this.b.lineTo(f * 35.75f, f5);
+        canvas.drawPath(this.b, this.a);
+    }
+
+    public final void b(int i, boolean z) {
+        ValueAnimator valueAnimator;
+        float f = i == 0 ? 1.0f : 0.0f;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i != 0) {
+            boolean z2 = i == 2;
+            boolean z3 = z && this.e < 0.5f;
+            if (this.c != z2 || ((valueAnimator = this.g) != null && valueAnimator.isRunning())) {
+                this.c = z2;
+                ValueAnimator valueAnimator2 = this.g;
+                if (valueAnimator2 != null) {
+                    valueAnimator2.cancel();
+                }
+                if (z3) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z2 ? 1.0f : 0.0f);
+                    this.g = ofFloat;
+                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: v45
+                        public final /* synthetic */ w45 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator3) {
+                            byte b3 = b2;
+                            w45 w45Var = this.b;
+                            switch (b3) {
+                                case 0:
+                                    w45Var.e = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                                    w45Var.invalidateSelf();
+                                    break;
+                                default:
+                                    w45Var.d = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                                    w45Var.invalidateSelf();
+                                    break;
+                            }
+                        }
+                    });
+                    this.g.setDuration(260L);
+                    this.g.setInterpolator(i83.h);
+                    this.g.start();
+                } else {
+                    this.d = z2 ? 1.0f : 0.0f;
+                    invalidateSelf();
+                }
+            }
+        }
+        ValueAnimator valueAnimator3 = this.f;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+        }
+        if (!z) {
+            this.e = f;
+            invalidateSelf();
             return;
         }
-        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
-        ColorFilter[][] colorFilterArr = g;
-        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
-        if (colorFilter == null) {
-            float f9 = round / 48.0f;
-            int e2 = z ? dq3.e(hp2.f(f9, -14717953, -7447553)) : hp2.f(f9, e, f);
-            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
-            colorFilter = new PorterDuffColorFilter(e2, PorterDuff.Mode.SRC_IN);
-            colorFilterArr2[round] = colorFilter;
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.e, f);
+        this.f = ofFloat2;
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: v45
+            public final /* synthetic */ w45 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator32) {
+                byte b3 = b;
+                w45 w45Var = this.b;
+                switch (b3) {
+                    case 0:
+                        w45Var.e = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        w45Var.invalidateSelf();
+                        break;
+                    default:
+                        w45Var.d = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        w45Var.invalidateSelf();
+                        break;
+                }
+            }
+        });
+        this.f.setDuration(220L);
+        this.f.setInterpolator(i83.h);
+        this.f.start();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float width = bounds.width() / 54.0f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = ((1.0f - f) * f2) + f;
+        float z = nk4.z(1.0f, f2, 1.0f - f, f);
+        float f4 = 1.0f - f;
+        Paint paint = this.a;
+        int alpha = paint.getAlpha();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        if (f3 > 0.0f) {
+            paint.setAlpha(Math.round(alpha * f3));
+            a(canvas, width, cm.U1(15.5f, 27.0f, f4), -1.0f);
         }
-        Paint paint = a;
-        paint.setColorFilter(colorFilter);
-        float f10 = f5 - f3;
-        Matrix matrix = c;
-        matrix.setScale(1.0f, 0.65f * f10);
-        matrix.postTranslate(0.0f, (f10 * 0.35f) + f3);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + (z ? 0.26f : 0.2f)) * f7 * 255.0f));
-        RectF rectF = d;
-        rectF.set(f2, f3, f4, f5);
-        canvas.drawRoundRect(rectF, f6, f6, paint);
+        if (z > 0.0f) {
+            paint.setAlpha(Math.round(alpha * z));
+            a(canvas, width, cm.U1(38.5f, 27.0f, f4), 1.0f);
+        }
+        paint.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cm.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cm.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

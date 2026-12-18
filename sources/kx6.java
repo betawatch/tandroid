@@ -1,40 +1,67 @@
 // default package
 
-import org.telegram.SQLite.SQLitePreparedStatement;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kx6 implements Runnable {
-    public final /* synthetic */ sy6 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ double d;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ kx6(sy6 sy6Var, long j, int i, double d) {
-        this.a = sy6Var;
-        this.b = j;
-        this.c = i;
-        this.d = d;
+public abstract class kx6 {
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof cx6) {
+            return ((cx6) map).a();
+        }
+        Object obj2 = map.get(obj);
+        if (obj2 != null || map.containsKey(obj)) {
+            return obj2;
+        }
+        throw new NoSuchElementException("Key " + obj + " is missing in the map.");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        sy6 sy6Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        double d = this.d;
-        try {
-            SQLitePreparedStatement executeFast = sy6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
-            executeFast.requery();
-            executeFast.bindLong(1, j);
-            executeFast.bindInteger(2, b);
-            executeFast.bindDouble(3, d);
-            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
-            executeFast.step();
-            executeFast.dispose();
-        } catch (Exception e) {
-            cg4.g(e, true);
+    public static int b(int i) {
+        return i < 0 ? i : i < 3 ? i + 1 : i < 1073741824 ? (int) ((i / 0.75f) + 1.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public static Map c(wc8... wc8VarArr) {
+        if (wc8VarArr.length <= 0) {
+            return s84.a;
         }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b(wc8VarArr.length));
+        d(linkedHashMap, wc8VarArr);
+        return linkedHashMap;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, wc8[] wc8VarArr) {
+        for (wc8 wc8Var : wc8VarArr) {
+            linkedHashMap.put(wc8Var.a, wc8Var.b);
+        }
+    }
+
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size == 0) {
+            return s84.a;
+        }
+        int i = 0;
+        if (size == 1) {
+            wc8 wc8Var = (wc8) arrayList.get(0);
+            wc8Var.getClass();
+            Map singletonMap = Collections.singletonMap(wc8Var.a, wc8Var.b);
+            singletonMap.getClass();
+            return singletonMap;
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            wc8 wc8Var2 = (wc8) obj;
+            linkedHashMap.put(wc8Var2.a, wc8Var2.b);
+        }
+        return linkedHashMap;
     }
 }

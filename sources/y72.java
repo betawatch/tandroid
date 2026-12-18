@@ -1,33 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y72 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v82 b;
-    public final /* synthetic */ int c;
+import android.widget.FrameLayout;
+import java.io.File;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.ShutterButton;
 
-    public /* synthetic */ y72(v82 v82Var, int i, byte b) {
-        this.a = b;
-        this.b = v82Var;
-        this.c = i;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class y72 implements y1b {
+    public File a;
+    public boolean b;
+    public final /* synthetic */ f6c c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout e;
+
+    public y72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, f6c f6cVar, FrameLayout frameLayout) {
+        this.e = chatAttachAlertPhotoLayout;
+        this.c = f6cVar;
+        this.d = frameLayout;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        v82 v82Var = this.b;
-        switch (b) {
-            case 0:
-                v82Var.w0(i, null);
-                break;
-            case 1:
-                v82Var.s0(i);
-                break;
-            default:
-                v82Var.w0(i, null);
-                break;
+    public final void a() {
+        l82 l82Var;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
+        d42 d42Var = chatAttachAlertPhotoLayout.d;
+        ShutterButton shutterButton = chatAttachAlertPhotoLayout.z0;
+        if (chatAttachAlertPhotoLayout.H0 || (l82Var = chatAttachAlertPhotoLayout.h0) == null || l82Var.getCameraSession() == null) {
+            return;
+        }
+        byte b = 0;
+        if (shutterButton.getState() == z1b.b) {
+            chatAttachAlertPhotoLayout.K0();
+            CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.h0.getCameraSession(), false);
+            shutterButton.a(z1b.a);
+        } else {
+            if (!chatAttachAlertPhotoLayout.M0) {
+                cyb.v(null, 2131749244, new d51(chatAttachAlertPhotoLayout.h0, this.c), null);
+                return;
+            }
+            e eVar = d42Var.n1;
+            File r0 = cm.r0(null, (eVar instanceof zw1) && ((zw1) eVar).B());
+            boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.h0.getCameraSession().isSameTakePictureOrientation();
+            chatAttachAlertPhotoLayout.h0.getCameraSession().setFlipFront((d42Var.n1 instanceof zw1) || d42Var.c2 == 2);
+            chatAttachAlertPhotoLayout.H0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.h0.getCameraSessionObject(), new w72(this, r0, isSameTakePictureOrientation, b));
+            chatAttachAlertPhotoLayout.h0.startTakePictureAnimation(true);
         }
     }
 }

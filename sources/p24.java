@@ -1,23 +1,27 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class p24 extends d54 {
-    public final /* synthetic */ p54 I;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public abstract class p24 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final v61 g;
+    public final hn h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p24(p54 p54Var, Context context) {
-        super(p54Var, context, 1);
-        this.I = p54Var;
+    public p24(t24 t24Var) {
+        this.g = new v61(t24Var);
+        this.h = new hn(350L, t24Var, i83.h);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.K.invalidate();
-        }
+    public abstract void a(Canvas canvas, float f, float f2);
+
+    public void b(boolean z) {
     }
 }

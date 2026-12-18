@@ -1,32 +1,69 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class sz1 extends gw1 {
-    public boolean Yd;
-    public final /* synthetic */ TLRPC.User Zd;
-    public final /* synthetic */ TLRPC.User ae;
-    public final /* synthetic */ long be;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class sz1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a = 1;
+    public final Rect b = new Rect();
+    public final /* synthetic */ r18 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sz1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
-        super(bundle);
-        this.Zd = user;
-        this.ae = user2;
-        this.be = j;
+    public sz1(fn8 fn8Var) {
+        this.c = fn8Var;
     }
 
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Yd) {
-            return;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        tz1 tz1Var;
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        r18 r18Var = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) r18Var;
+                if (motionEvent.getActionMasked() == 0 && (tz1Var = chatActivityEnterView.R0) != null && tz1Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        chatActivityEnterView.R0.dismiss();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                fn8 fn8Var = (fn8) r18Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var = fn8Var.O) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        fn8Var.O.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                so8 so8Var = (so8) r18Var;
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = so8Var.q0) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        so8Var.q0.d(true);
+                        break;
+                    }
+                }
+                break;
         }
-        this.Yd = true;
-        m41.b0(this).I(R.raw.contact_check, ki6.a0(null, null, 2131751698, wlc.r(this.Zd)), bm.Q2(ki6.a0(null, null, 2131751699, wlc.r(this.ae)), -1, 0, new hu(this, this.be, (byte) 6), null)).j();
+        return false;
+    }
+
+    public sz1(so8 so8Var) {
+        this.c = so8Var;
+    }
+
+    public sz1(ChatActivityEnterView chatActivityEnterView) {
+        this.c = chatActivityEnterView;
     }
 }

@@ -1,68 +1,90 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import java.io.DataInputStream;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class av6 extends ou6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class av6 extends bv6 {
+    public final /* synthetic */ byte g;
 
-    @Override // ou6
-    public final String a() {
-        if (this.L != null) {
-            xf4.H(ilc.t0);
-            return xf4.L(this.L, null, true, true).getAbsolutePath();
-        }
-        if (this.J == null) {
-            return ut5.w(this.C).getAbsolutePath();
-        }
-        xf4.H(ilc.t0);
-        return xf4.L(this.J, null, true, true).getAbsolutePath();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ av6(l71 l71Var, bv6 bv6Var, String str, byte b) {
+        super(l71Var, bv6Var, str);
+        this.g = b;
     }
 
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final av6 clone() {
-        av6 av6Var = new av6();
-        av6Var.B = this.B;
-        av6Var.C = this.C;
-        av6Var.D = this.D;
-        av6Var.E = this.E;
-        av6Var.F = this.F;
-        av6Var.G = this.G;
-        av6Var.H = this.H;
-        av6Var.I = this.I;
-        av6Var.J = this.J;
-        av6Var.K = this.K;
-        av6Var.L = this.L;
-        av6Var.M = this.M;
-        av6Var.N = this.N;
-        av6Var.O = this.O;
-        return av6Var;
+    public static void h(StringBuffer stringBuffer, bv6 bv6Var) {
+        bv6 bv6Var2 = (bv6) bv6Var.c;
+        if (bv6Var2 != null) {
+            h(stringBuffer, bv6Var2);
+            stringBuffer.append("/");
+        }
+        stringBuffer.append((String) bv6Var.d);
     }
 
-    public final String g() {
-        if (this.L != null) {
-            xf4.H(ilc.t0);
-            return xf4.L(this.L, null, true, true).getAbsolutePath();
+    public final long i() {
+        return ((ni9) ((l71) this.b)).e();
+    }
+
+    public final boolean j() {
+        av6 av6Var = (av6) this.f;
+        return (av6Var != null ? av6Var.i() : 0L) < i();
+    }
+
+    public final av6 k(String str) {
+        while (i() > 0) {
+            av6 c = c();
+            if (((String) c.d).matches(str)) {
+                return c;
+            }
         }
-        if (this.J == null) {
-            return this.C;
+        nn6.o("atom type mismatch, not found: ".concat(str));
+        return null;
+    }
+
+    public final short l() {
+        return ((DataInputStream) this.e).readShort();
+    }
+
+    public final String m() {
+        byte[] bArr = new byte[(int) i()];
+        ((DataInputStream) this.e).readFully(bArr);
+        String str = new String(bArr, "UTF-8");
+        int indexOf = str.indexOf(0);
+        return indexOf < 0 ? str : str.substring(0, indexOf);
+    }
+
+    public final void n(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
+            if (skipBytes <= 0) {
+                throw new EOFException();
+            }
+            i2 += skipBytes;
         }
-        xf4.H(ilc.t0);
-        return xf4.L(this.J, null, true, true).getAbsolutePath();
+    }
+
+    @Override // bv6
+    public final String toString() {
+        switch (this.g) {
+            case 0:
+                StringBuffer stringBuffer = new StringBuffer();
+                h(stringBuffer, this);
+                stringBuffer.append("[off=");
+                long j = ((l71) ((bv6) this.c).b).b;
+                l71 l71Var = (l71) this.b;
+                stringBuffer.append(j - l71Var.b);
+                stringBuffer.append(",pos=");
+                stringBuffer.append(l71Var.b);
+                stringBuffer.append(",len=");
+                ni9 ni9Var = (ni9) l71Var;
+                stringBuffer.append(ni9Var.e() + ni9Var.b);
+                stringBuffer.append("]");
+                return stringBuffer.toString();
+            default:
+                return ny6.p(new StringBuilder("mp4[pos="), ((l71) this.b).b, "]");
+        }
     }
 }

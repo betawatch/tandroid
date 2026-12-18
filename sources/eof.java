@@ -1,41 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class eof extends puf {
-    private static final eof zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-    static {
-        eof eofVar = new eof();
-        zzb = eofVar;
-        puf.e(eof.class, eofVar);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class eof {
+    public static aw4 e(aw4[] aw4VarArr, int i) {
+        int i2 = (i & 1) == 0 ? 400 : 700;
+        boolean z = (i & 2) != 0;
+        aw4 aw4Var = null;
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        for (aw4 aw4Var2 : aw4VarArr) {
+            int abs = (Math.abs(aw4Var2.c - i2) << 1) + (aw4Var2.d == z ? 0 : 1);
+            if (aw4Var == null || i3 > abs) {
+                aw4Var = aw4Var2;
+                i3 = abs;
+            }
+        }
+        return aw4Var;
     }
 
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", yle.r, "zzg", "zzh", "zzi", ilf.r, "zzj"});
-        }
-        if (i2 == 3) {
-            return new eof();
-        }
-        if (i2 == 4) {
-            return new poe(zzb);
-        }
-        if (i2 != 5) {
+    public abstract Typeface a(Context context, wv4 wv4Var, Resources resources, int i);
+
+    public abstract Typeface b(Context context, aw4[] aw4VarArr, int i);
+
+    public Typeface c(Context context, List list, int i) {
+        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    }
+
+    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        File c = fof.c(context);
+        Typeface typeface = null;
+        if (c == null) {
             return null;
         }
-        return zzb;
+        try {
+            if (fof.a(c, resources, i)) {
+                typeface = Typeface.createFromFile(c.getPath());
+            }
+        } catch (RuntimeException unused) {
+        } catch (Throwable th) {
+            c.delete();
+            throw th;
+        }
+        c.delete();
+        return typeface;
     }
 }

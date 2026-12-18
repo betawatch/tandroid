@@ -1,10 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.view.View;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class n14 {
-    public String a;
-    public float b;
-    public float c;
-    public boolean d;
+public final class n14 implements Runnable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ q14 c;
+
+    public n14(q14 q14Var, int i, int i2) {
+        this.c = q14Var;
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        bf2 bf2Var;
+        zw1 zw1Var;
+        q14 q14Var = this.c;
+        xs1 xs1Var = q14Var.L;
+        if (q14Var.n) {
+            int i = 0;
+            while (true) {
+                if (i >= xs1Var.getChildCount()) {
+                    bf2Var = null;
+                    break;
+                }
+                View childAt = xs1Var.getChildAt(i);
+                if (childAt instanceof bf2) {
+                    bf2Var = (bf2) childAt;
+                    String Y1 = bf2Var.getMessageObject().Y1();
+                    if (Y1 == null) {
+                        Y1 = bf2Var.getMessageObject().k.message;
+                    }
+                    if (bf2Var.getPhotoImage().D() && Y1 != null && bf2Var.getMessageObject().f1() == this.a) {
+                        break;
+                    }
+                }
+                i++;
+            }
+            if (bf2Var == null || (zw1Var = q14Var.a) == null) {
+                return;
+            }
+            zw1Var.mb(bf2Var);
+            String Y12 = bf2Var.getMessageObject().Y1();
+            if (!f34.a(Y12) && !"🍑".equals(Y12) && !"⚰".equals(Y12) && !bf2Var.getMessageObject().a4() && !bf2Var.getMessageObject().K2()) {
+                try {
+                    bf2Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            q14Var.n(bf2Var, this.b, false, true);
+        }
+    }
 }

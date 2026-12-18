@@ -1,25 +1,34 @@
 // default package
 
-import java.util.Set;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class qfc implements pfc {
-    public final Set a;
-    public final cc0 b;
-    public final tfc c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qfc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ufc b;
 
-    public qfc(Set set, cc0 cc0Var, tfc tfcVar) {
-        this.a = set;
-        this.b = cc0Var;
-        this.c = tfcVar;
+    public /* synthetic */ qfc(ufc ufcVar, byte b) {
+        this.a = b;
+        this.b = ufcVar;
     }
 
-    public final sfc a(String str, o64 o64Var, idc idcVar) {
-        Set set = this.a;
-        if (set.contains(o64Var)) {
-            return new sfc(this.b, str, o64Var, idcVar, this.c);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ufc ufcVar = this.b;
+        switch (b) {
+            case 0:
+                ufcVar.w = 0;
+                ufcVar.n.setVisibility(8);
+                break;
+            case 1:
+                ufcVar.w = 0;
+                break;
+            default:
+                ufcVar.J.setVisibility(8);
+                break;
         }
-        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", o64Var, set));
     }
 }

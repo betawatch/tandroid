@@ -1,37 +1,28 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class yoc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public zoc b;
-    public byte c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class yoc implements imb {
+    public final /* synthetic */ epc a;
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
-        }
+    public yoc(epc epcVar) {
+        this.a = epcVar;
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (TextUtils.isEmpty(this.a)) {
-            return;
-        }
-        outputSerializedData.writeString(this.a);
+    @Override // imb
+    public final boolean b() {
+        return this.a.b.a();
+    }
+
+    @Override // imb
+    public final boolean d() {
+        return this.a.b.c();
+    }
+
+    @Override // imb
+    public final void e(TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

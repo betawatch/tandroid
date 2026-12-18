@@ -1,42 +1,42 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class e2e extends g1e implements Serializable {
-    public final g1e a;
+public final class e2e implements ui1 {
+    public final ymd a;
 
-    public e2e(g1e g1eVar) {
-        this.a = g1eVar;
+    public e2e(ymd ymdVar) {
+        this.a = ymdVar;
     }
 
-    @Override // g1e
-    public final g1e a() {
-        return this.a;
+    @Override // ui1
+    public final void a(q4e q4eVar) {
+        mif.i(q4eVar, "channel must not be null");
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
+    @Override // ui1
+    public final void b(q4e q4eVar) {
+        mif.i(q4eVar, "channel must not be null");
     }
 
-    @Override // java.util.Comparator
+    @Override // ui1
+    public final void c(q4e q4eVar) {
+        mif.i(q4eVar, "channel must not be null");
+    }
+
+    @Override // ui1
+    public final void d(q4e q4eVar) {
+        mif.i(q4eVar, "channel must not be null");
+    }
+
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (this == obj) {
             return true;
         }
-        if (obj instanceof e2e) {
-            return this.a.equals(((e2e) obj).a);
-        }
-        return false;
+        return obj != null && e2e.class == obj.getClass() && this.a == ((e2e) obj).a;
     }
 
     public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        return this.a.hashCode();
     }
 }

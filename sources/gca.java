@@ -1,84 +1,8 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class gca implements GestureDetector.OnGestureListener {
-    public final /* synthetic */ bda a;
-
-    public gca(bda bdaVar) {
-        this.a = bdaVar;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        bda bdaVar = this.a;
-        bdaVar.d.abortAnimation();
-        ValueAnimator valueAnimator = bdaVar.N;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            bdaVar.N.cancel();
-            bdaVar.N = null;
-        }
-        bdaVar.M = false;
-        bdaVar.P.x = false;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        bda bdaVar = this.a;
-        bdaVar.d.fling((int) bdaVar.e, 0, (int) (-f), 0, (int) bdaVar.f, (int) bdaVar.h, 0, 0);
-        bdaVar.invalidate();
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        bda bdaVar = this.a;
-        float f3 = bdaVar.e + f;
-        bdaVar.e = f3;
-        float f4 = bdaVar.f;
-        if (f3 < f4) {
-            bdaVar.e = f4;
-            f3 = f4;
-        }
-        float f5 = bdaVar.h;
-        if (f3 > f5) {
-            bdaVar.e = f5;
-        }
-        bdaVar.invalidate();
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        bda bdaVar = this.a;
-        ArrayList arrayList = bdaVar.H;
-        for (int i = 0; i < arrayList.size(); i++) {
-            hca hcaVar = (hca) arrayList.get(i);
-            if (((hca) arrayList.get(i)).a.Q0.contains(motionEvent.getX(), motionEvent.getY())) {
-                int i2 = bdaVar.L;
-                int i3 = hcaVar.b;
-                if (i2 != i3) {
-                    bdaVar.c(i3, true, false);
-                } else {
-                    bdaVar.O.k(false);
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class gca {
+    public String a;
+    public int b;
 }

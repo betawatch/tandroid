@@ -1,72 +1,73 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bn3 implements RequestDelegate {
+public final /* synthetic */ class bn3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ ap3 b;
 
-    public /* synthetic */ bn3(int i, String str, VoIPService voIPService, boolean z) {
-        this.a = (byte) 4;
-        this.e = voIPService;
-        this.b = i;
-        this.d = z;
-        this.c = str;
+    public /* synthetic */ bn3(ap3 ap3Var, byte b) {
+        this.a = b;
+        this.b = ap3Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.e;
+        int i = 1;
+        ap3 ap3Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new zm3((fn3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
+                ap3Var.d.f();
                 break;
             case 1:
-                bm.f3(new zm3((hn3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
-                break;
-            case 2:
-                bm.f3(new zm3((tga) obj2, tLObject, (fga) obj, this.d, this.b));
-                break;
-            case 3:
-                bm.f3(new zm3((x6b) obj2, (int[]) obj, tLObject, this.b, this.d));
+                bp3 bp3Var = ap3Var.O;
+                xo3 xo3Var = ap3Var.a;
+                if (xo3Var != null && xo3Var.getScrollState() == 0 && ap3Var.a.getChildCount() > 0 && ap3Var.a.getLayoutManager() != null) {
+                    boolean z = ap3Var.s == 0 && bp3Var.F3() && ap3Var.w == 2;
+                    float f = bp3Var.R;
+                    ug6 ug6Var = (ug6) ap3Var.a.getLayoutManager();
+                    View view = null;
+                    int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    int i3 = -1;
+                    for (int i4 = 0; i4 < ap3Var.a.getChildCount(); i4++) {
+                        int U = RecyclerView.U(ap3Var.a.getChildAt(i4));
+                        View childAt = ap3Var.a.getChildAt(i4);
+                        if (U != -1 && childAt != null && childAt.getTop() < i2) {
+                            i2 = childAt.getTop();
+                            i3 = U;
+                            view = childAt;
+                        }
+                    }
+                    if (view != null) {
+                        float top = view.getTop() - ap3Var.a.getPaddingTop();
+                        if (bp3Var.O) {
+                            f = 0.0f;
+                        }
+                        if (ap3Var.a.getScrollState() != 1) {
+                            if (z && i3 == 0 && ((ap3Var.a.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
+                                top = f;
+                            } else {
+                                i = i3;
+                            }
+                            ug6Var.g1(i, (int) top);
+                            break;
+                        }
+                    }
+                }
                 break;
             default:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                ap3Var.d.S(ap3Var.M);
+                ap3Var.O.U = true;
+                xo3 xo3Var2 = ap3Var.a;
+                xo3Var2.o3 = true;
+                ap3Var.L = false;
+                xo3Var2.invalidate();
                 break;
         }
-    }
-
-    public /* synthetic */ bn3(tga tgaVar, fga fgaVar, boolean z, int i) {
-        this.a = (byte) 2;
-        this.e = tgaVar;
-        this.c = fgaVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public /* synthetic */ bn3(x6b x6bVar, int[] iArr, int i, boolean z) {
-        this.a = (byte) 3;
-        this.e = x6bVar;
-        this.c = iArr;
-        this.b = i;
-        this.d = z;
-    }
-
-    public /* synthetic */ bn3(vjc vjcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
-        this.a = b;
-        this.e = vjcVar;
-        this.b = i;
-        this.c = tL_messages_searchGlobal;
-        this.d = z;
     }
 }

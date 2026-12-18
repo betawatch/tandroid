@@ -1,21 +1,39 @@
 // default package
 
-import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface cb4 {
-    cb4 a();
+public final class cb4 {
+    public final String a;
+    public final long b;
+    public final Map c;
 
-    int b(db4 db4Var, e31 e31Var);
+    public cb4(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
+    }
 
-    boolean c(db4 db4Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof cb4)) {
+            return false;
+        }
+        cb4 cb4Var = (cb4) obj;
+        return this.a.equals(cb4Var.a) && this.b == cb4Var.b && j36.a(this.c, cb4Var.c);
+    }
 
-    void d(long j, long j2);
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        long j = this.b;
+        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
+    }
 
-    List e();
-
-    void f(eb4 eb4Var);
-
-    void release();
+    public final String toString() {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    }
 }

@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jde implements iz7 {
-    public static final jde a = new jde();
+public final class jde extends PhantomReference {
+    public final Set a;
+    public final rw b;
 
-    static {
-        n4c.y(n4c.o(fod.class, new ymd(1)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ jde(cm2 cm2Var, ReferenceQueue referenceQueue, Set set, rw rwVar) {
+        super(cm2Var, referenceQueue);
+        this.a = set;
+        this.b = rwVar;
     }
 }

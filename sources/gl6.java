@@ -1,40 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gl6 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ no6 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class gl6 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ gl6(no6 no6Var, byte b) {
-        this.a = b;
-        this.b = no6Var;
+    static {
+        yqc.h(new gl6());
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        no6 no6Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                no6Var.c.setAlpha(floatValue);
-                no6Var.c.setTranslationY((1.0f - floatValue) * bm.M(230.0f));
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                no6Var.c.setAlpha(floatValue2);
-                no6Var.c.setTranslationY((1.0f - floatValue2) * bm.M(230.0f));
-                break;
-            default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                no6Var.W.setScaleX(f);
-                no6Var.W.setScaleY(f);
-                no6Var.W.setAlpha(floatValue3);
-                break;
-        }
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((hl6) view).set((ml6) zqcVar.H);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        hl6 hl6Var = new hl6(i, context, false);
+        hl6Var.setLayoutParams(new on9(-2, -2));
+        return hl6Var;
+    }
+
+    @Override // yqc
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        return zqcVar.H == zqcVar2.H;
     }
 }

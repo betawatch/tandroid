@@ -1,193 +1,20 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Spannable;
-import android.text.TextUtils;
-import android.text.style.MetricAffectingSpan;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class zu extends View implements iwb, ax {
-    public final jp5 a;
-    public final ay b;
-    public yw c;
-    public int d;
-    public final int e;
-    public TL_iv.pageBlockAuthorDate f;
+public final class zu extends AnimatorListenerAdapter {
+    public final /* synthetic */ o a;
 
-    public zu(Activity activity, jp5 jp5Var, ay ayVar) {
-        super(activity);
-        this.e = bm.M(8.0f);
-        this.a = jp5Var;
-        this.b = ayVar;
+    public zu(o oVar) {
+        this.a = oVar;
     }
 
-    @Override // ax
-    public int getBoundLeft() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        return ft8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
-    }
-
-    @Override // ax
-    public int getBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        return ft8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
-    }
-
-    @Override // ax
-    public int getLastLineBoundRight() {
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return -1;
-        }
-        return ft8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
-    }
-
-    public /* bridge */ /* synthetic */ int getMinWidth() {
-        return ft8.a(this);
-    }
-
-    @Override // iwb
-    public final void j(ArrayList arrayList) {
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.k(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yw ywVar = this.c;
-        if (ywVar != null) {
-            ywVar.h(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f == null || this.c == null) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(this.d, this.e);
-        o.s(this.a, canvas, this, 0);
-        this.c.d(canvas, this);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        yw ywVar = this.c;
-        if (ywVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.g(this.a, this.b, ywVar));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v10 */
-    /* JADX WARN: Type inference failed for: r4v11, types: [android.text.Spannable] */
-    /* JADX WARN: Type inference failed for: r4v12 */
-    /* JADX WARN: Type inference failed for: r4v28 */
-    /* JADX WARN: Type inference failed for: r4v29 */
-    /* JADX WARN: Type inference failed for: r4v30 */
-    /* JADX WARN: Type inference failed for: r4v9, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r5v5, types: [android.text.Spannable$Factory] */
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        Spannable spannable;
-        MetricAffectingSpan[] metricAffectingSpanArr;
-        int indexOf;
-        int M;
-        int size = View.MeasureSpec.getSize(i);
-        TL_iv.pageBlockAuthorDate pageblockauthordate = this.f;
-        int i4 = 1;
-        if (pageblockauthordate != null) {
-            TL_iv.RichText richText = pageblockauthordate.author;
-            HashSet hashSet = o.d1;
-            ay ayVar = this.b;
-            CharSequence z = o.z(this.a, ayVar != null ? ayVar.F : null, this, richText, richText, pageblockauthordate, size);
-            i3 = size;
-            if (z instanceof Spannable) {
-                spannable = (Spannable) z;
-                metricAffectingSpanArr = (MetricAffectingSpan[]) spannable.getSpans(0, z.length(), MetricAffectingSpan.class);
-            } else {
-                spannable = null;
-                metricAffectingSpanArr = null;
-            }
-            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? ki6.a0(null, null, 2131754041, z) : ki6.D0().h0().format(this.f.published_date * 1000) : ki6.a0(null, null, 2131754025, ki6.D0().h0().format(this.f.published_date * 1000), z);
-            if (metricAffectingSpanArr != null) {
-                try {
-                    if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {
-                        a0 = Spannable.Factory.getInstance().newSpannable(a0);
-                        for (int i5 = 0; i5 < metricAffectingSpanArr.length; i5++) {
-                            MetricAffectingSpan metricAffectingSpan = metricAffectingSpanArr[i5];
-                            a0.setSpan(metricAffectingSpan, spannable.getSpanStart(metricAffectingSpan) + indexOf, spannable.getSpanEnd(metricAffectingSpanArr[i5]) + indexOf, 33);
-                        }
-                    }
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-            }
-            yw m = o.m(this.a, this, a0, null, i3 - bm.M(36.0f), this.e, this.f, this.b);
-            this.c = m;
-            if (m != null) {
-                int height = this.c.d.getHeight() + bm.M(16.0f);
-                if (ayVar == null || !ayVar.H) {
-                    M = bm.M(18.0f);
-                    this.d = M;
-                } else {
-                    M = (int) Math.floor(((i3 - this.c.d.getLineLeft(0)) - this.c.d.getLineWidth(0)) - bm.M(16.0f));
-                    this.d = M;
-                }
-                yw ywVar = this.c;
-                ywVar.s = M;
-                ywVar.w = this.e;
-                i4 = height;
-            } else {
-                i4 = 0;
-            }
-        } else {
-            i3 = size;
-        }
-        setMeasuredDimension(i3, i4);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
-    }
-
-    public void setBlock(TL_iv.pageBlockAuthorDate pageblockauthordate) {
-        this.f = pageblockauthordate;
-        requestLayout();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        cm.f3(new b1(this, (byte) 21));
     }
 }

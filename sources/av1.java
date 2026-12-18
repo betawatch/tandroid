@@ -1,49 +1,51 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class av1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qv1 b;
-    public final /* synthetic */ db7 c;
+    public final /* synthetic */ ug7 b;
 
-    public /* synthetic */ av1(qv1 qv1Var, db7 db7Var, byte b) {
-        this.a = b;
-        this.b = qv1Var;
-        this.c = db7Var;
+    public /* synthetic */ av1(noa noaVar, ug7 ug7Var) {
+        this.a = (byte) 2;
+        this.b = ug7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        TLRPC.Message message;
         byte b = this.a;
-        db7 db7Var = this.c;
-        qv1 qv1Var = this.b;
+        ug7 ug7Var = this.b;
         switch (b) {
             case 0:
-                gw1 gw1Var = qv1Var.a;
-                gw1Var.h6();
-                UndoView undoView = gw1Var.N3;
-                if (undoView != null) {
-                    undoView.k(0L, (gw1Var.a0.getVisibility() != 0 || gw1Var.T.getVisibility() == 0) ? 17 : 16, db7Var.C0(), null, null, new av1(qv1Var, db7Var, (byte) 2));
-                    break;
-                }
+                ug7Var.q = false;
                 break;
             case 1:
-                gw1 gw1Var2 = qv1Var.a;
-                gw1Var2.xc = db7Var.f1();
-                gw1Var2.yc = 0;
+                nlc.f(ug7Var);
                 break;
-            default:
-                gw1 gw1Var3 = qv1Var.a;
-                if (gw1Var3.q5()) {
-                    rga b2 = rga.b(db7Var.C0(), gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = gw1Var3.W6();
-                    gw1Var3.getSendMessagesHelper().q0(b2);
+            case 2:
+                if (ug7Var != null && (message = ug7Var.k) != null) {
+                    message.reqId = 0;
                     break;
                 }
                 break;
+            case 3:
+                i60 i60Var = (i60) j6c.Y4.remove(ug7Var);
+                if (i60Var != null) {
+                    i60Var.i = null;
+                    break;
+                }
+                break;
+            default:
+                v18.f(ug7Var.K1).k(v18.C1, ug7Var);
+                break;
         }
+    }
+
+    public /* synthetic */ av1(ug7 ug7Var, byte b) {
+        this.a = b;
+        this.b = ug7Var;
     }
 }

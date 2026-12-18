@@ -1,61 +1,35 @@
 // default package
 
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mh2 implements wl7, vd, vf9, wf9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ji2 b;
+public final class mh2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final /* synthetic */ l9c b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ yh2 e;
 
-    public /* synthetic */ mh2(ji2 ji2Var, byte b) {
-        this.a = b;
-        this.b = ji2Var;
+    public mh2(yh2 yh2Var, l9c l9cVar, float f, boolean z) {
+        this.e = yh2Var;
+        this.b = l9cVar;
+        this.c = f;
+        this.d = z;
     }
 
-    @Override // wf9
-    public final boolean c(int i, View view) {
-        ji2 ji2Var = this.b;
-        if (ji2Var.getParentActivity() != null) {
-            lg9 adapter = ji2Var.c.getAdapter();
-            fi2 fi2Var = ji2Var.a;
-            if (adapter == fi2Var) {
-                return ji2Var.j0(fi2Var.E(i), false, view);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        yh2 yh2Var = this.e;
+        yh2Var.K1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
         }
-        return false;
-    }
-
-    @Override // vf9
-    public final void g(float f, float f2, int i, View view) {
-        this.b.t0(i, view);
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        ji2 ji2Var = this.b;
-        switch (b) {
-            case 1:
-                ji2Var.z0();
-                break;
-            default:
-                ji2Var.finishFragment();
-                break;
+        this.b.setRadius(this.c * floatValue);
+        if (this.a || yh2Var.K1 <= 0.5f) {
+            return;
         }
-    }
-
-    @Override // wl7
-    public final void run(long j) {
-        this.b.u0(j);
-    }
-
-    @Override // vf9
-    public final boolean z(View view) {
-        return false;
-    }
-
-    @Override // vf9
-    public final void l(View view, float f, float f2) {
+        this.a = true;
     }
 }

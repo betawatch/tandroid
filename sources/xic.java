@@ -1,40 +1,42 @@
 // default package
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xic extends OutputStream {
-    public final FileOutputStream a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xic extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fjc b;
 
-    public xic(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+    public /* synthetic */ xic(fjc fjcVar, byte b) {
+        this.a = b;
+        this.b = fjcVar;
     }
 
-    @Override // java.io.OutputStream, java.io.Flushable
-    public final void flush() {
-        this.a.flush();
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fjc fjcVar = this.b;
+        switch (b) {
+            case 0:
+                if (fjcVar.e0 == animator) {
+                    fjcVar.e0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (fjcVar.n0 == animator) {
+                    fjcVar.n0 = null;
+                }
+                fjcVar.b(1.0f);
+                break;
+            default:
+                if (fjcVar.N == animator) {
+                    fjcVar.N = null;
+                    break;
+                }
+                break;
+        }
     }
 }

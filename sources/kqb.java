@@ -1,15 +1,40 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kqb {
-    public final RectF a;
-    public final float b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kqb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oqb b;
 
-    public kqb(RectF rectF, float f) {
-        this.a = rectF;
-        this.b = f;
+    public /* synthetic */ kqb(oqb oqbVar, byte b) {
+        this.a = b;
+        this.b = oqbVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oqb oqbVar = this.b;
+        switch (b) {
+            case 0:
+                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
+                getwebpagepreview.message = oqbVar.S1.d.getText().toString();
+                oqbVar.c2 = ConnectionsManager.getInstance(oqbVar.a).sendRequest(getwebpagepreview, new u2a(oqbVar, (byte) 14));
+                break;
+            case 1:
+                oqbVar.X0();
+                break;
+            default:
+                nz3 nz3Var = oqbVar.S1;
+                if (oqbVar.isShowing()) {
+                    nz3Var.d.requestFocus();
+                    cm.H3(nz3Var.d);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,57 +1,68 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Surface b;
-    public final /* synthetic */ SurfaceTexture c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xg6 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    public /* synthetic */ xg6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public xg6(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
-                break;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 3:
-                bm.f3(new xg6(surface, surfaceTexture, (byte) 4));
-                break;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i;
+        int i2;
+        byte b = this.b;
+        if (b != 0) {
+            return b == 1;
         }
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
+        }
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i;
+                this.d = length;
+                return true;
+            }
+        }
+        i = -1;
+        this.b = (byte) 1;
+        this.e = i;
+        this.d = length;
+        return true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            wd5.o();
+            return null;
+        }
+        this.b = (byte) 0;
+        int i = this.d;
+        int i2 = this.c;
+        this.c = this.e + i;
+        return this.a.subSequence(i2, i).toString();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

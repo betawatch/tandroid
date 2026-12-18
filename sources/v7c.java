@@ -1,33 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class v7c extends ptc {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ w7c c;
+import org.telegram.tgnet.tl.TL_stories;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public v7c(w7c w7cVar, int i) {
-        this.c = w7cVar;
-        this.b = i;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v7c implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f9c b;
+
+    public /* synthetic */ v7c(f9c f9cVar, byte b) {
+        this.a = b;
+        this.b = f9cVar;
     }
 
-    @Override // ptc, otc
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // ptc, otc
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // otc
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        f9c f9cVar = this.b;
+        switch (b) {
+            case 0:
+                f9cVar.s1 = ((Float) obj).floatValue();
+                f9cVar.C0.invalidate();
+                f9cVar.f1();
+                break;
+            case 1:
+                f9cVar.a2 = (TL_stories.TL_premium_boostsStatus) obj;
+                f9cVar.Z1 = true;
+                f9cVar.u1(true);
+                f9cVar.Y1 = false;
+                break;
+            default:
+                f9cVar.g1((cj1) obj);
+                break;
         }
-        this.c.a.setVisibility(this.b);
     }
 }

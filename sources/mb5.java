@@ -1,49 +1,26 @@
 // default package
 
-import android.view.View;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mb5 implements View.OnClickListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mb5 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wb5 b;
+    public final /* synthetic */ gfa b;
 
-    public /* synthetic */ mb5(wb5 wb5Var, byte b) {
+    public /* synthetic */ mb5(gfa gfaVar, byte b) {
         this.a = b;
-        this.b = wb5Var;
+        this.b = gfaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    public final Boolean a(MotionEvent motionEvent) {
         byte b = this.a;
-        wb5 wb5Var = this.b;
+        gfa gfaVar = this.b;
         switch (b) {
             case 0:
-                if (!wb5Var.a() && !wb5Var.d) {
-                    wb5Var.d = false;
-                    if (!wb5Var.f) {
-                        wb5Var.f = true;
-                        wb5Var.b.c();
-                    }
-                    if (!wb5Var.e) {
-                        wb5Var.a.dismiss();
-                        break;
-                    }
-                }
-                break;
+                return gfaVar.c(motionEvent);
             default:
-                if (!wb5Var.a() && !wb5Var.d) {
-                    wb5Var.d = false;
-                    if (!wb5Var.f) {
-                        wb5Var.f = true;
-                        wb5Var.b.c();
-                    }
-                    if (!wb5Var.e) {
-                        wb5Var.a.dismiss();
-                        break;
-                    }
-                }
-                break;
+                return gfaVar.d(motionEvent);
         }
     }
 }

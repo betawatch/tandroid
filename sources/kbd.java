@@ -1,34 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public abstract class kbd {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class kbd extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final od d;
+    public final /* synthetic */ vbd e;
 
-    public kbd(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kbd(vbd vbdVar, Context context) {
+        super(context);
+        this.e = vbdVar;
+        this.d = new od(this, (byte) 11);
     }
 
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
     }
 
-    public void f() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.j1();
     }
 }

@@ -1,31 +1,31 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class xu4 {
-    public static final wu4 a = wu4.a;
+public final class xu4 extends u2 {
+    public final /* synthetic */ byte d = 1;
+    public final Iterable e;
 
-    public static wu4 a(et4 et4Var) {
-        while (et4Var != null) {
-            if (et4Var.t()) {
-                et4Var.p();
-            }
-            et4Var = et4Var.N;
-        }
-        return a;
+    public xu4(uz5 uz5Var, int i) {
+        super(uz5Var.size(), i);
+        this.e = uz5Var;
     }
 
-    public static void b(nu4 nu4Var) {
-        if (iu4.K(3)) {
-            Log.d("FragmentManager", "StrictMode violation in ".concat(nu4Var.a.getClass().getName()), nu4Var);
+    @Override // u2
+    public final Object a(int i) {
+        byte b = this.d;
+        Iterable iterable = this.e;
+        switch (b) {
+            case 0:
+                return ((yu4) iterable).a[i].iterator();
+            default:
+                return ((uz5) iterable).get(i);
         }
     }
 
-    public static final void c(et4 et4Var, String str) {
-        str.getClass();
-        b(new nu4(et4Var, "Attempting to reuse fragment " + et4Var + " with previous ID " + str));
-        a(et4Var).getClass();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xu4(yu4 yu4Var, int i) {
+        super(i, 0);
+        this.e = yu4Var;
     }
 }

@@ -1,132 +1,113 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+import android.app.Activity;
+import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class sfb extends xfb {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sfb implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ f6c d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ KeyEvent.Callback f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Context r;
+    public final /* synthetic */ Object s;
 
-    public sfb(int i, String str, String str2) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+    public /* synthetic */ sfb(f71 f71Var, int i, TL_stars.StarsSubscription starsSubscription, jz0[] jz0VarArr, long j, Activity activity, f6c f6cVar, boolean z, String str) {
+        this.f = f71Var;
+        this.b = i;
+        this.h = starsSubscription;
+        this.n = jz0VarArr;
+        this.e = j;
+        this.r = activity;
+        this.d = f6cVar;
+        this.c = z;
+        this.s = str;
     }
 
-    @Override // xfb
-    public final db7 f(int i) {
-        if (i < 0) {
-            return null;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Object obj = this.s;
+        boolean z = this.c;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        KeyEvent.Callback callback = this.f;
+        switch (b) {
+            case 0:
+                f71 f71Var = (f71) callback;
+                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj3;
+                jz0[] jz0VarArr = (jz0[]) obj2;
+                Activity activity = (Activity) this.r;
+                String str = (String) obj;
+                if (!f71Var.U) {
+                    int i = this.b;
+                    afb v = afb.v(i, false);
+                    long j = this.e;
+                    m00 m00Var = new m00((Object) f71Var, (Object) starsSubscription, i, (Object) jz0VarArr, j, (byte) 11);
+                    if (v.f.amount >= starsSubscription.pricing.amount) {
+                        m00Var.run();
+                        break;
+                    } else {
+                        new ugb(activity, this.d, starsSubscription.pricing.amount, z ? 8 : j < 0 ? 2 : 7, str, m00Var, j).show();
+                        break;
+                    }
+                }
+                break;
+            default:
+                whb whbVar = (whb) callback;
+                ug7 ug7Var = (ug7) obj3;
+                zw1 zw1Var = (zw1) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (!whbVar.M1) {
+                    long value = whbVar.r1.getValue();
+                    if ((whbVar.K1 != null || (ug7Var != null && zw1Var != null)) && whbVar.Q1 == null) {
+                        int i2 = this.b;
+                        if (!ep7.s1(i2).x2()) {
+                            afb v2 = afb.v(i2, false);
+                            lm7 lm7Var = new lm7((Object) whbVar, value, (Object) v2, (Object) ug7Var, (Object) zw1Var, (byte) 21);
+                            if (v2.e && v2.m().amount < value) {
+                                Context context = this.r;
+                                f6c f6cVar = this.d;
+                                long j2 = this.e;
+                                if (!z) {
+                                    new ugb(context, f6cVar, value, 5, chat == null ? "" : chat.title, lm7Var, j2).show();
+                                    break;
+                                } else {
+                                    new ugb(context, f6cVar, value, 17, gl3.r(i2, j2), lm7Var, j2).show();
+                                    break;
+                                }
+                            } else {
+                                lm7Var.run();
+                                break;
+                            }
+                        } else {
+                            i5.b(i2);
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (db7) arrayList.get(i);
-        }
-        return null;
     }
 
-    @Override // xfb
-    public final int g() {
-        return this.J;
-    }
-
-    @Override // xfb
-    public final ArrayList h() {
-        return this.F;
-    }
-
-    @Override // xfb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // xfb
-    public final boolean k() {
-        return this.G;
-    }
-
-    @Override // xfb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // xfb
-    public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
-        tL_stories_searchPosts.offset = this.H;
-        tL_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tL_stories_searchPosts.flags |= 1;
-            tL_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tL_stories_searchPosts.flags |= 2;
-            tL_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject c2 = oj7.s1(i2).c2(str2);
-            if (c2 == null) {
-                oj7.s1(i2).a2().a(str2, null, new t42(this, z, i, list));
-                return true;
-            }
-            tLObject = c2;
-        }
-        if (tLObject != null) {
-            tL_stories_searchPosts.flags |= 4;
-            tL_stories_searchPosts.peer = oj7.k1(tLObject);
-        }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new xv9(this, (byte) 11));
-        return true;
-    }
-
-    @Override // xfb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    public sfb(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
-    }
-
-    @Override // xfb
-    public final void j() {
-    }
-
-    @Override // xfb
-    public final void s() {
-    }
-
-    @Override // xfb
-    public final void x() {
+    public /* synthetic */ sfb(whb whbVar, ug7 ug7Var, zw1 zw1Var, int i, boolean z, Context context, f6c f6cVar, long j, TLRPC.Chat chat) {
+        this.f = whbVar;
+        this.h = ug7Var;
+        this.n = zw1Var;
+        this.b = i;
+        this.c = z;
+        this.r = context;
+        this.d = f6cVar;
+        this.e = j;
+        this.s = chat;
     }
 }

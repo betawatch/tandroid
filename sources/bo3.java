@@ -1,207 +1,81 @@
 // default package
 
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLMethod;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ScrollView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bo3 implements Runnable {
+public final class bo3 extends ScrollView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject h;
-    public final /* synthetic */ ArrayList n;
-    public final /* synthetic */ TLObject r;
 
-    public /* synthetic */ bo3(sy6 sy6Var, TLObject tLObject, ArrayList arrayList, int i, wo6 wo6Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tL_messages_allStickers, int i2) {
-        this.a = (byte) 2;
-        this.b = sy6Var;
-        this.h = tLObject;
-        this.n = arrayList;
-        this.c = i;
-        this.e = wo6Var;
-        this.f = stickerSet;
-        this.r = tL_messages_allStickers;
-        this.d = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bo3(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        ArrayList arrayList = this.n;
-        int i2 = this.d;
-        TLObject tLObject = this.r;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        int i3 = this.c;
-        TLObject tLObject2 = this.h;
-        Object obj3 = this.b;
-        int i4 = 0;
-        switch (b) {
-            case 0:
-                lo3 lo3Var = (lo3) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                String str = (String) obj;
-                TLRPC.TL_messages_search tL_messages_search = (TLRPC.TL_messages_search) tLObject;
-                eo3 eo3Var = lo3Var.k0;
-                ArrayList arrayList2 = lo3Var.I;
-                int i5 = lo3Var.t0;
-                if (i3 == lo3Var.U && (i2 <= 0 || i2 == lo3Var.e0)) {
-                    lo3Var.E0--;
-                    if (tL_error == null) {
-                        lo3Var.c0 = str;
-                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
-                        cm7.a0(i5).q1(messages_messages.users, messages_messages.chats, true, true);
-                        oj7.s1(i5).k4(messages_messages.users, false);
-                        oj7.s1(i5).d4(messages_messages.chats, false);
-                        if (tL_messages_search.add_offset == 0) {
-                            arrayList2.clear();
-                        }
-                        lo3Var.d0 = messages_messages.next_rate;
-                        for (int i6 = 0; i6 < messages_messages.messages.size(); i6++) {
-                            TLRPC.Message message = messages_messages.messages.get(i6);
-                            int i7 = oj7.s1(i5).W.get(db7.B0(message));
-                            if (i7 == 0 || message.id > i7) {
-                                arrayList2.add((db7) arrayList.get(i6));
-                            }
-                        }
-                        lo3Var.O = true;
-                        lo3Var.Y = messages_messages.messages.size() != 20;
-                        if (i2 > 0) {
-                            lo3Var.h0 = i2;
-                            if (lo3Var.g0 != i2) {
-                                lo3Var.s.clear();
-                            }
-                            if (lo3Var.f0 != i2) {
-                                eo3Var.b();
-                            }
-                        }
-                        eo3Var.f(lo3Var.s, lo3Var.w0);
-                        xl3 xl3Var = lo3Var.V;
-                        if (xl3Var != null) {
-                            xl3Var.d(lo3Var.E0 > 0, true);
-                            lo3Var.V.c();
-                        }
-                        lo3Var.f();
-                    }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (motionEvent.getActionMasked() == 0 && getParent() != null && (canScrollVertically(1) || canScrollVertically(-1))) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                lo3Var.R = 0;
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(cm.q.y * 0.35f, cm.M(400.0f))), View.MeasureSpec.getMode(i2)));
                 break;
             case 1:
-                lo3 lo3Var2 = (lo3) obj3;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                String str2 = (String) obj;
-                TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = (TLRPC.TL_messages_searchGlobal) tLObject;
-                eo3 eo3Var2 = lo3Var2.k0;
-                ArrayList arrayList3 = lo3Var2.J;
-                ArrayList arrayList4 = lo3Var2.I;
-                int i8 = lo3Var2.t0;
-                if (i3 == lo3Var2.Q && (i2 <= 0 || i2 == lo3Var2.e0)) {
-                    lo3Var2.E0--;
-                    if (tL_error2 == null) {
-                        lo3Var2.c0 = str2;
-                        TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject2;
-                        cm7.a0(i8).q1(messages_messages2.users, messages_messages2.chats, true, true);
-                        oj7.s1(i8).k4(messages_messages2.users, false);
-                        oj7.s1(i8).d4(messages_messages2.chats, false);
-                        if (tL_messages_searchGlobal.offset_id == 0) {
-                            arrayList3.clear();
-                        }
-                        lo3Var2.d0 = messages_messages2.next_rate;
-                        int i9 = 0;
-                        while (i9 < messages_messages2.messages.size()) {
-                            TLRPC.Message message2 = messages_messages2.messages.get(i9);
-                            int i10 = oj7.s1(i8).W.get(db7.B0(message2));
-                            if (i10 == 0 || message2.id > i10) {
-                                db7 db7Var = (db7) arrayList.get(i9);
-                                if (!arrayList4.isEmpty()) {
-                                    for (int i11 = i4; i11 < arrayList4.size(); i11++) {
-                                        db7 db7Var2 = (db7) arrayList4.get(i11);
-                                        if (db7Var2 == null || db7Var == null || db7Var.f1() != db7Var2.f1() || db7.B0(db7Var.k) != db7.B0(db7Var2.k)) {
-                                        }
-                                    }
-                                }
-                                arrayList3.add(db7Var);
-                                Integer num = (Integer) (message2.out ? oj7.s1(i8).S : oj7.s1(i8).R).get(Long.valueOf(db7.B0(message2)));
-                                if (num != null) {
-                                    message2.unread = num.intValue() < message2.id;
-                                }
-                            }
-                            i9++;
-                            i4 = 0;
-                        }
-                        lo3Var2.O = true;
-                        lo3Var2.X = messages_messages2.messages.size() != 20;
-                        if (i2 > 0) {
-                            lo3Var2.h0 = i2;
-                            if (lo3Var2.g0 != i2) {
-                                lo3Var2.s.clear();
-                            }
-                            if (lo3Var2.f0 != i2) {
-                                eo3Var2.b();
-                            }
-                        }
-                        eo3Var2.f(lo3Var2.s, lo3Var2.w0);
-                        xl3 xl3Var2 = lo3Var2.V;
-                        if (xl3Var2 != null) {
-                            xl3Var2.d(lo3Var2.E0 > 0, true);
-                            lo3Var2.V.c();
-                        }
-                        lo3Var2.H0 = true;
-                        lo3Var2.I0 = true;
-                        i = 0;
-                        lo3Var2.d = false;
-                        uyb uybVar = lo3Var2.F0;
-                        if (uybVar != null) {
-                            ((TextView) uybVar.b).setText(ki6.a0(null, null, 2131745390, lo3Var2.a0));
-                        }
-                        lo3Var2.f();
-                        lo3Var2.P = i;
-                        break;
-                    }
-                }
-                i = 0;
-                lo3Var2.P = i;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), cm.M(320.0f)), TLObject.FLAG_31));
                 break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), cm.M(360.0f)), TLObject.FLAG_31));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 4:
+            case 5:
             default:
-                sy6 sy6Var = (sy6) obj3;
-                wo6 wo6Var = (wo6) obj2;
-                TLRPC.TL_messages_allStickers tL_messages_allStickers = (TLRPC.TL_messages_allStickers) tLObject;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                ArrayList arrayList5 = this.n;
-                arrayList5.set(i3, tL_messages_stickerSet);
-                wo6Var.k(((TLRPC.StickerSet) obj).id, tL_messages_stickerSet);
-                if (wo6Var.m() == tL_messages_allStickers.sets.size()) {
-                    while (i4 < arrayList5.size()) {
-                        if (arrayList5.get(i4) == null) {
-                            arrayList5.remove(i4);
-                            i4--;
-                        }
-                        i4++;
-                    }
-                    sy6Var.B1(this.d, arrayList5, false, (int) (System.currentTimeMillis() / 1000), tL_messages_allStickers.hash2, null);
-                    break;
-                }
+                super.onMeasure(i, i2);
+                break;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
                 break;
         }
     }
 
-    public /* synthetic */ bo3(lo3 lo3Var, int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLMethod tLMethod, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = lo3Var;
-        this.c = i;
-        this.d = i2;
-        this.e = tL_error;
-        this.f = str;
-        this.h = tLObject;
-        this.r = tLMethod;
-        this.n = arrayList;
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 5:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = cm.M(20.0f) + rect.top;
+                rect.bottom = cm.M(50.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

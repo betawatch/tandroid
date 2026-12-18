@@ -1,9 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface tv5 {
-    av7 b();
+import org.telegram.tgnet.TLRPC;
 
-    boolean isActive();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public interface tv5 {
+    boolean a();
+
+    void b(boolean z, boolean z2);
+
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    ug7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean h();
+
+    boolean k();
+
+    boolean m();
 }

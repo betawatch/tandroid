@@ -1,52 +1,35 @@
 // default package
 
-import android.view.WindowInsets;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class edd extends hdd {
-    public final WindowInsets.Builder c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class edd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ rvc c;
 
-    public edd(rdd rddVar) {
-        super(rddVar);
-        WindowInsets g = rddVar.g();
-        this.c = g != null ? iw1.i(g) : iw1.h();
+    public /* synthetic */ edd(WalletEngine2 walletEngine2, rvc rvcVar, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = rvcVar;
     }
 
-    @Override // hdd
-    public rdd b() {
-        a();
-        rdd h = rdd.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override // hdd
-    public void e(xw5 xw5Var) {
-        this.c.setMandatorySystemGestureInsets(xw5Var.d());
-    }
-
-    @Override // hdd
-    public void f(xw5 xw5Var) {
-        this.c.setStableInsets(xw5Var.d());
-    }
-
-    @Override // hdd
-    public void g(xw5 xw5Var) {
-        this.c.setSystemGestureInsets(xw5Var.d());
-    }
-
-    @Override // hdd
-    public void h(xw5 xw5Var) {
-        this.c.setSystemWindowInsets(xw5Var.d());
-    }
-
-    @Override // hdd
-    public void i(xw5 xw5Var) {
-        this.c.setTappableElementInsets(xw5Var.d());
-    }
-
-    public edd() {
-        this.c = iw1.h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rvc rvcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$emulateRotateKey$33(rvcVar);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(rvcVar);
+                break;
+            default:
+                walletEngine2.lambda$balance$17(rvcVar);
+                break;
+        }
     }
 }

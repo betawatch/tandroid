@@ -1,22 +1,49 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class apb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ppb b;
+    public final /* synthetic */ re3 c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class apb extends yl5 {
-    public final jo r;
+    public /* synthetic */ apb(ppb ppbVar, re3 re3Var, byte b) {
+        this.a = b;
+        this.b = ppbVar;
+        this.c = re3Var;
+    }
 
-    public apb(Context context, cyb cybVar) {
-        super(context, cybVar);
-        jo joVar = new jo(context, true, true, true);
-        this.r = joVar;
-        joVar.b(0.45f, 240L, f73.h);
-        joVar.setGravity(ki6.a0 ? 3 : 5);
-        joVar.setTextSize(bm.M(15.0f));
-        joVar.setTypeface(bm.o());
-        izb.U(joVar, gyb.F6, cybVar);
-        addView(joVar, l3f.d(-2, 24.0f, (ki6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        izb.h(gyb.b5, cybVar, this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        Runnable runnable;
+        byte b = this.a;
+        re3 re3Var = this.c;
+        ppb ppbVar = this.b;
+        switch (b) {
+            case 0:
+                if (!ppbVar.h) {
+                    ppbVar.f = re3Var;
+                    ppbVar.a();
+                    Runnable runnable2 = ppbVar.e;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (re3Var != null) {
+                    ppb.L = ppbVar.b;
+                    ppb.M = re3Var;
+                }
+                if (!ppbVar.h) {
+                    ppbVar.f = re3Var;
+                    if (re3Var != null && (runnable = ppbVar.e) != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

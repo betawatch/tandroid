@@ -1,40 +1,17 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class g24 implements TransformationMethod {
-    public final TransformationMethod a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class g24 extends FrameLayout {
+    public xf0 a;
+    public int b;
 
-    public g24(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
-    }
-
-    @Override // android.text.method.TransformationMethod
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
-        }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence == null || i04.a().b() != 1) {
-            return charSequence;
-        }
-        i04 a = i04.a();
-        a.getClass();
-        return a.e(0, charSequence.length(), charSequence);
-    }
-
-    @Override // android.text.method.TransformationMethod
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) Math.max(cm.M(170.0f), (cm.q.y * 0.34999996f) - cm.M(142.0f)), TLObject.FLAG_30));
     }
 }

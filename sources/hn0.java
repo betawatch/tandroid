@@ -1,278 +1,533 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.nio.Buffer;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hn0 {
-    public FloatBuffer e;
-    public FloatBuffer f;
-    public FloatBuffer g;
-    public boolean h;
-    public int l;
-    public int m;
-    public ByteBuffer o;
-    public Bitmap p;
-    public boolean q;
-    public cn0 t;
-    public int a = 1;
-    public int b = 1;
-    public boolean c = false;
-    public final dn0[] d = new dn0[2];
-    public final float[] i = new float[9];
-    public final float[] j = new float[16];
-    public final Object k = new Object();
-    public final Object n = new Object();
-    public final int[] r = new int[3];
-    public final int[] s = new int[3];
-    public final uz u = new uz(this, 14);
-    public final Matrix v = new Matrix();
+public class hn0 extends r85 implements c6c {
+    private static Path n0 = new Path();
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public float L;
+    public float N;
+    public float O;
+    public int P;
+    public int Q;
+    public o95 T;
+    public o95 U;
+    public boolean V;
+    public final gn0 W;
+    public bn0 X;
+    public boolean Y;
+    public float Z;
+    public float a0;
+    public float b0;
+    public float c0;
+    public boolean d0;
+    public int e0;
+    public final t95 f;
+    public ife f0;
+    public boolean g0;
+    public final t95 h;
+    public t95 h0;
+    public boolean i0;
+    public final en0 j0;
+    public cn0 k0;
+    public dn0 l0;
+    public fn0 m0;
+    public final t95 n;
+    public t95 r;
+    public zm0 w;
+    public int x;
+    public int y;
+    public boolean s = true;
+    public float M = -1.0f;
+    public int R = m7c.b;
+    public final r95 S = new r95();
 
-    public final void a(int i, int i2, int i3, float[] fArr) {
-        char c = fArr != null ? (char) 1 : (char) 0;
-        dn0 dn0Var = this.d[c];
+    public hn0(t95 t95Var, t95 t95Var2, t95 t95Var3) {
+        gn0 gn0Var = new gn0();
+        this.W = gn0Var;
+        this.c0 = 1.0f;
+        this.e0 = b95.I;
+        this.g0 = true;
+        this.j0 = new en0(this);
+        this.f = t95Var;
+        this.h = t95Var2;
+        this.n = t95Var3;
+        s95 s95Var = this.b;
+        if (!s95Var.a) {
+            t95Var = t95Var3;
+        } else if (!this.d0 || !s95Var.b || Build.VERSION.SDK_INT < 33) {
+            t95Var = t95Var2;
+        }
+        this.r = t95Var;
+        gn0Var.i = cm.O(1.0f);
+        gn0Var.j = cm.O(0.6666667f);
+        this.Z = cm.O(1.0f);
+        this.a0 = 0.0f;
+        this.b0 = cm.O(0.33333334f);
+    }
+
+    public static void l(Outline outline, Rect rect, float[] fArr) {
+        if (ljf.a(fArr)) {
+            outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
+            return;
+        }
+        Path path = n0;
+        if (path == null) {
+            n0 = new Path();
+        } else {
+            path.rewind();
+        }
+        n0.addRoundRect(rect.left, rect.top, rect.right, rect.bottom, fArr, Path.Direction.CW);
+        outline.setConvexPath(n0);
+    }
+
+    public static t95 w(t95 t95Var) {
+        while (t95Var instanceof da5) {
+            t95Var = ((da5) t95Var).a;
+        }
+        return t95Var;
+    }
+
+    @Override // r85
+    public final void a() {
+        ife p = p();
+        fn0 fn0Var = this.m0;
+        if (p != fn0Var || fn0Var == null) {
+            return;
+        }
+        fn0Var.e();
+    }
+
+    @Override // r85
+    public final void b(Rect rect) {
+        rect.set(this.W.m);
+    }
+
+    @Override // r85
+    public final int c() {
+        return this.P;
+    }
+
+    @Override // r85
+    public final int d() {
+        return this.Q;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        t95 t95Var;
+        int i = m7c.b;
+        if (this.R != i) {
+            this.R = i;
+            try {
+                updateColors();
+            } catch (Exception e) {
+                pj4.g(e, true);
+            }
+        }
+        int i2 = b95.I;
+        if (this.e0 != i2) {
+            this.e0 = i2;
+            s95 f = b95.f();
+            if (!Objects.equals(this.b, f)) {
+                this.b = f;
+                g(f);
+            }
+        }
+        gn0 gn0Var = this.W;
+        if (gn0Var.m.isEmpty()) {
+            return;
+        }
+        ife p = p();
+        t95 t95Var2 = this.r;
+        if (p == this.m0 && !canvas.isHardwareAccelerated()) {
+            t95 w = w(w(this.r));
+            if (Build.VERSION.SDK_INT >= 29 && (w instanceof ca5) && (t95Var = ((ca5) w).a) != null) {
+                w = w(t95Var);
+            }
+            t95Var2 = w;
+            p = k(t95Var2);
+        }
+        p.b(canvas, t95Var2);
+        float f2 = this.c / 255.0f;
+        Rect rect = gn0Var.m;
+        boolean e2 = gn0Var.e();
+        r95 r95Var = this.S;
+        if (!e2) {
+            r95Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, gn0Var.b, n(), f2);
+            return;
+        }
+        Path path = gn0Var.k;
+        long j = gn0Var.x;
+        float f3 = rect.left;
+        float f4 = rect.top;
+        float f5 = rect.right;
+        float f6 = rect.bottom;
+        o95 n = n();
+        r95Var.getClass();
+        float f7 = f6 - f4;
+        if (f5 - f3 < 1.0f || f7 < 1.0f || f2 <= 0.0f) {
+            return;
+        }
+        if (n.a()) {
+            r95Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
+        }
+        if (n.a > 0.05f) {
+            int i3 = n.b;
+            if ((i3 >>> 24) != 0) {
+                r95Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
+            }
+        }
+        if (n.c > 0.05f) {
+            int i4 = n.d;
+            if ((i4 >>> 24) != 0) {
+                r95Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
+            }
+        }
+        if (n.k > 0.05f) {
+            int i5 = n.l;
+            if ((i5 >>> 24) != 0) {
+                r95Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
+            }
+        }
+    }
+
+    @Override // r85
+    public final boolean e() {
+        ife p = p();
+        fn0 fn0Var = this.m0;
+        return p != fn0Var || fn0Var == null || fn0Var.c();
+    }
+
+    @Override // r85
+    public final void f(int i) {
+        fn0 fn0Var = this.m0;
+        if (fn0Var != null) {
+            fn0Var.f(i / 255.0f);
+        }
+    }
+
+    @Override // r85
+    public final void g(s95 s95Var) {
+        this.g0 = true;
+        updateColors();
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        gn0 gn0Var = this.W;
+        boolean e = gn0Var.e();
+        float[] fArr = gn0Var.b;
+        if (!e) {
+            l(outline, gn0Var.m, fArr);
+        } else if (Build.VERSION.SDK_INT >= 30) {
+            outline.setPath(gn0Var.k);
+        } else {
+            RectF rectF = gn0Var.s;
+            outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, fArr[0]);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean getPadding(Rect rect) {
+        gn0 gn0Var = this.W;
+        int i = gn0Var.d;
+        rect.set(i, i, i, i);
+        return gn0Var.e;
+    }
+
+    @Override // r85
+    public final void h() {
+        fn0 fn0Var = this.m0;
+        if (fn0Var != null) {
+            fn0Var.h = true;
+        }
+    }
+
+    @Override // r85
+    public final boolean j() {
+        ife p = p();
+        fn0 fn0Var = this.m0;
+        return p == fn0Var && fn0Var != null;
+    }
+
+    public final ife k(t95 t95Var) {
+        t95 w = w(t95Var);
+        if (Color.alpha(this.y) == 255 || (w instanceof y95)) {
+            return this.j0;
+        }
+        if (w instanceof x95) {
+            cn0 cn0Var = this.k0;
+            if (cn0Var != null) {
+                return cn0Var;
+            }
+            cn0 cn0Var2 = new cn0(this);
+            this.k0 = cn0Var2;
+            return cn0Var2;
+        }
+        dn0 dn0Var = this.l0;
         if (dn0Var != null) {
-            GLES20.glBindFramebuffer(36160, this.r[0]);
-            GLES20.glViewport(0, 0, this.a, this.b);
-            GLES20.glClear(TLObject.FLAG_14);
-            GLES20.glUseProgram(dn0Var.a);
-            GLES20.glUniform1i(dn0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            if (c != 0) {
-                GLES20.glBindTexture(36197, i);
-            } else {
-                GLES20.glBindTexture(3553, i);
-            }
-            GLES20.glEnableVertexAttribArray(dn0Var.c);
-            GLES20.glVertexAttribPointer(dn0Var.c, 2, 5126, false, 8, (Buffer) this.g);
-            GLES20.glEnableVertexAttribArray(dn0Var.b);
-            GLES20.glVertexAttribPointer(dn0Var.b, 2, 5126, false, 8, (Buffer) this.e);
-            GLES20.glUniform2f(dn0Var.f, this.a, this.b);
-            float f = i2;
-            float f2 = i3;
-            GLES20.glUniform2f(dn0Var.g, f, f2);
-            GLES20.glUniform1i(dn0Var.j, 0);
-            GLES20.glUniform1f(dn0Var.k, c != 0 ? 1.0f : 0.0f);
-            if (c != 0) {
-                GLES20.glUniformMatrix4fv(dn0Var.l, 1, false, fArr, 0);
-            }
-            GLES20.glUniform1f(dn0Var.m, c == 0 ? 0.0f : 1.0f);
-            zla.a(dn0Var.h, this.l);
-            zla.a(dn0Var.i, this.m);
-            synchronized (this.k) {
-                GLES20.glUniformMatrix4fv(dn0Var.d, 1, false, this.j, 0);
-            }
-            GLES20.glDrawArrays(5, 0, 4);
-            if (c != 0) {
-                dn0Var = this.d[0];
-                if (dn0Var == null) {
-                    return;
-                }
-                GLES20.glUseProgram(dn0Var.a);
-                GLES20.glEnableVertexAttribArray(dn0Var.c);
-                GLES20.glVertexAttribPointer(dn0Var.c, 2, 5126, false, 8, (Buffer) this.g);
-                GLES20.glEnableVertexAttribArray(dn0Var.b);
-                GLES20.glVertexAttribPointer(dn0Var.b, 2, 5126, false, 8, (Buffer) this.e);
-                GLES20.glUniform2f(dn0Var.f, this.a, this.b);
-                GLES20.glUniform2f(dn0Var.g, f, f2);
-                GLES20.glUniform1i(dn0Var.j, 0);
-                zla.a(dn0Var.h, this.l);
-                zla.a(dn0Var.i, this.m);
-                GLES20.glUniform1f(dn0Var.k, 0.0f);
-                synchronized (this.k) {
-                    GLES20.glUniformMatrix4fv(dn0Var.d, 1, false, this.j, 0);
-                }
-            }
-            GLES20.glBindFramebuffer(36160, this.r[1]);
-            GLES20.glUniform1i(dn0Var.j, 1);
-            GLES20.glUniform1i(dn0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, this.s[0]);
-            GLES20.glDrawArrays(5, 0, 4);
-            GLES20.glBindFramebuffer(36160, this.r[2]);
-            int i4 = this.a;
-            int i5 = (this.c ? 1 : 0) << 1;
-            GLES20.glViewport(0, 0, i4 + i5, this.b + i5);
-            GLES20.glClear(TLObject.FLAG_14);
-            GLES20.glEnableVertexAttribArray(dn0Var.b);
-            GLES20.glVertexAttribPointer(dn0Var.b, 2, 5126, false, 8, (Buffer) this.f);
-            GLES20.glUniform1i(dn0Var.j, 2);
-            GLES20.glUniform1i(dn0Var.e, 0);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, this.s[1]);
-            cn0 cn0Var = this.t;
-            Object obj = cn0Var != null ? cn0Var.h : null;
-            if (obj != null) {
-                synchronized (obj) {
-                    GLES20.glDrawArrays(5, 0, 4);
-                }
-            } else {
-                GLES20.glDrawArrays(5, 0, 4);
-            }
-            ByteBuffer byteBuffer = this.o;
-            if (byteBuffer != null) {
-                byteBuffer.rewind();
-                int i6 = this.a;
-                int i7 = (this.c ? 1 : 0) << 1;
-                GLES20.glReadPixels(0, 0, i6 + i7, this.b + i7, 6408, 5121, this.o);
-                synchronized (this.n) {
-                    this.p.copyPixelsFromBuffer(this.o);
-                    this.q = true;
-                }
-                GLES20.glBindFramebuffer(36160, 0);
-            }
-            bm.r(this.u);
-            bm.f3(this.u);
+            return dn0Var;
+        }
+        dn0 dn0Var2 = new dn0(this);
+        this.l0 = dn0Var2;
+        return dn0Var2;
+    }
+
+    public final Path m() {
+        return this.W.k;
+    }
+
+    public final o95 n() {
+        o95 o95Var;
+        o95 o95Var2 = this.T;
+        if (o95Var2 != null) {
+            return o95Var2;
+        }
+        o95 o95Var3 = this.U;
+        if (o95Var3 != null) {
+            return o95Var3;
+        }
+        boolean z = this.V;
+        gn0 gn0Var = this.W;
+        if (z) {
+            float f = gn0Var.i;
+            int i = this.H;
+            o95Var = new o95(0.0f, 0, 0.0f, 0, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f, (f + gn0Var.j) / 2.0f, lq2.f(0.5f, i, this.I));
+        } else {
+            o95Var = new o95(gn0Var.i, this.H, gn0Var.j, this.I, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f);
+        }
+        this.U = o95Var;
+        return o95Var;
+    }
+
+    public final void o() {
+        fn0 fn0Var = this.m0;
+        if (fn0Var != null) {
+            fn0Var.d();
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final boolean b(float f, int i) {
-        this.a = (int) Math.round(Math.sqrt(f * 324.0f));
-        this.b = (int) Math.round(Math.sqrt(324.0f / f));
-        this.c = i;
-        if (!this.h) {
-            Matrix matrix = new Matrix();
-            Matrix matrix2 = this.v;
-            matrix.invert(matrix2);
-            matrix2.preScale(1.0f, 1.0f);
-            matrix2.postScale(1.0f, 1.0f);
-            c(matrix2);
-        }
-        float[] fArr = new float[8];
-        fArr[0] = -1.0f;
-        fArr[1] = 1.0f;
-        fArr[2] = 1.0f;
-        fArr[3] = 1.0f;
-        fArr[4] = -1.0f;
-        fArr[5] = -1.0f;
-        fArr[6] = 1.0f;
-        fArr[7] = -1.0f;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(32);
-        allocateDirect.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer = allocateDirect.asFloatBuffer();
-        this.e = asFloatBuffer;
-        asFloatBuffer.put(fArr);
-        this.e.position(0);
-        for (int i2 = 0; i2 < 4; i2++) {
-            int i3 = i2 << 1;
-            fArr[i3] = ((r13 - i) / this.a) * fArr[i3];
-            int i4 = i3 + 1;
-            fArr[i4] = ((r13 - i) / this.b) * fArr[i4];
-        }
-        ByteBuffer allocateDirect2 = ByteBuffer.allocateDirect(32);
-        allocateDirect2.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer2 = allocateDirect2.asFloatBuffer();
-        this.f = asFloatBuffer2;
-        asFloatBuffer2.put(fArr);
-        this.f.position(0);
-        ByteBuffer allocateDirect3 = ByteBuffer.allocateDirect(32);
-        allocateDirect3.order(ByteOrder.nativeOrder());
-        FloatBuffer asFloatBuffer3 = allocateDirect3.asFloatBuffer();
-        this.g = asFloatBuffer3;
-        asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        this.g.position(0);
-        String y2 = bm.y2(null, R.raw.blur_vrt);
-        String y22 = bm.y2(null, R.raw.blur_frg);
-        if (y2 != null && y22 != null) {
-            int i5 = 0;
-            while (true) {
-                if (i5 >= 2) {
-                    int[] iArr = this.r;
-                    GLES20.glGenFramebuffers(3, iArr, 0);
-                    int[] iArr2 = this.s;
-                    GLES20.glGenTextures(3, iArr2, 0);
-                    int i6 = 0;
-                    while (i6 < 3) {
-                        GLES20.glBindTexture(3553, iArr2[i6]);
-                        GLES20.glTexImage2D(3553, 0, 6408, this.a + (i6 == 2 ? i << 1 : 0), this.b + (i6 == 2 ? i << 1 : 0), 0, 6408, 5121, null);
-                        GLES20.glTexParameteri(3553, 10242, 33071);
-                        GLES20.glTexParameteri(3553, 10243, 33071);
-                        GLES20.glTexParameteri(3553, 10241, 9729);
-                        GLES20.glTexParameteri(3553, 10240, 9729);
-                        GLES20.glBindFramebuffer(36160, iArr[i6]);
-                        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr2[i6], 0);
-                        if (GLES20.glCheckFramebufferStatus(36160) == 36053) {
-                            i6++;
-                        }
-                    }
-                    GLES20.glBindFramebuffer(36160, 0);
-                    int i7 = i << 1;
-                    this.p = Bitmap.createBitmap(this.a + i7, this.b + i7, Bitmap.Config.ARGB_8888);
-                    this.o = ByteBuffer.allocateDirect(((i7 + this.b) * (this.a + i7)) << 2);
-                    return true;
-                }
-                if (i5 == 1) {
-                    y22 = "#extension GL_OES_EGL_image_external : require\n" + y22.replace("sampler2D tex", "samplerExternalOES tex");
-                }
-                int h = vj4.h(35633, y2);
-                int h2 = vj4.h(35632, y22);
-                if (h == 0 || h2 == 0) {
-                    break;
-                }
-                int glCreateProgram = GLES20.glCreateProgram();
-                GLES20.glAttachShader(glCreateProgram, h);
-                GLES20.glAttachShader(glCreateProgram, h2);
-                GLES20.glBindAttribLocation(glCreateProgram, 0, "p");
-                GLES20.glBindAttribLocation(glCreateProgram, 1, "inputuv");
-                GLES20.glLinkProgram(glCreateProgram);
-                int[] iArr3 = new int[1];
-                GLES20.glGetProgramiv(glCreateProgram, 35714, iArr3, 0);
-                if (iArr3[0] == 0) {
-                    GLES20.glDeleteProgram(glCreateProgram);
-                    return false;
-                }
-                dn0 dn0Var = new dn0();
-                dn0Var.a = glCreateProgram;
-                dn0Var.b = GLES20.glGetAttribLocation(glCreateProgram, "p");
-                dn0Var.c = GLES20.glGetAttribLocation(glCreateProgram, "inputuv");
-                dn0Var.d = GLES20.glGetUniformLocation(glCreateProgram, "matrix");
-                dn0Var.e = GLES20.glGetUniformLocation(glCreateProgram, "tex");
-                dn0Var.f = GLES20.glGetUniformLocation(glCreateProgram, "sz");
-                dn0Var.g = GLES20.glGetUniformLocation(glCreateProgram, "texSz");
-                dn0Var.h = GLES20.glGetUniformLocation(glCreateProgram, "gtop");
-                dn0Var.i = GLES20.glGetUniformLocation(glCreateProgram, "gbottom");
-                dn0Var.j = GLES20.glGetUniformLocation(glCreateProgram, "step");
-                dn0Var.l = GLES20.glGetUniformLocation(glCreateProgram, "videoMatrix");
-                dn0Var.m = GLES20.glGetUniformLocation(glCreateProgram, "hasVideoMatrix");
-                dn0Var.k = GLES20.glGetUniformLocation(glCreateProgram, "flipy");
-                this.d[i5] = dn0Var;
-                i5++;
-            }
-        }
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        gn0 gn0Var = this.W;
+        gn0Var.a.set(rect);
+        gn0Var.a();
+        o();
     }
 
-    public final void c(Matrix matrix) {
-        this.h = true;
-        matrix.getValues(this.i);
-        synchronized (this.k) {
-            float[] fArr = this.j;
-            float[] fArr2 = this.i;
-            fArr[0] = fArr2[0];
-            fArr[1] = fArr2[3];
-            fArr[2] = 0.0f;
-            fArr[3] = fArr2[6];
-            fArr[4] = fArr2[1];
-            fArr[5] = fArr2[4];
-            fArr[6] = 0.0f;
-            fArr[7] = fArr2[7];
-            fArr[8] = 0.0f;
-            fArr[9] = 0.0f;
-            fArr[10] = 1.0f;
-            fArr[11] = 0.0f;
-            fArr[12] = fArr2[2];
-            fArr[13] = fArr2[5];
-            fArr[14] = 0.0f;
-            fArr[15] = fArr2[8];
+    public final ife p() {
+        ife ifeVar;
+        if (this.g0) {
+            s95 s95Var = this.b;
+            t95 t95Var = !s95Var.a ? this.n : (this.d0 && s95Var.b && Build.VERSION.SDK_INT >= 33) ? this.f : this.h;
+            if (this.r != t95Var) {
+                this.r = t95Var;
+                fn0 fn0Var = this.m0;
+                if (fn0Var != null) {
+                    fn0Var.h = true;
+                }
+            }
         }
+        t95 w = w(this.r);
+        boolean z = Color.alpha(this.y) == 255;
+        ife ifeVar2 = this.f0;
+        if (ifeVar2 != null && !this.g0 && this.h0 == w && this.i0 == z) {
+            return ifeVar2;
+        }
+        this.g0 = false;
+        this.h0 = w;
+        this.i0 = z;
+        int i = Build.VERSION.SDK_INT;
+        if (i < 29 || !(this.r instanceof in0) || (w instanceof y95) || (w instanceof x95)) {
+            ifeVar = k(w);
+        } else {
+            fn0 fn0Var2 = this.m0;
+            ifeVar = fn0Var2;
+            if (fn0Var2 == null) {
+                fn0 fn0Var3 = new fn0(this);
+                fn0Var3.g(this.s);
+                fn0Var3.f(this.c / 255.0f);
+                fn0Var3.d();
+                this.m0 = fn0Var3;
+                ifeVar = fn0Var3;
+            }
+        }
+        fn0 fn0Var4 = this.m0;
+        if (fn0Var4 != null) {
+            fn0Var4.h(ifeVar == fn0Var4 && this.d0 && this.b.b && i >= 33);
+        }
+        ife ifeVar3 = this.f0;
+        if (ifeVar3 != ifeVar && ifeVar3 != null) {
+            ifeVar3.a();
+        }
+        this.f0 = ifeVar;
+        return ifeVar;
+    }
+
+    public final void q(zm0 zm0Var) {
+        this.w = zm0Var;
+        if (this.M < 0.0f) {
+            this.M = this.Z;
+            this.N = this.a0;
+            this.O = this.b0;
+        }
+        updateColors();
+        if (zm0Var instanceof kn0) {
+            kn0 kn0Var = (kn0) zm0Var;
+            float s0 = kn0Var.s0();
+            float b0 = kn0Var.b0();
+            gn0 gn0Var = this.W;
+            gn0Var.i = s0;
+            gn0Var.j = b0;
+            this.U = null;
+            float d1 = kn0Var.d1();
+            float n02 = kn0Var.n0();
+            float C0 = kn0Var.C0();
+            this.Z = d1;
+            this.a0 = n02;
+            this.b0 = C0;
+        }
+    }
+
+    public final void r(int i) {
+        gn0 gn0Var = this.W;
+        if (gn0Var.d != i) {
+            gn0Var.d = i;
+            gn0Var.a();
+            o();
+        }
+    }
+
+    public final void s(float f) {
+        gn0 gn0Var = this.W;
+        Arrays.fill(gn0Var.b, f);
+        Arrays.fill(gn0Var.c, f);
+        gn0Var.a();
+        o();
+    }
+
+    public final void t(float f, float f2, float f3, float f4) {
+        gn0 gn0Var = this.W;
+        float[] fArr = gn0Var.b;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f2;
+        fArr[2] = f2;
+        fArr[5] = f3;
+        fArr[4] = f3;
+        fArr[7] = f4;
+        fArr[6] = f4;
+        gn0Var.a();
+        o();
+    }
+
+    public final void u(float f, float f2, float f3, float f4, boolean z) {
+        gn0 gn0Var = this.W;
+        float[] fArr = gn0Var.b;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[3] = f2;
+        fArr[2] = f2;
+        float f5 = z ? 0.0f : f3;
+        fArr[5] = f5;
+        fArr[4] = f5;
+        float f6 = z ? 0.0f : f4;
+        fArr[7] = f6;
+        fArr[6] = f6;
+        float[] fArr2 = gn0Var.c;
+        fArr2[1] = f;
+        fArr2[0] = f;
+        fArr2[3] = f2;
+        fArr2[2] = f2;
+        fArr2[5] = f3;
+        fArr2[4] = f3;
+        fArr2[7] = f4;
+        fArr2[6] = f4;
+        gn0Var.a();
+        o();
+    }
+
+    @Override // r85
+    public final void updateColors() {
+        this.R = m7c.b;
+        zm0 zm0Var = this.w;
+        if (zm0Var != null) {
+            if (zm0Var instanceof an0) {
+                ((an0) zm0Var).d();
+            }
+            this.y = this.w.j();
+            this.x = this.w.C1();
+            this.H = this.w.O();
+            this.I = this.w.G0();
+            this.J = this.w.o1();
+            this.K = this.w.z0();
+            this.L = this.w.n1();
+            zm0 zm0Var2 = this.w;
+            if (zm0Var2 instanceof kn0) {
+                kn0 kn0Var = (kn0) zm0Var2;
+                float d1 = kn0Var.d1();
+                float n02 = kn0Var.n0();
+                float C0 = kn0Var.C0();
+                this.Z = d1;
+                this.a0 = n02;
+                this.b0 = C0;
+            } else if (zm0Var2.K0() >= 0.0f) {
+                float K0 = this.w.K0();
+                float J0 = this.w.J0();
+                this.Z = K0;
+                this.a0 = 0.0f;
+                this.b0 = J0;
+            } else {
+                float f = this.M;
+                if (f >= 0.0f) {
+                    float f2 = this.N;
+                    float f3 = this.O;
+                    this.Z = f;
+                    this.a0 = f2;
+                    this.b0 = f3;
+                }
+            }
+            this.U = null;
+            fn0 fn0Var = this.m0;
+            if (fn0Var != null) {
+                fn0Var.h = true;
+            }
+        }
+    }
+
+    public final void v(int i) {
+        this.W.f = i;
+        o();
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

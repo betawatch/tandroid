@@ -1,53 +1,46 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import android.widget.LinearLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class cgb implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dgb b;
+public final class cgb extends js8 {
+    public final /* synthetic */ xf0 a;
+    public final /* synthetic */ LinearLayout b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ cgb(dgb dgbVar, byte b) {
-        this.a = b;
-        this.b = dgbVar;
+    public cgb(xf0 xf0Var, LinearLayout linearLayout, long j) {
+        this.a = xf0Var;
+        this.b = linearLayout;
+        this.c = j;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        dgb dgbVar = this.b;
-        switch (b) {
-            case 0:
-                iib iibVar = dgbVar.c;
-                iibVar.c0 = (TLRPC.Document) obj;
-                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
-                TLRPC.Document document = iibVar.c0;
-                int i = oj7.w5;
-                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                tL_inputDocument.id = document.id;
-                tL_inputDocument.access_hash = document.access_hash;
-                tL_inputDocument.file_reference = document.file_reference;
-                tL_inputFileStoryDocument.doc = tL_inputDocument;
-                dgbVar.c(tL_inputFileStoryDocument);
-                break;
-            default:
-                bpc bpcVar = (bpc) obj;
-                dgbVar.G = bpcVar;
-                dgbVar.F.r0 = bpcVar;
-                dgbVar.E = bpcVar.r / 1000;
-                if (!bpcVar.b()) {
-                    if (new File(dgbVar.F.r0.o).renameTo(new File(dgbVar.e))) {
-                        xf4.H(dgbVar.N.a).j0(false, 33554432, dgbVar.e, false);
-                        break;
-                    }
-                } else {
-                    MediaController.y().e0(dgbVar.F, false, false, false);
-                    break;
-                }
-                break;
+    @Override // js8, ps8
+    public final boolean K() {
+        return true;
+    }
+
+    @Override // js8, ps8
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        xf0 xf0Var = this.a;
+        ImageReceiver imageReceiver = xf0Var.getImageReceiver();
+        int[] iArr = new int[2];
+        xf0Var.getLocationInWindow(iArr);
+        qs8 qs8Var = new qs8();
+        qs8Var.b = iArr[0];
+        qs8Var.c = iArr[1];
+        qs8Var.d = this.b;
+        qs8Var.m = null;
+        qs8Var.a = imageReceiver;
+        if (z) {
+            qs8Var.e = imageReceiver.o();
         }
+        qs8Var.h = imageReceiver.y();
+        qs8Var.f = this.c;
+        qs8Var.j = 0;
+        qs8Var.i = 0;
+        return qs8Var;
     }
 }

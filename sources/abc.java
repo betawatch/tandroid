@@ -1,45 +1,66 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class abc extends BroadcastReceiver {
-    public bbc a;
-    public final /* synthetic */ bbc b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class abc {
+    public int a;
+    public boolean b;
+    public dbc c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final hn k;
+    public final /* synthetic */ fbc l;
 
-    public abc(bbc bbcVar, bbc bbcVar2) {
-        this.b = bbcVar;
-        this.a = bbcVar2;
+    public abc(fbc fbcVar) {
+        this.l = fbcVar;
+        this.k = new hn(360L, fbcVar, i83.h);
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
+    public final void a(boolean z) {
+        fbc fbcVar = this.l;
+        if (fbcVar.getMeasuredWidth() > 0) {
+            dbc dbcVar = this.c;
+            if (dbcVar != null) {
+                if (!z) {
+                    return;
+                }
+                dbcVar.a();
+                this.c = null;
+            }
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = fbcVar.z1;
+            int i2 = fbcVar.C1;
+            int i3 = (i - i2) - i2;
+            int M = cm.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new dbc(fbcVar, z2, str, i3, M, l, fbcVar.getMaxScrollDuration(), fbcVar.d1, fbcVar.e1, new stb(this, (byte) 18));
         }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final synchronized void onReceive(Context context, Intent intent) {
-        bbc bbcVar = this.a;
-        if (bbcVar == null) {
+    public final void b() {
+        fbc fbcVar = this.l;
+        ArrayList arrayList = fbcVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
             return;
         }
-        if (bbcVar.d()) {
-            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-            }
-            bbc bbcVar2 = this.a;
-            bbcVar2.d.e.schedule(bbcVar2, 0L, TimeUnit.SECONDS);
-            context.unregisterReceiver(this);
-            this.a = null;
+        yac yacVar = (yac) arrayList.get(this.a);
+        if (fbcVar.getMeasuredWidth() <= 0 || yacVar != null) {
+            return;
         }
+        arrayList.set(this.a, new yac(fbcVar, this.d, (fbcVar.getMeasuredWidth() - fbcVar.getPaddingLeft()) - fbcVar.getPaddingRight()));
     }
 }

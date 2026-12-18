@@ -1,12 +1,72 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Build;
+import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public interface yi5 {
-    void e(TLRPC.User user);
+public final class yi5 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final /* synthetic */ rk5 e;
 
-    void f(int i, ArrayList arrayList);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yi5(rk5 rk5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.e = rk5Var;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        rk5 rk5Var = this.e;
+        zi5 zi5Var = rk5Var.x1;
+        float y = zi5Var.getY() + zi5Var.getMeasuredHeight();
+        ef4 ef4Var = rk5Var.p5;
+        float f = y - ef4Var.f;
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, f, measuredWidth, measuredHeight);
+        float y2 = zi5Var.getY() + zi5Var.getMeasuredHeight();
+        float measuredWidth2 = getMeasuredWidth();
+        float measuredHeight2 = getMeasuredHeight();
+        RectF rectF2 = this.b;
+        rectF2.set(0.0f, y2, measuredWidth2, measuredHeight2);
+        float y3 = (zi5Var.getY() + zi5Var.getMeasuredHeight()) - ef4Var.f;
+        float measuredWidth3 = getMeasuredWidth();
+        float y4 = zi5Var.getY() + zi5Var.getMeasuredHeight();
+        RectF rectF3 = this.c;
+        rectF3.set(0.0f, y3, measuredWidth3, y4);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.d;
+        if (i < 29 || rk5Var.F4 == null || !canvas.isHardwareAccelerated()) {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF3, paint);
+            paint.setColor(lq2.k(234881023, -14933463));
+            canvas.drawRect(rectF2, paint);
+        } else {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF, paint);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(-getX(), -getY());
+            float f2 = rk5Var.G4;
+            canvas.scale(f2, f2);
+            canvas.drawRenderNode(rk5Var.F4);
+            canvas.restore();
+            paint.setColor(234881023);
+            canvas.drawRect(rectF2, paint);
+        }
+        super.dispatchDraw(canvas);
+    }
 }

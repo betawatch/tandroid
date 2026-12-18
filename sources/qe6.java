@@ -1,10 +1,27 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface qe6 extends Future {
-    void b(Runnable runnable, Executor executor);
+public final class qe6 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final yqa c;
+
+    static {
+        String str = ovc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
+    }
+
+    public qe6(int i, long j, yqa yqaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = yqaVar;
+    }
 }

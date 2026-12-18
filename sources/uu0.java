@@ -1,49 +1,94 @@
 // default package
 
-import j$.util.function.Predicate$-CC;
-import java.util.HashSet;
-import java.util.function.Predicate;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class uu0 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ HashSet b;
+public final class uu0 extends EditTextBoldCursor {
+    public final /* synthetic */ byte Q1;
 
-    public /* synthetic */ uu0(HashSet hashSet, byte b) {
-        this.a = b;
-        this.b = hashSet;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uu0(tca tcaVar, Context context) {
+        super(context);
+        this.Q1 = (byte) 5;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
+    @Override // pz3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.Q1) {
+            case 4:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        boolean contains;
-        byte b = this.a;
-        HashSet hashSet = this.b;
-        wu0 wu0Var = (wu0) obj;
-        switch (b) {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, pz3, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.Q1) {
             case 0:
-                contains = hashSet.contains(Long.valueOf(wu0Var.b));
+                super.onDetachedFromWindow();
+                cm.w1(this);
+                break;
+            case 1:
+                super.onDetachedFromWindow();
+                cm.w1(this);
                 break;
             default:
-                contains = hashSet.contains(Long.valueOf(wu0Var.b));
+                super.onDetachedFromWindow();
                 break;
         }
-        return !contains;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.Q1) {
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(64.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.Q1) {
+            case 2:
+                if (isEnabled()) {
+                    break;
+                }
+                break;
+            case 5:
+                if (isEnabled()) {
+                    motionEvent.getAction();
+                    break;
+                }
+                break;
+            case 6:
+                if (motionEvent.getAction() == 0 && !cm.H3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                break;
+            case 7:
+                if (motionEvent.getAction() == 0 && !cm.H3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uu0(Context context, byte b) {
+        super(context);
+        this.Q1 = b;
     }
 }

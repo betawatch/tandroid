@@ -1,31 +1,35 @@
 // default package
 
-import java.util.Iterator;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class asc {
-    public final bsc a = new bsc();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class asc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UndoView b;
 
-    public final void a() {
-        bsc bscVar = this.a;
-        if (!bscVar.d) {
-            bscVar.d = true;
-            synchronized (bscVar.a) {
-                Iterator it = bscVar.b.values().iterator();
-                while (it.hasNext()) {
-                    bsc.a((AutoCloseable) it.next());
-                }
-                Iterator it2 = bscVar.c.iterator();
-                while (it2.hasNext()) {
-                    bsc.a((AutoCloseable) it2.next());
-                }
-                bscVar.c.clear();
-            }
-        }
-        b();
+    public /* synthetic */ asc(UndoView undoView, byte b) {
+        this.a = b;
+        this.b = undoView;
     }
 
-    public void b() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        UndoView undoView = this.b;
+        switch (b) {
+            case 0:
+                int i = UndoView.m0;
+                if (undoView.a()) {
+                    undoView.d(1, false);
+                    break;
+                }
+                break;
+            default:
+                int i2 = UndoView.m0;
+                undoView.d(1, false);
+                break;
+        }
     }
 }

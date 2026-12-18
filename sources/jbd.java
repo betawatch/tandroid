@@ -1,56 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class jbd extends kbd {
-    public final Picture e;
-    public boolean f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class jbd extends hcd {
+    public final /* synthetic */ vbd q0;
 
-    public jbd(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jbd(vbd vbdVar, Context context) {
+        super(context);
+        this.q0 = vbdVar;
     }
 
-    @Override // kbd
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
-    }
-
-    @Override // kbd
-    public final void b() {
-        if (this.f) {
-            d();
-        }
-    }
-
-    @Override // kbd
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (this.f || f <= 0.0f) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        vbd vbdVar = this.q0;
+        if (vbdVar.r <= 0 || getMeasuredHeight() <= vbdVar.r) {
             return;
         }
-        int i = this.b;
-        int i2 = this.a;
-        if (f < 1.0f) {
-            canvas2 = canvas;
-            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
-        } else {
-            canvas2 = canvas;
-            save = canvas2.save();
-        }
-        canvas2.translate(i2, i);
-        canvas2.drawPicture(this.e);
-        canvas2.restoreToCount(save);
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, vbdVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // kbd
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+    @Override // hcd
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        vbd vbdVar = this.q0;
+        vbdVar.k1(vbdVar.I0);
+        vbdVar.l1(fArr);
     }
 }

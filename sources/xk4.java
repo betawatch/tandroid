@@ -1,142 +1,470 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.net.Uri;
+import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.concurrent.ConcurrentMap$-EL;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.GroupCallEngine;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class xk4 extends fg9 {
-    public final Context c;
-    public final /* synthetic */ zk4 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xk4 implements ib3, vi4 {
+    public static final ConcurrentHashMap L = new ConcurrentHashMap();
+    public static final ConcurrentHashMap M = new ConcurrentHashMap();
+    public boolean H = true;
+    public final ArrayList I = new ArrayList(1);
+    public int J;
+    public ob3 K;
+    public ui4 a;
+    public Uri b;
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long h;
+    public CountDownLatch n;
+    public RandomAccessFile r;
+    public TLRPC.TL_document s;
+    public Object w;
+    public int x;
+    public File y;
 
-    public xk4(zk4 zk4Var, Context context) {
-        this.d = zk4Var;
-        this.c = context;
-    }
-
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return false;
-    }
-
-    @Override // lg9
-    public final int b() {
-        zk4 zk4Var = this.d;
-        if (zk4Var.f.isEmpty()) {
-            return 0;
+    public static Uri d(int i, Object obj, TLRPC.Document document) {
+        String s = kj4.s(null, document);
+        kj4.H(i);
+        File K = kj4.K(document);
+        if (K != null && K.exists()) {
+            return Uri.fromFile(K);
         }
-        return ((int) Math.ceil(r0.size() / zk4Var.s)) + (!zk4Var.O ? 1 : 0);
+        try {
+            StringBuilder sb = new StringBuilder("?account=");
+            sb.append(i);
+            sb.append("&id=");
+            sb.append(document.id);
+            sb.append("&hash=");
+            sb.append(document.access_hash);
+            sb.append("&dc=");
+            sb.append(document.dc_id);
+            sb.append("&size=");
+            sb.append(document.size);
+            sb.append("&mime=");
+            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+            sb.append("&rid=");
+            sb.append(kj4.H(i).G(obj));
+            sb.append("&name=");
+            sb.append(URLEncoder.encode(kj4.C(document), "UTF-8"));
+            sb.append("&reference=");
+            byte[] bArr = document.file_reference;
+            if (bArr == null) {
+                bArr = new byte[0];
+            }
+            sb.append(Utilities.f(bArr));
+            return Uri.parse("tg://" + s + sb.toString());
+        } catch (UnsupportedEncodingException e) {
+            pj4.g(e, true);
+            return null;
+        }
     }
 
-    @Override // lg9
-    public final int d(int i) {
-        zk4 zk4Var = this.d;
-        return i < ((int) Math.ceil((double) (((float) zk4Var.f.size()) / ((float) zk4Var.s)))) ? 0 : 1;
+    @Override // vi4
+    public final void a() {
+        CountDownLatch countDownLatch = this.n;
+        this.n = null;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+        }
     }
 
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        zk4 zk4Var = this.d;
-        rk4 rk4Var = zk4Var.T;
-        ArrayList arrayList = zk4Var.f;
-        int i2 = hh9Var.f;
-        View view = hh9Var.a;
-        if (i2 != 0) {
-            if (i2 != 3) {
-                if (i2 == 1) {
-                    int ceil = (int) Math.ceil(arrayList.size() / zk4Var.s);
-                    byte b = zk4Var.s;
-                    ((ro4) view).w = b - ((ceil * b) - arrayList.size());
-                    return;
-                }
-                return;
-            }
-            ki3 ki3Var = (ki3) view;
-            ki3Var.s2 = i != b() - 1;
-            db7 db7Var = (db7) arrayList.get(i);
-            boolean z = ki3Var.getMessage() != null && ki3Var.getMessage().f1() == db7Var.f1();
-            ki3Var.O = zk4Var.q0;
-            ki3Var.d0(db7.B0(db7Var.k), db7Var, db7Var.k.date, false, false);
-            if (!zk4Var.p0.u()) {
-                ki3Var.c0(false, z);
-                return;
-            }
-            int f1 = db7Var.f1();
-            rk4Var.a = db7.B0(db7Var.k);
-            rk4Var.b = f1;
-            ki3Var.c0(zk4Var.p0.b(rk4Var), z);
+    @Override // ib3
+    public final void addTransferListener(olc olcVar) {
+        olcVar.getClass();
+        ArrayList arrayList = this.I;
+        if (arrayList.contains(olcVar)) {
             return;
         }
-        xsa xsaVar = (xsa) view;
-        xsaVar.setItemsCount(zk4Var.s);
-        xsaVar.setIsFirst(i == 0);
-        int i3 = 0;
-        while (true) {
-            byte b2 = zk4Var.s;
-            if (i3 >= b2) {
-                xsaVar.requestLayout();
-                return;
-            }
-            int i4 = (b2 * i) + i3;
-            if (i4 < arrayList.size()) {
-                db7 db7Var2 = (db7) arrayList.get(i4);
-                xsaVar.c(i3, arrayList.indexOf(db7Var2), db7Var2);
-                if (zk4Var.p0.u()) {
-                    int f12 = db7Var2.f1();
-                    rk4Var.a = db7.B0(db7Var2.k);
-                    rk4Var.b = f12;
-                    xsaVar.b(i3, zk4Var.p0.b(rk4Var), true);
-                } else {
-                    xsaVar.b(i3, false, true);
+        arrayList.add(olcVar);
+        this.J++;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
+    
+        if ((r0.h & 8) != 8) goto L11;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i) {
+        ob3 ob3Var = this.K;
+        String str = ovc.a;
+        for (int i2 = 0; i2 < this.J; i2++) {
+            olc olcVar = (olc) this.I.get(i2);
+            boolean z = this.H;
+            ve3 ve3Var = (ve3) olcVar;
+            synchronized (ve3Var) {
+                if (z) {
+                    if (ob3Var != null) {
+                    }
+                    ve3Var.i += i;
                 }
-            } else {
-                xsaVar.c(i3, i4, null);
             }
-            i3++;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v10, types: [mk4, ro4] */
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        byte b = 1;
-        Context context = this.c;
-        if (i == 0) {
-            xsa xsaVar = new xsa(context);
-            Paint paint = new Paint();
-            xsaVar.n = paint;
-            xsaVar.s = ilc.t0;
-            xsaVar.r = true;
-            paint.setColor(gyb.v0(null, gyb.ui, false));
-            xsaVar.b = new db7[6];
-            xsaVar.a = new usa[6];
-            xsaVar.c = new int[6];
-            for (int i2 = 0; i2 < 6; i2++) {
-                xsaVar.a[i2] = new usa(xsaVar, context);
-                xsaVar.addView(xsaVar.a[i2]);
-                xsaVar.a[i2].setVisibility(4);
-                xsaVar.a[i2].setTag(Integer.valueOf(i2));
-                xsaVar.a[i2].setOnClickListener(new pra(xsaVar, b));
-                xsaVar.a[i2].setOnLongClickListener(new yt(xsaVar, (byte) 17));
-            }
-            xsaVar.setDelegate(new pd3(this, (byte) 5));
-            frameLayout = xsaVar;
-        } else if (i != 2) {
-            ?? mk4Var = new mk4((byte) 1, context, this);
-            mk4Var.setIsSingleCell(true);
-            mk4Var.setViewType(2);
-            frameLayout = mk4Var;
-        } else {
-            FrameLayout yb5Var = new yb5(context, null);
-            yb5Var.setBackgroundColor(gyb.v0(null, gyb.Y6, false) & (-218103809));
-            frameLayout = yb5Var;
+    public final int c() {
+        Integer num = (Integer) ConcurrentMap$-EL.getOrDefault(M, Long.valueOf(this.s.id), null);
+        if (num != null) {
+            return num.intValue();
         }
-        return g37.h(frameLayout, frameLayout, -1, -2);
+        return 3;
+    }
+
+    @Override // ib3
+    public final void close() {
+        pj4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
+        ui4 ui4Var = this.a;
+        byte b = 1;
+        if (ui4Var != null) {
+            Utilities.d.b(new li4(ui4Var, this, b));
+        }
+        RandomAccessFile randomAccessFile = this.r;
+        if (randomAccessFile != null) {
+            try {
+                randomAccessFile.close();
+            } catch (Exception e) {
+                pj4.g(e, true);
+            }
+            this.r = null;
+        }
+        this.b = null;
+        L.remove(Long.valueOf(this.s.id));
+        if (this.f) {
+            this.f = false;
+            ob3 ob3Var = this.K;
+            String str = ovc.a;
+            for (int i = 0; i < this.J; i++) {
+                ((ve3) ((olc) this.I.get(i))).g(ob3Var, this.H);
+            }
+            this.K = null;
+        }
+        CountDownLatch countDownLatch = this.n;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            this.n = null;
+        }
+    }
+
+    @Override // ib3
+    public final Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
+    }
+
+    @Override // ib3
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:38:0x024b  */
+    @Override // ib3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long open(ob3 ob3Var) {
+        int i;
+        TLRPC.TL_document tL_document;
+        ArrayList arrayList = this.I;
+        Uri uri = ob3Var.a;
+        long j = ob3Var.e;
+        this.b = uri;
+        for (int i2 = 0; i2 < this.J; i2++) {
+            ((olc) arrayList.get(i2)).getClass();
+        }
+        int intValue = Utilities.z(this.b.getQueryParameter("account")).intValue();
+        this.x = intValue;
+        this.w = kj4.H(intValue).K.get(Utilities.z(this.b.getQueryParameter("rid")));
+        TLRPC.TL_document tL_document2 = new TLRPC.TL_document();
+        this.s = tL_document2;
+        tL_document2.access_hash = Utilities.A(this.b.getQueryParameter("hash")).longValue();
+        this.s.id = Utilities.A(this.b.getQueryParameter("id")).longValue();
+        this.s.size = Utilities.A(this.b.getQueryParameter("size")).longValue();
+        this.s.dc_id = Utilities.z(this.b.getQueryParameter("dc")).intValue();
+        this.s.mime_type = this.b.getQueryParameter("mime");
+        this.s.file_reference = Utilities.v(this.b.getQueryParameter(GroupCallEngine.NAME_REFERENCE));
+        TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+        tL_documentAttributeFilename.file_name = this.b.getQueryParameter("name");
+        this.s.attributes.add(tL_documentAttributeFilename);
+        boolean startsWith = this.s.mime_type.startsWith(MediaStreamTrack.VIDEO_TRACK_KIND);
+        TLRPC.TL_document tL_document3 = this.s;
+        if (startsWith) {
+            tL_document3.attributes.add(new TLRPC.TL_documentAttributeVideo());
+        } else if (tL_document3.mime_type.startsWith(MediaStreamTrack.AUDIO_TRACK_KIND)) {
+            this.s.attributes.add(new TLRPC.TL_documentAttributeAudio());
+        }
+        L.put(Long.valueOf(this.s.id), this);
+        this.h = j;
+        this.e = ob3Var.f;
+        kj4 H = kj4.H(this.x);
+        TLRPC.TL_document tL_document4 = this.s;
+        Object obj = this.w;
+        long j2 = this.h;
+        int c = c();
+        int i3 = tL_document4 == null ? 1 : 0;
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        ui4[] ui4VarArr = new ui4[1];
+        kj4.N.b(new wi4(H, ui4VarArr, tL_document4, null, obj, c, this, j2, false, i3, countDownLatch));
+        kj4.a(countDownLatch, true);
+        this.a = ui4VarArr[0];
+        this.d = 0L;
+        long j3 = this.s.size - j;
+        this.c = j3;
+        long j4 = this.e;
+        if (j4 != -1) {
+            this.c = Math.min(j3, j4);
+        }
+        this.f = true;
+        this.K = ob3Var;
+        for (int i4 = 0; i4 < this.J; i4++) {
+            ((ve3) ((olc) arrayList.get(i4))).h(ob3Var, this.H);
+        }
+        ui4 ui4Var = this.a;
+        if (ui4Var != null) {
+            File e = ui4Var.e();
+            this.y = e;
+            if (e != null) {
+                try {
+                    RandomAccessFile randomAccessFile = new RandomAccessFile(this.y, "r");
+                    this.r = randomAccessFile;
+                    randomAccessFile.seek(this.h);
+                } catch (Throwable unused) {
+                }
+                if (this.a.Y == 3) {
+                    i = 0;
+                    try {
+                        this.H = false;
+                        long length = this.y.length() - this.h;
+                        this.c = length;
+                        long j5 = this.e;
+                        if (j5 != -1) {
+                            this.c = Math.min(length, j5 - this.d);
+                        }
+                    } catch (Throwable unused2) {
+                    }
+                    pj4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
+                    StringBuilder sb = new StringBuilder("FileStreamLoadOperation ");
+                    sb.append(this.s.id);
+                    sb.append(" ");
+                    sb.append(ug7.l2(this.s));
+                    sb.append("x");
+                    sb.append(ug7.l2(this.s));
+                    sb.append(" mime_type=");
+                    sb.append(this.s.mime_type);
+                    sb.append(" codec=");
+                    tL_document = this.s;
+                    String str = null;
+                    if (tL_document != null) {
+                        int size = tL_document.attributes.size();
+                        int i5 = i;
+                        while (true) {
+                            if (i5 >= size) {
+                                break;
+                            }
+                            TLRPC.DocumentAttribute documentAttribute = tL_document.attributes.get(i5);
+                            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                                str = ((TLRPC.TL_documentAttributeVideo) documentAttribute).video_codec;
+                                break;
+                            }
+                            i5++;
+                        }
+                    }
+                    sb.append(str);
+                    sb.append(" size=");
+                    sb.append(this.s.size);
+                    pj4.d(sb.toString());
+                    return this.c;
+                }
+            }
+        }
+        i = 0;
+        pj4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
+        StringBuilder sb2 = new StringBuilder("FileStreamLoadOperation ");
+        sb2.append(this.s.id);
+        sb2.append(" ");
+        sb2.append(ug7.l2(this.s));
+        sb2.append("x");
+        sb2.append(ug7.l2(this.s));
+        sb2.append(" mime_type=");
+        sb2.append(this.s.mime_type);
+        sb2.append(" codec=");
+        tL_document = this.s;
+        String str2 = null;
+        if (tL_document != null) {
+        }
+        sb2.append(str2);
+        sb2.append(" size=");
+        sb2.append(this.s.size);
+        pj4.d(sb2.toString());
+        return this.c;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x0022, code lost:
+    
+        if (r26.f == false) goto L17;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ab3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int read(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4;
+        RandomAccessFile randomAccessFile;
+        int i5 = i2;
+        int i6 = 0;
+        if (i5 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        if (j < i5) {
+            i5 = (int) j;
+        }
+        int i7 = i5;
+        int i8 = 0;
+        while (true) {
+            byte b = 1;
+            if (i8 == 0) {
+                try {
+                } catch (InterruptedException e) {
+                    pj4.g(e, true);
+                    return -3;
+                } catch (Exception e2) {
+                    throw new IOException(e2);
+                }
+            }
+            randomAccessFile = this.r;
+            if (randomAccessFile != null) {
+                break;
+            }
+            ui4 ui4Var = this.a;
+            ui4Var.getClass();
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            long[] jArr = new long[2];
+            Utilities.d.b(new b45(ui4Var, jArr, this.h, i7, countDownLatch));
+            try {
+                countDownLatch.await();
+            } catch (Exception unused) {
+            }
+            int i9 = (int) jArr[i6];
+            if (i9 == 0) {
+                this.n = new CountDownLatch(1);
+                kj4 H = kj4.H(this.x);
+                TLRPC.TL_document tL_document = this.s;
+                Object obj = this.w;
+                long j2 = this.h;
+                int c = c();
+                int i10 = tL_document == null ? 1 : i6;
+                CountDownLatch countDownLatch2 = new CountDownLatch(1);
+                ui4[] ui4VarArr = new ui4[1];
+                i3 = i9;
+                i4 = i6;
+                kj4.N.b(new wi4(H, ui4VarArr, tL_document, null, obj, c, this, j2, false, i10, countDownLatch2));
+                kj4.a(countDownLatch2, true);
+                ui4 ui4Var2 = ui4VarArr[i4 == true ? 1 : 0];
+                ui4 ui4Var3 = this.a;
+                if (ui4Var3 != ui4Var2) {
+                    ui4Var3.getClass();
+                    Utilities.d.b(new li4(ui4Var3, this, b));
+                    this.a = ui4Var2;
+                }
+                CountDownLatch countDownLatch3 = this.n;
+                if (countDownLatch3 != null) {
+                    countDownLatch3.await();
+                    this.n = null;
+                }
+            } else {
+                i3 = i9;
+                i4 = i6;
+            }
+            ui4 ui4Var4 = this.a;
+            File file = (ui4Var4.Y == 3 && !ui4Var4.z && ui4Var4.O0) ? ui4Var4.L0 : ui4Var4.J0;
+            if (this.r == null || !Objects.equals(this.y, file)) {
+                if (g31.a) {
+                    pj4.b("check stream file " + file);
+                }
+                RandomAccessFile randomAccessFile2 = this.r;
+                if (randomAccessFile2 != null) {
+                    try {
+                        randomAccessFile2.close();
+                    } catch (Exception unused2) {
+                    }
+                }
+                this.y = file;
+                if (file != null) {
+                    try {
+                        RandomAccessFile randomAccessFile3 = new RandomAccessFile(this.y, "r");
+                        this.r = randomAccessFile3;
+                        randomAccessFile3.seek(this.h);
+                        if ((this.a.Y == 3 ? true : i4) != false) {
+                            this.H = i4;
+                            long length = this.y.length() - this.h;
+                            this.c = length;
+                            long j3 = this.e;
+                            if (j3 != -1) {
+                                this.c = Math.min(length, j3 - this.d);
+                            }
+                        }
+                    } catch (Throwable unused3) {
+                        if ((this.a.Y == 3) && !this.y.exists()) {
+                            kj4.H(this.x).e(null, null, null, null, null, this.a.r);
+                            kj4 H2 = kj4.H(this.x);
+                            TLRPC.TL_document tL_document2 = this.s;
+                            Object obj2 = this.w;
+                            long j4 = this.h;
+                            int c2 = c();
+                            int i11 = tL_document2 == null ? 1 : 0;
+                            CountDownLatch countDownLatch4 = new CountDownLatch(1);
+                            ui4[] ui4VarArr2 = new ui4[1];
+                            kj4.N.b(new wi4(H2, ui4VarArr2, tL_document2, null, obj2, c2, this, j4, false, i11, countDownLatch4));
+                            kj4.a(countDownLatch4, true);
+                            ui4 ui4Var5 = ui4VarArr2[0];
+                            ui4 ui4Var6 = this.a;
+                            if (ui4Var6 != ui4Var5) {
+                                ui4Var6.getClass();
+                                Utilities.d.b(new li4(ui4Var6, this, b));
+                                this.a = ui4Var5;
+                            }
+                        }
+                    }
+                }
+            }
+            i8 = i3;
+            i6 = 0;
+        }
+        if (!this.f) {
+            return 0;
+        }
+        int read = randomAccessFile.read(bArr, i, i8);
+        if (read > 0) {
+            long j5 = read;
+            this.h += j5;
+            this.c -= j5;
+            this.d += j5;
+            b(read);
+        }
+        return read;
     }
 }

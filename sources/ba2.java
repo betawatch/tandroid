@@ -1,257 +1,93 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import j$.util.Objects;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ba2 extends Drawable {
-    public final boolean a;
-    public View b;
-    public int c = uv7.d4;
-    public final float d;
-    public final hm e;
-    public final ao7 f;
-    public final TLRPC.WallPaper g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j;
+public final class ba2 extends an9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public String e;
+    public final /* synthetic */ da2 f;
 
-    public ba2(TLRPC.WallPaper wallPaper, boolean z, boolean z2) {
-        TLRPC.WallPaperSettings wallPaperSettings;
-        String k;
-        TLRPC.WallPaperSettings wallPaperSettings2;
-        hm hmVar = new hm(this, (byte) 2);
-        this.e = hmVar;
-        this.j = new ArrayList();
-        hmVar.K0 = true;
-        boolean z3 = wallPaper.pattern;
-        this.g = wallPaper;
-        this.a = z;
-        if (z && ((wallPaper.document != null || wallPaper.uploadingImage != null) && !z3 && (wallPaperSettings2 = wallPaper.settings) != null)) {
-            this.d = wallPaperSettings2.intensity / 100.0f;
+    public ba2(da2 da2Var, Context context) {
+        this.f = da2Var;
+        this.c = context;
+    }
+
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return co9Var.f == 0;
+    }
+
+    @Override // gn9
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
         }
-        if ((z3 || wallPaper.document == null) && (wallPaperSettings = wallPaper.settings) != null && wallPaperSettings.background_color != 0) {
-            ao7 ao7Var = new ao7();
-            this.f = ao7Var;
-            TLRPC.WallPaperSettings wallPaperSettings3 = wallPaper.settings;
-            ao7Var.q(true, wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
-            if (wallPaper.document != null) {
-                f24.o(ilc.t0, wallPaper.id, new ux1((Object) this, (Object) wallPaper, (byte) 8), wallPaper);
+        return i == b() - 1 ? 2 : 0;
+    }
+
+    @Override // gn9
+    public final void f() {
+        super.f();
+        this.f.d0();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
+    @Override // gn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(co9 co9Var, int i) {
+        Object obj;
+        if (co9Var.f != 0) {
+            return;
+        }
+        wg9 wg9Var = (wg9) co9Var.a;
+        boolean z = i != b() + (-2);
+        int i2 = i - 1;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                obj = arrayList.get(i2);
+                if (obj instanceof ah9) {
+                    return;
+                }
+                ah9 ah9Var = (ah9) obj;
+                wg9Var.a(ah9Var, this.e, z);
+                wg9Var.d.a(this.f.Q.contains(Integer.valueOf(ah9Var.a)), false);
                 return;
             }
-            return;
         }
-        Point point = bm.q;
-        int min = Math.min(point.x, point.y);
-        int max = Math.max(point.x, point.y);
-        if (z2) {
-            k = "150_150_wallpaper";
+        obj = null;
+        if (obj instanceof ah9) {
+        }
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        View wg9Var;
+        Context context = this.c;
+        if (i == 0) {
+            wg9Var = new wg9(this.f.c, context, false);
+        } else if (i != 1) {
+            wg9Var = new View(context);
+            wg9Var.setTag(-33024);
         } else {
-            StringBuilder sb = new StringBuilder();
-            sb.append((int) (min / bm.p));
-            sb.append("_");
-            k = ss9.k(sb, (int) (max / bm.p), "_wallpaper");
+            wg9Var = new View(context);
+            wg9Var.setLayoutParams(new on9(-1, cm.M(56.0f)));
+            wg9Var.setTag(-33024);
         }
-        StringBuilder sb2 = new StringBuilder(k + wallPaper.id);
-        sb2.append(e(wallPaper.settings));
-        String sb3 = sb2.toString();
-        Drawable b = b(wallPaper);
-        String str = wallPaper.uploadingImage;
-        if (str != null) {
-            hmVar.d0(vt5.g(str), sb3, b, null, wallPaper, 1);
-            return;
-        }
-        TLRPC.Document document = wallPaper.document;
-        if (document != null) {
-            hmVar.d0(vt5.b(document), sb3, b, null, wallPaper, 1);
-        } else {
-            hmVar.g0(b);
-        }
-    }
-
-    public static BitmapDrawable a(Drawable drawable) {
-        Bitmap createBitmap = Bitmap.createBitmap(20, 20, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, 20, 20);
-        drawable.draw(canvas);
-        return new BitmapDrawable(createBitmap);
-    }
-
-    public static Drawable b(TLRPC.WallPaper wallPaper) {
-        BitmapDrawable a;
-        Drawable drawable = wallPaper.thumbDrawable;
-        if (drawable != null) {
-            return drawable;
-        }
-        if (wallPaper.stripedThumb != null) {
-            return new BitmapDrawable(wallPaper.stripedThumb);
-        }
-        if (wallPaper.pattern && wallPaper.settings == null) {
-            return new ColorDrawable(-16777216);
-        }
-        if (wallPaper.document != null) {
-            a = null;
-            while (r2 < wallPaper.document.thumbs.size()) {
-                if (wallPaper.document.thumbs.get(r2) instanceof TLRPC.TL_photoStrippedSize) {
-                    a = new BitmapDrawable(ut5.B("b", wallPaper.document.thumbs.get(r2).bytes));
-                }
-                r2++;
-            }
-        } else {
-            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
-            if (wallPaperSettings == null || wallPaperSettings.intensity < 0) {
-                a = a(new ColorDrawable(-16777216));
-            } else if (wallPaperSettings.second_background_color == 0) {
-                a = a(new ColorDrawable(hp2.o(wallPaper.settings.background_color, uv7.d4)));
-            } else {
-                int i = wallPaperSettings.third_background_color;
-                int i2 = wallPaperSettings.background_color;
-                if (i == 0) {
-                    a = a(new GradientDrawable(hf0.c(wallPaper.settings.rotation), new int[]{hp2.o(i2, uv7.d4), hp2.o(wallPaper.settings.second_background_color, uv7.d4)}));
-                } else {
-                    int o = hp2.o(i2, uv7.d4);
-                    int o2 = hp2.o(wallPaper.settings.second_background_color, uv7.d4);
-                    int o3 = hp2.o(wallPaper.settings.third_background_color, uv7.d4);
-                    int i3 = wallPaper.settings.fourth_background_color;
-                    int o4 = i3 != 0 ? hp2.o(i3, uv7.d4) : 0;
-                    ao7 ao7Var = new ao7();
-                    ao7Var.q(true, o, o2, o3, o4);
-                    a = new BitmapDrawable(ao7Var.h);
-                }
-            }
-        }
-        wallPaper.thumbDrawable = a;
-        return a;
-    }
-
-    public static ba2 d(Drawable drawable, TLRPC.WallPaper wallPaper, boolean z) {
-        TLRPC.WallPaperSettings wallPaperSettings;
-        TLRPC.WallPaperSettings wallPaperSettings2;
-        if (drawable instanceof ba2) {
-            ba2 ba2Var = (ba2) drawable;
-            boolean z2 = ba2Var.a;
-            TLRPC.WallPaper wallPaper2 = ba2Var.g;
-            String str = wallPaper.uploadingImage;
-            if (str == null ? !(wallPaper.id != wallPaper2.id || !TextUtils.equals(e(wallPaper.settings), e(wallPaper2.settings)) || (wallPaper.document != null && !wallPaper.pattern && (wallPaperSettings = wallPaper.settings) != null && wallPaperSettings.intensity > 0 && z2 != z)) : !(!str.equals(wallPaper2.uploadingImage) || ((wallPaperSettings2 = wallPaper.settings) != null && wallPaper2.settings != null && wallPaperSettings2.intensity > 0 && z2 != z))) {
-                return ba2Var;
-            }
-        }
-        return new ba2(wallPaper, z, false);
-    }
-
-    public static String e(TLRPC.WallPaperSettings wallPaperSettings) {
-        return wallPaperSettings == null ? "" : String.valueOf(Objects.hash(Boolean.valueOf(wallPaperSettings.blur), Boolean.valueOf(wallPaperSettings.motion), Integer.valueOf(wallPaperSettings.intensity), Integer.valueOf(wallPaperSettings.background_color), Integer.valueOf(wallPaperSettings.second_background_color), Integer.valueOf(wallPaperSettings.third_background_color), Integer.valueOf(wallPaperSettings.fourth_background_color)));
-    }
-
-    public final Drawable c(boolean z) {
-        Drawable drawable;
-        ao7 ao7Var = this.f;
-        if (ao7Var != null) {
-            return ao7Var;
-        }
-        hm hmVar = this.e;
-        if (z && (drawable = hmVar.n0) != null) {
-            return drawable;
-        }
-        Drawable drawable2 = hmVar.b0;
-        return drawable2 != null ? drawable2 : hmVar.t() != null ? hmVar.t() : hmVar.n0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        ao7 ao7Var = this.f;
-        if (ao7Var != null) {
-            ao7Var.setBounds(getBounds());
-            ao7Var.x = this.c;
-            ao7Var.draw(canvas);
-            return;
-        }
-        hm hmVar = this.e;
-        boolean C = hmVar.C();
-        float f = this.d;
-        boolean z = true;
-        if (C && hmVar.i1 == 1.0f) {
-            if (!this.h) {
-                this.h = true;
-                hmVar.p1 = new PorterDuffColorFilter(hp2.o(-16777216, (int) (f * 255.0f)), PorterDuff.Mode.DARKEN);
-            }
-            z = false;
-        }
-        hmVar.j0(getBounds());
-        hmVar.setAlpha(this.c / 255.0f);
-        hmVar.h(canvas, null);
-        if (!z || f == 0.0f) {
-            return;
-        }
-        canvas.drawColor(hp2.o(-16777216, (int) (f * 255.0f)));
-    }
-
-    public final void f(View view) {
-        ArrayList arrayList = this.j;
-        if (!arrayList.contains(view)) {
-            arrayList.add(view);
-        }
-        int size = arrayList.size();
-        hm hmVar = this.e;
-        if (size > 0 && !this.i) {
-            this.i = true;
-            hmVar.I();
-        } else if (arrayList.size() <= 0 && this.i) {
-            this.i = false;
-            hmVar.K();
-        }
-        ao7 ao7Var = this.f;
-        if (ao7Var != null) {
-            ao7Var.m();
-        }
-    }
-
-    public final void g(View view) {
-        ArrayList arrayList = this.j;
-        arrayList.remove(view);
-        int size = arrayList.size();
-        hm hmVar = this.e;
-        if (size > 0 && !this.i) {
-            this.i = true;
-            hmVar.I();
-        } else if (arrayList.size() <= 0 && this.i) {
-            this.i = false;
-            hmVar.K();
-        }
-        ao7 ao7Var = this.f;
-        if (ao7Var != null) {
-            ao7Var.n();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return new lm9(wg9Var);
     }
 }

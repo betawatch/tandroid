@@ -1,39 +1,53 @@
 // default package
 
-import java.io.File;
-import java.util.LinkedHashSet;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.DataAutoDownloadActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class oa3 extends q56 implements tv4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ jb3 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class oa3 extends my6 {
+    public final /* synthetic */ int e;
+    public final /* synthetic */ r3c f;
+    public final /* synthetic */ f3c[] h;
+    public final /* synthetic */ AnimatorSet[] n;
+    public final /* synthetic */ DataAutoDownloadActivity r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oa3(jb3 jb3Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = jb3Var;
-    }
-
-    @Override // tv4
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                return ((fh4) this.c.j.getValue()).c;
-            default:
-                ch4 ch4Var = this.c.a;
-                File canonicalFile = ((File) ch4Var.c.invoke()).getCanonicalFile();
-                synchronized (ch4.e) {
-                    String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = ch4.d;
-                    if (linkedHashSet.contains(absolutePath)) {
-                        throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
-                    }
-                    absolutePath.getClass();
-                    linkedHashSet.add(absolutePath);
-                }
-                return new fh4(canonicalFile, ch4Var.a, (zx5) ch4Var.b.invoke(canonicalFile), new bh4(canonicalFile, (byte) 0));
-        }
+    public oa3(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, r3c r3cVar, f3c[] f3cVarArr, AnimatorSet[] animatorSetArr) {
+        super(activity);
+        this.r = dataAutoDownloadActivity;
+        this.e = i;
+        this.f = r3cVar;
+        this.h = f3cVarArr;
+        this.n = animatorSetArr;
+        setWillNotDraw(false);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        m7c.X(textView, j6c.d5, null);
+        wz8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((on6.a0 ? 5 : 3) | 48);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        addView(textView, zdf.d(-1, -1.0f, (on6.a0 ? 5 : 3) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        m7c.X(textView2, j6c.h5, null);
+        wz8.x(textView2, 1, 16.0f, 1, 1);
+        textView2.setSingleLine(true);
+        textView2.setGravity((on6.a0 ? 3 : 5) | 48);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, zdf.d(-2, -1.0f, (on6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        a11 a11Var = new a11(activity);
+        this.c = a11Var;
+        a11Var.setReportChanges(true);
+        a11Var.setDelegate(new br4(this, (byte) 15));
+        a11Var.setImportantForAccessibility(2);
+        addView(a11Var, zdf.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
+        setImportantForAccessibility(1);
+        setAccessibilityDelegate(a11Var.getSeekBarAccessibilityDelegate());
     }
 }

@@ -1,34 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class had extends dp {
-    public final /* synthetic */ byte e;
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ had(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class had implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vbd b;
+
+    public /* synthetic */ had(vbd vbdVar, byte b) {
+        this.a = b;
+        this.b = vbdVar;
     }
 
-    @Override // ep
-    public final boolean b() {
-        switch (this.e) {
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 9;
+        vbd vbdVar = this.b;
+        switch (b) {
             case 0:
-                if (!super.b() || !iad.a("MULTI_PROCESS")) {
-                    return false;
+                Boolean bool = (Boolean) obj;
+                vbdVar.M0.setClickable(!bool.booleanValue());
+                vbdVar.N0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    vbdVar.n0 = 1;
+                    vbdVar.A0.setPosition(1);
+                    vbdVar.A0.post(new dad(vbdVar, b2));
+                    break;
                 }
-                boolean z = fad.a;
-                if (iad.b.b()) {
-                    return jad.a.getStatics().isMultiProcessEnabled();
+                break;
+            case 1:
+                vbdVar.t0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                qsc[] qscVarArr = vbdVar.C0;
+                qsc qscVar = qscVarArr[1];
+                if (qscVar != null) {
+                    vbd.o1(qscVar, true);
+                    qscVarArr[1].B0(0);
+                    qscVarArr[1].post(new dad(vbdVar, b2));
+                    break;
                 }
-                rfc.g("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
+                break;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (vbdVar.L0 != floatValue) {
+                    vbdVar.L0 = floatValue;
+                    float v = fr1.v(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i = 0;
+                    while (true) {
+                        int childCount = vbdVar.K0.getChildCount();
+                        y6c y6cVar = vbdVar.K0;
+                        if (i >= childCount) {
+                            y6cVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
+                            vbdVar.K0.requestLayout();
+                            break;
+                        } else {
+                            View childAt = y6cVar.getChildAt(i);
+                            childAt.setAlpha(v);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                vbdVar.P0((String) obj);
+                break;
             default:
-                if (iad.a("MULTI_PROFILE")) {
-                    return super.b();
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!vbdVar.isFinished) {
+                    if (user != null) {
+                        vbdVar.presentFragment(new ffd(user));
+                        break;
+                    } else {
+                        cm.f3(new dad(vbdVar, (byte) 17));
+                        break;
+                    }
                 }
-                return false;
+                break;
         }
     }
 }

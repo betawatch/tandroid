@@ -1,107 +1,239 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hw1 extends LinearLayout {
-    public final cyb a;
-    public final mo2 b;
-    public final mo2 c;
-    public float d;
+public final class hw1 implements l03 {
+    public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
+    public final /* synthetic */ TLRPC.PollAnswer b;
+    public final /* synthetic */ bf2 c;
+    public final /* synthetic */ jw1 d;
 
-    public hw1(tm0 tm0Var, sr1 sr1Var, cyb cybVar, Context context) {
-        super(context);
-        mo2 mo2Var = new mo2(this);
-        this.b = mo2Var;
-        mo2 mo2Var2 = new mo2(this);
-        this.c = mo2Var2;
-        this.a = cybVar;
-        jw1 c = jw1.c(tm0Var, sr1Var, cybVar, context);
-        mo2Var.b = c;
-        byte b = 1;
-        c.setOnClickListener(new f20(b));
-        v9f.b((jw1) mo2Var.b, 0.065f, 2.0f);
-        jw1 c2 = jw1.c(tm0Var, sr1Var, cybVar, context);
-        mo2Var2.b = c2;
-        c2.setOnClickListener(new f20(b));
-        v9f.b((jw1) mo2Var2.b, 0.065f, 2.0f);
-        a(mo2Var, ki6.M0(2131745903, null), R.drawable.input_reply, false);
-        a(mo2Var2, ki6.M0(2131750541, null), R.drawable.input_forward, true);
-        setOrientation(0);
-        setClipChildren(false);
-        addView((jw1) mo2Var.b, l3f.m(1.0f, 0, 56, 1, -1, 0));
-        addView((jw1) mo2Var2.b, l3f.m(1.0f, 0, 56, -1, 1, 0));
+    public hw1(jw1 jw1Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, bf2 bf2Var) {
+        this.d = jw1Var;
+        this.a = tL_messageMediaPoll;
+        this.b = pollAnswer;
+        this.c = bf2Var;
     }
 
-    public final void a(mo2 mo2Var, String str, int i, boolean z) {
-        Drawable drawable;
-        TextView textView = new TextView(getContext());
-        textView.setText(str);
-        textView.setGravity(16);
-        textView.setTextSize(1, 15.0f);
-        textView.setPadding(bm.M(21.0f), 0, bm.M(21.0f), 0);
-        textView.setCompoundDrawablePadding(bm.M(6.0f));
-        int i2 = gyb.Gl;
-        cyb cybVar = this.a;
-        izb.X(textView, i2, cybVar);
-        textView.setTypeface(bm.o());
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        izb.x(this, mutate, gyb.Fl, cybVar, PorterDuff.Mode.MULTIPLY);
-        if (z) {
-            drawable = mutate;
-            mutate = null;
-        } else {
-            drawable = null;
+    @Override // l03
+    public final ug7 B() {
+        return this.c.getMessageObject();
+    }
+
+    @Override // l03
+    public final boolean D() {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean G(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // l03
+    public final String I(boolean z) {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // l03
+    public final y56 N(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // l03
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override // l03
+    public final void R() {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        noa sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        bf2 bf2Var = this.c;
+        sendMessagesHelper.v0(bf2Var.getMessageObject(), arrayList, null);
+        bf2Var.Y(true);
+    }
+
+    @Override // l03
+    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        zw1 zw1Var = this.d.a;
+        if (inputStickerSet == null || zw1Var.getParentActivity() == null) {
+            return;
         }
-        textView.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, mutate, (Drawable) null);
-        mo2Var.c = textView;
-        ((jw1) mo2Var.b).addView(textView, l3f.e(-2, -2, 17));
+        TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+        tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+        tL_inputStickerSetID.id = inputStickerSet.id;
+        lmb lmbVar = new lmb(zw1Var.getParentActivity(), zw1Var, tL_inputStickerSetID, null, zw1Var.d0, zw1Var.Ka);
+        boolean b8 = zw1Var.b8();
+        lmbVar.j0 = b8;
+        lmbVar.h = b8;
+        lmbVar.b2 = z;
+        zw1Var.showDialog(lmbVar);
     }
 
-    public final void b(mo2 mo2Var) {
-        float f = this.d * ((on0) mo2Var.d).e;
-        float f2 = (1.0f - f) * (-bm.M(54.0f));
-        float interpolation = (1.0f - vo.a.getInterpolation(f)) * (getMeasuredWidth() / 2.0f);
-        if (mo2Var == this.b) {
-            interpolation *= -1.0f;
-        }
-        ((jw1) mo2Var.b).setTranslationX(interpolation);
-        ((jw1) mo2Var.b).setTranslationY(f2);
-        ((jw1) mo2Var.b).setAlpha(f);
-        ((jw1) mo2Var.b).setVisibility(f > 0.0f ? 0 : 4);
+    @Override // l03
+    public final boolean U(TLRPC.Document document) {
+        return false;
     }
 
-    public View getForwardButton() {
-        return (jw1) this.c.b;
+    @Override // l03
+    public final Boolean W(TLRPC.Document document) {
+        return null;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        b(this.c);
-        b(this.b);
+    @Override // l03
+    public final boolean X() {
+        return true;
     }
 
-    public void setForwardButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((jw1) this.c.b).setOnClickListener(onClickListener);
+    @Override // l03
+    public final long a() {
+        return this.d.a.o6;
     }
 
-    public void setReplyButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((jw1) this.b.b).setOnClickListener(onClickListener);
+    @Override // l03
+    public final boolean b() {
+        return false;
     }
 
-    public void setTotalVisibilityFactor(float f) {
-        if (this.d != f) {
-            this.d = f;
-            b(this.c);
-            b(this.b);
-        }
+    @Override // l03
+    public final boolean d() {
+        return this.d.a.j4 == 1;
+    }
+
+    @Override // l03
+    public final TLRPC.TL_messageMediaPoll e() {
+        return this.a;
+    }
+
+    @Override // l03
+    public final boolean f(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // l03
+    public final TLRPC.PollAnswer j() {
+        return this.b;
+    }
+
+    @Override // l03
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // l03
+    public final boolean n() {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean o(int i) {
+        return false;
+    }
+
+    @Override // l03
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // l03
+    public final void u() {
+        noa sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        bf2 bf2Var = this.c;
+        sendMessagesHelper.v0(bf2Var.getMessageObject(), null, null);
+        bf2Var.Y(true);
+    }
+
+    @Override // l03
+    public final boolean y() {
+        return true;
+    }
+
+    @Override // l03
+    public final void S() {
+    }
+
+    @Override // l03
+    public final void v() {
+    }
+
+    @Override // l03
+    public final void A(String str) {
+    }
+
+    @Override // l03
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void H(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void J(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void O(goa goaVar) {
+    }
+
+    @Override // l03
+    public final void V(String str) {
+    }
+
+    @Override // l03
+    public final void q(String str) {
+    }
+
+    @Override // l03
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void t(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void w(TLRPC.Document document) {
+    }
+
+    @Override // l03
+    public final void P(Object obj, Object obj2) {
+    }
+
+    @Override // l03
+    public final void x(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // l03
+    public final void m(CharSequence charSequence, String str, py1 py1Var) {
+    }
+
+    @Override // l03
+    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // l03
+    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

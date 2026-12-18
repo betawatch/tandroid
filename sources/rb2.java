@@ -1,42 +1,34 @@
 // default package
 
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class rb2 implements uf9 {
-    public final /* synthetic */ tb2 a;
+public final class rb2 extends k93 {
+    public final /* synthetic */ ub2 m2;
 
-    public rb2(tb2 tb2Var) {
-        this.a = tb2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rb2(ub2 ub2Var, Context context, f6c f6cVar, int i) {
+        super(i, f6cVar, context);
+        this.m2 = ub2Var;
     }
 
-    @Override // uf9
-    public final void c(int i, View view) {
-        TLRPC.TL_username tL_username;
-        tb2 tb2Var = this.a;
-        ub2 ub2Var = tb2Var.j3;
-        if (!(view instanceof eg1) || (tL_username = ((eg1) view).w) == null) {
-            return;
+    @Override // lz3
+    public final void H(int i, int i2) {
+        if (i2 > i) {
+            this.m2.I.C0(0, cm.M(30.0f), null);
         }
-        if (tL_username.editable) {
-            if (ub2Var.fragmentView instanceof ScrollView) {
-                ub2Var.a.smoothScrollTo(0, ub2Var.E.getTop() - bm.M(128.0f));
-            }
-            ub2Var.b.requestFocus();
-            bm.H3(ub2Var.b);
-            return;
+    }
+
+    @Override // lz3, android.widget.EditText, android.widget.TextView
+    public final boolean onTextContextMenuItem(int i) {
+        if (i == R.id.menu_delete || i == 16908320) {
+            return this.m2.n0();
         }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ub2Var.getResourceProvider(), tb2Var.getContext());
-        String M0 = ki6.M0(tL_username.active ? 2131743222 : 2131743229, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = ki6.M0(tL_username.active ? 2131743221 : 2131743228, null);
-        alertDialog$Builder.j(ki6.M0(tL_username.active ? 2131749046 : 2131744987, null), new cf((Object) this, (Object) tL_username, (Object) view, (byte) 27));
-        alertDialog$Builder.g(ki6.M0(2131752564, null), new p32((byte) 9));
-        alertDialog$Builder.o();
+        if (i == 16908322 || i == 16908321) {
+            return false;
+        }
+        return super.onTextContextMenuItem(i);
     }
 }

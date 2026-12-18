@@ -8,12 +8,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public class TL_toncenter {
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-    /* loaded from: classes3.dex */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class apiResponse extends TLObject {
         public static final int constructor = -1399980519;
         public TLRPC.TL_dataJSON response;
@@ -34,14 +33,14 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class getOnrampProviders extends TLMethod<Vector<onrampProviderInfo>> {
         public static final int constructor = 1061028060;
         public String crypto_currency;
 
         @Override // org.telegram.tgnet.TLMethod
         public Vector<onrampProviderInfo> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new vrb((byte) 6));
+            return Vector.TLDeserialize(inputSerializedData, i, z, new wzb((byte) 11));
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -56,7 +55,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class onrampAvailability extends TLObject {
         public static final int constructor = -104314509;
         public boolean allowed;
@@ -80,7 +79,7 @@ public class TL_toncenter {
             if (TLObject.hasFlag(this.flags, 4)) {
                 this.state = inputSerializedData.readString(z);
             }
-            this.methods = Vector.deserialize(inputSerializedData, new vrb((byte) 7), z);
+            this.methods = Vector.deserialize(inputSerializedData, new wzb((byte) 12), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -102,7 +101,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class onrampBaseCurrencies extends TLObject {
         public ArrayList<String> currencies = new ArrayList<>();
 
@@ -126,7 +125,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class onrampLimits extends TLObject {
         public static final int constructor = 2078435198;
         public String base_currency;
@@ -162,7 +161,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class onrampMethodAvailability extends TLObject {
         public static final int constructor = -1631009112;
         public boolean available;
@@ -191,7 +190,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class onrampProviderInfo extends TLObject {
         public static final int constructor = 230847874;
         public ArrayList<String> crypto_currencies = new ArrayList<>();
@@ -234,7 +233,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class onrampQuote extends TLObject {
         public static final int constructor = 2055213545;
         public String base_amount;
@@ -285,7 +284,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class onrampSession extends TLObject {
         public static final int constructor = -773575132;
         public int expires_date;
@@ -315,7 +314,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class streamingUrl extends TLObject {
         public static final int constructor = 428373505;
         public int expires;
@@ -339,7 +338,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class createOnrampSession extends TLMethod<onrampSession> {
         public static final int constructor = -1575387914;
         public String address;
@@ -401,7 +400,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class getOnrampAvailability extends TLMethod<onrampAvailability> {
         public static final int constructor = 784505169;
         public String base_currency;
@@ -427,7 +426,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class getOnrampBaseCurrencies extends TLMethod<onrampBaseCurrencies> {
         public static final int constructor = 478932467;
         public String crypto_currency;
@@ -446,7 +445,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class getOnrampLimits extends TLMethod<onrampLimits> {
         public static final int constructor = -2132258307;
         public String base_currency;
@@ -474,7 +473,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class getOnrampQuote extends TLMethod<onrampQuote> {
         public static final int constructor = -530168326;
         public String base_amount;
@@ -512,7 +511,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class getStreamingUrl extends TLMethod<streamingUrl> {
         public static final int constructor = -844143673;
 
@@ -527,8 +526,7 @@ public class TL_toncenter {
         }
     }
 
-    /* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-    /* loaded from: classes3.dex */
+    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
     public static class performApiRequest extends TLMethod<apiResponse> {
         public static final int constructor = -1921262239;
         public String endpoint;

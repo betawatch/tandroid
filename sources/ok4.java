@@ -1,36 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ok4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ e52 b;
+public final class ok4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final ug7 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    public ok4(e52 e52Var) {
-        this.b = e52Var;
+    public ok4(int i, ug7 ug7Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = ug7Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? kj4.s(null, document) : str;
+        a();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        e52 e52Var = this.b;
-        switch (b) {
-            case 0:
-                ((zk4) e52Var.d).m0.e();
-                break;
-            default:
-                ro4 ro4Var = e52Var.b;
-                ro4Var.setAlpha(1.0f);
-                sg9.w0(ro4Var);
-                ((zk4) e52Var.d).b.removeView(ro4Var);
-                break;
+    public final void a() {
+        boolean z = false;
+        String str = this.c;
+        boolean t = str != null ? fr1.t(str) : false;
+        int i = this.a;
+        if (!t) {
+            kj4.H(i);
+            t = kj4.K(this.b).exists();
         }
-    }
-
-    public ok4(e52 e52Var, sg9 sg9Var) {
-        this.b = e52Var;
+        this.f = t;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && kj4.H(i).U(str2)) {
+            z = true;
+        }
+        this.g = z;
     }
 }

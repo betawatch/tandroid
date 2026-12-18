@@ -1,48 +1,10 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jcc {
-    public static final String c;
-    public static final String d;
-    public final dcc a;
-    public final bv5 b;
-
-    static {
-        String str = smc.a;
-        c = "0";
-        d = "1";
-    }
-
-    public jcc(dcc dccVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= dccVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = dccVar;
-        this.b = bv5.q(list);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jcc.class == obj.getClass()) {
-            jcc jccVar = (jcc) obj;
-            if (this.a.equals(jccVar.a) && this.b.equals(jccVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public jcc(dcc dccVar, int i) {
-        this(dccVar, bv5.u(Integer.valueOf(i)));
+public final class jcc extends kcc {
+    @Override // kcc, b66
+    public final String toString() {
+        return y40.k(new StringBuilder("<![CDATA["), this.e, "]]>");
     }
 }

@@ -1,122 +1,79 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.URLSpan;
-import android.util.SparseIntArray;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d32 implements dnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class d32 extends yz3 {
+    public final /* synthetic */ d42 g0;
 
-    public /* synthetic */ d32(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d32(d42 d42Var, Context context, m32 m32Var, f6c f6cVar) {
+        super(context, m32Var, null, 1, true, f6cVar);
+        this.g0 = d42Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // dnc
-    public final Object a(Object obj) {
-        td1 td1Var;
-        byte b = this.a;
-        byte b2 = 3;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                db7 db7Var = (db7) obj;
-                ((l32) obj2).d0 = db7Var;
-                return Boolean.valueOf(MediaController.y().m0(jo4.t(db7Var), db7Var, 0L, true, null, 0L));
-            case 1:
-                dq8 dq8Var = (dq8) obj2;
-                View view = (View) obj;
-                ImageReceiver imageReceiver = new ImageReceiver(view);
-                nqb c = ls3.c((gyb.I.o() ? 3 : 6) * 0.12f, gyb.Ac);
-                c.t = true;
-                c.m = gyb.bf;
-                imageReceiver.a0(vt5.p(p8d.b(dq8Var.b.geo, uv7.W4, uv7.x2, 15, Math.min(2, (int) Math.ceil(bm.p)))), null, null, null, new tl2(c), null, 0);
-                view.addOnAttachStateChangeListener(new cq8(imageReceiver, objArr == true ? 1 : 0));
-                imageReceiver.q0(bm.M(14.0f));
-                return new mc1(imageReceiver, view.getContext().getResources().getDrawable(R.drawable.map_pin).mutate(), (byte) 4);
-            case 2:
-                return ((View) obj).getParent() != ((k75) obj2).c ? Boolean.FALSE : Boolean.valueOf(!vjc.K(r0.V(r1).f));
-            case 3:
-                Paint[] paintArr = ((xl5) obj2).h;
-                return paintArr[((Integer) obj).intValue() % paintArr.length];
-            case 4:
-                m56 m56Var = (m56) obj2;
-                Integer num = (Integer) obj;
-                if (num.intValue() == 2) {
-                    b32 b32Var = new b32(m56Var.getContext(), new b56(m56Var), false, false, false, m56Var.r1);
-                    b32Var.Y0(ki6.M0(2131754421, null));
-                    byte b3 = 5;
-                    b32Var.d3 = new rq4(m56Var, b32Var, objArr2 == true ? 1 : 0, b3);
-                    b32Var.setOnDismissListener(new h5(b3));
-                    b32Var.X0(1, false);
-                    b32Var.v0();
-                    MediaController.N1 = true;
-                    b32Var.p1.getClass();
-                    ChatAttachAlertPhotoLayout.E0();
-                    b32Var.show();
-                } else if (num.intValue() == 6 && (td1Var = m56Var.A1) != null) {
-                    td1Var.a();
-                }
-                return Boolean.TRUE;
-            case 5:
-                xn6 xn6Var = (xn6) obj2;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-                if (tL_error == null || !"PHONE_CODE_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    return Boolean.FALSE;
-                }
-                bm.f3(new sn6(xn6Var, b2));
-                return Boolean.TRUE;
-            case 6:
-                i18 i18Var = (i18) obj2;
-                if (!"STARGIFT_ONCHAIN_PRICE_CHANGED".equals((String) obj)) {
-                    return Boolean.FALSE;
-                }
-                i18Var.run();
-                return Boolean.TRUE;
-            case 7:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                URLSpan uRLSpan = (URLSpan) obj;
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.getClass();
-                if (uRLSpan == null) {
-                    return Boolean.FALSE;
-                }
-                profileActivity.q3(uRLSpan.getURL(), null);
-                return Boolean.TRUE;
-            case 8:
-                int i = ((SparseIntArray) obj2).get(((Integer) obj).intValue(), -1);
-                if (i == -1) {
-                    return Boolean.TRUE;
-                }
-                return Boolean.valueOf(i == 1);
-            case 9:
-                db7 db7Var2 = (db7) obj;
-                ((taa) obj2).g2 = db7Var2;
-                return Boolean.valueOf(MediaController.y().m0(jo4.t(db7Var2), db7Var2, 0L, true, null, 0L));
-            case 10:
-                s8b s8bVar = (s8b) obj2;
-                return s8bVar.r[((Integer) obj).intValue() % s8bVar.r.length];
-            case 11:
-                zrb zrbVar = (zrb) obj2;
-                return zrbVar.r[((Integer) obj).intValue() % zrbVar.r.length];
-            case 12:
-                return ((View) obj).getParent() != ((akc) obj2) ? Boolean.FALSE : Boolean.valueOf(!vjc.K(r0.V(r1).f));
-            default:
-                return new kwc((tu) obj2, (Integer) obj, (byte) 28);
+    @Override // yz3
+    public final void g() {
+        super.g();
+        i84 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.A0 = false;
+            emojiView.z2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.g0.W.e);
         }
+    }
+
+    @Override // yz3
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.g0.n1;
+        if (eVar instanceof zw1) {
+            zw1.K6(menu, ((zw1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        d42 d42Var = this.g0;
+        d32 d32Var = d42Var.b2;
+        if (!d42Var.D2) {
+            if (motionEvent.getX() <= d32Var.getEditText().getLeft() || motionEvent.getX() >= d32Var.getEditText().getRight() || motionEvent.getY() <= d32Var.getEditText().getTop() || motionEvent.getY() >= d32Var.getEditText().getBottom()) {
+                d42Var.A0(d32Var.getEditText(), false);
+            } else {
+                d42Var.A0(d32Var.getEditText(), true);
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.g0.w1();
+    }
+
+    @Override // yz3
+    public final void r() {
+        this.g0.i1();
+    }
+
+    @Override // yz3
+    public final void t(int i, int i2) {
+        d42 d42Var = this.g0;
+        d42Var.w1();
+        if (d42Var.k1) {
+            d42Var.Z0(i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim()));
+        }
+    }
+
+    @Override // yz3
+    public final void x() {
+        this.g0.t3 = true;
     }
 }

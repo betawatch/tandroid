@@ -1,38 +1,55 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.media.AudioDeviceInfo;
+import android.media.AudioRouting;
+import android.media.AudioTrack;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class z50 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class z50 {
+    public final AudioTrack a;
+    public final uu6 b;
+    public final Handler c;
+    public x50 d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, x50] */
+    public z50(AudioTrack audioTrack, uu6 uu6Var) {
+        this.a = audioTrack;
+        this.b = uu6Var;
+        Handler r = ovc.r(null);
+        this.c = r;
+        ?? r0 = new AudioRouting.OnRoutingChangedListener() { // from class: x50
+            @Override // android.media.AudioRouting.OnRoutingChangedListener
+            public final void onRoutingChanged(final AudioRouting audioRouting) {
+                final z50 z50Var = z50.this;
+                if (z50Var.d == null) {
+                    return;
+                }
+                lf0.a().execute(new Runnable() { // from class: y50
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        z50.this.a(audioRouting);
+                    }
+                });
+            }
+        };
+        this.d = r0;
+        audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, r);
     }
 
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
+    public final /* synthetic */ void a(AudioRouting audioRouting) {
+        AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
+        if (routedDevice != null) {
+            this.c.post(new n40(this, routedDevice, (byte) 4));
         }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
-                }
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
-        }
-        return arrayList;
+    }
+
+    public final void b() {
+        x50 x50Var = this.d;
+        x50Var.getClass();
+        this.a.removeOnRoutingChangedListener(x50Var);
+        this.d = null;
     }
 }

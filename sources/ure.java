@@ -1,34 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public enum ure implements v3f {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(16);
+public final class ure extends odf {
+    private static final ure zzf;
+    private static volatile dmf zzg;
+    private int zzc;
+    private long zzd;
+    private long zze;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ure(int i) {
-        this.a = i;
+    static {
+        ure ureVar = new ure();
+        zzf = ureVar;
+        odf.g(ure.class, ureVar);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + ure.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    /* JADX WARN: Type inference failed for: r2v12, types: [dmf, java.lang.Object] */
+    @Override // odf
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
+            case 1:
+                return new ure();
+            case 2:
+                return new are(zzf);
+            case 3:
+                return new smf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                dmf dmfVar2 = zzg;
+                if (dmfVar2 != null) {
+                    return dmfVar2;
+                }
+                synchronized (ure.class) {
+                    dmf dmfVar3 = zzg;
+                    dmfVar = dmfVar3;
+                    if (dmfVar3 == null) {
+                        ?? jdfVar = new jdf();
+                        zzg = jdfVar;
+                        dmfVar = jdfVar;
+                    }
+                }
+                return dmfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                hpd.a();
+            case 7:
+                return null;
+        }
     }
 }

@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class swe implements iz7 {
+public final class swe implements j58 {
     public static final swe a = new swe();
+    public static final fi4 b = new fi4("durationMs", y40.o(cyb.o(mae.class, new e9e(1))));
+    public static final fi4 c = new fi4("errorCode", y40.o(cyb.o(mae.class, new e9e(2))));
+    public static final fi4 d = new fi4("isColdCall", y40.o(cyb.o(mae.class, new e9e(3))));
+    public static final fi4 e = new fi4("autoManageModelOnBackground", y40.o(cyb.o(mae.class, new e9e(4))));
+    public static final fi4 f = new fi4("autoManageModelOnLowMemory", y40.o(cyb.o(mae.class, new e9e(5))));
+    public static final fi4 g = new fi4("isNnApiEnabled", y40.o(cyb.o(mae.class, new e9e(6))));
+    public static final fi4 h = new fi4("eventsCount", y40.o(cyb.o(mae.class, new e9e(7))));
+    public static final fi4 i = new fi4("otherErrors", y40.o(cyb.o(mae.class, new e9e(8))));
+    public static final fi4 j = new fi4("remoteConfigValueForAcceleration", y40.o(cyb.o(mae.class, new e9e(9))));
+    public static final fi4 k = new fi4("isAccelerated", y40.o(cyb.o(mae.class, new e9e(10))));
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        mhf mhfVar = (mhf) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, mhfVar.a);
+        k58Var.a(c, mhfVar.b);
+        k58Var.a(d, mhfVar.c);
+        k58Var.a(e, mhfVar.d);
+        k58Var.a(f, mhfVar.e);
+        k58Var.a(g, null);
+        k58Var.a(h, null);
+        k58Var.a(i, null);
+        k58Var.a(j, null);
+        k58Var.a(k, null);
     }
 }

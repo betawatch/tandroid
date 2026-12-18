@@ -1,35 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class d55 {
-    public byte a;
-    public final int[] b = new int[8];
-    public float c;
-    public float d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d55 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m55 b;
 
-    public static long b(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+    public /* synthetic */ d55(m55 m55Var, byte b) {
+        this.a = b;
+        this.b = m55Var;
     }
 
-    public final long a() {
-        long b = b(this.a, -3750763034362895579L);
-        for (int i : this.b) {
-            b = b(i, b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        m55 m55Var = this.b;
+        switch (b) {
+            case 0:
+                m55Var.n.setVisibility(8);
+                break;
+            case 1:
+                if (!m55Var.B) {
+                    m55Var.o.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                m55Var.b.presentFragment(new fhb());
+                break;
+            case 3:
+                m55Var.b.presentFragment(new c0c());
+                break;
+            case 4:
+                if (!m55Var.A) {
+                    m55Var.i.setVisibility(8);
+                }
+                m55Var.f.a.J0();
+                break;
+            default:
+                m55Var.f();
+                break;
         }
-        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(this.k ? -1 : this.i, b(this.j ? -1 : this.h, b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b))))))))));
     }
 }

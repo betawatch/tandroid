@@ -1,26 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class fqb extends rz2 implements tw4 {
-    private final int arity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-    public fqb(int i, qz2 qz2Var) {
-        super(qz2Var);
-        this.arity = i;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class fqb extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final /* synthetic */ iqb c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fqb(iqb iqbVar, Context context) {
+        super(context);
+        this.c = iqbVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
-    @Override // tw4
-    public int getArity() {
-        return this.arity;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // yg0
-    public String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        this.a.addRoundRect(rectF, cm.M(10.0f), cm.M(10.0f), Path.Direction.CW);
+        gqb gqbVar = this.c.f;
+        if (gqbVar != null) {
+            gqbVar.setMaxWidth(getMeasuredWidth() - cm.M(32.0f));
         }
-        uh9.a.getClass();
-        return vh9.a(this);
     }
 }

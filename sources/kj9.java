@@ -1,29 +1,25 @@
 // default package
 
-import org.webrtc.RenderSynchronizer;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kj9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RenderSynchronizer b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class kj9 extends js4 {
+    public final /* synthetic */ pj9 b0;
 
-    public /* synthetic */ kj9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kj9(pj9 pj9Var, Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.b0 = pj9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                renderSynchronizer.lambda$registerListener$1();
-                break;
-            default:
-                renderSynchronizer.lambda$new$0();
-                break;
+    @Override // js4
+    public final int getAdditionalHeight() {
+        of7 of7Var;
+        pj9 pj9Var = this.b0;
+        if (pj9Var.L.isEmpty() || (of7Var = pj9Var.N) == null) {
+            return 0;
         }
+        return cm.M(8.0f) + of7Var.getMeasuredHeight();
     }
 }

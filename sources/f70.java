@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class f70 implements iz7 {
+public final class f70 implements j58 {
     public static final f70 a = new f70();
-    public static final se4 b = se4.c("profilingTrigger");
+    public static final fi4 b = fi4.c("originAssociatedProductId");
 
-    @Override // m64
+    @Override // g94
     public final void a(Object obj, Object obj2) {
-        ((jz7) obj2).a(b, ((t90) ((x13) obj)).a);
+        ((k58) obj2).a(b, ((ob0) ((ke4) obj)).a);
     }
 }

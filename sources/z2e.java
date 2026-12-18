@@ -1,23 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class z2e {
-    public static final /* synthetic */ int a = 0;
+public final class z2e implements eu9 {
+    public final /* synthetic */ byte a;
+    public final Status b;
 
-    static {
-        z2e.class.getClassLoader();
+    public /* synthetic */ z2e(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+    @Override // eu9
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

@@ -1,106 +1,37 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class wj1 extends ng0 {
-    public xu5 i;
-    public xu5 j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wj1 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ak1 b;
 
-    @Override // w30
-    public final void d(ByteBuffer byteBuffer) {
-        xu5 xu5Var = this.j;
-        xu5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i = 0; i < xu5Var.b; i++) {
-                int u = (smc.u(this.b.c) * xu5Var.b(i)) + position;
-                int i2 = this.b.c;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        if (i2 != 4) {
-                            if (i2 != 21) {
-                                if (i2 != 22) {
-                                    if (i2 != 268435456) {
-                                        if (i2 != 1342177280) {
-                                            if (i2 != 1610612736) {
-                                                if (i2 != 1879048192) {
-                                                    if (i2 != 1895825408) {
-                                                        if (i2 != 1912602624) {
-                                                            bbd.d(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(u));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(u));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            byte b = byteBuffer.get(order == byteOrder ? u : u + 2);
-                            byte b2 = byteBuffer.get(u + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                u += 2;
-                            }
-                            int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            o7f.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            o7f.f(l.remaining() >= 3);
-                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & uv7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & uv7.d4 : (i3 & 16711680) >> 16));
-                        }
-                        l.putFloat(byteBuffer.getFloat(u));
-                    } else {
-                        l.put(byteBuffer.get(u));
-                    }
+    public /* synthetic */ wj1(ak1 ak1Var, byte b) {
+        this.a = b;
+        this.b = ak1Var;
+    }
+
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ak1 ak1Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                if (view instanceof q9c) {
+                    view.setBackgroundColor(j6c.u0(j6c.c5, ak1Var.b));
+                    break;
                 }
-                l.putShort(byteBuffer.getShort(u));
-            }
-            position += this.b.d;
+                break;
+            default:
+                if (view instanceof q9c) {
+                    q9c q9cVar = (q9c) view;
+                    q9cVar.setFallbackWallpaper(q9cVar.K.a.b ? null : ak1Var.w);
+                    break;
+                }
+                break;
         }
-        byteBuffer.position(limit);
-        l.flip();
-    }
-
-    @Override // ng0
-    public final s30 h(s30 s30Var) {
-        int i = s30Var.c;
-        xu5 xu5Var = this.i;
-        if (xu5Var == null) {
-            return s30.e;
-        }
-        int i2 = s30Var.b;
-        if (!smc.N(i)) {
-            throw new v30(s30Var);
-        }
-        int i3 = xu5Var.b;
-        boolean z = i2 != i3;
-        int i4 = 0;
-        while (i4 < i3) {
-            int b = xu5Var.b(i4);
-            if (b >= i2) {
-                throw new v30("Channel map (" + xu5Var + ") trying to access non-existent input channel.", s30Var);
-            }
-            z |= b != i4;
-            i4++;
-        }
-        return z ? new s30(s30Var.a, i3, i) : s30.e;
-    }
-
-    @Override // ng0
-    public final void i() {
-        this.j = this.i;
-    }
-
-    @Override // ng0
-    public final void k() {
-        this.j = null;
-        this.i = null;
     }
 }

@@ -1,81 +1,157 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.util.Arrays;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class znb extends Drawable {
-    public km0 a;
-    public int b;
-    public int c;
-    public int f;
-    public b55 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final e55 h = new e55();
-    public final float[] i = new float[8];
-    public int k = izb.b;
+public final class znb extends View {
+    public final vl8 a;
+    public boolean b;
+    public final hn c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public rm f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public final void a() {
-        this.k = izb.b;
-        km0 km0Var = this.a;
-        if (km0Var == null) {
+    public znb(Context context, vl8 vl8Var) {
+        super(context);
+        this.c = new hn(this);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        this.e = new ImageReceiver(this);
+        this.h = true;
+        this.a = vl8Var;
+        imageReceiver.C1 = true;
+        imageReceiver.y = true;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.H();
+        this.e.H();
+        this.s = true;
+        rm rmVar = this.f;
+        if (rmVar != null) {
+            rmVar.b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.J();
+        this.e.J();
+        this.s = false;
+        rm rmVar = this.f;
+        if (rmVar != null) {
+            rmVar.o(this);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00f7  */
+    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        if (this.n) {
+            float e = this.c.e(false, this.b ? 1.0f : 0.0f);
+            vl8 vl8Var = this.a;
+            if (e < 1.0f) {
+                Drawable drawable = vl8Var.o;
+                Drawable drawable2 = vl8Var.o;
+                drawable.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+                drawable2.setAlpha(v18.d4);
+                drawable2.draw(canvas);
+            }
+            if (e > 0.0f) {
+                Drawable drawable3 = vl8Var.p;
+                Drawable drawable4 = vl8Var.p;
+                drawable3.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+                drawable4.setAlpha((int) (e * 255.0f));
+                drawable4.draw(canvas);
+                return;
+            }
             return;
         }
-        this.b = gyb.p1(this.d, km0Var.M());
-        this.c = gyb.p1(this.d, this.a.A0());
-        this.j = new b55(bm.O(1.0f), this.b, bm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k != izb.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                cg4.g(e, true);
+        if (!this.h) {
+            return;
+        }
+        rm rmVar = this.f;
+        ImageReceiver imageReceiver = this.d;
+        ImageReceiver imageReceiver2 = rmVar != null ? rmVar.k : imageReceiver;
+        if (this.r) {
+            ImageReceiver imageReceiver3 = this.e;
+            if (imageReceiver3.m() != null) {
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                float f = measuredWidth / 2.0f;
+                float f2 = measuredWidth << 1;
+                imageReceiver3.h0(getPaddingLeft() - f, getPaddingTop() - f, f2, f2);
+                if (imageReceiver3.x() != null && imageReceiver3.x().w()) {
+                    this.r = false;
+                    imageReceiver.n1 = (byte) 0;
+                }
+                imageReceiver2 = imageReceiver3;
+                if (imageReceiver2 == null) {
+                    imageReceiver2.g(canvas);
+                    return;
+                }
+                return;
             }
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
+        if (imageReceiver2 != null) {
+            imageReceiver2.h0(getPaddingLeft(), getPaddingTop(), (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom());
         }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
+        if (imageReceiver2 == null) {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public void setAllowDrawReaction(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        invalidate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setReaction(vk9 vk9Var) {
+        String str;
+        String str2;
+        this.n = vk9Var == null || ((str2 = vk9Var.f) != null && str2.equals("❤"));
+        if (vk9Var == null || (str = vk9Var.f) == null || !str.equals("❤")) {
+            this.b = false;
+        } else {
+            this.b = true;
+        }
+        rm rmVar = this.f;
+        if (rmVar != null) {
+            rmVar.o(this);
+        }
+        this.f = null;
+        if (vk9Var != null) {
+            if (vk9Var.g != 0) {
+                rm rmVar2 = new rm(3, ztc.w0, vk9Var.g);
+                this.f = rmVar2;
+                if (this.s) {
+                    rmVar2.b(this);
+                }
+            } else {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) l47.d0(ztc.w0).r.get(vk9Var.f);
+                if (tL_availableReaction != null) {
+                    this.d.c0(qy5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", av3.f(tL_availableReaction.static_icon, j6c.U6, 1.0f, null), "webp", tL_availableReaction, 1);
+                }
+            }
+        }
+        invalidate();
     }
 }

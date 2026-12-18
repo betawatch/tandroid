@@ -1,24 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.function.LongFunction;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public enum em7 implements t59 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    c(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    em7(int i) {
-        this.a = i;
-    }
-
-    @Override // t59
-    public final int a() {
-        return this.a;
+public final /* synthetic */ class em7 implements LongFunction {
+    @Override // java.util.function.LongFunction
+    public final Object apply(long j) {
+        return String.valueOf(j);
     }
 }

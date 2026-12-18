@@ -1,541 +1,601 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.content.Context;
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.Layout;
+import android.text.SpannableString;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import java.util.Collection;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class p51 extends xjc implements qv7 {
-    public String E;
-    public TLRPC.InputDocument F;
-    public boolean G;
-    public String H;
-    public String I;
-    public long J;
-    public boolean K;
-    public boolean L;
-    public o51 M;
-    public hva f;
-    public l51 h;
-    public k51 n;
-    public k3a r;
-    public n51 s;
-    public n51 w;
-    public TLRPC.Document y;
-    public final i51 e = new i51(this, 1);
-    public boolean x = true;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p51 implements h05 {
+    public final /* synthetic */ byte a;
 
-    public p51() {
-        sy6 mediaDataController = getMediaDataController();
-        TLRPC.Document document = mediaDataController.z0;
-        mediaDataController.p1();
-        this.y = document;
-        this.L = j0();
-    }
-
-    @Override // xjc
-    public final void a0(ArrayList arrayList, vjc vjcVar) {
-        arrayList.add(kic.k(this.h));
-        arrayList.add(kic.v(ki6.M0(2131752699, null)));
-        arrayList.add(kic.k(this.s));
-        arrayList.add(kic.k(this.w));
-        if (this.x) {
-            arrayList.add(kic.f(ki6.M0(2131752695, null), ki6.M0(2131752694, null), 1));
-        } else if (this.E != null) {
-            String M0 = ki6.M0(2131752695, null);
-            String str = this.E;
-            kic kicVar = new kic(3);
-            kicVar.d = 1;
-            kicVar.m = M0;
-            kicVar.H = str;
-            arrayList.add(kicVar);
-        } else {
-            String M02 = ki6.M0(2131752695, null);
-            TLRPC.Document document = this.y;
-            kic kicVar2 = new kic(3);
-            kicVar2.d = 1;
-            kicVar2.m = M02;
-            kicVar2.H = document;
-            arrayList.add(kicVar2);
-        }
-        arrayList.add(kic.E(ki6.M0(2131752698, null)));
-        boolean j0 = j0();
-        this.L = !j0;
-        if (!j0) {
-            arrayList.add(kic.E(null));
-            kic e = kic.e(2, ki6.M0(2131752696, null));
-            e.s = true;
-            arrayList.add(e);
-        }
-        kic kicVar3 = new kic(8);
-        kicVar3.m = null;
-        arrayList.add(kicVar3);
+    public /* synthetic */ p51(byte b) {
+        this.a = b;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // xjc
-    public final void c0(kic kicVar, View view) {
-        int i = kicVar.d;
-        byte b = 1;
-        if (i == 1) {
-            b04 b04Var = new b04(getResourceProvider(), getParentActivity(), true, true);
-            b04Var.u1 = new q11(this, view, b);
-            b04Var.v1 = new i51(this, 0 == true ? 1 : 0);
-            for (View view2 : b04Var.l1.getViewPages()) {
-                if (view2 instanceof qz3) {
-                    pz3 pz3Var = ((qz3) view2).c;
-                    if (pz3Var.I == null) {
-                        pz3Var.D(null);
-                    }
-                }
-            }
-            showDialog(b04Var);
-            return;
-        }
-        if (i == 2) {
-            this.s.setText("");
-            this.w.setText("");
-            bm.w1(this.s.d);
-            bm.w1(this.w.d);
-            this.x = true;
-            this.n.c("", "");
-            k51 k51Var = this.n;
-            sy6 d0 = sy6.d0(this.currentAccount);
-            TLRPC.Document document = d0.z0;
-            d0.p1();
-            this.y = document;
-            k51Var.setSticker(document);
-            i51 i51Var = this.e;
-            bm.r(i51Var);
-            bm.g3(i51Var, 5000L);
-            h0(true);
-        }
-    }
-
-    @Override // xjc, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        bm.Y2(getParentActivity(), this.classGuid);
-        getUserConfig().f();
-        this.n = new k51(context, this.currentAccount, this.y, getResourceProvider());
-        l51 l51Var = new l51(this, context);
-        this.h = l51Var;
-        l51Var.setWillNotDraw(false);
-        this.r = gyb.e0(bm.M(16.0f), this.n, this.h, getResourceProvider());
-        this.n.setBackground(new ColorDrawable(0));
-        m51 m51Var = new m51(context, (byte) 0);
-        m51Var.setScaleType(ImageView.ScaleType.MATRIX);
-        m51Var.setImageDrawable(mv8.d(null, this.currentAccount, getUserConfig().e(), gyb.I.o()));
-        this.h.addView(m51Var, l3f.e(-1, -1, uv7.D1));
-        this.h.addView(this.n, l3f.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
-        n51 n51Var = new n51(this, context, ki6.M0(2131752693, null), getMessagesController().n4.t2.f(), this.resourceProvider, (byte) 0);
-        this.s = n51Var;
-        n51Var.r = true;
-        n51Var.setShowLimitOnFocus(true);
-        n51 n51Var2 = this.s;
-        int i = gyb.X5;
-        izb.h(i, getResourceProvider(), n51Var2);
-        this.s.setDivider(true);
-        n51 n51Var3 = this.s;
-        n51Var3.getClass();
-        n51Var3.d(new e92(n51Var3, b));
-        n51 n51Var4 = new n51(this, context, ki6.M0(2131752697, null), getMessagesController().n4.u2.f(), this.resourceProvider, (byte) 1);
-        this.w = n51Var4;
-        n51Var4.setShowLimitOnFocus(true);
-        izb.h(i, getResourceProvider(), this.w);
-        this.w.setDivider(true);
-        n51 n51Var5 = this.w;
-        n51Var5.getClass();
-        n51Var5.d(new e92(n51Var5, b));
-        this.n.c("", "");
-        super.createView(context);
-        this.b.setBackground(null);
-        this.a.y1();
-        this.a.setSectionsDrawBackground(true);
-        this.a.h3.r = false;
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 13));
-        this.f = this.simpleActionBar.C(1, ki6.M0(2131745586, null), null, null);
-        h0(false);
-        this.a.addOnLayoutChangeListener(new rx0(this, b));
-        byte b2 = 10;
-        this.a.k(new y(this, b2));
-        za zaVar = this.a;
-        zaVar.j3 = true;
-        zaVar.setClipChildren(false);
-        View view = this.fragmentView;
-        if (view instanceof ViewGroup) {
-            ((ViewGroup) view).setClipChildren(false);
-        }
-        m0();
-        new g46(this.fragmentView, false, new ah2(this, b2));
-        return this.fragmentView;
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.G0) {
-            m0();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final gg9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void h0(boolean z) {
-        if (this.f != null) {
-            this.f.a(i0(), z);
-            za zaVar = this.a;
-            if (zaVar == null || zaVar.h3 == null || this.L == (!j0())) {
-                return;
-            }
-            za zaVar2 = this.a;
-            if (zaVar2 != null && zaVar2.getChildCount() > 0) {
-                View view = null;
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                int i2 = -1;
-                for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
-                    int T = RecyclerView.T(this.a.getChildAt(i3));
-                    View childAt = this.a.getChildAt(i3);
-                    if (T != -1 && childAt.getTop() < i) {
-                        i = childAt.getTop();
-                        i2 = T;
-                        view = childAt;
-                    }
-                }
-                if (view != null) {
-                    this.c = i2;
-                    int top = view.getTop();
-                    this.d = top;
-                    if (this.c == 0 && top > bm.M(88.0f)) {
-                        this.d = bm.M(88.0f);
-                    }
-                    this.a.g3.g1(i2, view.getTop() - this.a.getPaddingTop());
-                }
-            }
-            this.a.h3.O(true);
-            int i4 = this.c;
-            if (i4 >= 0) {
-                za zaVar3 = this.a;
-                zaVar3.g3.g1(i4, this.d - zaVar3.getPaddingTop());
-            }
-        }
-    }
-
-    public final boolean i0() {
-        TLRPC.Document document;
-        String charSequence = this.s.getText().toString();
-        String str = this.H;
-        if (str == null) {
-            str = "";
-        }
-        if (!TextUtils.equals(charSequence, str)) {
-            return true;
-        }
-        String charSequence2 = this.w.getText().toString();
-        String str2 = this.I;
-        if (!TextUtils.equals(charSequence2, str2 != null ? str2 : "")) {
-            return true;
-        }
-        boolean z = this.x;
-        if (((z || (document = this.y) == null) ? 0L : document.id) == this.J) {
-            return (z || this.F == null) ? false : true;
-        }
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final boolean j0() {
-        n51 n51Var = this.s;
-        if (n51Var == null || this.w == null) {
-            return true;
-        }
-        return TextUtils.isEmpty(n51Var.getText()) && TextUtils.isEmpty(this.w.getText()) && this.x;
-    }
-
-    public final void k0() {
-        p51 p51Var;
-        iz2.e().T = null;
-        if (getParentActivity() == null) {
-            return;
-        }
-        if (getParentActivity() == null || getParentActivity() == null || this.M != null) {
-            p51Var = this;
-        } else {
-            p51Var = this;
-            o51 o51Var = new o51(p51Var, getParentActivity(), this, this.resourceProvider, (byte) 0);
-            p51Var.M = o51Var;
-            o51Var.d3 = new ekd(p51Var);
-        }
-        p51Var.M.p1.getClass();
-        ChatAttachAlertPhotoLayout.E0();
-        p51Var.M.X0(1, false);
-        o51 o51Var2 = p51Var.M;
-        o51Var2.Y2 = true;
-        o51Var2.b0(new c(p51Var, (byte) 20));
-        p51Var.M.v0();
-        o51 o51Var3 = p51Var.M;
-        o51Var3.z0 = null;
-        if (p51Var.visibleDialog != null) {
-            o51Var3.show();
-        } else {
-            p51Var.showDialog(o51Var3);
-        }
-    }
-
-    public final void l0() {
-        TLRPC.Document document;
-        hva hvaVar = this.f;
-        if (hvaVar.y.f) {
-            return;
-        }
-        hvaVar.b(true);
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        TL_account.updateBusinessIntro updatebusinessintro = new TL_account.updateBusinessIntro();
-        TLRPC.TL_inputDocument tL_inputDocument = null;
-        if (!j0()) {
-            updatebusinessintro.flags |= 1;
-            TL_account.TL_inputBusinessIntro tL_inputBusinessIntro = new TL_account.TL_inputBusinessIntro();
-            updatebusinessintro.intro = tL_inputBusinessIntro;
-            tL_inputBusinessIntro.title = this.s.getText().toString();
-            updatebusinessintro.intro.description = this.w.getText().toString();
-            if (!this.x && (this.y != null || this.F != null)) {
-                TL_account.TL_inputBusinessIntro tL_inputBusinessIntro2 = updatebusinessintro.intro;
-                tL_inputBusinessIntro2.flags |= 1;
-                TLRPC.InputDocument inputDocument = this.F;
-                if (inputDocument != null) {
-                    tL_inputBusinessIntro2.sticker = inputDocument;
-                } else {
-                    oj7 messagesController = getMessagesController();
-                    TLRPC.Document document2 = this.y;
-                    messagesController.getClass();
-                    if (document2 != null) {
-                        tL_inputDocument = new TLRPC.TL_inputDocument();
-                        tL_inputDocument.id = document2.id;
-                        tL_inputDocument.access_hash = document2.access_hash;
-                        byte[] bArr = document2.file_reference;
-                        tL_inputDocument.file_reference = bArr;
-                        if (bArr == null) {
-                            tL_inputDocument.file_reference = new byte[0];
+    /* JADX WARN: Removed duplicated region for block: B:231:0x06a9  */
+    /* JADX WARN: Removed duplicated region for block: B:236:0x06ca  */
+    /* JADX WARN: Removed duplicated region for block: B:239:0x06db  */
+    /* JADX WARN: Removed duplicated region for block: B:242:0x06ec  */
+    /* JADX WARN: Removed duplicated region for block: B:245:0x06fd  */
+    /* JADX WARN: Removed duplicated region for block: B:250:0x071e  */
+    /* JADX WARN: Removed duplicated region for block: B:253:0x072f  */
+    /* JADX WARN: Removed duplicated region for block: B:256:0x073d  */
+    /* JADX WARN: Removed duplicated region for block: B:260:0x0750  */
+    /* JADX WARN: Removed duplicated region for block: B:263:0x075d  */
+    /* JADX WARN: Removed duplicated region for block: B:266:0x076b  */
+    /* JADX WARN: Removed duplicated region for block: B:269:0x077c  */
+    /* JADX WARN: Removed duplicated region for block: B:272:0x0772  */
+    /* JADX WARN: Removed duplicated region for block: B:273:0x0753  */
+    /* JADX WARN: Removed duplicated region for block: B:274:0x0744  */
+    /* JADX WARN: Removed duplicated region for block: B:275:0x0725  */
+    /* JADX WARN: Removed duplicated region for block: B:277:0x06f3  */
+    /* JADX WARN: Removed duplicated region for block: B:278:0x06e2  */
+    /* JADX WARN: Removed duplicated region for block: B:279:0x06d1  */
+    /* JADX WARN: Type inference failed for: r2v2, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r2v21, types: [android.text.Spannable, android.text.SpannableString] */
+    /* JADX WARN: Type inference failed for: r2v3 */
+    /* JADX WARN: Type inference failed for: r2v4 */
+    @Override // h05
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object apply(Object obj) {
+        CharSequence charSequence;
+        Bitmap bitmap;
+        boolean containsKey;
+        float f;
+        int i;
+        String str;
+        float f2;
+        int i2;
+        String str2;
+        int i3;
+        String str3;
+        int i4;
+        hp9 g;
+        hp9 b;
+        byte b2 = 18;
+        boolean z = true;
+        switch (this.a) {
+            case 0:
+                return ((pe4) obj).a().getClass().getSimpleName();
+            case 1:
+                Bundle bundle = (Bundle) obj;
+                ?? charSequence2 = bundle.getCharSequence(k83.s);
+                if (charSequence2 != 0) {
+                    ArrayList parcelableArrayList = bundle.getParcelableArrayList(k83.t);
+                    if (parcelableArrayList != null) {
+                        charSequence2 = SpannableString.valueOf(charSequence2);
+                        int size = parcelableArrayList.size();
+                        int i5 = 0;
+                        while (i5 < size) {
+                            Object obj2 = parcelableArrayList.get(i5);
+                            i5++;
+                            Bundle bundle2 = (Bundle) obj2;
+                            int i6 = bundle2.getInt(m93.a);
+                            int i7 = bundle2.getInt(m93.b);
+                            int i8 = bundle2.getInt(m93.c);
+                            int i9 = bundle2.getInt(m93.d, -1);
+                            Bundle bundle3 = bundle2.getBundle(m93.e);
+                            if (i9 == 1) {
+                                bundle3.getClass();
+                                String string = bundle3.getString(i8a.c);
+                                string.getClass();
+                                charSequence2.setSpan(new i8a(string, bundle3.getInt(i8a.d)), i6, i7, i8);
+                            } else if (i9 == 2) {
+                                bundle3.getClass();
+                                charSequence2.setSpan(new p3c(bundle3.getInt(p3c.d), bundle3.getInt(p3c.e), bundle3.getInt(p3c.f)), i6, i7, i8);
+                            } else if (i9 == 3) {
+                                charSequence2.setSpan(new et5(), i6, i7, i8);
+                            } else if (i9 == 4) {
+                                bundle3.getClass();
+                                String string2 = bundle3.getString(a9d.b);
+                                string2.getClass();
+                                charSequence2.setSpan(new a9d(string2), i6, i7, i8);
+                            }
                         }
                     }
-                    tL_inputBusinessIntro2.sticker = tL_inputDocument;
+                } else {
+                    charSequence2 = 0;
                 }
-            }
-            if (Y1 != null) {
-                Y1.flags2 |= 16;
-                TL_account.TL_businessIntro tL_businessIntro = new TL_account.TL_businessIntro();
-                Y1.business_intro = tL_businessIntro;
-                TL_account.TL_inputBusinessIntro tL_inputBusinessIntro3 = updatebusinessintro.intro;
-                tL_businessIntro.title = tL_inputBusinessIntro3.title;
-                tL_businessIntro.description = tL_inputBusinessIntro3.description;
-                if (!this.x && (document = this.y) != null) {
-                    tL_businessIntro.flags |= 1;
-                    tL_businessIntro.sticker = document;
+                Layout.Alignment alignment = (Layout.Alignment) bundle.getSerializable(k83.u);
+                Layout.Alignment alignment2 = alignment != null ? alignment : null;
+                Layout.Alignment alignment3 = (Layout.Alignment) bundle.getSerializable(k83.v);
+                Layout.Alignment alignment4 = alignment3 != null ? alignment3 : null;
+                Bitmap bitmap2 = (Bitmap) bundle.getParcelable(k83.w);
+                if (bitmap2 == null) {
+                    byte[] byteArray = bundle.getByteArray(k83.x);
+                    if (byteArray == null) {
+                        charSequence = charSequence2;
+                        bitmap = null;
+                        String str4 = k83.y;
+                        containsKey = bundle.containsKey(str4);
+                        int i10 = TLObject.FLAG_31;
+                        if (containsKey) {
+                            String str5 = k83.z;
+                            if (bundle.containsKey(str5)) {
+                                f = bundle.getFloat(str4);
+                                i = bundle.getInt(str5);
+                                String str6 = k83.A;
+                                int i11 = bundle.containsKey(str6) ? bundle.getInt(str6) : Integer.MIN_VALUE;
+                                String str7 = k83.B;
+                                float f3 = bundle.containsKey(str7) ? bundle.getFloat(str7) : -3.4028235E38f;
+                                String str8 = k83.C;
+                                int i12 = bundle.containsKey(str8) ? bundle.getInt(str8) : Integer.MIN_VALUE;
+                                str = k83.E;
+                                if (bundle.containsKey(str)) {
+                                    String str9 = k83.D;
+                                    if (bundle.containsKey(str9)) {
+                                        f2 = bundle.getFloat(str);
+                                        i2 = bundle.getInt(str9);
+                                        String str10 = k83.F;
+                                        float f4 = !bundle.containsKey(str10) ? bundle.getFloat(str10) : -3.4028235E38f;
+                                        String str11 = k83.G;
+                                        float f5 = bundle.containsKey(str11) ? bundle.getFloat(str11) : -3.4028235E38f;
+                                        str2 = k83.H;
+                                        if (bundle.containsKey(str2)) {
+                                            i3 = -16777216;
+                                            z = false;
+                                        } else {
+                                            i3 = bundle.getInt(str2);
+                                        }
+                                        int i13 = i3;
+                                        boolean z2 = bundle.getBoolean(k83.I, false) ? false : z;
+                                        str3 = k83.J;
+                                        if (bundle.containsKey(str3)) {
+                                            i10 = bundle.getInt(str3);
+                                        }
+                                        int i14 = i10;
+                                        String str12 = k83.K;
+                                        float f6 = !bundle.containsKey(str12) ? bundle.getFloat(str12) : 0.0f;
+                                        String str13 = k83.L;
+                                        return new k83(charSequence, alignment2, alignment4, bitmap, f, i, i11, f3, i12, i2, f2, f4, f5, z2, i13, i14, f6, bundle.containsKey(str13) ? bundle.getInt(str13) : 0);
+                                    }
+                                }
+                                f2 = -3.4028235E38f;
+                                i2 = Integer.MIN_VALUE;
+                                String str102 = k83.F;
+                                if (!bundle.containsKey(str102)) {
+                                }
+                                String str112 = k83.G;
+                                float f52 = bundle.containsKey(str112) ? bundle.getFloat(str112) : -3.4028235E38f;
+                                str2 = k83.H;
+                                if (bundle.containsKey(str2)) {
+                                }
+                                int i132 = i3;
+                                if (bundle.getBoolean(k83.I, false)) {
+                                }
+                                str3 = k83.J;
+                                if (bundle.containsKey(str3)) {
+                                }
+                                int i142 = i10;
+                                String str122 = k83.K;
+                                if (!bundle.containsKey(str122)) {
+                                }
+                                String str132 = k83.L;
+                                return new k83(charSequence, alignment2, alignment4, bitmap, f, i, i11, f3, i12, i2, f2, f4, f52, z2, i132, i142, f6, bundle.containsKey(str132) ? bundle.getInt(str132) : 0);
+                            }
+                        }
+                        f = -3.4028235E38f;
+                        i = Integer.MIN_VALUE;
+                        String str62 = k83.A;
+                        if (bundle.containsKey(str62)) {
+                        }
+                        String str72 = k83.B;
+                        if (bundle.containsKey(str72)) {
+                        }
+                        String str82 = k83.C;
+                        if (bundle.containsKey(str82)) {
+                        }
+                        str = k83.E;
+                        if (bundle.containsKey(str)) {
+                        }
+                        f2 = -3.4028235E38f;
+                        i2 = Integer.MIN_VALUE;
+                        String str1022 = k83.F;
+                        if (!bundle.containsKey(str1022)) {
+                        }
+                        String str1122 = k83.G;
+                        float f522 = bundle.containsKey(str1122) ? bundle.getFloat(str1122) : -3.4028235E38f;
+                        str2 = k83.H;
+                        if (bundle.containsKey(str2)) {
+                        }
+                        int i1322 = i3;
+                        if (bundle.getBoolean(k83.I, false)) {
+                        }
+                        str3 = k83.J;
+                        if (bundle.containsKey(str3)) {
+                        }
+                        int i1422 = i10;
+                        String str1222 = k83.K;
+                        if (!bundle.containsKey(str1222)) {
+                        }
+                        String str1322 = k83.L;
+                        return new k83(charSequence, alignment2, alignment4, bitmap, f, i, i11, f3, i12, i2, f2, f4, f522, z2, i1322, i1422, f6, bundle.containsKey(str1322) ? bundle.getInt(str1322) : 0);
+                    }
+                    bitmap2 = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.length);
                 }
-            }
-        } else if (Y1 != null) {
-            Y1.flags2 &= -17;
-            Y1.business_intro = null;
-        }
-        getConnectionsManager().sendRequest(updatebusinessintro, new tf(this, (byte) 9));
-        getMessagesStorage().p2(Y1, false);
-    }
-
-    public final void m0() {
-        TLRPC.Document document;
-        vjc vjcVar;
-        if (this.K) {
-            return;
-        }
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        if (Y1 == null) {
-            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
-            return;
-        }
-        TL_account.TL_businessIntro tL_businessIntro = Y1.business_intro;
-        n51 n51Var = this.s;
-        if (tL_businessIntro != null) {
-            String str = tL_businessIntro.title;
-            this.H = str;
-            n51Var.setText(str);
-            n51 n51Var2 = this.w;
-            String str2 = Y1.business_intro.description;
-            this.I = str2;
-            n51Var2.setText(str2);
-            document = Y1.business_intro.sticker;
-            this.y = document;
-        } else {
-            this.H = "";
-            n51Var.setText("");
-            n51 n51Var3 = this.w;
-            this.I = "";
-            n51Var3.setText("");
-            document = null;
-            this.F = null;
-            this.y = null;
-        }
-        this.J = document == null ? 0L : document.id;
-        this.x = document == null;
-        k51 k51Var = this.n;
-        if (k51Var != null) {
-            k51Var.c(this.s.getText().toString(), this.w.getText().toString());
-            k51 k51Var2 = this.n;
-            TLRPC.Document document2 = this.y;
-            if (document2 == null || this.x) {
-                sy6 d0 = sy6.d0(this.currentAccount);
-                TLRPC.Document document3 = d0.z0;
-                d0.p1();
-                document2 = document3;
-            }
-            k51Var2.setSticker(document2);
-        }
-        if (this.x) {
-            i51 i51Var = this.e;
-            bm.r(i51Var);
-            bm.g3(i51Var, 5000L);
-        }
-        za zaVar = this.a;
-        if (zaVar != null && (vjcVar = zaVar.h3) != null) {
-            vjcVar.O(true);
-        }
-        this.K = true;
-    }
-
-    public final void n0() {
-        if (this.h.getParent() instanceof View) {
-            int top = ((View) this.h.getParent()).getTop();
-            float i = Utilities.i((top + r1) / (this.h.getMeasuredHeight() - bm.M(36.0f)), 1.0f, 0.65f);
-            this.n.setScaleX(i);
-            this.n.setScaleY(i);
-            this.n.setAlpha(Utilities.i(i * 2.0f, 1.0f, 0.0f));
-            this.h.invalidate();
-        }
-    }
-
-    public final void o0() {
-        k51 k51Var = this.n;
-        if (k51Var != null && k51Var.isAttachedToWindow() && this.x) {
-            k51 k51Var2 = this.n;
-            sy6 d0 = sy6.d0(this.currentAccount);
-            TLRPC.Document document = d0.z0;
-            d0.p1();
-            i51 i51Var = new i51(this, (byte) 2);
-            if (document == null) {
-                k51Var2.getClass();
-                return;
-            }
-            AnimatorSet animatorSet = k51Var2.H;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-            }
-            k51Var2.n.getImageReceiver().h1 = new xb2(k51Var2, i51Var);
-            nqb f = ls3.f(document, gyb.Wc, 1.0f, null);
-            if (f != null) {
-                k51Var2.n.q(vt5.b(document), zb2.a(document), f, document);
-            } else {
-                k51Var2.n.j(vt5.b(document), zb2.a(document), vt5.c(xf4.x(document.thumbs, 90, false, null, false), document), null, 0, document);
-            }
-            k51Var2.n.setOnClickListener(new fd1((Object) k51Var2, (Object) document, (byte) 18));
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        if (!i0()) {
-            return super.onBackPressed(z);
-        }
-        final byte b = 0;
-        if (z) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ki6.M0(2131743393, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = ki6.M0(2131752692, null);
-            alertDialog$Builder.j(ki6.M0(2131754201, null), new vd(this) { // from class: j51
-                public final /* synthetic */ p51 b;
-
-                {
-                    this.b = this;
+                bitmap = bitmap2;
+                charSequence = null;
+                String str42 = k83.y;
+                containsKey = bundle.containsKey(str42);
+                int i102 = TLObject.FLAG_31;
+                if (containsKey) {
                 }
-
-                @Override // vd
-                public final void o(de deVar2, int i) {
-                    byte b2 = b;
-                    p51 p51Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            p51Var.l0();
-                            break;
-                        default:
-                            p51Var.finishFragment();
-                            break;
+                f = -3.4028235E38f;
+                i = Integer.MIN_VALUE;
+                String str622 = k83.A;
+                if (bundle.containsKey(str622)) {
+                }
+                String str722 = k83.B;
+                if (bundle.containsKey(str722)) {
+                }
+                String str822 = k83.C;
+                if (bundle.containsKey(str822)) {
+                }
+                str = k83.E;
+                if (bundle.containsKey(str)) {
+                }
+                f2 = -3.4028235E38f;
+                i2 = Integer.MIN_VALUE;
+                String str10222 = k83.F;
+                if (!bundle.containsKey(str10222)) {
+                }
+                String str11222 = k83.G;
+                float f5222 = bundle.containsKey(str11222) ? bundle.getFloat(str11222) : -3.4028235E38f;
+                str2 = k83.H;
+                if (bundle.containsKey(str2)) {
+                }
+                int i13222 = i3;
+                if (bundle.getBoolean(k83.I, false)) {
+                }
+                str3 = k83.J;
+                if (bundle.containsKey(str3)) {
+                }
+                int i14222 = i102;
+                String str12222 = k83.K;
+                if (!bundle.containsKey(str12222)) {
+                }
+                String str13222 = k83.L;
+                return new k83(charSequence, alignment2, alignment4, bitmap, f, i, i11, f3, i12, i2, f2, f4, f5222, z2, i13222, i14222, f6, bundle.containsKey(str13222) ? bundle.getInt(str13222) : 0);
+            case 2:
+                return Integer.valueOf(((k83) obj).r);
+            case 3:
+                long j = ((n83) obj).b;
+                if (j == -9223372036854775807L) {
+                    j = 0;
+                }
+                return Long.valueOf(j);
+            case 4:
+                return uz5.u(Integer.valueOf(((jl2) obj).a));
+            case 5:
+                okc okcVar = (okc) obj;
+                okcVar.getClass();
+                Bundle bundle4 = new Bundle();
+                String str14 = okc.e;
+                hp9 hp9Var = okcVar.b;
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>(hp9Var.d);
+                xu4 listIterator = hp9Var.listIterator(0);
+                while (listIterator.hasNext()) {
+                    arrayList.add(((nkc) listIterator.next()).c());
+                }
+                bundle4.putParcelableArrayList(str14, arrayList);
+                return bundle4;
+            case 6:
+                return new je3((dzb) obj);
+            case 7:
+                sa6 sa6Var = (sa6) obj;
+                return sa6Var.a + ": " + sa6Var.b;
+            case 8:
+                zs5 zs5Var = (zs5) obj;
+                zs5Var.b();
+                return uz5.q(pef.b(zs5Var.c0.b, new p51(b2)));
+            case 9:
+                rub rubVar = (rub) obj;
+                rubVar.getClass();
+                Bundle bundle5 = new Bundle();
+                int i15 = rubVar.a;
+                if (i15 != 0) {
+                    bundle5.putInt(rub.d, i15);
+                }
+                int i16 = rubVar.b;
+                if (i16 != 0) {
+                    bundle5.putInt(rub.e, i16);
+                }
+                int i17 = rubVar.c;
+                if (i17 != 0) {
+                    bundle5.putInt(rub.f, i17);
+                }
+                return bundle5;
+            case 10:
+                f57 f57Var = (f57) obj;
+                f57Var.getClass();
+                Bundle bundle6 = new Bundle();
+                bundle6.putParcelable(f57.h, f57Var.a);
+                String str15 = f57Var.b;
+                if (str15 != null) {
+                    bundle6.putString(f57.i, str15);
+                }
+                String str16 = f57Var.c;
+                if (str16 != null) {
+                    bundle6.putString(f57.j, str16);
+                }
+                int i18 = f57Var.d;
+                if (i18 != 0) {
+                    bundle6.putInt(f57.k, i18);
+                }
+                int i19 = f57Var.e;
+                if (i19 != 0) {
+                    bundle6.putInt(f57.l, i19);
+                }
+                String str17 = f57Var.f;
+                if (str17 != null) {
+                    bundle6.putString(f57.m, str17);
+                }
+                String str18 = f57Var.g;
+                if (str18 != null) {
+                    bundle6.putString(f57.n, str18);
+                }
+                return bundle6;
+            case 11:
+                Bundle bundle7 = (Bundle) obj;
+                Uri uri = (Uri) bundle7.getParcelable(f57.h);
+                uri.getClass();
+                String string3 = bundle7.getString(f57.i);
+                String string4 = bundle7.getString(f57.j);
+                int i20 = bundle7.getInt(f57.k, 0);
+                int i21 = bundle7.getInt(f57.l, 0);
+                String string5 = bundle7.getString(f57.m);
+                String string6 = bundle7.getString(f57.n);
+                e57 e57Var = new e57();
+                e57Var.a = uri;
+                e57Var.b = ns7.n(string3);
+                e57Var.c = string4;
+                e57Var.d = i20;
+                e57Var.e = i21;
+                e57Var.f = string5;
+                e57Var.g = string6;
+                return new f57(e57Var);
+            case 12:
+                String str19 = (String) obj;
+                gm1 gm1Var = mc7.g;
+                gm1Var.getClass();
+                int length = str19.length() - 1;
+                while (true) {
+                    if (length >= 0) {
+                        if (gm1Var.b(str19.charAt(length))) {
+                            length--;
+                        } else {
+                            z = false;
+                        }
                     }
                 }
-            });
-            final byte b2 = 1;
-            alertDialog$Builder.g(ki6.M0(2131747222, null), new vd(this) { // from class: j51
-                public final /* synthetic */ p51 b;
-
-                {
-                    this.b = this;
+                if (z && !str19.isEmpty()) {
+                    return str19;
                 }
-
-                @Override // vd
-                public final void o(de deVar2, int i) {
-                    byte b22 = b2;
-                    p51 p51Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            p51Var.l0();
-                            break;
-                        default:
-                            p51Var.finishFragment();
-                            break;
+                StringBuilder sb = new StringBuilder(str19.length() + 16);
+                sb.append('\"');
+                while (r6 < str19.length()) {
+                    char charAt = str19.charAt(r6);
+                    if (charAt == '\r' || charAt == '\\' || charAt == '\"') {
+                        sb.append('\\');
+                    }
+                    sb.append(charAt);
+                    r6++;
+                }
+                sb.append('\"');
+                return sb.toString();
+            case 13:
+                Collection collection = (Collection) obj;
+                int i22 = e06.d;
+                if (collection instanceof e06) {
+                    return (e06) collection;
+                }
+                boolean z3 = collection instanceof e06;
+                int size2 = z3 ? ((d06) ((np9) ((e06) collection)).o()).size() : 11;
+                c06 c06Var = new c06();
+                c06Var.b = false;
+                g58 g58Var = new g58();
+                g58Var.d(size2);
+                c06Var.a = g58Var;
+                if (z3) {
+                    e06 e06Var = (e06) collection;
+                    g58 g58Var2 = e06Var instanceof np9 ? ((np9) e06Var).e : null;
+                    if (g58Var2 != null) {
+                        g58Var.a(Math.max(g58Var.c, g58Var2.c));
+                        if (g58Var2.c != 0) {
+                            i4 = -1;
+                            while (i4 >= 0) {
+                                nif.j(i4, g58Var2.c);
+                                Object obj3 = g58Var2.a[i4];
+                                nif.j(i4, g58Var2.c);
+                                c06Var.c(g58Var2.b[i4], obj3);
+                                i4++;
+                                if (i4 >= g58Var2.c) {
+                                }
+                            }
+                        }
+                        i4 = -1;
+                    } else {
+                        g06 p = e06Var.p();
+                        g58 g58Var3 = c06Var.a;
+                        g58Var3.a(Math.max(g58Var3.c, p.size()));
+                        for (f58 f58Var : e06Var.p()) {
+                            c06Var.c(f58Var.a(), f58Var.a);
+                        }
+                    }
+                } else {
+                    Iterator it = collection.iterator();
+                    while (it.hasNext()) {
+                        c06Var.a(it.next());
                     }
                 }
-            });
-            showDialog(deVar);
+                Objects.requireNonNull(c06Var.a);
+                if (c06Var.a.c == 0) {
+                    return np9.n;
+                }
+                c06Var.b = true;
+                return new np9(c06Var.a);
+            case 14:
+                return Long.valueOf(((n83) obj).b);
+            case 15:
+                return Long.valueOf(((n83) obj).c);
+            case 16:
+                return uz5.q(pef.b(((x57) obj).t().b, new p51(b2)));
+            case 17:
+                Bundle bundle8 = (Bundle) obj;
+                ew4 ew4Var = ew4.Z;
+                dw4 dw4Var = new dw4();
+                if (bundle8 != null) {
+                    ClassLoader classLoader = e51.class.getClassLoader();
+                    String str20 = ovc.a;
+                    bundle8.setClassLoader(classLoader);
+                }
+                String string7 = bundle8.getString(ew4.a0);
+                String str21 = ew4Var.a;
+                if (string7 == null) {
+                    string7 = str21;
+                }
+                dw4Var.a = string7;
+                String string8 = bundle8.getString(ew4.b0);
+                String str22 = ew4Var.b;
+                if (string8 == null) {
+                    string8 = str22;
+                }
+                dw4Var.b = string8;
+                ArrayList parcelableArrayList2 = bundle8.getParcelableArrayList(ew4.F0);
+                if (parcelableArrayList2 == null) {
+                    xu4 xu4Var = uz5.b;
+                    g = hp9.e;
+                } else {
+                    sz5 p2 = uz5.p();
+                    for (int i23 = 0; i23 < parcelableArrayList2.size(); i23++) {
+                        Bundle bundle9 = (Bundle) parcelableArrayList2.get(i23);
+                        bundle9.getClass();
+                        String string9 = bundle9.getString(sa6.c);
+                        String string10 = bundle9.getString(sa6.d);
+                        string10.getClass();
+                        p2.c(new sa6(string9, string10));
+                    }
+                    g = p2.g();
+                }
+                dw4Var.c = uz5.q(g);
+                String string11 = bundle8.getString(ew4.c0);
+                String str23 = ew4Var.d;
+                if (string11 == null) {
+                    string11 = str23;
+                }
+                dw4Var.d = string11;
+                dw4Var.e = bundle8.getInt(ew4.d0, ew4Var.e);
+                dw4Var.f = bundle8.getInt(ew4.e0, ew4Var.f);
+                dw4Var.g = bundle8.getFloat(ew4.O0, ew4Var.g);
+                dw4Var.h = bundle8.getInt(ew4.G0, ew4Var.h);
+                dw4Var.i = bundle8.getInt(ew4.f0, ew4Var.i);
+                dw4Var.j = bundle8.getInt(ew4.g0, ew4Var.j);
+                String string12 = bundle8.getString(ew4.h0);
+                String str24 = ew4Var.l;
+                if (string12 == null) {
+                    string12 = str24;
+                }
+                dw4Var.k = string12;
+                String string13 = bundle8.getString(ew4.K0);
+                String str25 = ew4Var.n;
+                if (string13 == null) {
+                    string13 = str25;
+                }
+                dw4Var.m = string13;
+                String string14 = bundle8.getString(ew4.i0);
+                String str26 = ew4Var.s;
+                if (string14 == null) {
+                    string14 = str26;
+                }
+                dw4Var.r = ns7.n(string14);
+                String string15 = bundle8.getString(ew4.j0);
+                String str27 = ew4Var.t;
+                if (string15 == null) {
+                    string15 = str27;
+                }
+                dw4Var.s = ns7.n(string15);
+                dw4Var.t = bundle8.getInt(ew4.k0, ew4Var.u);
+                ArrayList arrayList2 = new ArrayList();
+                while (true) {
+                    byte[] byteArray2 = bundle8.getByteArray(ew4.l0 + "_" + Integer.toString(r6, 36));
+                    if (byteArray2 == null) {
+                        float f7 = bundle8.getFloat(ew4.q0, ew4Var.F);
+                        if (f7 <= 0.0f) {
+                            f7 = -1.0f;
+                        }
+                        dw4Var.v = arrayList2;
+                        dw4Var.w = (vw3) bundle8.getParcelable(ew4.m0);
+                        dw4Var.x = bundle8.getLong(ew4.n0, ew4Var.y);
+                        dw4Var.z = bundle8.getInt(ew4.o0, ew4Var.A);
+                        dw4Var.A = bundle8.getInt(ew4.p0, ew4Var.B);
+                        dw4Var.B = bundle8.getInt(ew4.N0, ew4Var.C);
+                        dw4Var.C = bundle8.getInt(ew4.I0, ew4Var.D);
+                        dw4Var.D = bundle8.getInt(ew4.J0, ew4Var.E);
+                        dw4Var.a(f7);
+                        dw4Var.F = bundle8.getInt(ew4.r0, ew4Var.G);
+                        dw4Var.G = bundle8.getBoolean(ew4.M0, ew4Var.H);
+                        dw4Var.H = bundle8.getFloat(ew4.s0, ew4Var.I);
+                        dw4Var.I = bundle8.getByteArray(ew4.t0);
+                        dw4Var.J = bundle8.getInt(ew4.u0, ew4Var.K);
+                        dw4Var.L = bundle8.getInt(ew4.H0, ew4Var.M);
+                        Bundle bundle10 = bundle8.getBundle(ew4.v0);
+                        if (bundle10 != null) {
+                            dw4Var.K = new rp2(bundle10.getInt(rp2.j, -1), bundle10.getInt(rp2.k, -1), bundle10.getInt(rp2.l, -1), bundle10.getByteArray(rp2.m), bundle10.getInt(rp2.n, -1), bundle10.getInt(rp2.o, -1));
+                        }
+                        dw4Var.M = bundle8.getInt(ew4.w0, ew4Var.N);
+                        dw4Var.N = bundle8.getInt(ew4.L0, ew4Var.O);
+                        dw4Var.O = bundle8.getInt(ew4.x0, ew4Var.P);
+                        dw4Var.P = bundle8.getInt(ew4.y0, ew4Var.Q);
+                        dw4Var.Q = bundle8.getInt(ew4.z0, ew4Var.R);
+                        dw4Var.R = bundle8.getInt(ew4.A0, ew4Var.S);
+                        dw4Var.S = bundle8.getInt(ew4.B0, ew4Var.T);
+                        dw4Var.U = bundle8.getInt(ew4.D0, ew4Var.V);
+                        dw4Var.V = bundle8.getInt(ew4.E0, ew4Var.W);
+                        dw4Var.W = bundle8.getInt(ew4.C0, ew4Var.X);
+                        return new ew4(dw4Var);
+                    }
+                    arrayList2.add(byteArray2);
+                    r6++;
+                }
+            case 18:
+                return Integer.valueOf(((nkc) obj).c);
+            case 19:
+                Bundle bundle11 = (Bundle) obj;
+                Bundle bundle12 = bundle11.getBundle(tkc.c);
+                bundle12.getClass();
+                ArrayList parcelableArrayList3 = bundle12.getParcelableArrayList(nkc.f);
+                if (parcelableArrayList3 == null) {
+                    xu4 xu4Var2 = uz5.b;
+                    b = hp9.e;
+                } else {
+                    b = e51.b(new p51((byte) 17), parcelableArrayList3);
+                }
+                nkc nkcVar = new nkc(bundle12.getString(nkc.g, ""), (ew4[]) b.toArray(new ew4[0]));
+                int[] intArray = bundle11.getIntArray(tkc.d);
+                intArray.getClass();
+                return new tkc(nkcVar, bcf.a(intArray));
+            default:
+                xkc xkcVar = (xkc) obj;
+                xkcVar.getClass();
+                Bundle bundle13 = new Bundle();
+                bundle13.putBundle(xkc.f, xkcVar.b.c());
+                bundle13.putIntArray(xkc.g, xkcVar.d);
+                bundle13.putBooleanArray(xkc.h, xkcVar.e);
+                bundle13.putBoolean(xkc.i, xkcVar.c);
+                return bundle13;
         }
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, uv7.G0);
-        sy6.d0(this.currentAccount).D(0);
-        sy6.d0(this.currentAccount).Y0(false, true, false, 0);
-        sy6.d0(this.currentAccount).Y0(false, true, false, 2);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, uv7.G0);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

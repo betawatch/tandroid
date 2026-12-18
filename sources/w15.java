@@ -1,46 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w15 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d25 b;
+import android.text.TextUtils;
 
-    public /* synthetic */ w15(d25 d25Var, byte b) {
-        this.a = b;
-        this.b = d25Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class w15 extends d25 {
+    public final /* synthetic */ e25 y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w15(e25 e25Var) {
+        super(e25Var);
+        this.y = e25Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d25 d25Var = this.b;
-        switch (b) {
-            case 0:
-                zdd zddVar = d25Var.m1;
-                ac2 ac2Var = d25Var.l1;
-                if (ac2Var != null) {
-                    ac2Var.d();
-                }
-                b25 b25Var = d25Var.x1;
-                if (b25Var != null) {
-                    b25Var.setTranslationY(-zddVar.d());
-                }
-                jo joVar = d25Var.r1;
-                if (joVar != null) {
-                    joVar.setTranslationY(-zddVar.d());
-                }
-                d25Var.y0();
-                break;
-            case 1:
-                d25Var.x1.performClick();
-                break;
-            case 2:
-                d25Var.n1.o1();
-                break;
-            default:
-                d25Var.dismiss();
-                break;
+    @Override // d25
+    public final void F(boolean z) {
+        e25 e25Var = this.y;
+        t7 t7Var = e25Var.K;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
+        e25Var.s.e(z, true);
+    }
+
+    @Override // gn9
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        rkb rkbVar = this.y.s;
+        if (isEmpty) {
+            rkbVar.setStickerType(11);
+            rkbVar.d.setText(on6.M0(2131745364, null));
+        } else {
+            rkbVar.setStickerType(1);
+            rkbVar.d.setText(on6.a0(null, null, 2131747776, this.f));
         }
     }
 }

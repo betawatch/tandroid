@@ -1,42 +1,56 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class uwf extends b65 {
-    @Override // rh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class uwf {
+    public static String a(x3g x3gVar) {
+        StringBuilder sb = new StringBuilder(x3gVar.j());
+        for (int i = 0; i < x3gVar.j(); i++) {
+            byte f = x3gVar.f(i);
+            if (f == 34) {
+                sb.append("\\\"");
+            } else if (f == 39) {
+                sb.append("\\'");
+            } else if (f != 92) {
+                switch (f) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (f < 32 || f > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((f >>> 6) & 3) + 48));
+                            sb.append((char) (((f >>> 3) & 7) + 48));
+                            sb.append((char) ((f & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) f);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof gse ? (gse) queryLocalInterface : new gse(iBinder);
-    }
-
-    @Override // rh0
-    public final yb4[] f() {
-        return dud.b;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+        return sb.toString();
     }
 }

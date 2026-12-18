@@ -1,36 +1,20 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class bdc implements qv7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ uv7 b;
-    public final /* synthetic */ db7 c;
-
-    public bdc(String str, uv7 uv7Var, db7 db7Var, sd2 sd2Var) {
-        this.a = str;
-        this.b = uv7Var;
-        this.c = db7Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum bdc extends lfc {
+    public bdc() {
+        super("RawtextEndTagOpen", 14);
     }
 
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (this.a.equals(objArr[0])) {
-            uv7 uv7Var = this.b;
-            int i3 = uv7.a2;
-            uv7Var.n(this, i3);
-            uv7Var.n(this, uv7.b2);
-            db7 db7Var = this.c;
-            if (i == i3 && objArr.length > 1) {
-                Object obj = objArr[1];
-                if (obj instanceof File) {
-                    edc.D(db7Var, ((File) obj).getAbsolutePath());
-                    return;
-                }
-            }
-            edc.r(db7Var);
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.o()) {
+            vccVar.d(false);
+            vccVar.c = lfc.I;
+        } else {
+            vccVar.h("</");
+            vccVar.c = lfc.e;
         }
     }
 }

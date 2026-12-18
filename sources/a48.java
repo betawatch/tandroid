@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.widget.ImageView;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public interface a48 {
-    void D();
+public final class a48 extends b3c {
+    public ImageView e0;
 
-    void a();
+    @Override // b3c, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = on6.a0 ? cm.M(17.0f) : (i3 - i) - cm.M(41.0f);
+        int E = wz8.E(24.0f, i4 - i2, 2);
+        this.e0.layout(M, E, cm.M(24.0f) + M, cm.M(24.0f) + E);
+    }
 
-    void b();
-
-    void c(int i);
-
-    void t();
+    @Override // b3c, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.e0.measure(i, i2);
+    }
 }

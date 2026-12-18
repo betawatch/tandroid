@@ -1,60 +1,62 @@
 // default package
 
-import android.view.WindowInsets;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class ldd extends kdd {
-    public xw5 o;
-    public xw5 p;
-    public xw5 q;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class ldd extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public ldd(rdd rddVar, WindowInsets windowInsets) {
-        super(rddVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    static {
+        yqc.h(new ldd());
     }
 
-    @Override // odd
-    public xw5 h() {
-        xw5 xw5Var = this.p;
-        if (xw5Var != null) {
-            return xw5Var;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        mdd mddVar = (mdd) view;
+        zdd zddVar = mddVar.C0;
+        if (zddVar != null) {
+            zddVar.h.remove(mddVar);
         }
-        xw5 c = xw5.c(this.c.getMandatorySystemGestureInsets());
-        this.p = c;
-        return c;
-    }
-
-    @Override // odd
-    public xw5 j() {
-        xw5 xw5Var = this.o;
-        if (xw5Var != null) {
-            return xw5Var;
+        ValueAnimator valueAnimator = mddVar.F0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        xw5 c = xw5.c(this.c.getSystemGestureInsets());
-        this.o = c;
-        return c;
-    }
-
-    @Override // odd
-    public xw5 l() {
-        xw5 xw5Var = this.q;
-        if (xw5Var != null) {
-            return xw5Var;
+        mddVar.D0 = 1.0f;
+        mddVar.H.setAlpha(1.0f);
+        mddVar.B0 = (TL_wallet.nftItem) zqcVar.H;
+        mddVar.C0 = (zdd) zqcVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = mddVar.B0.gift;
+        mddVar.k(false, true, 0.0f);
+        mddVar.i(savedStarGift, true, false);
+        zdd zddVar2 = mddVar.C0;
+        if (zddVar2 != null) {
+            zddVar2.i(mddVar);
         }
-        xw5 c = xw5.c(this.c.getTappableElementInsets());
-        this.q = c;
-        return c;
     }
 
-    @Override // idd, odd
-    public rdd m(int i, int i2, int i3, int i4) {
-        return rdd.h(null, this.c.inset(i, i2, i3, i4));
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        mdd mddVar = new mdd(i, f6cVar, context);
+        mddVar.D0 = 1.0f;
+        mddVar.setStateListAnimator(null);
+        mddVar.setWillNotDraw(false);
+        return mddVar;
     }
 
-    @Override // jdd, odd
-    public void s(xw5 xw5Var) {
+    @Override // yqc
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) zqcVar.H).address, ((TL_wallet.nftItem) zqcVar2.H).address);
+    }
+
+    @Override // yqc
+    public final boolean f() {
+        return true;
     }
 }

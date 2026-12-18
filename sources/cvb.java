@@ -1,37 +1,152 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class cvb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ evb c;
-
-    public /* synthetic */ cvb(evb evbVar, int i, byte b) {
-        this.a = b;
-        this.c = evbVar;
-        this.b = i;
+/* loaded from: classes.dex */
+public abstract class cvb extends kvb {
+    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
+        String str2;
+        boolean z2;
+        boolean regionMatches;
+        charSequence.getClass();
+        str.getClass();
+        if (!z && (charSequence instanceof String)) {
+            return ((String) charSequence).indexOf(str, i);
+        }
+        int length = charSequence.length();
+        if (i < 0) {
+            i = 0;
+        }
+        int length2 = charSequence.length();
+        if (length > length2) {
+            length = length2;
+        }
+        x26 x26Var = new x26(i, length, 1);
+        boolean z3 = charSequence instanceof String;
+        int i2 = x26Var.c;
+        int i3 = x26Var.b;
+        if (z3) {
+            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+                return -1;
+            }
+            int i4 = i;
+            while (true) {
+                String str3 = (String) charSequence;
+                int length3 = str.length();
+                if (z) {
+                    str2 = str;
+                    z2 = z;
+                    regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
+                } else {
+                    regionMatches = str.regionMatches(0, str3, i4, length3);
+                    str2 = str;
+                    z2 = z;
+                }
+                if (regionMatches) {
+                    return i4;
+                }
+                if (i4 == i3) {
+                    return -1;
+                }
+                i4 += i2;
+                str = str2;
+                z = z2;
+            }
+        } else {
+            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+                return -1;
+            }
+            while (true) {
+                int length4 = str.length();
+                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
+                    for (int i5 = 0; i5 < length4; i5++) {
+                        if (whe.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
+                        }
+                    }
+                    return i;
+                }
+                if (i == i3) {
+                    return -1;
+                }
+                i += i2;
+            }
+        }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        int i = this.b;
-        evb evbVar = this.c;
-        switch (b) {
-            case 0:
-                evbVar.r = 0;
-                evbVar.setBackgroundColor(i);
-                evbVar.invalidate();
-                break;
-            default:
-                evbVar.setBackgroundColor(i);
-                evbVar.r = 0;
-                evbVar.invalidate();
-                break;
+    public static /* synthetic */ int f(int i, int i2, CharSequence charSequence, String str) {
+        if ((i2 & 2) != 0) {
+            i = 0;
         }
+        return e(i, charSequence, str, false);
+    }
+
+    public static int g(CharSequence charSequence, char c, int i, int i2) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        charSequence.getClass();
+        if (charSequence instanceof String) {
+            return ((String) charSequence).indexOf(c, i);
+        }
+        char[] cArr = {c};
+        if (charSequence instanceof String) {
+            return ((String) charSequence).indexOf(cArr[0], i);
+        }
+        if (i < 0) {
+            i = 0;
+        }
+        int length = charSequence.length() - 1;
+        if (i > length) {
+            return -1;
+        }
+        while (!whe.a(cArr[0], charSequence.charAt(i), false)) {
+            if (i == length) {
+                return -1;
+            }
+            i++;
+        }
+        return i;
+    }
+
+    public static boolean h(CharSequence charSequence) {
+        charSequence.getClass();
+        for (int i = 0; i < charSequence.length(); i++) {
+            char charAt = charSequence.charAt(i);
+            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static String i(int i, String str) {
+        CharSequence charSequence;
+        str.getClass();
+        if (i < 0) {
+            nn6.k(nk4.p(i, "Desired length ", " is less than zero."));
+            return null;
+        }
+        if (i <= str.length()) {
+            charSequence = str.subSequence(0, str.length());
+        } else {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append((CharSequence) str);
+            int length = i - str.length();
+            int i2 = 1;
+            if (1 <= length) {
+                while (true) {
+                    sb.append(' ');
+                    if (i2 == length) {
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            charSequence = sb;
+        }
+        return charSequence.toString();
+    }
+
+    public static String j(String str, String str2, String str3) {
+        int f = f(0, 6, str, str2);
+        return f == -1 ? str3 : str.substring(str2.length() + f, str.length());
     }
 }

@@ -1,11 +1,10 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class bbf {
-    public static tpb a(tpb tpbVar) {
-        return !(tpbVar instanceof vpb) ? tpbVar instanceof upb ? tpbVar : tpbVar instanceof Serializable ? new upb(tpbVar) : new vpb(tpbVar) : tpbVar;
+public final class bbf extends fqe {
+    public final void c() {
+        b();
+        mbf.s((mbf) this.b);
     }
 }

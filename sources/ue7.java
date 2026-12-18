@@ -1,78 +1,90 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ue7 implements vmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
+public final class ue7 extends jx3 {
+    public final byte H;
+    public ge7 I;
+    public he7 J;
+    public final byte y;
 
-    public /* synthetic */ ue7(oj7 oj7Var, byte b) {
-        this.a = b;
-        this.b = oj7Var;
+    public ue7(Context context, boolean z) {
+        super(context, z);
+        if (1 == te7.a(context.getResources().getConfiguration())) {
+            this.y = (byte) 21;
+            this.H = (byte) 22;
+        } else {
+            this.y = (byte) 22;
+            this.H = (byte) 21;
+        }
     }
 
-    @Override // vmc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        oj7 oj7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new ff7(oj7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
-                break;
-            case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    oj7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
-                    break;
+    @Override // jx3, android.view.View
+    public final boolean onHoverEvent(MotionEvent motionEvent) {
+        ae7 ae7Var;
+        int i;
+        int pointToPosition;
+        int i2;
+        if (this.I != null) {
+            ListAdapter adapter = getAdapter();
+            if (adapter instanceof HeaderViewListAdapter) {
+                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
+                i = headerViewListAdapter.getHeadersCount();
+                ae7Var = (ae7) headerViewListAdapter.getWrappedAdapter();
+            } else {
+                ae7Var = (ae7) adapter;
+                i = 0;
+            }
+            he7 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= ae7Var.getCount()) ? null : ae7Var.getItem(i2);
+            he7 he7Var = this.J;
+            if (he7Var != item) {
+                de7 de7Var = ae7Var.a;
+                if (he7Var != null) {
+                    this.I.o(de7Var, he7Var);
                 }
-                break;
-            case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                if (updates != null) {
-                    oj7Var.Z3(updates, false);
+                this.J = item;
+                if (item != null) {
+                    this.I.G(de7Var, item);
                 }
-                bm.f3(new af7(oj7Var, (byte) 29));
-                break;
-            case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                if (updates2 != null) {
-                    oj7Var.Z3(updates2, false);
-                }
-                bm.f3(new ah7(oj7Var, (byte) 2));
-                break;
-            case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    oj7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
-                    break;
-                }
-                break;
-            case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                if (emojiGameInfo != null) {
-                    oj7Var.q5 = emojiGameInfo;
-                }
-                ArrayList arrayList = oj7Var.p5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((cnc) obj3).a(Boolean.valueOf(oj7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                oj7Var.p5 = null;
-                break;
-            default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                if (updates3 != null) {
-                    oj7Var.Z3(updates3, false);
-                    break;
-                }
-                break;
+            }
         }
+        return super.onHoverEvent(motionEvent);
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
+        if (listMenuItemView != null) {
+            if (i == this.y) {
+                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
+                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
+                }
+                return true;
+            }
+            if (i == this.H) {
+                setSelection(-1);
+                ListAdapter adapter = getAdapter();
+                (adapter instanceof HeaderViewListAdapter ? (ae7) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (ae7) adapter).a.c(false);
+                return true;
+            }
+        }
+        return super.onKeyDown(i, keyEvent);
+    }
+
+    public void setHoverListener(ge7 ge7Var) {
+        this.I = ge7Var;
+    }
+
+    @Override // jx3, android.widget.AbsListView
+    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
+        super.setSelector(drawable);
     }
 }

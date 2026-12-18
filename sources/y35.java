@@ -1,46 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class y35 extends s35 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z35 b;
-    public final /* synthetic */ db7 c;
-    public final /* synthetic */ TLRPC.TL_messageMediaGiveawayResults d;
-
-    public /* synthetic */ y35(z35 z35Var, db7 db7Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
-        this.a = b;
-        this.b = z35Var;
-        this.c = db7Var;
-        this.d = tL_messageMediaGiveawayResults;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
-        db7 db7Var = this.c;
-        z35 z35Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new y35(z35Var, db7Var, tL_messageMediaGiveawayResults, (byte) 1));
-                break;
-            default:
-                yd2 yd2Var = z35Var.c;
-                if (db7.B0(db7Var.k) != (-tL_messageMediaGiveawayResults.channel_id)) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
-                    bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
-                    LaunchActivity.Q().presentFragment(new gw1(bundle));
-                    break;
-                } else {
-                    yd2Var.getDelegate().N(yd2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
-                    break;
-                }
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public y35(h1 h1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(h1Var.a);
+        if (concat.length() > 0) {
+            return;
         }
+        nn6.k("type must not be empty");
+        throw null;
     }
 }

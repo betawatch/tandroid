@@ -1,101 +1,145 @@
 // default package
 
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l7c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m7c b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class l7c implements lx2 {
+    public final IdentityHashMap a = new IdentityHashMap();
+    public boolean b;
+    public boolean c;
+    public HashSet d;
+    public boolean e;
 
-    public /* synthetic */ l7c(m7c m7cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = m7cVar;
-        this.c = str;
-        this.d = i;
+    public final void a() {
+        this.a.clear();
+        this.d = null;
+        this.e = false;
+    }
+
+    @Override // lx2
+    public final void accept(Object obj) {
+        b((View) obj);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                m7c m7cVar = this.b;
-                String str = this.c;
-                int i = this.d;
-                m7cVar.getClass();
-                Utilities.g.b(new l7c(m7cVar, str, i, (byte) 1));
-                break;
-            default:
-                m7c m7cVar2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                n7c n7cVar = m7cVar2.h;
-                ArrayList arrayList = n7cVar.f;
-                String lowerCase = str2.trim().toLowerCase();
-                String str3 = null;
-                if (lowerCase.length() == 0) {
-                    bm.f3(new sla((Object) m7cVar2, i2, (Object) str3, (Object) str3, (byte) 17));
-                    break;
-                } else {
-                    boolean z = false;
-                    String S0 = ki6.D0().S0(lowerCase, true, false);
-                    if (!lowerCase.equals(S0) && S0.length() != 0) {
-                        str3 = S0;
+    public final void b(View view) {
+        un9 recycledViewPool;
+        if (view == 0 || this.a.put(view, Boolean.TRUE) != null) {
+            return;
+        }
+        int i = 0;
+        if (this.c) {
+            HashSet hashSet = this.d;
+            if (view instanceof c6c) {
+                ((c6c) view).addColorKeys(hashSet);
+            }
+            h7c o = m7c.o(view, false);
+            if (o != null) {
+                for (int i2 = 0; i2 < 6; i2++) {
+                    g7c g7cVar = o.a[i2];
+                    if (g7cVar != null) {
+                        m7c.f(g7cVar, hashSet);
                     }
-                    int i3 = (str3 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i3];
-                    strArr[0] = lowerCase;
-                    if (str3 != null) {
-                        strArr[1] = str3;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i4 = 0;
-                    while (i4 < arrayList.size()) {
-                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
-                        int i5 = z ? 1 : 0;
-                        int i6 = i5;
-                        boolean z2 = z;
-                        while (true) {
-                            if (i5 >= 2) {
-                                break;
-                            }
-                            String K = i5 == 0 ? chat.title : bf2.K(chat, z2);
-                            if (K != null) {
-                                String lowerCase2 = K.toLowerCase();
-                                for (int i7 = z2; i7 < i3; i7++) {
-                                    String str4 = strArr[i7];
-                                    if (lowerCase2.startsWith(str4) || ss9.s(" ", str4, lowerCase2)) {
-                                        i6 = 1;
-                                        if (i6 == 0) {
-                                            arrayList2.add(chat);
-                                            arrayList3.add((String) n7cVar.h.get(i4));
-                                        }
-                                    }
-                                }
-                                if (i6 == 0) {
-                                }
-                            }
-                            i5++;
-                            z2 = 0;
-                        }
-                        i4++;
-                        z = false;
-                    }
-                    bm.f3(new sla((Object) m7cVar2, i2, (Object) arrayList2, (Object) arrayList3, (byte) 17));
-                    break;
                 }
-                break;
+                if (o.b != null) {
+                    for (int i3 = 0; i3 < o.b.size(); i3++) {
+                        m7c.f((g7c) o.b.get(i3), hashSet);
+                    }
+                }
+                if (o.c != null) {
+                    for (int i4 = 0; i4 < o.c.size(); i4++) {
+                        m7c.f((g7c) o.c.get(i4), hashSet);
+                    }
+                }
+                g7c g7cVar2 = o.e;
+                if (g7cVar2 != null) {
+                    m7c.f(g7cVar2, hashSet);
+                }
+                g7c g7cVar3 = o.f;
+                if (g7cVar3 != null) {
+                    m7c.f(g7cVar3, hashSet);
+                }
+            }
+        } else {
+            if (view instanceof c6c) {
+                try {
+                    ((c6c) view).updateColors();
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
+            }
+            try {
+                m7c.a0(view);
+            } catch (Exception e2) {
+                pj4.g(e2, true);
+            }
+            Drawable background = view.getBackground();
+            if (background instanceof c6c) {
+                try {
+                    ((c6c) background).updateColors();
+                } catch (Exception e3) {
+                    pj4.g(e3, true);
+                }
+                background.invalidateSelf();
+            }
+            Drawable foreground = view.getForeground();
+            if (foreground instanceof c6c) {
+                try {
+                    ((c6c) foreground).updateColors();
+                } catch (Exception e4) {
+                    pj4.g(e4, true);
+                }
+                foreground.invalidateSelf();
+            }
+            view.invalidate();
+        }
+        if (!(view instanceof RecyclerView)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                while (i < viewGroup.getChildCount()) {
+                    b(viewGroup.getChildAt(i));
+                    i++;
+                }
+                return;
+            }
+            return;
+        }
+        RecyclerView recyclerView = (RecyclerView) view;
+        boolean z = this.b;
+        for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
+            b(recyclerView.getChildAt(i5));
+        }
+        for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
+            b(recyclerView.Z(i6));
+        }
+        for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
+            b(recyclerView.R(i7));
+        }
+        for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
+            b(recyclerView.S(i8));
+        }
+        if (!z || (recycledViewPool = recyclerView.getRecycledViewPool()) == null) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        SparseArray sparseArray = recycledViewPool.a;
+        for (int i9 = 0; i9 < sparseArray.size(); i9++) {
+            ArrayList arrayList2 = ((tn9) sparseArray.valueAt(i9)).a;
+            for (int i10 = 0; i10 < arrayList2.size(); i10++) {
+                arrayList.add(((co9) arrayList2.get(i10)).a);
+            }
+        }
+        while (i < arrayList.size()) {
+            b((View) arrayList.get(i));
+            i++;
         }
     }
 }

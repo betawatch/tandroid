@@ -1,41 +1,6 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class y23 implements Executor {
-    public final ExecutorService a;
-    public final Object b = new Object();
-    public Task c = Tasks.forResult(null);
-
-    public y23(ExecutorService executorService) {
-        this.a = executorService;
-    }
-
-    public final Task a(Runnable runnable) {
-        Task continueWithTask;
-        synchronized (this.b) {
-            continueWithTask = this.c.continueWithTask(this.a, new oe(runnable, (byte) 6));
-            this.c = continueWithTask;
-        }
-        return continueWithTask;
-    }
-
-    public final Task b(m13 m13Var) {
-        Task continueWithTask;
-        synchronized (this.b) {
-            continueWithTask = this.c.continueWithTask(this.a, new ow2(m13Var, (byte) 4));
-            this.c = continueWithTask;
-        }
-        return continueWithTask;
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
+public abstract class y23 {
 }

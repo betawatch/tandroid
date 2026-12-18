@@ -1,115 +1,99 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ap3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ jp3 c;
+public final class ap3 extends FrameLayout {
+    public static final /* synthetic */ int P = 0;
+    public fm9 H;
+    public boolean I;
+    public rn3 J;
+    public mp3 K;
+    public boolean L;
+    public final bn3 M;
+    public final bn3 N;
+    public final /* synthetic */ bp3 O;
+    public xo3 a;
+    public lq b;
+    public cn3 c;
+    public gn3 d;
+    public e66 e;
+    public zo3 f;
+    public int h;
+    public fn3 n;
+    public f87 r;
+    public int s;
+    public byte w;
+    public js4 x;
+    public an3 y;
 
-    public /* synthetic */ ap3(boolean z, jp3 jp3Var, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = jp3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ap3(bp3 bp3Var, Context context) {
+        super(context);
+        this.O = bp3Var;
+        this.M = new bn3(this, (byte) 1);
+        this.N = new bn3(this, (byte) 2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        CountDownLatch e;
-        int i2 = 0;
-        boolean z = false;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                boolean z3 = this.b;
-                jp3 jp3Var = this.c;
-                jp3[] jp3VarArr = DictationAsr.a;
-                if (z3 == (jp3Var.f != 0)) {
-                    ArrayList arrayList = new ArrayList(jp3Var.o);
-                    jp3Var.o.clear();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ((kp3) obj).a(z3);
-                    }
-                    return;
-                }
-                return;
-            default:
-                final boolean z4 = this.b;
-                jp3 jp3Var2 = this.c;
-                DictationAsr.u().mkdirs();
-                if (oq3.d() && (e = oq3.e()) != null) {
-                    try {
-                        e.await(20000L, TimeUnit.MILLISECONDS);
-                    } catch (InterruptedException unused) {
-                    }
-                }
-                final ArrayList a = oq3.a();
-                Future submit = DictationAsr.g.submit(new Callable() { // from class: wo3
-                    @Override // java.util.concurrent.Callable
-                    public final Object call() {
-                        ArrayList arrayList2 = a;
-                        boolean z5 = z4;
-                        jp3[] jp3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.x("silero_vad.onnx", oq3.f(arrayList2, "silero-vad"), null, z5));
-                    }
-                });
-                int x = DictationAsr.x(jp3Var2.b(), oq3.f(a, jp3Var2.c), jp3Var2, z4);
-                try {
-                    i = ((Integer) submit.get()).intValue();
-                } catch (Exception unused2) {
-                    i = -1;
-                }
-                int[] iArr = {i, x};
-                boolean z5 = true;
-                int i3 = 0;
-                boolean z6 = false;
-                while (i3 < 2) {
-                    int i4 = iArr[i3];
-                    boolean z7 = z5;
-                    if (i4 < 0) {
-                        z7 = false;
-                    }
-                    if (i4 > 0) {
-                        z6 = true;
-                    }
-                    i3++;
-                    z5 = z7;
-                    z6 = z6;
-                }
-                jp3Var2.m = false;
-                if (z5) {
-                    oj7.e1().edit().putLong("tinyasr_checked_" + jp3Var2.a, System.currentTimeMillis()).apply();
-                }
-                boolean D = DictationAsr.D(jp3Var2);
-                synchronized (jp3Var2.p) {
-                    if (D) {
-                        Iterator it = jp3Var2.p.iterator();
-                        while (it.hasNext()) {
-                            DictationAsr.V((String) it.next());
-                        }
-                    }
-                    jp3Var2.p.clear();
-                }
-                if (!D) {
-                    bm.f3(new ap3(z2 ? 1 : 0, jp3Var2, z ? 1 : 0));
-                } else if (z6 || jp3Var2.f == 0) {
-                    jp3Var2.l = true;
-                    DictationAsr.e.execute(new xo3(jp3Var2, (byte) 0));
-                }
-                DictationAsr.p();
-                return;
+    public final boolean a() {
+        int i = this.s;
+        return i == 0 || i == 7 || i == 8;
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        z2 = ((e) this.O).isPaused;
+        if (z2) {
+            return;
         }
+        bn3 bn3Var = this.N;
+        if (z) {
+            cm.r(bn3Var);
+            this.a.setItemAnimator(this.y);
+            bn3Var.run();
+        } else {
+            if (this.L) {
+                return;
+            }
+            this.L = true;
+            if (!this.y.k()) {
+                this.a.setItemAnimator(null);
+            }
+            cm.g3(bn3Var, 36L);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        b95 b95Var;
+        ap3 ap3Var;
+        if (getTranslationX() != f) {
+            super.setTranslationX(f);
+            bp3 bp3Var = this.O;
+            if (bp3Var.m3 && (ap3Var = bp3Var.i0[0]) == this) {
+                bp3Var.D0.j(Math.abs(ap3Var.getTranslationX()) / bp3Var.i0[0].getMeasuredWidth(), bp3Var.i0[1].h);
+            }
+            b95Var = ((e) bp3Var).glassEngine;
+            b95Var.g();
+        }
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        b95 b95Var;
+        if (getTranslationY() != f) {
+            b95Var = ((e) this.O).glassEngine;
+            b95Var.g();
+        }
+        super.setTranslationY(f);
     }
 }

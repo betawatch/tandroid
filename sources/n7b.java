@@ -1,103 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class n7b {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n7b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vy0[] b;
-    public final /* synthetic */ TL_stars.StarsTransaction c;
-    public final /* synthetic */ long d;
-
-    public /* synthetic */ n7b(vy0[] vy0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
-        this.a = (byte) 3;
-        this.b = vy0VarArr;
-        this.d = j;
-        this.c = starsTransaction;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_stars.StarsTransaction starsTransaction = this.c;
-        vy0[] vy0VarArr = this.b;
-        switch (b) {
-            case 0:
-                vy0VarArr[0].dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S.presentFragment(gw1.da(j));
-                        break;
-                    } else {
-                        S.presentFragment(gw1.ca(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                vy0VarArr[0].dismiss();
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S2.presentFragment(gw1.da(j));
-                        break;
-                    } else {
-                        S2.presentFragment(gw1.ca(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                vy0VarArr[0].dismiss();
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S3.presentFragment(gw1.da(j));
-                        break;
-                    } else {
-                        S3.presentFragment(gw1.ca(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                vy0VarArr[0].dismiss();
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", -j);
-                    bundle.putInt("message_id", starsTransaction.msg_id);
-                    S4.presentFragment(new gw1(bundle));
-                    break;
-                }
-                break;
-            default:
-                vy0VarArr[0].dismiss();
-                e S5 = LaunchActivity.S();
-                if (S5 != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S5.presentFragment(gw1.da(j));
-                        break;
-                    } else {
-                        S5.presentFragment(gw1.ca(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ n7b(vy0[] vy0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
-        this.a = b;
-        this.b = vy0VarArr;
-        this.c = starsTransaction;
-        this.d = j;
+    public n7b(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = i7;
+        this.h = i8;
+        this.i = i9;
+        this.j = i10;
+        this.k = i11;
     }
 }

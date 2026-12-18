@@ -1,22 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class w91 {
-    public db7 a;
-    public ArrayList b;
-    public int c;
-    public boolean f;
-    public int h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float d = 1.0f;
-    public float e = 1.0f;
-    public boolean g = true;
+public final class w91 extends fwa {
+    public final /* synthetic */ r91 p0;
+    public final /* synthetic */ x91 q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w91(x91 x91Var, Context context, r91 r91Var) {
+        super(0, null, context);
+        this.q0 = x91Var;
+        this.p0 = r91Var;
+    }
+
+    @Override // fwa
+    public final void a() {
+        aa1 aa1Var = this.q0.n;
+        r91 r91Var = this.p0;
+        aa1Var.b((f91) r91Var.getTag(), r91Var);
+    }
 }

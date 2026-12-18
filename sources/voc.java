@@ -1,149 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class voc extends View {
-    public final io a;
-    public final io b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public boolean f;
-    public final gn h;
-    public final int[] n;
+public final class voc extends hl4 {
+    public final /* synthetic */ epc Y;
 
-    public voc(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        f73 f73Var = f73.h;
-        this.h = new gn(this, 0L, 300L, f73Var);
-        this.n = new int[]{uv7.Z1, uv7.O3, 360, 480, 720, 1080, 1440, 2160};
-        io ioVar = new io(true, false, false);
-        this.a = ioVar;
-        ioVar.n(0.4f, 360L, f73Var);
-        ioVar.x(bm.q1("fonts/num.otf"));
-        ioVar.u(-1);
-        ioVar.w(bm.O(10.6f));
-        ioVar.setCallback(this);
-        ioVar.b = 17;
-        io ioVar2 = new io(true, false, false);
-        this.b = ioVar2;
-        ioVar2.n(0.2f, 360L, f73Var);
-        ioVar2.x(bm.q1("fonts/num.otf"));
-        ioVar2.u(-1);
-        ioVar2.w(bm.O(8.6f));
-        ioVar2.setCallback(this);
-        ioVar2.b = 5;
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        ioVar2.a.setXfermode(new PorterDuffXfermode(mode));
-        ioVar2.N = bm.q.x;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setColor(-1);
-        paint3.setXfermode(new PorterDuffXfermode(mode));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public voc(epc epcVar, int i, uoc uocVar) {
+        super(5, i, uocVar);
+        this.Y = epcVar;
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        this.f = !z || z2;
-        io ioVar = this.b;
-        io ioVar2 = this.a;
-        if (z2) {
-            ioVar2.t("GIF", true, true);
-            ioVar.t("", true, true);
-        } else {
-            ioVar2.t(i >= 720 ? "HD" : "SD", true, true);
-            int[] iArr = this.n;
-            int length = iArr.length - 1;
+    @Override // hl4
+    public final boolean A1() {
+        epc epcVar = this.Y;
+        return epcVar.n.getAdapter() == epcVar.w;
+    }
+
+    @Override // ug6
+    public final boolean X0() {
+        return on6.a0;
+    }
+
+    @Override // tg5, ug6, nn9
+    public final int n0(int i, bl2 bl2Var, zn9 zn9Var) {
+        int i2;
+        View m;
+        epc epcVar = this.Y;
+        if (epcVar.R) {
+            return super.n0(i, bl2Var, zn9Var);
+        }
+        int i3 = 0;
+        if (epcVar.P != null) {
+            return 0;
+        }
+        if (epcVar.Q) {
             while (true) {
-                if (length < 0) {
-                    length = -1;
+                i2 = 1;
+                if (i3 >= r()) {
                     break;
-                } else if (i >= iArr[length]) {
-                    break;
-                } else {
-                    length--;
                 }
+                uoc uocVar = epcVar.n;
+                View q = q(i3);
+                uocVar.getClass();
+                int U = RecyclerView.U(q);
+                if (U < 1) {
+                    i2 = U;
+                    break;
+                }
+                i3++;
             }
-            if (length < 0) {
-                ioVar.t("", true, true);
-            } else if (length == 6) {
-                ioVar.t("2K", TextUtils.isEmpty(ioVar.i), true);
-            } else if (length == 7) {
-                ioVar.t("4K", TextUtils.isEmpty(ioVar.i), true);
-            } else {
-                ioVar.t(String.valueOf(iArr[length]), TextUtils.isEmpty(ioVar.i), true);
+            if (i2 == 0 && (m = epcVar.r.m(i2)) != null && m.getTop() - i > cm.M(58.0f)) {
+                i = m.getTop() - cm.M(58.0f);
             }
         }
-        setClickable(!this.f);
-        invalidate();
+        return super.n0(i, bl2Var, zn9Var);
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
-        float z = n4c.z(this.h.d(this.f), 0.35f, 1.0f, 255.0f);
-        int i = (int) z;
-        Paint paint = this.c;
-        paint.setAlpha(i);
-        paint.setStrokeWidth(bm.O(1.33f));
-        float O = bm.O(21.33f);
-        float O2 = bm.O(6.0f);
-        io ioVar = this.a;
-        float max = Math.max(O, ioVar.c() + O2);
-        float O3 = bm.O(17.33f);
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - max) / 2.0f, (getHeight() - O3) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + O3) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.O(4.0f), bm.O(4.0f), paint);
-        Rect rect = bm.Q;
-        rect.set(0, (int) ((getHeight() - O3) / 2.0f), getWidth(), (int) ((getHeight() + O3) / 2.0f));
-        ioVar.setBounds(rect);
-        ioVar.C = i;
-        ioVar.draw(canvas);
-        io ioVar2 = this.b;
-        rect.set((int) ((bm.O(16.0f) + (getWidth() / 2.0f)) - (ioVar2.c() + (bm.O(2.0f) * ioVar2.i()))), (int) ((getHeight() / 2.0f) - bm.O(14.0f)), (int) (bm.O(16.0f) + (getWidth() / 2.0f)), (int) (((getHeight() / 2.0f) - bm.O(14.0f)) + bm.O(8.33f)));
-        rectF.set(rect);
-        rectF.inset(-bm.O(1.33f), -bm.O(1.33f));
-        canvas.drawRoundRect(rectF, bm.O(1.66f), bm.O(1.66f), this.e);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), uv7.d4, 31);
-        rectF.set(rect);
-        int i2 = (int) (ioVar2.i() * z);
-        Paint paint2 = this.d;
-        paint2.setAlpha(i2);
-        canvas.drawRoundRect(rectF, bm.O(1.66f), bm.O(1.66f), paint2);
-        rect.offset((int) (-bm.O(1.33f)), 0);
-        canvas.save();
-        ioVar2.setBounds(rect);
-        ioVar2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public void setPhotoState(boolean z) {
-        this.f = false;
-        this.a.t(z ? "HD" : "SD", true, true);
-        this.b.t("", false, true);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.a == drawable || this.b == drawable || super.verifyDrawable(drawable);
+    @Override // tg5, ug6, nn9
+    public final boolean x0() {
+        return false;
     }
 }

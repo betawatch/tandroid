@@ -1,19 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class cre implements iz7 {
-    public static final cre a = new cre();
+public final class cre extends odf {
+    private static final cre zzg;
+    private static volatile dmf zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
-        n4c.y(n4c.n(dnd.class, new amd(1)));
+        cre creVar = new cre();
+        zzg = creVar;
+        odf.g(cre.class, creVar);
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Type inference failed for: r2v12, types: [dmf, java.lang.Object] */
+    @Override // odf
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
+            case 1:
+                return new cre();
+            case 2:
+                return new are(zzg);
+            case 3:
+                return new smf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", cte.h, "zze", cte.i, "zzf"});
+            case 4:
+                return zzg;
+            case 5:
+                dmf dmfVar2 = zzh;
+                if (dmfVar2 != null) {
+                    return dmfVar2;
+                }
+                synchronized (cre.class) {
+                    dmf dmfVar3 = zzh;
+                    dmfVar = dmfVar3;
+                    if (dmfVar3 == null) {
+                        ?? jdfVar = new jdf();
+                        zzh = jdfVar;
+                        dmfVar = jdfVar;
+                    }
+                }
+                return dmfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                hpd.a();
+            case 7:
+                return null;
         }
-        throw null;
     }
 }

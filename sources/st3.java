@@ -1,72 +1,33 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class st3 {
-    public final rt3 b;
-    public final rt3 c;
-    public long e;
-    public final RenderNode a = iw1.k();
-    public final Rect d = new Rect();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class st3 extends CharacterStyle implements UpdateAppearance {
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
 
-    public st3(tt3 tt3Var) {
-        boolean z = tt3Var.a;
-        boolean z2 = tt3Var.c;
-        if (!z) {
-            if (z2) {
-                rt3 rt3Var = new rt3(tt3Var, "blur", 0, false);
-                this.b = rt3Var;
-                byte b = tt3Var.b ? (byte) 16 : (byte) 8;
-                rt3Var.e = b;
-                rt3Var.f = b;
-                rt3Var.d(bm.O(40.0f), fz.o());
-                this.c = null;
-                return;
-            }
-            rt3 rt3Var2 = new rt3(tt3Var, "blur", 1, false);
-            this.b = rt3Var2;
-            rt3Var2.e = (byte) 8;
-            rt3Var2.f = (byte) 8;
-            rt3Var2.c(bm.O(40.0f));
-            rt3Var2.e(fz.o());
-            this.c = null;
-            return;
-        }
-        if (z2) {
-            rt3 rt3Var3 = new rt3(tt3Var, "glass", 0, true);
-            this.c = rt3Var3;
-            rt3Var3.e = (byte) 4;
-            rt3Var3.f = (byte) 4;
-            rt3Var3.d(bm.O(6.0f), fz.o());
-        } else {
-            rt3 rt3Var4 = new rt3(tt3Var, "glass", 1, true);
-            this.c = rt3Var4;
-            rt3Var4.e = (byte) 4;
-            rt3Var4.f = (byte) 4;
-            rt3Var4.c(bm.O(6.0f));
-            rt3Var4.e(fz.o());
-        }
-        rt3 rt3Var5 = new rt3(tt3Var, "blur", 0, false);
-        this.b = rt3Var5;
-        rt3Var5.e = (byte) 8;
-        rt3Var5.f = (byte) 8;
-        rt3Var5.c(bm.O(38.34f));
+    public st3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
-    public final void a(RectF rectF) {
-        float f = rectF.left;
-        int round = Math.round(f - (f % 16.0f));
-        Rect rect = this.d;
-        rect.left = round;
-        float f2 = rectF.top;
-        rect.top = Math.round(f2 - (f2 % 16.0f));
-        float f3 = rectF.right;
-        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
-        float f4 = rectF.bottom;
-        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        textPaint.setColor(lq2.f(vt3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
+        if (this.b > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(r2) * fr1.f(max, max, max, 1.0f)));
+        }
     }
 }

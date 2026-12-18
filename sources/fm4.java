@@ -1,48 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class fm4 extends e50 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fm4(int i, String str) {
-        super(str, r0);
-        String str2;
-        switch (i) {
-            case 55501:
-                str2 = "The carrier associated with this SIM is not supported.";
-                break;
-            case 55502:
-                str2 = "Invalid digital credential response.";
-                break;
-            case 55503:
-                str2 = "Integrity check failed in an unexpected place.";
-                break;
-            case 55504:
-                str2 = "Preflight check failed - we could not mint a digital credentials request on the server.";
-                break;
-            case 55505:
-                str2 = "The API is not supported - this API with the specified parameters is not intended to be called at this time.";
-                break;
-            case 55506:
-                str2 = "The Android Credential Manager has failed unexpectedly.";
-                break;
-            case 55507:
-                str2 = "Invalid test number ID(s) - might be empty, expired or duplicated.";
-                break;
-            case 55508:
-                str2 = "Test session already enabled - `enableTestSession` should only be called once.";
-                break;
-            case 55509:
-                str2 = "An Activity context is required to call this API.";
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fm4 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bn4 b;
+
+    public /* synthetic */ fm4(bn4 bn4Var, byte b) {
+        this.a = b;
+        this.b = bn4Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        bn4 bn4Var = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new hm4(bn4Var, tLObject, (byte) 1));
                 break;
             default:
-                str2 = "An unexpected error has occurred.";
+                bn4Var.getClass();
+                cm.f3(new l43(bn4Var, tL_error, tLObject, (byte) 27));
                 break;
         }
-        Throwable th = new Throwable(str2);
-        n7f.g(str, "Detail message must not be empty");
     }
 }

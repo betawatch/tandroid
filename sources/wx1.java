@@ -1,112 +1,105 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class wx1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ChatActivityEnterView c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wx1 implements Runnable {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ wx1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
+    public /* synthetic */ wx1(sr7 sr7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = sr7Var;
+        this.b = j;
+        this.h = arrayList;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b = true;
-                break;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ky1 ky1Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
+        Object obj = this.h;
+        Object obj2 = this.f;
         switch (b) {
             case 0:
-                chatActivityEnterView.x0 = this.b ? 1.0f : 0.0f;
-                tz1 tz1Var = chatActivityEnterView.V0;
-                if (tz1Var != null) {
-                    tz1Var.Z();
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                float f = ChatActivityEnterView.j9;
+                chatActivityEnterView.j0 = null;
+                chatActivityEnterView.T0(true);
+                yz1 yz1Var = chatActivityEnterView.I0;
+                if (yz1Var != null) {
+                    yz1Var.setText("");
+                }
+                c12 c12Var = chatActivityEnterView.R3;
+                if (c12Var != null) {
+                    c12Var.o(charSequence, this.c, this.d, this.e, this.b);
                     break;
                 }
                 break;
             case 1:
-                if (chatActivityEnterView.Q7) {
-                    chatActivityEnterView.l2.setVisibility(this.b ? 0 : 8);
-                    break;
-                }
-                break;
-            case 2:
-                if (!this.b) {
-                    int i = ChatActivityEnterView.U7;
-                    chatActivityEnterView.s(1.0f);
-                }
-                chatActivityEnterView.R0.setRotation(0.0f);
-                chatActivityEnterView.X5 = false;
-                l02 l02Var = chatActivityEnterView.Z0;
-                if (l02Var != null) {
-                    l02Var.setScaleX(1.0f);
-                    chatActivityEnterView.Z0.setScaleY(1.0f);
-                }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
-                if (recordCircle != null) {
-                    recordCircle.P = false;
-                    recordCircle.invalidate();
-                }
-                k5b k5bVar = chatActivityEnterView.L5;
-                if (k5bVar != null) {
-                    k5bVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.O5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.O5 = null;
-                    break;
-                }
-                break;
-            case 3:
-                if (animator.equals(chatActivityEnterView.h3)) {
-                    chatActivityEnterView.e2.setVisibility(8);
-                    if (this.b && (ky1Var = chatActivityEnterView.y2) != null) {
-                        ky1Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.h3 = null;
-                    break;
-                }
+                ((sr7) obj2).T0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 break;
             default:
-                chatActivityEnterView.B2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.y2.setVisibility(8);
+                TLObject tLObject = (TLObject) obj2;
+                String str = (String) obj;
+                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
+                int i = this.d;
+                if (z) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    ep7.s1(i).k4(tL_payments_uniqueStarGift.users, false);
+                    ep7.s1(i).d4(tL_payments_uniqueStarGift.chats, false);
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                    }
+                }
+                boolean z2 = this.c;
+                long j = this.b;
+                if (tL_starGiftUnique == null || j88.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(kk.b).b != j)) {
+                    int i2 = this.e + 1;
+                    if (i2 < j88.b.length) {
+                        cm.g3(new vx1(i, i2, j, str, z2), r14[i2]);
+                        break;
+                    }
+                }
+                if (tL_starGiftUnique != null) {
+                    c.D(i).B().i(tL_starGiftUnique);
+                    afb.v(i, false).b0(tL_starGiftUnique);
+                    it9.w0(i, tL_starGiftUnique);
                     break;
                 }
                 break;
         }
     }
 
-    public wx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
-        this.c = chatActivityEnterView;
+    public /* synthetic */ wx1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
+        this.f = tLObject;
+        this.d = i;
+        this.c = z;
+        this.b = j;
+        this.e = i2;
+        this.h = str;
+    }
+
+    public /* synthetic */ wx1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
+        this.f = chatActivityEnterView;
+        this.h = charSequence;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = j;
     }
 }

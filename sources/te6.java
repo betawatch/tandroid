@@ -1,21 +1,40 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class te6 {
-    public final zk5 a;
-    public volatile re6 b;
+public abstract /* synthetic */ class te6 {
+    public static final /* synthetic */ int[] a;
 
-    public te6(Looper looper, Object obj, String str) {
-        this.a = new zk5(looper);
-        n7f.i(obj, "Listener must not be null");
-        n7f.f(str);
-        this.b = new re6(obj, str);
-    }
-
-    public final void a(se6 se6Var) {
-        this.a.execute(new yw4((Object) this, (Object) se6Var, (byte) 15));
+    static {
+        int[] iArr = new int[ue6.values().length];
+        try {
+            iArr[ue6.ON_CREATE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ue6.ON_STOP.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ue6.ON_START.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ue6.ON_PAUSE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[ue6.ON_RESUME.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[ue6.ON_DESTROY.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[ue6.ON_ANY.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        a = iArr;
     }
 }

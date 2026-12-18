@@ -1,26 +1,30 @@
 // default package
 
-import java.util.HashSet;
+import android.os.Trace;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class oz6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+public final class oz6 implements y0d {
+    public final /* synthetic */ zy6 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ rz6 c;
 
-    public static synchronized void a(String str) {
-        synchronized (oz6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public oz6(rz6 rz6Var, zy6 zy6Var, int i, long j) {
+        this.c = rz6Var;
+        this.a = zy6Var;
+        this.b = i;
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (oz6.class) {
-            str = b;
-        }
-        return str;
+    @Override // y0d
+    public final void a(long j) {
+        this.c.S0(this.a, this.b, j);
+    }
+
+    @Override // y0d
+    public final void b() {
+        Trace.beginSection("dropVideoBuffer");
+        this.a.g(this.b);
+        Trace.endSection();
+        this.c.Y0(0, 1);
     }
 }

@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.List;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface gs5 {
-    boolean b(int i, int i2, int i3, int i4, int i5);
+public final class gs5 extends hs5 {
+    public final String x;
+    public final uz5 y;
+
+    public gs5(String str, gs5 gs5Var, String str2, long j, int i, long j2, vw3 vw3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, gs5Var, j, i, j2, vw3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = uz5.q(list);
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public gs5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, hp9.e);
+        xu4 xu4Var = uz5.b;
+    }
 }

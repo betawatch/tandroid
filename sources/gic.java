@@ -1,53 +1,108 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class gic extends ReplacementSpan {
-    public final r04 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class gic extends an9 {
+    public final /* synthetic */ hic c;
 
-    public gic(r04 r04Var) {
-        b8f.a(r04Var, "metadata cannot be null");
-        this.b = r04Var;
+    public gic(hic hicVar) {
+        this.c = hicVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        i04.a().getClass();
-        r04 r04Var = this.b;
-        s9d s9dVar = r04Var.b;
-        Typeface typeface = (Typeface) s9dVar.d;
-        Typeface typeface2 = paint.getTypeface();
-        paint.setTypeface(typeface);
-        canvas.drawText((char[]) s9dVar.b, r04Var.a << 1, 2, f, i4, paint);
-        paint.setTypeface(typeface2);
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        int i = co9Var.f;
+        return i == 3 || i == 2;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        r04 r04Var = this.b;
-        this.c = abs / (r04Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
-        qm7 b = r04Var.b();
-        int a = b.a(14);
-        if (a != 0) {
-            b.b.getShort(a + b.a);
+    @Override // gn9
+    public final int b() {
+        hic hicVar = this.c;
+        if (hicVar.r0) {
+            return 0;
         }
-        short s = (short) ((r04Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        return hicVar.q0;
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        hic hicVar = this.c;
+        if (i == hicVar.n0 || i == hicVar.k0) {
+            return 1;
         }
-        return s;
+        if (i < hicVar.l0 || i >= hicVar.m0) {
+            return (i < hicVar.o0 || i >= hicVar.p0) ? 0 : 3;
+        }
+        return 2;
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        int i2;
+        View view = co9Var.a;
+        hic hicVar = this.c;
+        lic licVar = hicVar.z0;
+        if (d(i) == 1) {
+            og5 og5Var = (og5) view;
+            if (i == hicVar.k0) {
+                og5Var.setText(on6.M0(2131743518, null));
+            }
+            if (i == hicVar.n0) {
+                og5Var.setText(on6.M0(2131745360, null));
+            }
+        }
+        if (d(i) == 2) {
+            tgc tgcVar = (tgc) view;
+            tgcVar.setTopic((TLRPC.TL_forumTopic) hicVar.i0.get(i - hicVar.l0));
+            tgcVar.d = i != hicVar.m0 - 1;
+        }
+        if (d(i) == 3) {
+            ug7 ug7Var = (ug7) hicVar.j0.get(i - hicVar.o0);
+            iic iicVar = (iic) view;
+            iicVar.d5 = i != hicVar.p0 - 1;
+            i2 = ((e) licVar).currentAccount;
+            long e2 = ug7.e2(i2, ug7Var.k, true, false);
+            if (e2 == 0) {
+                e2 = 1;
+            }
+            TLRPC.TL_forumTopic f = licVar.s.f(licVar.a, e2);
+            if (f != null) {
+                iicVar.e0(f, ug7.B0(ug7Var.k), ug7Var, false, false);
+                iicVar.setTopicIcon(f);
+            } else {
+                pj4.b("cant find topic " + e2);
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v4, types: [iic, yk3] */
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        boolean z;
+        lic licVar = this.c.z0;
+        if (i == 1) {
+            frameLayout = new og5(viewGroup.getContext(), null);
+        } else if (i == 2) {
+            frameLayout = new tgc(viewGroup.getContext());
+        } else {
+            if (i != 3) {
+                cq4.i("unsupported view type");
+                return null;
+            }
+            ?? iicVar = new iic(licVar, viewGroup.getContext(), true);
+            z = ((e) licVar).inPreviewMode;
+            iicVar.n0 = z;
+            frameLayout = iicVar;
+        }
+        frameLayout.setLayoutParams(new on9(-1, -2));
+        return new lm9(frameLayout);
     }
 }

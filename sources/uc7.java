@@ -1,48 +1,53 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class uc7 extends vy3 {
-    public final int[] O;
-    public final /* synthetic */ ed7 P;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uc7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uc7(ed7 ed7Var, tc7 tc7Var, int i) {
-        super(i, tc7Var);
-        this.P = ed7Var;
-        this.O = new int[2];
+    public /* synthetic */ uc7(cd7 cd7Var, boolean z, tc7 tc7Var, String str, boolean z2) {
+        this.d = cd7Var;
+        this.b = z;
+        this.e = tc7Var;
+        this.f = str;
+        this.c = z2;
     }
 
-    @Override // vy3
-    public final void g(uy3 uy3Var) {
-        ed7 ed7Var = this.P;
-        ad7 ad7Var = ed7Var.K;
-        if (uy3Var != null) {
-            if (ed7Var.l0 != null) {
-                uy3Var.c = true;
-                float f = (vy3.f() * bm.p) / 1.3f;
-                float f2 = f / 3.0f;
-                uy3Var.d = f2;
-                uy3Var.e = f2;
-                uy3Var.a = Utilities.i(ed7Var.l0.right - (0.75f * f), bm.q.x - f, 0.0f);
-                uy3Var.b = ed7Var.l0.bottom - (f / 2.0f);
-                return;
-            }
-            yd2 yd2Var = ed7Var.Q;
-            if (yd2Var == null || !yd2Var.isAttachedToWindow() || ed7Var.Q.getMessageObject() == null || ed7Var.Q.getMessageObject().f1() != ed7Var.R) {
-                return;
-            }
-            ed7Var.Q.getLocationOnScreen(this.O);
-            uy3Var.c = true;
-            float f3 = (vy3.f() * bm.p) / 1.3f;
-            float f4 = f3 / 3.0f;
-            uy3Var.d = f4;
-            uy3Var.e = f4;
-            float f5 = f3 / 2.0f;
-            uy3Var.a = Utilities.i(((ad7Var.getScaleX() * ed7Var.Q.getTimeX()) + r9[0]) - f5, bm.q.x - f3, 0.0f);
-            uy3Var.b = ((ad7Var.getScaleY() * ed7Var.Q.getTimeY()) + r9[1]) - f5;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                cd7 cd7Var = (cd7) obj3;
+                cd7Var.getClass();
+                cm.f3(new e37(cd7Var, this.b, (tc7) obj2, (String) obj, tL_error, tLObject, this.c));
+                break;
+            default:
+                pcb pcbVar = (pcb) obj3;
+                pcbVar.getClass();
+                cm.f3(new e37(pcbVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                break;
         }
+    }
+
+    public /* synthetic */ uc7(pcb pcbVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+        this.d = pcbVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = savestargift;
     }
 }

@@ -1,82 +1,42 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.Window;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class sdd extends sef {
-    public final Window a;
-    public final nx8 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class sdd extends View {
+    public final /* synthetic */ zdd a;
 
-    public sdd(Window window, nx8 nx8Var) {
-        this.a = window;
-        this.b = nx8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sdd(zdd zddVar, Context context) {
+        super(context);
+        this.a = zddVar;
     }
 
-    @Override // sef
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    h(4);
-                } else if (i == 2) {
-                    h(2);
-                } else if (i == 8) {
-                    ((lv8) this.b.b).v2();
-                }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        zdd zddVar = this.a;
+        if (zddVar.c1 > 0.0f) {
+            boolean z = zddVar.b1;
+            float f = zddVar.Y0;
+            float B = z ? cyb.B(f, 2.0f, 3.0f, f * f) : 1.0f - ((float) Math.pow(1.0f - f, 4.0d));
+            boolean z2 = zddVar.b1;
+            float f2 = (z2 || B >= 1.0f) ? -1.0f : zddVar.c1 * 1.2f * B;
+            ydd yddVar = zddVar.W0;
+            if (yddVar == null || B >= 1.0f) {
+                canvas2 = canvas;
+            } else {
+                float f3 = z2 ? 1.0f - B : 1.0f;
+                canvas2 = canvas;
+                zddVar.t(canvas2, yddVar, f3, f2, true);
+            }
+            ydd yddVar2 = zddVar.X0;
+            if (yddVar2 != null) {
+                zddVar.t(canvas2, yddVar2, zddVar.b1 ? B : 1.0f, f2, false);
             }
         }
-    }
-
-    @Override // sef
-    public final boolean c() {
-        return (this.a.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0;
-    }
-
-    @Override // sef
-    public final void e(boolean z) {
-        if (!z) {
-            i(TLObject.FLAG_13);
-            return;
-        }
-        Window window = this.a;
-        window.clearFlags(67108864);
-        window.addFlags(TLObject.FLAG_31);
-        h(TLObject.FLAG_13);
-    }
-
-    @Override // sef
-    public final void f() {
-        this.a.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(TLObject.FLAG_12);
-    }
-
-    @Override // sef
-    public final void g() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    i(4);
-                    this.a.clearFlags(1024);
-                } else if (i == 2) {
-                    i(2);
-                } else if (i == 8) {
-                    ((lv8) this.b.b).P2();
-                }
-            }
-        }
-    }
-
-    public final void h(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class hle implements iz7 {
-    public static final hle a = new hle();
+public abstract class hle {
+    public static final Class a;
+    public static final koe b;
+    public static final koe c;
+    public static final koe d;
 
     static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new koe();
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void a(koe koeVar, x8e x8eVar, x8e x8eVar2) {
+        koeVar.getClass();
+        eoe eoeVar = x8eVar.zzjp;
+        eoe eoeVar2 = x8eVar2.zzjp;
+        if (!eoeVar2.equals(eoe.e)) {
+            int i = eoeVar.a + eoeVar2.a;
+            int[] copyOf = Arrays.copyOf(eoeVar.b, i);
+            System.arraycopy(eoeVar2.b, 0, copyOf, eoeVar.a, eoeVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(eoeVar.c, i);
+            System.arraycopy(eoeVar2.c, 0, copyOf2, eoeVar.a, eoeVar2.a);
+            eoeVar = new eoe(i, copyOf, copyOf2, true);
         }
-        throw null;
+        x8eVar.zzjp = eoeVar;
+    }
+
+    public static koe b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (koe) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

@@ -1,166 +1,1018 @@
 // default package
 
 import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Outline;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.util.AttributeSet;
+import android.util.StateSet;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class yn extends View {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public int d;
-    public final ArrayList e;
-    public float f;
-    public float h;
-    public Integer n;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class yn extends Drawable implements Drawable.Callback {
+    public static final /* synthetic */ int N = 0;
+    public boolean H;
+    public vn I;
+    public dce J;
+    public boolean M;
+    public vn a;
+    public Rect b;
+    public Drawable c;
+    public Drawable d;
+    public boolean f;
+    public boolean n;
+    public o1 r;
+    public long s;
+    public long w;
+    public lo x;
+    public vn y;
+    public int e = v18.d4;
+    public int h = -1;
+    public int K = -1;
+    public int L = -1;
 
-    public yn(Context context) {
-        super(context);
-        this.e = new ArrayList();
-        this.a = (byte) 20;
-        this.b = (byte) 60;
-        this.c = (byte) 60;
+    public yn(vn vnVar, Resources resources) {
+        i(new vn(vnVar, this, resources));
+        onStateChange(getState());
+        jumpToCurrentState();
     }
 
-    public final void a(ae9 ae9Var) {
-        TLRPC.TL_availableReaction tL_availableReaction;
-        TLRPC.Document document;
-        qm l;
-        String V;
-        TLRPC.TL_availableReaction tL_availableReaction2 = ae9Var.f != null ? (TLRPC.TL_availableReaction) sy6.d0(ilc.t0).r.get(ae9Var.f) : null;
-        if (tL_availableReaction2 == null) {
-            document = qm.e(ilc.t0, ae9Var.g);
-            if (document != null && (V = db7.V(document, null, null)) != null) {
-                tL_availableReaction2 = (TLRPC.TL_availableReaction) sy6.d0(ilc.t0).r.get(V);
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x0249, code lost:
+    
+        throw new org.xmlpull.v1.XmlPullParserException(r26.getPositionDescription() + ": <transition> tag requires 'fromId' & 'toId' attributes");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0269, code lost:
+    
+        r5.onStateChange(r5.getState());
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0270, code lost:
+    
+        return r5;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static yn c(Context context, Resources resources, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        int depth;
+        int next;
+        int next2;
+        Context context2 = context;
+        Resources resources2 = resources;
+        String name = xmlResourceParser.getName();
+        if (!name.equals("animated-selector")) {
+            throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid animated-selector tag " + name);
+        }
+        yn ynVar = new yn(null, null);
+        TypedArray d = cof.d(resources2, theme, attributeSet, sh9.a);
+        int i = 1;
+        ynVar.setVisible(d.getBoolean(1, true), true);
+        vn vnVar = ynVar.I;
+        vnVar.d |= jt2.b(d);
+        int i2 = 2;
+        vnVar.i = d.getBoolean(2, vnVar.i);
+        int i3 = 3;
+        vnVar.l = d.getBoolean(3, vnVar.l);
+        vnVar.y = d.getInt(4, vnVar.y);
+        vnVar.z = d.getInt(5, vnVar.z);
+        boolean z = false;
+        ynVar.setDither(d.getBoolean(0, vnVar.w));
+        vn vnVar2 = ynVar.a;
+        if (resources2 != null) {
+            vnVar2.b = resources2;
+            int i4 = resources2.getDisplayMetrics().densityDpi;
+            if (i4 == 0) {
+                i4 = v18.p2;
             }
-            tL_availableReaction = tL_availableReaction2;
-        } else {
-            tL_availableReaction = tL_availableReaction2;
-            document = null;
-        }
-        ArrayList arrayList = this.e;
-        if (document != null) {
-            l = qm.l(2, ilc.t0, document);
-        } else {
-            if (tL_availableReaction != null) {
-                ImageReceiver imageReceiver = new ImageReceiver(null);
-                imageReceiver.p0(this);
-                int i = this.d;
-                this.d = i + 1;
-                imageReceiver.w1 = Integer.toString(i);
-                vt5 b = vt5.b(tL_availableReaction.around_animation);
-                StringBuilder sb = new StringBuilder();
-                byte b2 = this.b;
-                sb.append((int) b2);
-                sb.append("_");
-                sb.append((int) b2);
-                sb.append("_nolimit");
-                imageReceiver.d0(b, sb.toString(), null, "tgs", tL_availableReaction, 1);
-                imageReceiver.M(0);
-                imageReceiver.I();
-                arrayList.add(imageReceiver);
-                invalidate();
-                return;
+            int i5 = vnVar2.c;
+            vnVar2.c = i4;
+            if (i5 != i4) {
+                vnVar2.m = false;
+                vnVar2.j = false;
             }
-            l = qm.m(2, ae9Var.g, null, ilc.t0);
+        } else {
+            vnVar2.getClass();
         }
-        if (this.n != null) {
-            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
-        }
-        sm a = sm.a(l, false, !l.c());
-        a.f(this);
-        arrayList.add(a);
-        invalidate();
-    }
-
-    public final void b(float f, float f2) {
-        setTranslationX(f - (getMeasuredWidth() / 2.0f));
-        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
-        this.f = measuredHeight;
-        setTranslationY(measuredHeight + this.h);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(this.c);
-        int M2 = bm.M(this.b);
-        int i = 0;
+        d.recycle();
+        int depth2 = xmlResourceParser.getDepth() + 1;
         while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                return;
+            int next3 = xmlResourceParser.next();
+            if (next3 == i || ((depth = xmlResourceParser.getDepth()) < depth2 && next3 == i3)) {
+                break;
             }
-            Object obj = arrayList.get(i);
-            if (obj instanceof ImageReceiver) {
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                float f = M2;
-                imageReceiver.i0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
-                imageReceiver.h(canvas, null);
-            } else if (obj instanceof sm) {
-                sm smVar = (sm) obj;
-                smVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
-                smVar.b(canvas);
-                if (smVar.c()) {
-                    smVar.d(this);
-                    arrayList.remove(smVar);
+            if (next3 == i2 && depth <= depth2) {
+                if (xmlResourceParser.getName().equals("item")) {
+                    TypedArray d2 = cof.d(resources2, theme, attributeSet, sh9.b);
+                    int resourceId = d2.getResourceId(z ? 1 : 0, z ? 1 : 0);
+                    int resourceId2 = d2.getResourceId(i, -1);
+                    Drawable g = resourceId2 > 0 ? qt9.d().g(context2, resourceId2) : null;
+                    d2.recycle();
+                    int attributeCount = attributeSet.getAttributeCount();
+                    int[] iArr = new int[attributeCount];
+                    int i6 = z ? 1 : 0;
+                    for (int i7 = i6; i7 < attributeCount; i7++) {
+                        int attributeNameResource = attributeSet.getAttributeNameResource(i7);
+                        if (attributeNameResource != 0 && attributeNameResource != 16842960 && attributeNameResource != 16843161) {
+                            int i8 = i6 + 1;
+                            if (!attributeSet.getAttributeBooleanValue(i7, z)) {
+                                attributeNameResource = -attributeNameResource;
+                            }
+                            iArr[i6] = attributeNameResource;
+                            i6 = i8;
+                        }
+                    }
+                    int[] trimStateSet = StateSet.trimStateSet(iArr, i6);
+                    if (g == null) {
+                        do {
+                            next2 = xmlResourceParser.next();
+                        } while (next2 == 4);
+                        if (next2 != 2) {
+                            throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": <item> tag requires a 'drawable' attribute or child tag defining a drawable");
+                        }
+                        if (xmlResourceParser.getName().equals("vector")) {
+                            g = new axc();
+                            g.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                        } else {
+                            g = jt2.a(resources, xmlResourceParser, attributeSet, theme);
+                        }
+                    }
+                    if (g == null) {
+                        throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": <item> tag requires a 'drawable' attribute or child tag defining a drawable");
+                    }
+                    vn vnVar3 = ynVar.I;
+                    int a = vnVar3.a(g);
+                    vnVar3.H[a] = trimStateSet;
+                    vnVar3.J.c(a, Integer.valueOf(resourceId));
+                } else if (xmlResourceParser.getName().equals("transition")) {
+                    TypedArray d3 = cof.d(resources2, theme, attributeSet, sh9.c);
+                    int resourceId3 = d3.getResourceId(2, -1);
+                    int resourceId4 = d3.getResourceId(1, -1);
+                    int resourceId5 = d3.getResourceId(z ? 1 : 0, -1);
+                    Drawable g2 = resourceId5 > 0 ? qt9.d().g(context2, resourceId5) : null;
+                    boolean z2 = d3.getBoolean(3, z);
+                    d3.recycle();
+                    if (g2 == null) {
+                        do {
+                            next = xmlResourceParser.next();
+                        } while (next == 4);
+                        if (next != 2) {
+                            throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": <transition> tag requires a 'drawable' attribute or child tag defining a drawable");
+                        }
+                        if (xmlResourceParser.getName().equals("animated-vector")) {
+                            g2 = new oo(context2);
+                            g2.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                        } else {
+                            g2 = jt2.a(resources, xmlResourceParser, attributeSet, theme);
+                        }
+                    }
+                    if (g2 == null) {
+                        throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": <transition> tag requires a 'drawable' attribute or child tag defining a drawable");
+                    }
+                    if (resourceId3 == -1 || resourceId4 == -1) {
+                        break;
+                    }
+                    vn vnVar4 = ynVar.I;
+                    int a2 = vnVar4.a(g2);
+                    long j = resourceId3;
+                    long j2 = resourceId4;
+                    long j3 = (j << 32) | j2;
+                    long j4 = z2 ? 8589934592L : 0L;
+                    long j5 = a2;
+                    vnVar4.I.a(j3, Long.valueOf(j5 | j4));
+                    if (z2) {
+                        vnVar4.I.a((j2 << 32) | j, Long.valueOf(j5 | 4294967296L | j4));
+                    }
+                    context2 = context;
+                    resources2 = resources;
+                    i = 1;
+                    z = false;
+                    i2 = 2;
+                    i3 = 3;
+                } else {
+                    context2 = context;
+                    resources2 = resources;
+                }
+                i = 1;
+                i2 = 2;
+                i3 = 3;
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x003d  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0066 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0061  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(boolean z) {
+        boolean z2;
+        Drawable drawable;
+        boolean z3 = true;
+        this.f = true;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            long j = this.s;
+            if (j != 0) {
+                if (j > uptimeMillis) {
+                    drawable2.setAlpha(((255 - (((int) ((j - uptimeMillis) * 255)) / this.a.y)) * this.e) / v18.d4);
+                    z2 = true;
+                    drawable = this.d;
+                    if (drawable == null) {
+                        long j2 = this.w;
+                        if (j2 != 0) {
+                            if (j2 > uptimeMillis) {
+                                drawable.setAlpha(((((int) ((j2 - uptimeMillis) * 255)) / this.a.z) * this.e) / v18.d4);
+                                if (z && z3) {
+                                    scheduleSelf(this.r, uptimeMillis + 16);
+                                    return;
+                                }
+                                return;
+                            }
+                            drawable.setVisible(false, false);
+                            this.d = null;
+                            this.w = 0L;
+                        }
+                    } else {
+                        this.w = 0L;
+                    }
+                    z3 = z2;
+                    if (z) {
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                drawable2.setAlpha(this.e);
+                this.s = 0L;
+            }
+        } else {
+            this.s = 0L;
+        }
+        z2 = false;
+        drawable = this.d;
+        if (drawable == null) {
+        }
+        z3 = z2;
+        if (z) {
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void applyTheme(Resources.Theme theme) {
+        b(theme);
+        onStateChange(getState());
+    }
+
+    public final void b(Resources.Theme theme) {
+        vn vnVar = this.a;
+        if (theme == null) {
+            vnVar.getClass();
+            return;
+        }
+        vnVar.c();
+        int i = vnVar.h;
+        Drawable[] drawableArr = vnVar.g;
+        for (int i2 = 0; i2 < i; i2++) {
+            Drawable drawable = drawableArr[i2];
+            if (drawable != null && drawable.canApplyTheme()) {
+                drawableArr[i2].applyTheme(theme);
+                vnVar.e |= drawableArr[i2].getChangingConfigurations();
+            }
+        }
+        Resources resources = theme.getResources();
+        if (resources != null) {
+            vnVar.b = resources;
+            int i3 = resources.getDisplayMetrics().densityDpi;
+            if (i3 == 0) {
+                i3 = v18.p2;
+            }
+            int i4 = vnVar.c;
+            vnVar.c = i3;
+            if (i4 != i3) {
+                vnVar.m = false;
+                vnVar.j = false;
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
+
+    public final void d(Drawable drawable) {
+        lo loVar = this.x;
+        if (loVar == null) {
+            loVar = new lo();
+            this.x = loVar;
+        }
+        loVar.b = drawable.getCallback();
+        drawable.setCallback(loVar);
+        try {
+            if (this.a.y <= 0 && this.f) {
+                drawable.setAlpha(this.e);
+            }
+            vn vnVar = this.a;
+            if (vnVar.C) {
+                drawable.setColorFilter(vnVar.B);
+            } else {
+                if (vnVar.F) {
+                    drawable.setTintList(vnVar.D);
+                }
+                vn vnVar2 = this.a;
+                if (vnVar2.G) {
+                    drawable.setTintMode(vnVar2.E);
                 }
             }
-            i++;
+            drawable.setVisible(isVisible(), true);
+            drawable.setDither(this.a.w);
+            drawable.setState(getState());
+            drawable.setLevel(getLevel());
+            drawable.setBounds(getBounds());
+            drawable.setLayoutDirection(getLayoutDirection());
+            drawable.setAutoMirrored(this.a.A);
+            Rect rect = this.b;
+            if (rect != null) {
+                drawable.setHotspotBounds(rect.left, rect.top, rect.right, rect.bottom);
+            }
+        } finally {
+            lo loVar2 = this.x;
+            Drawable.Callback callback = (Drawable.Callback) loVar2.b;
+            loVar2.b = null;
+            drawable.setCallback(callback);
         }
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (obj instanceof ImageReceiver) {
-                    ((ImageReceiver) obj).K();
-                } else if (obj instanceof sm) {
-                    ((sm) obj).d(this);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.draw(canvas);
+        }
+        Drawable drawable2 = this.d;
+        if (drawable2 != null) {
+            drawable2.draw(canvas);
+        }
+    }
+
+    public final void e() {
+        boolean z;
+        Drawable drawable = this.d;
+        boolean z2 = true;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+            this.d = null;
+            z = true;
+        } else {
+            z = false;
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            drawable2.jumpToCurrentState();
+            if (this.f) {
+                this.c.setAlpha(this.e);
+            }
+        }
+        if (this.w != 0) {
+            this.w = 0L;
+            z = true;
+        }
+        if (this.s != 0) {
+            this.s = 0L;
+        } else {
+            z2 = z;
+        }
+        if (z2) {
+            invalidateSelf();
+        }
+    }
+
+    public final Drawable f() {
+        if (!this.n && super.mutate() == this) {
+            vn vnVar = new vn(this.I, this, null);
+            vnVar.I = vnVar.I.clone();
+            vnVar.J = vnVar.J.clone();
+            i(vnVar);
+            this.n = true;
+        }
+        return this;
+    }
+
+    public final Drawable g() {
+        if (!this.H) {
+            f();
+            vn vnVar = this.y;
+            vnVar.I = vnVar.I.clone();
+            vnVar.J = vnVar.J.clone();
+            this.H = true;
+        }
+        return this;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.e;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getChangingConfigurations() {
+        return super.getChangingConfigurations() | this.a.getChangingConfigurations();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        boolean z;
+        vn vnVar = this.a;
+        if (!vnVar.u) {
+            vnVar.c();
+            vnVar.u = true;
+            int i = vnVar.h;
+            Drawable[] drawableArr = vnVar.g;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    vnVar.v = true;
+                    z = true;
+                    break;
+                }
+                if (drawableArr[i2].getConstantState() == null) {
+                    vnVar.v = false;
+                    z = false;
+                    break;
+                }
+                i2++;
+            }
+        } else {
+            z = vnVar.v;
+        }
+        if (!z) {
+            return null;
+        }
+        this.a.d = getChangingConfigurations();
+        return this.a;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable getCurrent() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getHotspotBounds(Rect rect) {
+        Rect rect2 = this.b;
+        if (rect2 != null) {
+            rect.set(rect2);
+        } else {
+            super.getHotspotBounds(rect);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.o;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getIntrinsicHeight();
+        }
+        return -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.n;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getIntrinsicWidth();
+        }
+        return -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.q;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getMinimumHeight();
+        }
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        vn vnVar = this.a;
+        if (vnVar.l) {
+            if (!vnVar.m) {
+                vnVar.b();
+            }
+            return vnVar.p;
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            return drawable.getMinimumWidth();
+        }
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Drawable drawable = this.c;
+        if (drawable != null && drawable.isVisible()) {
+            vn vnVar = this.a;
+            if (vnVar.r) {
+                return vnVar.s;
+            }
+            vnVar.c();
+            int i = vnVar.h;
+            Drawable[] drawableArr = vnVar.g;
+            r1 = i > 0 ? drawableArr[0].getOpacity() : -2;
+            for (int i2 = 1; i2 < i; i2++) {
+                r1 = Drawable.resolveOpacity(r1, drawableArr[i2].getOpacity());
+            }
+            vnVar.s = r1;
+            vnVar.r = true;
+        }
+        return r1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.getOutline(outline);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean getPadding(Rect rect) {
+        vn vnVar = this.a;
+        Rect rect2 = null;
+        boolean z = false;
+        if (!vnVar.i) {
+            Rect rect3 = vnVar.k;
+            if (rect3 != null || vnVar.j) {
+                rect2 = rect3;
+            } else {
+                vnVar.c();
+                Rect rect4 = new Rect();
+                int i = vnVar.h;
+                Drawable[] drawableArr = vnVar.g;
+                for (int i2 = 0; i2 < i; i2++) {
+                    if (drawableArr[i2].getPadding(rect4)) {
+                        if (rect2 == null) {
+                            rect2 = new Rect(0, 0, 0, 0);
+                        }
+                        int i3 = rect4.left;
+                        if (i3 > rect2.left) {
+                            rect2.left = i3;
+                        }
+                        int i4 = rect4.top;
+                        if (i4 > rect2.top) {
+                            rect2.top = i4;
+                        }
+                        int i5 = rect4.right;
+                        if (i5 > rect2.right) {
+                            rect2.right = i5;
+                        }
+                        int i6 = rect4.bottom;
+                        if (i6 > rect2.bottom) {
+                            rect2.bottom = i6;
+                        }
+                    }
+                }
+                vnVar.j = true;
+                vnVar.k = rect2;
+            }
+        }
+        if (rect2 != null) {
+            rect.set(rect2);
+            if ((rect2.left | rect2.top | rect2.bottom | rect2.right) != 0) {
+                z = true;
+            }
+        } else {
+            Drawable drawable = this.c;
+            z = drawable != null ? drawable.getPadding(rect) : super.getPadding(rect);
+        }
+        if (this.a.A && getLayoutDirection() == 1) {
+            int i7 = rect.left;
+            rect.left = rect.right;
+            rect.right = i7;
+        }
+        return z;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x006b  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0075  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean h(int i) {
+        o1 o1Var;
+        if (i == this.h) {
+            return false;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (this.a.z > 0) {
+            Drawable drawable = this.d;
+            if (drawable != null) {
+                drawable.setVisible(false, false);
+            }
+            Drawable drawable2 = this.c;
+            if (drawable2 != null) {
+                this.d = drawable2;
+                this.w = this.a.z + uptimeMillis;
+            } else {
+                this.d = null;
+                this.w = 0L;
+            }
+        } else {
+            Drawable drawable3 = this.c;
+            if (drawable3 != null) {
+                drawable3.setVisible(false, false);
+            }
+        }
+        if (i >= 0) {
+            vn vnVar = this.a;
+            if (i < vnVar.h) {
+                Drawable d = vnVar.d(i);
+                this.c = d;
+                this.h = i;
+                if (d != null) {
+                    int i2 = this.a.y;
+                    if (i2 > 0) {
+                        this.s = uptimeMillis + i2;
+                    }
+                    d(d);
+                }
+                if (this.s == 0 || this.w != 0) {
+                    o1Var = this.r;
+                    if (o1Var != null) {
+                        this.r = new o1(this, (byte) 28);
+                    } else {
+                        unscheduleSelf(o1Var);
+                    }
+                    a(true);
+                }
+                invalidateSelf();
+                return true;
+            }
+        }
+        this.c = null;
+        this.h = -1;
+        if (this.s == 0) {
+        }
+        o1Var = this.r;
+        if (o1Var != null) {
+        }
+        a(true);
+        invalidateSelf();
+        return true;
+    }
+
+    public final void i(vn vnVar) {
+        this.a = vnVar;
+        int i = this.h;
+        if (i >= 0) {
+            Drawable d = vnVar.d(i);
+            this.c = d;
+            if (d != null) {
+                d(d);
+            }
+        }
+        this.d = null;
+        this.y = vnVar;
+        this.I = vnVar;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        vn vnVar = this.a;
+        if (vnVar != null) {
+            vnVar.r = false;
+            vnVar.t = false;
+        }
+        if (drawable != this.c || getCallback() == null) {
+            return;
+        }
+        getCallback().invalidateDrawable(this);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isAutoMirrored() {
+        return this.a.A;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return true;
+    }
+
+    public final boolean j(boolean z, boolean z2) {
+        boolean visible = super.setVisible(z, z2);
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setVisible(z, z2);
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            drawable2.setVisible(z, z2);
+        }
+        return visible;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        e();
+        dce dceVar = this.J;
+        if (dceVar != null) {
+            dceVar.d();
+            this.J = null;
+            h(this.K);
+            this.K = -1;
+            this.L = -1;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable mutate() {
+        if (!this.M) {
+            g();
+            vn vnVar = this.I;
+            vnVar.I = vnVar.I.clone();
+            vnVar.J = vnVar.J.clone();
+            this.M = true;
+        }
+        return this;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+        }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            drawable2.setBounds(rect);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onLayoutDirectionChanged(int i) {
+        vn vnVar = this.a;
+        int i2 = this.h;
+        int i3 = vnVar.h;
+        Drawable[] drawableArr = vnVar.g;
+        boolean z = false;
+        for (int i4 = 0; i4 < i3; i4++) {
+            Drawable drawable = drawableArr[i4];
+            if (drawable != null) {
+                boolean layoutDirection = drawable.setLayoutDirection(i);
+                if (i4 == i2) {
+                    z = layoutDirection;
                 }
             }
         }
-        arrayList.clear();
+        vnVar.x = i;
+        return z;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int max = Math.max((int) this.a, (int) this.b);
-        byte b = this.c;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(Math.max((int) b, max)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(Math.max((int) b, Math.max((int) r4, (int) r5))), TLObject.FLAG_30));
-    }
-
-    public void setColor(int i) {
-        this.n = Integer.valueOf(i);
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
-        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 >= arrayList.size()) {
-                return;
-            }
-            Object obj = arrayList.get(i2);
-            if (obj instanceof ImageReceiver) {
-                ((ImageReceiver) obj).p1 = porterDuffColorFilter;
-            } else if (obj instanceof sm) {
-                ((sm) obj).a.setColorFilter(porterDuffColorFilter2);
-            }
-            i2++;
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onLevelChange(int i) {
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            return drawable.setLevel(i);
         }
+        Drawable drawable2 = this.c;
+        if (drawable2 != null) {
+            return drawable2.setLevel(i);
+        }
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x00d2, code lost:
+    
+        if (h(r1) != false) goto L42;
+     */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onStateChange(int[] iArr) {
+        int i;
+        dce unVar;
+        vn vnVar = this.I;
+        int f = vnVar.f(iArr);
+        if (f < 0) {
+            f = vnVar.f(StateSet.WILD_CARD);
+        }
+        if (f != this.h) {
+            dce dceVar = this.J;
+            if (dceVar != null) {
+                if (f != this.K) {
+                    if (f == this.L && dceVar.a()) {
+                        dceVar.b();
+                        this.K = this.L;
+                        this.L = f;
+                    } else {
+                        i = this.K;
+                        dceVar.d();
+                    }
+                }
+                r2 = true;
+            } else {
+                i = this.h;
+            }
+            this.J = null;
+            this.L = -1;
+            this.K = -1;
+            vn vnVar2 = this.I;
+            int e = vnVar2.e(i);
+            int e2 = vnVar2.e(f);
+            if (e2 != 0 && e != 0) {
+                long j = (e << 32) | e2;
+                int longValue = (int) ((Long) vnVar2.I.g(j, -1L)).longValue();
+                if (longValue >= 0) {
+                    boolean z = (((Long) vnVar2.I.g(j, -1L)).longValue() & 8589934592L) != 0;
+                    h(longValue);
+                    Object obj = this.c;
+                    if (obj instanceof AnimationDrawable) {
+                        unVar = new wn((AnimationDrawable) obj, (((Long) vnVar2.I.g(j, -1L)).longValue() & 4294967296L) != 0, z);
+                    } else if (obj instanceof oo) {
+                        unVar = new un((oo) obj, (byte) 1);
+                    } else if (obj instanceof Animatable) {
+                        unVar = new un((Animatable) obj, (byte) 0);
+                    }
+                    unVar.c();
+                    this.J = unVar;
+                    this.L = i;
+                    this.K = f;
+                    r2 = true;
+                }
+            }
+        }
+        Drawable drawable = this.c;
+        return drawable != null ? r2 | drawable.setState(iArr) : r2;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        if (drawable != this.c || getCallback() == null) {
+            return;
+        }
+        getCallback().scheduleDrawable(this, runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.f && this.e == i) {
+            return;
+        }
+        this.f = true;
+        this.e = i;
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            if (this.s == 0) {
+                drawable.setAlpha(i);
+            } else {
+                a(false);
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAutoMirrored(boolean z) {
+        vn vnVar = this.a;
+        if (vnVar.A != z) {
+            vnVar.A = z;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setAutoMirrored(z);
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        vn vnVar = this.a;
+        vnVar.C = true;
+        if (vnVar.B != colorFilter) {
+            vnVar.B = colorFilter;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setColorFilter(colorFilter);
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setDither(boolean z) {
+        vn vnVar = this.a;
+        if (vnVar.w != z) {
+            vnVar.w = z;
+            Drawable drawable = this.c;
+            if (drawable != null) {
+                drawable.setDither(z);
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspot(float f, float f2) {
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.setHotspot(f, f2);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        Rect rect = this.b;
+        if (rect == null) {
+            this.b = new Rect(i, i2, i3, i4);
+        } else {
+            rect.set(i, i2, i3, i4);
+        }
+        Drawable drawable = this.c;
+        if (drawable != null) {
+            drawable.setHotspotBounds(i, i2, i3, i4);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTint(int i) {
+        setTintList(ColorStateList.valueOf(i));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintList(ColorStateList colorStateList) {
+        vn vnVar = this.a;
+        vnVar.F = true;
+        if (vnVar.D != colorStateList) {
+            vnVar.D = colorStateList;
+            this.c.setTintList(colorStateList);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintMode(PorterDuff.Mode mode) {
+        vn vnVar = this.a;
+        vnVar.G = true;
+        if (vnVar.E != mode) {
+            vnVar.E = mode;
+            this.c.setTintMode(mode);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setVisible(boolean z, boolean z2) {
+        boolean j = j(z, z2);
+        dce dceVar = this.J;
+        if (dceVar != null && (j || z2)) {
+            if (z) {
+                dceVar.c();
+                return j;
+            }
+            jumpToCurrentState();
+        }
+        return j;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        if (drawable != this.c || getCallback() == null) {
+            return;
+        }
+        getCallback().unscheduleDrawable(this, runnable);
     }
 }

@@ -1,19 +1,38 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class fyc {
-    public final String a;
-    public final ArrayList b;
-    public final int c;
-    public final kr2 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fyc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoEncodingService b;
 
-    public fyc(String str, ArrayList arrayList, int i, kr2 kr2Var) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = i;
-        this.d = kr2Var;
+    public /* synthetic */ fyc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                break;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                u07 u07Var = MediaController.x().e0;
+                if (u07Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(u07Var);
+                    break;
+                }
+        }
     }
 }

@@ -1,108 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.os.Binder;
-import android.os.Parcel;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Build;
 import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.RevocationBoundService;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import org.json.JSONException;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kjd extends xed {
-    public final /* synthetic */ byte b = 1;
-    public final Object c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class kjd extends TLObject {
+    public long a = System.currentTimeMillis();
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
+    public Bitmap i;
+    public byte[] j;
 
-    public kjd(RevocationBoundService revocationBoundService) {
-        super("com.google.android.gms.auth.api.signin.internal.IRevocationService", (byte) 2);
-        this.c = revocationBoundService;
+    public static kjd a(ix0 ix0Var) {
+        kjd kjdVar = new kjd();
+        String K0 = cm.K0(ix0Var.getUrl(), true);
+        kjdVar.b = K0;
+        if (TextUtils.isEmpty(K0)) {
+            return null;
+        }
+        if (ix0Var.N) {
+            kjdVar.c = ix0Var.O;
+        }
+        kjdVar.d = ix0Var.r;
+        if (ix0Var.s) {
+            kjdVar.e = ix0Var.x;
+        }
+        if (ix0Var.w) {
+            kjdVar.f = ix0Var.y;
+        }
+        if (ix0Var.Q) {
+            kjdVar.i = ix0Var.S;
+        }
+        return kjdVar;
     }
 
-    public final void T() {
-        if (!odf.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
-            throw new SecurityException(jo4.n(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readString(z);
+        this.c = inputSerializedData.readString(z);
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readInt32(z);
+        this.f = inputSerializedData.readInt32(z);
+        if (inputSerializedData.readInt32(z) == 1450380236) {
+            this.i = null;
+        } else {
+            this.j = inputSerializedData.readByteArray(z);
+            this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
         }
     }
 
-    @Override // xed
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        BasePendingResult basePendingResult;
-        String e;
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                Status status = (Status) sjd.a(parcel, Status.CREATOR);
-                si0 si0Var = (si0) sjd.a(parcel, si0.CREATOR);
-                sjd.b(parcel);
-                hbf.a(status, si0Var, (TaskCompletionSource) obj);
-                return true;
-            default:
-                RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
-                if (i == 1) {
-                    T();
-                    bfb a = bfb.a(revocationBoundService);
-                    GoogleSignInAccount b2 = a.b();
-                    GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.w;
-                    if (b2 != null) {
-                        String e2 = a.e("defaultGoogleSignInAccount");
-                        if (!TextUtils.isEmpty(e2) && (e = a.e(bfb.f("googleSignInOptions", e2))) != null) {
-                            try {
-                                googleSignInOptions = GoogleSignInOptions.b(e);
-                            } catch (JSONException unused) {
-                            }
-                        }
-                        googleSignInOptions = null;
-                    }
-                    qe4 a2 = lze.a(revocationBoundService, googleSignInOptions);
-                    if (b2 != null) {
-                        rhd rhdVar = a2.i;
-                        Context context = a2.a;
-                        boolean z = a2.l() == 3;
-                        dkd.a.a("Revoking access", new Object[0]);
-                        String e3 = bfb.a(context).e("refreshToken");
-                        dkd.b(context);
-                        if (!z) {
-                            bkd bkdVar = new bkd(rhdVar, (byte) 1);
-                            rhdVar.b.d(1, bkdVar);
-                            basePendingResult = bkdVar;
-                        } else if (e3 == null) {
-                            vi0 vi0Var = pjd.c;
-                            Status status2 = new Status(4, null, null, null);
-                            n7f.a("Status code must not be SUCCESS", !status2.b());
-                            basePendingResult = new gid(status2);
-                            basePendingResult.a(status2);
-                        } else {
-                            pjd pjdVar = new pjd(e3);
-                            new Thread(pjdVar).start();
-                            basePendingResult = pjdVar.b;
-                        }
-                        yrd.a(basePendingResult, new ytf((byte) 29));
-                    } else {
-                        a2.k();
-                    }
-                } else {
-                    if (i != 2) {
-                        return false;
-                    }
-                    T();
-                    ekd.P2(revocationBoundService).Q2();
-                }
-                return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        Bitmap.CompressFormat compressFormat;
+        outputSerializedData.writeInt64(this.a);
+        String str = this.b;
+        if (str == null) {
+            str = "";
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kjd(TaskCompletionSource taskCompletionSource) {
-        super("com.google.android.gms.auth.api.identity.internal.IBeginSignInCallback", (byte) 2);
-        this.c = taskCompletionSource;
+        outputSerializedData.writeString(str);
+        String str2 = this.c;
+        if (str2 == null) {
+            str2 = "";
+        }
+        outputSerializedData.writeString(str2);
+        String str3 = this.d;
+        outputSerializedData.writeString(str3 != null ? str3 : "");
+        outputSerializedData.writeInt32(this.e);
+        outputSerializedData.writeInt32(this.f);
+        if (this.i == null) {
+            outputSerializedData.writeInt32(TLRPC.TL_null.constructor);
+            return;
+        }
+        outputSerializedData.writeInt32(953850003);
+        byte[] bArr = this.j;
+        if (bArr != null) {
+            outputSerializedData.writeByteArray(bArr);
+            return;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        int i = Build.VERSION.SDK_INT;
+        Bitmap bitmap = this.i;
+        if (i >= 30) {
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
+        } else {
+            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        }
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        this.j = byteArray;
+        outputSerializedData.writeByteArray(byteArray);
+        try {
+            byteArrayOutputStream.close();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
     }
 }

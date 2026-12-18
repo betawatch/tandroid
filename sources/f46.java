@@ -1,39 +1,27 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class f46 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ g46 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class f46 extends sn9 {
+    public final /* synthetic */ ug6 a;
+    public final /* synthetic */ r46 b;
 
-    public f46(g46 g46Var, boolean z, View view) {
-        this.c = g46Var;
-        this.a = z;
-        this.b = view;
+    public f46(r46 r46Var, ug6 ug6Var) {
+        this.b = r46Var;
+        this.a = ug6Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        g46 g46Var = this.c;
-        if (z) {
-            g46Var.b = view.getRootView();
+    @Override // sn9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        r46 r46Var = this.b;
+        r46Var.D0();
+        if (!r46Var.K1 || r46Var.J1) {
+            return;
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(g46Var.j);
-        view2.addOnLayoutChangeListener(g46Var.i);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        g46 g46Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(g46Var.j);
-        view2.removeOnLayoutChangeListener(g46Var.i);
+        if (r46Var.L1 - this.a.M0() < 10) {
+            r46Var.y0();
+        }
     }
 }

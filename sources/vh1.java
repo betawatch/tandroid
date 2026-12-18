@@ -1,126 +1,826 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.CharacterStyle;
+import android.text.style.URLSpan;
+import android.view.ViewGroup;
+import android.widget.Toast;
+import androidx.core.content.FileProvider;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class vh1 extends jic {
-    public static final /* synthetic */ int b = 0;
+public final class vh1 implements ve2 {
+    public final /* synthetic */ zh1 a;
 
-    static {
-        jic.h(new vh1());
+    public vh1(zh1 zh1Var) {
+        this.a = zh1Var;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        Object obj = kicVar.H;
-        if (!(obj instanceof TL_payments.connectedBotStarRef)) {
-            if (obj instanceof TL_payments.starRefProgram) {
-                wh1 wh1Var = (wh1) view;
-                TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj;
-                boolean z2 = kicVar.s;
-                TLRPC.User X1 = oj7.s1(wh1Var.a).X1(Long.valueOf(starrefprogram.bot_id));
-                ad0 ad0Var = new ad0((cyb) null);
-                ad0Var.q(X1);
-                wh1Var.c.g(X1, ad0Var);
-                wh1Var.h.setText(wlc.r(X1));
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                if (starrefprogram.commission_permille > 0) {
-                    spannableStringBuilder.append((CharSequence) " d");
-                    lj4 lj4Var = new lj4();
-                    int i = gyb.dk;
-                    lj4Var.f = gyb.u0(i, null);
-                    lj4Var.r = i;
-                    lj4Var.s = null;
-                    lj4Var.n = true;
-                    lj4Var.w = fc.K0(starrefprogram.commission_permille);
-                    if (lj4Var.c != null) {
-                        lj4Var.c = null;
-                        lj4Var.a();
+    @Override // ve2
+    public final boolean A(bf2 bf2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // ve2
+    public final void H(bf2 bf2Var, int i, float f, float f2, boolean z) {
+        ug7 ug7Var = bf2Var.getMessageObject().C;
+        long B0 = ug7.B0(ug7Var.k);
+        ci1 ci1Var = this.a.n;
+        if (B0 == (-ci1Var.f.id)) {
+            for (int i2 = 0; i2 < ci1Var.t0.size(); i2++) {
+                ug7 ug7Var2 = (ug7) ci1Var.t0.get(i2);
+                if (ug7Var2 != null && ug7Var2.U != ed2.b && ug7Var2.M1() == ug7Var.M1()) {
+                    ci1Var.k1(ug7Var2);
+                    return;
+                }
+            }
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", ci1Var.f.id);
+        bundle.putInt("message_id", ug7Var.M1());
+        ci1Var.presentFragment(new zw1(bundle));
+    }
+
+    @Override // ve2
+    public final boolean H0(bf2 bf2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // ve2
+    public final qt8 H1() {
+        return null;
+    }
+
+    @Override // ve2
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // ve2
+    public final void I0(bf2 bf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        ug7 messageObject = bf2Var.getMessageObject();
+        ci1 ci1Var = this.a.n;
+        if (ci1Var.u0.contains(Long.valueOf(messageObject.T))) {
+            ci1Var.u0.remove(Long.valueOf(messageObject.T));
+        } else {
+            ci1Var.u0.add(Long.valueOf(messageObject.T));
+        }
+        ci1Var.i1(true);
+        ci1Var.W0();
+        ci1Var.I.f();
+    }
+
+    @Override // ve2
+    public final void J(bf2 bf2Var, CharacterStyle characterStyle, boolean z) {
+        TLRPC.WebPage webPage;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        ci1 ci1Var = this.a.n;
+        if (characterStyle != null) {
+            ug7 messageObject = bf2Var.getMessageObject();
+            if (characterStyle instanceof crc) {
+                ((crc) characterStyle).a();
+                if (cm.F3()) {
+                    Toast.makeText(ci1Var.getParentActivity(), on6.M0(2131743714, null), 0).show();
+                    return;
+                }
+                return;
+            }
+            if (characterStyle instanceof grc) {
+                Long A = Utilities.A(((grc) characterStyle).getURL());
+                long longValue = A.longValue();
+                if (longValue > 0) {
+                    i4 = ((e) ci1Var).currentAccount;
+                    TLRPC.User X1 = ep7.s1(i4).X1(A);
+                    if (X1 != null) {
+                        i5 = ((e) ci1Var).currentAccount;
+                        ep7.s1(i5).J3(X1, null, ci1Var, 0);
+                        return;
                     }
-                    spannableStringBuilder.setSpan(lj4Var, 1, 2, 33);
+                    return;
                 }
-                int i2 = starrefprogram.duration_months;
-                if (i2 == 0) {
-                    spannableStringBuilder.append((CharSequence) ki6.M0(2131748704, null));
-                } else if (i2 < 12 || i2 % 12 != 0) {
-                    spannableStringBuilder.append((CharSequence) ki6.G(i2, "Months", new Object[0]));
+                i2 = ((e) ci1Var).currentAccount;
+                TLRPC.Chat M0 = ep7.s1(i2).M0(Long.valueOf(-longValue));
+                if (M0 != null) {
+                    i3 = ((e) ci1Var).currentAccount;
+                    ep7.s1(i3).J3(null, M0, ci1Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (characterStyle instanceof drc) {
+                String url = ((drc) characterStyle).getURL();
+                if (url.startsWith("@")) {
+                    i = ((e) ci1Var).currentAccount;
+                    ep7.s1(i).I3(url.substring(1), ci1Var, 0, null);
+                    return;
                 } else {
-                    spannableStringBuilder.append((CharSequence) ki6.G(i2 / 12, "Years", new Object[0]));
+                    if (url.startsWith("#")) {
+                        bp3 bp3Var = new bp3(null);
+                        bp3Var.s2 = url;
+                        ci1Var.presentFragment(bp3Var);
+                        return;
+                    }
+                    return;
                 }
-                wh1Var.n.setText(spannableStringBuilder);
-                wh1Var.r.setVisibility(z2 ? 0 : 8);
-                wh1Var.d.setVisibility(8);
-                wh1Var.f.setVisibility(8);
-                wh1Var.e.setVisibility(8);
-                wh1Var.s = z;
-                wh1Var.setWillNotDraw(!z);
+            }
+            String url2 = ((URLSpan) characterStyle).getURL();
+            if (z) {
+                jz0 i6 = wz8.i(ci1Var.getParentActivity(), false, 1, null);
+                i6.R = url2;
+                i6.S = false;
+                CharSequence[] charSequenceArr = {on6.M0(2131747423, null), on6.M0(2131751726, null)};
+                ji jiVar = new ji((Object) this, (Object) url2, (byte) 2);
+                i6.O = charSequenceArr;
+                i6.N = jiVar;
+                ci1Var.showDialog(i6);
+                return;
+            }
+            if (characterStyle instanceof frc) {
+                String url3 = ((frc) characterStyle).getURL();
+                if (l21.h(url3)) {
+                    l21.q(ci1Var.getParentActivity(), url3, true);
+                    return;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ci1Var.getParentActivity());
+                String M02 = on6.M0(2131747385, null);
+                ee eeVar = alertDialog$Builder.a;
+                eeVar.V = M02;
+                eeVar.X = on6.a0(null, null, 2131747388, url3);
+                alertDialog$Builder.j(on6.M0(2131747423, null), new g21((Object) ci1Var, (Object) url3, (byte) 6));
+                alertDialog$Builder.g(on6.M0(2131752564, null), null);
+                ci1Var.showDialog(eeVar);
+                return;
+            }
+            TLRPC.MessageMedia messageMedia = messageObject.k.media;
+            if ((messageMedia instanceof TLRPC.TL_messageMediaWebPage) && (webPage = messageMedia.webpage) != null && webPage.cached_page != null) {
+                String lowerCase = url2.toLowerCase();
+                String lowerCase2 = messageObject.k.media.webpage.url.toLowerCase();
+                if ((l21.j(lowerCase, false, false) || lowerCase.contains("t.me/iv")) && (lowerCase.contains(lowerCase2) || lowerCase2.contains(lowerCase))) {
+                    LaunchActivity launchActivity = LaunchActivity.L1;
+                    if (launchActivity == null || launchActivity.O() == null || LaunchActivity.L1.O().k(messageObject) == null) {
+                        ci1Var.createArticleViewer(false).L(messageObject, null, null, null);
+                        return;
+                    }
+                    return;
+                }
+            }
+            l21.q(ci1Var.getParentActivity(), url2, true);
+        }
+    }
+
+    @Override // ve2
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean K1(long j) {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean O1(ug7 ug7Var) {
+        return true;
+    }
+
+    @Override // ve2
+    public final int P() {
+        return 0;
+    }
+
+    @Override // ve2
+    public final String P0(bf2 bf2Var) {
+        return null;
+    }
+
+    @Override // ve2
+    public final void P1(bf2 bf2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+        int i2;
+        ci1 ci1Var = this.a.n;
+        if (chat == null || chat == ci1Var.f) {
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", chat.id);
+        if (i != 0) {
+            bundle.putInt("message_id", i);
+        }
+        i2 = ((e) ci1Var).currentAccount;
+        if (ep7.s1(i2).C(bundle, ci1Var, null, null)) {
+            ci1Var.presentFragment(new zw1(bundle), true);
+        }
+    }
+
+    @Override // ve2
+    public final int R(bf2 bf2Var) {
+        return 0;
+    }
+
+    @Override // ve2
+    public final boolean R0(bf2 bf2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean R1(bf2 bf2Var, TLRPC.User user) {
+        int i;
+        int i2;
+        sd0 b;
+        ci1 ci1Var = this.a.n;
+        if (user != null) {
+            long j = user.id;
+            i = ((e) ci1Var).currentAccount;
+            if (j != ztc.h(i).e()) {
+                yd0[] yd0VarArr = {yd0.d, yd0.h};
+                TLRPC.UserFull Y1 = ci1Var.getMessagesController().Y1(user.id);
+                if (Y1 != null) {
+                    b = sd0.c(user, Y1, yd0VarArr);
+                } else {
+                    i2 = ((e) ci1Var).classGuid;
+                    b = sd0.b(user, i2, yd0VarArr);
+                }
+                if (pp4.h(b)) {
+                    pp4.p().G((ViewGroup) ci1Var.fragmentView, ci1Var.getResourceProvider(), b, new g21(this, bf2Var, user));
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // ve2
+    public final jx1 T() {
+        return null;
+    }
+
+    @Override // ve2
+    public final boolean U1(bf2 bf2Var) {
+        return false;
+    }
+
+    @Override // ve2
+    public final void W1(bf2 bf2Var, float f, float f2) {
+        ci1 ci1Var = this.a.n;
+        int i = ci1.U0;
+        ci1Var.U0(bf2Var, 0.0f, 0.0f);
+    }
+
+    @Override // ve2
+    public final void X(bf2 bf2Var, TLRPC.User user, float f, float f2) {
+        int i;
+        if (user != null) {
+            long j = user.id;
+            i = ((e) this.a.n).currentAccount;
+            if (j != ztc.h(i).e()) {
+                a(user);
+            }
+        }
+    }
+
+    @Override // ve2
+    public final void Y0(bf2 bf2Var) {
+        zh1 zh1Var = this.a;
+        ci1 ci1Var = zh1Var.n;
+        if (ci1Var.getParentActivity() == null) {
+            return;
+        }
+        ci1Var.showDialog(tva.B0(zh1Var.c, bf2Var.getMessageObject(), null, dg2.T(ci1Var.f) && !ci1Var.f.megagroup, null));
+    }
+
+    @Override // ve2
+    public final boolean Z() {
+        return false;
+    }
+
+    public final void a(TLRPC.User user) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        ci1 ci1Var = this.a.n;
+        long j = user.id;
+        int i = ci1.U0;
+        ci1Var.R0(bundle, j);
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        profileActivity.Q3(0);
+        ci1Var.presentFragment(profileActivity);
+    }
+
+    @Override // ve2
+    public final CharacterStyle a0(bf2 bf2Var) {
+        return null;
+    }
+
+    @Override // ve2
+    public final boolean b() {
+        return true;
+    }
+
+    @Override // ve2
+    public final boolean b2(int i) {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean c0() {
+        return true;
+    }
+
+    @Override // ve2
+    public final boolean c2(bf2 bf2Var, ug7 ug7Var) {
+        if (ug7.W4(ug7Var.k) || ug7Var.l4()) {
+            boolean Q = MediaController.x().Q(ug7Var);
+            MediaController.x().q0(null, false);
+            return Q;
+        }
+        if (ug7Var.N3()) {
+            return MediaController.x().m0(this.a.n.t0, ug7Var, 0L, true, null, 0L);
+        }
+        return false;
+    }
+
+    @Override // ve2
+    public final l4c e2() {
+        return null;
+    }
+
+    @Override // ve2
+    public final boolean h1() {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // ve2
+    public final /* synthetic */ boolean i1(ug7 ug7Var) {
+        return fr1.a(ug7Var);
+    }
+
+    @Override // ve2
+    public final boolean j0(bf2 bf2Var, boolean z) {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean j1(bf2 bf2Var, int i) {
+        return false;
+    }
+
+    @Override // ve2
+    public final void k() {
+        a.t();
+        boolean z = g31.a;
+        a.q();
+        l21.u(this.a.n.getParentActivity(), g31.g);
+    }
+
+    @Override // ve2
+    public final boolean m0(bf2 bf2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x00f3, code lost:
+    
+        if (r13.exists() == false) goto L51;
+     */
+    @Override // ve2
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void o0(bf2 bf2Var, float f, float f2, boolean z) {
+        int i;
+        File file;
+        ci1 ci1Var = this.a.n;
+        ug7 messageObject = bf2Var.getMessageObject();
+        if (ug7.k1(messageObject.k) != null) {
+            ci1Var.showDialog(new lmb(ci1Var.getParentActivity(), ci1Var, ug7.k1(messageObject.k), null, null, null));
+            return;
+        }
+        File file2 = null;
+        if (ug7.Q4(messageObject.k) || (i = messageObject.D) == 1 || ((i == 0 && !messageObject.f5()) || ug7.y3(messageObject.k))) {
+            PhotoViewer.q0().T1(null, ci1Var, null);
+            PhotoViewer.q0().l1(messageObject, null, 0L, 0L, 0L, ci1Var.G0);
+            return;
+        }
+        int i2 = messageObject.D;
+        if (i2 == 3) {
+            try {
+                String str = messageObject.k.attachPath;
+                if (str != null && str.length() != 0) {
+                    file2 = new File(messageObject.k.attachPath);
+                }
+                if (file2 == null || !file2.exists()) {
+                    kj4 fileLoader = ci1Var.getFileLoader();
+                    TLRPC.Message message = messageObject.k;
+                    fileLoader.getClass();
+                    file2 = kj4.O(message, false, true);
+                }
+                Intent intent = new Intent("android.intent.action.VIEW");
+                if (Build.VERSION.SDK_INT >= 24) {
+                    intent.setFlags(1);
+                    Activity parentActivity = ci1Var.getParentActivity();
+                    a.d();
+                    intent.setDataAndType(FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", file2), "video/mp4");
+                } else {
+                    intent.setDataAndType(Uri.fromFile(file2), "video/mp4");
+                }
+                ci1Var.getParentActivity().startActivityForResult(intent, 500);
+                return;
+            } catch (Exception unused) {
+                int i3 = ci1.U0;
+                ci1Var.S0(messageObject);
+                return;
+            }
+        }
+        if (i2 == 4) {
+            if (cm.K1(ci1Var)) {
+                vo6 vo6Var = new vo6(0);
+                vo6Var.O0(messageObject);
+                ci1Var.presentFragment(vo6Var);
                 return;
             }
             return;
         }
-        wh1 wh1Var2 = (wh1) view;
-        TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj;
-        boolean z3 = kicVar.s;
-        cyb cybVar = wh1Var2.b;
-        View view2 = wh1Var2.e;
-        ImageView imageView = wh1Var2.f;
-        TLRPC.User X12 = oj7.s1(wh1Var2.a).X1(Long.valueOf(connectedbotstarref.bot_id));
-        ad0 ad0Var2 = new ad0((cyb) null);
-        ad0Var2.q(X12);
-        wh1Var2.c.g(X12, ad0Var2);
-        TextView textView = wh1Var2.h;
-        textView.setText(ry3.m(wlc.r(X12), textView.getPaint().getFontMetricsInt(), false, null, 0));
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        if (connectedbotstarref.commission_permille > 0) {
-            spannableStringBuilder2.append((CharSequence) " d");
-            lj4 lj4Var2 = new lj4();
-            int i3 = gyb.dk;
-            lj4Var2.f = gyb.u0(i3, null);
-            lj4Var2.r = i3;
-            lj4Var2.s = null;
-            lj4Var2.n = true;
-            lj4Var2.w = fc.K0(connectedbotstarref.commission_permille);
-            if (lj4Var2.c != null) {
-                lj4Var2.c = null;
-                lj4Var2.a();
+        if (i2 == 9 || i2 == 0) {
+            if (messageObject.J0().toLowerCase().endsWith("attheme")) {
+                String str2 = messageObject.k.attachPath;
+                if (str2 != null && str2.length() != 0) {
+                    file = new File(messageObject.k.attachPath);
+                }
+                file = null;
+                if (file == null) {
+                    kj4 fileLoader2 = ci1Var.getFileLoader();
+                    TLRPC.Message message2 = messageObject.k;
+                    fileLoader2.getClass();
+                    File O = kj4.O(message2, false, true);
+                    if (O.exists()) {
+                        file = O;
+                    }
+                }
+                zs zsVar = ci1Var.y;
+                if (zsVar != null) {
+                    if (zsVar.M0() < ci1Var.y.A() - 1) {
+                        ci1Var.l0 = ci1Var.y.K0();
+                        lm9 lm9Var = (lm9) ci1Var.w.N(ci1Var.l0);
+                        if (lm9Var != null) {
+                            ci1Var.m0 = lm9Var.a.getTop();
+                        } else {
+                            ci1Var.l0 = -1;
+                        }
+                    } else {
+                        ci1Var.l0 = -1;
+                    }
+                }
+                i6c r = j6c.r(file, messageObject.J0(), null, true);
+                if (r != null) {
+                    ci1Var.presentFragment(new f9c(r));
+                    return;
+                }
+                ci1Var.l0 = -1;
             }
-            spannableStringBuilder2.setSpan(lj4Var2, 1, 2, 33);
+            try {
+                cm.u2(messageObject, ci1Var.getParentActivity(), null, false);
+            } catch (Exception unused2) {
+                int i4 = ci1.U0;
+                ci1Var.S0(messageObject);
+            }
         }
-        int i4 = connectedbotstarref.duration_months;
-        if (i4 == 0) {
-            spannableStringBuilder2.append((CharSequence) ki6.M0(2131748704, null));
-        } else if (i4 < 12 || i4 % 12 != 0) {
-            spannableStringBuilder2.append((CharSequence) ki6.G(i4, "Months", new Object[0]));
-        } else {
-            spannableStringBuilder2.append((CharSequence) ki6.G(i4 / 12, "Years", new Object[0]));
-        }
-        wh1Var2.n.setText(spannableStringBuilder2);
-        wh1Var2.r.setVisibility(z3 ? 0 : 8);
-        wh1Var2.d.setVisibility(0);
-        imageView.setVisibility(0);
-        view2.setVisibility(0);
-        ShapeDrawable H = gyb.H(bm.M(9.665f), gyb.u0(connectedbotstarref.revoked ? gyb.fk : gyb.dk, cybVar));
-        ezb M = izb.M(connectedbotstarref.revoked ? gyb.fk : gyb.dk);
-        view2.setBackground(H);
-        izb.j(view2, H, M, null, cybVar);
-        imageView.setImageResource(connectedbotstarref.revoked ? R.drawable.msg_link_2 : R.drawable.msg_limit_links);
-        imageView.setScaleX(connectedbotstarref.revoked ? 0.8f : 0.6f);
-        imageView.setScaleY(connectedbotstarref.revoked ? 0.8f : 0.6f);
-        wh1Var2.s = z;
-        wh1Var2.setWillNotDraw(!z);
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new wh1(i, cybVar, context);
+    @Override // ve2
+    public final void p1(bf2 bf2Var, int i) {
+        TLRPC.WebPage webPage;
+        int i2;
+        ci1 ci1Var = this.a.n;
+        ug7 messageObject = bf2Var.getMessageObject();
+        TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = messageObject.L1;
+        if (tL_channelAdminLogEvent != null && (tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionEditMessage)) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -ug7.B0(messageObject.k));
+            bundle.putInt("message_id", messageObject.M1());
+            zw1 zw1Var = new zw1(bundle);
+            if (dg2.c0(ci1Var.f)) {
+                long B0 = ug7.B0(messageObject.k);
+                i2 = ((e) ci1Var).currentAccount;
+                lw4.a(zw1Var, rr7.a(B0, ug7.e2(i2, messageObject.k, true, false)));
+            }
+            ci1Var.presentFragment(zw1Var);
+            return;
+        }
+        if (i == 0) {
+            TLRPC.MessageMedia messageMedia = messageObject.k.media;
+            if (messageMedia == null || (webPage = messageMedia.webpage) == null || webPage.cached_page == null) {
+                return;
+            }
+            LaunchActivity launchActivity = LaunchActivity.L1;
+            if (launchActivity == null || launchActivity.O() == null || LaunchActivity.L1.O().k(messageObject) == null) {
+                ci1Var.createArticleViewer(false).L(messageObject, null, null, null);
+                return;
+            }
+            return;
+        }
+        if (i != 5) {
+            TLRPC.MessageMedia messageMedia2 = messageObject.k.media;
+            if (messageMedia2 == null || messageMedia2.webpage == null) {
+                return;
+            }
+            l21.u(ci1Var.getParentActivity(), messageObject.k.media.webpage.url);
+            return;
+        }
+        TLRPC.User X1 = ci1Var.getMessagesController().X1(Long.valueOf(messageObject.k.media.user_id));
+        TLRPC.MessageMedia messageMedia3 = messageObject.k.media;
+        String str = messageMedia3.vcard;
+        String str2 = messageMedia3.first_name;
+        String str3 = messageMedia3.last_name;
+        try {
+            File i1 = cm.i1();
+            i1.mkdirs();
+            File file = new File(i1, "vcard.vcf");
+            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
+            bufferedWriter.write(str);
+            bufferedWriter.close();
+            ci1Var.showDialog(new an8(ci1Var, null, X1, null, file, null, str2, str3, null));
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // ve2
+    public final boolean q0(bf2 bf2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // ve2
+    public final void r1(ug7 ug7Var, String str, String str2, String str3, String str4, int i, int i2) {
+        ci1 ci1Var = this.a.n;
+        f14.D0(ci1Var, ug7Var, ci1Var.G0, str2, str3, str4, str, i, i2, -1, false);
+    }
+
+    @Override // ve2
+    public final void s1(bf2 bf2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        l21.u(bf2Var.getContext(), str);
+    }
+
+    @Override // ve2
+    public final String t(long j) {
+        return null;
+    }
+
+    @Override // ve2
+    public final boolean u0(bf2 bf2Var) {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean u1() {
+        return false;
+    }
+
+    @Override // ve2
+    public final void v(bf2 bf2Var, float f, float f2) {
+        ci1 ci1Var = this.a.n;
+        int i = ci1.U0;
+        ci1Var.U0(bf2Var, 0.0f, 0.0f);
+    }
+
+    @Override // ve2
+    public final int v0() {
+        return 0;
+    }
+
+    @Override // ve2
+    public final boolean y0(long j) {
+        return false;
+    }
+
+    @Override // ve2
+    public final boolean z1(cn cnVar) {
+        return false;
+    }
+
+    @Override // ve2
+    public final void S0() {
+    }
+
+    @Override // ve2
+    public final void X1() {
+    }
+
+    @Override // ve2
+    public final void d2() {
+    }
+
+    @Override // ve2
+    public final void p0() {
+    }
+
+    @Override // ve2
+    public final void r() {
+    }
+
+    @Override // ve2
+    public final void y1() {
+    }
+
+    @Override // ve2
+    public final void D0(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void E(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void E1(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void G1(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void L0(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void M1(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void Q(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void Q0(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void S(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void T0(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void U(ug7 ug7Var) {
+    }
+
+    @Override // ve2
+    public final void W0(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void Y(int i) {
+    }
+
+    @Override // ve2
+    public final void Y1(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void d0(ug7 ug7Var) {
+    }
+
+    @Override // ve2
+    public final void e0(String str) {
+    }
+
+    @Override // ve2
+    public final void f2(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void g1(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void h0(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void l1(rg7 rg7Var) {
+    }
+
+    @Override // ve2
+    public final void m(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void t1(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void z(bf2 bf2Var) {
+    }
+
+    @Override // ve2
+    public final void B0(bf2 bf2Var, boolean z) {
+    }
+
+    @Override // ve2
+    public final void J1(String str, String str2) {
+    }
+
+    @Override // ve2
+    public final void Q1(bf2 bf2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // ve2
+    public final void V(bf2 bf2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // ve2
+    public final void W(bf2 bf2Var, lb8 lb8Var) {
+    }
+
+    @Override // ve2
+    public final void f0(bf2 bf2Var, int i) {
+    }
+
+    @Override // ve2
+    public final void k0(bf2 bf2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // ve2
+    public final void k1(bf2 bf2Var, boolean z) {
+    }
+
+    @Override // ve2
+    public final void t0(bf2 bf2Var, long j) {
+    }
+
+    @Override // ve2
+    public final void v1(bf2 bf2Var, hs0 hs0Var) {
+    }
+
+    @Override // ve2
+    public final void D(bf2 bf2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // ve2
+    public final void D1(bf2 bf2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // ve2
+    public final void M0(bf2 bf2Var, float f, float f2) {
+    }
+
+    @Override // ve2
+    public final void a2(bf2 bf2Var, boolean z, boolean z2) {
+    }
+
+    @Override // ve2
+    public final void f1(bf2 bf2Var, float f, float f2) {
+    }
+
+    @Override // ve2
+    public final void l0(bf2 bf2Var, int i, int i2) {
+    }
+
+    @Override // ve2
+    public final void q1(bf2 bf2Var, boolean z, boolean z2) {
+    }
+
+    @Override // ve2
+    public final void p(bf2 bf2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // ve2
+    public final void y(bf2 bf2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // ve2
+    public final void U0(bf2 bf2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // ve2
+    public final void a1(bf2 bf2Var, ArrayList arrayList, int i, int i2, int i3) {
     }
 }

@@ -1,92 +1,95 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class uu extends Drawable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Bitmap b;
-    public final /* synthetic */ Paint c;
+public final class uu extends k21 {
+    public final /* synthetic */ byte d = 0;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public /* synthetic */ uu(Bitmap bitmap, Paint paint, byte b) {
-        this.a = b;
-        this.b = bitmap;
-        this.c = paint;
+    public uu(jw1 jw1Var, ug7 ug7Var, bf2 bf2Var) {
+        this.g = jw1Var;
+        this.e = ug7Var;
+        this.f = bf2Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.c;
-        Bitmap bitmap = this.b;
-        switch (b) {
+    @Override // k21
+    public final void b() {
+        switch (this.d) {
             case 0:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
+                bu5 bu5Var = (bu5) this.e;
+                bu5Var.c.m(bu5Var.w, true);
+                View view = bu5Var.s;
+                if (view != null) {
+                    view.invalidate();
+                }
+                c(false);
+                break;
+            default:
+                super.b();
+                break;
+        }
+    }
+
+    @Override // k21
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 1:
+                if (!z) {
+                    cm.g3(new er1(((jw1) this.g).a, (byte) 8), 250L);
                     break;
                 }
                 break;
             default:
-                if (bitmap != null) {
-                    canvas.save();
-                    canvas.translate(getBounds().left, getBounds().top);
-                    canvas.scale(getBounds().width() / bitmap.getWidth(), getBounds().height() / bitmap.getHeight());
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-                    canvas.restore();
-                    break;
-                }
+                super.c(z);
                 break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
+    @Override // k21
+    public final void d() {
+        byte b = this.d;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.g;
+        switch (b) {
+            case 0:
+                ni6 ni6Var = (ni6) obj3;
+                bu5 bu5Var = (bu5) obj2;
+                bu5Var.getClass();
+                ji6 ji6Var = bu5Var.c;
+                ax axVar = (ax) obj;
+                bu5Var.s = axVar != null ? axVar.b : null;
+                ji6Var.m(bu5Var.w, true);
+                if (axVar != null) {
+                    bu5Var.w = ji6.j(axVar.d, ni6Var.i, 0.0f);
+                    int v0 = j6c.v0(null, j6c.we, false);
+                    bu5Var.w.h(j6c.p1(0.8f, v0), j6c.p1(1.3f, v0), j6c.p1(1.0f, v0), j6c.p1(4.0f, v0));
+                    bu5Var.w.x.setStrokeWidth(cm.O(1.25f));
+                    ji6Var.b(bu5Var.w, axVar);
+                }
+                View view = bu5Var.s;
+                if (view != null) {
+                    view.invalidate();
+                }
+                super.d();
+                break;
+            default:
+                zw1 zw1Var = ((jw1) obj3).a;
+                zw1Var.Bc = ((ug7) obj2).f1();
+                zw1Var.Cc = 0;
+                zw1Var.Dc = null;
+                ((bf2) obj).invalidate();
+                break;
         }
-        return bm.M(24.0f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-        }
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
+    public uu(bu5 bu5Var, ax axVar, ni6 ni6Var) {
+        this.e = bu5Var;
+        this.f = axVar;
+        this.g = ni6Var;
     }
 }

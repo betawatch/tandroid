@@ -1,21 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class xif {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
-
-    public /* synthetic */ xif(b5f b5fVar) {
-        this.a = b5fVar.a;
-        this.b = b5fVar.b;
-        this.c = b5fVar.c;
-        this.d = b5fVar.d;
-        this.e = b5fVar.e;
-        this.f = b5fVar.f;
+public abstract class xif {
+    public static final int a(int i, int i2, int i3) {
+        if (i3 > 0) {
+            if (i < i2) {
+                int i4 = i2 % i3;
+                if (i4 < 0) {
+                    i4 += i3;
+                }
+                int i5 = i % i3;
+                if (i5 < 0) {
+                    i5 += i3;
+                }
+                int i6 = (i4 - i5) % i3;
+                if (i6 < 0) {
+                    i6 += i3;
+                }
+                return i2 - i6;
+            }
+        } else {
+            if (i3 >= 0) {
+                nn6.k("Step is zero.");
+                return 0;
+            }
+            if (i > i2) {
+                int i7 = -i3;
+                int i8 = i % i7;
+                if (i8 < 0) {
+                    i8 += i7;
+                }
+                int i9 = i2 % i7;
+                if (i9 < 0) {
+                    i9 += i7;
+                }
+                int i10 = (i8 - i9) % i7;
+                if (i10 < 0) {
+                    i10 += i7;
+                }
+                return i10 + i2;
+            }
+        }
+        return i2;
     }
 }

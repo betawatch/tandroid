@@ -1,145 +1,192 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g4b b;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ a4b(g4b g4bVar, byte b) {
-        this.a = b;
-        this.b = g4bVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class a4b implements c36 {
+    public final lw7 a = new lw7();
+    public final sud b = new sud((byte) 7);
+    public final d99 c = new d99((Object) new z3b(2, null), (byte) 8);
+
+    public a4b(String str) {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        g4b g4bVar = this.b;
-        switch (b) {
-            case 0:
-                g4bVar.b();
-                break;
-            case 1:
-                r4b r4bVar = g4bVar.a;
-                if (!g4bVar.u) {
-                    g4bVar.v = false;
-                    if (g4bVar.o) {
-                        g4bVar.u = true;
-                        long currentTimeMillis = System.currentTimeMillis();
-                        float min = Math.min((currentTimeMillis - g4bVar.m) / 1000.0f, 0.25f);
-                        float f = g4bVar.n + min;
-                        g4bVar.n = f;
-                        float f2 = g4bVar.j.f(f > bm.U1(0.1f, 1.0f, g4bVar.t), min);
-                        float f3 = g4bVar.k.f(g4bVar.n > bm.U1(0.1f, 1.0f, g4bVar.t), min);
-                        float f4 = g4bVar.i.f(g4bVar.j.b(0.5f), min);
-                        float f5 = g4bVar.h.f(g4bVar.j.b(0.5f) && g4bVar.i.b(0.5f), min);
-                        g4bVar.m = currentTimeMillis;
-                        if (g4bVar.j.c() && g4bVar.i.c() && g4bVar.h.c() && !g4bVar.p) {
-                            g4bVar.p = true;
-                            bm.f3(new a4b(g4bVar, (byte) 2));
+    @Override // c36
+    public final Object a(oc3 oc3Var) {
+        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
+    }
+
+    @Override // c36
+    public final Object b(v03 v03Var) {
+        return new Integer(((AtomicInteger) this.b.b).get());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x005a, code lost:
+    
+        if (r8 != r5) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x005c, code lost:
+    
+        return r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004e, code lost:
+    
+        if (r8 != r5) goto L20;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Type inference failed for: r6v0, types: [a4b] */
+    /* JADX WARN: Type inference failed for: r6v1 */
+    /* JADX WARN: Type inference failed for: r6v6, types: [lw7] */
+    @Override // c36
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(xz4 xz4Var, v03 v03Var) {
+        x3b x3bVar;
+        int i;
+        Object obj;
+        Object obj2;
+        try {
+            if (v03Var instanceof x3b) {
+                x3bVar = (x3b) v03Var;
+                int i2 = x3bVar.e;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    x3bVar.e = i2 - TLObject.FLAG_31;
+                    Object obj3 = x3bVar.c;
+                    i = x3bVar.e;
+                    r13 r13Var = r13.a;
+                    if (i != 0) {
+                        wjf.b(obj3);
+                        x3bVar.a = xz4Var;
+                        lw7 lw7Var = this.a;
+                        x3bVar.b = lw7Var;
+                        x3bVar.e = 1;
+                        Object d = lw7Var.d(x3bVar);
+                        obj = lw7Var;
+                    } else {
+                        if (i != 1) {
+                            if (i != 2) {
+                                wzb.b("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                            Object obj4 = (jw7) x3bVar.a;
+                            wjf.b(obj3);
+                            obj2 = obj4;
+                            return obj3;
                         }
-                        if (g4bVar.j.c() && g4bVar.i.c() && g4bVar.h.b(0.25f) && !g4bVar.q) {
-                            g4bVar.q = true;
-                            bm.f3(new a4b(g4bVar, (byte) 3));
+                        Object obj5 = x3bVar.b;
+                        xz4Var = (xz4) x3bVar.a;
+                        wjf.b(obj3);
+                        obj = obj5;
+                    }
+                    x3bVar.a = obj;
+                    x3bVar.b = null;
+                    x3bVar.e = 2;
+                    obj3 = xz4Var.invoke(x3bVar);
+                    obj2 = obj;
+                }
+            }
+            if (i != 0) {
+            }
+            x3bVar.a = obj;
+            x3bVar.b = null;
+            x3bVar.e = 2;
+            obj3 = xz4Var.invoke(x3bVar);
+            obj2 = obj;
+        } finally {
+            ((lw7) this).f(null);
+        }
+        x3bVar = new x3b(this, v03Var);
+        Object obj32 = x3bVar.c;
+        i = x3bVar.e;
+        r13 r13Var2 = r13.a;
+    }
+
+    @Override // c36
+    public final du4 d() {
+        return this.c;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    @Override // c36
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(l05 l05Var, v03 v03Var) {
+        y3b y3bVar;
+        int i;
+        lw7 lw7Var;
+        boolean z;
+        Throwable th;
+        if (v03Var instanceof y3b) {
+            y3bVar = (y3b) v03Var;
+            int i2 = y3bVar.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                y3bVar.e = i2 - TLObject.FLAG_31;
+                Object obj = y3bVar.c;
+                i = y3bVar.e;
+                if (i != 0) {
+                    wjf.b(obj);
+                    lw7 lw7Var2 = this.a;
+                    boolean e = lw7Var2.e();
+                    try {
+                        Object valueOf = Boolean.valueOf(e);
+                        y3bVar.a = lw7Var2;
+                        y3bVar.b = e;
+                        y3bVar.e = 1;
+                        Object invoke = l05Var.invoke(valueOf, y3bVar);
+                        Object obj2 = r13.a;
+                        if (invoke == obj2) {
+                            return obj2;
                         }
-                        l4b l4bVar = g4bVar.b;
-                        if (l4bVar != null) {
-                            c4b c4bVar = g4bVar.h;
-                            b4b b4bVar = c4bVar.b;
-                            float f6 = c4bVar.e - f5;
-                            float f7 = f6 - 1.0f;
-                            b4b b4bVar2 = c4bVar.i;
-                            boolean z = b4bVar == b4bVar2;
-                            b4b b4bVar3 = c4bVar.c;
-                            boolean z2 = b4bVar3 == b4bVar2;
-                            b4b b4bVar4 = c4bVar.d;
-                            l4bVar.a(b4bVar, f7, z, b4bVar3, f6, z2, b4bVar4, f6 + 1.0f, b4bVar4 == b4bVar2);
+                        lw7Var = lw7Var2;
+                        z = e;
+                        obj = invoke;
+                    } catch (Throwable th2) {
+                        lw7Var = lw7Var2;
+                        z = e;
+                        th = th2;
+                        if (z) {
+                            lw7Var.f(null);
                         }
-                        l4b l4bVar2 = g4bVar.c;
-                        if (l4bVar2 != null) {
-                            c4b c4bVar2 = g4bVar.i;
-                            b4b b4bVar5 = c4bVar2.b;
-                            float f8 = c4bVar2.e - f4;
-                            float f9 = f8 - 1.0f;
-                            b4b b4bVar6 = c4bVar2.i;
-                            boolean z3 = b4bVar5 == b4bVar6;
-                            b4b b4bVar7 = c4bVar2.c;
-                            boolean z4 = b4bVar7 == b4bVar6;
-                            b4b b4bVar8 = c4bVar2.d;
-                            l4bVar2.a(b4bVar5, f9, z3, b4bVar7, f8, z4, b4bVar8, f8 + 1.0f, b4bVar8 == b4bVar6);
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    z = y3bVar.b;
+                    lw7Var = y3bVar.a;
+                    try {
+                        wjf.b(obj);
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (z) {
                         }
-                        l4b l4bVar3 = g4bVar.d;
-                        if (l4bVar3 != null) {
-                            c4b c4bVar3 = g4bVar.k;
-                            b4b b4bVar9 = c4bVar3.b;
-                            float f10 = c4bVar3.e - f3;
-                            float f11 = f10 - 1.0f;
-                            b4b b4bVar10 = c4bVar3.i;
-                            boolean z5 = b4bVar9 == b4bVar10;
-                            b4b b4bVar11 = c4bVar3.c;
-                            boolean z6 = b4bVar11 == b4bVar10;
-                            b4b b4bVar12 = c4bVar3.d;
-                            l4bVar3.a(b4bVar9, f11, z5, b4bVar11, f10, z6, b4bVar12, f10 + 1.0f, b4bVar12 == b4bVar10);
-                        }
-                        r4bVar.g(0, ((f4b) g4bVar.i.c).c, true);
-                        j4b j4bVar = r4bVar.c;
-                        c4b c4bVar4 = g4bVar.h;
-                        b4b b4bVar13 = c4bVar4.b;
-                        e4b e4bVar = (e4b) b4bVar13;
-                        float f12 = c4bVar4.e - f5;
-                        float f13 = f12 - 1.0f;
-                        b4b b4bVar14 = c4bVar4.i;
-                        boolean z7 = b4bVar13 == b4bVar14;
-                        b4b b4bVar15 = c4bVar4.c;
-                        e4b e4bVar2 = (e4b) b4bVar15;
-                        boolean z8 = b4bVar15 == b4bVar14;
-                        b4b b4bVar16 = c4bVar4.d;
-                        e4b e4bVar3 = (e4b) b4bVar16;
-                        float f14 = f12 + 1.0f;
-                        boolean z9 = b4bVar16 == b4bVar14;
-                        c4b c4bVar5 = g4bVar.j;
-                        d4b d4bVar = (d4b) c4bVar5.b;
-                        float f15 = c4bVar5.e - f2;
-                        d4b d4bVar2 = (d4b) c4bVar5.c;
-                        d4b d4bVar3 = (d4b) c4bVar5.d;
-                        j4bVar.a = e4bVar;
-                        j4bVar.b = e4bVar2;
-                        j4bVar.c = e4bVar3;
-                        j4bVar.d = f13;
-                        j4bVar.e = f12;
-                        j4bVar.f = f14;
-                        j4bVar.h = z7;
-                        j4bVar.n = z8;
-                        j4bVar.r = z9;
-                        j4bVar.s = d4bVar;
-                        j4bVar.w = d4bVar2;
-                        j4bVar.x = d4bVar3;
-                        j4bVar.y = f15 - 1.0f;
-                        j4bVar.E = f15;
-                        j4bVar.F = f15 + 1.0f;
-                        j4bVar.invalidate();
-                        g4bVar.u = false;
-                        g4bVar.b();
-                        break;
+                        throw th;
                     }
                 }
-                break;
-            case 2:
-                g4bVar.o = false;
-                g4bVar.a.c.c();
-                d1b d1bVar = g4bVar.r;
-                if (d1bVar != null) {
-                    d1bVar.run();
-                    break;
+                if (z) {
+                    lw7Var.f(null);
                 }
-                break;
-            default:
-                d1b d1bVar2 = g4bVar.s;
-                if (d1bVar2 != null) {
-                    d1bVar2.run();
-                    break;
-                }
-                break;
+                return obj;
+            }
         }
+        y3bVar = new y3b(this, v03Var);
+        Object obj3 = y3bVar.c;
+        i = y3bVar.e;
+        if (i != 0) {
+        }
+        if (z) {
+        }
+        return obj3;
     }
 }

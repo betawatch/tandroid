@@ -1,111 +1,66 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class z32 {
+    public int a = 1;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class z32 extends p22 {
-    public cv J;
-    public int K;
-    public js0 L;
-    public uz0 M;
-    public byte N;
-    public fw2 O;
-
-    @Override // p22
-    public final void O(int i, int i2) {
-        cv cvVar = this.J;
-        uz0 uz0Var = this.M;
-        b32 b32Var = this.d;
-        if (b32Var.m()) {
-            this.N = (byte) 4;
-        } else if (b32Var.o()) {
-            this.N = (byte) 4;
-        } else {
-            this.N = (byte) 3;
+    public final boolean a() {
+        int i = this.a;
+        int i2 = 2;
+        if ((i & 7) != 0) {
+            int i3 = this.d;
+            int i4 = this.b;
+            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
+                return false;
+            }
         }
-        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = b32Var.N0();
-        int M = ((i - bm.M(12.0f)) - bm.M(10.0f)) / this.N;
-        if (this.K != M) {
-            this.K = M;
-            uz0Var.f();
+        if ((i & v18.w1) != 0) {
+            int i5 = this.d;
+            int i6 = this.c;
+            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
+                return false;
+            }
         }
-        this.L.x1(Math.max(1, ((this.N - 1) * bm.M(5.0f)) + (M * this.N)));
-        ((ArrayList) uz0Var.e).size();
-        b32Var.N0();
-        int M2 = (b32Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - bm.M(52.0f);
-        if (M2 < 0) {
-            M2 = 0;
+        if ((i & 1792) != 0) {
+            int i7 = this.e;
+            int i8 = this.b;
+            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
+                return false;
+            }
         }
-        if (cvVar.getPaddingTop() != M2) {
-            cvVar.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
+        if ((i & 28672) != 0) {
+            int i9 = this.e;
+            int i10 = this.c;
+            if (i9 > i10) {
+                i2 = 1;
+            } else if (i9 != i10) {
+                i2 = 4;
+            }
+            if ((i & (i2 << 12)) == 0) {
+                return false;
+            }
         }
+        return true;
     }
 
-    @Override // p22
-    public final void U(p22 p22Var) {
-        try {
-            this.d.h2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        setHeaderTitle(ki6.M0(2131745297, null));
-        this.L.g1(0, 0);
-    }
-
-    @Override // p22
-    public final void W() {
-        this.J.D0(0);
-    }
-
-    @Override // p22
-    public int getCurrentItemTop() {
-        cv cvVar = this.J;
-        if (cvVar.getChildCount() <= 0) {
-            cvVar.setTopGlowOffset(cvVar.getPaddingTop());
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        View childAt = cvVar.getChildAt(0);
-        qf9 qf9Var = (qf9) cvVar.I(childAt);
-        int top = childAt.getTop();
-        int M = bm.M(7.0f);
-        if (top < bm.M(7.0f) || qf9Var == null || qf9Var.b() != 0) {
-            top = M;
-        }
-        cvVar.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override // p22
-    public int getFirstOffset() {
-        return bm.M(56.0f) + getListTopPadding();
-    }
-
-    @Override // p22
-    public int getListTopPadding() {
-        return this.J.getPaddingTop();
-    }
-
-    @Override // p22
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.J);
-    }
-
-    @Override // p22
-    public final int r() {
-        return 1;
-    }
-
-    public void setDelegate(fw2 fw2Var) {
-        this.O = fw2Var;
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
+    public final void b(int i, int i2, int i3, int i4) {
+        int max = Math.max(1, i3);
+        int max2 = Math.max(0, i4);
+        int max3 = Math.max(i2, max2);
+        int max4 = Math.max(0, i - (max3 << 1));
+        int i5 = (max - 1) * max2;
+        int max5 = Math.max(0, (max4 - i5) / max);
+        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
+        int i6 = max6 / 2;
+        this.a = max;
+        this.b = max2;
+        this.c = max5;
+        this.d = max3 + i6;
+        this.e = ((max6 - i6) + max3) - max2;
     }
 }

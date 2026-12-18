@@ -1,40 +1,49 @@
 // default package
 
-import org.json.JSONObject;
+import j$.util.function.Predicate$-CC;
+import java.util.HashSet;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class iv0 implements cnc {
+public final /* synthetic */ class iv0 implements Predicate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zw0 b;
-    public final /* synthetic */ ww0 c;
+    public final /* synthetic */ HashSet b;
 
-    public /* synthetic */ iv0(zw0 zw0Var, ww0 ww0Var, byte b) {
+    public /* synthetic */ iv0(HashSet hashSet, byte b) {
         this.a = b;
-        this.b = zw0Var;
-        this.c = ww0Var;
+        this.b = hashSet;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        ww0 ww0Var = this.c;
-        zw0 zw0Var = this.b;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        boolean contains;
+        byte b = this.a;
+        HashSet hashSet = this.b;
+        kv0 kv0Var = (kv0) obj;
         switch (b) {
             case 0:
-                zw0Var.u(ww0Var, "location_requested", (JSONObject) obj);
-                break;
-            case 1:
-                zw0Var.u(ww0Var, "location_requested", (JSONObject) obj);
+                contains = hashSet.contains(Long.valueOf(kv0Var.b));
                 break;
             default:
-                if (!((Boolean) obj).booleanValue()) {
-                    zw0Var.u(ww0Var, "home_screen_failed", zw0.x("UNSUPPORTED", "error"));
-                    break;
-                } else {
-                    zw0Var.u(ww0Var, "home_screen_added", null);
-                    break;
-                }
+                contains = hashSet.contains(Long.valueOf(kv0Var.b));
+                break;
         }
+        return !contains;
     }
 }

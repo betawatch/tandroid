@@ -1,139 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sx6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy6 b;
-    public final /* synthetic */ boolean c;
+public final class sx6 {
+    public final svd a;
 
-    public /* synthetic */ sx6(sy6 sy6Var, boolean z, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = z;
+    public sx6(svd svdVar) {
+        mif.h(svdVar);
+        this.a = svdVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00b9  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Throwable th;
-        int i;
-        ArrayList arrayList;
-        long j;
-        int i2;
-        boolean z;
-        int i3;
-        switch (this.a) {
-            case 0:
-                sy6 sy6Var = this.b;
-                boolean[] zArr = sy6Var.x0;
-                boolean z2 = this.c;
-                zArr[z2 ? 1 : 0] = false;
-                sy6Var.y0[z2 ? 1 : 0] = true;
-                return;
-            default:
-                sy6 sy6Var2 = this.b;
-                boolean z3 = this.c;
-                ArrayList arrayList2 = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                ArrayList arrayList3 = null;
-                long j2 = 0;
-                try {
-                    SQLiteDatabase sQLiteDatabase = sy6Var2.getMessagesStorage().b;
-                    StringBuilder sb = new StringBuilder("SELECT data, unread, date, hash, premium FROM stickers_featured WHERE emoji = ");
-                    sb.append(z3 ? 1 : 0);
-                    sb.append(" AND id = ");
-                    sb.append(z3 ? 2 : 1);
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-                    try {
-                        if (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                            if (byteBufferValue != null) {
-                                arrayList = new ArrayList();
-                                try {
-                                    int readInt32 = byteBufferValue.readInt32(false);
-                                    for (int i4 = 0; i4 < readInt32; i4++) {
-                                        arrayList.add(TLRPC.StickerSetCovered.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
-                                    }
-                                    byteBufferValue.reuse();
-                                    arrayList3 = arrayList;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    i = 0;
-                                    sQLiteCursor = queryFinalized;
-                                    try {
-                                        cg4.g(th, true);
-                                        if (sQLiteCursor != null) {
-                                            sQLiteCursor.dispose();
-                                        }
-                                        i2 = i;
-                                        arrayList3 = arrayList;
-                                        j = j2;
-                                        z = 0;
-                                        sy6Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                        return;
-                                    } finally {
-                                    }
-                                }
-                            }
-                            NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
-                            if (byteBufferValue2 != null) {
-                                int readInt322 = byteBufferValue2.readInt32(false);
-                                for (int i5 = 0; i5 < readInt322; i5++) {
-                                    arrayList2.add(Long.valueOf(byteBufferValue2.readInt64(false)));
-                                }
-                                byteBufferValue2.reuse();
-                            }
-                            int intValue = queryFinalized.intValue(2);
-                            try {
-                                j2 = queryFinalized.longValue(3);
-                                r1 = intValue;
-                                i3 = queryFinalized.intValue(4) == 1 ? 1 : 0;
-                            } catch (Throwable th3) {
-                                i = intValue;
-                                th = th3;
-                                arrayList = arrayList3;
-                                sQLiteCursor = queryFinalized;
-                                cg4.g(th, true);
-                                if (sQLiteCursor != null) {
-                                }
-                                i2 = i;
-                                arrayList3 = arrayList;
-                                j = j2;
-                                z = 0;
-                                sy6Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                return;
-                            }
-                        } else {
-                            i3 = 0;
-                        }
-                        queryFinalized.dispose();
-                        i2 = r1;
-                        j = j2;
-                        z = i3;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        i = 0;
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                    i = 0;
-                    arrayList = null;
-                }
-                sy6Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                return;
+    public final void a(pl0 pl0Var) {
+        svd svdVar = this.a;
+        try {
+            ew5 ew5Var = pl0Var.a;
+            r7g r7gVar = (r7g) svdVar;
+            Parcel R = r7gVar.R();
+            u6e.c(R, ew5Var);
+            r7gVar.V(R, 18);
+        } catch (RemoteException e) {
+            hpd.i(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sx6)) {
+            return false;
+        }
+        try {
+            svd svdVar = this.a;
+            svd svdVar2 = ((sx6) obj).a;
+            r7g r7gVar = (r7g) svdVar;
+            Parcel R = r7gVar.R();
+            u6e.c(R, svdVar2);
+            Parcel Q = r7gVar.Q(R, 16);
+            boolean z = Q.readInt() != 0;
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            hpd.i(e);
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        try {
+            r7g r7gVar = (r7g) this.a;
+            Parcel Q = r7gVar.Q(r7gVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            hpd.i(e);
+            return 0;
         }
     }
 }

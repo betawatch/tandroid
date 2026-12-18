@@ -1,22 +1,28 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bl6 {
-    public static final /* synthetic */ int c = 0;
-    public final String a;
-    public final List b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class bl6 extends pg3 {
+    public final /* synthetic */ mk8 F;
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    public bl6(mk8 mk8Var) {
+        this.F = mk8Var;
     }
 
-    public bl6(String str, List list) {
-        this.a = str;
-        this.b = list;
+    @Override // pg3
+    public final float A(View view) {
+        return 0.5f;
+    }
+
+    @Override // pg3
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override // pg3
+    public final void P(co9 co9Var) {
+        this.F.c.invalidate();
     }
 }

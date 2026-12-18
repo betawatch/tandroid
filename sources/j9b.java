@@ -1,93 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.Wallet.c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class j9b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pcb b;
+    public final /* synthetic */ e65 c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class j9b extends FrameLayout implements qv7 {
-    public final akc a;
-    public final cyb b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final long f;
-    public final h9b h;
-    public ucc n;
-    public String r;
-
-    public j9b(Context context, boolean z, long j, int i, int i2, int i3, cyb cybVar) {
-        super(context);
-        this.d = i;
-        this.e = z;
-        this.c = i2;
-        this.f = j;
-        this.b = cybVar;
-        this.h = new h9b(i2, i, j, z);
-        akc akcVar = new akc(context, i2, i3, true, new i9b(this, (byte) 0), new ppa(this, (byte) 11), null, cybVar);
-        this.a = akcVar;
-        addView(akcVar, l3f.c(-1.0f, -1));
-        akcVar.setOnScrollListener(new r8b(this, (byte) 1));
+    public /* synthetic */ j9b(pcb pcbVar, e65 e65Var, byte b) {
+        this.a = b;
+        this.b = pcbVar;
+        this.c = e65Var;
     }
 
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = uv7.C3;
-        akc akcVar = this.a;
-        if (i == i3) {
-            akcVar.h3.O(true);
-            if (akcVar.canScrollVertically(1)) {
-                for (int i4 = 0; i4 < akcVar.getChildCount(); i4++) {
-                    if (!(akcVar.getChildAt(i4) instanceof ro4)) {
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e65 e65Var = this.c;
+        pcb pcbVar = this.b;
+        switch (b) {
+            case 0:
+                if (e65Var != null) {
+                    e65Var.dismiss();
+                    pcbVar.P0 = true;
                 }
-                return;
-            }
-            this.h.run();
-            return;
-        }
-        if (i == uv7.G3) {
-            if (((Long) objArr[0]).longValue() == this.f) {
-                akcVar.h3.O(true);
-            }
-        } else {
-            if (i != uv7.e4 || this.n == null || TextUtils.equals(this.r, c.D(this.c).y())) {
-                return;
-            }
-            akcVar.h3.O(true);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        long j = this.f;
-        int i = this.c;
-        if (j != 0) {
-            uv7.f(i).b(this, uv7.G3);
-        } else {
-            uv7.f(i).b(this, uv7.C3);
-            if (this.e) {
-                uv7.f(i).b(this, uv7.e4);
-            }
-        }
-        this.a.h3.O(false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        long j = this.f;
-        int i = this.c;
-        if (j != 0) {
-            uv7.f(i).n(this, uv7.G3);
-            return;
-        }
-        uv7.f(i).n(this, uv7.C3);
-        if (this.e) {
-            uv7.f(i).n(this, uv7.e4);
+                pcbVar.dismiss();
+                break;
+            default:
+                if (e65Var != null) {
+                    e65Var.dismiss();
+                    pcbVar.P0 = true;
+                }
+                pcbVar.dismiss();
+                break;
         }
     }
 }

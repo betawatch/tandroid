@@ -1,63 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class a7a extends AnimatorListenerAdapter {
+public final /* synthetic */ class a7a implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fl8 b;
+    public final /* synthetic */ r7a b;
 
-    public /* synthetic */ a7a(fl8 fl8Var, byte b) {
+    public /* synthetic */ a7a(r7a r7aVar, byte b) {
         this.a = b;
-        this.b = fl8Var;
+        this.b = r7aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        fl8 fl8Var = this.b;
+        r7a r7aVar = this.b;
         switch (b) {
             case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) fl8Var.b;
-                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
-                cl8 cl8Var = secretMediaViewer.Z;
-                cl8Var.l0 = false;
-                if (cl8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) cl8Var.o0.getLayoutParams()).topMargin = cl8Var.m0;
-                    cl8Var.m0 = -1;
-                    cl8Var.requestLayout();
+                r7aVar.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                r7aVar.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                r7aVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r7aVar.f.requestLayout();
+                break;
+            default:
+                r7aVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z2b z2bVar = r7aVar.I;
+                if (z2bVar.getTitleTextView() != null) {
+                    z2bVar.getTitleTextView().invalidate();
                     break;
                 }
-                break;
-            default:
-                ((SecretMediaViewer) fl8Var.b).Y.setTranslationY(0.0f);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                cl8 cl8Var = ((SecretMediaViewer) this.b.b).Z;
-                Method method = cl8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(cl8Var, null);
-                        break;
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
                 break;
         }
     }

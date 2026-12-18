@@ -1,24 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class z16 extends jc1 {
-    public final i26 r;
+import org.telegram.ui.Components.s;
 
-    public z16(qz2 qz2Var, i26 i26Var) {
-        super(1, qz2Var);
-        this.r = i26Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z16 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ z16(s sVar, int i, byte b) {
+        this.a = b;
+        this.b = sVar;
+        this.c = i;
     }
 
-    @Override // jc1
-    public final Throwable p(i26 i26Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof b26) || (c = ((b26) v).c()) == null) ? v instanceof js2 ? ((js2) v).a : i26Var.getCancellationException() : c;
-    }
-
-    @Override // jc1
-    public final String y() {
-        return "AwaitContinuation";
+    @Override // java.lang.Runnable
+    public final void run() {
+        m26 m26Var;
+        byte b = this.a;
+        int i = this.c;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                if (i == sVar.G1 && (m26Var = sVar.a) != null) {
+                    ((jn1) m26Var).b.Hd.a(false, true);
+                    break;
+                }
+                break;
+            default:
+                if (i == sVar.G1) {
+                    sVar.v();
+                    sVar.setVisibility(4);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -5,7 +5,7 @@ import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Queue;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class zzmj extends zzmn implements Serializable {
     final int zza;
@@ -13,7 +13,7 @@ public final class zzmj extends zzmn implements Serializable {
 
     private zzmj(int i) {
         if (i < 0) {
-            ji6.j(zzmg.zza("maxSize (%s) must >= 0", Integer.valueOf(i)));
+            nn6.k(zzmg.zza("maxSize (%s) must >= 0", Integer.valueOf(i)));
             throw null;
         }
         this.zzb = new ArrayDeque(i);

@@ -1,62 +1,110 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class g66 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class g66 extends xsc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ byte d;
+    public final Iterator e;
+    public final /* synthetic */ Object f;
 
-    public g66(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public g66(isa isaVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = isaVar;
+        this.e = isaVar.c.iterator();
     }
 
-    public static g66 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (g66.class) {
-                        try {
-                            if (!e) {
-                                JLatexMathAndroid.init(a.b);
-                                e = true;
-                            }
-                        } finally {
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object next;
+        nif.q(this.b != 4);
+        int F = wz8.F(this.b);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((dz8) obj2).apply(next)) {
+                            obj = next;
+                            break;
                         }
                     }
-                }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        try {
-                            i = build.icon().getIconDepth();
-                        } catch (Throwable th) {
-                            cg4.g(th, true);
+                    this.b = 3;
+                    break;
+                case 1:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((isa) obj2).d.contains(next)) {
+                            obj = next;
+                            break;
                         }
                     }
-                    return new g66(createBitmap, intrinsicWidth, intrinsicHeight, i);
-                }
-            } catch (Throwable th2) {
-                cg4.g(th2, true);
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (!((e4b) ((isa) obj2).d).d.equals(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+            }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
             }
         }
-        return null;
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            wd5.o();
+            return null;
+        }
+        this.b = 2;
+        Object obj = this.c;
+        this.c = null;
+        return obj;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public g66(Iterator it, dz8 dz8Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = dz8Var;
+    }
+
+    public g66() {
+        super((byte) 0);
+        this.b = 2;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public g66(isa isaVar, byte b) {
+        this();
+        this.d = (byte) 2;
+        this.f = isaVar;
+        this.e = isaVar.c.iterator();
     }
 }

@@ -1,54 +1,68 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ee7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
-    public final /* synthetic */ m74 c;
-    public final /* synthetic */ ConcurrentHashMap d;
-    public final /* synthetic */ ConcurrentHashMap e;
+public final class ee7 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, we7 {
+    public de7 a;
+    public fe b;
+    public jj6 c;
 
-    public /* synthetic */ ee7(oj7 oj7Var, m74 m74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.c = m74Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+    @Override // we7
+    public final boolean P(de7 de7Var) {
+        return false;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        m74 m74Var = this.c;
-        oj7 oj7Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                m74Var.b(oj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.f3(new of7(oj7Var, m74Var, b2));
-                break;
-            case 1:
-                m74Var.b(oj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                bm.f3(new of7(oj7Var, m74Var, (byte) 2));
-                break;
-            default:
-                oj7 oj7Var2 = this.b;
-                cm7 messagesStorage = oj7Var2.getMessagesStorage();
-                m74 m74Var2 = this.c;
-                ArrayList arrayList = m74Var2.a;
-                ee7 ee7Var = new ee7(oj7Var2, m74Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new ly6(messagesStorage, arrayList, ee7Var, (byte) 3));
-                    break;
-                }
-                break;
+    @Override // we7
+    public final void f(de7 de7Var, boolean z) {
+        fe feVar;
+        if ((z || de7Var == this.a) && (feVar = this.b) != null) {
+            feVar.dismiss();
         }
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        de7 de7Var = this.a;
+        jj6 jj6Var = this.c;
+        ij6 ij6Var = jj6Var.f;
+        if (ij6Var == null) {
+            ij6Var = new ij6(jj6Var);
+            jj6Var.f = ij6Var;
+        }
+        de7Var.q(ij6Var.getItem(i), null, 0);
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.f(this.a, true);
+    }
+
+    @Override // android.content.DialogInterface.OnKeyListener
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        de7 de7Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
+                }
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                de7Var.c(true);
+                dialogInterface.dismiss();
+                return true;
+            }
+        }
+        return de7Var.performShortcut(i, keyEvent, 0);
     }
 }

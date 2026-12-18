@@ -1,35 +1,47 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o4d implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x4d b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class o4d implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ q4d c;
 
-    public /* synthetic */ o4d(x4d x4dVar, byte b) {
-        this.a = b;
-        this.b = x4dVar;
+    public o4d(q4d q4dVar, float f, float f2) {
+        this.c = q4dVar;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        x4d x4dVar = this.b;
-        switch (b) {
-            case 0:
-                x4dVar.s0((String) obj);
-                break;
-            case 1:
-                x4dVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
-            case 2:
-                x4dVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
-            default:
-                x4dVar.r0 = (TL_wallet.walletTransaction) obj;
-                break;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        q4d q4dVar = this.c;
+        if (q4dVar.T) {
+            q4dVar.Q = false;
+            q4dVar.requestLayout();
+            return false;
         }
+        ValueAnimator valueAnimator = q4dVar.h0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(q4dVar.N, 0.0f);
+        q4dVar.h0 = ofFloat;
+        ofFloat.addUpdateListener(q4dVar.i0);
+        q4dVar.h0.setDuration(300L);
+        q4dVar.h0.start();
+        float measuredWidth = this.a - ((q4dVar.getMeasuredWidth() - (q4dVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((q4dVar.getMeasuredHeight() - (q4dVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        q4dVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        q4dVar.setTranslationX(measuredWidth);
+        q4dVar.setTranslationY(measuredHeight);
+        q4dVar.setScaleX(0.23f);
+        q4dVar.setScaleY(0.23f);
+        q4dVar.animate().setListener(null).cancel();
+        q4dVar.animate().setListener(new ckb(this, (byte) 27)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(i83.f).start();
+        return false;
     }
 }

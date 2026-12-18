@@ -1,18 +1,65 @@
 // default package
 
-import dalvik.system.PathClassLoader;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class k3e extends PathClassLoader {
-    @Override // java.lang.ClassLoader
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+public final class k3e {
+    public final s0e a;
+    public boolean b;
+    public long c;
+    public long d;
+
+    public k3e(s0e s0eVar) {
+        if (s0eVar != null) {
+            this.a = s0eVar;
+        } else {
+            ild.c("ticker");
+            throw null;
         }
-        return super.loadClass(str, z);
+    }
+
+    public final void a() {
+        if (this.b) {
+            wzb.b("This stopwatch is already running.");
+        } else {
+            this.b = true;
+            this.d = this.a.a();
+        }
+    }
+
+    public final String toString() {
+        String str;
+        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
+        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
+        switch (f3e.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                wd5.i();
+                return null;
+        }
+        return ny6.m(format, " ", str);
     }
 }

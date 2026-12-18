@@ -1,32 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o77 implements py6, lz2 {
-    public final /* synthetic */ z77 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class o77 extends co9 {
+    public h87 A;
+    public final /* synthetic */ t77 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public /* synthetic */ o77(z77 z77Var) {
-        this.a = z77Var;
-    }
-
-    @Override // py6
-    public final void i(String str, ArrayList arrayList) {
-        z77 z77Var = this.a;
-        z77Var.O = arrayList;
-        z77Var.J = null;
-        z77Var.B0 = null;
-        z77Var.y = null;
-        z77Var.E = null;
-        z77Var.K = null;
-        z77Var.R = null;
-        z77Var.N = null;
-        z77Var.L = null;
-        z77Var.Q = null;
-        z77Var.f();
-        e87 e87Var = z77Var.W;
-        ArrayList arrayList2 = z77Var.O;
-        e87Var.a((arrayList2 == null || arrayList2.isEmpty()) ? false : true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o77(t77 t77Var, View view) {
+        super(view);
+        this.B = t77Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
+        v77 v77Var = t77Var.x;
+        this.z = nff.c(v77Var.H);
+        nff.i(v77Var.H, progressBar);
     }
 }

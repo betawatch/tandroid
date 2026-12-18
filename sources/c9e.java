@@ -1,25 +1,19 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class c9e {
-    public static final c9e b;
-    public static final c9e c;
-    public final CancellationException a;
+public final class c9e implements j58 {
+    public static final c9e a = new c9e();
 
     static {
-        if (skf.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new c9e(null);
-            b = new c9e(null);
-        }
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public c9e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,57 +1,62 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class fmf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int indexOf;
-        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i2, indexOf);
-            sb.append(b(objArr[i]));
-            i2 = indexOf + 2;
-            i++;
-        }
-        sb.append((CharSequence) str, i2, str.length());
-        if (i < length) {
-            String str2 = " [";
-            while (i < objArr.length) {
-                sb.append(str2);
-                sb.append(b(objArr[i]));
-                i++;
-                str2 = ", ";
-            }
-            sb.append(']');
-        }
-        return sb.toString();
-    }
+public final class fmf {
+    public static final fmf c = new fmf();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final uu6 a = new uu6((byte) 1);
 
-    public static String b(Object obj) {
-        if (obj == null) {
-            return "null";
+    public final xmf a(Class cls) {
+        xmf l;
+        Class cls2;
+        Charset charset = hef.a;
+        if (cls == null) {
+            ild.c("messageType");
+            return null;
         }
-        try {
-            return obj.toString();
-        } catch (Exception e) {
-            String name = obj.getClass().getName();
-            String hexString = Integer.toHexString(System.identityHashCode(obj));
-            String o = g37.o(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
-            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-            String name2 = e.getClass().getName();
-            StringBuilder sb = new StringBuilder(o.length() + 8 + name2.length() + 1);
-            g37.u(sb, "<", o, " threw ", name2);
-            sb.append(">");
-            return sb.toString();
+        ConcurrentHashMap concurrentHashMap = this.b;
+        xmf xmfVar = (xmf) concurrentHashMap.get(cls);
+        if (xmfVar != null) {
+            return xmfVar;
         }
+        Class cls3 = fnf.a;
+        if (!odf.class.isAssignableFrom(cls) && (cls2 = fnf.a) != null && !cls2.isAssignableFrom(cls)) {
+            nn6.k("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        smf zzb = ((wif) this.a.a).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (odf.class.isAssignableFrom(cls)) {
+                l = new zkf(fnf.d, gbf.a, zzb.a);
+            } else {
+                mpf mpfVar = fnf.b;
+                xaf xafVar = gbf.b;
+                if (xafVar == null) {
+                    wzb.b("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                l = new zkf(mpfVar, xafVar, zzb.a);
+            }
+        } else if (odf.class.isAssignableFrom(cls)) {
+            l = (zzb.d & 1) == 1 ? rkf.l(zzb, qlf.b, ahf.b, fnf.d, gbf.a, vjf.b) : rkf.l(zzb, qlf.b, ahf.b, fnf.d, null, vjf.b);
+        } else if ((zzb.d & 1) == 1) {
+            ulf ulfVar = qlf.a;
+            khf khfVar = ahf.a;
+            mpf mpfVar2 = fnf.b;
+            xaf xafVar2 = gbf.b;
+            if (xafVar2 == null) {
+                wzb.b("Protobuf runtime is not correctly loaded.");
+                return null;
+            }
+            l = rkf.l(zzb, ulfVar, khfVar, mpfVar2, xafVar2, vjf.a);
+        } else {
+            l = rkf.l(zzb, qlf.a, ahf.a, fnf.c, null, vjf.a);
+        }
+        xmf xmfVar2 = (xmf) concurrentHashMap.putIfAbsent(cls, l);
+        return xmfVar2 != null ? xmfVar2 : l;
     }
 }

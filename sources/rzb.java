@@ -1,37 +1,82 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rzb implements cnc {
+public final /* synthetic */ class rzb implements Vector.TLDeserializer {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a1c b;
 
-    public /* synthetic */ rzb(a1c a1cVar, byte b) {
+    public /* synthetic */ rzb(byte b) {
         this.a = b;
-        this.b = a1cVar;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        a1c a1cVar = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
             case 0:
-                a1cVar.p1 = ((Float) obj).floatValue();
-                a1cVar.z0.invalidate();
-                a1cVar.Y0();
-                break;
+                return TLRPC.TL_availableReaction.TLdeserialize(inputSerializedData, i, z);
             case 1:
-                a1cVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
-                a1cVar.W1 = true;
-                a1cVar.n1(true);
-                a1cVar.V1 = false;
-                break;
+                return TLRPC.BotInlineResult.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.Message.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.TL_forumTopic.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_chatAdminWithInvites.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_chatInviteImporter.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.DialogFilter.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.ForumTopic.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.Dialog.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.EmojiGroup.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_stickerPack.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.DialogPeer.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.TL_emojiLanguage.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.TL_readParticipantDate.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.TL_messages_searchCounter.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_dialogFilterSuggested.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.TL_transcriptionModel.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.TL_voipModel.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.TL_highScore.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.TL_missingInvitee.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.TL_messageViews.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.InlineQueryPeerType.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.TL_quickReply.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.savedDialog.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_savedReactionTag.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.TL_searchResultsCalendarPeriod.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_searchResultPosition.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.TL_sponsoredMessage.TLdeserialize(inputSerializedData, i, z);
             default:
-                a1cVar.Z0((ii1) obj);
-                break;
+                return TLRPC.TL_stickerKeyword.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

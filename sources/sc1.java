@@ -1,45 +1,43 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sc1 implements OnFailureListener {
+public final /* synthetic */ class sc1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uc1 b;
+    public final /* synthetic */ CameraView b;
 
-    public /* synthetic */ sc1(uc1 uc1Var, byte b) {
+    public /* synthetic */ sc1(CameraView cameraView, byte b) {
         this.a = b;
-        this.b = uc1Var;
+        this.b = cameraView;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        String str = "MSG_NULL";
-        uc1 uc1Var = this.b;
+        CameraView cameraView = this.b;
         switch (b) {
             case 0:
-                cg4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb.append(str);
-                uc1Var.a(sb.toString());
+                cameraView.lambda$resetCamera$4();
+                break;
+            case 1:
+                cameraView.lambda$new$7();
+                break;
+            case 2:
+                cameraView.lambda$toggleDual$2();
+                break;
+            case 3:
+                cameraView.lambda$switchCamera$3();
+                break;
+            case 4:
+                cameraView.lambda$onSurfaceTextureDestroyed$5();
+                break;
+            case 5:
+                cameraView.onSurfaceTextureUpdatedInternal();
                 break;
             default:
-                cg4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb2.append(str);
-                uc1Var.a(sb2.toString());
+                cameraView.lambda$enableDualInternal$0();
                 break;
         }
     }

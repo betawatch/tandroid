@@ -1,94 +1,40 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jfd extends efd implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final jfd x;
-    public transient ifd n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jfd implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nfd b;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new jfd(objArr, objArr);
+    public /* synthetic */ jfd(nfd nfdVar, byte b) {
+        this.a = b;
+        this.b = nfdVar;
     }
 
-    public jfd(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        int length = this.s.length;
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    return containsAll(set);
+    @Override // yvc
+    public final void a(Object obj) {
+        n7 n7Var;
+        byte b = this.a;
+        nfd nfdVar = this.b;
+        switch (b) {
+            case 0:
+                nfdVar.m0((String) obj);
+                break;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!nfdVar.isFinished && (n7Var = nfdVar.R) != null) {
+                    if (user != null) {
+                        cm.w1(n7Var);
+                        nfdVar.t0(null, user);
+                        break;
+                    } else {
+                        cm.f3(new kfd(nfdVar, (byte) 1));
+                        break;
+                    }
                 }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
+                break;
         }
-        return false;
-    }
-
-    @Override // efd
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // efd
-    public final int i() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        ifd ifdVar = this.n;
-        if (ifdVar == null) {
-            ffd ffdVar = hfd.n;
-            ifdVar = ifd.s;
-            this.n = ifdVar;
-        }
-        return ifdVar.listIterator(0);
-    }
-
-    @Override // efd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // efd
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
     }
 }

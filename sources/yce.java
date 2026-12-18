@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yce implements iz7 {
-    public static final yce a = new yce();
-
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class yce {
+    public static final int a(tt ttVar, Object obj, int i) {
+        int i2 = ttVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw null;
+        try {
+            int a = fw3.a(i2, i, ttVar.a);
+            if (a < 0 || j36.a(obj, ttVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && ttVar.a[i3] == i) {
+                if (j36.a(obj, ttVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && ttVar.a[i4] == i; i4--) {
+                if (j36.a(obj, ttVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            wg.b();
+            return 0;
+        }
     }
 }

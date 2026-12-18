@@ -1,43 +1,21 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xj6 implements fw2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ek6 b;
+public final class xj6 {
+    public final rp5 a;
+    public volatile vj6 b;
 
-    public /* synthetic */ xj6(ek6 ek6Var, byte b) {
-        this.a = b;
-        this.b = ek6Var;
+    public xj6(Looper looper, Object obj, String str) {
+        this.a = new rp5(looper);
+        mif.i(obj, "Listener must not be null");
+        mif.f(str);
+        this.b = new vj6(obj, str);
     }
 
-    @Override // fw2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        ek6 ek6Var = this.b;
-        switch (b) {
-            case 0:
-                ek6Var.m((Location) obj);
-                break;
-            default:
-                Integer num = (Integer) obj;
-                ek6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.b(new glc((byte) 25, ek6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.b(new yj6(ek6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.b(new vj6(ek6Var, (byte) 3));
-                    break;
-                }
-                break;
-        }
+    public final void a(wj6 wj6Var) {
+        this.a.execute(new vbe((Object) this, (Object) wj6Var, (byte) 13));
     }
 }

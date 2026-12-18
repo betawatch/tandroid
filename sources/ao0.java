@@ -1,185 +1,199 @@
 // default package
 
+import android.content.SharedPreferences;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.graphics.SurfaceTexture;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.scilab.forge.jlatexmath.ParseException;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.tgnet.TLObject;
-import org.webrtc.CallSessionFileRotatingLogSink;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.audio.JavaAudioDeviceModule;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ao0 implements ny7, vd, bnc, tva, uva, u01, rwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, gj9, iua, tf9, itc, wm0, bk, au5 {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ao0 implements yvc {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ ao0(ge1 ge1Var, int i, q41 q41Var) {
-        this.a = (byte) 19;
+    public /* synthetic */ ao0(ck1 ck1Var) {
+        this.a = (byte) 3;
     }
 
-    public static /* bridge */ /* synthetic */ RenderNode f(Object obj) {
-        return (RenderNode) obj;
-    }
-
-    public static /* synthetic */ void j(String str) {
-        throw new ParseException(str);
-    }
-
-    @Override // bk
-    public final void H(int i, int i2, boolean z) {
+    @Override // yvc
+    public final void a(Object obj) {
+        ug7 messageObject;
+        ug7 messageObject2;
         switch (this.a) {
-            case 27:
-                MediaController.y().A0(1, i, z, false);
+            case 0:
+                View view = (View) obj;
+                if (view instanceof fb) {
+                    ((fb) view).setChecked(false);
+                    break;
+                }
                 break;
-            default:
-                MediaController.y().A0(1, i, z, false);
-                break;
-        }
-    }
-
-    @Override // itc
-    public final void a(View view, RectF rectF) {
-        view.invalidate();
-    }
-
-    @Override // uva
-    public final void b(Object obj, float f) {
-        fy0 fy0Var = (fy0) obj;
-        fy0Var.c = f;
-        fy0Var.f.invalidate();
-        fy0Var.Y.setAlpha(f);
-        fy0Var.J();
-        fy0Var.H();
-    }
-
-    @Override // ny7
-    public final String c(int i) {
-        return String.format("%02d", Integer.valueOf(i * 5));
-    }
-
-    @Override // gj9
-    public final void call() {
-        throw null;
-    }
-
-    @Override // iua
-    public final float d(RecyclerView recyclerView) {
-        return kua.j(recyclerView);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
-    }
-
-    @Override // tva
-    public final float get(Object obj) {
-        return ((fy0) obj).c;
-    }
-
-    @Override // iua
-    public final RecyclerView h(View view) {
-        return ((pk1) view).a;
-    }
-
-    @Override // bnc
-    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override // rwa
-    public final void k(int i) {
-        if (i == 0) {
-            joa.z(3);
-            return;
-        }
-        if (i == 1) {
-            joa.z(0);
-        } else if (i == 2) {
-            joa.z(1);
-        } else if (i == 3) {
-            joa.z(2);
-        }
-    }
-
-    @Override // wm0
-    public final int m(cyb cybVar, boolean z) {
-        return TLObject.FLAG_31;
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        switch (this.a) {
             case 1:
-                deVar.dismiss();
                 break;
             case 2:
-                deVar.dismiss();
+                break;
+            case 3:
+                ck1.n1((View) obj);
+                break;
+            case 4:
+                View view2 = (View) obj;
+                if ((view2 instanceof bf2) && (messageObject = ((bf2) view2).getMessageObject()) != null) {
+                    messageObject.M1 = true;
+                    messageObject.H = true;
+                    break;
+                }
+                break;
+            case 5:
+                View view3 = (View) obj;
+                if ((view3 instanceof bf2) && (messageObject2 = ((bf2) view3).getMessageObject()) != null) {
+                    messageObject2.M1 = true;
+                    break;
+                }
                 break;
             case 6:
-                deVar.dismiss();
+                View view4 = (View) obj;
+                if (view4 instanceof wg9) {
+                    ((wg9) view4).c.invalidate();
+                    break;
+                }
                 break;
             case 7:
-                deVar.dismiss();
+                View view5 = (View) obj;
+                view5.setAlpha(1.0f);
+                view5.setTranslationX(0.0f);
+                view5.setTranslationY(0.0f);
+                break;
+            case 8:
+                ((View) obj).setTranslationY(0.0f);
+                break;
+            case 9:
+                ((yl3) ((View) obj)).invalidate();
+                break;
+            case 10:
+                break;
+            case 11:
+                View view6 = (View) obj;
+                if (view6 instanceof dz0) {
+                    ((dz0) view6).getTextView().invalidate();
+                    break;
+                } else {
+                    view6.invalidate();
+                    break;
+                }
+            case 12:
+                ((View) obj).invalidate();
+                break;
+            case 13:
+                ((kg5) obj).a();
                 break;
             case 14:
-                deVar.dismiss();
+                ((kg5) obj).b();
+                break;
+            case 15:
+                ((Boolean) obj).getClass();
+                break;
+            case 16:
+                break;
+            case 17:
+                View view7 = (View) obj;
+                if (view7 instanceof dd7) {
+                    dd7 dd7Var = (dd7) view7;
+                    dd7Var.b.invalidate();
+                    dd7Var.c.invalidate();
+                    break;
+                } else if (view7 instanceof wg9) {
+                    ((wg9) view7).c.invalidate();
+                    break;
+                } else {
+                    view7.invalidate();
+                    break;
+                }
+            case 18:
+                Long l = (Long) obj;
+                if (l != null && l.longValue() != Long.MAX_VALUE) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        S.presentFragment(ProfileActivity.i3(l.longValue()));
+                        break;
+                    }
+                } else {
+                    cm.f3(new us6((byte) 7));
+                    break;
+                }
+                break;
+            case 19:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                break;
+            case 20:
+                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 21:
+                RectF rectF = ProfileActivity.v7;
+                break;
+            case 22:
+                View view8 = (View) obj;
+                if (view8 instanceof wg9) {
+                    ((wg9) view8).d.a(false, true);
+                    break;
+                }
+                break;
+            case 23:
+                HashSet hashSet = (HashSet) obj;
+                String str = on6.D0().B.f;
+                hashSet.addAll(au9.j0());
+                SharedPreferences.Editor edit = ep7.e1().edit();
+                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
+                    edit.remove("translate_button_restricted_languages");
+                } else {
+                    edit.putStringSet("translate_button_restricted_languages", hashSet);
+                }
+                edit.putInt("translate_button_restricted_languages_version", 2).apply();
+                au9.s = false;
+                for (int i = 0; i < 4; i++) {
+                    try {
+                        ep7.s1(i).o4.g();
+                    } catch (Exception unused) {
+                    }
+                }
+                break;
+            case 24:
+                v18.e().k(((Boolean) obj).booleanValue() ? 101 : v18.m1, 4);
+                break;
+            case 25:
+                View view9 = (View) obj;
+                view9.setScaleX(1.0f);
+                view9.setScaleY(1.0f);
+                break;
+            case 26:
+                break;
+            case 27:
+                View view10 = (View) obj;
+                if (view10 instanceof pkb) {
+                    ((pkb) view10).a(true);
+                    break;
+                }
                 break;
             default:
-                deVar.dismiss();
+                View view11 = (View) obj;
+                if (view11 instanceof pkb) {
+                    ((pkb) view11).c(true);
+                    break;
+                }
                 break;
-        }
-    }
-
-    @Override // org.webrtc.audio.JavaAudioDeviceModule.SamplesReadyCallback
-    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
-        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
-    }
-
-    @Override // iua
-    public final /* synthetic */ void r(RecyclerView recyclerView) {
-        ss9.d(recyclerView);
-    }
-
-    @Override // au5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        Drawable t = imageReceiver.t();
-        if (t instanceof gb9) {
-            gb9 gb9Var = (gb9) t;
-            gb9Var.L(0);
-            gb9Var.stop();
-            gb9Var.P(false, 0.0f);
         }
     }
 
     public /* synthetic */ ao0(byte b) {
         this.a = b;
-    }
-
-    public /* synthetic */ ao0(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override // u01
-    public final void cancel() {
-    }
-
-    @Override // rwa
-    public final void p() {
-    }
-
-    @Override // au5
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override // au5
-    public final void x(int i, Drawable drawable) {
     }
 }

@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-final class zzhw extends fqb implements jw4 {
+final class zzhw extends gyb implements l05 {
     Object zza;
     int zzb;
     final /* synthetic */ zzib zzc;
@@ -11,23 +11,23 @@ final class zzhw extends fqb implements jw4 {
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhw(zzib zzibVar, String str, String str2, qz2 qz2Var) {
-        super(2, qz2Var);
+    public zzhw(zzib zzibVar, String str, String str2, v03 v03Var) {
+        super(2, v03Var);
         this.zzc = zzibVar;
         this.zzd = str;
         this.zze = str2;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        zzhw zzhwVar = new zzhw(this.zzc, this.zzd, this.zze, qz2Var);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        zzhw zzhwVar = new zzhw(this.zzc, this.zzd, this.zze, v03Var);
         zzhwVar.zzf = obj;
         return zzhwVar;
     }
 
-    @Override // jw4
+    @Override // l05
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhw) create((zzhk) obj, (qz2) obj2)).invokeSuspend(qjc.a);
+        return ((zzhw) create((zzhk) obj, (v03) obj2)).invokeSuspend(fsc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:35:0x0087, code lost:
@@ -45,7 +45,7 @@ final class zzhw extends fqb implements jw4 {
     /* JADX WARN: Type inference failed for: r0v2, types: [java.lang.Object] */
     /* JADX WARN: Type inference failed for: r0v25 */
     /* JADX WARN: Type inference failed for: r0v26 */
-    @Override // yg0
+    @Override // jh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -58,9 +58,9 @@ final class zzhw extends fqb implements jw4 {
         zzhk zzhkVar4;
         zzhk zzhkVar5;
         ?? r0 = this.zzb;
-        m03 m03Var = m03.a;
+        r13 r13Var = r13.a;
         if (r0 == 0) {
-            e9f.b(obj);
+            wjf.b(obj);
             zzhk zzhkVar6 = (zzhk) this.zzf;
             zzib zzibVar = this.zzc;
             String str2 = this.zzd;
@@ -68,7 +68,7 @@ final class zzhw extends fqb implements jw4 {
             this.zza = zzhkVar6;
             this.zzb = 1;
             obj = new zzhf(25, new zzhx(zzibVar, str2, null), null);
-            if (obj != m03Var) {
+            if (obj != r13Var) {
                 zzhkVar4 = zzhkVar6;
                 zzhkVar5 = zzhkVar6;
             }
@@ -76,20 +76,20 @@ final class zzhw extends fqb implements jw4 {
         if (r0 != 1) {
             if (r0 == 2) {
                 zzhk zzhkVar7 = (zzhk) this.zzf;
-                e9f.b(obj);
+                wjf.b(obj);
                 r0 = zzhkVar7;
                 return (String) obj;
             }
             if (r0 == 3) {
                 zzhk zzhkVar8 = (zzhk) this.zza;
                 zzhkVar = (zzhk) this.zzf;
-                e9f.b(obj);
+                wjf.b(obj);
                 zzhkVar2 = zzhkVar8;
                 this.zzf = zzhkVar;
                 this.zza = null;
                 this.zzb = 4;
                 obj = ((zzhf) obj).zza(zzhkVar2, this);
-                if (obj != m03Var) {
+                if (obj != r13Var) {
                     zzhkVar3 = zzhkVar;
                     zzib zzibVar2 = this.zzc;
                     String str3 = this.zzd;
@@ -98,26 +98,26 @@ final class zzhw extends fqb implements jw4 {
                     this.zza = zzhkVar3;
                     this.zzb = 5;
                     zzhfVar = new zzhf(24, new zzhy(zzibVar2, str3, str4, null), null);
-                    if (zzhfVar != m03Var) {
+                    if (zzhfVar != r13Var) {
                     }
                 }
             }
             if (r0 != 4) {
                 if (r0 != 5) {
                     String str5 = (String) this.zzf;
-                    e9f.b(obj);
+                    wjf.b(obj);
                     return str5;
                 }
                 zzhkVar3 = (zzhk) this.zza;
                 str = (String) this.zzf;
-                e9f.b(obj);
+                wjf.b(obj);
                 this.zzf = str;
                 this.zza = null;
                 this.zzb = 6;
-                return zzhj.zzb(zzhkVar3, (zzhf) obj, this) == m03Var ? str : m03Var;
+                return zzhj.zzb(zzhkVar3, (zzhf) obj, this) == r13Var ? str : r13Var;
             }
             zzhkVar3 = (zzhk) this.zzf;
-            e9f.b(obj);
+            wjf.b(obj);
             zzib zzibVar22 = this.zzc;
             String str32 = this.zzd;
             String str42 = (String) obj;
@@ -125,20 +125,20 @@ final class zzhw extends fqb implements jw4 {
             this.zza = zzhkVar3;
             this.zzb = 5;
             zzhfVar = new zzhf(24, new zzhy(zzibVar22, str32, str42, null), null);
-            if (zzhfVar != m03Var) {
+            if (zzhfVar != r13Var) {
                 str = str42;
                 obj = zzhfVar;
                 this.zzf = str;
                 this.zza = null;
                 this.zzb = 6;
-                if (zzhj.zzb(zzhkVar3, (zzhf) obj, this) == m03Var) {
+                if (zzhj.zzb(zzhkVar3, (zzhf) obj, this) == r13Var) {
                 }
             }
         }
         zzhk zzhkVar9 = (zzhk) this.zza;
         zzhk zzhkVar10 = (zzhk) this.zzf;
         try {
-            e9f.b(obj);
+            wjf.b(obj);
             zzhkVar4 = zzhkVar9;
             zzhkVar5 = zzhkVar10;
         } catch (Exception unused) {
@@ -150,14 +150,14 @@ final class zzhw extends fqb implements jw4 {
             this.zza = r0;
             this.zzb = 3;
             obj = new zzhf(23, new zzhu(zzibVar3, str6, null), null);
-            if (obj != m03Var) {
+            if (obj != r13Var) {
                 zzhkVar = r0;
                 zzhkVar2 = r0;
                 this.zzf = zzhkVar;
                 this.zza = null;
                 this.zzb = 4;
                 obj = ((zzhf) obj).zza(zzhkVar2, this);
-                if (obj != m03Var) {
+                if (obj != r13Var) {
                 }
             }
         }

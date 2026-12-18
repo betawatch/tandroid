@@ -1,42 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m53 implements Runnable {
+public final /* synthetic */ class m53 extends x05 implements l05 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p53 b;
-    public final /* synthetic */ Throwable c;
 
-    public /* synthetic */ m53(p53 p53Var, Throwable th, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m53(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
         this.a = b;
-        this.b = p53Var;
-        this.c = th;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Throwable th = this.c;
-        p53 p53Var = this.b;
-        switch (b) {
+    @Override // l05
+    public final Object invoke(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                a53 a53Var = p53Var.f;
-                if (a53Var != null) {
-                    a53Var.M(new l43(new i1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
-                }
+                ((j63) this.receiver).getClass();
+                break;
+            case 1:
+                ((j63) this.receiver).getClass();
+                break;
+            case 2:
+                ((j63) this.receiver).getClass();
+                break;
+            case 3:
+                ((j63) this.receiver).getClass();
+                break;
             default:
-                a53 a53Var2 = p53Var.f;
-                if (a53Var2 != null) {
-                    a53Var2.M(new n33(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
-                }
+                ((j63) this.receiver).getClass();
+                break;
         }
+        return j63.b((String) obj, (String) obj2);
     }
 }

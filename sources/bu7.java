@@ -1,48 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bu7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eu7 b;
-    public final /* synthetic */ m3a c;
-    public final /* synthetic */ String d;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-    public /* synthetic */ bu7(eu7 eu7Var, m3a m3aVar, String str, byte b) {
-        this.a = b;
-        this.b = eu7Var;
-        this.c = m3aVar;
-        this.d = str;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class bu7 extends b66 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
+
+    public bu7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        m3a m3aVar = this.c;
-        eu7 eu7Var = this.b;
-        switch (b) {
-            case 0:
-                m3aVar.dismiss();
-                bm.g(str);
-                m41.b0(eu7Var.a).i(ki6.M0(2131742754, null)).j();
-                break;
-            case 1:
-                eu7Var.getClass();
-                m3aVar.dismiss();
-                bm.g("@".concat(str));
-                m41.b0(eu7Var.a).i(ki6.M0(2131743223, null)).j();
-                break;
-            case 2:
-                m3aVar.dismiss();
-                bm.g(str);
-                m41.b0(eu7Var.a).i(ki6.M0(2131752528, null)).j();
-                break;
-            default:
-                m3aVar.dismiss();
-                bm.g(str);
-                m41.b0(eu7Var.a).i(ki6.M0(2131745977, null)).j();
-                break;
+    @Override // b66
+    public final String toString() {
+        return b66.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+    }
+
+    public final bu7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            bu7 bu7Var = (bu7) arrayList.get(i2);
+            if (bu7Var.b == i) {
+                return bu7Var;
+            }
         }
+        return null;
+    }
+
+    public final cu7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            cu7 cu7Var = (cu7) arrayList.get(i2);
+            if (cu7Var.b == i) {
+                return cu7Var;
+            }
+        }
+        return null;
     }
 }

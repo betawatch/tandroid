@@ -1,183 +1,162 @@
 // default package
 
-import android.os.SystemClock;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class lz9 extends sg6 {
-    public static final ArrayList Z = new ArrayList();
-    public static final ArrayList a0 = new ArrayList();
-    public r0a O;
-    public boolean P;
-    public gz9 Q;
-    public long R;
-    public long S;
-    public long T;
-    public q0a U;
-    public kz9 V;
-    public volatile int W;
-    public volatile int X;
-    public ug6 Y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lz9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nz9 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static void I(q0a q0aVar, Runnable runnable) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        Object[] objArr = 0;
-        int i = 0;
-        while (true) {
-            ArrayList arrayList3 = Z;
-            if (i >= arrayList3.size()) {
-                break;
-            }
-            lz9 lz9Var = (lz9) arrayList3.get(i);
-            if (lz9Var.U == q0aVar) {
-                lz9Var.V = new kz9(lz9Var, q0aVar);
-            }
-            r0a r0aVar = lz9Var.O;
-            if (r0aVar != null) {
-                arrayList.add(r0aVar);
-                arrayList2.add(lz9Var.V);
-            }
-            i++;
-        }
-        ArrayList arrayList4 = new ArrayList(a0);
-        int size = arrayList4.size() + arrayList.size();
-        if (size == 0) {
-            if (runnable != null) {
-                runnable.run();
+    public /* synthetic */ lz9(nz9 nz9Var, byte b) {
+        this.a = b;
+        this.b = nz9Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x00a8, code lost:
+    
+        if (r2.length() >= r3) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x0103, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x0176, code lost:
+    
+        r0.recycle();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x013f, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x016a, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0174, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Bitmap bitmap;
+        byte b = this.a;
+        byte b2 = 2;
+        String str = null;
+        nz9 nz9Var = this.b;
+        switch (b) {
+            case 0:
+                String str2 = nz9Var.b;
+                TLRPC.Document document = nz9Var.r;
+                if (document != null && !TextUtils.isEmpty(str2)) {
+                    try {
+                        String str3 = document.mime_type;
+                        String lowerCase = str3 == null ? "" : str3.toLowerCase();
+                        bitmap = lowerCase.startsWith("image/") ? py5.H(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? noa.q(1, str2) : null;
+                        if (bitmap != null) {
+                            try {
+                                ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+                                int size = arrayList.size();
+                                int i = 0;
+                                while (true) {
+                                    if (i < size) {
+                                        TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
+                                        i++;
+                                        if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
+                                        }
+                                    } else {
+                                        TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
+                                        tL_documentAttributeImageSize.w = bitmap.getWidth();
+                                        tL_documentAttributeImageSize.h = bitmap.getHeight();
+                                        document.attributes.add(tL_documentAttributeImageSize);
+                                    }
+                                }
+                                TLRPC.PhotoSize V = py5.V(bitmap, 320.0f, 320.0f, 80, false);
+                                if (V != null) {
+                                    document.thumbs.clear();
+                                    document.thumbs.add(V);
+                                    document.flags |= 1;
+                                    kj4.H(nz9Var.a);
+                                    File L = kj4.L(V, null, true, true);
+                                    if (L != null && L.exists()) {
+                                        str = L.getAbsolutePath();
+                                    }
+                                    break;
+                                } else {
+                                    break;
+                                }
+                            } catch (Throwable unused) {
+                                if (bitmap != null) {
+                                    break;
+                                }
+                                nz9Var.J = str;
+                                cm.f3(new lz9(nz9Var, b2));
+                                return;
+                            }
+                        } else if (bitmap != null) {
+                            break;
+                        }
+                    } catch (Throwable unused2) {
+                        bitmap = null;
+                    }
+                }
+                nz9Var.J = str;
+                cm.f3(new lz9(nz9Var, b2));
                 return;
-            }
-            return;
-        }
-        hz9 hz9Var = new hz9(new int[]{size}, runnable, objArr == true ? 1 : 0);
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((r0a) arrayList.get(i2)).l((q0a) arrayList2.get(i2), hz9Var);
-        }
-        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-            r0a r0aVar2 = (r0a) arrayList4.get(i3);
-            r0aVar2.getClass();
-            if (!r0aVar2.b.post(new k0a(r0aVar2, hz9Var, (byte) 1))) {
-                hz9Var.run();
-            }
-        }
-    }
-
-    public final void J() {
-        if (this.w) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.R;
-        long min = j == 0 ? 4000L : Math.min(j << 1, 60000L);
-        this.R = min;
-        this.S = min + elapsedRealtime;
-        this.T = elapsedRealtime;
-        n();
-    }
-
-    public final void K() {
-        if (this.w) {
-            return;
-        }
-        this.P = true;
-        if (this.Q != null || this.F) {
-            return;
-        }
-        long elapsedRealtime = this.S - SystemClock.elapsedRealtime();
-        if (elapsedRealtime <= 0) {
-            J();
-            return;
-        }
-        cg4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
-        gz9 gz9Var = new gz9(this, (byte) 0);
-        this.Q = gz9Var;
-        bm.g3(gz9Var, elapsedRealtime);
-    }
-
-    public final void L(q0a q0aVar) {
-        if (this.U != q0aVar) {
-            this.U = q0aVar;
-            kz9 kz9Var = q0aVar != null ? new kz9(this, q0aVar) : null;
-            this.V = kz9Var;
-            r0a r0aVar = this.O;
-            if (r0aVar != null) {
-                r0aVar.l(kz9Var, null);
-            }
-        }
-    }
-
-    @Override // sg6
-    public final void a() {
-        r0a r0aVar = this.O;
-        if (r0aVar != null) {
-            r0aVar.b.post(new gu(r0aVar, this.H, (byte) 5));
-        }
-    }
-
-    @Override // sg6
-    public final void d() {
-        L(null);
-    }
-
-    @Override // sg6
-    public final boolean q() {
-        return true;
-    }
-
-    @Override // sg6
-    public final void t() {
-        gz9 gz9Var = this.Q;
-        if (gz9Var != null) {
-            bm.r(gz9Var);
-            this.Q = null;
-        }
-        byte b = 0;
-        this.P = false;
-        r0a r0aVar = this.O;
-        if (r0aVar != null) {
-            this.O = null;
-            this.V = null;
-            a0.add(r0aVar);
-            iz9 iz9Var = new iz9(r0aVar, b);
-            if (!r0aVar.b.post(new k0a(r0aVar, iz9Var, (byte) 1))) {
-                iz9Var.run();
-            }
-        }
-        Z.remove(this);
-    }
-
-    @Override // sg6
-    public final void v() {
-        if (this.R == 0 || SystemClock.elapsedRealtime() - this.T < 60000) {
-            return;
-        }
-        this.R = 0L;
-        this.S = 0L;
-    }
-
-    @Override // sg6
-    public final void w(TLRPC.TL_error tL_error) {
-        bm.f3(new wy9((Object) this, (Object) tL_error, (byte) 3));
-    }
-
-    @Override // sg6
-    public final void x() {
-        K();
-    }
-
-    @Override // sg6
-    public final void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z) {
-        bm.f3(new gz9(this, (byte) 1));
-    }
-
-    @Override // sg6
-    public final void z(boolean z) {
-        r0a r0aVar = this.O;
-        if (r0aVar != null) {
-            r0aVar.k(z);
+            case 1:
+                String str4 = nz9Var.b;
+                try {
+                    BitmapFactory.Options options = new BitmapFactory.Options();
+                    options.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(str4, options);
+                    String str5 = options.outMimeType;
+                    boolean z = str5 != null && (str5.equalsIgnoreCase("image/jpeg") || str5.equalsIgnoreCase("image/jpg"));
+                    float a1 = cm.a1(false);
+                    Bitmap H = py5.H(str4, null, a1, a1, true);
+                    if (H == null) {
+                        H = py5.H(str4, null, 800.0f, 800.0f, true);
+                    }
+                    if (H != null) {
+                        File file = new File(kj4.A(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
+                        try {
+                            FileOutputStream fileOutputStream = new FileOutputStream(file);
+                            try {
+                                boolean compress = H.compress(Bitmap.CompressFormat.JPEG, 89, fileOutputStream);
+                                fileOutputStream.close();
+                                if (compress && file.length() > 0) {
+                                    if (z) {
+                                        long length = new File(str4).length();
+                                        if (length > 0) {
+                                            break;
+                                        }
+                                    }
+                                    str4 = file.getAbsolutePath();
+                                }
+                            } finally {
+                            }
+                        } finally {
+                            H.recycle();
+                        }
+                    }
+                } catch (Throwable unused3) {
+                }
+                cm.f3(new ay9(nz9Var, str4, (byte) 2));
+                return;
+            default:
+                if (nz9Var.x || nz9Var.y) {
+                    return;
+                }
+                nz9Var.a(nz9Var.b);
+                return;
         }
     }
 }

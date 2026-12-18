@@ -1,55 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qe implements Runnable {
+public final /* synthetic */ class qe implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ de b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ qe(de deVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = deVar;
+    public /* synthetic */ qe(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        de deVar = this.b;
-        Context context = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                if (deVar != null) {
-                    deVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
-                v11.u(context, ki6.M0(2131752870, null));
                 break;
             case 1:
-                if (deVar != null) {
-                    deVar.dismiss();
-                }
-                v11.u(context, ki6.M0(2131752870, null));
+                runnable.run();
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                runnable.run();
                 break;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        deVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                    }
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ qe(de deVar, Context context, byte b) {
-        this.a = b;
-        this.b = deVar;
-        this.c = context;
     }
 }

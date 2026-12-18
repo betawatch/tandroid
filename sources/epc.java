@@ -1,285 +1,351 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.util.LongSparseArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class epc extends Drawable {
-    public static final int[] r = {10, 7, 26, 16, 10, 25};
-    public final Paint a;
-    public final TextPaint b;
-    private Path c;
-    public boolean d;
-    public final boolean e;
-    private Path f;
-    public int g;
-    public float h;
-    public float i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public long m;
-    public dpc n;
-    public long o;
-    public String p;
-    public float q;
+public final class epc extends FrameLayout implements r18 {
+    public sn9 H;
+    public int I;
+    public boolean J;
+    public boolean K;
+    public boolean L;
+    public boolean M;
+    public boolean N;
+    public long O;
+    public ValueAnimator P;
+    public boolean Q;
+    public boolean R;
+    public final TLRPC.StickerSetCovered S;
+    public final f6c T;
+    public float U;
+    public final Paint V;
+    public final int a;
+    public final bpc b;
+    public final TLRPC.StickerSetCovered[] c;
+    public final LongSparseArray d;
+    public final LongSparseArray e;
+    public final View f;
+    public final toc h;
+    public final uoc n;
+    public final voc r;
+    public final dpc s;
+    public final smb w;
+    public final FrameLayout x;
+    public e y;
 
-    public epc(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.c = new Path();
-        this.q = 1.0f;
-        this.e = z;
-        paint.setColor(-1);
-        textPaint.setColor(-1);
-        textPaint.setTextSize(bm.M(12.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        this.c.reset();
-        int i = 0;
-        while (true) {
-            Path path = this.c;
-            if (i >= 3) {
-                path.close();
+    public epc(Context context, final bpc bpcVar, TLRPC.StickerSetCovered[] stickerSetCoveredArr, LongSparseArray longSparseArray, LongSparseArray longSparseArray2, TLRPC.StickerSetCovered stickerSetCovered, f6c f6cVar) {
+        super(context);
+        int i = ztc.w0;
+        this.a = i;
+        this.U = 1.0f;
+        this.V = new Paint();
+        this.b = bpcVar;
+        this.c = stickerSetCoveredArr;
+        this.d = longSparseArray;
+        this.e = longSparseArray2;
+        this.S = stickerSetCovered;
+        this.T = f6cVar;
+        dpc dpcVar = new dpc(this, context);
+        this.s = dpcVar;
+        this.w = new smb(context, new soc(this, bpcVar), stickerSetCoveredArr, longSparseArray, longSparseArray2, f6cVar);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        m7c.h(j6c.b5, f6cVar, frameLayout);
+        toc tocVar = new toc(this, context, f6cVar);
+        this.h = tocVar;
+        tocVar.setHint(on6.M0(2131745309, null));
+        frameLayout.addView(tocVar, zdf.e(-1, -1, 48));
+        uoc uocVar = new uoc(this, context, bpcVar);
+        this.n = uocVar;
+        final fj9 fj9Var = new fj9(this, (byte) 28);
+        uocVar.setOnTouchListener(new View.OnTouchListener() { // from class: roc
+            @Override // android.view.View.OnTouchListener
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                fj9 fj9Var2 = fj9Var;
+                return bpcVar.e(epc.this.n, fj9Var2, motionEvent);
+            }
+        });
+        uocVar.setOverScrollMode(2);
+        uocVar.setClipToPadding(false);
+        uocVar.setItemAnimator(null);
+        uocVar.setLayoutAnimation(null);
+        voc vocVar = new voc(this, cm.M(58.0f), uocVar);
+        this.r = vocVar;
+        uocVar.setLayoutManager(vocVar);
+        vocVar.O = new woc(this);
+        uocVar.setOnScrollListener(new xoc(this));
+        uocVar.setAdapter(dpcVar);
+        uocVar.setOnItemClickListener(fj9Var);
+        addView(uocVar, zdf.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        View view = new View(context);
+        this.f = view;
+        m7c.h(j6c.P5, f6cVar, view);
+        view.setAlpha(0.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, cm.h1());
+        layoutParams.topMargin = cm.M(58.0f);
+        addView(view, layoutParams);
+        addView(frameLayout, zdf.e(-1, 58, 51));
+        d();
+        v18 f = v18.f(i);
+        f.b(this, v18.z0);
+        f.b(this, v18.B0);
+    }
+
+    private void setShadowVisible(boolean z) {
+        if (this.K != z) {
+            this.K = z;
+            wz8.t(this.f.animate(), z ? 1.0f : 0.0f, 200L);
+        }
+    }
+
+    public final void a(boolean z) {
+        this.Q = z;
+        if (!z) {
+            ValueAnimator valueAnimator = this.P;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                this.P.cancel();
+                this.P = null;
                 return;
             }
-            int[] iArr = r;
-            int i2 = i << 1;
-            if (i == 0) {
-                path.moveTo(bm.M(iArr[i2]), bm.M(iArr[i2 + 1]));
-            } else {
-                path.lineTo(bm.M(iArr[i2]), bm.M(iArr[i2 + 1]));
-            }
-            i++;
-        }
-    }
-
-    public final void a() {
-        dpc dpcVar = this.n;
-        if (dpcVar != null) {
-            dpcVar.invalidate();
-        } else {
-            invalidateSelf();
-        }
-    }
-
-    public final void b(boolean z) {
-        boolean z2 = this.d;
-        if (z2 == z && this.h >= 1.0f && this.k) {
             return;
         }
-        if (z2 != z) {
-            this.o = 0L;
-            this.p = null;
+        if (getContentTopOffset() <= 0 || this.P != null) {
+            return;
         }
-        this.d = z;
-        this.j = true;
-        this.h = 0.0f;
-        invalidateSelf();
+        int contentTopOffset = getContentTopOffset();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.P = ofFloat;
+        ofFloat.addUpdateListener(new apc(this, contentTopOffset));
+        this.P.addListener(new ckb(this, (byte) 19));
+        this.P.setDuration(250L);
+        this.P.setInterpolator(kb.w);
+        this.P.start();
     }
 
-    public final void c(boolean z) {
-        if (this.k != z) {
-            this.k = z;
-            this.p = null;
-            this.o = 0L;
-            this.h = 0.0f;
+    public final void b(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet) {
+        if (stickerSet != null) {
+            inputStickerSet = new TLRPC.TL_inputStickerSetID();
+            inputStickerSet.access_hash = stickerSet.access_hash;
+            inputStickerSet.id = stickerSet.id;
+        }
+        TLRPC.InputStickerSet inputStickerSet2 = inputStickerSet;
+        if (inputStickerSet2 != null) {
+            bpc bpcVar = this.b;
+            bpcVar.getClass();
+            lmb lmbVar = new lmb(getContext(), this.y, inputStickerSet2, null, bpcVar instanceof e64 ? new yoc(this) : null, this.T);
+            lmbVar.c2 = false;
+            lmbVar.V1 = new zoc(this, inputStickerSet2);
+            this.y.showDialog(lmbVar);
         }
     }
 
-    public final void d(boolean z) {
-        this.l = z;
-        a();
+    public final boolean c() {
+        uoc uocVar = this.n;
+        int childCount = uocVar.getChildCount();
+        View view = this.f;
+        FrameLayout frameLayout = this.x;
+        if (childCount <= 0) {
+            int paddingTop = uocVar.getPaddingTop();
+            this.I = paddingTop;
+            uocVar.setTopGlowOffset(paddingTop);
+            frameLayout.setTranslationY(this.I);
+            view.setTranslationY(this.I);
+            setShadowVisible(false);
+            return true;
+        }
+        View childAt = uocVar.getChildAt(0);
+        for (int i = 1; i < uocVar.getChildCount(); i++) {
+            View childAt2 = uocVar.getChildAt(i);
+            if (childAt2.getTop() < childAt.getTop()) {
+                childAt = childAt2;
+            }
+        }
+        lm9 lm9Var = (lm9) uocVar.J(childAt);
+        int top = childAt.getTop() - cm.M(58.0f);
+        int i2 = (top <= 0 || lm9Var == null || lm9Var.b() != 0) ? 0 : top;
+        setShadowVisible(top < 0);
+        if (this.I == i2) {
+            return false;
+        }
+        this.I = i2;
+        uocVar.setTopGlowOffset(cm.M(58.0f) + i2);
+        frameLayout.setTranslationY(this.I);
+        view.setTranslationY(this.I);
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int width = ((bounds.width() - bm.M(32.0f)) / 2) + bounds.left;
-        int height = ((bounds.height() - bm.M(32.0f)) / 2) + bounds.top;
-        int f = this.d ? ss9.f(16.0f, bounds.width() / 4, width) : ss9.v(16.0f, bounds.width() / 4, width);
-        canvas.save();
-        if (this.e) {
-            Path path = this.f;
-            if (path == null) {
-                path = new Path();
-                this.f = path;
-            }
-            int i = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
-            if (this.g != i) {
-                path.reset();
-                RectF rectF = bm.P;
-                rectF.set(bounds);
-                this.f.addOval(rectF, Path.Direction.CCW);
-                this.g = i;
-            }
-            canvas.clipPath(this.f);
-        } else {
-            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
+    public final void d() {
+        uoc uocVar = this.n;
+        gn9 adapter = uocVar.getAdapter();
+        dpc dpcVar = this.s;
+        if (adapter == dpcVar) {
+            dpcVar.getClass();
+            return;
         }
-        boolean z = this.k;
-        TextPaint textPaint = this.b;
-        Paint paint = this.a;
-        if (z) {
-            float f2 = this.h;
-            if (f2 <= 0.7f) {
-                paint.setAlpha((int) (Math.min(1.0f, f2 / 0.3f) * 80.0f));
-                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
-            } else {
-                paint.setAlpha((int) ((1.0f - ((f2 - 0.7f) / 0.3f)) * 80.0f));
-                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
+        this.w.getClass();
+        int childCount = uocVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = uocVar.getChildAt(i);
+            if (childAt instanceof mlb) {
+                mlb mlbVar = (mlb) childAt;
+                mlbVar.d();
+                mlbVar.e();
             }
-        } else {
-            paint.setAlpha((int) (this.i * 80.0f));
-            textPaint.setAlpha((int) (this.i * 255.0f));
         }
-        canvas.drawCircle(((Math.max(bounds.width(), bounds.height()) / 4) * (this.d ? -1 : 1)) + f, bm.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
-        canvas.restore();
-        String str = this.p;
-        if (str != null) {
-            canvas.drawText(str, (bm.M(32.0f) * (this.d ? -1 : 1)) + f, bm.M(15.0f) + bm.M(32.0f) + height, textPaint);
-        }
-        canvas.save();
-        float f3 = this.q;
-        float f4 = f;
-        float f5 = height;
-        canvas.scale(f3, f3, f4, (bm.M(32.0f) / 2.0f) + f5);
-        if (this.d) {
-            canvas.rotate(180.0f, f4, (bm.M(32.0f) / 2) + height);
-        }
-        canvas.translate(f4, f5);
-        float f6 = this.h;
-        if (f6 <= 0.6f) {
-            int min = f6 < 0.4f ? Math.min(uv7.d4, (int) ((f6 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f6 - 0.4f) / 0.2f)) * 255.0f);
-            if (!this.k) {
-                min = (int) (min * this.i);
-            }
-            paint.setAlpha(min);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(bm.M(18.0f), 0.0f);
-        float f7 = this.h;
-        if (f7 >= 0.2f && f7 <= 0.8f) {
-            float f8 = f7 - 0.2f;
-            int min2 = f8 < 0.4f ? Math.min(uv7.d4, (int) ((f8 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f8 - 0.4f) / 0.2f)) * 255.0f);
-            if (!this.k) {
-                min2 = (int) (min2 * this.i);
-            }
-            paint.setAlpha(min2);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(bm.M(18.0f), 0.0f);
-        float f9 = this.h;
-        if (f9 >= 0.4f && f9 <= 1.0f) {
-            float f10 = f9 - 0.4f;
-            int min3 = f10 < 0.4f ? Math.min(uv7.d4, (int) ((f10 * 255.0f) / 0.2f)) : (int) ((1.0f - ((f10 - 0.4f) / 0.2f)) * 255.0f);
-            if (!this.k) {
-                min3 = (int) (min3 * this.i);
-            }
-            paint.setAlpha(min3);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.restore();
-        if (this.j) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.m;
-            if (j > 17) {
-                j = 17;
-            }
-            this.m = currentTimeMillis;
-            float f11 = this.h;
-            if (f11 < 1.0f) {
-                float f12 = (j / 800.0f) + f11;
-                this.h = f12;
-                if (this.k) {
-                    if (f12 >= 1.0f) {
-                        this.h = 0.0f;
-                        this.j = false;
-                        this.o = 0L;
-                        this.p = null;
-                    }
-                } else if (f12 >= 1.0f) {
-                    if (this.l) {
-                        this.h = 0.0f;
-                    } else {
-                        this.h = 1.0f;
-                    }
+    }
+
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = v18.z0;
+        uoc uocVar = this.n;
+        dpc dpcVar = this.s;
+        if (i == i3) {
+            if (((Integer) objArr[0]).intValue() == 0) {
+                if (!this.N) {
+                    dpcVar.G();
+                    return;
                 }
-                a();
-            }
-            if (this.k) {
+                gn9 adapter = uocVar.getAdapter();
+                if (adapter != null) {
+                    adapter.n(0, adapter.b(), 0);
+                    return;
+                }
                 return;
             }
-            boolean z2 = this.l;
-            float f13 = this.i;
-            if (z2) {
-                if (f13 != 1.0f) {
-                    this.i = f13 + 0.10666667f;
-                    a();
+            return;
+        }
+        if (i == v18.B0) {
+            if (this.O != l47.d0(this.a).Z()) {
+                this.N = false;
+            }
+            if (!this.N) {
+                dpcVar.G();
+                return;
+            }
+            gn9 adapter2 = uocVar.getAdapter();
+            if (adapter2 != null) {
+                adapter2.n(0, adapter2.b(), 0);
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        TLRPC.StickerSetCovered stickerSetCovered;
+        int i;
+        int i2;
+        float f = this.U;
+        if (f != 0.0f && (stickerSetCovered = this.S) != null) {
+            float f2 = f - 0.0053333333f;
+            this.U = f2;
+            if (f2 < 0.0f) {
+                this.U = 0.0f;
+            } else {
+                invalidate();
+            }
+            Integer num = (Integer) this.s.h.get(stickerSetCovered);
+            if (num != null) {
+                int intValue = num.intValue();
+                voc vocVar = this.r;
+                View m = vocVar.m(intValue);
+                if (m != null) {
+                    i = (int) m.getY();
+                    i2 = m.getMeasuredHeight() + ((int) m.getY());
+                } else {
+                    i = -1;
+                    i2 = -1;
                 }
-            } else if (f13 != 0.0f) {
-                this.i = f13 - 0.10666667f;
-                a();
+                View m2 = vocVar.m(num.intValue() + 1);
+                if (m2 != null) {
+                    if (m == null) {
+                        i = (int) m2.getY();
+                    }
+                    i2 = m2.getMeasuredHeight() + ((int) m2.getY());
+                }
+                if (m != null || m2 != null) {
+                    int v0 = j6c.v0(null, j6c.xi, false);
+                    Paint paint = this.V;
+                    paint.setColor(v0);
+                    float f3 = this.U;
+                    paint.setAlpha((int) ((f3 < 0.06f ? f3 / 0.06f : 1.0f) * 25.5f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
+                    super.dispatchDraw(canvas2);
+                }
             }
-            float f14 = this.i;
-            if (f14 < 0.0f) {
-                this.i = 0.0f;
-            } else if (f14 > 1.0f) {
-                this.i = 1.0f;
-            }
+        }
+        canvas2 = canvas;
+        super.dispatchDraw(canvas2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.J = false;
+        boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+        if (!this.J) {
+            MotionEvent obtain = MotionEvent.obtain(motionEvent);
+            this.n.dispatchTouchEvent(obtain);
+            obtain.recycle();
+        }
+        return dispatchTouchEvent;
+    }
+
+    public int getContentTopOffset() {
+        return this.I;
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        this.n.getAdapter().g(r2.b() - 1);
+        this.M = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        Integer num;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.M) {
+            return;
+        }
+        this.M = true;
+        dpc dpcVar = this.s;
+        dpcVar.G();
+        TLRPC.StickerSetCovered stickerSetCovered = this.S;
+        if (stickerSetCovered == null || (num = (Integer) dpcVar.h.get(stickerSetCovered)) == null) {
+            return;
+        }
+        this.r.g1(num.intValue(), cm.M(58.0f) + (-this.n.getPaddingTop()));
+    }
+
+    public void setContentViewPaddingTop(int i) {
+        int M = cm.M(58.0f) + i;
+        uoc uocVar = this.n;
+        if (uocVar.getPaddingTop() != M) {
+            this.L = true;
+            uocVar.setPadding(0, M, 0, 0);
+            this.L = false;
         }
     }
 
-    public final void e(long j) {
-        this.o = j;
-        if (j >= 1000) {
-            this.p = ki6.G((int) (j / 1000), "Seconds", new Object[0]);
-        } else {
-            this.p = null;
-        }
+    public void setOnScrollListener(sn9 sn9Var) {
+        this.H = sn9Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        return bm.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        return bm.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public void setParentFragment(e eVar) {
+        this.y = eVar;
     }
 }

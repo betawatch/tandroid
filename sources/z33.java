@@ -1,124 +1,2124 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.util.Base64;
+import android.util.JsonReader;
+import j$.util.DesugarCollections;
+import java.io.IOException;
+import java.io.StringReader;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.List;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class z33 extends fg9 {
-    public final /* synthetic */ a43 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class z33 {
+    public static final ah3 a;
 
-    public z33(a43 a43Var) {
-        this.c = a43Var;
+    static {
+        o86 o86Var = new o86();
+        n70 n70Var = n70.a;
+        o86Var.a(x33.class, n70Var);
+        o86Var.a(w90.class, n70Var);
+        v70 v70Var = v70.a;
+        o86Var.a(w33.class, v70Var);
+        o86Var.a(ha0.class, v70Var);
+        s70 s70Var = s70.a;
+        o86Var.a(e33.class, s70Var);
+        o86Var.a(ia0.class, s70Var);
+        t70 t70Var = t70.a;
+        o86Var.a(d33.class, t70Var);
+        o86Var.a(ja0.class, t70Var);
+        l80 l80Var = l80.a;
+        o86Var.a(v33.class, l80Var);
+        o86Var.a(hb0.class, l80Var);
+        k80 k80Var = k80.a;
+        o86Var.a(u33.class, k80Var);
+        o86Var.a(gb0.class, k80Var);
+        u70 u70Var = u70.a;
+        o86Var.a(f33.class, u70Var);
+        o86Var.a(la0.class, u70Var);
+        f80 f80Var = f80.a;
+        o86Var.a(t33.class, f80Var);
+        o86Var.a(na0.class, f80Var);
+        w70 w70Var = w70.a;
+        o86Var.a(n33.class, w70Var);
+        o86Var.a(pa0.class, w70Var);
+        y70 y70Var = y70.a;
+        o86Var.a(l33.class, y70Var);
+        o86Var.a(qa0.class, y70Var);
+        b80 b80Var = b80.a;
+        o86Var.a(k33.class, b80Var);
+        o86Var.a(ua0.class, b80Var);
+        c80 c80Var = c80.a;
+        o86Var.a(j33.class, c80Var);
+        o86Var.a(wa0.class, c80Var);
+        z70 z70Var = z70.a;
+        o86Var.a(h33.class, z70Var);
+        o86Var.a(sa0.class, z70Var);
+        l70 l70Var = l70.a;
+        o86Var.a(x23.class, l70Var);
+        o86Var.a(z90.class, l70Var);
+        k70 k70Var = k70.a;
+        o86Var.a(w23.class, k70Var);
+        o86Var.a(aa0.class, k70Var);
+        q70 q70Var = q70.a;
+        o86Var.a(c33.class, q70Var);
+        o86Var.a(ea0.class, q70Var);
+        r70 r70Var = r70.a;
+        o86Var.a(b33.class, r70Var);
+        o86Var.a(fa0.class, r70Var);
+        a80 a80Var = a80.a;
+        o86Var.a(i33.class, a80Var);
+        o86Var.a(ta0.class, a80Var);
+        x70 x70Var = x70.a;
+        o86Var.a(g33.class, x70Var);
+        o86Var.a(ra0.class, x70Var);
+        m70 m70Var = m70.a;
+        o86Var.a(y23.class, m70Var);
+        o86Var.a(ba0.class, m70Var);
+        d80 d80Var = d80.a;
+        o86Var.a(m33.class, d80Var);
+        o86Var.a(xa0.class, d80Var);
+        e80 e80Var = e80.a;
+        o86Var.a(o33.class, e80Var);
+        o86Var.a(za0.class, e80Var);
+        g80 g80Var = g80.a;
+        o86Var.a(p33.class, g80Var);
+        o86Var.a(ab0.class, g80Var);
+        j80 j80Var = j80.a;
+        o86Var.a(s33.class, j80Var);
+        o86Var.a(eb0.class, j80Var);
+        h80 h80Var = h80.a;
+        o86Var.a(r33.class, h80Var);
+        o86Var.a(cb0.class, h80Var);
+        i80 i80Var = i80.a;
+        o86Var.a(q33.class, i80Var);
+        o86Var.a(db0.class, i80Var);
+        o70 o70Var = o70.a;
+        o86Var.a(a33.class, o70Var);
+        o86Var.a(ca0.class, o70Var);
+        p70 p70Var = p70.a;
+        o86Var.a(z23.class, p70Var);
+        o86Var.a(da0.class, p70Var);
+        o86Var.d = true;
+        a = new ah3(o86Var);
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return hh9Var.f == 3;
-    }
-
-    @Override // lg9
-    public final int b() {
-        a43 a43Var = this.c;
-        return a43Var.Q1 ? a43Var.P1.size() + 3 : a43Var.R1 ? 2 : 1;
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i != 1) {
-            return i != 2 ? 3 : 2;
-        }
-        return 1;
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        TLObject M0;
-        String str;
-        int i2 = hh9Var.f;
-        View view = hh9Var.a;
-        if (i2 != 3) {
-            if (i2 != 2) {
-                if (i2 == 1) {
-                    ((qvb) view).setText(bm.H2(bm.Q2(ki6.M0(2131742984, null), gyb.F6, 0, new pe2(this, (byte) 21), null), true, bm.M(1.0f), bm.M(1.0f)));
-                    return;
-                }
-                return;
-            } else {
-                yl5 yl5Var = (yl5) view;
-                yl5Var.setTextSize(15.0f);
-                yl5Var.setPadding(0, 0, 0, bm.M(2.0f));
-                yl5Var.setText(ki6.M0(2131742997, null).replace(":", ""));
-                return;
+    public static z90 a(JsonReader jsonReader) {
+        y90 y90Var = new y90();
+        jsonReader.beginObject();
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            switch (nextName) {
+                case "buildIdMappingForArch":
+                    y90Var.i = b(jsonReader, new dr2((byte) 7));
+                    break;
+                case "pid":
+                    y90Var.a = jsonReader.nextInt();
+                    y90Var.j = (byte) (y90Var.j | 1);
+                    break;
+                case "pss":
+                    y90Var.e = jsonReader.nextLong();
+                    y90Var.j = (byte) (y90Var.j | 8);
+                    break;
+                case "rss":
+                    y90Var.f = jsonReader.nextLong();
+                    y90Var.j = (byte) (y90Var.j | 16);
+                    break;
+                case "timestamp":
+                    y90Var.g = jsonReader.nextLong();
+                    y90Var.j = (byte) (y90Var.j | 32);
+                    break;
+                case "processName":
+                    String nextString = jsonReader.nextString();
+                    if (nextString == null) {
+                        ild.c("Null processName");
+                        return null;
+                    }
+                    y90Var.b = nextString;
+                    break;
+                case "reasonCode":
+                    y90Var.c = jsonReader.nextInt();
+                    y90Var.j = (byte) (y90Var.j | 2);
+                    break;
+                case "traceFile":
+                    y90Var.h = jsonReader.nextString();
+                    break;
+                case "importance":
+                    y90Var.d = jsonReader.nextInt();
+                    y90Var.j = (byte) (y90Var.j | 4);
+                    break;
+                default:
+                    jsonReader.skipValue();
+                    break;
             }
         }
-        a43 a43Var = this.c;
-        TLRPC.Peer peer = (TLRPC.Peer) a43Var.P1.get(i - 3);
-        long C1 = db7.C1(peer);
-        int i3 = a43Var.a;
-        if (C1 > 0) {
-            M0 = oj7.s1(i3).X1(Long.valueOf(C1));
-            str = ki6.M0(2131742903, null);
-        } else {
-            M0 = oj7.s1(i3).M0(Long.valueOf(-C1));
-            str = null;
-        }
-        mj5 mj5Var = (mj5) view;
-        mj5Var.e(M0, null, str, i != b() - 1);
-        mj5Var.c(peer == a43Var.U1, false);
+        jsonReader.endObject();
+        return y90Var.a();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v5, types: [android.view.ViewGroup, android.widget.LinearLayout, u1] */
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        Context context = viewGroup.getContext();
-        a43 a43Var = this.c;
-        if (i == 1) {
-            qvb qvbVar = new qvb(context);
-            izb.h(gyb.U6, a43Var.H0, qvbVar);
-            qvbVar.setTopPadding(17);
-            qvbVar.setBottomPadding(17);
-            frameLayout = qvbVar;
-        } else if (i == 2) {
-            frameLayout = new yl5(context, 22);
-        } else if (i != 3) {
-            boolean z = a43Var.S1;
-            ?? u1Var = new u1((byte) 5, context, false);
-            u1Var.setOrientation(1);
-            jb9 jb9Var = new jb9(context);
-            jb9Var.setAutoRepeat(true);
-            jb9Var.f(R.raw.utyan_schedule, uv7.w1, uv7.w1, null);
-            jb9Var.d();
-            u1Var.addView(jb9Var, l3f.t(uv7.w1, uv7.w1, 49, 0, 24, 0, 0));
-            TextView textView = new TextView(context);
-            textView.setTypeface(bm.o());
-            textView.setText(z ? ki6.a0(null, null, 2131744463, new Object[0]) : ki6.a0(null, null, 2131744460, new Object[0]));
-            textView.setTextSize(1, 20.0f);
-            izb.X(textView, gyb.A6, null);
-            u1Var.addView(textView, l3f.t(-2, -2, 1, 0, 14, 0, 7));
-            TextView textView2 = new TextView(context);
-            textView2.setTextSize(1, 14.0f);
-            textView2.setGravity(1);
-            izb.X(textView2, gyb.d5, null);
-            textView2.setText(z ? ki6.a0(null, null, 2131743012, new Object[0]) : ki6.a0(null, null, 2131742887, new Object[0]));
-            textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-            u1Var.addView(textView2, l3f.t(-2, -2, 1, 28, 0, 28, 17));
-            frameLayout = u1Var;
-        } else {
-            frameLayout = new mj5(context, 1, 0, false);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:162:0x022b, code lost:
+    
+        r2 = new java.lang.StringBuilder();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:163:0x0230, code lost:
+    
+        if (r3 != null) goto L133;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:164:0x0232, code lost:
+    
+        r2.append(" rolloutId");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:165:0x0237, code lost:
+    
+        if (r4 != null) goto L135;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:166:0x0239, code lost:
+    
+        r2.append(" variantId");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:167:0x023e, code lost:
+    
+        wzb.b(xv2.o("Missing required properties:", r2));
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static List b(JsonReader jsonReader, dr2 dr2Var) {
+        char c;
+        char c2;
+        char c3;
+        Object obj;
+        char c4;
+        ArrayList arrayList = new ArrayList();
+        jsonReader.beginArray();
+        while (jsonReader.hasNext()) {
+            Object obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            obj2 = null;
+            switch (dr2Var.a) {
+                case 7:
+                    jsonReader.beginObject();
+                    String str = null;
+                    String str2 = null;
+                    String str3 = null;
+                    while (true) {
+                        if (!jsonReader.hasNext()) {
+                            jsonReader.endObject();
+                            if (str != null && str2 != null && str3 != null) {
+                                obj2 = new aa0(str, str2, str3);
+                                break;
+                            } else {
+                                StringBuilder sb = new StringBuilder();
+                                if (str == null) {
+                                    sb.append(" arch");
+                                }
+                                if (str2 == null) {
+                                    sb.append(" libraryName");
+                                }
+                                if (str3 == null) {
+                                    sb.append(" buildId");
+                                }
+                                wzb.b(xv2.o("Missing required properties:", sb));
+                                break;
+                            }
+                        } else {
+                            String nextName = jsonReader.nextName();
+                            nextName.getClass();
+                            switch (nextName.hashCode()) {
+                                case -609862170:
+                                    if (nextName.equals("libraryName")) {
+                                        c = 0;
+                                        break;
+                                    }
+                                    c = 65535;
+                                    break;
+                                case 3002454:
+                                    if (nextName.equals("arch")) {
+                                        c = 1;
+                                        break;
+                                    }
+                                    c = 65535;
+                                    break;
+                                case 230943785:
+                                    if (nextName.equals("buildId")) {
+                                        c = 2;
+                                        break;
+                                    }
+                                    c = 65535;
+                                    break;
+                                default:
+                                    c = 65535;
+                                    break;
+                            }
+                            switch (c) {
+                                case 0:
+                                    str2 = jsonReader.nextString();
+                                    if (str2 == null) {
+                                        ild.c("Null libraryName");
+                                        break;
+                                    }
+                                case 1:
+                                    str = jsonReader.nextString();
+                                    if (str == null) {
+                                        ild.c("Null arch");
+                                        break;
+                                    }
+                                case 2:
+                                    str3 = jsonReader.nextString();
+                                    if (str3 == null) {
+                                        ild.c("Null buildId");
+                                        break;
+                                    }
+                                default:
+                                    jsonReader.skipValue();
+                            }
+                        }
+                    }
+                case 8:
+                    jsonReader.beginObject();
+                    String str4 = null;
+                    byte[] bArr = null;
+                    while (true) {
+                        if (!jsonReader.hasNext()) {
+                            jsonReader.endObject();
+                            if (str4 != null && bArr != null) {
+                                obj2 = new da0(str4, bArr);
+                                break;
+                            } else {
+                                StringBuilder sb2 = new StringBuilder();
+                                if (str4 == null) {
+                                    sb2.append(" filename");
+                                }
+                                if (bArr == null) {
+                                    sb2.append(" contents");
+                                }
+                                wzb.b(xv2.o("Missing required properties:", sb2));
+                                break;
+                            }
+                        } else {
+                            String nextName2 = jsonReader.nextName();
+                            nextName2.getClass();
+                            if (nextName2.equals("filename")) {
+                                str4 = jsonReader.nextString();
+                                if (str4 == null) {
+                                    ild.c("Null filename");
+                                    break;
+                                }
+                            } else if (nextName2.equals("contents")) {
+                                bArr = Base64.decode(jsonReader.nextString(), 2);
+                                if (bArr == null) {
+                                    ild.c("Null contents");
+                                    break;
+                                }
+                            } else {
+                                jsonReader.skipValue();
+                            }
+                        }
+                    }
+                case 9:
+                    bb0 bb0Var = new bb0();
+                    jsonReader.beginObject();
+                    while (true) {
+                        if (!jsonReader.hasNext()) {
+                            jsonReader.endObject();
+                            obj2 = bb0Var.a();
+                            break;
+                        } else {
+                            String nextName3 = jsonReader.nextName();
+                            nextName3.getClass();
+                            switch (nextName3.hashCode()) {
+                                case -1536268810:
+                                    if (nextName3.equals("parameterKey")) {
+                                        c2 = 0;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case -1027290370:
+                                    if (nextName3.equals("templateVersion")) {
+                                        c2 = 1;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case 1098747284:
+                                    if (nextName3.equals("rolloutVariant")) {
+                                        c2 = 2;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                case 1124454216:
+                                    if (nextName3.equals("parameterValue")) {
+                                        c2 = 3;
+                                        break;
+                                    }
+                                    c2 = 65535;
+                                    break;
+                                default:
+                                    c2 = 65535;
+                                    break;
+                            }
+                            switch (c2) {
+                                case 0:
+                                    String nextString = jsonReader.nextString();
+                                    if (nextString == null) {
+                                        ild.c("Null parameterKey");
+                                        break;
+                                    } else {
+                                        bb0Var.b = nextString;
+                                    }
+                                case 1:
+                                    bb0Var.d = jsonReader.nextLong();
+                                    bb0Var.e = (byte) (bb0Var.e | 1);
+                                case 2:
+                                    jsonReader.beginObject();
+                                    String str5 = null;
+                                    String str6 = null;
+                                    while (true) {
+                                        if (!jsonReader.hasNext()) {
+                                            jsonReader.endObject();
+                                            if (str5 != null && str6 != null) {
+                                                bb0Var.a = new db0(str5, str6);
+                                                break;
+                                            }
+                                        } else {
+                                            String nextName4 = jsonReader.nextName();
+                                            nextName4.getClass();
+                                            if (nextName4.equals("variantId")) {
+                                                str6 = jsonReader.nextString();
+                                                if (str6 == null) {
+                                                    ild.c("Null variantId");
+                                                    break;
+                                                }
+                                            } else if (nextName4.equals("rolloutId")) {
+                                                str5 = jsonReader.nextString();
+                                                if (str5 == null) {
+                                                    ild.c("Null rolloutId");
+                                                    break;
+                                                }
+                                            } else {
+                                                jsonReader.skipValue();
+                                            }
+                                        }
+                                    }
+                                    break;
+                                case 3:
+                                    String nextString2 = jsonReader.nextString();
+                                    if (nextString2 == null) {
+                                        ild.c("Null parameterValue");
+                                        break;
+                                    } else {
+                                        bb0Var.c = nextString2;
+                                    }
+                                default:
+                                    jsonReader.skipValue();
+                            }
+                        }
+                    }
+                    break;
+                case 10:
+                    jsonReader.beginObject();
+                    byte b = 0;
+                    int i = 0;
+                    String str7 = null;
+                    List list = null;
+                    while (true) {
+                        if (!jsonReader.hasNext()) {
+                            jsonReader.endObject();
+                            if (b == 1 && str7 != null && list != null) {
+                                obj2 = new ua0(str7, i, list);
+                                break;
+                            } else {
+                                StringBuilder sb3 = new StringBuilder();
+                                if (str7 == null) {
+                                    sb3.append(" name");
+                                }
+                                if ((b & 1) == 0) {
+                                    sb3.append(" importance");
+                                }
+                                if (list == null) {
+                                    sb3.append(" frames");
+                                }
+                                wzb.b(xv2.o("Missing required properties:", sb3));
+                                break;
+                            }
+                        } else {
+                            String nextName5 = jsonReader.nextName();
+                            nextName5.getClass();
+                            switch (nextName5.hashCode()) {
+                                case -1266514778:
+                                    if (nextName5.equals("frames")) {
+                                        c3 = 0;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case 3373707:
+                                    if (nextName5.equals("name")) {
+                                        c3 = 1;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case 2125650548:
+                                    if (nextName5.equals("importance")) {
+                                        c3 = 2;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                default:
+                                    c3 = 65535;
+                                    break;
+                            }
+                            switch (c3) {
+                                case 0:
+                                    list = b(jsonReader, new dr2((byte) 12));
+                                    if (list == null) {
+                                        ild.c("Null frames");
+                                        break;
+                                    }
+                                case 1:
+                                    str7 = jsonReader.nextString();
+                                    if (str7 == null) {
+                                        ild.c("Null name");
+                                        break;
+                                    }
+                                case 2:
+                                    i = jsonReader.nextInt();
+                                    b = (byte) (b | 1);
+                                default:
+                                    jsonReader.skipValue();
+                            }
+                        }
+                    }
+                case 11:
+                    jsonReader.beginObject();
+                    byte b2 = 0;
+                    String str8 = null;
+                    String str9 = null;
+                    long j = 0;
+                    long j2 = 0;
+                    while (true) {
+                        if (!jsonReader.hasNext()) {
+                            jsonReader.endObject();
+                            if (b2 == 3 && str8 != null) {
+                                obj2 = new ra0(str8, str9, j, j2);
+                                break;
+                            } else {
+                                StringBuilder sb4 = new StringBuilder();
+                                if ((b2 & 1) == 0) {
+                                    sb4.append(" baseAddress");
+                                }
+                                if ((b2 & 2) == 0) {
+                                    sb4.append(" size");
+                                }
+                                if (str8 == null) {
+                                    sb4.append(" name");
+                                }
+                                wzb.b(xv2.o("Missing required properties:", sb4));
+                                break;
+                            }
+                        } else {
+                            String nextName6 = jsonReader.nextName();
+                            nextName6.getClass();
+                            switch (nextName6.hashCode()) {
+                                case 3373707:
+                                    if (nextName6.equals("name")) {
+                                        c4 = 0;
+                                        break;
+                                    }
+                                    c4 = 65535;
+                                    break;
+                                case 3530753:
+                                    if (nextName6.equals("size")) {
+                                        c4 = 1;
+                                        break;
+                                    }
+                                    c4 = 65535;
+                                    break;
+                                case 3601339:
+                                    if (nextName6.equals("uuid")) {
+                                        c4 = 2;
+                                        break;
+                                    }
+                                    c4 = 65535;
+                                    break;
+                                case 1153765347:
+                                    if (nextName6.equals("baseAddress")) {
+                                        c4 = 3;
+                                        break;
+                                    }
+                                    c4 = 65535;
+                                    break;
+                                default:
+                                    c4 = 65535;
+                                    break;
+                            }
+                            switch (c4) {
+                                case 0:
+                                    str8 = jsonReader.nextString();
+                                    if (str8 == null) {
+                                        ild.c("Null name");
+                                        break;
+                                    }
+                                case 1:
+                                    b2 = (byte) (b2 | 2);
+                                    j2 = jsonReader.nextLong();
+                                case 2:
+                                    str9 = new String(Base64.decode(jsonReader.nextString(), 2), x33.a);
+                                case 3:
+                                    b2 = (byte) (b2 | 1);
+                                    j = jsonReader.nextLong();
+                                default:
+                                    jsonReader.skipValue();
+                            }
+                        }
+                    }
+                default:
+                    obj = f(jsonReader);
+                    continue;
+            }
+            obj = obj2;
+            arrayList.add(obj);
         }
-        frameLayout.setLayoutParams(new tg9(-1, -2));
-        return new qf9(frameLayout);
+        jsonReader.endArray();
+        return DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    public static ba0 c(JsonReader jsonReader) {
+        jsonReader.beginObject();
+        String str = null;
+        String str2 = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            if (nextName.equals("key")) {
+                str = jsonReader.nextString();
+                if (str == null) {
+                    ild.c("Null key");
+                    return null;
+                }
+            } else if (nextName.equals("value")) {
+                str2 = jsonReader.nextString();
+                if (str2 == null) {
+                    ild.c("Null value");
+                    return null;
+                }
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        if (str != null && str2 != null) {
+            return new ba0(str, str2);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (str == null) {
+            sb.append(" key");
+        }
+        if (str2 == null) {
+            sb.append(" value");
+        }
+        wzb.b(xv2.o("Missing required properties:", sb));
+        return null;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:150:0x0281, code lost:
+    
+        if (r5 != null) goto L161;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:151:0x0283, code lost:
+    
+        r0.append(" name");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:152:0x0288, code lost:
+    
+        if (r6 != null) goto L163;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:153:0x028a, code lost:
+    
+        r0.append(" code");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:155:0x0290, code lost:
+    
+        if ((r4 & 1) != 0) goto L166;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:156:0x0292, code lost:
+    
+        r0.append(" address");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:157:0x0297, code lost:
+    
+        wzb.b(xv2.o("Missing required properties:", r0));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:158:0x029e, code lost:
+    
+        return r19;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:193:0x02c1, code lost:
+    
+        r0 = new java.lang.StringBuilder();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:194:0x02c6, code lost:
+    
+        if (r26 != null) goto L177;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:195:0x02c8, code lost:
+    
+        r0.append(" signal");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:196:0x02cd, code lost:
+    
+        if (r27 != 0) goto L179;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:197:0x02cf, code lost:
+    
+        r0.append(" binaries");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:198:0x02d4, code lost:
+    
+        wzb.b(xv2.o("Missing required properties:", r0));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:199:0x02db, code lost:
+    
+        return r19;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r19v1, types: [na0] */
+    /* JADX WARN: Type inference failed for: r23v0 */
+    /* JADX WARN: Type inference failed for: r23v1, types: [sa0] */
+    /* JADX WARN: Type inference failed for: r23v2 */
+    /* JADX WARN: Type inference failed for: r23v3, types: [sa0] */
+    /* JADX WARN: Type inference failed for: r25v0 */
+    /* JADX WARN: Type inference failed for: r25v1, types: [c33] */
+    /* JADX WARN: Type inference failed for: r25v2, types: [ea0] */
+    /* JADX WARN: Type inference failed for: r25v3 */
+    /* JADX WARN: Type inference failed for: r27v0 */
+    /* JADX WARN: Type inference failed for: r27v1, types: [java.util.List] */
+    /* JADX WARN: Type inference failed for: r27v2, types: [java.util.List] */
+    /* JADX WARN: Type inference failed for: r27v3 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static na0 d(JsonReader jsonReader) {
+        char c;
+        char c2;
+        char c3;
+        char c4;
+        char c5;
+        ma0 ma0Var = new ma0();
+        jsonReader.beginObject();
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            switch (nextName.hashCode()) {
+                case -1335157162:
+                    if (nextName.equals("device")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -259312414:
+                    if (nextName.equals("rollouts")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 96801:
+                    if (nextName.equals("app")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 107332:
+                    if (nextName.equals("log")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3575610:
+                    if (nextName.equals(TeXSymbolParser.TYPE_ATTR)) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 55126294:
+                    if (nextName.equals("timestamp")) {
+                        c = 5;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            Object obj = null;
+            switch (c) {
+                case 0:
+                    ya0 ya0Var = new ya0();
+                    jsonReader.beginObject();
+                    while (jsonReader.hasNext()) {
+                        String nextName2 = jsonReader.nextName();
+                        nextName2.getClass();
+                        switch (nextName2.hashCode()) {
+                            case -1708606089:
+                                if (nextName2.equals("batteryLevel")) {
+                                    c2 = 0;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case -1455558134:
+                                if (nextName2.equals("batteryVelocity")) {
+                                    c2 = 1;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case -1439500848:
+                                if (nextName2.equals("orientation")) {
+                                    c2 = 2;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 279795450:
+                                if (nextName2.equals("diskUsed")) {
+                                    c2 = 3;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 976541947:
+                                if (nextName2.equals("ramUsed")) {
+                                    c2 = 4;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 1516795582:
+                                if (nextName2.equals("proximityOn")) {
+                                    c2 = 5;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            default:
+                                c2 = 65535;
+                                break;
+                        }
+                        switch (c2) {
+                            case 0:
+                                ya0Var.a = Double.valueOf(jsonReader.nextDouble());
+                                break;
+                            case 1:
+                                ya0Var.b = jsonReader.nextInt();
+                                ya0Var.g = (byte) (ya0Var.g | 1);
+                                break;
+                            case 2:
+                                ya0Var.d = jsonReader.nextInt();
+                                ya0Var.g = (byte) (ya0Var.g | 4);
+                                break;
+                            case 3:
+                                ya0Var.f = jsonReader.nextLong();
+                                ya0Var.g = (byte) (ya0Var.g | 16);
+                                break;
+                            case 4:
+                                ya0Var.e = jsonReader.nextLong();
+                                ya0Var.g = (byte) (ya0Var.g | 8);
+                                break;
+                            case 5:
+                                ya0Var.c = jsonReader.nextBoolean();
+                                ya0Var.g = (byte) (ya0Var.g | 2);
+                                break;
+                            default:
+                                jsonReader.skipValue();
+                                break;
+                        }
+                    }
+                    jsonReader.endObject();
+                    ma0Var.e = ya0Var.a();
+                    break;
+                case 1:
+                    jsonReader.beginObject();
+                    List list = null;
+                    while (jsonReader.hasNext()) {
+                        String nextName3 = jsonReader.nextName();
+                        nextName3.getClass();
+                        if (nextName3.equals("assignments")) {
+                            list = b(jsonReader, new dr2((byte) 9));
+                            if (list == null) {
+                                ild.c("Null rolloutAssignments");
+                                return null;
+                            }
+                        } else {
+                            jsonReader.skipValue();
+                        }
+                    }
+                    jsonReader.endObject();
+                    if (list == null) {
+                        wzb.b("Missing required properties: rolloutAssignments");
+                        return null;
+                    }
+                    ma0Var.g = new eb0(list);
+                    break;
+                case 2:
+                    jsonReader.beginObject();
+                    qa0 qa0Var = null;
+                    List list2 = null;
+                    List list3 = null;
+                    Boolean bool = null;
+                    xa0 xa0Var = null;
+                    List list4 = null;
+                    boolean z = false;
+                    int i = 0;
+                    while (true) {
+                        ?? r19 = obj;
+                        if (!jsonReader.hasNext()) {
+                            jsonReader.endObject();
+                            if (z && qa0Var != null) {
+                                ma0Var.d = new pa0(qa0Var, list2, list3, bool, xa0Var, list4, i);
+                                break;
+                            } else {
+                                StringBuilder sb = new StringBuilder();
+                                if (qa0Var == null) {
+                                    sb.append(" execution");
+                                }
+                                if (!z) {
+                                    sb.append(" uiOrientation");
+                                }
+                                wzb.b(xv2.o("Missing required properties:", sb));
+                                return r19;
+                            }
+                        } else {
+                            String nextName4 = jsonReader.nextName();
+                            nextName4.getClass();
+                            switch (nextName4.hashCode()) {
+                                case -1405314732:
+                                    if (nextName4.equals("appProcessDetails")) {
+                                        c3 = 0;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case -1332194002:
+                                    if (nextName4.equals("background")) {
+                                        c3 = 1;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case -1090974952:
+                                    if (nextName4.equals("execution")) {
+                                        c3 = 2;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case -80231855:
+                                    if (nextName4.equals("internalKeys")) {
+                                        c3 = 3;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case 555169704:
+                                    if (nextName4.equals("customAttributes")) {
+                                        c3 = 4;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case 928737948:
+                                    if (nextName4.equals("uiOrientation")) {
+                                        c3 = 5;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                case 1847730860:
+                                    if (nextName4.equals("currentProcessDetails")) {
+                                        c3 = 6;
+                                        break;
+                                    }
+                                    c3 = 65535;
+                                    break;
+                                default:
+                                    c3 = 65535;
+                                    break;
+                            }
+                            switch (c3) {
+                                case 0:
+                                    ArrayList arrayList = new ArrayList();
+                                    jsonReader.beginArray();
+                                    while (jsonReader.hasNext()) {
+                                        arrayList.add(g(jsonReader));
+                                    }
+                                    jsonReader.endArray();
+                                    list4 = DesugarCollections.unmodifiableList(arrayList);
+                                    break;
+                                case 1:
+                                    bool = Boolean.valueOf(jsonReader.nextBoolean());
+                                    break;
+                                case 2:
+                                    jsonReader.beginObject();
+                                    List list5 = r19;
+                                    ?? r23 = list5;
+                                    z90 z90Var = r23;
+                                    ?? r25 = z90Var;
+                                    ta0 ta0Var = r25;
+                                    ?? r27 = ta0Var;
+                                    while (jsonReader.hasNext()) {
+                                        String nextName5 = jsonReader.nextName();
+                                        nextName5.getClass();
+                                        switch (nextName5.hashCode()) {
+                                            case -1375141843:
+                                                if (nextName5.equals("appExitInfo")) {
+                                                    c4 = 0;
+                                                    break;
+                                                }
+                                                c4 = 65535;
+                                                break;
+                                            case -1337936983:
+                                                if (nextName5.equals("threads")) {
+                                                    c4 = 1;
+                                                    break;
+                                                }
+                                                c4 = 65535;
+                                                break;
+                                            case -902467928:
+                                                if (nextName5.equals("signal")) {
+                                                    c4 = 2;
+                                                    break;
+                                                }
+                                                c4 = 65535;
+                                                break;
+                                            case 937615455:
+                                                if (nextName5.equals("binaries")) {
+                                                    c4 = 3;
+                                                    break;
+                                                }
+                                                c4 = 65535;
+                                                break;
+                                            case 1467719157:
+                                                if (nextName5.equals("profilingManagerInfo")) {
+                                                    c4 = 4;
+                                                    break;
+                                                }
+                                                c4 = 65535;
+                                                break;
+                                            case 1481625679:
+                                                if (nextName5.equals("exception")) {
+                                                    c4 = 5;
+                                                    break;
+                                                }
+                                                c4 = 65535;
+                                                break;
+                                            default:
+                                                c4 = 65535;
+                                                break;
+                                        }
+                                        switch (c4) {
+                                            case 0:
+                                                z90Var = a(jsonReader);
+                                                break;
+                                            case 1:
+                                                list5 = b(jsonReader, new dr2((byte) 10));
+                                                break;
+                                            case 2:
+                                                jsonReader.beginObject();
+                                                long j = 0;
+                                                byte b = 0;
+                                                String str = r19;
+                                                String str2 = str;
+                                                while (jsonReader.hasNext()) {
+                                                    String nextName6 = jsonReader.nextName();
+                                                    nextName6.getClass();
+                                                    switch (nextName6.hashCode()) {
+                                                        case -1147692044:
+                                                            if (nextName6.equals("address")) {
+                                                                c5 = 0;
+                                                                break;
+                                                            }
+                                                            c5 = 65535;
+                                                            break;
+                                                        case 3059181:
+                                                            if (nextName6.equals("code")) {
+                                                                c5 = 1;
+                                                                break;
+                                                            }
+                                                            c5 = 65535;
+                                                            break;
+                                                        case 3373707:
+                                                            if (nextName6.equals("name")) {
+                                                                c5 = 2;
+                                                                break;
+                                                            }
+                                                            c5 = 65535;
+                                                            break;
+                                                        default:
+                                                            c5 = 65535;
+                                                            break;
+                                                    }
+                                                    switch (c5) {
+                                                        case 0:
+                                                            b = (byte) (b | 1);
+                                                            j = jsonReader.nextLong();
+                                                            break;
+                                                        case 1:
+                                                            str2 = jsonReader.nextString();
+                                                            if (str2 != null) {
+                                                                break;
+                                                            } else {
+                                                                ild.c("Null code");
+                                                                return r19;
+                                                            }
+                                                        case 2:
+                                                            str = jsonReader.nextString();
+                                                            if (str != null) {
+                                                                break;
+                                                            } else {
+                                                                ild.c("Null name");
+                                                                return r19;
+                                                            }
+                                                        default:
+                                                            jsonReader.skipValue();
+                                                            break;
+                                                    }
+                                                }
+                                                jsonReader.endObject();
+                                                if (b == 1 && str != null && str2 != null) {
+                                                    ta0Var = new ta0(j, str, str2);
+                                                    break;
+                                                }
+                                                break;
+                                            case 3:
+                                                r27 = b(jsonReader, new dr2((byte) 11));
+                                                if (r27 != 0) {
+                                                    break;
+                                                } else {
+                                                    ild.c("Null binaries");
+                                                    return r19;
+                                                }
+                                            case 4:
+                                                r25 = h(jsonReader);
+                                                break;
+                                            case 5:
+                                                r23 = e(jsonReader);
+                                                break;
+                                            default:
+                                                jsonReader.skipValue();
+                                                break;
+                                        }
+                                    }
+                                    jsonReader.endObject();
+                                    if (ta0Var != null && r27 != 0) {
+                                        qa0Var = new qa0(list5, r23, z90Var, r25, ta0Var, r27);
+                                        break;
+                                    }
+                                    break;
+                                case 3:
+                                    ArrayList arrayList2 = new ArrayList();
+                                    jsonReader.beginArray();
+                                    while (jsonReader.hasNext()) {
+                                        arrayList2.add(c(jsonReader));
+                                    }
+                                    jsonReader.endArray();
+                                    list3 = DesugarCollections.unmodifiableList(arrayList2);
+                                    break;
+                                case 4:
+                                    ArrayList arrayList3 = new ArrayList();
+                                    jsonReader.beginArray();
+                                    while (jsonReader.hasNext()) {
+                                        arrayList3.add(c(jsonReader));
+                                    }
+                                    jsonReader.endArray();
+                                    list2 = DesugarCollections.unmodifiableList(arrayList3);
+                                    break;
+                                case 5:
+                                    i = jsonReader.nextInt();
+                                    z = true;
+                                    break;
+                                case 6:
+                                    xa0Var = g(jsonReader);
+                                    break;
+                                default:
+                                    jsonReader.skipValue();
+                                    break;
+                            }
+                            obj = r19;
+                        }
+                    }
+                    break;
+                case 3:
+                    jsonReader.beginObject();
+                    String str3 = null;
+                    while (jsonReader.hasNext()) {
+                        if (jsonReader.nextName().equals("content")) {
+                            str3 = jsonReader.nextString();
+                            if (str3 == null) {
+                                ild.c("Null content");
+                                return null;
+                            }
+                        } else {
+                            jsonReader.skipValue();
+                        }
+                    }
+                    jsonReader.endObject();
+                    if (str3 == null) {
+                        wzb.b("Missing required properties: content");
+                        return null;
+                    }
+                    ma0Var.f = new ab0(str3);
+                    break;
+                case 4:
+                    String nextString = jsonReader.nextString();
+                    if (nextString == null) {
+                        ild.c("Null type");
+                        return null;
+                    }
+                    ma0Var.c = nextString;
+                    break;
+                case 5:
+                    ma0Var.b = jsonReader.nextLong();
+                    ma0Var.a = (byte) (ma0Var.a | 1);
+                    break;
+                default:
+                    jsonReader.skipValue();
+                    break;
+            }
+        }
+        jsonReader.endObject();
+        return ma0Var.a();
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x0046, code lost:
+    
+        if (r3.equals("reason") == false) goto L22;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static sa0 e(JsonReader jsonReader) {
+        jsonReader.beginObject();
+        byte b = 0;
+        int i = 0;
+        String str = null;
+        String str2 = null;
+        List list = null;
+        sa0 sa0Var = null;
+        while (true) {
+            char c = 1;
+            if (!jsonReader.hasNext()) {
+                jsonReader.endObject();
+                if (b == 1 && str != null && list != null) {
+                    return new sa0(str, str2, list, sa0Var, i);
+                }
+                StringBuilder sb = new StringBuilder();
+                if (str == null) {
+                    sb.append(" type");
+                }
+                if (list == null) {
+                    sb.append(" frames");
+                }
+                if ((b & 1) == 0) {
+                    sb.append(" overflowCount");
+                }
+                wzb.b(xv2.o("Missing required properties:", sb));
+                return null;
+            }
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            switch (nextName.hashCode()) {
+                case -1266514778:
+                    if (nextName.equals("frames")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -934964668:
+                    break;
+                case 3575610:
+                    if (nextName.equals(TeXSymbolParser.TYPE_ATTR)) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 91997906:
+                    if (nextName.equals("causedBy")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 581754413:
+                    if (nextName.equals("overflowCount")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    list = b(jsonReader, new dr2((byte) 12));
+                    if (list != null) {
+                        break;
+                    } else {
+                        ild.c("Null frames");
+                        return null;
+                    }
+                case 1:
+                    str2 = jsonReader.nextString();
+                    break;
+                case 2:
+                    str = jsonReader.nextString();
+                    if (str != null) {
+                        break;
+                    } else {
+                        ild.c("Null type");
+                        return null;
+                    }
+                case 3:
+                    sa0Var = e(jsonReader);
+                    break;
+                case 4:
+                    i = jsonReader.nextInt();
+                    b = (byte) (b | 1);
+                    break;
+                default:
+                    jsonReader.skipValue();
+                    break;
+            }
+        }
+    }
+
+    public static wa0 f(JsonReader jsonReader) {
+        va0 va0Var = new va0();
+        jsonReader.beginObject();
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            switch (nextName) {
+                case "offset":
+                    va0Var.d = jsonReader.nextLong();
+                    va0Var.f = (byte) (va0Var.f | 2);
+                    break;
+                case "symbol":
+                    String nextString = jsonReader.nextString();
+                    if (nextString == null) {
+                        ild.c("Null symbol");
+                        return null;
+                    }
+                    va0Var.b = nextString;
+                    break;
+                case "pc":
+                    va0Var.a = jsonReader.nextLong();
+                    va0Var.f = (byte) (va0Var.f | 1);
+                    break;
+                case "file":
+                    va0Var.c = jsonReader.nextString();
+                    break;
+                case "importance":
+                    va0Var.e = jsonReader.nextInt();
+                    va0Var.f = (byte) (va0Var.f | 4);
+                    break;
+                default:
+                    jsonReader.skipValue();
+                    break;
+            }
+        }
+        jsonReader.endObject();
+        return va0Var.a();
+    }
+
+    public static xa0 g(JsonReader jsonReader) {
+        ep5 ep5Var = new ep5();
+        jsonReader.beginObject();
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            switch (nextName) {
+                case "pid":
+                    ep5Var.a = jsonReader.nextInt();
+                    ep5Var.d = (byte) (ep5Var.d | 1);
+                    break;
+                case "processName":
+                    String nextString = jsonReader.nextString();
+                    if (nextString == null) {
+                        ild.c("Null processName");
+                        return null;
+                    }
+                    ep5Var.e = nextString;
+                    break;
+                case "defaultProcess":
+                    ep5Var.c = jsonReader.nextBoolean();
+                    ep5Var.d = (byte) (ep5Var.d | 4);
+                    break;
+                case "importance":
+                    ep5Var.b = jsonReader.nextInt();
+                    ep5Var.d = (byte) (ep5Var.d | 2);
+                    break;
+                default:
+                    jsonReader.skipValue();
+                    break;
+            }
+        }
+        jsonReader.endObject();
+        return ep5Var.a();
+    }
+
+    public static ea0 h(JsonReader jsonReader) {
+        jsonReader.beginObject();
+        fa0 fa0Var = null;
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            if (nextName.equals("profilingTrigger")) {
+                jsonReader.beginObject();
+                boolean z = false;
+                int i = 0;
+                while (jsonReader.hasNext()) {
+                    String nextName2 = jsonReader.nextName();
+                    nextName2.getClass();
+                    if (nextName2.equals("trigger")) {
+                        i = jsonReader.nextInt();
+                        z = true;
+                    } else {
+                        jsonReader.skipValue();
+                    }
+                }
+                jsonReader.endObject();
+                if (!z) {
+                    wzb.b("Missing required properties: trigger");
+                    return null;
+                }
+                fa0Var = new fa0(i);
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        jsonReader.endObject();
+        if (fa0Var != null) {
+            return new ea0(fa0Var);
+        }
+        wzb.b("Missing required properties: profilingTrigger");
+        return null;
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static w90 i(JsonReader jsonReader) {
+        char c;
+        char c2;
+        char c3;
+        boolean z;
+        char c4;
+        Charset charset = x33.a;
+        v90 v90Var = new v90();
+        jsonReader.beginObject();
+        while (jsonReader.hasNext()) {
+            String nextName = jsonReader.nextName();
+            nextName.getClass();
+            switch (nextName.hashCode()) {
+                case -2118372775:
+                    if (nextName.equals("ndkPayload")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1962630338:
+                    if (nextName.equals("sdkVersion")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1907185581:
+                    if (nextName.equals("appQualitySessionId")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1375141843:
+                    if (nextName.equals("appExitInfo")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -911706486:
+                    if (nextName.equals("buildVersion")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -401988390:
+                    if (nextName.equals("firebaseAuthenticationToken")) {
+                        c = 5;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 344431858:
+                    if (nextName.equals("gmpAppId")) {
+                        c = 6;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 719853845:
+                    if (nextName.equals("installationUuid")) {
+                        c = 7;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 1047652060:
+                    if (nextName.equals("firebaseInstallationId")) {
+                        c = '\b';
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 1874684019:
+                    if (nextName.equals("platform")) {
+                        c = '\t';
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 1975623094:
+                    if (nextName.equals("displayVersion")) {
+                        c = '\n';
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 1984987798:
+                    if (nextName.equals("session")) {
+                        c = 11;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    jsonReader.beginObject();
+                    List list = null;
+                    String str = null;
+                    while (jsonReader.hasNext()) {
+                        String nextName2 = jsonReader.nextName();
+                        nextName2.getClass();
+                        if (nextName2.equals("files")) {
+                            list = b(jsonReader, new dr2((byte) 8));
+                            if (list == null) {
+                                ild.c("Null files");
+                                return null;
+                            }
+                        } else if (nextName2.equals("orgId")) {
+                            str = jsonReader.nextString();
+                        } else {
+                            jsonReader.skipValue();
+                        }
+                    }
+                    jsonReader.endObject();
+                    if (list == null) {
+                        wzb.b("Missing required properties: files");
+                        return null;
+                    }
+                    v90Var.k = new ca0(str, list);
+                    break;
+                case 1:
+                    String nextString = jsonReader.nextString();
+                    if (nextString == null) {
+                        ild.c("Null sdkVersion");
+                        return null;
+                    }
+                    v90Var.a = nextString;
+                    break;
+                case 2:
+                    v90Var.g = jsonReader.nextString();
+                    break;
+                case 3:
+                    v90Var.l = a(jsonReader);
+                    break;
+                case 4:
+                    String nextString2 = jsonReader.nextString();
+                    if (nextString2 == null) {
+                        ild.c("Null buildVersion");
+                        return null;
+                    }
+                    v90Var.h = nextString2;
+                    break;
+                case 5:
+                    v90Var.f = jsonReader.nextString();
+                    break;
+                case 6:
+                    String nextString3 = jsonReader.nextString();
+                    if (nextString3 == null) {
+                        ild.c("Null gmpAppId");
+                        return null;
+                    }
+                    v90Var.b = nextString3;
+                    break;
+                case 7:
+                    String nextString4 = jsonReader.nextString();
+                    if (nextString4 == null) {
+                        ild.c("Null installationUuid");
+                        return null;
+                    }
+                    v90Var.d = nextString4;
+                    break;
+                case '\b':
+                    v90Var.e = jsonReader.nextString();
+                    break;
+                case '\t':
+                    v90Var.c = jsonReader.nextInt();
+                    v90Var.m = (byte) (v90Var.m | 1);
+                    break;
+                case '\n':
+                    String nextString5 = jsonReader.nextString();
+                    if (nextString5 == null) {
+                        ild.c("Null displayVersion");
+                        return null;
+                    }
+                    v90Var.i = nextString5;
+                    break;
+                case 11:
+                    ga0 ga0Var = new ga0();
+                    ga0Var.f = false;
+                    ga0Var.m = (byte) (ga0Var.m | 2);
+                    jsonReader.beginObject();
+                    while (jsonReader.hasNext()) {
+                        String nextName3 = jsonReader.nextName();
+                        nextName3.getClass();
+                        switch (nextName3.hashCode()) {
+                            case -2128794476:
+                                if (nextName3.equals("startedAt")) {
+                                    c2 = 0;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case -1907185581:
+                                if (nextName3.equals("appQualitySessionId")) {
+                                    c2 = 1;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case -1618432855:
+                                if (nextName3.equals("identifier")) {
+                                    c2 = 2;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case -1606742899:
+                                if (nextName3.equals("endedAt")) {
+                                    c2 = 3;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case -1335157162:
+                                if (nextName3.equals("device")) {
+                                    c2 = 4;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case -1291329255:
+                                if (nextName3.equals("events")) {
+                                    c2 = 5;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 3556:
+                                if (nextName3.equals("os")) {
+                                    c2 = 6;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 96801:
+                                if (nextName3.equals("app")) {
+                                    c2 = 7;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 3599307:
+                                if (nextName3.equals("user")) {
+                                    c2 = '\b';
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 286956243:
+                                if (nextName3.equals("generator")) {
+                                    c2 = '\t';
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 1025385094:
+                                if (nextName3.equals("crashed")) {
+                                    c2 = '\n';
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            case 2047016109:
+                                if (nextName3.equals("generatorType")) {
+                                    c2 = 11;
+                                    break;
+                                }
+                                c2 = 65535;
+                                break;
+                            default:
+                                c2 = 65535;
+                                break;
+                        }
+                        switch (c2) {
+                            case 0:
+                                ga0Var.d = jsonReader.nextLong();
+                                ga0Var.m = (byte) (ga0Var.m | 1);
+                                break;
+                            case 1:
+                                ga0Var.c = jsonReader.nextString();
+                                break;
+                            case 2:
+                                ga0Var.b = new String(Base64.decode(jsonReader.nextString(), 2), x33.a);
+                                break;
+                            case 3:
+                                ga0Var.e = Long.valueOf(jsonReader.nextLong());
+                                break;
+                            case 4:
+                                ka0 ka0Var = new ka0();
+                                jsonReader.beginObject();
+                                while (jsonReader.hasNext()) {
+                                    String nextName4 = jsonReader.nextName();
+                                    nextName4.getClass();
+                                    switch (nextName4.hashCode()) {
+                                        case -1981332476:
+                                            if (nextName4.equals("simulator")) {
+                                                c3 = 0;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case -1969347631:
+                                            if (nextName4.equals("manufacturer")) {
+                                                c3 = 1;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case 112670:
+                                            if (nextName4.equals("ram")) {
+                                                c3 = 2;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case 3002454:
+                                            if (nextName4.equals("arch")) {
+                                                c3 = 3;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case 81784169:
+                                            if (nextName4.equals("diskSpace")) {
+                                                c3 = 4;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case 94848180:
+                                            if (nextName4.equals("cores")) {
+                                                c3 = 5;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case 104069929:
+                                            if (nextName4.equals("model")) {
+                                                c3 = 6;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case 109757585:
+                                            if (nextName4.equals("state")) {
+                                                c3 = 7;
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        case 2078953423:
+                                            if (nextName4.equals("modelClass")) {
+                                                c3 = '\b';
+                                                break;
+                                            }
+                                            c3 = 65535;
+                                            break;
+                                        default:
+                                            c3 = 65535;
+                                            break;
+                                    }
+                                    switch (c3) {
+                                        case 0:
+                                            ka0Var.f = jsonReader.nextBoolean();
+                                            ka0Var.j = (byte) (ka0Var.j | 16);
+                                            break;
+                                        case 1:
+                                            String nextString6 = jsonReader.nextString();
+                                            if (nextString6 == null) {
+                                                ild.c("Null manufacturer");
+                                                return null;
+                                            }
+                                            ka0Var.h = nextString6;
+                                            break;
+                                        case 2:
+                                            ka0Var.d = jsonReader.nextLong();
+                                            ka0Var.j = (byte) (ka0Var.j | 4);
+                                            break;
+                                        case 3:
+                                            ka0Var.a = jsonReader.nextInt();
+                                            ka0Var.j = (byte) (ka0Var.j | 1);
+                                            break;
+                                        case 4:
+                                            ka0Var.e = jsonReader.nextLong();
+                                            ka0Var.j = (byte) (ka0Var.j | 8);
+                                            break;
+                                        case 5:
+                                            ka0Var.c = jsonReader.nextInt();
+                                            ka0Var.j = (byte) (ka0Var.j | 2);
+                                            break;
+                                        case 6:
+                                            String nextString7 = jsonReader.nextString();
+                                            if (nextString7 == null) {
+                                                ild.c("Null model");
+                                                return null;
+                                            }
+                                            ka0Var.b = nextString7;
+                                            break;
+                                        case 7:
+                                            ka0Var.g = jsonReader.nextInt();
+                                            ka0Var.j = (byte) (ka0Var.j | 32);
+                                            break;
+                                        case '\b':
+                                            String nextString8 = jsonReader.nextString();
+                                            if (nextString8 == null) {
+                                                ild.c("Null modelClass");
+                                                return null;
+                                            }
+                                            ka0Var.i = nextString8;
+                                            break;
+                                        default:
+                                            jsonReader.skipValue();
+                                            break;
+                                    }
+                                }
+                                jsonReader.endObject();
+                                ga0Var.j = ka0Var.a();
+                                break;
+                            case 5:
+                                ArrayList arrayList = new ArrayList();
+                                jsonReader.beginArray();
+                                while (jsonReader.hasNext()) {
+                                    arrayList.add(d(jsonReader));
+                                }
+                                jsonReader.endArray();
+                                ga0Var.k = DesugarCollections.unmodifiableList(arrayList);
+                                break;
+                            case 6:
+                                fb0 fb0Var = new fb0();
+                                jsonReader.beginObject();
+                                while (jsonReader.hasNext()) {
+                                    String nextName5 = jsonReader.nextName();
+                                    nextName5.getClass();
+                                    switch (nextName5.hashCode()) {
+                                        case -911706486:
+                                            if (nextName5.equals("buildVersion")) {
+                                                z = false;
+                                                break;
+                                            }
+                                            z = -1;
+                                            break;
+                                        case -293026577:
+                                            if (nextName5.equals("jailbroken")) {
+                                                z = true;
+                                                break;
+                                            }
+                                            z = -1;
+                                            break;
+                                        case 351608024:
+                                            if (nextName5.equals("version")) {
+                                                z = 2;
+                                                break;
+                                            }
+                                            z = -1;
+                                            break;
+                                        case 1874684019:
+                                            if (nextName5.equals("platform")) {
+                                                z = 3;
+                                                break;
+                                            }
+                                            z = -1;
+                                            break;
+                                        default:
+                                            z = -1;
+                                            break;
+                                    }
+                                    switch (z) {
+                                        case false:
+                                            String nextString9 = jsonReader.nextString();
+                                            if (nextString9 == null) {
+                                                ild.c("Null buildVersion");
+                                                return null;
+                                            }
+                                            fb0Var.c = nextString9;
+                                            break;
+                                        case true:
+                                            fb0Var.d = jsonReader.nextBoolean();
+                                            fb0Var.e = (byte) (fb0Var.e | 2);
+                                            break;
+                                        case true:
+                                            String nextString10 = jsonReader.nextString();
+                                            if (nextString10 == null) {
+                                                ild.c("Null version");
+                                                return null;
+                                            }
+                                            fb0Var.b = nextString10;
+                                            break;
+                                        case true:
+                                            fb0Var.a = jsonReader.nextInt();
+                                            fb0Var.e = (byte) (fb0Var.e | 1);
+                                            break;
+                                        default:
+                                            jsonReader.skipValue();
+                                            break;
+                                    }
+                                }
+                                jsonReader.endObject();
+                                ga0Var.i = fb0Var.a();
+                                break;
+                            case 7:
+                                jsonReader.beginObject();
+                                String str2 = null;
+                                String str3 = null;
+                                String str4 = null;
+                                String str5 = null;
+                                String str6 = null;
+                                String str7 = null;
+                                while (jsonReader.hasNext()) {
+                                    String nextName6 = jsonReader.nextName();
+                                    nextName6.getClass();
+                                    switch (nextName6.hashCode()) {
+                                        case -1618432855:
+                                            if (nextName6.equals("identifier")) {
+                                                c4 = 0;
+                                                break;
+                                            }
+                                            c4 = 65535;
+                                            break;
+                                        case -519438642:
+                                            if (nextName6.equals("developmentPlatform")) {
+                                                c4 = 1;
+                                                break;
+                                            }
+                                            c4 = 65535;
+                                            break;
+                                        case 213652010:
+                                            if (nextName6.equals("developmentPlatformVersion")) {
+                                                c4 = 2;
+                                                break;
+                                            }
+                                            c4 = 65535;
+                                            break;
+                                        case 351608024:
+                                            if (nextName6.equals("version")) {
+                                                c4 = 3;
+                                                break;
+                                            }
+                                            c4 = 65535;
+                                            break;
+                                        case 719853845:
+                                            if (nextName6.equals("installationUuid")) {
+                                                c4 = 4;
+                                                break;
+                                            }
+                                            c4 = 65535;
+                                            break;
+                                        case 1975623094:
+                                            if (nextName6.equals("displayVersion")) {
+                                                c4 = 5;
+                                                break;
+                                            }
+                                            c4 = 65535;
+                                            break;
+                                        default:
+                                            c4 = 65535;
+                                            break;
+                                    }
+                                    switch (c4) {
+                                        case 0:
+                                            str7 = jsonReader.nextString();
+                                            if (str7 != null) {
+                                                break;
+                                            } else {
+                                                ild.c("Null identifier");
+                                                return null;
+                                            }
+                                        case 1:
+                                            str5 = jsonReader.nextString();
+                                            break;
+                                        case 2:
+                                            str6 = jsonReader.nextString();
+                                            break;
+                                        case 3:
+                                            str2 = jsonReader.nextString();
+                                            if (str2 != null) {
+                                                break;
+                                            } else {
+                                                ild.c("Null version");
+                                                return null;
+                                            }
+                                        case 4:
+                                            str4 = jsonReader.nextString();
+                                            break;
+                                        case 5:
+                                            str3 = jsonReader.nextString();
+                                            break;
+                                        default:
+                                            jsonReader.skipValue();
+                                            break;
+                                    }
+                                }
+                                jsonReader.endObject();
+                                if (str7 != null && str2 != null) {
+                                    ga0Var.g = new ia0(str7, str2, str3, str4, str5, str6);
+                                    break;
+                                } else {
+                                    StringBuilder sb = new StringBuilder();
+                                    if (str7 == null) {
+                                        sb.append(" identifier");
+                                    }
+                                    if (str2 == null) {
+                                        sb.append(" version");
+                                    }
+                                    wzb.b(xv2.o("Missing required properties:", sb));
+                                    return null;
+                                }
+                            case '\b':
+                                jsonReader.beginObject();
+                                String str8 = null;
+                                while (jsonReader.hasNext()) {
+                                    if (jsonReader.nextName().equals("identifier")) {
+                                        str8 = jsonReader.nextString();
+                                        if (str8 == null) {
+                                            ild.c("Null identifier");
+                                            return null;
+                                        }
+                                    } else {
+                                        jsonReader.skipValue();
+                                    }
+                                }
+                                jsonReader.endObject();
+                                if (str8 == null) {
+                                    wzb.b("Missing required properties: identifier");
+                                    return null;
+                                }
+                                ga0Var.h = new hb0(str8);
+                                break;
+                            case '\t':
+                                String nextString11 = jsonReader.nextString();
+                                if (nextString11 == null) {
+                                    ild.c("Null generator");
+                                    return null;
+                                }
+                                ga0Var.a = nextString11;
+                                break;
+                            case '\n':
+                                ga0Var.f = jsonReader.nextBoolean();
+                                ga0Var.m = (byte) (ga0Var.m | 2);
+                                break;
+                            case 11:
+                                ga0Var.l = jsonReader.nextInt();
+                                ga0Var.m = (byte) (ga0Var.m | 4);
+                                break;
+                            default:
+                                jsonReader.skipValue();
+                                break;
+                        }
+                    }
+                    jsonReader.endObject();
+                    v90Var.j = ga0Var.a();
+                    break;
+                default:
+                    jsonReader.skipValue();
+                    break;
+            }
+        }
+        jsonReader.endObject();
+        return v90Var.a();
+    }
+
+    public static w90 j(String str) {
+        try {
+            JsonReader jsonReader = new JsonReader(new StringReader(str));
+            try {
+                w90 i = i(jsonReader);
+                jsonReader.close();
+                return i;
+            } finally {
+            }
+        } catch (IllegalStateException e) {
+            throw new IOException(e);
+        }
     }
 }

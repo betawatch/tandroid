@@ -1,43 +1,160 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.os.Handler;
+import java.util.concurrent.ExecutorService;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.e;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class hs3 extends View {
-    public boolean a;
-    public final Paint b;
-    public final n09 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hs3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ns3 b;
 
-    public hs3(Context context, n09 n09Var) {
-        super(context);
-        this.b = new Paint();
-        this.c = n09Var;
-        setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+    public /* synthetic */ hs3(ns3 ns3Var, byte b) {
+        this.a = b;
+        this.b = ns3Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.a;
-        n09 n09Var = this.c;
-        Paint paint = this.b;
-        if (z) {
-            paint.setColor(hp2.f(0.2f, -16777216, gyb.u0(gyb.dh, n09Var)));
-        } else {
-            paint.setColor(gyb.u0(gyb.X6, n09Var));
+    @Override // java.lang.Runnable
+    public final void run() {
+        qs3 qs3Var;
+        qs3 qs3Var2;
+        qs3 qs3Var3;
+        byte b = this.a;
+        boolean z = false;
+        ns3 ns3Var = this.b;
+        switch (b) {
+            case 0:
+                byte b2 = ns3Var.r;
+                if ((b2 == 3 || b2 == 4) && !gl3.B(ns3Var.f.a.I3)) {
+                    ns3Var.w.setIsland(true);
+                    break;
+                }
+                break;
+            case 1:
+                ns3Var.getClass();
+                DictationAsr.s0(true);
+                if (ns3Var.r == 1 && ns3Var.J != null) {
+                    ns3Var.w.setLanguage(null);
+                    qt3 qt3Var = ns3Var.J;
+                    ot3 ot3Var = qt3Var.I;
+                    Handler handler = qt3Var.f;
+                    if (!qt3Var.i && !qt3Var.h && qt3Var.n && qt3Var.l != null) {
+                        qt3Var.t = true;
+                        qt3Var.x = false;
+                        qt3Var.w = false;
+                        qt3Var.H = null;
+                        qt3Var.G = null;
+                        qt3Var.D = 0;
+                        qt3Var.E = 0;
+                        qt3Var.z = 0;
+                        qt3Var.y = 0;
+                        qt3Var.F = 0L;
+                        qt3Var.C = null;
+                        boolean z2 = qt3Var.A;
+                        Context context = qt3Var.a;
+                        if (!z2) {
+                            ExecutorService executorService = DictationLid.a;
+                            if (DictationAsr.H()) {
+                                yr3[] a0 = DictationAsr.a0();
+                                int length = a0.length;
+                                int i = 0;
+                                while (true) {
+                                    if (i < length) {
+                                        yr3 yr3Var = a0[i];
+                                        if (DictationAsr.D(yr3Var) && DictationAsr.L(yr3Var)) {
+                                            z = true;
+                                        } else {
+                                            i++;
+                                        }
+                                    }
+                                }
+                                DictationLid.a(context, z, true);
+                            }
+                        } else if (context == null) {
+                            ExecutorService executorService2 = DictationLid.a;
+                        } else {
+                            DictationLid.a(context, true, true);
+                        }
+                        pj4.b("Dictation: tinyasr: Auto-Detect picked, tinylid on (route " + qt3Var.m + ")");
+                        handler.removeCallbacks(ot3Var);
+                        handler.post(ot3Var);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                yz1 yz1Var = ns3Var.f.a.I0;
+                if (yz1Var != null) {
+                    yz1Var.requestFocus();
+                    break;
+                }
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = ns3Var.f.a;
+                chatActivityEnterView.I1 = 0L;
+                chatActivityEnterView.J1 = null;
+                break;
+            case 4:
+                e eVar = ns3Var.f;
+                String B = ns3Var.B();
+                gp3 gp3Var = new gp3(ns3Var, (byte) 3);
+                ChatActivityEnterView chatActivityEnterView2 = eVar.a;
+                float f = ChatActivityEnterView.j9;
+                chatActivityEnterView2.p1(B, gp3Var);
+                break;
+            case 5:
+                yz1 yz1Var2 = ns3Var.f.a.I0;
+                if (yz1Var2 != null) {
+                    yz1Var2.requestFocus();
+                    break;
+                }
+                break;
+            case 6:
+                if (ns3Var.r == 3 && (qs3Var = ns3Var.s) != null) {
+                    qs3Var.e();
+                    break;
+                }
+                break;
+            case 7:
+                if (ns3Var.r == 1) {
+                    ns3Var.Q(true);
+                    break;
+                }
+                break;
+            case 8:
+                if (ns3Var.r == 1) {
+                    ns3Var.Q(false);
+                    break;
+                }
+                break;
+            case 9:
+                ns3Var.a(0.0f, 320L, i83.h);
+                cm.g3(new hs3(ns3Var, (byte) 12), 360L);
+                break;
+            case 10:
+                if (!ns3Var.s()) {
+                    ns3Var.f.d(null);
+                    ns3Var.a(0.0f, 240L, i83.g);
+                    break;
+                }
+                break;
+            case 11:
+                if (!ns3Var.s() && (qs3Var2 = ns3Var.s) != null) {
+                    qs3Var2.setShown(false);
+                    break;
+                }
+                break;
+            default:
+                if (!ns3Var.s() && (qs3Var3 = ns3Var.s) != null) {
+                    qs3Var3.e();
+                    break;
+                }
+                break;
         }
-        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
-    }
-
-    public void setForceDarkTheme(boolean z) {
-        this.a = z;
     }
 }

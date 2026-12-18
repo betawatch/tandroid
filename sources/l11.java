@@ -1,43 +1,25 @@
 // default package
 
-import java.util.Iterator;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoSource;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l11 implements VideoSink {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public interface l11 {
+    void a(String str);
 
-    public /* synthetic */ l11(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+    void b(float f);
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                m11 m11Var = (m11) obj;
-                VideoSink incomingVideoSink = m11Var.v.a.getIncomingVideoSink(m11Var.a);
-                if (incomingVideoSink != null) {
-                    incomingVideoSink.onFrame(videoFrame);
-                    break;
-                }
-                break;
-            case 1:
-                Iterator it = ((s0a) obj).a.iterator();
-                while (it.hasNext()) {
-                    ((VideoSink) it.next()).onFrame(videoFrame);
-                }
-                break;
-            default:
-                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
-                break;
-        }
-    }
+    void c(s11 s11Var);
+
+    void d(long j);
+
+    void e(c11 c11Var);
+
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    rh i(p11 p11Var, o11 o11Var);
+
+    k11 j(Runnable runnable, long j);
 }

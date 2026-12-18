@@ -1,24 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class n7a extends TLObject {
-    public final o7a a;
-    public final TLRPC.TL_secureFile b;
-    public final String c;
-    public TLRPC.TL_inputFile d;
-    public final byte[] e;
-    public final byte[] f;
-    public byte i;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class n7a extends hn0 {
+    public final RectF o0;
 
-    public n7a(o7a o7aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
-        this.a = o7aVar;
-        this.b = tL_secureFile;
-        this.c = str;
-        this.f = bArr;
-        this.e = bArr2;
+    public n7a(o7a o7aVar) {
+        super(o7aVar, o7aVar, o7aVar);
+        this.o0 = new RectF();
+    }
+
+    @Override // hn0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.W.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
+        }
+        RectF rectF = this.o0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        ff9.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

@@ -1,57 +1,29 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class qp implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bq b;
+public abstract class qp {
+    public static final int a = -100;
+    public static final tt b = new tt(0);
+    public static final Object c = new Object();
 
-    public /* synthetic */ qp(bq bqVar, byte b) {
-        this.a = b;
-        this.b = bqVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        bq bqVar = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                if ((bqVar.j0 & 1) != 0) {
-                    bqVar.j(0);
+    public static void b(cq cqVar) {
+        synchronized (c) {
+            tt ttVar = b;
+            ttVar.getClass();
+            ot otVar = new ot(ttVar);
+            while (otVar.hasNext()) {
+                qp qpVar = (qp) ((WeakReference) otVar.next()).get();
+                if (qpVar == cqVar || qpVar == null) {
+                    otVar.remove();
                 }
-                if ((bqVar.j0 & TLObject.FLAG_12) != 0) {
-                    bqVar.j(uv7.s1);
-                }
-                bqVar.i0 = false;
-                bqVar.j0 = 0;
-                break;
-            default:
-                bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
-                ltc ltcVar = bqVar.H;
-                if (ltcVar != null) {
-                    ltcVar.b();
-                }
-                if (bqVar.J && (viewGroup = bqVar.K) != null) {
-                    WeakHashMap weakHashMap = vrc.a;
-                    if (viewGroup.isLaidOut()) {
-                        bqVar.E.setAlpha(0.0f);
-                        ltc a = vrc.a(bqVar.E);
-                        a.a(1.0f);
-                        bqVar.H = a;
-                        a.d(new rp(this, b2));
-                        break;
-                    }
-                }
-                bqVar.E.setAlpha(1.0f);
-                bqVar.E.setVisibility(0);
-                break;
+            }
         }
     }
+
+    public abstract void a();
+
+    public abstract boolean c(int i);
 }

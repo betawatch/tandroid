@@ -1,35 +1,35 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nr3 implements Executor {
-    public static final nr3 b = new nr3(0);
-    public static final /* synthetic */ nr3 c = new nr3(1);
-    public static final /* synthetic */ nr3 d = new nr3(2);
-    public static final /* synthetic */ nr3 e = new nr3(3);
+public final /* synthetic */ class nr3 implements Comparator {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ float[] b;
 
-    public /* synthetic */ nr3(byte b2) {
-        this.a = b2;
+    public /* synthetic */ nr3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
             case 0:
-                runnable.run();
+                yr3[] yr3VarArr = DictationAsr.a;
                 break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
+            case 3:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
                 break;
         }
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

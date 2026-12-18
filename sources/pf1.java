@@ -1,23 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class pf1 extends uob implements Comparable {
-    public long s;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import androidx.mediarouter.app.MediaRouteButton;
+import java.lang.reflect.Field;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        pf1 pf1Var = (pf1) obj;
-        if (isEndOfStream() != pf1Var.isEndOfStream()) {
-            return isEndOfStream() ? 1 : -1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class pf1 extends MediaRouteButton {
+    public boolean a;
+
+    public final void a() {
+        boolean b = b();
+        if (this.a != b) {
+            this.a = b;
+            c(b);
         }
-        long j = this.e - pf1Var.e;
-        if (j == 0) {
-            j = this.s - pf1Var.s;
-            if (j == 0) {
-                return 0;
-            }
+    }
+
+    public final boolean b() {
+        Field declaredField;
+        try {
+            declaredField = MediaRouteButton.class.getDeclaredField("mConnectionState");
+            declaredField.setAccessible(true);
+        } catch (Exception unused) {
         }
-        return j > 0 ? 1 : -1;
+        return ((Integer) declaredField.get(this)).intValue() > 0;
+    }
+
+    public abstract void c(boolean z);
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        a();
+    }
+
+    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // androidx.mediarouter.app.MediaRouteButton, android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
     }
 }

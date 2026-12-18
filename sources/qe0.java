@@ -1,28 +1,47 @@
 // default package
 
-import android.window.BackEvent;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class qe0 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final int d;
+public final class qe0 extends d76 {
+    public static final /* synthetic */ long n = ey.a.objectFieldOffset(qe0.class.getDeclaredField("_disposer$volatile"));
+    private volatile /* synthetic */ Object _disposer$volatile;
+    public final ad1 e;
+    public tu3 f;
+    public final /* synthetic */ se0 h;
 
-    public qe0(BackEvent backEvent) {
-        zo zoVar = zo.a;
-        float d = zoVar.d(backEvent);
-        float e = zoVar.e(backEvent);
-        float b = zoVar.b(backEvent);
-        int c = zoVar.c(backEvent);
-        this.a = d;
-        this.b = e;
-        this.c = b;
-        this.d = c;
+    public qe0(se0 se0Var, ad1 ad1Var) {
+        this.h = se0Var;
+        this.e = ad1Var;
     }
 
-    public final String toString() {
-        return "BackEventCompat{touchX=" + this.a + ", touchY=" + this.b + ", progress=" + this.c + ", swipeEdge=" + this.d + '}';
+    @Override // d76
+    public final void l(Throwable th) {
+        ad1 ad1Var = this.e;
+        if (th != null) {
+            cv3 E = ad1Var.E(new ot2(th, false), null);
+            if (E != null) {
+                ad1Var.e(E);
+                re0 re0Var = (re0) ey.a.getObjectVolatile(this, n);
+                if (re0Var != null) {
+                    re0Var.b();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = se0.b;
+        se0 se0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(se0Var) == 0) {
+            bj3[] bj3VarArr = se0Var.a;
+            ArrayList arrayList = new ArrayList(bj3VarArr.length);
+            for (bj3 bj3Var : bj3VarArr) {
+                arrayList.add(bj3Var.getCompleted());
+            }
+            ad1Var.resumeWith(arrayList);
+        }
     }
 }

@@ -1,35 +1,52 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class jvb extends id6 {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ kvb N;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jvb(kvb kvbVar, Context context, cyb cybVar, byte b) {
-        super(context, cybVar);
-        this.M = b;
-        this.N = kvbVar;
-    }
-
-    @Override // id6
-    public final int c() {
-        byte b = this.M;
-        kvb kvbVar = this.N;
-        switch (b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class jvb extends ivb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return null;
         }
-        return kvbVar.a(super.c());
-    }
-
-    @Override // id6
-    public final int d(int i) {
-        byte b = this.M;
-        kvb kvbVar = this.N;
-        switch (b) {
+        int i3 = 0;
+        char charAt = str.charAt(0);
+        int i4 = -2147483647;
+        if (j36.b(charAt, 48) < 0) {
+            i = 1;
+            if (length == 1) {
+                return null;
+            }
+            if (charAt == '+') {
+                z = false;
+            } else {
+                if (charAt != '-') {
+                    return null;
+                }
+                i4 = TLObject.FLAG_31;
+                z = true;
+            }
+        } else {
+            z = false;
+            i = 0;
         }
-        return kvbVar.a(i);
+        int i5 = -59652323;
+        while (i < length) {
+            int digit = Character.digit((int) str.charAt(i), 10);
+            if (digit < 0) {
+                return null;
+            }
+            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                return null;
+            }
+            i3 = i2 - digit;
+            i++;
+        }
+        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
     }
 }

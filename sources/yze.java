@@ -1,15 +1,23 @@
 // default package
 
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* loaded from: classes.dex */
 public abstract class yze {
-    public static void a() {
-        SharedPreferences.Editor edit = oj7.e1().edit();
-        for (zm5 zm5Var : zm5.values()) {
-            edit.remove(zm5Var.a);
+    public static hxe a(int i) {
+        if (i == 0) {
+            return hxe.b;
         }
-        edit.apply();
+        if (i == 1) {
+            return hxe.c;
+        }
+        if (i == 2) {
+            return hxe.d;
+        }
+        if (i == 3) {
+            return hxe.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return hxe.f;
     }
 }

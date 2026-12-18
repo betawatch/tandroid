@@ -1,30 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+import java.util.LinkedHashSet;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class rk4 {
-    public long a;
-    public int b;
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final spa a;
+    public final xz4 b;
+    public final vz4 c;
 
-    public rk4(int i, long j) {
-        this.a = j;
-        this.b = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && rk4.class == obj.getClass()) {
-            rk4 rk4Var = (rk4) obj;
-            if (this.a == rk4Var.a && this.b == rk4Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+    public rk4(spa spaVar, xz4 xz4Var, vz4 vz4Var) {
+        this.a = spaVar;
+        this.b = xz4Var;
+        this.c = vz4Var;
     }
 }

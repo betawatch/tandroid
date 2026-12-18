@@ -1,206 +1,71 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.Scroller;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class i1d extends vg9 {
-    public za a;
-    public za c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public final /* synthetic */ m1d j;
-    public final e72 b = new e72(this);
-    public final tlc i = new tlc(this, (byte) 27);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class i1d extends AsyncTask {
+    public int a = 0;
+    public final /* synthetic */ l1d b;
 
-    public i1d(m1d m1dVar) {
-        this.j = m1dVar;
+    public i1d(l1d l1dVar) {
+        this.b = l1dVar;
     }
 
-    public static int d(qb6 qb6Var, int i) {
-        View m = qb6Var.m(i);
-        return m != null ? new int[]{0, sg9.y(m) - qb6Var.E()}[1] : i < qb6Var.K0() ? -1073741824 : 1073741823;
-    }
-
-    @Override // vg9
-    public final boolean a(int i, int i2) {
-        int minFlingVelocity;
-        int i3;
-        boolean z = this.f;
-        if (z) {
-            if (z) {
-                this.d = true;
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        l1d l1dVar = this.b;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = l1dVar.r.getFrameAtTime(l1dVar.y * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
             }
-            sg9 layoutManager = this.a.getLayoutManager();
-            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof qb6))) {
-                mxa mxaVar = new mxa(this, this.a.getContext());
-                if (this.c != null && this.f && Math.abs(i2) >= bm.M(600.0f)) {
-                    m1d m1dVar = this.j;
-                    if (m1dVar.u0()) {
-                        int i4 = i2 > 0 ? 1 : -1;
-                        akc s0 = m1dVar.s0();
-                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || s0 == null || !s0.canScrollVertically(-1))) {
-                            int[] h = h(layoutManager);
-                            if (i4 > 0) {
-                                int length = h.length;
-                                for (int i5 = 0; i5 < length; i5++) {
-                                    i3 = h[i5];
-                                    if (d((qb6) layoutManager, i3) > bm.M(2.0f)) {
-                                        break;
-                                    }
-                                }
-                            } else {
-                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
-                                    if (d((qb6) layoutManager, h[length2]) < (-bm.M(2.0f))) {
-                                        i3 = h[length2];
-                                        break;
-                                    }
-                                }
-                            }
-                        }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
                     }
+                    Bitmap createBitmap = Bitmap.createBitmap(l1dVar.H, l1dVar.I, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(l1dVar.H / frameAtTime.getWidth(), l1dVar.I / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((l1dVar.H - width) / 2, (l1dVar.I - height) / 2, width, height), (Paint) null);
+                    frameAtTime.recycle();
+                    return createBitmap;
                 }
-                i3 = -1;
-                if (i3 != -1) {
-                    mxaVar.a = i3;
-                    layoutManager.v0(mxaVar);
-                    return true;
-                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                pj4.g(e, true);
+                return bitmap;
             }
         }
-        return false;
+        return null;
     }
 
-    public final void b(za zaVar) {
-        za zaVar2 = this.c;
-        if (zaVar2 != null) {
-            zaVar2.removeCallbacks(this.i);
-        }
-        this.c = zaVar;
-        za zaVar3 = this.a;
-        if (zaVar3 != zaVar) {
-            e72 e72Var = this.b;
-            if (zaVar3 != null) {
-                zaVar3.v0(e72Var);
-                this.a.setOnFlingListener(null);
-            }
-            this.a = zaVar;
-            if (zaVar != null) {
-                if (zaVar.getOnFlingListener() != null) {
-                    vrb.b("An instance of OnFlingListener already set.");
-                    return;
-                }
-                this.a.k(e72Var);
-                this.a.setOnFlingListener(this);
-                new Scroller(this.a.getContext(), new DecelerateInterpolator());
-                g();
-            }
-        }
-    }
-
-    public final void c() {
-        this.e = false;
-        this.f = false;
-        this.d = false;
-        za zaVar = this.c;
-        if (zaVar != null) {
-            zaVar.removeCallbacks(this.i);
-        }
-    }
-
-    public final View e(sg9 sg9Var) {
-        za zaVar;
-        m1d m1dVar;
-        akc s0;
-        int abs;
-        View view = null;
-        if (!this.e && (zaVar = this.c) != null && zaVar.getScrollState() == 0 && (((s0 = (m1dVar = this.j).s0()) == null || s0.getScrollState() == 0) && this.d)) {
-            this.d = false;
-            if (m1dVar.u0()) {
-                int[] h = h(sg9Var);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int i2 : h) {
-                    View m = sg9Var.m(i2);
-                    if (m != null && (abs = Math.abs(new int[]{0, sg9.y(m) - sg9Var.E()}[1])) < i) {
-                        view = m;
-                        i = abs;
-                    }
-                }
-            }
-        }
-        return view;
-    }
-
-    public final void f(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            c();
-            this.e = true;
-            this.g = motionEvent.getX();
-            this.h = motionEvent.getY();
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
             return;
         }
-        if (actionMasked == 3) {
-            c();
-            return;
+        l1d l1dVar = this.b;
+        l1dVar.w.add(bitmap);
+        l1dVar.invalidate();
+        int i = this.a;
+        if (i < l1dVar.J) {
+            l1dVar.c(i + 1);
+        } else {
+            l1dVar.S = true;
         }
-        if (actionMasked == 2 || actionMasked == 1) {
-            float abs = Math.abs(motionEvent.getX() - this.g);
-            float abs2 = Math.abs(motionEvent.getY() - this.h);
-            boolean z = abs2 > ((float) ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop()) && abs2 > abs * 1.5f;
-            this.f = z;
-            if (!z) {
-                this.d = false;
-            }
-            if (actionMasked == 1) {
-                this.e = false;
-            }
-        }
-    }
-
-    public final void g() {
-        sg9 layoutManager;
-        View e;
-        za zaVar = this.a;
-        if (zaVar == null || (layoutManager = zaVar.getLayoutManager()) == null || (e = e(layoutManager)) == null) {
-            return;
-        }
-        int[] iArr = {0, sg9.y(e) - layoutManager.E()};
-        int i = iArr[0];
-        if (i == 0 && iArr[1] == 0) {
-            return;
-        }
-        this.a.B0(i, iArr[1], null);
-    }
-
-    public final int[] h(sg9 sg9Var) {
-        za zaVar;
-        int A = sg9Var.A() - 1;
-        m1d m1dVar = this.j;
-        int i = -1;
-        if (m1dVar.d0 && m1dVar.c0 != null && (zaVar = this.c) != null && zaVar.h3 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < this.c.h3.E.size()) {
-                    kic G = this.c.h3.G(i2);
-                    if (G != null && G.c == m1dVar.c0) {
-                        i = i2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-        }
-        return (i <= 0 || i >= A) ? new int[]{0, A} : new int[]{0, i, A};
     }
 }

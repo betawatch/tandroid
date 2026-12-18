@@ -1,11 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class bw1 {
-    public final /* synthetic */ ew1 a;
+import org.telegram.tgnet.TLRPC;
 
-    public bw1(ew1 ew1Var) {
-        this.a = ew1Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class bw1 extends ug7 {
+    @Override // ug7
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
     }
 }

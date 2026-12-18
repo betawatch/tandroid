@@ -1,470 +1,536 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
-import j$.util.concurrent.ConcurrentHashMap;
-import j$.util.concurrent.ConcurrentMap$-EL;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Map;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.GroupCallEngine;
-import org.telegram.tgnet.TLRPC;
-import org.webrtc.MediaStreamTrack;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ih4 implements ca3, if4 {
-    public static final ConcurrentHashMap I = new ConcurrentHashMap();
-    public static final ConcurrentHashMap J = new ConcurrentHashMap();
-    public boolean E = true;
-    public final ArrayList F = new ArrayList(1);
-    public int G;
-    public ia3 H;
-    public hf4 a;
-    public Uri b;
-    public long c;
-    public long d;
-    public long e;
-    public boolean f;
-    public long h;
-    public CountDownLatch n;
-    public RandomAccessFile r;
-    public TLRPC.TL_document s;
-    public Object w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public class ih4 extends ViewGroup implements r18 {
+    public static View S;
+    public static final int T = cm.M(20.0f);
+    public int H;
+    public int I;
+    public float J;
+    public int K;
+    public float L;
+    public ValueAnimator M;
+    public ValueAnimator N;
+    public gh4 O;
+    public String P;
+    public String Q;
+    public boolean R;
+    public final f6c a;
+    public final int b;
+    public final TextView c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public TextView f;
+    public View h;
+    public ImageView n;
+    public int r;
+    public int s;
+    public int w;
     public int x;
-    public File y;
+    public int y;
 
-    public static Uri j(int i, Object obj, TLRPC.Document document) {
-        String s = xf4.s(null, document);
-        xf4.H(i);
-        File K = xf4.K(document);
-        if (K != null && K.exists()) {
-            return Uri.fromFile(K);
+    public ih4(int i, f6c f6cVar, Context context) {
+        super(context);
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.J = 1.0f;
+        this.K = -1;
+        this.L = 1.0f;
+        this.a = f6cVar;
+        this.b = i;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(13.0f);
+        textView.setTypeface(cm.o());
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(1);
+        m7c.X(textView, j6c.A6, f6cVar);
+        addView(textView);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00ef  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0119  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0127 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00df  */
+    /* JADX WARN: Type inference failed for: r10v11, types: [pm] */
+    /* JADX WARN: Type inference failed for: r11v1 */
+    /* JADX WARN: Type inference failed for: r11v3, types: [pm] */
+    /* JADX WARN: Type inference failed for: r11v4 */
+    /* JADX WARN: Type inference failed for: r19v0, types: [android.view.View, android.view.ViewGroup, ih4, java.lang.Object] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(gh4 gh4Var) {
+        float f;
+        String str;
+        i14 i14Var;
+        ?? r11;
+        i14 i14Var2;
+        boolean z = gh4Var.d;
+        ArrayList arrayList = gh4Var.l;
+        this.R = z;
+        int i = z ? 8 : 0;
+        TextView textView = this.c;
+        textView.setVisibility(i);
+        textView.setText(gh4Var.c);
+        setSubtitle(null);
+        if (!TextUtils.equals(this.Q, gh4Var.g)) {
+            this.Q = gh4Var.g;
+            bz7 bz7Var = gh4Var.e;
+            setArt(bz7Var != null ? (View) bz7Var.a(getContext()) : null);
         }
-        try {
-            StringBuilder sb = new StringBuilder("?account=");
-            sb.append(i);
-            sb.append("&id=");
-            sb.append(document.id);
-            sb.append("&hash=");
-            sb.append(document.access_hash);
-            sb.append("&dc=");
-            sb.append(document.dc_id);
-            sb.append("&size=");
-            sb.append(document.size);
-            sb.append("&mime=");
-            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
-            sb.append("&rid=");
-            sb.append(xf4.H(i).G(obj));
-            sb.append("&name=");
-            sb.append(URLEncoder.encode(xf4.C(document), "UTF-8"));
-            sb.append("&reference=");
-            byte[] bArr = document.file_reference;
-            if (bArr == null) {
-                bArr = new byte[0];
+        setClose(gh4Var.h);
+        b();
+        ArrayList arrayList2 = gh4Var.i;
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            eh4 eh4Var = (eh4) obj;
+            long j = eh4Var.d;
+            String str2 = eh4Var.a;
+            CharSequence charSequence = eh4Var.b;
+            String str3 = eh4Var.c;
+            if (j != 0) {
+                ?? pmVar = new pm(cm.M(19.0f), null);
+                pmVar.y = Integer.valueOf(this.b);
+                f = 19.0f;
+                str = str2;
+                pmVar.j(eh4Var.d, false);
+                i14Var = pmVar;
+            } else {
+                f = 19.0f;
+                str = str2;
+                if (str3 != null) {
+                    i14 g = m14.g(str3);
+                    i14 i14Var3 = g;
+                    if (g == null) {
+                        i14Var3 = m14.g(str3.replace("️", ""));
+                    }
+                    r11 = 0;
+                    i14Var2 = i14Var3;
+                    if (i14Var2 == null && str3 != null) {
+                        charSequence = str3 + " " + ((Object) charSequence);
+                    }
+                    CharSequence m = m14.m(charSequence, null, false, null, 0);
+                    dh4 dh4Var = new dh4(this, getContext());
+                    dh4Var.setTextSize(13.0f);
+                    dh4Var.setTypeface(cm.o());
+                    dh4Var.setIncludeFontPadding(false);
+                    dh4Var.setGravity(17);
+                    dh4Var.setText(m);
+                    dh4Var.setPadding(cm.M(i14Var2 == null ? 8.0f : 11.0f), 0, cm.M(11.0f), 0);
+                    if (i14Var2 != null) {
+                        i14Var2.setBounds(0, 0, cm.M(f), cm.M(f));
+                        dh4Var.setCompoundDrawablesRelative(i14Var2, null, null, null);
+                        dh4Var.setCompoundDrawablePadding(cm.M(5.0f));
+                    }
+                    nkf.a(dh4Var);
+                    dh4Var.setContentDescription(m);
+                    this.d.add(dh4Var);
+                    addView(dh4Var);
+                    dh4Var.setTag(str);
+                    if (r11 == 0) {
+                        dh4Var.a = r11;
+                        r11.l(dh4Var);
+                        if (dh4Var.isAttachedToWindow()) {
+                            r11.a();
+                        }
+                    }
+                    dh4Var.a(gh4Var.j.contains(str), false);
+                    dh4Var.setOnClickListener(new tj3(this, eh4Var, (byte) 12));
+                } else {
+                    i14Var = null;
+                }
             }
-            sb.append(Utilities.f(bArr));
-            return Uri.parse("tg://" + s + sb.toString());
-        } catch (UnsupportedEncodingException e) {
-            cg4.g(e, true);
-            return null;
+            r11 = i14Var;
+            i14Var2 = i14Var;
+            if (i14Var2 == null) {
+                charSequence = str3 + " " + ((Object) charSequence);
+            }
+            CharSequence m2 = m14.m(charSequence, null, false, null, 0);
+            dh4 dh4Var2 = new dh4(this, getContext());
+            dh4Var2.setTextSize(13.0f);
+            dh4Var2.setTypeface(cm.o());
+            dh4Var2.setIncludeFontPadding(false);
+            dh4Var2.setGravity(17);
+            dh4Var2.setText(m2);
+            dh4Var2.setPadding(cm.M(i14Var2 == null ? 8.0f : 11.0f), 0, cm.M(11.0f), 0);
+            if (i14Var2 != null) {
+            }
+            nkf.a(dh4Var2);
+            dh4Var2.setContentDescription(m2);
+            this.d.add(dh4Var2);
+            addView(dh4Var2);
+            dh4Var2.setTag(str);
+            if (r11 == 0) {
+            }
+            dh4Var2.a(gh4Var.j.contains(str), false);
+            dh4Var2.setOnClickListener(new tj3(this, eh4Var, (byte) 12));
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            ch4 ch4Var = (ch4) arrayList.get(i3);
+            String str4 = ch4Var.a;
+            hh4 hh4Var = new hh4(this, getContext(), ch4Var.b);
+            hh4Var.setText(str4);
+            hh4Var.setContentDescription(str4);
+            this.e.add(hh4Var);
+            addView(hh4Var);
+            hh4Var.setEnabled(true);
+            hh4Var.setOnClickListener(new v0(this, i3, (byte) 8));
+        }
+        requestLayout();
+    }
+
+    public final void b() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            removeView((dh4) obj);
+        }
+        ArrayList arrayList2 = this.e;
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            removeView((hh4) obj2);
+        }
+        arrayList.clear();
+        arrayList2.clear();
+    }
+
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            ((dh4) obj).invalidate();
         }
     }
 
-    @Override // if4
-    public final void a() {
-        CountDownLatch countDownLatch = this.n;
-        this.n = null;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = this.J < 1.0f || this.K >= 0;
+        if (z) {
+            canvas.save();
+            canvas.clipRect(0, 0, getWidth(), getHeight() - 1);
+        }
+        super.dispatchDraw(canvas);
+        if (z) {
+            canvas.restore();
         }
     }
 
-    @Override // ca3
-    public final void addTransferListener(fdc fdcVar) {
-        fdcVar.getClass();
-        ArrayList arrayList = this.F;
-        if (arrayList.contains(fdcVar)) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v18.e().b(this, v18.n4);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        v18.e().n(this, v18.n4);
+        ValueAnimator valueAnimator = this.N;
+        if (valueAnimator != null) {
+            valueAnimator.end();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.R) {
             return;
         }
-        arrayList.add(fdcVar);
-        this.G++;
+        canvas.drawLine(cm.M(14.0f), getHeight() - 1, getWidth() - cm.M(14.0f), getHeight() - 1, j6c.h0);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
-    
-        if ((r0.h & 8) != 8) goto L11;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i) {
-        ia3 ia3Var = this.H;
-        String str = smc.a;
-        for (int i2 = 0; i2 < this.G; i2++) {
-            fdc fdcVar = (fdc) this.F.get(i2);
-            boolean z = this.E;
-            gd3 gd3Var = (gd3) fdcVar;
-            synchronized (gd3Var) {
-                if (z) {
-                    if (ia3Var != null) {
-                    }
-                    gd3Var.i += i;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int width = getWidth();
+        View view = this.h;
+        if (view != null) {
+            int measuredWidth = (width - view.getMeasuredWidth()) / 2;
+            View view2 = this.h;
+            view2.layout(measuredWidth, this.r, view2.getMeasuredWidth() + measuredWidth, this.h.getMeasuredHeight() + this.r);
+        }
+        ImageView imageView = this.n;
+        if (imageView != null && imageView.getVisibility() == 0) {
+            this.n.layout((width - cm.M(8.0f)) - cm.M(36.0f), cm.M(4.0f), width - cm.M(8.0f), cm.M(40.0f));
+        }
+        ImageView imageView2 = this.n;
+        int M = cm.M((imageView2 == null || imageView2.getVisibility() != 0) ? 14.0f : 40.0f);
+        int i6 = this.s;
+        int i7 = width - M;
+        this.c.layout(M, i6, i7, this.w + i6);
+        TextView textView = this.f;
+        if (textView != null && textView.getVisibility() == 0) {
+            TextView textView2 = this.f;
+            int i8 = this.x;
+            textView2.layout(M, i8, i7, textView2.getMeasuredHeight() + i8);
+        }
+        boolean z2 = this.R;
+        float f = 28.0f;
+        int i9 = T;
+        int M2 = width - (z2 ? cm.M(14.0f) + i9 : cm.M(28.0f));
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i10 = this.y;
+        for (int i11 = 0; i11 < size; i11 = i5) {
+            i5 = i11;
+            int i12 = 0;
+            while (i5 < size) {
+                int measuredWidth2 = ((dh4) arrayList.get(i5)).getMeasuredWidth();
+                if (i12 != 0) {
+                    measuredWidth2 = le9.w(5.0f, i12, measuredWidth2);
                 }
-            }
-        }
-    }
-
-    @Override // ca3
-    public final void close() {
-        cg4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
-        hf4 hf4Var = this.a;
-        byte b = 1;
-        if (hf4Var != null) {
-            Utilities.d.b(new ye4(hf4Var, this, b));
-        }
-        RandomAccessFile randomAccessFile = this.r;
-        if (randomAccessFile != null) {
-            try {
-                randomAccessFile.close();
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
-            this.r = null;
-        }
-        this.b = null;
-        I.remove(Long.valueOf(this.s.id));
-        if (this.f) {
-            this.f = false;
-            ia3 ia3Var = this.H;
-            String str = smc.a;
-            for (int i = 0; i < this.G; i++) {
-                ((gd3) ((fdc) this.F.get(i))).g(ia3Var, this.E);
-            }
-            this.H = null;
-        }
-        CountDownLatch countDownLatch = this.n;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            this.n = null;
-        }
-    }
-
-    public final int e() {
-        Integer num = (Integer) ConcurrentMap$-EL.getOrDefault(J, Long.valueOf(this.s.id), null);
-        if (num != null) {
-            return num.intValue();
-        }
-        return 3;
-    }
-
-    @Override // ca3
-    public final Map getResponseHeaders() {
-        return Collections.EMPTY_MAP;
-    }
-
-    @Override // ca3
-    public final Uri getUri() {
-        return this.b;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:38:0x024b  */
-    @Override // ca3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long open(ia3 ia3Var) {
-        int i;
-        TLRPC.TL_document tL_document;
-        ArrayList arrayList = this.F;
-        Uri uri = ia3Var.a;
-        long j = ia3Var.e;
-        this.b = uri;
-        for (int i2 = 0; i2 < this.G; i2++) {
-            ((fdc) arrayList.get(i2)).getClass();
-        }
-        int intValue = Utilities.z(this.b.getQueryParameter("account")).intValue();
-        this.x = intValue;
-        this.w = xf4.H(intValue).H.get(Utilities.z(this.b.getQueryParameter("rid")));
-        TLRPC.TL_document tL_document2 = new TLRPC.TL_document();
-        this.s = tL_document2;
-        tL_document2.access_hash = Utilities.A(this.b.getQueryParameter("hash")).longValue();
-        this.s.id = Utilities.A(this.b.getQueryParameter("id")).longValue();
-        this.s.size = Utilities.A(this.b.getQueryParameter("size")).longValue();
-        this.s.dc_id = Utilities.z(this.b.getQueryParameter("dc")).intValue();
-        this.s.mime_type = this.b.getQueryParameter("mime");
-        this.s.file_reference = Utilities.v(this.b.getQueryParameter(GroupCallEngine.NAME_REFERENCE));
-        TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
-        tL_documentAttributeFilename.file_name = this.b.getQueryParameter("name");
-        this.s.attributes.add(tL_documentAttributeFilename);
-        boolean startsWith = this.s.mime_type.startsWith(MediaStreamTrack.VIDEO_TRACK_KIND);
-        TLRPC.TL_document tL_document3 = this.s;
-        if (startsWith) {
-            tL_document3.attributes.add(new TLRPC.TL_documentAttributeVideo());
-        } else if (tL_document3.mime_type.startsWith(MediaStreamTrack.AUDIO_TRACK_KIND)) {
-            this.s.attributes.add(new TLRPC.TL_documentAttributeAudio());
-        }
-        I.put(Long.valueOf(this.s.id), this);
-        this.h = j;
-        this.e = ia3Var.f;
-        xf4 H = xf4.H(this.x);
-        TLRPC.TL_document tL_document4 = this.s;
-        Object obj = this.w;
-        long j2 = this.h;
-        int e = e();
-        int i3 = tL_document4 == null ? 1 : 0;
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        hf4[] hf4VarArr = new hf4[1];
-        xf4.K.b(new jf4(H, hf4VarArr, tL_document4, null, obj, e, this, j2, false, i3, countDownLatch));
-        xf4.a(countDownLatch, true);
-        this.a = hf4VarArr[0];
-        this.d = 0L;
-        long j3 = this.s.size - j;
-        this.c = j3;
-        long j4 = this.e;
-        if (j4 != -1) {
-            this.c = Math.min(j3, j4);
-        }
-        this.f = true;
-        this.H = ia3Var;
-        for (int i4 = 0; i4 < this.G; i4++) {
-            ((gd3) ((fdc) arrayList.get(i4))).h(ia3Var, this.E);
-        }
-        hf4 hf4Var = this.a;
-        if (hf4Var != null) {
-            File e2 = hf4Var.e();
-            this.y = e2;
-            if (e2 != null) {
-                try {
-                    RandomAccessFile randomAccessFile = new RandomAccessFile(this.y, "r");
-                    this.r = randomAccessFile;
-                    randomAccessFile.seek(this.h);
-                } catch (Throwable unused) {
+                if (i12 > 0 && measuredWidth2 > M2) {
+                    break;
                 }
-                if (this.a.Y == 3) {
-                    i = 0;
-                    try {
-                        this.E = false;
-                        long length = this.y.length() - this.h;
-                        this.c = length;
-                        long j5 = this.e;
-                        if (j5 != -1) {
-                            this.c = Math.min(length, j5 - this.d);
-                        }
-                    } catch (Throwable unused2) {
-                    }
-                    cg4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
-                    StringBuilder sb = new StringBuilder("FileStreamLoadOperation ");
-                    sb.append(this.s.id);
-                    sb.append(" ");
-                    sb.append(db7.i2(this.s));
-                    sb.append("x");
-                    sb.append(db7.i2(this.s));
-                    sb.append(" mime_type=");
-                    sb.append(this.s.mime_type);
-                    sb.append(" codec=");
-                    tL_document = this.s;
-                    String str = null;
-                    if (tL_document != null) {
-                        int size = tL_document.attributes.size();
-                        int i5 = i;
-                        while (true) {
-                            if (i5 >= size) {
-                                break;
-                            }
-                            TLRPC.DocumentAttribute documentAttribute = tL_document.attributes.get(i5);
-                            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                                str = ((TLRPC.TL_documentAttributeVideo) documentAttribute).video_codec;
-                                break;
-                            }
-                            i5++;
-                        }
-                    }
-                    sb.append(str);
-                    sb.append(" size=");
-                    sb.append(this.s.size);
-                    cg4.d(sb.toString());
-                    return this.c;
-                }
+                i5++;
+                i12 = measuredWidth2;
             }
+            int i13 = this.R ? on6.a0 ? (width - i9) - i12 : i9 : (width - i12) / 2;
+            int i14 = i11;
+            while (i14 < i5) {
+                View view3 = (View) arrayList.get(on6.a0 ? ((i11 + i5) - 1) - i14 : i14);
+                float f2 = f;
+                view3.layout(i13, i10, view3.getMeasuredWidth() + i13, cm.M(f2) + i10);
+                i13 = le9.w(5.0f, view3.getMeasuredWidth(), i13);
+                i14++;
+                f = f2;
+            }
+            i10 += cm.M(34.0f);
+            f = f;
         }
-        i = 0;
-        cg4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
-        StringBuilder sb2 = new StringBuilder("FileStreamLoadOperation ");
-        sb2.append(this.s.id);
-        sb2.append(" ");
-        sb2.append(db7.i2(this.s));
-        sb2.append("x");
-        sb2.append(db7.i2(this.s));
-        sb2.append(" mime_type=");
-        sb2.append(this.s.mime_type);
-        sb2.append(" codec=");
-        tL_document = this.s;
-        String str2 = null;
-        if (tL_document != null) {
+        ArrayList arrayList2 = this.e;
+        if (arrayList2.isEmpty()) {
+            return;
         }
-        sb2.append(str2);
-        sb2.append(" size=");
-        sb2.append(this.s.size);
-        cg4.d(sb2.toString());
-        return this.c;
+        int size2 = arrayList2.size();
+        int i15 = 0;
+        int i16 = 0;
+        while (i16 < size2) {
+            Object obj = arrayList2.get(i16);
+            i16++;
+            i15 += ((hh4) obj).getMeasuredWidth() + (i15 > 0 ? cm.M(8.0f) : 0);
+        }
+        int i17 = (width - i15) / 2;
+        for (int i18 = 0; i18 < arrayList2.size(); i18++) {
+            View view4 = (View) arrayList2.get(on6.a0 ? (arrayList2.size() - 1) - i18 : i18);
+            view4.layout(i17, this.H, view4.getMeasuredWidth() + i17, view4.getMeasuredHeight() + this.H);
+            i17 = le9.w(8.0f, view4.getMeasuredWidth(), i17);
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0022, code lost:
-    
-        if (r26.f == false) goto L17;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // u93
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int read(byte[] bArr, int i, int i2) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        float f;
+        TextView textView;
         int i3;
-        int i4;
-        RandomAccessFile randomAccessFile;
-        int i5 = i2;
-        int i6 = 0;
-        if (i5 == 0) {
-            return 0;
-        }
-        long j = this.c;
-        if (j == 0) {
-            return -1;
-        }
-        if (j < i5) {
-            i5 = (int) j;
-        }
-        int i7 = i5;
-        int i8 = 0;
-        while (true) {
-            byte b = 1;
-            if (i8 == 0) {
-                try {
-                } catch (InterruptedException e) {
-                    cg4.g(e, true);
-                    return -3;
-                } catch (Exception e2) {
-                    throw new IOException(e2);
-                }
+        int M;
+        int size = View.MeasureSpec.getSize(i);
+        float f2 = 28.0f;
+        int M2 = size - (this.R ? cm.M(14.0f) + T : cm.M(28.0f));
+        ImageView imageView = this.n;
+        boolean z = true;
+        boolean z2 = imageView != null && imageView.getVisibility() == 0;
+        int M3 = size - (cm.M(z2 ? 40.0f : 14.0f) << 1);
+        int M4 = cm.M(11.0f);
+        View view = this.h;
+        if (view != null) {
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            View view2 = this.h;
+            if (layoutParams == null || (i3 = layoutParams.width) <= 0) {
+                i3 = M2;
             }
-            randomAccessFile = this.r;
-            if (randomAccessFile != null) {
-                break;
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+            if (layoutParams == null || (M = layoutParams.height) <= 0) {
+                M = cm.M(64.0f);
             }
-            hf4 hf4Var = this.a;
-            hf4Var.getClass();
-            CountDownLatch countDownLatch = new CountDownLatch(1);
-            long[] jArr = new long[2];
-            Utilities.d.b(new a05(hf4Var, jArr, this.h, i7, countDownLatch));
-            try {
-                countDownLatch.await();
-            } catch (Exception unused) {
-            }
-            int i9 = (int) jArr[i6];
-            if (i9 == 0) {
-                this.n = new CountDownLatch(1);
-                xf4 H = xf4.H(this.x);
-                TLRPC.TL_document tL_document = this.s;
-                Object obj = this.w;
-                long j2 = this.h;
-                int e3 = e();
-                int i10 = tL_document == null ? 1 : i6;
-                CountDownLatch countDownLatch2 = new CountDownLatch(1);
-                hf4[] hf4VarArr = new hf4[1];
-                i3 = i9;
-                i4 = i6;
-                xf4.K.b(new jf4(H, hf4VarArr, tL_document, null, obj, e3, this, j2, false, i10, countDownLatch2));
-                xf4.a(countDownLatch2, true);
-                hf4 hf4Var2 = hf4VarArr[i4 == true ? 1 : 0];
-                hf4 hf4Var3 = this.a;
-                if (hf4Var3 != hf4Var2) {
-                    hf4Var3.getClass();
-                    Utilities.d.b(new ye4(hf4Var3, this, b));
-                    this.a = hf4Var2;
-                }
-                CountDownLatch countDownLatch3 = this.n;
-                if (countDownLatch3 != null) {
-                    countDownLatch3.await();
-                    this.n = null;
-                }
-            } else {
-                i3 = i9;
-                i4 = i6;
-            }
-            hf4 hf4Var4 = this.a;
-            File file = (hf4Var4.Y == 3 && !hf4Var4.z && hf4Var4.O0) ? hf4Var4.L0 : hf4Var4.J0;
-            if (this.r == null || !Objects.equals(this.y, file)) {
-                if (o21.a) {
-                    cg4.b("check stream file " + file);
-                }
-                RandomAccessFile randomAccessFile2 = this.r;
-                if (randomAccessFile2 != null) {
-                    try {
-                        randomAccessFile2.close();
-                    } catch (Exception unused2) {
-                    }
-                }
-                this.y = file;
-                if (file != null) {
-                    try {
-                        RandomAccessFile randomAccessFile3 = new RandomAccessFile(this.y, "r");
-                        this.r = randomAccessFile3;
-                        randomAccessFile3.seek(this.h);
-                        if ((this.a.Y == 3 ? true : i4) != false) {
-                            this.E = i4;
-                            long length = this.y.length() - this.h;
-                            this.c = length;
-                            long j3 = this.e;
-                            if (j3 != -1) {
-                                this.c = Math.min(length, j3 - this.d);
-                            }
-                        }
-                    } catch (Throwable unused3) {
-                        if ((this.a.Y == 3) && !this.y.exists()) {
-                            xf4.H(this.x).e(null, null, null, null, null, this.a.r);
-                            xf4 H2 = xf4.H(this.x);
-                            TLRPC.TL_document tL_document2 = this.s;
-                            Object obj2 = this.w;
-                            long j4 = this.h;
-                            int e4 = e();
-                            int i11 = tL_document2 == null ? 1 : 0;
-                            CountDownLatch countDownLatch4 = new CountDownLatch(1);
-                            hf4[] hf4VarArr2 = new hf4[1];
-                            xf4.K.b(new jf4(H2, hf4VarArr2, tL_document2, null, obj2, e4, this, j4, false, i11, countDownLatch4));
-                            xf4.a(countDownLatch4, true);
-                            hf4 hf4Var5 = hf4VarArr2[0];
-                            hf4 hf4Var6 = this.a;
-                            if (hf4Var6 != hf4Var5) {
-                                hf4Var6.getClass();
-                                Utilities.d.b(new ye4(hf4Var6, this, b));
-                                this.a = hf4Var5;
-                            }
-                        }
-                    }
-                }
-            }
-            i8 = i3;
-            i6 = 0;
+            view2.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30));
+            int M5 = cm.M(15.0f);
+            this.r = M5;
+            M4 = cm.M(13.0f) + this.h.getMeasuredHeight() + M5;
         }
-        if (!this.f) {
-            return 0;
+        if (z2) {
+            this.n.measure(View.MeasureSpec.makeMeasureSpec(cm.M(36.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(36.0f), TLObject.FLAG_30));
         }
-        int read = randomAccessFile.read(bArr, i, i8);
-        if (read > 0) {
-            long j5 = read;
-            this.h += j5;
-            this.c -= j5;
-            this.d += j5;
-            c(read);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(M3, TLObject.FLAG_30);
+        TextView textView2 = this.c;
+        textView2.measure(makeMeasureSpec2, 0);
+        if (textView2.getLineCount() <= 1) {
+            textView2.measure(View.MeasureSpec.makeMeasureSpec(M3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(20.0f), TLObject.FLAG_30));
         }
-        return read;
+        this.s = M4;
+        int measuredHeight = textView2.getMeasuredHeight();
+        this.w = measuredHeight;
+        int w = le9.w(5.0f, measuredHeight, M4);
+        if (this.R) {
+            this.w = 0;
+            w = cm.M(10.0f);
+        }
+        TextView textView3 = this.f;
+        if (textView3 != null && textView3.getVisibility() == 0) {
+            this.f.measure(View.MeasureSpec.makeMeasureSpec(M3, TLObject.FLAG_30), 0);
+            int M6 = w - cm.M(1.0f);
+            this.x = M6;
+            w = cm.M(9.0f) + this.f.getMeasuredHeight() + M6;
+        }
+        this.y = w;
+        ArrayList arrayList = this.d;
+        int size2 = arrayList.size();
+        int i4 = 0;
+        int i5 = 0;
+        while (i5 < size2) {
+            Object obj = arrayList.get(i5);
+            i5++;
+            float f3 = f2;
+            dh4 dh4Var = (dh4) obj;
+            dh4Var.measure(View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cm.M(f3), TLObject.FLAG_30));
+            if (i4 > 0 && dh4Var.getMeasuredWidth() + i4 > M2) {
+                w = cm.M(34.0f) + w;
+                i4 = 0;
+            }
+            i4 = le9.w(5.0f, dh4Var.getMeasuredWidth(), i4);
+            f2 = f3;
+        }
+        float f4 = f2;
+        if (!arrayList.isEmpty()) {
+            w += cm.M(f4);
+        }
+        ArrayList arrayList2 = this.e;
+        if (arrayList2.isEmpty()) {
+            f = 8.0f;
+        } else {
+            int M7 = (!arrayList.isEmpty() ? cm.M(12.0f) : cm.M(2.0f)) + w;
+            this.H = M7;
+            int size3 = arrayList2.size();
+            int i6 = 0;
+            int i7 = 0;
+            while (i7 < size3) {
+                Object obj2 = arrayList2.get(i7);
+                i7++;
+                boolean z3 = z;
+                hh4 hh4Var = (hh4) obj2;
+                hh4Var.measure(View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cm.M(30.0f), TLObject.FLAG_30));
+                i6 += hh4Var.getMeasuredWidth() + (i6 > 0 ? cm.M(8.0f) : 0);
+                z = z3;
+            }
+            f = 8.0f;
+            int size4 = arrayList2.size();
+            int i8 = 0;
+            int i9 = 0;
+            while (i9 < size4) {
+                Object obj3 = arrayList2.get(i9);
+                i9++;
+                i8 = Math.max(i8, ((hh4) obj3).getMeasuredWidth());
+            }
+            int min = Math.min(i8, (M2 - ((arrayList2.size() - 1) * cm.M(8.0f))) / arrayList2.size());
+            int size5 = arrayList2.size();
+            int i10 = 0;
+            while (i10 < size5) {
+                Object obj4 = arrayList2.get(i10);
+                i10++;
+                ((hh4) obj4).measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(30.0f), TLObject.FLAG_30));
+            }
+            w = cm.M(30.0f) + M7;
+        }
+        if (arrayList.isEmpty() && arrayList2.isEmpty() && (((textView = this.f) == null || textView.getVisibility() != 0) && !this.R)) {
+            w -= cm.M(this.h != null ? f : 5.0f);
+        }
+        int M8 = cm.M(this.R ? 14.0f : 13.0f) + w;
+        this.I = M8;
+        if (this.K >= 0) {
+            M8 = Math.round(cm.X1(this.L, r3, M8));
+        }
+        setMeasuredDimension(size, Math.round(M8 * this.J));
+    }
+
+    public void setArt(View view) {
+        View view2 = this.h;
+        if (view2 != view) {
+            if (view2 != null) {
+                removeView(view2);
+            }
+            this.h = view;
+            if (view != null) {
+                addView(view);
+            }
+        }
+    }
+
+    public void setClose(Runnable runnable) {
+        ImageView imageView = this.n;
+        if (runnable == null) {
+            if (imageView != null) {
+                imageView.setVisibility(8);
+                return;
+            }
+            return;
+        }
+        if (imageView == null) {
+            ImageView imageView2 = new ImageView(getContext());
+            this.n = imageView2;
+            imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            this.n.setImageResource(R.drawable.msg_close);
+            this.n.setPadding(cm.M(6.0f), cm.M(6.0f), cm.M(6.0f), cm.M(6.0f));
+            m7c.s(this.n, j6c.s6, this.a, PorterDuff.Mode.SRC_IN);
+            this.n.setBackground(b6c.c(null, b6c.b(j6c.v0(null, b6c.a, false))));
+            this.n.setContentDescription(on6.M0(2131752000, null));
+            addView(this.n);
+        }
+        this.n.setVisibility(0);
+        this.n.setOnClickListener(new lq3(runnable, (byte) 2));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        TextView textView = this.f;
+        if (isEmpty) {
+            if (textView != null) {
+                textView.setVisibility(8);
+                return;
+            }
+            return;
+        }
+        if (textView == null) {
+            TextView textView2 = new TextView(getContext());
+            this.f = textView2;
+            textView2.setTextSize(13.0f);
+            this.f.setGravity(1);
+            this.f.setLineSpacing(cm.M(1.5f), 1.0f);
+            this.f.setIncludeFontPadding(false);
+            m7c.X(this.f, j6c.s6, this.a);
+            addView(this.f);
+        }
+        this.f.setVisibility(0);
+        this.f.setText(charSequence);
     }
 }

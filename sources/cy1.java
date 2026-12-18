@@ -1,58 +1,73 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class cy1 implements View.OnClickListener {
-    public final /* synthetic */ gw1 a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ ChatActivityEnterView c;
+public final /* synthetic */ class cy1 implements InputFilter {
+    public final /* synthetic */ byte a;
 
-    public cy1(ChatActivityEnterView chatActivityEnterView, gw1 gw1Var, Activity activity) {
-        this.c = chatActivityEnterView;
-        this.a = gw1Var;
-        this.b = activity;
+    public /* synthetic */ cy1(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        String str;
-        int i;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        ImageView imageView = chatActivityEnterView.x2;
-        gw1 gw1Var = this.a;
-        if (gw1Var == null) {
-            return;
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
+            case 0:
+                float f = ChatActivityEnterView.j9;
+                for (int i5 = i; i5 < i2; i5++) {
+                    char charAt = charSequence.charAt(i5);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
+                        }
+                        return sb;
+                    }
+                }
+                return sb;
+            default:
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (vfd.s0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i6 = 0; i6 < sb3.length(); i6++) {
+                    char charAt3 = sb3.charAt(i6);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                }
+                if (sb3.startsWith("00")) {
+                    return spanned.subSequence(i3, i4);
+                }
+                return null;
         }
-        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
-        x63 x63Var = chatActivityEnterView.f0;
-        if (x63Var == null) {
-            x63Var = new x63(this.b, R.drawable.input_notify_on, gyb.Fl);
-            chatActivityEnterView.f0 = x63Var;
-        }
-        x63Var.a(chatActivityEnterView.V2, true);
-        imageView.setImageDrawable(chatActivityEnterView.f0);
-        oj7.s1(chatActivityEnterView.R).Z3.edit().putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
-        sx7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, gw1Var.c(), true);
-        gw1Var.h6();
-        UndoView undoView = gw1Var.N3;
-        if (undoView != null) {
-            undoView.j(!chatActivityEnterView.V2 ? 54 : 55, 0L, null);
-        }
-        if (chatActivityEnterView.V2) {
-            str = "AccDescrChanSilentOn";
-            i = 2131754902;
-        } else {
-            str = "AccDescrChanSilentOff";
-            i = 2131754903;
-        }
-        imageView.setContentDescription(ki6.M0(i, str));
-        chatActivityEnterView.w2(true);
     }
 }

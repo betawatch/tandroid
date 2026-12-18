@@ -1,27 +1,53 @@
 // default package
 
-import android.media.VolumeProvider;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class xyc extends VolumeProvider {
-    public final /* synthetic */ p14 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xyc(p14 p14Var, int i, int i2, int i3, String str) {
-        super(i, i2, i3, str);
-        this.a = p14Var;
+public final class xyc extends wyc implements Choreographer.FrameCallback {
+    @Override // wyc
+    public final void a() {
+        long j;
+        this.b.registerDisplayListener(this, ovc.r(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        if (this.b.getDisplay(0) != null) {
+            j = (long) (1.0E9d / r0.getRefreshRate());
+        } else {
+            v0e.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
+        }
+        this.d = j;
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        p14 p14Var = this.a;
-        ((y55) ((lp3) p14Var.f).d).a.post(new w55(p14Var, i, (byte) 1));
+    @Override // wyc
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        p14 p14Var = this.a;
-        ((y55) ((lp3) p14Var.f).d).a.post(new w55(p14Var, i, (byte) 0));
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            if (this.b.getDisplay(0) != null) {
+                j = (long) (1.0E9d / r5.getRefreshRate());
+            } else {
+                v0e.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
+            }
+            this.d = j;
+        }
     }
 }

@@ -1,59 +1,68 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qk3 implements ij5, xf9 {
-    public final /* synthetic */ om3 a;
+public final class qk3 extends job {
+    public final /* synthetic */ yk3 S;
 
-    public /* synthetic */ qk3(om3 om3Var) {
-        this.a = om3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qk3(yk3 yk3Var) {
+        super(null, false);
+        this.S = yk3Var;
     }
 
-    @Override // ij5
-    public final void a(jj5 jj5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(bm7.a(-j, 0L));
-        om3 om3Var = this.a;
-        im3 im3Var = om3Var.E2;
-        if (om3Var.D2) {
-            om3Var.removeSelfFromStack();
+    @Override // job
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.R0) ? false : true;
+    }
+
+    @Override // job
+    public final boolean d(long j) {
+        yk3 yk3Var = this.S;
+        bp3 bp3Var = yk3Var.G4;
+        if (bp3Var == null || yk3Var.R0) {
+            return false;
         }
-        im3Var.r(om3Var, arrayList, null, true, om3Var.L2, om3Var.M2, om3Var.N2, null);
-    }
-
-    @Override // xf9
-    public final void e() {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
-        }
-    }
-
-    @Override // xf9
-    public final boolean g(float f, float f2, int i, View view) {
-        boolean z = view instanceof k49;
-        om3 om3Var = this.a;
-        if (z) {
-            k49 k49Var = (k49) view;
-            if (k49Var.o0) {
-                om3Var.j5(k49Var.getDialogId(), view);
-                return true;
+        int i = yk3Var.I0;
+        if (j > 0) {
+            TLRPC.User X1 = ep7.s1(i).X1(Long.valueOf(j));
+            if (X1 == null || X1.linked_community_id == 0) {
+                return false;
             }
+            bp3Var.showDialog(new ns2(bp3Var, X1.linked_community_id));
+            return true;
         }
-        vl3 vl3Var = om3Var.D0;
-        zc9 zc9Var = vl3Var.b0;
-        return om3Var.E4(view, i, f, vl3Var.e0);
+        TLRPC.Chat M0 = ep7.s1(i).M0(Long.valueOf(-j));
+        if (M0 == null || M0.linked_community_id == 0) {
+            return false;
+        }
+        bp3Var.showDialog(new ns2(bp3Var, M0.linked_community_id));
+        return true;
     }
 
-    @Override // xf9
-    public final void h(float f) {
-        Point point = bm.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
+    @Override // job
+    public final void e() {
+        yk3 yk3Var = this.S;
+        uk3 uk3Var = yk3Var.g0;
+        if (uk3Var == null) {
+            return;
+        }
+        uk3Var.u(yk3Var);
+    }
+
+    @Override // job
+    public final void f(long j) {
+        yk3 yk3Var = this.S;
+        uk3 uk3Var = yk3Var.g0;
+        if (uk3Var == null) {
+            return;
+        }
+        if (yk3Var.M0 != 0) {
+            uk3Var.r();
+        } else {
+            uk3Var.k(yk3Var);
         }
     }
 }

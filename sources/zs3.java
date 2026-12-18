@@ -1,47 +1,33 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class zs3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ft3 b;
+    public final /* synthetic */ CountDownLatch b;
 
-    public /* synthetic */ zs3(ft3 ft3Var, byte b) {
+    public /* synthetic */ zs3(CountDownLatch countDownLatch, byte b) {
         this.a = b;
-        this.b = ft3Var;
+        this.b = countDownLatch;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ft3 ft3Var = this.b;
+        CountDownLatch countDownLatch = this.b;
         switch (b) {
             case 0:
-                ft3Var.b();
-                break;
-            case 1:
-                ft3Var.e = false;
-                ct3 ct3Var = ft3Var.s;
-                if (ct3Var != null) {
-                    ct3Var.a(true);
-                    ft3Var.s = null;
-                }
-                et3 et3Var = ft3Var.n;
-                if (et3Var != null) {
-                    et3Var.a();
-                }
-                ft3Var.c = false;
-                ft3Var.d();
-                break;
-            default:
-                if (ft3Var.c && ft3Var.r != null) {
-                    ft3Var.n.b(R.raw.error, 3500, ki6.N0("VideoConvertFail"));
-                    ft3Var.c = false;
-                    ft3Var.d();
+                try {
+                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
                     break;
+                } catch (InterruptedException unused) {
+                    return;
                 }
+            default:
+                countDownLatch.countDown();
                 break;
         }
     }

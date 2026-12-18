@@ -1,91 +1,380 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ana extends mx3 {
-    public boolean d0;
-    public int e0;
-    public int f0;
-    public ValueAnimator g0;
-    public final /* synthetic */ wna h0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ana implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ noa b;
+    public final /* synthetic */ TLRPC.InputMedia c;
+    public final /* synthetic */ zna d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ana(wna wnaVar, Context context, hna hnaVar, cyb cybVar) {
-        super(context, hnaVar, null, 1, true, cybVar);
-        this.h0 = wnaVar;
+    public /* synthetic */ ana(noa noaVar, TLRPC.InputMedia inputMedia, zna znaVar, byte b) {
+        this.a = b;
+        this.b = noaVar;
+        this.c = inputMedia;
+        this.d = znaVar;
     }
 
-    @Override // mx3
-    public final void c() {
-        this.h0.O0();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            yw3 editText = this.h0.j1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new gaa(editText, (byte) 7));
-            ValueAnimator valueAnimator = this.g0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.g0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(f73.f);
-            ofFloat.start();
-            this.d0 = false;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final byte b = 1;
+                final noa noaVar = this.b;
+                final TLRPC.InputMedia inputMedia = this.c;
+                final zna znaVar = this.d;
+                cm.f3(new Runnable() { // from class: ona
+                    /* JADX WARN: Multi-variable type inference failed */
+                    /* JADX WARN: Removed duplicated region for block: B:17:0x009b  */
+                    /* JADX WARN: Removed duplicated region for block: B:66:0x0145  */
+                    @Override // java.lang.Runnable
+                    /*
+                        Code decompiled incorrectly, please refer to instructions dump.
+                    */
+                    public final void run() {
+                        TLRPC.PhotoSize photoSize;
+                        ug7 ug7Var;
+                        byc bycVar;
+                        TLRPC.TL_inputMediaDocument tL_inputMediaDocument;
+                        TLRPC.InputDocument inputDocument;
+                        byte b2 = b;
+                        TLRPC.InputMedia inputMedia2 = inputMedia;
+                        TLObject tLObject2 = tLObject;
+                        switch (b2) {
+                            case 0:
+                                boolean z = tLObject2 instanceof TLRPC.TL_messageMediaPhoto;
+                                zna znaVar2 = znaVar;
+                                if (!z) {
+                                    znaVar2.c();
+                                    break;
+                                } else {
+                                    TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) tLObject2).photo;
+                                    TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+                                    tL_inputPhoto.id = photo.id;
+                                    tL_inputPhoto.access_hash = photo.access_hash;
+                                    tL_inputPhoto.file_reference = photo.file_reference;
+                                    if (inputMedia2 instanceof TLRPC.TL_inputMediaUploadedDocument) {
+                                        inputMedia2.flags |= 64;
+                                        inputMedia2.video_cover = tL_inputPhoto;
+                                    } else if (inputMedia2 instanceof TLRPC.TL_inputMediaDocument) {
+                                        inputMedia2.flags |= 8;
+                                        inputMedia2.video_cover = tL_inputPhoto;
+                                    }
+                                    TLRPC.InputMedia inputMedia3 = znaVar2.t;
+                                    if (inputMedia3 instanceof TLRPC.TL_inputMediaUploadedDocument) {
+                                        inputMedia3.flags |= 64;
+                                        inputMedia3.video_cover = tL_inputPhoto;
+                                    }
+                                    boolean z2 = znaVar2.p;
+                                    noa noaVar2 = noaVar;
+                                    if (!z2 || inputMedia2.thumb != null || (photoSize = znaVar2.g) == null || photoSize.location == null || ((ug7Var = znaVar2.m) != null && (bycVar = ug7Var.r0) != null && bycVar.O)) {
+                                        noaVar2.M(znaVar2.c, znaVar2.m, znaVar2.f, znaVar2, znaVar2.K, null, znaVar2.H);
+                                        break;
+                                    } else {
+                                        noaVar2.L(znaVar2, -1);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                if (tLObject2 != null) {
+                                    TLRPC.MessageMedia messageMedia = (TLRPC.MessageMedia) tLObject2;
+                                    if ((inputMedia2 instanceof TLRPC.TL_inputMediaUploadedPhoto) && (messageMedia instanceof TLRPC.TL_messageMediaPhoto)) {
+                                        TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = (TLRPC.TL_inputMediaUploadedPhoto) inputMedia2;
+                                        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto = new TLRPC.TL_inputMediaPhoto();
+                                        TLRPC.TL_inputPhoto tL_inputPhoto2 = new TLRPC.TL_inputPhoto();
+                                        tL_inputMediaPhoto.id = tL_inputPhoto2;
+                                        TLRPC.Photo photo2 = messageMedia.photo;
+                                        tL_inputPhoto2.id = photo2.id;
+                                        tL_inputPhoto2.access_hash = photo2.access_hash;
+                                        tL_inputPhoto2.file_reference = photo2.file_reference;
+                                        tL_inputMediaPhoto.spoiler = inputMedia2.spoiler;
+                                        if (tL_inputMediaUploadedPhoto.live_photo && (inputDocument = tL_inputMediaUploadedPhoto.video) != null) {
+                                            tL_inputMediaPhoto.live_photo = true;
+                                            tL_inputMediaPhoto.video = inputDocument;
+                                        }
+                                        boolean z3 = g31.a;
+                                        pj4.b("set uploaded photo");
+                                        tL_inputMediaDocument = tL_inputMediaPhoto;
+                                    } else if ((inputMedia2 instanceof TLRPC.TL_inputMediaUploadedDocument) && (messageMedia instanceof TLRPC.TL_messageMediaDocument)) {
+                                        TLRPC.TL_inputMediaDocument tL_inputMediaDocument2 = new TLRPC.TL_inputMediaDocument();
+                                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                                        tL_inputMediaDocument2.id = tL_inputDocument;
+                                        TLRPC.Document document = messageMedia.document;
+                                        tL_inputDocument.id = document.id;
+                                        tL_inputDocument.access_hash = document.access_hash;
+                                        tL_inputDocument.file_reference = document.file_reference;
+                                        tL_inputMediaDocument2.spoiler = inputMedia2.spoiler;
+                                        TLRPC.Photo photo3 = messageMedia.video_cover;
+                                        if (photo3 != null) {
+                                            TLRPC.TL_inputPhoto tL_inputPhoto3 = new TLRPC.TL_inputPhoto();
+                                            tL_inputPhoto3.id = photo3.id;
+                                            tL_inputPhoto3.access_hash = photo3.access_hash;
+                                            tL_inputPhoto3.file_reference = photo3.file_reference;
+                                            tL_inputMediaDocument2.flags |= 8;
+                                            tL_inputMediaDocument2.video_cover = tL_inputPhoto3;
+                                        }
+                                        boolean z4 = g31.a;
+                                        pj4.b("set uploaded document");
+                                        tL_inputMediaDocument = tL_inputMediaDocument2;
+                                    }
+                                    zna znaVar3 = znaVar;
+                                    if (tL_inputMediaDocument != null) {
+                                        znaVar3.c();
+                                        break;
+                                    } else {
+                                        int i = inputMedia2.ttl_seconds;
+                                        if (i != 0) {
+                                            tL_inputMediaDocument.ttl_seconds = i;
+                                            tL_inputMediaDocument.flags |= 1;
+                                        }
+                                        TLObject tLObject3 = znaVar3.c;
+                                        if (tLObject3 instanceof TLRPC.TL_messages_sendMultiMedia) {
+                                            TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia = (TLRPC.TL_messages_sendMultiMedia) tLObject3;
+                                            int i2 = 0;
+                                            while (true) {
+                                                if (i2 < tL_messages_sendMultiMedia.multi_media.size()) {
+                                                    if (tL_messages_sendMultiMedia.multi_media.get(i2).media == inputMedia2) {
+                                                        tL_messages_sendMultiMedia.multi_media.get(i2).media = tL_inputMediaDocument;
+                                                    } else {
+                                                        i2++;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            if (tLObject3 instanceof TLRPC.TL_messages_sendMedia) {
+                                                TLRPC.InputMedia inputMedia4 = ((TLRPC.TL_messages_sendMedia) tLObject3).media;
+                                                if (inputMedia4 instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                                    TLRPC.TL_inputMediaPaidMedia tL_inputMediaPaidMedia = (TLRPC.TL_inputMediaPaidMedia) inputMedia4;
+                                                    int i3 = 0;
+                                                    while (true) {
+                                                        if (i3 < tL_inputMediaPaidMedia.extended_media.size()) {
+                                                            if (tL_inputMediaPaidMedia.extended_media.get(i3) == inputMedia2) {
+                                                                tL_inputMediaPaidMedia.extended_media.set(i3, tL_inputMediaDocument);
+                                                            } else {
+                                                                i3++;
+                                                            }
+                                                        }
+                                                    }
+                                                } else if (inputMedia4 instanceof TLRPC.TL_inputMediaPoll) {
+                                                    TLRPC.TL_inputMediaPoll tL_inputMediaPoll = (TLRPC.TL_inputMediaPoll) inputMedia4;
+                                                    ww8.k(tL_inputMediaPoll, ww8.a(tL_inputMediaPoll, inputMedia2), tL_inputMediaDocument);
+                                                }
+                                            }
+                                            if (tLObject3 instanceof TL_ephemeral.TL_sendMessage) {
+                                                TLRPC.InputMedia inputMedia5 = ((TL_ephemeral.TL_sendMessage) tLObject3).media;
+                                                if (inputMedia5 instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                                    TLRPC.TL_inputMediaPaidMedia tL_inputMediaPaidMedia2 = (TLRPC.TL_inputMediaPaidMedia) inputMedia5;
+                                                    int i4 = 0;
+                                                    while (true) {
+                                                        if (i4 < tL_inputMediaPaidMedia2.extended_media.size()) {
+                                                            if (tL_inputMediaPaidMedia2.extended_media.get(i4) == inputMedia2) {
+                                                                tL_inputMediaPaidMedia2.extended_media.set(i4, tL_inputMediaDocument);
+                                                            } else {
+                                                                i4++;
+                                                            }
+                                                        }
+                                                    }
+                                                } else if (inputMedia5 instanceof TLRPC.TL_inputMediaPoll) {
+                                                    TLRPC.TL_inputMediaPoll tL_inputMediaPoll2 = (TLRPC.TL_inputMediaPoll) inputMedia5;
+                                                    ww8.k(tL_inputMediaPoll2, ww8.a(tL_inputMediaPoll2, inputMedia2), tL_inputMediaDocument);
+                                                }
+                                            }
+                                        }
+                                        noaVar.s0(znaVar3, false);
+                                        break;
+                                    }
+                                }
+                                tL_inputMediaDocument = null;
+                                zna znaVar32 = znaVar;
+                                if (tL_inputMediaDocument != null) {
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b2 = 0;
+                final noa noaVar2 = this.b;
+                final TLRPC.InputMedia inputMedia2 = this.c;
+                final zna znaVar2 = this.d;
+                cm.f3(new Runnable() { // from class: ona
+                    /* JADX WARN: Multi-variable type inference failed */
+                    /* JADX WARN: Removed duplicated region for block: B:17:0x009b  */
+                    /* JADX WARN: Removed duplicated region for block: B:66:0x0145  */
+                    @Override // java.lang.Runnable
+                    /*
+                        Code decompiled incorrectly, please refer to instructions dump.
+                    */
+                    public final void run() {
+                        TLRPC.PhotoSize photoSize;
+                        ug7 ug7Var;
+                        byc bycVar;
+                        TLRPC.TL_inputMediaDocument tL_inputMediaDocument;
+                        TLRPC.InputDocument inputDocument;
+                        byte b22 = b2;
+                        TLRPC.InputMedia inputMedia22 = inputMedia2;
+                        TLObject tLObject2 = tLObject;
+                        switch (b22) {
+                            case 0:
+                                boolean z = tLObject2 instanceof TLRPC.TL_messageMediaPhoto;
+                                zna znaVar22 = znaVar2;
+                                if (!z) {
+                                    znaVar22.c();
+                                    break;
+                                } else {
+                                    TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) tLObject2).photo;
+                                    TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+                                    tL_inputPhoto.id = photo.id;
+                                    tL_inputPhoto.access_hash = photo.access_hash;
+                                    tL_inputPhoto.file_reference = photo.file_reference;
+                                    if (inputMedia22 instanceof TLRPC.TL_inputMediaUploadedDocument) {
+                                        inputMedia22.flags |= 64;
+                                        inputMedia22.video_cover = tL_inputPhoto;
+                                    } else if (inputMedia22 instanceof TLRPC.TL_inputMediaDocument) {
+                                        inputMedia22.flags |= 8;
+                                        inputMedia22.video_cover = tL_inputPhoto;
+                                    }
+                                    TLRPC.InputMedia inputMedia3 = znaVar22.t;
+                                    if (inputMedia3 instanceof TLRPC.TL_inputMediaUploadedDocument) {
+                                        inputMedia3.flags |= 64;
+                                        inputMedia3.video_cover = tL_inputPhoto;
+                                    }
+                                    boolean z2 = znaVar22.p;
+                                    noa noaVar22 = noaVar2;
+                                    if (!z2 || inputMedia22.thumb != null || (photoSize = znaVar22.g) == null || photoSize.location == null || ((ug7Var = znaVar22.m) != null && (bycVar = ug7Var.r0) != null && bycVar.O)) {
+                                        noaVar22.M(znaVar22.c, znaVar22.m, znaVar22.f, znaVar22, znaVar22.K, null, znaVar22.H);
+                                        break;
+                                    } else {
+                                        noaVar22.L(znaVar22, -1);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                if (tLObject2 != null) {
+                                    TLRPC.MessageMedia messageMedia = (TLRPC.MessageMedia) tLObject2;
+                                    if ((inputMedia22 instanceof TLRPC.TL_inputMediaUploadedPhoto) && (messageMedia instanceof TLRPC.TL_messageMediaPhoto)) {
+                                        TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = (TLRPC.TL_inputMediaUploadedPhoto) inputMedia22;
+                                        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto = new TLRPC.TL_inputMediaPhoto();
+                                        TLRPC.TL_inputPhoto tL_inputPhoto2 = new TLRPC.TL_inputPhoto();
+                                        tL_inputMediaPhoto.id = tL_inputPhoto2;
+                                        TLRPC.Photo photo2 = messageMedia.photo;
+                                        tL_inputPhoto2.id = photo2.id;
+                                        tL_inputPhoto2.access_hash = photo2.access_hash;
+                                        tL_inputPhoto2.file_reference = photo2.file_reference;
+                                        tL_inputMediaPhoto.spoiler = inputMedia22.spoiler;
+                                        if (tL_inputMediaUploadedPhoto.live_photo && (inputDocument = tL_inputMediaUploadedPhoto.video) != null) {
+                                            tL_inputMediaPhoto.live_photo = true;
+                                            tL_inputMediaPhoto.video = inputDocument;
+                                        }
+                                        boolean z3 = g31.a;
+                                        pj4.b("set uploaded photo");
+                                        tL_inputMediaDocument = tL_inputMediaPhoto;
+                                    } else if ((inputMedia22 instanceof TLRPC.TL_inputMediaUploadedDocument) && (messageMedia instanceof TLRPC.TL_messageMediaDocument)) {
+                                        TLRPC.TL_inputMediaDocument tL_inputMediaDocument2 = new TLRPC.TL_inputMediaDocument();
+                                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                                        tL_inputMediaDocument2.id = tL_inputDocument;
+                                        TLRPC.Document document = messageMedia.document;
+                                        tL_inputDocument.id = document.id;
+                                        tL_inputDocument.access_hash = document.access_hash;
+                                        tL_inputDocument.file_reference = document.file_reference;
+                                        tL_inputMediaDocument2.spoiler = inputMedia22.spoiler;
+                                        TLRPC.Photo photo3 = messageMedia.video_cover;
+                                        if (photo3 != null) {
+                                            TLRPC.TL_inputPhoto tL_inputPhoto3 = new TLRPC.TL_inputPhoto();
+                                            tL_inputPhoto3.id = photo3.id;
+                                            tL_inputPhoto3.access_hash = photo3.access_hash;
+                                            tL_inputPhoto3.file_reference = photo3.file_reference;
+                                            tL_inputMediaDocument2.flags |= 8;
+                                            tL_inputMediaDocument2.video_cover = tL_inputPhoto3;
+                                        }
+                                        boolean z4 = g31.a;
+                                        pj4.b("set uploaded document");
+                                        tL_inputMediaDocument = tL_inputMediaDocument2;
+                                    }
+                                    zna znaVar32 = znaVar2;
+                                    if (tL_inputMediaDocument != null) {
+                                        znaVar32.c();
+                                        break;
+                                    } else {
+                                        int i = inputMedia22.ttl_seconds;
+                                        if (i != 0) {
+                                            tL_inputMediaDocument.ttl_seconds = i;
+                                            tL_inputMediaDocument.flags |= 1;
+                                        }
+                                        TLObject tLObject3 = znaVar32.c;
+                                        if (tLObject3 instanceof TLRPC.TL_messages_sendMultiMedia) {
+                                            TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia = (TLRPC.TL_messages_sendMultiMedia) tLObject3;
+                                            int i2 = 0;
+                                            while (true) {
+                                                if (i2 < tL_messages_sendMultiMedia.multi_media.size()) {
+                                                    if (tL_messages_sendMultiMedia.multi_media.get(i2).media == inputMedia22) {
+                                                        tL_messages_sendMultiMedia.multi_media.get(i2).media = tL_inputMediaDocument;
+                                                    } else {
+                                                        i2++;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            if (tLObject3 instanceof TLRPC.TL_messages_sendMedia) {
+                                                TLRPC.InputMedia inputMedia4 = ((TLRPC.TL_messages_sendMedia) tLObject3).media;
+                                                if (inputMedia4 instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                                    TLRPC.TL_inputMediaPaidMedia tL_inputMediaPaidMedia = (TLRPC.TL_inputMediaPaidMedia) inputMedia4;
+                                                    int i3 = 0;
+                                                    while (true) {
+                                                        if (i3 < tL_inputMediaPaidMedia.extended_media.size()) {
+                                                            if (tL_inputMediaPaidMedia.extended_media.get(i3) == inputMedia22) {
+                                                                tL_inputMediaPaidMedia.extended_media.set(i3, tL_inputMediaDocument);
+                                                            } else {
+                                                                i3++;
+                                                            }
+                                                        }
+                                                    }
+                                                } else if (inputMedia4 instanceof TLRPC.TL_inputMediaPoll) {
+                                                    TLRPC.TL_inputMediaPoll tL_inputMediaPoll = (TLRPC.TL_inputMediaPoll) inputMedia4;
+                                                    ww8.k(tL_inputMediaPoll, ww8.a(tL_inputMediaPoll, inputMedia22), tL_inputMediaDocument);
+                                                }
+                                            }
+                                            if (tLObject3 instanceof TL_ephemeral.TL_sendMessage) {
+                                                TLRPC.InputMedia inputMedia5 = ((TL_ephemeral.TL_sendMessage) tLObject3).media;
+                                                if (inputMedia5 instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                                    TLRPC.TL_inputMediaPaidMedia tL_inputMediaPaidMedia2 = (TLRPC.TL_inputMediaPaidMedia) inputMedia5;
+                                                    int i4 = 0;
+                                                    while (true) {
+                                                        if (i4 < tL_inputMediaPaidMedia2.extended_media.size()) {
+                                                            if (tL_inputMediaPaidMedia2.extended_media.get(i4) == inputMedia22) {
+                                                                tL_inputMediaPaidMedia2.extended_media.set(i4, tL_inputMediaDocument);
+                                                            } else {
+                                                                i4++;
+                                                            }
+                                                        }
+                                                    }
+                                                } else if (inputMedia5 instanceof TLRPC.TL_inputMediaPoll) {
+                                                    TLRPC.TL_inputMediaPoll tL_inputMediaPoll2 = (TLRPC.TL_inputMediaPoll) inputMedia5;
+                                                    ww8.k(tL_inputMediaPoll2, ww8.a(tL_inputMediaPoll2, inputMedia22), tL_inputMediaDocument);
+                                                }
+                                            }
+                                        }
+                                        noaVar2.s0(znaVar32, false);
+                                        break;
+                                    }
+                                }
+                                tL_inputMediaDocument = null;
+                                zna znaVar322 = znaVar2;
+                                if (tL_inputMediaDocument != null) {
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // mx3
-    public final void g() {
-        super.g();
-        p54 emojiView = getEmojiView();
-        wna wnaVar = this.h0;
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(wnaVar.x2.d);
-        }
-        FrameLayout frameLayout = wnaVar.T1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        zma zmaVar = wnaVar.i1;
-        if (zmaVar != null) {
-            zmaVar.bringToFront();
-        }
-        zma zmaVar2 = wnaVar.l1;
-        if (zmaVar2 != null) {
-            zmaVar2.bringToFront();
-        }
-    }
-
-    @Override // mx3
-    public final void t(int i, int i2) {
-        wna wnaVar = this.h0;
-        zma zmaVar = wnaVar.i1;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.d0 = false;
-        } else {
-            this.d0 = true;
-            this.e0 = getEditText().getMeasuredHeight();
-            this.f0 = getEditText().getScrollY();
-            invalidate();
-        }
-        wnaVar.m2 = zmaVar.getTop() + wnaVar.l2;
-        zmaVar.invalidate();
     }
 }

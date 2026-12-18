@@ -1,16 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public interface sb8 {
-    void a(TL_account.Password password);
+public final class sb8 extends ia8 {
+    private Path s3;
+    public final /* synthetic */ vsb t3;
 
-    void b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sb8(vsb vsbVar, Context context) {
+        super(context);
+        this.t3 = vsbVar;
+        this.s3 = new Path();
+    }
 
-    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
-
-    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.t3.getBarView();
+        RectF rectF = cm.P;
+        rectF.set(cm.X1(r0.h1, barView.getLeft() - getLeft(), 0), cm.X1(r0.h1, barView.getTop() - getTop(), 0), cm.X1(r0.h1, barView.getRight() - getLeft(), getWidth()), cm.X1(r0.h1, barView.getBottom() - getTop(), getHeight()));
+        this.s3.rewind();
+        this.s3.addRoundRect(rectF, cm.M(32.0f), cm.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.s3);
+        super.draw(canvas);
+        canvas.restore();
+    }
 }

@@ -1,76 +1,105 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class wj5 extends LinearLayout implements zxb {
-    public final yw3 a;
-    public boolean b;
-    public int c;
-    public uj5 d;
-    public String e;
-    public final vj5 f;
-    public final /* synthetic */ zj5 h;
+public final class wj5 implements gk9 {
+    private final Path a = new Path();
+    public final Paint b;
+    public final /* synthetic */ rk5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wj5(zj5 zj5Var, Context context) {
-        super(context);
-        this.h = zj5Var;
-        this.f = new vj5(this);
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        izb.X(textView, gyb.d5, null);
-        textView.setText("t.me/addemoji/");
-        yw3 yw3Var = new yw3(context, null);
-        this.a = yw3Var;
-        yw3Var.setLines(1);
-        yw3Var.setSingleLine(true);
-        yw3Var.setInputType(TLObject.FLAG_14);
-        yw3Var.setTextSize(1, 16.0f);
-        izb.X(yw3Var, gyb.Fe, null);
-        izb.G(yw3Var, gyb.Sc, null);
-        izb.C(yw3Var, gyb.fg, null);
-        int i = gyb.Ge;
-        izb.l(yw3Var, 34, i, null);
-        izb.D(yw3Var, i, null);
-        izb.l(yw3Var, 30, gyb.He, null);
-        izb.l(yw3Var, 36, gyb.gg, null);
-        yw3Var.setBackground(null);
-        yw3Var.setHint(ki6.M0(2131754426, null));
-        addView(textView, l3f.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(yw3Var, l3f.t(-1, -2, 16, -4, 0, 0, 0));
-        izb.h(gyb.X5, null, this);
-        setPadding(0, bm.M(5.0f), 0, bm.M(5.0f));
-        setWillNotDraw(false);
+    public wj5(rk5 rk5Var) {
+        this.c = rk5Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-14603467);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.b) {
-            canvas.drawLine(bm.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, gyb.h0);
+    @Override // gk9
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // gk9
+    public final boolean E() {
+        return false;
+    }
+
+    @Override // gk9
+    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint = this.b;
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, paint);
+        }
+        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
+            return;
+        }
+        rk5 rk5Var = this.c;
+        if (rk5Var.F4 != null) {
+            canvas.save();
+            if (f > 0.0f) {
+                this.a.rewind();
+                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
+                this.a.close();
+                canvas.clipPath(this.a);
+            } else {
+                canvas.clipRect(rectF);
+            }
+            canvas.translate(-rk5Var.C1.getX(), -rk5Var.C1.getY());
+            float f4 = rk5Var.G4;
+            canvas.scale(f4, f4);
+            canvas.drawRenderNode(rk5Var.F4);
+            canvas.restore();
         }
     }
 
-    @Override // zxb
-    public final void updateColors() {
-        yw3 yw3Var = this.a;
-        try {
-            yw3Var.setHintColor(gyb.v0(null, gyb.Ge, false));
-            yw3Var.setCursorColor(gyb.v0(null, gyb.He, false));
-            yw3Var.setHandlesColor(gyb.v0(null, gyb.gg, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    @Override // gk9
+    public final boolean S() {
+        return true;
     }
 
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // gk9
+    public final void z(View view, vk9 vk9Var, boolean z, boolean z2) {
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+        String str = vk9Var.f;
+        if (str == null) {
+            str = "👍";
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        long j = vk9Var.g;
+        if (j != 0) {
+            tL_messageEntityCustomEmoji.document_id = j;
+            tL_messageEntityCustomEmoji.offset = 0;
+            tL_messageEntityCustomEmoji.length = str.length();
+            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        }
+        rk5 rk5Var = this.c;
+        rk5Var.o1(tL_textWithEntities);
+        wi5 wi5Var = rk5Var.z1;
+        if (wi5Var.o()) {
+            wi5Var.k();
+        } else {
+            wi5Var.l();
+        }
+        c93 reactionsWindow = rk5Var.C1.getReactionsWindow();
+        if (reactionsWindow == null || reactionsWindow.r) {
+            return;
+        }
+        rk5Var.C1.getReactionsWindow().e();
+        rk5Var.C1.k();
+    }
+
+    @Override // gk9
+    public final void O() {
     }
 }

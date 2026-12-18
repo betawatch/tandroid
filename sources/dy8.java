@@ -1,74 +1,61 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dy8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_channels_getParticipants e;
+public final class dy8 extends bn9 {
+    public final zb5 j3;
+    public long k3;
+    public final /* synthetic */ jy8 l3;
 
-    public /* synthetic */ dy8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = tL_error;
-        this.d = tLObject;
-        this.e = tL_channels_getParticipants;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dy8(jy8 jy8Var, Context context) {
+        super(context, null);
+        this.l3 = jy8Var;
+        this.j3 = new zb5(8);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                ProfileActivity profileActivity = this.b;
-                if (this.c == null) {
-                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
-                    profileActivity.getMessagesController().k4(tL_channels_channelParticipants.users, false);
-                    profileActivity.getMessagesController().d4(tL_channels_channelParticipants.chats, false);
-                    if (tL_channels_channelParticipants.users.size() < 200) {
-                        profileActivity.D1 = true;
-                    }
-                    if (this.e.offset == 0) {
-                        profileActivity.C1.b();
-                        profileActivity.v2.participants = new TLRPC.TL_chatParticipants();
-                        profileActivity.getMessagesStorage().q1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
-                        cm7 messagesStorage = profileActivity.getMessagesStorage();
-                        messagesStorage.a.b(new kl7(messagesStorage, profileActivity.f1, tL_channels_channelParticipants.participants, (byte) 6));
-                    }
-                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-                        long C1 = db7.C1(channelParticipant.peer);
-                        tL_chatChannelParticipant.user_id = C1;
-                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
-                        if (profileActivity.C1.h(C1) < 0) {
-                            TLRPC.ChatFull chatFull = profileActivity.v2;
-                            if (chatFull.participants == null) {
-                                chatFull.participants = new TLRPC.TL_chatParticipants();
-                            }
-                            profileActivity.v2.participants.participants.add(tL_chatChannelParticipant);
-                            profileActivity.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
-                        }
-                    }
+    @Override // bn9
+    public final boolean K0(float f) {
+        return f >= ((float) (this.l3.x1 + cm.m));
+    }
+
+    @Override // bn9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        jy8 jy8Var = this.l3;
+        if (jy8Var.E1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.k3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
+            }
+            this.k3 = elapsedRealtime;
+            jy8Var.C1 = ny6.b(abs, jy8Var.D1, 1800.0f, jy8Var.C1);
+            while (true) {
+                f = jy8Var.C1;
+                float f2 = jy8Var.D1 * 2.0f;
+                if (f < f2) {
+                    break;
+                } else {
+                    jy8Var.C1 = f - f2;
                 }
-                profileActivity.B1 = false;
-                profileActivity.u3();
-                profileActivity.k4(true, false);
-                break;
-            default:
-                RectF rectF2 = ProfileActivity.s7;
-                ProfileActivity profileActivity2 = this.b;
-                profileActivity2.getNotificationCenter().d(new dy8(profileActivity2, this.c, this.d, this.e, (byte) 0));
-                break;
+            }
+            jy8Var.B1.setTranslate(f, 0.0f);
+            jy8Var.A1.setLocalMatrix(jy8Var.B1);
+            m1();
+            invalidate();
         }
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - cm.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        zb5 zb5Var = this.j3;
+        zb5Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        zb5Var.b(j6c.u0(j6c.c5, this.r2));
+        zb5Var.draw(canvas);
     }
 }

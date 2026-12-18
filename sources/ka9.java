@@ -1,123 +1,194 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.util.DisplayMetrics;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ka9 implements ValueAnimator.AnimatorUpdateListener {
-    public final na9 a;
-    public final yd2 b;
-    public final ImageReceiver c;
-    public final long d;
-    public im0 e;
-    public im0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
+public class ka9 extends FrameLayout {
+    public final Paint a;
+    private final Path b;
+    public final ja9 c;
+    public float d;
+    public float e;
+    public float f;
+    public boolean h;
+    public e18 n;
 
-    public ka9(na9 na9Var, long j) {
-        ImageReceiver imageReceiver;
-        String str;
-        String str2;
-        ad0 ad0Var = new ad0((cyb) null);
-        int i = ilc.t0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(na9Var.a);
-        this.c = imageReceiver2;
-        this.a = na9Var;
-        yd2 yd2Var = na9Var.E;
-        this.b = yd2Var;
-        this.d = j;
-        ad0Var.p = 1.0f;
-        if (si3.D(j)) {
-            TLRPC.User X1 = oj7.s1(i).X1(Long.valueOf(j));
-            ad0Var.q(X1);
-            if (wlc.D(X1)) {
-                str2 = ki6.M0(2131745541, null);
-                ad0Var.f(1);
-                ad0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.Z(null, null, null, null, ad0Var, 0L, null, X1, 0);
-                imageReceiver.q0(bm.M(21.0f));
-                imageReceiver.i0(0.0f, 0.0f, bm.M(42.0f), bm.M(42.0f));
-                Paint c2 = yd2Var.c2("paintChatActionText");
-                if (str2 != null || c2 == null) {
-                }
-                int M = bm.q.x - bm.M(48.0f);
-                TextPaint textPaint = new TextPaint(c2);
-                this.h = new StaticLayout(TextUtils.ellipsize(str2, textPaint, M, TextUtils.TruncateAt.END), textPaint, (int) Math.ceil(textPaint.measureText(r5, 0, r5.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                return;
-            }
-            imageReceiver = imageReceiver2;
-            str = X1 != null ? by2.m(0, X1.first_name, X1.last_name) : "";
-            imageReceiver.U(X1, ad0Var, null);
+    public ka9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-16777216);
+        if (Build.VERSION.SDK_INT < 31 || hwa.o() < 1) {
+            this.c = new ha9(this);
         } else {
-            imageReceiver = imageReceiver2;
-            TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(-j));
-            str = M0 != null ? M0.title : "";
-            ad0Var.p(M0);
-            imageReceiver.U(M0, ad0Var, null);
+            this.c = new ia9(this, hwa.o() == 2 ? 1.0f : 1.5f);
         }
-        str2 = str;
-        imageReceiver.q0(bm.M(21.0f));
-        imageReceiver.i0(0.0f, 0.0f, bm.M(42.0f), bm.M(42.0f));
-        Paint c22 = yd2Var.c2("paintChatActionText");
-        if (str2 != null) {
-        }
+        setIntensity(15.0f);
+        setBlurIntensity(0.0f);
+        setWillNotDraw(false);
     }
 
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 <= f8) {
-            return f6 < f3 ? f3 + f5 : f7 > f4 ? f4 - f5 : f;
-        }
-        float f9 = (f3 + f4) / 2.0f;
-        float f10 = f2 - f8;
-        float max = Math.max(0.0f, f3 - f6);
-        float max2 = Math.max(0.0f, f7 - f4);
-        float f11 = max + max2;
-        return f11 < 0.1f ? f9 : o40.B(f10, 2.0f, (max - max2) / f11, f9);
-    }
-
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+    public final /* synthetic */ void b(Canvas canvas) {
         canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / bm.M(21.0f), f3 / bm.M(21.0f));
-        float f5 = ((this.l * 0.25f) + 0.75f) * f4;
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(f5);
-        imageReceiver.h(canvas, null);
+        canvas.translate(0.0f, cm.M(32.0f));
+        super.draw(canvas);
         canvas.restore();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (!this.h) {
+            super.draw(canvas);
+        } else {
+            this.c.a(new td8(this, (byte) 21), canvas);
         }
-        this.a.invalidateSelf();
+    }
+
+    public float getAvatarEndScale() {
+        float min;
+        int M;
+        e18 e18Var = this.n;
+        if (e18Var == null) {
+            return 0.8f;
+        }
+        boolean z = e18Var.c;
+        RectF rectF = e18Var.e;
+        if (z) {
+            min = rectF.width() - cm.M(2.0f);
+            M = cm.M(100.0f);
+        } else {
+            min = Math.min(rectF.width(), this.n.e.height());
+            M = cm.M(100.0f);
+        }
+        return Math.min(0.8f, min / M);
+    }
+
+    public float getHiddenAvatarSizeDp() {
+        e18 e18Var = this.n;
+        if (e18Var == null || !e18Var.c) {
+            return 24.0f;
+        }
+        return (e18Var.e.width() * 0.5f) / cm.p;
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        e18 e18Var;
+        float f;
+        byte b;
+        super.onSizeChanged(i, i2, i3, i4);
+        Context context = getContext();
+        if (Build.VERSION.SDK_INT >= 28) {
+            e18Var = new e18();
+            int identifier = context.getResources().getIdentifier("config_mainBuiltInDisplayCutout", "string", "android");
+            if (identifier != 0) {
+                String string = context.getString(identifier);
+                if (!string.isEmpty()) {
+                    String trim = string.trim();
+                    DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+                    int i5 = displayMetrics.widthPixels;
+                    float f2 = displayMetrics.density;
+                    if (trim.endsWith("@right")) {
+                        f = i5;
+                        trim = trim.substring(0, trim.length() - 6).trim();
+                        b = 5;
+                    } else if (trim.endsWith("@left")) {
+                        trim = trim.substring(0, trim.length() - 5).trim();
+                        f = 0.0f;
+                        b = 3;
+                    } else {
+                        f = i5 / 2.0f;
+                        b = 17;
+                    }
+                    boolean endsWith = trim.endsWith("@dp");
+                    if (endsWith) {
+                        trim = xv2.n(3, 0, trim);
+                    }
+                    if (trim.contains("@bottom")) {
+                        trim = trim.split("@bottom", 2)[0].trim();
+                    }
+                    try {
+                        ah8[] c = qhf.c(trim);
+                        Path path = new Path();
+                        qhf.f(c, path);
+                        Matrix matrix = new Matrix();
+                        if (endsWith) {
+                            matrix.postScale(f2, f2);
+                        }
+                        matrix.postTranslate(f, 0.0f);
+                        path.transform(matrix);
+                        e18Var.d = path;
+                        RectF rectF = new RectF();
+                        path.computeBounds(rectF, true);
+                        e18Var.e = rectF;
+                        DisplayMetrics displayMetrics2 = context.getResources().getDisplayMetrics();
+                        if (b != 17 && Math.abs(rectF.centerX() - (displayMetrics2.widthPixels / 2.0f)) <= cm.M(2.0f)) {
+                            b = 17;
+                        }
+                        byte b2 = (b != 17 || rectF.left >= ((float) displayMetrics2.widthPixels) / 4.0f) ? b : (byte) 3;
+                        e18Var.a = (b2 != 17 || rectF.right <= (((float) displayMetrics2.widthPixels) / 4.0f) * 3.0f) ? b2 : (byte) 5;
+                        e18Var.b = trim.contains("C") || trim.contains("S") || trim.contains("Q");
+                        e18Var.c = rectF.width() <= ((float) cm.M(32.0f)) || rectF.width() <= rectF.height();
+                    } catch (Throwable th) {
+                        pj4.e("Failed to parse notch info", th);
+                    }
+                    this.n = e18Var;
+                    if ((e18Var != null && e18Var.a != 17) || getWidth() > getHeight()) {
+                        this.n = null;
+                    }
+                    this.c.d(i, i2);
+                }
+            }
+        }
+        e18Var = null;
+        this.n = e18Var;
+        if (e18Var != null) {
+            this.n = null;
+            this.c.d(i, i2);
+        }
+        this.n = null;
+        this.c.d(i, i2);
+    }
+
+    public void setBlurIntensity(float f) {
+        this.f = f;
+        this.c.c(f);
+        invalidate();
+    }
+
+    public void setGooeyEnabled(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        invalidate();
+    }
+
+    public void setHideProgress(float f) {
+        setPullProgress(f);
+        setBlurIntensity(Math.min((dff.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
+        setGooeyEnabled(f > 0.0f && f < 1.0f);
+        setVisibility(f >= 1.0f ? 8 : 0);
+    }
+
+    public void setIntensity(float f) {
+        this.d = f;
+        this.c.b(f);
+        invalidate();
+    }
+
+    public void setPullProgress(float f) {
+        this.e = f;
+        invalidate();
     }
 }

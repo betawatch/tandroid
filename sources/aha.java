@@ -1,42 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class aha extends FrameLayout {
-    public final /* synthetic */ dha a;
+public final class aha extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Integer b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aha(dha dhaVar, Context context) {
+    public /* synthetic */ aha(Context context, Integer num, byte b) {
         super(context);
-        this.a = dhaVar;
+        this.a = b;
+        this.b = num;
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        dha dhaVar = this.a;
-        View contentView = dhaVar.getContentView();
-        int[] iArr = new int[2];
-        contentView.getLocationInWindow(iArr);
-        iArr[0] = iArr[0] + dhaVar.F;
-        iArr[1] = iArr[1] + dhaVar.G;
-        getLocationInWindow(new int[2]);
-        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
-            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
-                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-                    motionEvent.offsetLocation(r2[0] - iArr[0], (bm.m + r2[1]) - iArr[1]);
-                    return contentView.dispatchTouchEvent(motionEvent);
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
                 }
-            }
+                break;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    break;
+                }
+                break;
         }
-        if (!dhaVar.B && !dhaVar.E) {
-            dhaVar.E = true;
-            dhaVar.l(new pza[0]);
-        }
-        return true;
     }
 }

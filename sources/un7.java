@@ -1,27 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class un7 extends q2 implements Runnable {
-    public final Runnable n;
+public final /* synthetic */ class un7 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ep7 b;
 
-    public un7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    public /* synthetic */ un7(ep7 ep7Var, byte b) {
+        this.a = b;
+        this.b = ep7Var;
     }
 
-    @Override // u2
-    public final String j() {
-        return "task=[" + this.n + "]";
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ep7 ep7Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
+                if (ep7Var.e5 != messages_availableeffects) {
+                    ep7Var.e5 = messages_availableeffects;
+                    if (messages_availableeffects != null) {
+                        rm.g(ep7Var.currentAccount).f(ep7Var.e5.documents);
+                    }
+                    ep7Var.getNotificationCenter().k(v18.x3, new Object[0]);
+                }
+                ep7Var.d5 = false;
+                break;
+            case 1:
+                cm.f3(new kg7(ep7Var, (TLRPC.TL_help_appConfig) obj, (byte) 13));
+                break;
+            default:
+                cm.f3(new uk7(ep7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
+                break;
         }
     }
 }

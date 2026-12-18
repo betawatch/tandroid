@@ -1,57 +1,49 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class qod {
-    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+public final class qod {
+    public static final qod a;
+    public static final qod b;
+    public static final qod c;
+    public static final qod d;
+    public static final qod e;
+    public static final qod f;
+    public static final qod h;
+    public static final qod n;
+    public static final qod r;
+    public static final /* synthetic */ qod[] s;
 
-    public static boolean a() {
-        File file = new File("/proc/bus/input/devices");
-        ArrayList arrayList = null;
-        if (file.canRead()) {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    if (readLine.startsWith("N: Name=\"")) {
-                        String substring = readLine.substring(9, readLine.length() - 1);
-                        if (!TextUtils.isEmpty(substring)) {
-                            arrayList2.add(substring);
-                        }
-                    }
-                }
-                bufferedReader.close();
-                arrayList = arrayList2;
-            } catch (IOException e) {
-                cg4.g(e, true);
-            }
-        }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    if (str.toLowerCase().contains(a[i2])) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
+    static {
+        qod qodVar = new qod("INT", 0);
+        a = qodVar;
+        qod qodVar2 = new qod("LONG", 1);
+        b = qodVar2;
+        qod qodVar3 = new qod("FLOAT", 2);
+        c = qodVar3;
+        qod qodVar4 = new qod("DOUBLE", 3);
+        d = qodVar4;
+        qod qodVar5 = new qod("BOOLEAN", 4);
+        e = qodVar5;
+        qod qodVar6 = new qod("STRING", 5);
+        f = qodVar6;
+        q71 q71Var = q71.c;
+        qod qodVar7 = new qod("BYTE_STRING", 6);
+        h = qodVar7;
+        qod qodVar8 = new qod("ENUM", 7);
+        n = qodVar8;
+        qod qodVar9 = new qod("MESSAGE", 8);
+        r = qodVar9;
+        s = new qod[]{qodVar, qodVar2, qodVar3, qodVar4, qodVar5, qodVar6, qodVar7, qodVar8, qodVar9};
+    }
+
+    public static qod valueOf(String str) {
+        return (qod) Enum.valueOf(qod.class, str);
+    }
+
+    public static qod[] values() {
+        return (qod[]) s.clone();
     }
 }

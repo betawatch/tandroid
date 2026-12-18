@@ -1,96 +1,215 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.SparseArray;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class hmb extends ep5 {
-    public final /* synthetic */ smb d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class hmb extends an9 {
+    public final Context c;
+    public int d;
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public int h;
+    public int n;
+    public final /* synthetic */ lmb r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hmb(smb smbVar, Context context) {
-        super(context);
-        this.d = smbVar;
+    public hmb(lmb lmbVar, Context context) {
+        this.r = lmbVar;
+        this.c = context;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        smb smbVar = this.d;
-        hf8 currentPeerView = smbVar.o0.getCurrentPeerView();
-        hda hdaVar = smbVar.x;
-        if (hdaVar != null && currentPeerView != null) {
-            ne8 ne8Var = currentPeerView.D0;
-            hdaVar.setOffset(smbVar.f0);
-            float f = smbVar.x.f;
-            imb imbVar = smbVar.o0;
-            if (f == 1.0f) {
-                imbVar.setVisibility(4);
-            } else {
-                imbVar.setVisibility(0);
-            }
-            smbVar.o0.B();
-            float top = ne8Var.getTop() + currentPeerView.getTop();
-            float f2 = smbVar.x.f;
-            getMeasuredHeight();
-            getMeasuredHeight();
-            if (ne8Var.getMeasuredHeight() > 0) {
-                smbVar.q1 = ne8Var.getMeasuredHeight();
-            }
-            float U1 = bm.U1(1.0f, smbVar.x.n / smbVar.q1, f2);
-            smbVar.o0.setPivotY(top);
-            smbVar.o0.setPivotX(getMeasuredWidth() / 2.0f);
-            smbVar.o0.setScaleX(U1);
-            smbVar.o0.setScaleY(U1);
-            currentPeerView.w2 = true;
-            if (smbVar.f0 == 0.0f) {
-                currentPeerView.M0(0.0f, 0.0f, null);
-            } else {
-                currentPeerView.M0(f2, U1, smbVar.x.getCrossfadeToImage());
-            }
-            currentPeerView.invalidate();
-            currentPeerView.Z0.b = (int) bm.U1(10.0f, 6.0f / r6, smbVar.x.f);
-            ne8Var.invalidateOutline();
-            smbVar.o0.setTranslationY((smbVar.x.b - top) * f2);
-        }
-        if (currentPeerView != null) {
-            smbVar.d1.setTranslationY(((currentPeerView.D0.getY() + currentPeerView.getY()) - smbVar.d1.getTop()) - bm.M(4.0f));
-        }
-        super.dispatchDraw(canvas);
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        smb smbVar = this.d;
-        if (!smbVar.b || smbVar.c) {
-            View rootView = getRootView();
-            Rect rect = bm.Q;
-            getWindowVisibleDisplayFrame(rect);
-            int i3 = 0;
-            if (rect.bottom != 0 || rect.top != 0) {
-                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? bm.m : 0)) - bm.r1(rootView)) - (rect.bottom - rect.top));
-            }
-            smbVar.g(i3);
-            size += smbVar.q0;
+    @Override // gn9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        lmb lmbVar = this.r;
+        if (lmbVar.P1 == null) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = lmbVar.L1;
+            return (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() != i) ? 0 : 3;
         }
-        int size2 = View.MeasureSpec.getSize(i);
-        int i4 = (int) ((size2 * 16.0f) / 9.0f);
-        imb imbVar = smbVar.o0;
-        if (size > i4) {
-            imbVar.getLayoutParams().width = -1;
-            size = i4;
+        Object obj = this.e.get(i);
+        if (obj != null) {
+            return !(obj instanceof TLRPC.Document) ? 2 : 0;
+        }
+        return 1;
+    }
+
+    @Override // gn9
+    public final void f() {
+        int i;
+        int i2;
+        int i3;
+        lmb lmbVar = this.r;
+        if (lmbVar.P1 != null) {
+            int measuredWidth = lmbVar.l1.getMeasuredWidth();
+            if (measuredWidth == 0) {
+                measuredWidth = cm.q.x;
+            }
+            int M = measuredWidth / cm.M(72.0f);
+            this.d = M;
+            lmbVar.F1.x1(M);
+            SparseArray sparseArray = this.e;
+            sparseArray.clear();
+            SparseArray sparseArray2 = this.f;
+            sparseArray2.clear();
+            this.h = 0;
+            this.n = 0;
+            for (int i4 = 0; i4 < lmbVar.P1.size(); i4++) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) lmbVar.P1.get(i4);
+                List list = stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered ? ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents : stickerSetCovered.covers;
+                if (list != null) {
+                    list = list.subList(0, Math.min(list.size(), this.d));
+                }
+                if (list != null && (!list.isEmpty() || stickerSetCovered.cover != null)) {
+                    this.n++;
+                    sparseArray2.put(this.h, stickerSetCovered);
+                    int i5 = this.h;
+                    this.h = i5 + 1;
+                    sparseArray.put(i5, Integer.valueOf(i4));
+                    int i6 = this.h / this.d;
+                    if (list.isEmpty()) {
+                        sparseArray.put(this.h, stickerSetCovered.cover);
+                        i = 1;
+                    } else {
+                        i = (int) Math.ceil(list.size() / this.d);
+                        for (int i7 = 0; i7 < list.size(); i7++) {
+                            sparseArray.put(this.h + i7, list.get(i7));
+                        }
+                    }
+                    int i8 = 0;
+                    while (true) {
+                        i2 = this.d * i;
+                        i3 = this.h;
+                        if (i8 >= i2) {
+                            break;
+                        }
+                        sparseArray2.put(i3 + i8, stickerSetCovered);
+                        i8++;
+                    }
+                    this.h = i2 + i3;
+                }
+            }
         } else {
-            int i5 = (int) ((size / 16.0f) * 9.0f);
-            imbVar.getLayoutParams().width = i5;
-            size2 = i5;
+            ArrayList arrayList = lmbVar.R1;
+            if (arrayList != null) {
+                this.h = arrayList.size();
+            } else {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = lmbVar.L1;
+                this.h = tL_messages_stickerSet != null ? tL_messages_stickerSet.documents.size() : 0;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = lmbVar.L1;
+                if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.set.creator && tL_messages_stickerSet2.documents.size() < 120) {
+                    TLRPC.StickerSet stickerSet = lmbVar.L1.set;
+                    if (!stickerSet.masks && !stickerSet.emojis) {
+                        this.h++;
+                    }
+                }
+            }
         }
-        smbVar.z0.getLayoutParams().height = size + 1;
-        smbVar.z0.getLayoutParams().width = size2;
-        ((FrameLayout.LayoutParams) smbVar.z0.getLayoutParams()).topMargin = bm.m;
-        super.onMeasure(i, i2);
+        super.f();
+    }
+
+    @Override // gn9
+    public final void s(int i) {
+        ArrayList arrayList = this.r.R1;
+        if (arrayList != null) {
+            this.h = arrayList.size();
+        }
+        super.s(i);
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        View view = co9Var.a;
+        lmb lmbVar = this.r;
+        ArrayList arrayList = lmbVar.P1;
+        if (arrayList == null) {
+            if (lmbVar.Q1 != null) {
+                ((pkb) view).setSticker((goa) lmbVar.R1.get(i));
+                return;
+            }
+            if (co9Var.f != 3) {
+                pkb pkbVar = (pkb) view;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = lmbVar.L1;
+                if (tL_messages_stickerSet != null) {
+                    pkbVar.d(tL_messages_stickerSet.documents.get(i), null, lmbVar.L1, null, lmbVar.a2, lmbVar.K1);
+                    pkbVar.N.setOnClickListener(new g59(this, pkbVar, (byte) 27));
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int i2 = co9Var.f;
+        SparseArray sparseArray = this.e;
+        if (i2 == 0) {
+            ((pkb) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
+        } else if (i2 == 1) {
+            ((n84) view).setHeight(cm.M(82.0f));
+        } else if (i2 == 2) {
+            ((sf4) view).c((TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
+        }
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        lmb lmbVar = this.r;
+        Context context = this.c;
+        if (i == 0) {
+            gmb gmbVar = new gmb(this, context, lmbVar.K0);
+            gmbVar.getImageView().l0(7);
+            frameLayout = gmbVar;
+        } else if (i == 1) {
+            frameLayout = new n84(context);
+        } else if (i == 2) {
+            frameLayout = new sf4(8, lmbVar.K0, this.c, true, false);
+        } else if (i != 3) {
+            frameLayout = null;
+        } else {
+            f6c f6cVar = lmbVar.K0;
+            fmb fmbVar = new fmb(context);
+            fmbVar.a = f6cVar;
+            View view = new View(context);
+            fmbVar.c = view;
+            int M = cm.M(28.0f);
+            int i2 = j6c.yf;
+            ShapeDrawable Y = j6c.Y(M, j6c.p1(0.12f, j6c.u0(i2, f6cVar)));
+            fmbVar.b = Y;
+            Drawable e = y40.e(context, R.drawable.filled_add_sticker);
+            m7c.x(fmbVar, e, i2, f6cVar, PorterDuff.Mode.MULTIPLY);
+            pq2 pq2Var = new pq2(Y, e);
+            int M2 = cm.M(56.0f);
+            int M3 = cm.M(56.0f);
+            pq2Var.h = M2;
+            pq2Var.n = M3;
+            int M4 = cm.M(24.0f);
+            int M5 = cm.M(24.0f);
+            pq2Var.e = M4;
+            pq2Var.f = M5;
+            view.setBackground(pq2Var);
+            nkf.a(view);
+            fmbVar.addView(view, zdf.e(56, 56, 17));
+            frameLayout = fmbVar;
+        }
+        return new lm9(frameLayout);
     }
 }

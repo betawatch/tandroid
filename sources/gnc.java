@@ -1,25 +1,27 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class gnc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static gnc c;
-    public final yle a;
+public final /* synthetic */ class gnc implements za6, ya6 {
+    public final /* synthetic */ boc a;
+    public final /* synthetic */ ug7 b;
+    public final /* synthetic */ w31 c;
+    public final /* synthetic */ ps2 d;
 
-    public gnc(yle yleVar) {
-        this.a = yleVar;
+    public /* synthetic */ gnc(boc bocVar, ug7 ug7Var, w31 w31Var, ps2 ps2Var) {
+        this.a = bocVar;
+        this.b = ug7Var;
+        this.c = w31Var;
+        this.d = ps2Var;
     }
 
-    public final boolean a(rb0 rb0Var) {
-        if (TextUtils.isEmpty(rb0Var.c)) {
-            return true;
-        }
-        long j = rb0Var.f + rb0Var.e;
-        this.a.getClass();
-        return j < (System.currentTimeMillis() / 1000) + 3600;
+    @Override // za6
+    public final void a(String str) {
+        cm.f3(new keb((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (Object) this.d, (byte) 9));
+    }
+
+    @Override // ya6
+    public final void j(Exception exc) {
+        cm.f3(new r9b((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 18));
     }
 }

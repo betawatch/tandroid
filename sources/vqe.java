@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface vqe {
-    void a(Object obj, byte[] bArr, int i, int i2, ks6 ks6Var);
+public final class vqe implements j58 {
+    public static final vqe a = new vqe();
 
-    boolean b(xhe xheVar, xhe xheVar2);
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)));
+    }
 
-    int c(xhe xheVar);
-
-    boolean d(Object obj);
-
-    int e(xhe xheVar);
-
-    void f(Object obj, u89 u89Var);
-
-    xhe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

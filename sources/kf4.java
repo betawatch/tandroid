@@ -1,89 +1,97 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+import android.app.Activity;
+import android.app.Application;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kf4 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class kf4 implements Application.ActivityLifecycleCallbacks {
+    public final ArrayDeque a = new ArrayDeque(10);
 
-    public /* synthetic */ kf4(xf4 xf4Var, boolean z, String str, long j, long j2, Float f) {
-        this.e = xf4Var;
-        this.c = z;
-        this.f = str;
-        this.b = j;
-        this.d = j2;
-        this.h = f;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                xf4 xf4Var = (xf4) this.e;
-                boolean z = this.c;
-                String str = (String) this.f;
-                long j = this.b;
-                long j2 = this.d;
-                Float f = (Float) this.h;
-                oh4 oh4Var = z ? (oh4) xf4Var.n.get(str) : (oh4) xf4Var.h.get(str);
-                if (oh4Var != null) {
-                    Utilities.d.b(new w40((Object) oh4Var, (Object) f, j2, j, (byte) 3));
-                    break;
-                } else if (j2 != 0) {
-                    xf4Var.y.put(str, Long.valueOf(j2));
-                    break;
+    public final void a(Intent intent) {
+        ArrayDeque arrayDeque = this.a;
+        Bundle bundle = null;
+        try {
+            Bundle extras = intent.getExtras();
+            if (extras != null) {
+                String string = extras.getString("google.message_id");
+                if (string == null) {
+                    string = extras.getString("message_id");
                 }
-                break;
-            default:
-                egb egbVar = (egb) this.e;
-                long j3 = this.b;
-                boolean z2 = this.c;
-                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
-                long j4 = this.d;
-                TLObject tLObject = (TLObject) this.h;
-                egbVar.D.remove(Long.valueOf(j3));
-                if (!z2) {
-                    peerStories = egbVar.x(j4);
-                }
-                if (peerStories != null) {
-                    byte b = 0;
-                    if (tLObject instanceof TL_stories.TL_stories_stories) {
-                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
-                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
-                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
-                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
-                                    egbVar.Y(j4, tL_stories_stories.stories.get(i));
-                                }
-                            }
-                        }
-                        if (!z2) {
-                            pgb pgbVar = egbVar.k;
-                            pgbVar.b.a.b(new ogb(pgbVar, peerStories, b));
-                        }
+                if (!TextUtils.isEmpty(string)) {
+                    if (arrayDeque.contains(string)) {
+                        return;
+                    } else {
+                        arrayDeque.add(string);
                     }
-                    uv7.f(egbVar.a).k(uv7.A5, new Object[0]);
-                    break;
                 }
-                break;
+                bundle = extras.getBundle("gcm.n.analytics_data");
+            }
+        } catch (RuntimeException e) {
+            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
+        }
+        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
+            if (bundle != null) {
+                if ("1".equals(bundle.getString("google.c.a.tc"))) {
+                    if (aq4.c().b(mk.class) != null) {
+                        nhc.g();
+                        return;
+                    } else {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
+                        }
+                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
+                    }
+                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
+                }
+            }
+            sff.c("_no", bundle);
         }
     }
 
-    public /* synthetic */ kf4(egb egbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
-        this.e = egbVar;
-        this.b = j;
-        this.c = z;
-        this.f = peerStories;
-        this.d = j2;
-        this.h = tLObject;
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        Intent intent = activity.getIntent();
+        if (intent == null) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT <= 25) {
+            new Handler(Looper.getMainLooper()).post(new s34(this, intent, (byte) 15));
+        } else {
+            a(intent);
+        }
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

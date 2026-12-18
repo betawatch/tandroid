@@ -1,27 +1,48 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b08 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e08 b;
+    public final /* synthetic */ cba c;
+    public final /* synthetic */ String d;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class b08 {
-    public static final b08 a = new b08();
-
-    public final OnBackInvokedCallback a(tv4 tv4Var) {
-        tv4Var.getClass();
-        return new up(tv4Var, (byte) 1);
+    public /* synthetic */ b08(e08 e08Var, cba cbaVar, String str, byte b) {
+        this.a = b;
+        this.b = e08Var;
+        this.c = cbaVar;
+        this.d = str;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        cba cbaVar = this.c;
+        e08 e08Var = this.b;
+        switch (b) {
+            case 0:
+                cbaVar.dismiss();
+                cm.g(str);
+                d51.b0(e08Var.a).i(on6.M0(2131742718, null)).j();
+                break;
+            case 1:
+                e08Var.getClass();
+                cbaVar.dismiss();
+                cm.g("@".concat(str));
+                d51.b0(e08Var.a).i(on6.M0(2131743187, null)).j();
+                break;
+            case 2:
+                cbaVar.dismiss();
+                cm.g(str);
+                d51.b0(e08Var.a).i(on6.M0(2131752528, null)).j();
+                break;
+            default:
+                cbaVar.dismiss();
+                cm.g(str);
+                d51.b0(e08Var.a).i(on6.M0(2131745941, null)).j();
+                break;
+        }
     }
 }

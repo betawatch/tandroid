@@ -1,29 +1,35 @@
 // default package
 
-import java.util.Iterator;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class oha implements iha {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oha implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ rha b;
 
-    public /* synthetic */ oha(Object obj, byte b) {
+    public /* synthetic */ oha(rha rhaVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = rhaVar;
     }
 
-    @Override // iha
-    public final Iterator iterator() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.b;
+        rha rhaVar = this.b;
         switch (b) {
             case 0:
-                jha jhaVar = new jha();
-                jhaVar.c = ((e26) obj).create(jhaVar, jhaVar);
-                return jhaVar;
+                rhaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rhaVar.a0.l0.invalidate();
+                break;
+            case 1:
+                rhaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rhaVar.a0.l0.invalidate();
+                break;
             default:
-                return (Iterator) obj;
+                rhaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rhaVar.a0.l0.invalidate();
+                break;
         }
     }
 }

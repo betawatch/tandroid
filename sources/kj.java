@@ -1,21 +1,10 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class kj extends ry7 {
-    public final /* synthetic */ int[] z0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kj(Context context, cyb cybVar, int[] iArr) {
-        super(context, cybVar);
-        this.z0 = iArr;
-    }
-
-    @Override // ry7
+public final class kj extends s48 {
+    @Override // s48
     public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        return i2 == 0 ? ki6.M0(2131753835, null) : i2 < 10080 ? ki6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? ki6.G(i2 / 1440, "Weeks", new Object[0]) : i2 < 525600 ? ki6.G(i2 / 10080, "Months", new Object[0]) : ki6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
+        return on6.G(i, "Minutes", new Object[0]);
     }
 }

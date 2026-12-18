@@ -1,51 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class gmd extends omd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ omd w;
+import org.telegram.utils.twidget.z;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gmd(omd omdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = omdVar;
-        this.r = i;
-        this.s = i2;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gmd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hmd b;
+
+    public /* synthetic */ gmd(hmd hmdVar, byte b) {
+        this.a = b;
+        this.b = hmdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        tlf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // efd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // efd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // efd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // omd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final omd subList(int i, int i2) {
-        tlf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hmd hmdVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = hmdVar.e;
+                if (zVar != null) {
+                    zVar.f(hmdVar.w);
+                    break;
+                }
+                break;
+            default:
+                z zVar2 = hmdVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(hmdVar.w);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class y7e implements iz7 {
-    public static final y7e a = new y7e();
+public abstract /* synthetic */ class y7e {
+    public static final /* synthetic */ int[] a;
+    public static final /* synthetic */ int[] b;
 
     static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        int[] iArr = new int[ibe.values().length];
+        b = iArr;
+        try {
+            iArr[ibe.r.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        throw null;
+        try {
+            b[ibe.w.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            ibe ibeVar = ibe.b;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[wz8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

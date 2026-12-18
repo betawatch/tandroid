@@ -1,17 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class std {
-    public static final yb4 a;
-    public static final yb4[] b;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-    static {
-        yb4 yb4Var = new yb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        yb4 yb4Var2 = new yb4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        yb4 yb4Var3 = new yb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        yb4 yb4Var4 = new yb4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = yb4Var4;
-        b = new yb4[]{yb4Var, yb4Var2, yb4Var3, yb4Var4, new yb4("fpnv_test_sessions", -1, 1L, true), new yb4("fpnv_verify_phone_number", -1, 1L, true)};
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class std extends c4 {
+    public static final Parcelable.Creator<std> CREATOR = new ird((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
+
+    public std(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.k(parcel, 2, this.b, i);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        hkf.k(parcel, 4, this.d, i);
+        hkf.s(parcel, r);
     }
 }

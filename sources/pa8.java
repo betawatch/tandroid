@@ -1,70 +1,407 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pa8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class pa8 extends FrameLayout implements r18 {
+    public static final List x = Arrays.asList(new ma8(0, 1, 20, 0), new ma8(0, 2, 20, 40), new ma8(1, 0, 0, 20), new ma8(1, 2, 60, 40), new ma8(2, 0, 40, 20), new ma8(2, 1, 40, 60));
+    public int a;
+    public final ei9 b;
+    public final ImageView c;
+    public final ImageView d;
+    public final View e;
+    public final oa8 f;
+    public na8 h;
+    public int n;
+    public int r;
+    public int s;
+    public String w;
 
-    public /* synthetic */ pa8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public pa8(Context context) {
+        super(context);
+        final byte b = 0;
+        this.a = 0;
+        setWillNotDraw(false);
+        View view = new View(context);
+        this.e = view;
+        view.setOnClickListener(new View.OnClickListener(this) { // from class: la8
+            public final /* synthetic */ pa8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b2 = b;
+                pa8 pa8Var = this.b;
+                switch (b2) {
+                    case 0:
+                        pa8Var.h.a();
+                        break;
+                    case 1:
+                        pa8Var.d((pa8Var.a + 1) % 3, true);
+                        break;
+                    case 2:
+                        pa8Var.h.b();
+                        break;
+                    case 3:
+                        pa8Var.h.t();
+                        break;
+                    default:
+                        pa8Var.h.D();
+                        break;
+                }
+            }
+        });
+        addView(view, zdf.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
+        ei9 ei9Var = new ei9(context);
+        this.b = ei9Var;
+        ei9Var.f(R.raw.photo_text_allign, 24, 24, null);
+        bi9 animatedDrawable = ei9Var.getAnimatedDrawable();
+        final byte b2 = 1;
+        animatedDrawable.h = true;
+        animatedDrawable.L(20);
+        animatedDrawable.I(20);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        ei9Var.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        ei9Var.setOnClickListener(new View.OnClickListener(this) { // from class: la8
+            public final /* synthetic */ pa8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b22 = b2;
+                pa8 pa8Var = this.b;
+                switch (b22) {
+                    case 0:
+                        pa8Var.h.a();
+                        break;
+                    case 1:
+                        pa8Var.d((pa8Var.a + 1) % 3, true);
+                        break;
+                    case 2:
+                        pa8Var.h.b();
+                        break;
+                    case 3:
+                        pa8Var.h.t();
+                        break;
+                    default:
+                        pa8Var.h.D();
+                        break;
+                }
+            }
+        });
+        ei9Var.setPadding(cm.M(2.0f), cm.M(2.0f), cm.M(2.0f), cm.M(2.0f));
+        addView(ei9Var, zdf.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageResource(R.drawable.msg_text_outlined);
+        imageView.setPadding(cm.M(1.0f), cm.M(1.0f), cm.M(1.0f), cm.M(1.0f));
+        final byte b3 = 2;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: la8
+            public final /* synthetic */ pa8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b22 = b3;
+                pa8 pa8Var = this.b;
+                switch (b22) {
+                    case 0:
+                        pa8Var.h.a();
+                        break;
+                    case 1:
+                        pa8Var.d((pa8Var.a + 1) % 3, true);
+                        break;
+                    case 2:
+                        pa8Var.h.b();
+                        break;
+                    case 3:
+                        pa8Var.h.t();
+                        break;
+                    default:
+                        pa8Var.h.D();
+                        break;
+                }
+            }
+        });
+        addView(imageView, zdf.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setImageResource(R.drawable.msg_add);
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        imageView2.setBackground(j6c.c0(1090519039, 1, -1));
+        final byte b4 = 3;
+        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: la8
+            public final /* synthetic */ pa8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b22 = b4;
+                pa8 pa8Var = this.b;
+                switch (b22) {
+                    case 0:
+                        pa8Var.h.a();
+                        break;
+                    case 1:
+                        pa8Var.d((pa8Var.a + 1) % 3, true);
+                        break;
+                    case 2:
+                        pa8Var.h.b();
+                        break;
+                    case 3:
+                        pa8Var.h.t();
+                        break;
+                    default:
+                        pa8Var.h.D();
+                        break;
+                }
+            }
+        });
+        imageView2.setPadding(cm.M(2.0f), cm.M(2.0f), cm.M(2.0f), cm.M(2.0f));
+        addView(imageView2, zdf.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        oa8 oa8Var = new oa8(context);
+        this.f = oa8Var;
+        oa8Var.setCurrent(true);
+        final byte b5 = 4;
+        oa8Var.setOnClickListener(new View.OnClickListener(this) { // from class: la8
+            public final /* synthetic */ pa8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                byte b22 = b5;
+                pa8 pa8Var = this.b;
+                switch (b22) {
+                    case 0:
+                        pa8Var.h.a();
+                        break;
+                    case 1:
+                        pa8Var.d((pa8Var.a + 1) % 3, true);
+                        break;
+                    case 2:
+                        pa8Var.h.b();
+                        break;
+                    case 3:
+                        pa8Var.h.t();
+                        break;
+                    default:
+                        pa8Var.h.D();
+                        break;
+                }
+            }
+        });
+        addView(oa8Var, zdf.p(-2, -2, 0.0f, 21));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final p pVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new Runnable() { // from class: wa8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b3) {
-                            case 0:
-                                pVar2.r0(tLObject2);
-                                break;
-                            default:
-                                pVar2.t0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                bm.f3(new va8(pVar, tL_error, tLObject, b2));
-                break;
-            case 2:
-                bm.f3(new k28(pVar, tL_error, (byte) 13));
-                break;
-            default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: wa8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b32) {
-                            case 0:
-                                pVar2.r0(tLObject2);
-                                break;
-                            default:
-                                pVar2.t0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a(int i) {
+        if (i == 0) {
+            i = R.drawable.msg_add;
         }
+        if (this.s != i) {
+            this.s = i;
+            cm.O3(this.d, i);
+        }
+    }
+
+    public final void b(RectF rectF) {
+        oa8 oa8Var = this.f;
+        rectF.set(cm.M(8.0f) + oa8Var.getLeft(), oa8Var.getTop(), cm.M(8.0f) + oa8Var.getRight(), oa8Var.getBottom());
+    }
+
+    public final void c(View view) {
+        if (view.getVisibility() != 8) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+            int i = this.r + layoutParams.leftMargin;
+            this.r = i;
+            view.layout(i, (getMeasuredHeight() - layoutParams.height) / 2, this.r + layoutParams.width, (getMeasuredHeight() + layoutParams.height) / 2);
+            this.r = layoutParams.width + layoutParams.rightMargin + this.r;
+        }
+    }
+
+    public final void d(int i, boolean z) {
+        int i2 = this.a;
+        this.a = i;
+        List list = x;
+        ei9 ei9Var = this.b;
+        if (i2 == i) {
+            bi9 animatedDrawable = ei9Var.getAnimatedDrawable();
+            ma8 ma8Var = (ma8) list.get(0);
+            Iterator it = list.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                ma8 ma8Var2 = (ma8) it.next();
+                if (this.a == ma8Var2.b) {
+                    ma8Var = ma8Var2;
+                    break;
+                }
+            }
+            animatedDrawable.I(ma8Var.d);
+            animatedDrawable.L(ma8Var.d);
+            if (z) {
+                this.h.c(i);
+                return;
+            }
+            return;
+        }
+        ma8 ma8Var3 = (ma8) list.get(0);
+        Iterator it2 = list.iterator();
+        while (true) {
+            if (!it2.hasNext()) {
+                break;
+            }
+            ma8 ma8Var4 = (ma8) it2.next();
+            if (i2 == ma8Var4.a && this.a == ma8Var4.b) {
+                ma8Var3 = ma8Var4;
+                break;
+            }
+        }
+        bi9 animatedDrawable2 = ei9Var.getAnimatedDrawable();
+        animatedDrawable2.I(ma8Var3.c);
+        animatedDrawable2.L(ma8Var3.d);
+        animatedDrawable2.start();
+        if (z) {
+            this.h.c(i);
+        }
+    }
+
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        String str;
+        if (i != v18.H5 || (str = this.w) == null) {
+            return;
+        }
+        setTypeface(str);
+        this.w = null;
+    }
+
+    public final void e(int i, boolean z) {
+        if (this.n == i) {
+            return;
+        }
+        this.n = i;
+        int i2 = i != 1 ? i != 2 ? i != 3 ? R.drawable.msg_photo_text_framed : R.drawable.msg_photo_text_regular : R.drawable.msg_photo_text_framed3 : R.drawable.msg_photo_text_framed2;
+        ImageView imageView = this.c;
+        if (z) {
+            cm.O3(imageView, i2);
+        } else {
+            imageView.setImageResource(i2);
+        }
+    }
+
+    public View getColorClickableView() {
+        return this.e;
+    }
+
+    public r12 getEmojiButton() {
+        return null;
+    }
+
+    public oa8 getTypefaceCell() {
+        return this.f;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v18.e().b(this, v18.H5);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        v18.e().n(this, v18.H5);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.r = getPaddingLeft();
+        c(this.e);
+        c(this.b);
+        c(this.c);
+        c(this.d);
+        int measuredWidth = getMeasuredWidth() - getPaddingRight();
+        oa8 oa8Var = this.f;
+        oa8Var.layout(measuredWidth - oa8Var.getMeasuredWidth(), (getMeasuredHeight() - oa8Var.getMeasuredHeight()) / 2, getMeasuredWidth() - getPaddingRight(), (oa8Var.getMeasuredHeight() + getMeasuredHeight()) / 2);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            oa8 oa8Var = this.f;
+            if (childAt == oa8Var) {
+                oa8Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+            } else {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(layoutParams.width, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(layoutParams.height, TLObject.FLAG_30));
+                paddingLeft -= (childAt.getMeasuredWidth() + layoutParams.leftMargin) + layoutParams.rightMargin;
+            }
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    public void setAlignment(int i) {
+        d(i, false);
+    }
+
+    public void setDelegate(na8 na8Var) {
+        this.h = na8Var;
+    }
+
+    public void setOutlineType(int i) {
+        e(i, false);
+    }
+
+    public void setTypeface(String str) {
+        this.w = str;
+        oa8 oa8Var = this.f;
+        if (oa8Var != null) {
+            for (za8 za8Var : za8.a()) {
+                if (za8Var.a.equals(str)) {
+                    oa8Var.setTypeface(za8Var.b());
+                    String str2 = za8Var.c;
+                    if (str2 == null) {
+                        str2 = on6.N0(za8Var.b);
+                    }
+                    oa8Var.setText(str2);
+                    return;
+                }
+            }
+        }
+    }
+
+    public void setTypefaceListView(bb8 bb8Var) {
     }
 }

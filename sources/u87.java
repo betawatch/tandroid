@@ -1,25 +1,23 @@
 // default package
 
-import android.view.MenuItem;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class u87 implements MenuItem.OnActionExpandListener {
-    public final MenuItem.OnActionExpandListener a;
-    public final /* synthetic */ v87 b;
+public interface u87 {
+    void a(int i, mqa mqaVar);
 
-    public u87(v87 v87Var, MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.b = v87Var;
-        this.a = onActionExpandListener;
-    }
+    void b(int i);
 
-    @Override // android.view.MenuItem.OnActionExpandListener
-    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
-        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
-    }
+    void c(int i, int i2, int i3);
 
-    @Override // android.view.MenuItem.OnActionExpandListener
-    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
-        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
-    }
+    void d(int i, qe6 qe6Var);
+
+    void e();
+
+    void f(int i, nv8 nv8Var);
+
+    void h(int i, lra lraVar);
+
+    void i(int i, yv8 yv8Var, nv8 nv8Var, boolean z, boolean z2);
+
+    void j(int i, ira iraVar, boolean z, boolean z2, int i2);
 }

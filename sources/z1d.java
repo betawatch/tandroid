@@ -1,28 +1,16 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class z1d implements Runnable {
-    public final /* synthetic */ a2d a;
-
-    public z1d(a2d a2dVar) {
-        this.a = a2dVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class z1d {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        a2d a2dVar = this.a;
-        WeakHashMap weakHashMap = a2dVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new bi((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            a2dVar.a();
-        } else {
-            a2dVar.d.postDelayed(this, 250L);
-        }
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
     }
 }

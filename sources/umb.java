@@ -1,94 +1,81 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class umb extends tmb {
-    public final gkb a;
-    public final TL_stories.TL_mediaAreaSuggestedReaction b;
-    public final uc9 c;
-    public final /* synthetic */ xmb d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class umb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public umb(xmb xmbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
-        this.d = xmbVar;
-        gkb gkbVar = new gkb(null);
-        this.a = gkbVar;
-        uc9 uc9Var = new uc9(null);
-        this.c = uc9Var;
-        this.b = tL_mediaAreaSuggestedReaction;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            gkbVar.b(true, false);
-        }
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            gkbVar.a();
-        }
-        uc9Var.i = true;
-        uc9Var.e(ae9.d(tL_mediaAreaSuggestedReaction.reaction));
+    public /* synthetic */ umb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // tmb
-    public final void a(Canvas canvas, float f) {
-        uc9 uc9Var = this.c;
-        qm qmVar = uc9Var.b;
-        ImageReceiver imageReceiver = qmVar != null ? qmVar.k : uc9Var.a;
-        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
-            gb9 y = imageReceiver.y();
-            if (y == null || !y.u()) {
-                xmb xmbVar = this.d;
-                double d = xmbVar.b;
-                double d2 = xmbVar.d;
-                TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
-                TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
-                float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
-                double d3 = xmbVar.c;
-                double d4 = xmbVar.e;
-                float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
-                float f4 = ((float) ((d2 * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
-                float f5 = ((float) ((d4 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
-                gkb gkbVar = this.a;
-                gkbVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
-                gkbVar.e = (int) (255.0f * f);
-                canvas.save();
-                double d5 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
-                if (d5 != 0.0d) {
-                    canvas.rotate((float) d5, f2, f3);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                vmb vmbVar = (vmb) obj2;
+                fe5[] fe5VarArr = (fe5[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i = 0; i < fe5VarArr.length; i++) {
+                    vmbVar.c[i] = (vmbVar.d[i] * floatValue) + ((1.0f - floatValue) * vmbVar.e[i]);
                 }
-                Rect rect = bm.Q;
-                float height = (gkbVar.getBounds().height() * 0.61f) / 2.0f;
-                rect.set((int) (gkbVar.getBounds().centerX() - height), (int) (gkbVar.getBounds().centerY() - height), (int) (gkbVar.getBounds().centerX() + height), (int) (gkbVar.getBounds().centerY() + height));
-                gkbVar.c(1.0f);
-                gkbVar.draw(canvas);
-                uc9Var.c(rect);
-                uc9Var.h = f;
-                uc9Var.d(gkbVar.a == 1 ? -1 : -16777216);
-                uc9Var.a(canvas);
-                canvas.restore();
-            }
+                vmbVar.invalidate();
+                break;
+            case 1:
+                qxb qxbVar = (qxb) obj2;
+                qxbVar.getClass();
+                ((pxb) obj).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qxbVar.i();
+                break;
+            case 2:
+                ((View) ((gnd) ((d99) obj2).b).d.getParent()).invalidate();
+                break;
+            case 3:
+                View view = (View) obj2;
+                View view2 = (View) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = 1.0f - floatValue2;
+                view.setTranslationY(cm.M(8.0f) * f);
+                view.setAlpha(floatValue2);
+                view2.setTranslationY((-cm.M(6.0f)) * floatValue2);
+                view2.setAlpha(f);
+                break;
+            case 4:
+                u7d u7dVar = (u7d) obj2;
+                e4d e4dVar = (e4d) obj;
+                e4dVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                e4dVar.c();
+                int i2 = e4dVar.h;
+                if (((i2 >= 0 && i2 <= 2) || (i2 >= 180 && i2 <= 182)) && u7dVar.V) {
+                    u7dVar.U.pause();
+                    AnimatorSet animatorSet = u7dVar.T;
+                    if (animatorSet != null) {
+                        animatorSet.pause();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                ((y8d) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((uf7) obj).invalidate();
+                break;
+            default:
+                f9d f9dVar = (f9d) obj2;
+                f9dVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f9dVar.c - r0)) + f9dVar.e);
+                f9dVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (f9dVar.d - r0)) + f9dVar.f);
+                ((r7d) obj).invalidate();
+                break;
         }
-    }
-
-    @Override // tmb
-    public final void b(boolean z) {
-        this.c.b(z);
-    }
-
-    @Override // tmb
-    public final void c(View view) {
-        uc9 uc9Var = this.c;
-        if (uc9Var.f == view) {
-            return;
-        }
-        if (!uc9Var.g) {
-            uc9Var.f = view;
-            return;
-        }
-        uc9Var.b(false);
-        uc9Var.f = view;
-        uc9Var.b(true);
     }
 }

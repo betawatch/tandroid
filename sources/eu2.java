@@ -1,81 +1,56 @@
 // default package
 
-import android.os.SystemClock;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class eu2 {
-    public final crb a;
-    public boolean b;
+public abstract class eu2 extends Activity implements ef6, i96 {
+    public final gf6 a = new gf6(this);
 
-    public eu2() {
-        this(crb.a);
+    @Override // android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (c2d.d(decorView, keyEvent)) {
+            return true;
+        }
+        return pdf.a(this, decorView, this, keyEvent);
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (c2d.d(decorView, keyEvent)) {
+            return true;
         }
+        return super.dispatchKeyShortcutEvent(keyEvent);
     }
 
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
+    @Override // i96
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
     }
 
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
-                }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-        }
-        return this.b;
+    @Override // android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = rr9.b;
+        pr9.b(this);
     }
 
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public eu2(crb crbVar) {
-        this.a = crbVar;
+    @Override // android.app.Activity
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        gf6 gf6Var = this.a;
+        gf6Var.d("setCurrentState");
+        gf6Var.f(ve6.c);
+        super.onSaveInstanceState(bundle);
     }
 }

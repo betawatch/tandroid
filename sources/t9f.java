@@ -1,158 +1,77 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class t9f {
-    public static k2a a;
-    public static k2a b;
-    public static k2a c;
-
-    public static k2a a(int i) {
-        if (i == 1) {
-            return a;
-        }
-        if (i == 2) {
-            return b;
-        }
-        if (i == 4) {
-            return c;
-        }
-        return null;
-    }
-
-    public static void b(SharedPreferences sharedPreferences) {
-        int i = (sharedPreferences.getBoolean("save_gallery", false) && o21.b) ? 7 : sharedPreferences.getInt("save_gallery_flags", -1);
-        if (i != -1) {
-            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
-            k2a k2aVar = new k2a();
-            a = k2aVar;
-            boolean z = (i & 1) != 0;
-            k2aVar.b = z;
-            k2aVar.a = z;
-            k2aVar.c = 104857600L;
-            k2aVar.e("user", sharedPreferences);
-            k2a k2aVar2 = new k2a();
-            b = k2aVar2;
-            k2a k2aVar3 = a;
-            boolean z2 = (i & 2) != 0;
-            k2aVar3.b = z2;
-            k2aVar2.a = z2;
-            k2aVar2.c = 104857600L;
-            k2aVar2.e("groups", sharedPreferences);
-            k2a k2aVar4 = new k2a();
-            c = k2aVar4;
-            boolean z3 = (i & 4) != 0;
-            k2aVar4.b = z3;
-            k2aVar4.a = z3;
-            k2aVar4.c = 104857600L;
-            k2aVar4.e("channels", sharedPreferences);
-        } else {
-            a = k2a.d("user", sharedPreferences);
-            b = k2a.d("groups", sharedPreferences);
-            c = k2a.d("channels", sharedPreferences);
-        }
-        a.d = (byte) 1;
-        b.d = (byte) 2;
-        c.d = (byte) 4;
-    }
-
-    public static LongSparseArray c(SharedPreferences sharedPreferences) {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        int i = sharedPreferences.getInt("count", 0);
-        for (int i2 = 0; i2 < i; i2++) {
-            i2a i2aVar = new i2a();
-            i2aVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
-            i2aVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
-            i2aVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
-            i2aVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
-            long j = i2aVar.d;
-            if (j != 0) {
-                longSparseArray.put(j, i2aVar);
-            }
-        }
-        return longSparseArray;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x003b, code lost:
-    
-        if (db7.N4(r9.k) == false) goto L19;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x004c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean d(int i, ig4 ig4Var, db7 db7Var, int i2) {
-        k2a k2aVar;
-        boolean z;
-        if (i == 1) {
-            k2aVar = a;
-        } else {
-            if (i != 4) {
-                if (i == 2) {
-                    k2aVar = b;
+    public static s35 a(String str, String str2) {
+        Exception a;
+        try {
+            y35 y35Var = new y35(new h1((byte) 26), null);
+            if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
+                a = f5f.a(new h1((byte) 0), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
+                a = f5f.a(new h1((byte) 1), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
+                a = f5f.a(new h1((byte) 2), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
+                a = f5f.a(new h1((byte) 3), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
+                a = f5f.a(new h1((byte) 4), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
+                a = f5f.a(new h1((byte) 5), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
+                a = f5f.a(new h1((byte) 6), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
+                a = f5f.a(new h1((byte) 7), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
+                a = f5f.a(new h1((byte) 8), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
+                a = f5f.a(new h1((byte) 9), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
+                a = f5f.a(new h1((byte) 10), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
+                a = f5f.a(new h1((byte) 11), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
+                a = f5f.a(new h1((byte) 12), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
+                a = f5f.a(new h1((byte) 13), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
+                a = f5f.a(new h1((byte) 14), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
+                a = f5f.a(new h1((byte) 15), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
+                a = f5f.a(new h1((byte) 16), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
+                a = f5f.a(new h1((byte) 17), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
+                a = f5f.a(new h1((byte) 18), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
+                a = f5f.a(new h1((byte) 19), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
+                a = f5f.a(new h1((byte) 20), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
+                a = f5f.a(new h1((byte) 21), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
+                a = f5f.a(new h1((byte) 22), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
+                a = f5f.a(new h1((byte) 23), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
+                a = f5f.a(new h1((byte) 24), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
+                a = f5f.a(new h1((byte) 25), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
+                a = f5f.a(new h1((byte) 26), str2, y35Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
+                a = f5f.a(new h1((byte) 27), str2, y35Var);
+            } else {
+                if (!str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
+                    throw new pz4();
                 }
+                a = f5f.a(new h1((byte) 28), str2, y35Var);
             }
-            k2aVar = c;
-        }
-        k2aVar.getClass();
-        i2a i2aVar = (i2a) ilc.h(i2).l(k2aVar.d).get(ig4Var.a);
-        if (db7Var != null) {
-            if (!db7Var.Q3() && !db7Var.m4()) {
-            }
-        }
-        if (ig4Var.c != 3) {
-            z = false;
-            long T1 = db7Var == null ? db7Var.T1() : ig4Var.d;
-            boolean z2 = k2aVar.b;
-            boolean z3 = k2aVar.a;
-            long j = k2aVar.c;
-            if (i2aVar != null) {
-                z2 = i2aVar.b;
-                z3 = i2aVar.a;
-                j = i2aVar.c;
-            }
-            return z ? z3 : !(!z2 || (j != -1 && T1 >= j));
-        }
-        z = true;
-        if (db7Var == null) {
-        }
-        boolean z22 = k2aVar.b;
-        boolean z32 = k2aVar.a;
-        long j2 = k2aVar.c;
-        if (i2aVar != null) {
-        }
-        if (z) {
-        }
-    }
-
-    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
-        sharedPreferences.edit().clear().apply();
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putInt("count", longSparseArray.size());
-        for (int i = 0; i < longSparseArray.size(); i++) {
-            i2a i2aVar = (i2a) longSparseArray.valueAt(i);
-            edit.putLong(ds1.q(i, "_dialog_id"), i2aVar.d);
-            edit.putBoolean(i + "_photo", i2aVar.a);
-            edit.putBoolean(i + "_video", i2aVar.b);
-            edit.putLong(i + "_limitVideo", i2aVar.c);
-        }
-        edit.apply();
-    }
-
-    public static void f(int i) {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        if (i == 1) {
-            a.e("user", sharedPreferences);
-        } else if (i == 2) {
-            b.e("groups", sharedPreferences);
-        } else if (i == 4) {
-            c.e("channels", sharedPreferences);
+            return (s35) a;
+        } catch (pz4 unused) {
+            return new r35(str2, str);
         }
     }
 }

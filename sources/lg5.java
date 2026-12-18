@@ -1,39 +1,25 @@
 // default package
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lg5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ GroupCallMessagesController b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ GroupCallMessage d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class lg5 {
+    public final mx7 a;
+    public final jg5 b;
+    public final long c = SystemClock.uptimeMillis();
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Runnable g;
+    public k43 h;
 
-    public /* synthetic */ lg5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessagesController;
-        this.c = j;
-        this.d = groupCallMessage;
+    public lg5(mx7 mx7Var, jg5 jg5Var) {
+        this.a = mx7Var;
+        this.b = jg5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.d;
-        long j = this.c;
-        GroupCallMessagesController groupCallMessagesController = this.b;
-        switch (b) {
-            case 0:
-                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
-                break;
-            case 1:
-                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
-                break;
-            default:
-                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
-                break;
-        }
+    public final boolean a() {
+        return SystemClock.uptimeMillis() - this.c < 700;
     }
 }

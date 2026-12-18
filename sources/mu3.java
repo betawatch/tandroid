@@ -1,58 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mu3 {
-    public final int a;
-    public final c67 b;
-    public final CopyOnWriteArrayList c;
+public final class mu3 implements Runnable {
+    public final boolean a;
+    public final ey5 b;
 
-    public mu3(CopyOnWriteArrayList copyOnWriteArrayList, int i, c67 c67Var) {
-        this.c = copyOnWriteArrayList;
+    /* JADX WARN: Multi-variable type inference failed */
+    public mu3(int i, ey5 ey5Var) {
         this.a = i;
-        this.b = c67Var;
+        this.b = ey5Var;
     }
 
-    public final void a(bm2 bm2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lu3 lu3Var = (lu3) it.next();
-            smc.X(lu3Var.a, new g33(this, lu3Var.b, bm2Var, (byte) 13));
-        }
-    }
-
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lu3 lu3Var = (lu3) it.next();
-            smc.X(lu3Var.a, new ku3(this, lu3Var.b, (byte) 1));
-        }
-    }
-
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lu3 lu3Var = (lu3) it.next();
-            smc.X(lu3Var.a, new sf4((Object) this, (Object) lu3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lu3 lu3Var = (lu3) it.next();
-            smc.X(lu3Var.a, new g33(this, lu3Var.b, exc, (byte) 12));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lu3 lu3Var = (lu3) it.next();
-            smc.X(lu3Var.a, new ku3(this, lu3Var.b, (byte) 0));
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.b.run();
     }
 }

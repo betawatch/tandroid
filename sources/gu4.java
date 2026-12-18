@@ -1,26 +1,18 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class gu4 implements fu4 {
-    public final int a;
-    public final /* synthetic */ iu4 b;
+public final class gu4 extends w03 {
+    public Throwable a;
+    public /* synthetic */ Object b;
+    public int c;
 
-    public gu4(iu4 iu4Var, int i) {
-        this.b = iu4Var;
-        this.a = i;
-    }
-
-    @Override // fu4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        iu4 iu4Var = this.b;
-        et4 et4Var = iu4Var.z;
-        int i = this.a;
-        if (et4Var == null || i >= 0 || !et4Var.l().T(-1, 0)) {
-            return iu4Var.U(arrayList, arrayList2, i, 1);
-        }
-        return false;
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return x8f.a(null, null, null, this);
     }
 }

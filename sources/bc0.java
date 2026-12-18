@@ -1,61 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class bc0 {
-    public final String a;
-    public final long b;
-    public final int c;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public bc0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final cc0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new cc0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        if (!(obj instanceof bc0)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        bc0 bc0Var = (bc0) obj;
-        String str = bc0Var.a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
-            return false;
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
         }
-        if (this.b != bc0Var.b) {
-            return false;
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
         }
-        int i = bc0Var.c;
-        int i2 = this.c;
-        return i2 == 0 ? i == 0 : ft8.c(i2, i);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str == null ? 0 : str.hashCode();
-        long j = this.b;
-        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i2 = this.c;
-        return i ^ (i2 != 0 ? ft8.F(i2) : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
-        sb.append("}");
-        return sb.toString();
+        wzb.b(xv2.o("Missing required properties:", sb));
+        return null;
     }
 }

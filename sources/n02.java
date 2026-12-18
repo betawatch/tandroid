@@ -1,39 +1,44 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class n02 {
-    public static final n02 a;
-    public static final n02 b;
-    public static final n02 c;
-    public static final n02 d;
-    public static final n02 e;
-    public static final n02 f;
-    public static final /* synthetic */ n02[] h;
+public final class n02 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ yz1 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ ChatActivityEnterView d;
 
-    static {
-        n02 n02Var = new n02("VOICE", 0);
-        a = n02Var;
-        n02 n02Var2 = new n02("VIDEO", 1);
-        b = n02Var2;
-        n02 n02Var3 = new n02("STICKER", 2);
-        c = n02Var3;
-        n02 n02Var4 = new n02("KEYBOARD", 3);
-        d = n02Var4;
-        n02 n02Var5 = new n02("SMILE", 4);
-        e = n02Var5;
-        n02 n02Var6 = new n02("GIF", 5);
-        f = n02Var6;
-        h = new n02[]{n02Var, n02Var2, n02Var3, n02Var4, n02Var5, n02Var6};
+    public n02(ChatActivityEnterView chatActivityEnterView, yz1 yz1Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = yz1Var;
+        this.b = f;
+        this.c = f2;
     }
 
-    public static n02 valueOf(String str) {
-        return (n02) Enum.valueOf(n02.class, str);
-    }
-
-    public static n02[] values() {
-        return (n02[]) h.clone();
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        zoa zoaVar;
+        yz1 yz1Var = this.a;
+        yz1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        xy1 xy1Var = chatActivityEnterView.U0;
+        if (chatActivityEnterView.I0 == yz1Var && (zoaVar = chatActivityEnterView.t0) != null && zoaVar.getVisibility() != 0) {
+            float left = (this.b - yz1Var.getLeft()) - chatActivityEnterView.L;
+            float left2 = this.c - xy1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(i83.f);
+            duration.addUpdateListener(new m02(this, left, left2, (byte) 0));
+            duration.addListener(new v5(this, duration, (byte) 14));
+            chatActivityEnterView.t0.setTag(duration);
+            chatActivityEnterView.K = left;
+            chatActivityEnterView.C2();
+            xy1Var.setTranslationX(left2);
+            duration.start();
+        }
+        return true;
     }
 }

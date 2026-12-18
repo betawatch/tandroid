@@ -1,16 +1,31 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class nz7 {
-    public final byte a;
-    public final ByteBuffer b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class nz7 extends d79 implements v56 {
+    private final Path b;
+    public final Matrix c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nz7(int i, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = byteBuffer;
+    public nz7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
+    }
+
+    @Override // v56
+    public final void d(t56 t56Var) {
+        if (getAlpha() <= 0.0f || !(getBackground() instanceof hn0)) {
+            return;
+        }
+        float scaleX = getScaleX();
+        float scaleY = getScaleY();
+        Matrix matrix = this.c;
+        matrix.setScale(scaleX, scaleY);
+        ((hn0) getBackground()).m().transform(matrix, this.b);
+        t56Var.a(this.b);
     }
 }

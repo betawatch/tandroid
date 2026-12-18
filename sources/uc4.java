@@ -1,33 +1,45 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import j$.util.function.IntConsumer$-CC;
+import java.lang.ref.WeakReference;
+import java.util.function.IntConsumer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uc4 implements kd4, au5 {
-    public final /* synthetic */ fd4 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class uc4 {
+    public final WeakReference a;
+    public final sc4 b;
+    public final /* synthetic */ vc4 c;
 
-    public /* synthetic */ uc4(fd4 fd4Var) {
-        this.a = fd4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v1, types: [java.util.function.IntConsumer, sc4] */
+    public uc4(vc4 vc4Var, Context context) {
+        this.c = vc4Var;
+        this.a = new WeakReference(context);
+        ?? r0 = new IntConsumer() { // from class: sc4
+            @Override // java.util.function.IntConsumer
+            public final void accept(int i) {
+                vc4 vc4Var2 = uc4.this.c;
+                if (vc4Var2.i0) {
+                    return;
+                }
+                vc4Var2.n1(1, 19, Integer.valueOf(i));
+            }
+
+            public final /* synthetic */ IntConsumer andThen(IntConsumer intConsumer) {
+                return IntConsumer$-CC.$default$andThen(this, intConsumer);
+            }
+        };
+        this.b = r0;
+        context.registerDeviceIdChangeListener(new tc4(vc4Var.v.a(vc4Var.t, null), (byte) 0), r0);
     }
 
-    @Override // au5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (!z || z2) {
+    public final void a() {
+        Context context = (Context) this.a.get();
+        if (context == null) {
             return;
         }
-        fd4 fd4Var = this.a;
-        if (fd4Var.d0 >= 1.0f) {
-            fd4Var.post(new tc4(fd4Var, (byte) 1));
-        }
-    }
-
-    @Override // au5
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override // au5
-    public final void x(int i, Drawable drawable) {
+        context.unregisterDeviceIdChangeListener(this.b);
     }
 }

@@ -1,45 +1,135 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hz5 implements oc6 {
-    public final /* synthetic */ iz5 a;
+public final class hz5 extends FrameLayout {
+    public final gz5 a;
+    public final xf0 b;
+    public AnimatorSet c;
+    public boolean d;
+    public boolean e;
+    public final boolean f;
 
-    public hz5(iz5 iz5Var) {
-        this.a = iz5Var;
+    public hz5(Activity activity) {
+        super(activity);
+        gz5 gz5Var = new gz5(cm.M(104.0f), cm.M(111.0f), cm.M(12.0f), 8);
+        this.a = gz5Var;
+        gz5Var.b(3.0d);
+        if (!gz5Var.e) {
+            invalidate();
+        }
+        gz5Var.e = true;
+        xf0 xf0Var = new xf0(activity);
+        this.b = xf0Var;
+        addView(xf0Var, zdf.e(v18.S1, v18.S1, 17));
+        setWillNotDraw(false);
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.c = animatorSet;
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this, (Property<hz5, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<hz5, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
+        this.c.setInterpolator(i83.g);
+        this.c.setDuration(3000L);
+        boolean e = fk6.e(512);
+        this.f = e;
+        if (e) {
+            this.c.start();
+        }
+        setClipChildren(false);
     }
 
-    @Override // oc6
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        yg1 yg1Var = this.a.a.c.Z1;
-        if (yg1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            ih1 ih1Var = yg1Var.a;
-            tL_channelAdminLogEvent.user_id = ilc.h(ih1Var.getAccountInstance().a).n;
-            i = ((e) ih1Var).currentAccount;
-            if (new db7(i, tL_channelAdminLogEvent, ih1Var.p0, ih1Var.o0, ih1Var.f, ih1Var.U, true).U != bc2.y) {
-                ih1Var.P0();
-                ih1Var.F.f();
-                ih1Var.Z0();
+    public final void a() {
+        if (this.d) {
+            return;
+        }
+        AnimatorSet animatorSet = this.c;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        this.d = true;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.c = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<hz5, Float>) View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<hz5, Float>) View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
+        this.c.setInterpolator(i83.g);
+        this.c.setDuration(400L);
+        this.c.start();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        ValueAnimator ofFloat;
+        if (this.e != z) {
+            this.e = z;
+            gz5 gz5Var = this.a;
+            if (z) {
+                gz5Var.b(3.0d);
+            }
+            if (gz5Var.h != z) {
+                gz5Var.h = z;
+                ValueAnimator valueAnimator = gz5Var.j;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllUpdateListeners();
+                    gz5Var.j.cancel();
+                }
+                if (z) {
+                    ofFloat = ValueAnimator.ofFloat(gz5Var.i, 0.0f);
+                    gz5Var.j = ofFloat;
+                    gz5Var.k = (int) (2000.0f / cm.t);
+                } else {
+                    gz5Var.k = 0;
+                    ofFloat = ValueAnimator.ofFloat(gz5Var.i, 1.0f);
+                    gz5Var.j = ofFloat;
+                }
+                ofFloat.addUpdateListener(new kg4((Object) gz5Var, (byte) 22));
+                ValueAnimator valueAnimator2 = gz5Var.j;
+                if (z2) {
+                    valueAnimator2.setDuration(150L);
+                } else {
+                    valueAnimator2.setDuration(1000L);
+                }
+                gz5Var.j.start();
+                invalidate();
             }
         }
     }
 
-    @Override // oc6
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f) {
+            gz5 gz5Var = this.a;
+            gz5Var.c();
+            gz5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
+        }
+        super.onDraw(canvas);
     }
 
-    @Override // oc6
-    public final void c(TLObject tLObject) {
+    public void setAmplitude(double d) {
+        if (this.e) {
+            return;
+        }
+        gz5 gz5Var = this.a;
+        if (d > 1.5d) {
+            gz5Var.b(d);
+        } else {
+            gz5Var.b(0.0d);
+        }
+    }
+
+    public void setRoundRadius(int i) {
+        this.b.setRoundRadius(i);
+    }
+
+    public void setShowWaves(boolean z) {
+        gz5 gz5Var = this.a;
+        if (gz5Var.e != z) {
+            invalidate();
+        }
+        gz5Var.e = z;
     }
 }

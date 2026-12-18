@@ -1,42 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class btc extends md8 {
+    public final uz5 c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class btc extends rb6 {
-    public final /* synthetic */ wh2 r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public btc(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+    public btc(String str, hp9 hp9Var) {
+        super(str, null, false, 1);
+        this.c = uz5.q(hp9Var);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((bm.M(21.0f) + r6.getRight()) > ((gtc) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // rb6, dh9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, ch9 ch9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
-            j += bm.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= bm.M(60.0f);
+    @Override // md8, java.lang.Throwable
+    public final String getMessage() {
+        String message = super.getMessage();
+        uz5 uz5Var = this.c;
+        if (uz5Var.isEmpty()) {
+            return message;
         }
-        int k = k(p(), view);
-        int max = Math.max(uv7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            ch9Var.b(-j, -k, max, this.j);
-        }
+        return message + "\nsniff failures: " + uz5Var;
     }
 }

@@ -1,161 +1,273 @@
 // default package
 
-import j$.util.List;
-import j$.util.Objects;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.json.JSONArray;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class xmd extends efd implements List, RandomAccess, j$.util.List {
-    public static final emd n = new emd(nnd.w, 0);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class xmd {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
 
-    @Override // java.util.List
-    /* renamed from: A, reason: merged with bridge method [inline-methods] */
-    public final emd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new emd(this, i);
+    public xmd(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0219  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0221  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x022e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static xmd a(String str, emd emdVar, float f) {
+        vmd vmdVar;
+        umd umdVar;
+        int i;
+        ArrayList arrayList;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Paint paint;
+        int i2;
+        float f9;
+        JSONArray jSONArray = new JSONArray(str);
+        if (jSONArray.length() == 0) {
+            return null;
         }
-        wu3.g(lkf.c(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (Objects.equals(get(i), list.get(i))) {
-                        }
+        ArrayList arrayList2 = new ArrayList();
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < jSONArray.length()) {
+            int optInt = jSONArray.getJSONArray(i4).optInt(i3);
+            int i5 = i4;
+            while (i5 < jSONArray.length() && jSONArray.getJSONArray(i5).optInt(i3) == optInt) {
+                i5++;
+            }
+            ArrayList arrayList3 = new ArrayList();
+            float[] fArr = new float[64];
+            float f10 = Float.MAX_VALUE;
+            float f11 = -3.4028235E38f;
+            float f12 = -3.4028235E38f;
+            umd umdVar2 = null;
+            float f13 = Float.MAX_VALUE;
+            while (i4 < i5) {
+                JSONArray jSONArray2 = jSONArray.getJSONArray(i4);
+                float optDouble = ((float) jSONArray2.optDouble(1)) * f;
+                JSONArray jSONArray3 = jSONArray;
+                ArrayList arrayList4 = arrayList2;
+                float optDouble2 = ((float) jSONArray2.optDouble(2)) * f;
+                int i6 = i4;
+                float optDouble3 = ((float) jSONArray2.optDouble(3)) * f;
+                float optDouble4 = ((float) jSONArray2.optDouble(4)) * f;
+                ArrayList arrayList5 = arrayList3;
+                float optDouble5 = ((float) jSONArray2.optDouble(7)) * f;
+                float optDouble6 = ((float) jSONArray2.optDouble(8)) * f;
+                String optString = jSONArray2.optString(9);
+                if (!optString.isEmpty()) {
+                    JSONArray optJSONArray = jSONArray2.optJSONArray(10);
+                    if (optJSONArray == null || optJSONArray.length() != 6 || Math.abs(optJSONArray.optDouble(1)) >= 1.0E-4d || Math.abs(optJSONArray.optDouble(2)) >= 1.0E-4d || optJSONArray.optDouble(0) <= 0.0d || optJSONArray.optDouble(3) <= 0.0d) {
+                        f2 = optDouble;
+                        f3 = optDouble4;
+                        f4 = optDouble3;
+                        f5 = optDouble5;
+                        f6 = 1.0f;
+                        f7 = optDouble2;
+                    } else {
+                        f6 = (float) optJSONArray.optDouble(0);
+                        float optDouble7 = (float) optJSONArray.optDouble(3);
+                        f2 = (((float) optJSONArray.optDouble(4)) * f) + (f6 * optDouble);
+                        f7 = (((float) optJSONArray.optDouble(5)) * f) + (optDouble7 * optDouble2);
+                        f4 = optDouble3 * f6;
+                        f3 = optDouble4 * optDouble7;
+                        f5 = optDouble5 * f6;
+                        optDouble6 *= f6;
                     }
-                    return true;
-                }
-                emd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !Objects.equals(listIterator.next(), it.next())) {
-                            break;
+                    if (f4 > 0.0f || f3 > 0.0f) {
+                        float f14 = (f3 / 2.0f) + f7;
+                        if (umdVar2 != null) {
+                            StringBuilder sb = umdVar2.d;
+                            f8 = f3;
+                            if (f14 >= umdVar2.a && f14 <= umdVar2.b) {
+                                if (f2 - umdVar2.c > 1.0f && ((sb.length() <= 0 || !Character.isWhitespace(sb.charAt(sb.length() - 1))) && !Character.isWhitespace(optString.charAt(0)))) {
+                                    sb.append(' ');
+                                    umdVar2.e.add(Float.valueOf(umdVar2.c));
+                                }
+                                umdVar = umdVar2;
+                                arrayList = arrayList5;
+                                umdVar.a = Math.min(umdVar.a, f7);
+                                float f15 = f4;
+                                float f16 = f7 + f8;
+                                umdVar.b = Math.max(umdVar.b, f16);
+                                float f17 = optDouble6;
+                                paint = (Paint) ((ConcurrentHashMap) emdVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
+                                i = i5;
+                                if (fArr.length < optString.length()) {
+                                    fArr = new float[optString.length()];
+                                }
+                                if (paint != null) {
+                                    paint.getTextWidths(optString, fArr);
+                                }
+                                float f18 = f2;
+                                i2 = 0;
+                                while (i2 < optString.length()) {
+                                    float[] fArr2 = fArr;
+                                    umdVar.d.append(optString.charAt(i2));
+                                    umdVar.e.add(Float.valueOf(f18));
+                                    if (paint == null) {
+                                        f9 = (((i2 + 1) * f15) / optString.length()) + f2;
+                                    } else {
+                                        f9 = (fArr2[i2] * f6) + (Character.isLowSurrogate(optString.charAt(i2)) ? 0.0f : f5) + f18;
+                                        if (optString.charAt(i2) == ' ' || optString.charAt(i2) == 160) {
+                                            f9 += f17;
+                                        }
+                                    }
+                                    f18 = f9;
+                                    i2++;
+                                    fArr = fArr2;
+                                }
+                                umdVar.c = Math.max(f18, f2 + f15);
+                                float min = Math.min(f10, f2);
+                                float min2 = Math.min(f13, f7);
+                                float max = Math.max(f11, umdVar.c);
+                                f13 = min2;
+                                f10 = min;
+                                f12 = Math.max(f12, f16);
+                                f11 = max;
+                                i4 = i6 + 1;
+                                arrayList3 = arrayList;
+                                jSONArray = jSONArray3;
+                                i5 = i;
+                                umdVar2 = umdVar;
+                                arrayList2 = arrayList4;
+                            }
+                        } else {
+                            f8 = f3;
                         }
-                    } else if (!it.hasNext()) {
-                        return true;
+                        if (umdVar2 != null) {
+                            StringBuilder sb2 = umdVar2.d;
+                            if (sb2.length() > 0 && (sb2.length() <= 0 || !Character.isWhitespace(sb2.charAt(sb2.length() - 1)))) {
+                                sb2.append(' ');
+                                umdVar2.e.add(Float.valueOf(umdVar2.c));
+                            }
+                        }
+                        umdVar = new umd();
+                        arrayList = arrayList5;
+                        arrayList.add(umdVar);
+                        umdVar.a = Math.min(umdVar.a, f7);
+                        float f152 = f4;
+                        float f162 = f7 + f8;
+                        umdVar.b = Math.max(umdVar.b, f162);
+                        float f172 = optDouble6;
+                        paint = (Paint) ((ConcurrentHashMap) emdVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
+                        i = i5;
+                        if (fArr.length < optString.length()) {
+                        }
+                        if (paint != null) {
+                        }
+                        float f182 = f2;
+                        i2 = 0;
+                        while (i2 < optString.length()) {
+                        }
+                        umdVar.c = Math.max(f182, f2 + f152);
+                        float min3 = Math.min(f10, f2);
+                        float min22 = Math.min(f13, f7);
+                        float max2 = Math.max(f11, umdVar.c);
+                        f13 = min22;
+                        f10 = min3;
+                        f12 = Math.max(f12, f162);
+                        f11 = max2;
+                        i4 = i6 + 1;
+                        arrayList3 = arrayList;
+                        jSONArray = jSONArray3;
+                        i5 = i;
+                        umdVar2 = umdVar;
+                        arrayList2 = arrayList4;
+                    } else if (umdVar2 != null) {
+                        umdVar2.d.append('\n');
+                        umdVar2.e.add(Float.valueOf(umdVar2.c));
+                        umdVar = null;
+                        arrayList = arrayList5;
+                        i = i5;
+                        i4 = i6 + 1;
+                        arrayList3 = arrayList;
+                        jSONArray = jSONArray3;
+                        i5 = i;
+                        umdVar2 = umdVar;
+                        arrayList2 = arrayList4;
                     }
                 }
+                umdVar = umdVar2;
+                arrayList = arrayList5;
+                i = i5;
+                i4 = i6 + 1;
+                arrayList3 = arrayList;
+                jSONArray = jSONArray3;
+                i5 = i;
+                umdVar2 = umdVar;
+                arrayList2 = arrayList4;
             }
-        }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    public int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+            JSONArray jSONArray4 = jSONArray;
+            ArrayList arrayList6 = arrayList2;
+            ArrayList arrayList7 = arrayList3;
+            int i7 = i5;
+            if (arrayList7.isEmpty()) {
+                vmdVar = null;
+            } else {
+                StringBuilder sb3 = new StringBuilder();
+                int[] iArr = new int[arrayList7.size() + 1];
+                int[] iArr2 = new int[arrayList7.size() + 1];
+                float[][] fArr3 = new float[arrayList7.size()][];
+                int floor = (int) Math.floor(f10);
+                int floor2 = (int) Math.floor(f13);
+                int i8 = 0;
+                while (i8 < arrayList7.size()) {
+                    umd umdVar3 = (umd) arrayList7.get(i8);
+                    iArr[i8] = sb3.length();
+                    StringBuilder sb4 = umdVar3.d;
+                    ArrayList arrayList8 = umdVar3.e;
+                    sb3.append((CharSequence) sb4);
+                    iArr2[i8] = Math.round(umdVar3.a) - floor2;
+                    float[] fArr4 = new float[arrayList8.size() + 1];
+                    int i9 = 0;
+                    while (i9 < arrayList8.size()) {
+                        fArr4[i9] = ((Float) arrayList8.get(i9)).floatValue() - floor;
+                        i9++;
+                        sb3 = sb3;
+                    }
+                    fArr4[arrayList8.size()] = umdVar3.c - floor;
+                    fArr3[i8] = fArr4;
+                    i8++;
+                    sb3 = sb3;
+                }
+                StringBuilder sb5 = sb3;
+                iArr[arrayList7.size()] = sb5.length();
+                iArr2[arrayList7.size()] = Math.round(f12) - floor2;
+                for (int i10 = 1; i10 < arrayList7.size(); i10++) {
+                    iArr2[i10] = Math.max(iArr2[i10 - 1], iArr2[i10]);
+                }
+                String sb6 = sb5.toString();
+                int ceil = ((int) Math.ceil(f11)) - floor;
+                int i11 = iArr2[arrayList7.size()];
+                vmdVar = new vmd(sb6, floor, floor2, ceil, iArr, iArr2, fArr3);
             }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    public int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+            arrayList2 = arrayList6;
+            if (vmdVar != null) {
+                arrayList2.add(vmdVar);
             }
+            jSONArray = jSONArray4;
+            i4 = i7;
+            i3 = 0;
         }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // efd
-    public int w(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+        if (arrayList2.isEmpty()) {
+            return null;
         }
-        return size;
-    }
-
-    public xmd y() {
-        return size() <= 1 ? this : new nmd(this);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public xmd subList(int i, int i2) {
-        lkf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? nnd.w : new rmd(this, i, i3);
+        return new xmd(arrayList2);
     }
 }

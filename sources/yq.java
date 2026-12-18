@@ -1,124 +1,16 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import android.util.Log;
-import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController$RecycleListView;
+import android.content.res.Resources;
+import android.widget.ThemedSpinnerAdapter;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yq implements er, DialogInterface.OnClickListener {
-    public ee a;
-    public zq b;
-    public CharSequence c;
-    public final /* synthetic */ fr d;
-
-    public yq(fr frVar) {
-        this.d = frVar;
-    }
-
-    @Override // er
-    public final boolean a() {
-        ee eeVar = this.a;
-        if (eeVar != null) {
-            return eeVar.isShowing();
-        }
-        return false;
-    }
-
-    @Override // er
-    public final int b() {
-        return 0;
-    }
-
-    @Override // er
-    public final void c(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final void dismiss() {
-        ee eeVar = this.a;
-        if (eeVar != null) {
-            eeVar.dismiss();
-            this.a = null;
-        }
-    }
-
-    @Override // er
-    public final CharSequence e() {
-        return this.c;
-    }
-
-    @Override // er
-    public final Drawable g() {
-        return null;
-    }
-
-    @Override // er
-    public final void h(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    @Override // er
-    public final void i(Drawable drawable) {
-        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final void k(int i) {
-        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final void l(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override // er
-    public final void m(int i, int i2) {
-        if (this.b == null) {
+public abstract class yq {
+    public static void a(ThemedSpinnerAdapter themedSpinnerAdapter, Resources.Theme theme) {
+        if (Objects.equals(themedSpinnerAdapter.getDropDownViewTheme(), theme)) {
             return;
         }
-        fr frVar = this.d;
-        qd qdVar = new qd(frVar.getPopupContext(), (byte) 0);
-        bd bdVar = (bd) qdVar.c;
-        CharSequence charSequence = this.c;
-        if (charSequence != null) {
-            bdVar.d = charSequence;
-        }
-        zq zqVar = this.b;
-        int selectedItemPosition = frVar.getSelectedItemPosition();
-        bdVar.i = zqVar;
-        bdVar.j = this;
-        bdVar.m = selectedItemPosition;
-        bdVar.l = true;
-        ee Z = qdVar.Z();
-        this.a = Z;
-        AlertController$RecycleListView alertController$RecycleListView = Z.f.e;
-        wq.d(alertController$RecycleListView, i);
-        wq.c(alertController$RecycleListView, i2);
-        this.a.show();
-    }
-
-    @Override // er
-    public final int n() {
-        return 0;
-    }
-
-    @Override // er
-    public final void o(ListAdapter listAdapter) {
-        this.b = (zq) listAdapter;
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        fr frVar = this.d;
-        frVar.setSelection(i);
-        if (frVar.getOnItemClickListener() != null) {
-            frVar.performItemClick(null, i, this.b.getItemId(i));
-        }
-        dismiss();
+        themedSpinnerAdapter.setDropDownViewTheme(theme);
     }
 }

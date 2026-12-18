@@ -1,126 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p12 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+public final class p12 {
+    public static final p12 a;
+    public static final p12 b;
+    public static final p12 c;
+    public static final p12 d;
+    public static final p12 e;
+    public static final p12 f;
+    public static final /* synthetic */ p12[] h;
 
-    public /* synthetic */ p12(a22 a22Var, int i, int i2, w32 w32Var, boolean z, ax0 ax0Var) {
-        this.e = a22Var;
-        this.c = i;
-        this.d = i2;
-        this.f = w32Var;
-        this.b = z;
-        this.g = ax0Var;
+    static {
+        p12 p12Var = new p12("VOICE", 0);
+        a = p12Var;
+        p12 p12Var2 = new p12("VIDEO", 1);
+        b = p12Var2;
+        p12 p12Var3 = new p12("STICKER", 2);
+        c = p12Var3;
+        p12 p12Var4 = new p12("KEYBOARD", 3);
+        d = p12Var4;
+        p12 p12Var5 = new p12("SMILE", 4);
+        e = p12Var5;
+        p12 p12Var6 = new p12("GIF", 5);
+        f = p12Var6;
+        h = new p12[]{p12Var, p12Var2, p12Var3, p12Var4, p12Var5, p12Var6};
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.g;
-        int i = this.d;
-        int i2 = this.c;
-        boolean z = this.b;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                w32 w32Var = (w32) obj2;
-                ax0 ax0Var = (ax0) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int f = hp2.f(floatValue, i2, i);
-                b32 b32Var = ((a22) obj3).e;
-                p22 p22Var = b32Var.H1;
-                a aVar = b32Var.g2;
-                eva evaVar = b32Var.h2;
-                if (p22Var != w32Var && b32Var.I1 != w32Var) {
-                    w32Var.setCustomActionBarBackground(i);
-                    w32Var.setCustomActionBarColorsOverride(z);
-                    valueAnimator.cancel();
-                    break;
-                } else {
-                    b32Var.m3 = f;
-                    b32Var.l3 = true;
-                    if (aVar != null) {
-                        aVar.updateColors();
-                        aVar.invalidate();
-                    }
-                    b32Var.J4.a(f);
-                    b32Var.o1();
-                    t12 t12Var = b32Var.e1;
-                    if (t12Var != null) {
-                        t12Var.invalidate();
-                    }
-                    w32Var.setCustomActionBarBackground(f);
-                    w32Var.setCustomActionBarColorsOverride(b32Var.b1);
-                    b32Var.H1.invalidate();
-                    b32Var.y2.invalidate();
-                    ax0Var.b(aVar, floatValue);
-                    if (evaVar != null) {
-                        int a = ax0Var.a(gyb.A6);
-                        evaVar.setTitleColor(a);
-                        evaVar.c0(a, false);
-                        evaVar.b0(ax0Var.a(gyb.o8), false);
-                        evaVar.g0();
-                        break;
-                    }
-                }
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) obj2;
-                ArrayList arrayList2 = (ArrayList) obj;
-                n27 n27Var = ((hf9) obj3).e;
-                gg9 gg9Var = (gg9) n27Var.e;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int size = arrayList.size();
-                for (int i3 = 0; i3 < size; i3++) {
-                    View view = (View) arrayList.get(i3);
-                    float y = view.getY();
-                    if (view.getY() + view.getMeasuredHeight() >= 0.0f && y <= gg9Var.getMeasuredHeight()) {
-                        if (z) {
-                            view.setTranslationY((-i2) * floatValue2);
-                        } else {
-                            view.setTranslationY(i2 * floatValue2);
-                        }
-                    }
-                }
-                int paddingBottom = i - gg9Var.getPaddingBottom();
-                int size2 = arrayList2.size();
-                for (int i4 = 0; i4 < size2; i4++) {
-                    View view2 = (View) arrayList2.get(i4);
-                    if (z) {
-                        view2.setTranslationY(((1.0f - floatValue2) * i2) + paddingBottom);
-                    } else {
-                        view2.setTranslationY((1.0f - floatValue2) * (-i2));
-                    }
-                }
-                gg9Var.invalidate();
-                jf9 jf9Var = (jf9) n27Var.h;
-                if (jf9Var != null) {
-                    jf9Var.e();
-                    break;
-                }
-                break;
-        }
+    public static p12 valueOf(String str) {
+        return (p12) Enum.valueOf(p12.class, str);
     }
 
-    public /* synthetic */ p12(hf9 hf9Var, ArrayList arrayList, boolean z, int i, int i2, ArrayList arrayList2) {
-        this.e = hf9Var;
-        this.f = arrayList;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
-        this.g = arrayList2;
+    public static p12[] values() {
+        return (p12[]) h.clone();
     }
 }

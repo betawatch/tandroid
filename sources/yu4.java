@@ -1,31 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class yu4 {
-    public int a;
-    public et4 b;
-    public boolean c = false;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public r96 h;
-    public r96 i;
+import java.util.Iterator;
 
-    public yu4(int i, et4 et4Var) {
-        this.a = i;
-        this.b = et4Var;
-        r96 r96Var = r96.e;
-        this.h = r96Var;
-        this.i = r96Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class yu4 extends zu4 {
+    public final /* synthetic */ Iterable[] a;
+
+    public yu4(Iterable[] iterableArr) {
+        this.a = iterableArr;
     }
 
-    public yu4(int i, et4 et4Var, int i2) {
-        this.a = i;
-        this.b = et4Var;
-        r96 r96Var = r96.e;
-        this.h = r96Var;
-        this.i = r96Var;
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        xu4 xu4Var = new xu4(this, this.a.length);
+        j66 j66Var = new j66();
+        j66Var.b = i66.e;
+        j66Var.c = xu4Var;
+        return j66Var;
     }
 }

@@ -1,78 +1,73 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
+import j$.time.YearMonth;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class te implements ny7, rf9, ue6, ew2 {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class te implements Runnable {
+    public final /* synthetic */ s48 a;
     public final /* synthetic */ int b;
+    public final /* synthetic */ s48 c;
+    public final /* synthetic */ s48 d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
 
-    public /* synthetic */ te(int i, byte b) {
-        this.a = b;
+    public /* synthetic */ te(s48 s48Var, int i, s48 s48Var2, s48 s48Var3, int i2, int i3, int i4) {
+        this.a = s48Var;
         this.b = i;
+        this.c = s48Var2;
+        this.d = s48Var3;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
     }
 
-    @Override // ew2
-    public final void accept(Object obj) {
-        byte b = this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        s48 s48Var = this.a;
+        int value = s48Var.getValue();
         int i = this.b;
-        lp8 lp8Var = (lp8) obj;
-        switch (b) {
-            case 6:
-                lp8Var.e0(i);
-                break;
-            case 7:
-                lp8Var.K(i);
-                break;
-            case 8:
-                lp8Var.n0(i);
-                break;
-            default:
-                lp8Var.I0(i);
-                break;
+        s48 s48Var2 = this.c;
+        s48 s48Var3 = this.d;
+        if (value == i) {
+            s48Var2.setMinValue(1);
+            try {
+                s48Var2.setMaxValue(YearMonth.of(2024, s48Var3.getValue() + 1).lengthOfMonth());
+            } catch (Exception e) {
+                pj4.g(e, true);
+                s48Var2.setMaxValue(31);
+            }
+            s48Var3.setMinValue(0);
+            s48Var3.setMaxValue(11);
+            return;
         }
-    }
-
-    @Override // ny7
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
-            default:
-                if (i == 0) {
-                    return ki6.M0(2131748249, null);
-                }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year != i2) {
-                    return ki6.D0().x0().format(epochMilli);
-                }
-                return ki6.D0().z0().format(epochMilli) + ", " + ki6.D0().v0().format(epochMilli);
+        if (s48Var.getValue() != this.e) {
+            s48Var2.setMinValue(1);
+            try {
+                s48Var2.setMaxValue(YearMonth.of(s48Var.getValue(), s48Var3.getValue() + 1).lengthOfMonth());
+            } catch (Exception e2) {
+                pj4.g(e2, true);
+                s48Var2.setMaxValue(31);
+            }
+            s48Var3.setMinValue(0);
+            s48Var3.setMaxValue(11);
+            return;
         }
-    }
-
-    @Override // ue6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        yo8 yo8Var = (yo8) obj;
-        switch (b) {
-            case 3:
-                yo8Var.g(i);
-                break;
-            default:
-                yo8Var.e(i);
-                break;
+        s48Var3.setMinValue(0);
+        int i2 = this.f;
+        s48Var3.setMaxValue(i2);
+        if (s48Var3.getValue() == i2) {
+            s48Var2.setMinValue(1);
+            s48Var2.setMaxValue(this.h);
+            return;
         }
-    }
-
-    @Override // rf9
-    public final int run() {
-        return this.b;
+        s48Var2.setMinValue(1);
+        try {
+            s48Var2.setMaxValue(YearMonth.of(s48Var.getValue(), s48Var3.getValue() + 1).lengthOfMonth());
+        } catch (Exception e3) {
+            pj4.g(e3, true);
+            s48Var2.setMaxValue(31);
+        }
     }
 }

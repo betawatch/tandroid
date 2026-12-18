@@ -1,39 +1,16 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.text.Spannable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class flf {
-    public static ref a;
-
-    public static synchronized ujf a(bjf bjfVar) {
-        ujf ujfVar;
-        synchronized (flf.class) {
-            ref refVar = a;
-            if (refVar == null) {
-                refVar = new ref((byte) 2);
-                a = refVar;
-            }
-            ujfVar = (ujf) refVar.c(bjfVar);
-        }
-        return ujfVar;
-    }
-
-    public static /* synthetic */ boolean b(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, prf prfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(prfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(prfVar) != obj && atomicReferenceFieldUpdater.get(prfVar) != obj) {
-                return false;
+    public static void a(Spannable spannable, Object obj, int i, int i2) {
+        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
+            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
+                spannable.removeSpan(obj2);
             }
         }
-        return true;
-    }
-
-    public static synchronized ujf c() {
-        ujf a2;
-        synchronized (flf.class) {
-            a2 = a(new bjf());
-        }
-        return a2;
+        spannable.setSpan(obj, i, i2, 33);
     }
 }

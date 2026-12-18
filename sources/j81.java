@@ -1,658 +1,192 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.RelativeSizeSpan;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class j81 extends oa {
-    public final /* synthetic */ byte d;
-    public final Context e;
-    public final /* synthetic */ e f;
+public final /* synthetic */ class j81 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c91 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ g91 f;
 
-    public /* synthetic */ j81(e eVar, Context context, byte b) {
-        this.d = b;
-        this.f = eVar;
-        this.e = context;
+    public /* synthetic */ j81(c91 c91Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, g91 g91Var, byte b) {
+        this.a = b;
+        this.b = c91Var;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = g91Var;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0155 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r15v10 */
+    /* JADX WARN: Type inference failed for: r15v16 */
+    /* JADX WARN: Type inference failed for: r15v7 */
+    /* JADX WARN: Type inference failed for: r15v8, types: [int] */
+    /* JADX WARN: Type inference failed for: r15v9 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
         int i;
-        switch (this.d) {
-            case 0:
-                long b = hh9Var.b();
-                l81 l81Var = (l81) this.f;
-                if (b == l81Var.K || (((i = hh9Var.f) == 2 && l81Var.H > 0 && !l81Var.L) || i == 5 || i == 7 || i == 11)) {
-                    break;
-                }
-                break;
-            default:
-                int i2 = hh9Var.f;
-                if (i2 != 0 && i2 != 4) {
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // lg9
-    public final int b() {
-        byte b = this.d;
-        e eVar = this.f;
-        switch (b) {
-            case 0:
-                return ((l81) eVar).g0.size();
-            default:
-                return ((NotificationsCustomSettingsActivity) eVar).J.size();
-        }
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        byte b = this.d;
-        e eVar = this.f;
-        switch (b) {
-            case 0:
-                return ((h81) ((l81) eVar).g0.get(i)).a;
-            default:
-                ArrayList arrayList = ((NotificationsCustomSettingsActivity) eVar).J;
-                if (i < 0 || i >= arrayList.size()) {
-                    return 5;
-                }
-                return ((ay7) arrayList.get(i)).a;
-        }
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
         int i2;
-        avb avbVar;
-        byte b = this.d;
-        e eVar = this.f;
-        switch (b) {
+        ?? r15;
+        boolean z;
+        x81 x81Var;
+        boolean z2 = true;
+        switch (this.a) {
             case 0:
-                l81 l81Var = (l81) eVar;
-                ArrayList arrayList = l81Var.g0;
-                h81 h81Var = (h81) arrayList.get(i);
-                int i3 = hh9Var.f;
-                View view = hh9Var.a;
-                if (i3 == 0) {
-                    ywb ywbVar = (ywb) view;
-                    if (i == l81Var.K) {
-                        ywbVar.c(ki6.M0(2131748145, null), null, false, false);
-                        break;
-                    }
-                } else if (i3 == 1) {
-                    ((qvb) view).setText(bm.V2(h81Var.e));
-                    break;
-                } else if (i3 == 2) {
-                    final gfb gfbVar = (gfb) view;
-                    boolean z = l81Var.L;
-                    long j = l81Var.e;
-                    long j2 = l81Var.H;
-                    long j3 = l81Var.J;
-                    long j4 = l81Var.I;
-                    wl4 wl4Var = gfbVar.J;
-                    View view2 = gfbVar.x;
-                    TextView textView = gfbVar.n;
-                    TextView textView2 = gfbVar.h;
-                    TextView textView3 = gfbVar.w;
-                    ywb ywbVar2 = gfbVar.E;
-                    gfbVar.e = z;
-                    TextView textView4 = gfbVar.r;
-                    textView4.setText(ki6.a0("TotalDeviceFreeSize", null, 2131743531, bm.j0(j3, false, false)));
-                    TextView textView5 = gfbVar.s;
-                    long j5 = j4 - j3;
-                    textView5.setText(ki6.a0("TotalDeviceSize", null, 2131743530, bm.j0(j5, false, false)));
-                    if (z) {
-                        textView3.setVisibility(0);
-                        textView2.setVisibility(8);
-                        textView4.setVisibility(8);
-                        textView5.setVisibility(8);
-                        textView.setVisibility(8);
-                        view2.setVisibility(8);
-                        ywbVar2.setVisibility(8);
-                        gfbVar.F = 0.0f;
-                        gfbVar.G = 0.0f;
-                        if (wl4Var != null) {
-                            wl4Var.c(textView3);
-                        }
-                    } else {
-                        if (wl4Var != null) {
-                            wl4Var.F(textView3);
-                        }
-                        textView3.setVisibility(8);
-                        if (j2 > 0) {
-                            i2 = 0;
-                            view2.setVisibility(0);
-                            ywbVar2.setVisibility(0);
-                            textView2.setVisibility(0);
-                            textView.setVisibility(8);
-                            ywbVar2.c(ki6.M0(2131752006, null), bm.j0(j2, false, false), false, true);
-                            textView2.setText(ki6.a0("TelegramCacheSize", null, 2131743802, bm.j0(j2 + j, false, false)));
-                        } else {
-                            i2 = 0;
-                            textView2.setVisibility(8);
-                            textView.setVisibility(0);
-                            textView.setText(ki6.a0("LocalDatabaseSize", null, 2131748487, bm.j0(j, false, false)));
-                            view2.setVisibility(8);
-                            ywbVar2.setVisibility(8);
-                        }
-                        textView4.setVisibility(i2);
-                        textView5.setVisibility(i2);
-                        float f = j2 + j;
-                        float f2 = j4;
-                        float f3 = f / f2;
-                        float f4 = j5 / f2;
-                        if (gfbVar.F != f3) {
-                            ValueAnimator valueAnimator = gfbVar.H;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                            }
-                            final byte b2 = 0;
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(gfbVar.F, f3);
-                            gfbVar.H = ofFloat;
-                            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ffb
-                                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                    byte b3 = b2;
-                                    gfb gfbVar2 = gfbVar;
-                                    gfbVar2.getClass();
-                                    switch (b3) {
-                                        case 0:
-                                            gfbVar2.F = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                            gfbVar2.invalidate();
-                                            break;
-                                        default:
-                                            gfbVar2.G = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                            gfbVar2.invalidate();
-                                            break;
-                                    }
-                                }
-                            });
-                            gfbVar.H.start();
-                        }
-                        if (gfbVar.G != f4) {
-                            ValueAnimator valueAnimator2 = gfbVar.I;
-                            if (valueAnimator2 != null) {
-                                valueAnimator2.cancel();
-                            }
-                            final byte b3 = 1;
-                            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(gfbVar.G, f4);
-                            gfbVar.I = ofFloat2;
-                            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ffb
-                                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                                public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
-                                    byte b32 = b3;
-                                    gfb gfbVar2 = gfbVar;
-                                    gfbVar2.getClass();
-                                    switch (b32) {
-                                        case 0:
-                                            gfbVar2.F = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                                            gfbVar2.invalidate();
-                                            break;
-                                        default:
-                                            gfbVar2.G = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                                            gfbVar2.invalidate();
-                                            break;
-                                    }
-                                }
-                            });
-                            gfbVar.I.start();
-                        }
-                    }
-                    izb.X(ywbVar2.getTextView(), gyb.A6, null);
-                    gfbVar.requestLayout();
-                    break;
-                } else if (i3 == 3) {
-                    yl5 yl5Var = (yl5) view;
-                    yl5Var.setText(((h81) arrayList.get(i)).d);
-                    ((h81) arrayList.get(i)).getClass();
-                    yl5Var.setTopMargin(15);
-                    ((h81) arrayList.get(i)).getClass();
-                    yl5Var.setBottomMargin(0);
-                    break;
-                } else if (i3 == 7) {
-                    avb avbVar2 = (avb) view;
-                    i71 i71Var = l81Var.getMessagesController().k4;
-                    int i4 = h81Var.c;
-                    int size = i71Var.d(((h81) arrayList.get(i)).c).size();
-                    String G = size > 0 ? ki6.G(size, "ExceptionShort", Integer.valueOf(size)) : null;
-                    String f5 = i71.f(i71Var.c(i4));
-                    if (((h81) arrayList.get(i)).c == 0) {
-                        avbVar = avbVar2;
-                        avbVar.r(ki6.M0(2131746397, null), f5, true, R.drawable.msg_filled_menu_users, -11565578, -13276952, true);
-                    } else {
-                        avbVar = avbVar2;
-                        if (((h81) arrayList.get(i)).c == 1) {
-                            avbVar.r(ki6.M0(2131749178, null), f5, true, R.drawable.msg_filled_menu_groups, -11154873, -14175180, true);
-                        } else if (((h81) arrayList.get(i)).c == 2) {
-                            avbVar.r(ki6.M0(2131752625, null), f5, true, R.drawable.msg_filled_menu_channels, -1007845, -1996271, true);
-                        } else if (((h81) arrayList.get(i)).c == 3) {
-                            avbVar.r(ki6.M0(2131752621, null), f5, false, R.drawable.msg_filled_stories, -765355, -2148011, false);
-                        }
-                    }
-                    avbVar.setSubtitle(G);
-                    break;
+                c91 c91Var = this.b;
+                ArrayList arrayList = this.c;
+                ArrayList arrayList2 = this.d;
+                ArrayList arrayList3 = this.e;
+                g91 g91Var = this.f;
+                ArrayList arrayList4 = new ArrayList();
+                ArrayList arrayList5 = new ArrayList();
+                if (arrayList.isEmpty()) {
+                    i = 0;
                 } else {
-                    switch (i3) {
-                        case 9:
-                            l81Var.z0();
-                            break;
-                        case 10:
-                            z71 z71Var = l81Var.Y;
-                            if (z71Var != null && !l81Var.L) {
-                                long j6 = l81Var.H;
-                                boolean z2 = j6 > 0;
-                                long j7 = l81Var.I;
-                                z71Var.b(j7 <= 0 ? 0.0f : j6 / j7, (l81Var.J <= 0 || j7 <= 0) ? 0.0f : (j7 - r9) / j7, z2);
-                                break;
-                            }
-                            break;
-                        case 11:
-                            dj2 dj2Var = (dj2) view;
-                            int i5 = h81Var.f;
-                            boolean p0 = i5 < 0 ? l81Var.p0() : l81Var.d[i5];
-                            String str = h81Var.d;
-                            int[] iArr = l81Var.V;
-                            int i6 = h81Var.f;
-                            if (i6 < 0) {
-                                i6 = 9;
-                            }
-                            int i7 = iArr[i6];
-                            SpannableString spannableString = new SpannableString(i7 <= 0 ? String.format("<%.1f%%", Float.valueOf(1.0f)) : String.format("%d%%", Integer.valueOf(i7)));
-                            spannableString.setSpan(new RelativeSizeSpan(0.834f), 0, spannableString.length(), 33);
-                            spannableString.setSpan(new hic(bm.o()), 0, spannableString.length(), 33);
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-                            spannableStringBuilder.append((CharSequence) "  ");
-                            spannableStringBuilder.append((CharSequence) spannableString);
-                            dj2Var.e(spannableStringBuilder, bm.j0(h81Var.g, false, false), p0, h81Var.f >= 0 ? !h81Var.j : !l81Var.M, false);
-                            int i8 = h81Var.h;
-                            int i9 = gyb.e7;
-                            yi2 yi2Var = dj2Var.r;
-                            if (yi2Var != null) {
-                                yi2Var.b(i8, i8, i9);
-                            }
-                            dj2Var.setCollapsed(h81Var.f < 0 ? Boolean.valueOf(l81Var.M) : null);
-                            if (h81Var.f == -1) {
-                                dj2Var.d(new k1(this, (byte) 29), new t(this, dj2Var, (byte) 27));
-                            } else {
-                                dj2Var.d(null, null);
-                            }
-                            dj2Var.setPad(h81Var.i ? 1 : 0);
-                            break;
+                    try {
+                        i = 0;
+                    } catch (Exception e) {
+                        e = e;
+                        i = 0;
+                    }
+                    try {
+                        c91Var.getMessagesStorage().m0(arrayList, arrayList4, false);
+                    } catch (Exception e2) {
+                        e = e2;
+                        pj4.g(e, true);
+                        if (!arrayList2.isEmpty()) {
+                        }
+                        i2 = i;
+                        while (i2 < arrayList3.size()) {
+                        }
+                        Collections.sort(arrayList3, new wa((byte) 12));
+                        cm.f3(new j81(c91Var, arrayList4, arrayList5, arrayList3, g91Var, (byte) 1));
+                        return;
                     }
                 }
-                break;
+                if (!arrayList2.isEmpty()) {
+                    try {
+                        c91Var.getMessagesStorage().R(TextUtils.join(",", arrayList2), arrayList5);
+                    } catch (Exception e3) {
+                        pj4.g(e3, true);
+                    }
+                }
+                i2 = i;
+                while (i2 < arrayList3.size()) {
+                    if (((w81) arrayList3.get(i2)).c <= 0) {
+                        arrayList3.remove(i2);
+                        i2--;
+                    }
+                    i2++;
+                }
+                Collections.sort(arrayList3, new wa((byte) 12));
+                cm.f3(new j81(c91Var, arrayList4, arrayList5, arrayList3, g91Var, (byte) 1));
             default:
-                ArrayList arrayList2 = ((NotificationsCustomSettingsActivity) eVar).J;
-                if (i >= 0 && i < arrayList2.size()) {
-                    ay7 ay7Var = (ay7) arrayList2.get(i);
-                    int i10 = i + 1;
-                    boolean z3 = i10 < arrayList2.size() && ((ay7) arrayList2.get(i10)).a != 4;
-                    int i11 = hh9Var.f;
-                    View view3 = hh9Var.a;
-                    switch (i11) {
-                        case 0:
-                            ((yl5) view3).setText(ay7Var.e);
-                            break;
-                        case 1:
-                            ((evb) view3).f(String.valueOf(ay7Var.e), ay7Var.i, z3);
-                            break;
-                        case 2:
-                            ((elc) view3).f(ay7Var.g, null, z3);
-                            break;
-                        case 3:
-                            ((gvb) view3).b(ay7Var.h, String.valueOf(ay7Var.e), z3);
-                            break;
-                        case 4:
-                            qvb qvbVar = (qvb) view3;
-                            if (ay7Var.e != null) {
-                                qvbVar.setFixedSize(0);
-                                qvbVar.setText(ay7Var.e);
-                                break;
-                            } else {
-                                qvbVar.setFixedSize(12);
-                                qvbVar.setText(null);
-                                break;
-                            }
-                        case 5:
-                            ((ywb) view3).c(ay7Var.e, ay7Var.f, false, z3);
-                            break;
-                        case 6:
-                            fx7 fx7Var = (fx7) view3;
-                            fx7Var.setDrawLine(true);
-                            fx7Var.setChecked(ay7Var.i);
-                            fx7Var.b(ay7Var.e, ay7Var.f, ay7Var.d, ay7Var.i, 0, false, z3, true);
-                            break;
-                        case 7:
-                            avb avbVar3 = (avb) view3;
-                            if (ay7Var.d != 0) {
-                                avbVar3.g(gyb.p6, gyb.o6);
-                                avbVar3.o(ay7Var.d, String.valueOf(ay7Var.e), z3);
-                                break;
-                            } else {
-                                avbVar3.g(-1, gyb.j7);
-                                avbVar3.k(String.valueOf(ay7Var.e), z3);
-                                break;
-                            }
-                        case 8:
-                            zx7 zx7Var = (zx7) view3;
-                            zx7Var.g(gyb.p6, gyb.o6);
-                            String str2 = ay7Var.e;
-                            ft8.u(zx7Var.b0.animate().rotation(ay7Var.d == 1 ? 0.0f : 180.0f), f73.h, 340L);
-                            zx7Var.k(str2, z3);
-                            break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        cyb cybVar;
-        FrameLayout fx7Var;
-        byte b = this.d;
-        Context context = this.e;
-        e eVar = this.f;
-        switch (b) {
-            case 0:
-                l81 l81Var = (l81) eVar;
-                if (i != 0) {
-                    switch (i) {
-                        case 2:
-                            gfb gfbVar = new gfb(context);
-                            Paint paint = new Paint(1);
-                            gfbVar.a = paint;
-                            Paint paint2 = new Paint(1);
-                            Paint paint3 = new Paint(1);
-                            gfbVar.b = paint3;
-                            Paint paint4 = new Paint(1);
-                            gfbVar.c = paint4;
-                            gfbVar.d = new Paint();
-                            tf1 tf1Var = new tf1(uv7.w3, uv7.d4);
-                            gfbVar.M = tf1Var;
-                            gfbVar.setWillNotDraw(false);
-                            tf1Var.k = false;
-                            paint.setStrokeWidth(bm.M(6.0f));
-                            paint2.setStrokeWidth(bm.M(6.0f));
-                            paint3.setStrokeWidth(bm.M(6.0f));
-                            paint4.setStrokeWidth(bm.M(6.0f));
-                            Paint.Cap cap = Paint.Cap.ROUND;
-                            paint.setStrokeCap(cap);
-                            paint2.setStrokeCap(cap);
-                            paint3.setStrokeCap(cap);
-                            paint4.setStrokeCap(cap);
-                            sz8 sz8Var = new sz8((byte) 12, context, gfbVar);
-                            gfbVar.f = sz8Var;
-                            gfbVar.addView(sz8Var, l3f.c(-2.0f, -1));
-                            LinearLayout linearLayout = new LinearLayout(context);
-                            linearLayout.setOrientation(1);
-                            gfbVar.addView(linearLayout, l3f.c(-2.0f, -1));
-                            m09 m09Var = new m09(context, (byte) 14);
-                            linearLayout.addView(m09Var, l3f.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
-                            TextView textView = new TextView(context);
-                            gfbVar.w = textView;
-                            int i2 = gyb.s6;
-                            izb.X(textView, i2, null);
-                            String M0 = ki6.M0(2131752618, "CalculatingSize");
-                            int indexOf = M0.indexOf("...");
-                            if (indexOf >= 0) {
-                                SpannableString spannableString = new SpannableString(M0);
-                                wl4 wl4Var = new wl4(textView);
-                                gfbVar.J = wl4Var;
-                                wl4Var.M(spannableString, indexOf);
-                                textView.setText(spannableString);
-                            } else {
-                                textView.setText(M0);
-                            }
-                            TextView textView2 = new TextView(context);
-                            gfbVar.h = textView2;
-                            textView2.setCompoundDrawablePadding(bm.M(6.0f));
-                            izb.X(textView2, i2, null);
-                            TextView textView3 = new TextView(context);
-                            gfbVar.n = textView3;
-                            textView3.setCompoundDrawablePadding(bm.M(6.0f));
-                            izb.X(textView3, i2, null);
-                            TextView textView4 = new TextView(context);
-                            gfbVar.r = textView4;
-                            textView4.setCompoundDrawablePadding(bm.M(6.0f));
-                            izb.X(textView4, i2, null);
-                            TextView textView5 = new TextView(context);
-                            gfbVar.s = textView5;
-                            textView5.setCompoundDrawablePadding(bm.M(6.0f));
-                            izb.X(textView5, i2, null);
-                            gfbVar.y = gyb.v0(null, gyb.Ej, false);
-                            textView2.setCompoundDrawablesWithIntrinsicBounds(gyb.H(bm.M(10.0f), gfbVar.y), (Drawable) null, (Drawable) null, (Drawable) null);
-                            textView2.setCompoundDrawablePadding(bm.M(6.0f));
-                            textView4.setCompoundDrawablesWithIntrinsicBounds(gyb.H(bm.M(10.0f), hp2.o(gfbVar.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
-                            textView4.setCompoundDrawablePadding(bm.M(6.0f));
-                            textView5.setCompoundDrawablesWithIntrinsicBounds(gyb.H(bm.M(10.0f), hp2.o(gfbVar.y, uv7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
-                            textView5.setCompoundDrawablePadding(bm.M(6.0f));
-                            textView3.setCompoundDrawablesWithIntrinsicBounds(gyb.H(bm.M(10.0f), gfbVar.y), (Drawable) null, (Drawable) null, (Drawable) null);
-                            textView3.setCompoundDrawablePadding(bm.M(6.0f));
-                            m09Var.addView(textView, l3f.c(-2.0f, -2));
-                            m09Var.addView(textView3, l3f.c(-2.0f, -2));
-                            m09Var.addView(textView2, l3f.c(-2.0f, -2));
-                            m09Var.addView(textView5, l3f.c(-2.0f, -2));
-                            m09Var.addView(textView4, l3f.c(-2.0f, -2));
-                            View view3 = new View(gfbVar.getContext());
-                            gfbVar.x = view3;
-                            linearLayout.addView(view3, l3f.t(-1, -2, 0, 21, 0, 0, 0));
-                            view3.getLayoutParams().height = 1;
-                            izb.h(gyb.X6, null, view3);
-                            ywb ywbVar = new ywb(gfbVar.getContext());
-                            gfbVar.E = ywbVar;
-                            linearLayout.addView(ywbVar, l3f.o(-1, -2));
-                            view = gfbVar;
-                            break;
-                        case 3:
-                            view = new yl5(context);
-                            break;
-                        case 4:
-                            swa swaVar = new swa(context, null);
-                            swaVar.setCallback(new ao0((byte) 15));
-                            int i3 = joa.F;
-                            swaVar.b(i3 == 3 ? 0 : i3 + 1, null, ki6.G(3, "Days", new Object[0]), ki6.G(1, "Weeks", new Object[0]), ki6.G(1, "Months", new Object[0]), ki6.M0(2131748780, null));
-                            view = swaVar;
-                            break;
-                        case 5:
-                            view = new k81(l81Var.getParentActivity(), l81Var.getResourceProvider());
-                            break;
-                        case 6:
-                            ro4 ro4Var = new ro4(l81Var.getParentActivity(), null);
-                            ro4Var.setIsSingleCell(true);
-                            ro4Var.setItemsCount(3);
-                            ro4Var.setIgnoreHeightCheck(true);
-                            ro4Var.setViewType(25);
-                            view = ro4Var;
-                            break;
-                        case 7:
-                            view = new avb(context);
-                            break;
-                        case 8:
-                            kua kuaVar = l81Var.c0;
-                            kuaVar.getClass();
-                            View sz8Var2 = new sz8((byte) 9, context, kuaVar);
-                            sz8Var2.setTag(-33024);
-                            sz8Var2.setLayoutParams(new tg9(-1, -1));
-                            view2 = sz8Var2;
-                            view = view2;
-                            break;
-                        case 9:
-                            i81 i81Var = new i81(this, context);
-                            l81Var.X = i81Var;
-                            i81Var.setTag(-33024);
-                            view2 = i81Var;
-                            view = view2;
-                            break;
-                        case 10:
-                            z71 z71Var = new z71(l81Var, context);
-                            l81Var.Y = z71Var;
-                            z71Var.setTag(-33024);
-                            view = z71Var;
-                            break;
-                        case 11:
-                            view2 = new dj2(this.e, 4, 21, false, l81Var.getResourceProvider());
-                            view = view2;
-                            break;
-                        case 12:
-                            ro4 ro4Var2 = new ro4(l81Var.getParentActivity(), null);
-                            ro4Var2.setIsSingleCell(true);
-                            ro4Var2.setItemsCount(1);
-                            ro4Var2.setIgnoreHeightCheck(true);
-                            ro4Var2.setViewType(26);
-                            view = ro4Var2;
-                            break;
-                        case 13:
-                            d81 d81Var = new d81(l81Var, context);
-                            l81Var.Z = d81Var;
-                            view = d81Var;
-                            break;
-                        case 14:
-                            swa swaVar2 = new swa(context, null);
-                            float f = ((int) ((l81Var.I / 1024) / 1024)) / 1000.0f;
-                            ArrayList arrayList = new ArrayList();
-                            if (f <= 17.0f) {
-                                arrayList.add(2);
-                            }
-                            if (f > 5.0f) {
-                                arrayList.add(5);
-                            }
-                            if (f > 16.0f) {
-                                arrayList.add(16);
-                            }
-                            if (f > 32.0f) {
-                                arrayList.add(32);
-                            }
-                            arrayList.add(Integer.valueOf(ConnectionsManager.DEFAULT_DATACENTER_ID));
-                            String[] strArr = new String[arrayList.size()];
-                            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                                if (((Integer) arrayList.get(i4)).intValue() == 1) {
-                                    strArr[i4] = "300 MB";
-                                } else if (((Integer) arrayList.get(i4)).intValue() == Integer.MAX_VALUE) {
-                                    strArr[i4] = ki6.M0(2131747848, null);
+                c91 c91Var2 = this.b;
+                ArrayList arrayList6 = this.c;
+                ArrayList arrayList7 = this.d;
+                ArrayList arrayList8 = this.e;
+                g91 g91Var2 = this.f;
+                c91Var2.getMessagesController().k4(arrayList6, true);
+                c91Var2.getMessagesController().d4(arrayList7, true);
+                boolean z3 = false;
+                w81 w81Var = null;
+                int i3 = 0;
+                while (i3 < arrayList8.size()) {
+                    w81 w81Var2 = (w81) arrayList8.get(i3);
+                    if (c91Var2.getMessagesController().b2(w81Var2.a) == null) {
+                        w81Var2.a = Long.MAX_VALUE;
+                        if (w81Var != null) {
+                            SparseArray sparseArray = w81Var.d;
+                            int i4 = 0;
+                            while (true) {
+                                SparseArray sparseArray2 = w81Var2.d;
+                                if (i4 < sparseArray2.size()) {
+                                    int keyAt = sparseArray2.keyAt(i4);
+                                    x81 x81Var2 = (x81) sparseArray2.valueAt(i4);
+                                    x81 x81Var3 = (x81) sparseArray.get(keyAt, z3);
+                                    if (x81Var3 == null) {
+                                        x81Var = new x81();
+                                        sparseArray.put(keyAt, x81Var);
+                                    } else {
+                                        x81Var = x81Var3;
+                                    }
+                                    x81Var2.getClass();
+                                    x81Var.a += x81Var2.a;
+                                    w81Var.c += x81Var2.a;
+                                    x81Var.b.addAll(x81Var2.b);
+                                    i4++;
+                                    z2 = z2;
+                                    z3 = false;
                                 } else {
-                                    strArr[i4] = String.format("%d GB", arrayList.get(i4));
+                                    boolean z4 = z2;
+                                    w81Var.b += w81Var2.b;
+                                    arrayList8.remove(i3);
+                                    i3--;
+                                    z = z4 ? 1 : 0;
+                                    r15 = z4;
                                 }
                             }
-                            swaVar2.setCallback(new mh0(arrayList, (byte) 24));
-                            int indexOf2 = arrayList.indexOf(Integer.valueOf(joa.q().getInt("cache_limit", ConnectionsManager.DEFAULT_DATACENTER_ID)));
-                            if (indexOf2 < 0) {
-                                indexOf2 = arrayList.size() - 1;
-                            }
-                            swaVar2.b(indexOf2, null, strArr);
-                            view = swaVar2;
-                            break;
-                        default:
-                            view = new qvb(context);
-                            break;
-                    }
-                } else {
-                    view = new ywb(context);
-                }
-                return new qf9(view);
-            default:
-                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) eVar;
-                switch (i) {
-                    case 0:
-                        fx7Var = new yl5(context);
-                        break;
-                    case 1:
-                        fx7Var = new evb(context);
-                        break;
-                    case 2:
-                        fx7Var = new elc(context, 6, 0, false);
-                        break;
-                    case 3:
-                        fx7Var = new gvb(context, null);
-                        break;
-                    case 4:
-                        fx7Var = new qvb(context);
-                        break;
-                    case 5:
-                        fx7Var = new ywb(context);
-                        break;
-                    case 6:
-                        cybVar = ((e) notificationsCustomSettingsActivity).resourceProvider;
-                        fx7Var = new fx7(this.e, 21, 64, true, cybVar);
-                        break;
-                    case 7:
-                    default:
-                        fx7Var = new avb(context);
-                        break;
-                    case 8:
-                        zx7 zx7Var = new zx7(context);
-                        ImageView imageView = new ImageView(context);
-                        zx7Var.b0 = imageView;
-                        imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        izb.s(imageView, gyb.p6, notificationsCustomSettingsActivity.getResourceProvider(), PorterDuff.Mode.SRC_IN);
-                        imageView.setImageResource(R.drawable.msg_expand);
-                        zx7Var.addView(imageView, l3f.d(24, 24.0f, (ki6.a0 ? 3 : 5) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
-                        fx7Var = zx7Var;
-                        break;
-                }
-                return new qf9(fx7Var);
-        }
-    }
-
-    @Override // lg9
-    public final void y(hh9 hh9Var) {
-        boolean v;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        switch (this.d) {
-            case 1:
-                NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) this.f;
-                ArrayList arrayList3 = notificationsCustomSettingsActivity.J;
-                int i = notificationsCustomSettingsActivity.s;
-                if (i == 3 || ((arrayList2 = notificationsCustomSettingsActivity.x) != null && arrayList2.isEmpty())) {
-                    if (i == 3) {
-                        Boolean bool = notificationsCustomSettingsActivity.n;
-                        v = bool == null || bool.booleanValue() || !((arrayList = notificationsCustomSettingsActivity.x) == null || arrayList.isEmpty());
-                    } else {
-                        v = notificationsCustomSettingsActivity.getNotificationsController().v(i);
-                    }
-                    int b = hh9Var.b();
-                    View view = hh9Var.a;
-                    ay7 ay7Var = (b < 0 || b >= arrayList3.size()) ? null : (ay7) arrayList3.get(b);
-                    if (ay7Var == null || ay7Var.c != 102) {
-                        int i2 = hh9Var.f;
-                        if (i2 == 0) {
-                            ((yl5) view).a(null, v);
-                            break;
-                        } else if (i2 == 1) {
-                            ((evb) view).e(null, v);
-                            break;
-                        } else if (i2 == 3) {
-                            ((gvb) view).a(null, v);
-                            break;
-                        } else if (i2 == 5) {
-                            ((ywb) view).a(null, v);
-                            break;
+                        } else {
+                            r15 = z2;
+                            w81Var = w81Var2;
+                            z = false;
                         }
+                        if (z) {
+                            Collections.sort(arrayList8, new wa((byte) 12));
+                        }
+                    } else {
+                        r15 = z2;
+                    }
+                    i3 += r15;
+                    z2 = r15;
+                    z3 = false;
+                }
+                boolean z5 = z2;
+                g91Var2.b = arrayList8;
+                LongSparseArray longSparseArray = g91Var2.c;
+                longSparseArray.clear();
+                int size = arrayList8.size();
+                int i5 = 0;
+                while (i5 < size) {
+                    Object obj = arrayList8.get(i5);
+                    i5++;
+                    w81 w81Var3 = (w81) obj;
+                    longSparseArray.put(w81Var3.a, w81Var3);
+                }
+                if (!c91.l0) {
+                    c91Var2.h0 = g91Var2;
+                    o81 o81Var = c91Var2.Q;
+                    if (o81Var != null) {
+                        o81Var.setCacheModel(g91Var2);
+                    }
+                    c91Var2.I0(z5);
+                    c91Var2.G0();
+                    if (c91Var2.b0 != null && !c91Var2.O && System.currentTimeMillis() - c91Var2.e0 > 120) {
+                        q81 q81Var = c91Var2.b0;
+                        long j = c91Var2.K;
+                        boolean z6 = j > 0;
+                        long j2 = c91Var2.L;
+                        float f = 0.0f;
+                        float f2 = j2 <= 0 ? 0.0f : j / j2;
+                        if (c91Var2.M > 0 && j2 > 0) {
+                            f = (j2 - r8) / j2;
+                        }
+                        q81Var.b(f2, f, z6);
+                        break;
                     }
                 }
                 break;

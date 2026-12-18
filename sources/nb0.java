@@ -1,48 +1,39 @@
 // default package
 
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nb0 {
-    public final long a;
+public final class nb0 extends jd4 {
+    public final byte[] a;
+    public final byte[] b;
 
-    public nb0(long j) {
-        this.a = j;
-    }
-
-    public static nb0 a(BufferedReader bufferedReader) {
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    return jsonReader.peek() == JsonToken.STRING ? new nb0(Long.parseLong(jsonReader.nextString())) : new nb0(jsonReader.nextLong());
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
-        }
+    public nb0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        return (obj instanceof nb0) && this.a == ((nb0) obj).a;
+        if (obj instanceof jd4) {
+            jd4 jd4Var = (jd4) obj;
+            boolean z = jd4Var instanceof nb0;
+            if (Arrays.equals(this.a, ((nb0) jd4Var).a)) {
+                if (Arrays.equals(this.b, ((nb0) jd4Var).b)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return g37.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
     }
 }

@@ -1,43 +1,40 @@
 // default package
 
-import android.security.identity.IdentityCredential;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class rk0 {
-    public final Signature a;
-    public final Cipher b;
-    public final Mac c;
-    public final IdentityCredential d;
-
-    public rk0(Signature signature) {
-        this.a = signature;
-        this.b = null;
-        this.c = null;
-        this.d = null;
+public abstract class rk0 {
+    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    public rk0(Cipher cipher) {
-        this.a = null;
-        this.b = cipher;
-        this.c = null;
-        this.d = null;
+    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    public rk0(Mac mac) {
-        this.a = null;
-        this.b = null;
-        this.c = mac;
-        this.d = null;
+    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
+        return builder.build();
     }
 
-    public rk0(IdentityCredential identityCredential) {
-        this.a = null;
-        this.b = null;
-        this.c = null;
-        this.d = identityCredential;
+    public static BiometricPrompt.Builder d(Context context) {
+        return new BiometricPrompt.Builder(context);
+    }
+
+    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
+        builder.setNegativeButton(charSequence, executor, onClickListener);
+    }
+
+    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

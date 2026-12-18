@@ -1,193 +1,95 @@
 // default package
 
-import android.app.ApplicationExitInfo;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.net.Uri;
-import android.util.Base64;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import org.telegram.messenger.voip.NativeInstance;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jy9 implements ky9, NativeInstance.AudioLevelsCallback, fb4, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, b1a, ew2, vd, fzb, gzb, ho4, tva, uva {
-    public final /* synthetic */ byte a;
+public final class jy9 {
+    public final yv9 a;
+    public final int b;
+    public final int c;
+    public final yy9 d;
+    public final TL_iv.RichText e;
+    public final /* synthetic */ ky9 f;
 
-    public /* synthetic */ jy9(byte b) {
-        this.a = b;
-    }
-
-    public static /* bridge */ /* synthetic */ ApplicationExitInfo c(Object obj) {
-        return (ApplicationExitInfo) obj;
-    }
-
-    public static /* synthetic */ void d(String str, Object obj, Throwable th) {
-        throw new RuntimeException(str + obj, th);
-    }
-
-    @Override // ky9
-    public final void a(int i) {
-        switch (this.a) {
-            case 0:
-                wsd.c.b(cy9.values()[i]);
-                return;
-            case 1:
-                wsd.d.b(i == 0 ? dy9.b : dy9.c);
-                return;
-            default:
-                wx5 wx5Var = wsd.e;
-                int i2 = ly9.d[i];
-                synchronized (wx5Var) {
-                    wx5Var.b = i2;
-                    wx5Var.a = true;
-                    ila.a.edit().putInt("round_video_video_bitrate", i2).apply();
-                }
-                return;
+    public jy9(ky9 ky9Var, yv9 yv9Var, int i, int i2, yy9 yy9Var) {
+        TL_iv.textButton textbutton;
+        this.f = ky9Var;
+        this.a = yv9Var;
+        this.b = i;
+        this.c = i2;
+        this.d = yy9Var;
+        if (yy9Var == null || (textbutton = yy9Var.a) == null) {
+            this.e = i2a.f(new SpannableStringBuilder(yv9Var.getText().subSequence(i, i2)));
+        } else {
+            this.e = textbutton.text;
         }
     }
 
-    @Override // ew2
-    public final void accept(Object obj) {
-        ((w1a) obj).b.release();
-    }
-
-    @Override // b1a
-    public final Object apply(Object obj) {
-        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
+    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
+        yv9 yv9Var;
+        Editable text;
+        int i;
+        TL_iv.textButton textbutton;
+        if (!yy9.c(inlineButtonType) || (text = (yv9Var = this.a).getText()) == null || (i = this.b) < 0) {
+            return;
+        }
+        int length = text.length();
+        int i2 = this.c;
+        if (i2 > length || i >= i2) {
+            return;
+        }
+        ky9 ky9Var = this.f;
+        xw9 xw9Var = ky9Var.V3;
+        if (xw9Var != null) {
+            xw9Var.d();
+        }
+        xx9 xx9Var = ky9Var.z3;
+        if (xx9Var != null) {
+            xx9Var.e(false);
+        }
+        yv9Var.setLocked(false);
+        for (yy9 yy9Var : (yy9[]) text.getSpans(i, i2, yy9.class)) {
+            text.removeSpan(yy9Var);
+        }
+        i2a.n(text, i, i2);
+        i2a.m(text, i, i2);
+        yy9 yy9Var2 = this.d;
+        if (yy9Var2 == null || (textbutton = yy9Var2.a) == null) {
+            textbutton = new TL_iv.textButton();
+        }
+        textbutton.text = this.e;
+        textbutton.type = inlineButtonType;
+        if (textbutton.style == null) {
+            textbutton.style = new TL_keyboard.RichButtonStyle();
+        }
+        yy9 yy9Var3 = new yy9(textbutton);
+        yy9Var3.a(ky9Var.r3, ky9Var.s3, yv9Var);
+        text.setSpan(yy9Var3, i, i2, 33);
+        yy9Var3.d(text);
+        yv9Var.setSelection(Math.min(i2, yv9Var.length()));
+        ky9Var.U3 = true;
         try {
-            ArrayList arrayList = new ArrayList();
-            while (rawQuery.moveToNext()) {
-                y37 a = cc0.a();
-                a.k0(rawQuery.getString(1));
-                a.d = qv8.b(rawQuery.getInt(2));
-                String string = rawQuery.getString(3);
-                a.c = string == null ? null : Base64.decode(string, 0);
-                arrayList.add(a.r());
+            jz3 jz3Var = yv9Var.X1;
+            if (jz3Var != null) {
+                jz3Var.i();
             }
-            return arrayList;
-        } finally {
-            rawQuery.close();
+            yv9Var.z2 = true;
+            yv9Var.invalidate();
+            yv9Var.requestLayout();
+            yv9Var.f();
+            ky9Var.U3 = false;
+            xw9 xw9Var2 = ky9Var.V3;
+            if (xw9Var2 != null) {
+                xw9Var2.h();
+            }
+            ky9Var.t3.onContentChanged();
+        } catch (Throwable th) {
+            ky9Var.U3 = false;
+            throw th;
         }
-    }
-
-    @Override // uva
-    public final void b(Object obj, float f) {
-        fha fhaVar = (fha) obj;
-        fhaVar.n = f;
-        fhaVar.invalidate();
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtpParameters lambda$getParameters$0;
-        String lambda$id$1;
-        String lambda$id$6;
-        RtpParameters lambda$getParameters$5;
-        List lambda$getStreams$3;
-        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
-        String lambda$getMid$1;
-        Boolean lambda$isStopped$2;
-        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
-        MediaStreamTrack.MediaType lambda$getMediaType$0;
-        switch (this.a) {
-            case 5:
-                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
-                return lambda$getParameters$0;
-            case 6:
-                lambda$id$1 = RtpReceiver.lambda$id$1(j);
-                return lambda$id$1;
-            case 7:
-                lambda$id$6 = RtpSender.lambda$id$6(j);
-                return lambda$id$6;
-            case 8:
-                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
-                return lambda$getParameters$5;
-            case 9:
-                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
-                return lambda$getStreams$3;
-            case 10:
-                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
-                return lambda$getCurrentDirection$4;
-            case 11:
-            case 14:
-            default:
-                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
-                return lambda$getMediaType$0;
-            case 12:
-                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
-                return lambda$getMid$1;
-            case 13:
-                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
-                return lambda$isStopped$2;
-            case 15:
-                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
-                return lambda$getDirection$3;
-        }
-    }
-
-    @Override // gzb
-    public final void e(int i, View view) {
-        int i2 = j6a.x;
-        ((j6a) view).setTextColor(i);
-    }
-
-    @Override // fb4
-    public final cb4[] f(Uri uri, Map map) {
-        return new cb4[]{new ef3()};
-    }
-
-    @Override // fzb
-    public final int g(View view) {
-        return ((j6a) view).w;
-    }
-
-    @Override // tva
-    public final float get(Object obj) {
-        return ((fha) obj).n;
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        switch (this.a) {
-            case 21:
-                deVar.dismiss();
-                break;
-            default:
-                deVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        switch (this.a) {
-            case 11:
-                RtpTransceiver.lambda$stop$6(j);
-                break;
-            case 14:
-                RtpTransceiver.lambda$stopInternal$8(j);
-                break;
-            default:
-                RtpTransceiver.lambda$stopStandard$9(j);
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-    }
-
-    @Override // ho4
-    public final boolean run() {
-        return true;
     }
 }

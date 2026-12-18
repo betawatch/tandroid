@@ -1,13 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface bua {
-    boolean a();
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-    vu3 d();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class bua {
+    public final gd a;
+    public final long b;
+    public final float c;
+    public final float d;
+    public final float e;
 
-    void dismiss();
+    public bua(View view) {
+        gd gdVar = new gd(view, (byte) 5);
+        this.b = System.currentTimeMillis();
+        this.a = gdVar;
+        dpd dpdVar = Utilities.c;
+        this.c = cm.U1(5.0f, 9.0f, Utilities.l(dpdVar.nextFloat()));
+        this.d = cm.U1(2.5f, 5.0f, Utilities.l(dpdVar.nextFloat()));
+        this.e = cm.U1(2.5f, 5.2f, Utilities.l(dpdVar.nextFloat()));
+    }
 
-    void f();
+    public final void a(Canvas canvas, float f) {
+        float currentTimeMillis = (System.currentTimeMillis() - this.b) / 1000.0f;
+        canvas.translate(0.0f, 0.0f);
+        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
+        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * cm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * cm.M(0.5f) * f);
+        canvas.translate(-0.0f, -0.0f);
+        if (f > 0.0f) {
+            this.a.run();
+        }
+    }
 }

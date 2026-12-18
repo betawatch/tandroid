@@ -1,192 +1,53 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class jq0 extends FrameLayout {
-    public ObjectAnimator a;
-    public r99 b;
-    public cv c;
-    public Paint d;
-    public float e;
+public final class jq0 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
     public boolean f;
-    public float h;
-    public boolean n;
-    public rm0 r;
+    public final int g;
 
-    public final void a() {
-        ObjectAnimator objectAnimator = this.a;
-        if (objectAnimator != null) {
-            objectAnimator.removeAllListeners();
-            this.a.cancel();
-            this.a = null;
-        }
+    public jq0(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    public final void b() {
-        cv cvVar = this.c;
-        rm0 rm0Var = this.r;
-        if (rm0Var != null) {
-            rm0Var.setBounds(0, ((int) this.h) - bm.M(25.0f), getMeasuredWidth(), bm.M(5.0f) + getMeasuredHeight());
-            cvVar.invalidateOutline();
-            cvVar.invalidate();
-        }
-    }
-
-    public final void c() {
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        a();
-        cv cvVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, (Property<cv, Float>) FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), (getMeasuredHeight() - this.h) + bm.M(40.0f));
-        this.a = ofFloat;
-        ofFloat.addListener(new h0(this, (byte) 25));
-        this.a.setDuration(150L);
-        this.a.setInterpolator(f73.f);
-        this.a.start();
-        nq0 nq0Var = ((yy1) this).w.m0;
-        if (nq0Var != null) {
-            nq0Var.setOpened(false);
-        }
-    }
-
-    public final void d(boolean z) {
-        if (this.f) {
-            return;
-        }
-        cv cvVar = this.c;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, (Property<cv, Float>) FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), 0.0f);
-        this.a = ofFloat;
-        if (z) {
-            ofFloat.setDuration(320L);
-            this.a.setInterpolator(new OvershootInterpolator(0.8f));
-        } else {
-            ofFloat.setDuration(150L);
-            this.a.setInterpolator(f73.f);
-        }
-        this.a.start();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h - bm.M(24.0f)) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    public gg9 getListView() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup
-    public int getNestedScrollAxes() {
-        return this.b.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        cv cvVar = this.c;
-        super.onMeasure(i, i2);
-        if (this.n && !this.f) {
-            cvVar.setTranslationY(bm.M(16.0f) + (cvVar.getMeasuredHeight() - cvVar.getPaddingTop()));
-            d(true);
-            this.n = false;
-        }
-        b();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        cv cvVar = this.c;
-        if (this.f) {
-            return;
-        }
-        a();
-        float translationY = cvVar.getTranslationY();
-        if (translationY <= 0.0f || i2 <= 0) {
-            return;
-        }
-        float f = translationY - i2;
-        iArr[1] = i2;
-        cvVar.setTranslationY(f >= 0.0f ? f : 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        cv cvVar = this.c;
-        if (this.f) {
-            return;
-        }
-        a();
-        if (i4 != 0) {
-            float translationY = cvVar.getTranslationY() - i4;
-            if (translationY < 0.0f) {
-                translationY = 0.0f;
-            }
-            cvVar.setTranslationY(translationY);
-            invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        this.b.b = i;
-        if (this.f) {
-            return;
-        }
-        a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        return !this.f && i == 2;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onStopNestedScroll(View view) {
-        this.b.b = 0;
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
         boolean z = this.f;
-        if (z || z) {
-            return;
+        if (this == obj) {
+            return true;
         }
-        if (this.c.getTranslationY() > bm.M(16.0f)) {
-            c();
-        } else {
-            d(false);
+        if (obj == null || jq0.class != obj.getClass()) {
+            return false;
         }
+        jq0 jq0Var = (jq0) obj;
+        TL_stories.Boost boost = jq0Var.d;
+        boolean z2 = jq0Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = jq0Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == jq0Var.g;
     }
 
-    public void setBackgroundDrawable(rm0 rm0Var) {
-        this.r = rm0Var;
-        rm0Var.s(bm.M(22.0f));
-        this.r.r(bm.M(5.0f));
-        cv cvVar = this.c;
-        lm0 lm0Var = rm0Var.U;
-        if (lm0Var == null) {
-            lm0Var = new lm0(rm0Var, (byte) 0);
-            rm0Var.U = lm0Var;
-        }
-        cvVar.setOutlineProvider(lm0Var);
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public jq0(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

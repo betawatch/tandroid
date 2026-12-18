@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class sae implements iz7 {
-    public static final sae a = new sae();
+public abstract class sae {
+    public static final lf4 a;
+    public static final lf4[] b;
 
     static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        lf4 lf4Var = new lf4("wallet", 1L);
+        lf4 lf4Var2 = new lf4("wallet_biometric_auth_keys", 1L);
+        lf4 lf4Var3 = new lf4("wallet_payment_dynamic_update", 2L);
+        a = lf4Var3;
+        b = new lf4[]{lf4Var, lf4Var2, lf4Var3, new lf4("wallet_1p_initialize_buyflow", 1L), new lf4("wallet_warm_up_ui_process", 1L), new lf4("wallet_get_setup_wizard_intent", 4L), new lf4("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

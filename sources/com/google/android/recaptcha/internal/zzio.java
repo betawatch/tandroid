@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-final class zzio extends fqb implements jw4 {
+final class zzio extends gyb implements l05 {
     Object zza;
     Object zzb;
     int zzc;
@@ -14,28 +14,28 @@ final class zzio extends fqb implements jw4 {
     final /* synthetic */ String zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzio(zziz zzizVar, zzip zzipVar, String str, qz2 qz2Var) {
-        super(2, qz2Var);
+    public zzio(zziz zzizVar, zzip zzipVar, String str, v03 v03Var) {
+        super(2, v03Var);
         this.zzd = zzizVar;
         this.zze = zzipVar;
         this.zzf = str;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new zzio(this.zzd, this.zze, this.zzf, qz2Var);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        return new zzio(this.zzd, this.zze, this.zzf, v03Var);
     }
 
-    @Override // jw4
+    @Override // l05
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzio) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
+        return ((zzio) create((q13) obj, (v03) obj2)).invokeSuspend(fsc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x0079, code lost:
     
         if (r6 != r2) goto L19;
      */
-    @Override // yg0
+    @Override // jh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -46,7 +46,7 @@ final class zzio extends fqb implements jw4 {
         zzzq zzzqVar;
         zzmf zzmfVar;
         int i = this.zzc;
-        m03 m03Var = m03.a;
+        r13 r13Var = r13.a;
         try {
         } catch (Exception e) {
             zzip zzipVar = this.zze;
@@ -57,7 +57,7 @@ final class zzio extends fqb implements jw4 {
             zzh = zzipVar.zzh(e, zzizVar, this);
         }
         if (i == 0) {
-            e9f.b(obj);
+            wjf.b(obj);
             zziz zzizVar2 = this.zzd;
             zzizVar2.zza = new zzcs();
             zzzq zzi = zzzq.zzi(zzpp.zzh().zzj(this.zzf));
@@ -71,22 +71,22 @@ final class zzio extends fqb implements jw4 {
             this.zzb = zzb;
             this.zzc = 1;
             zzg = zzipVar2.zzg(zzi2, zzizVar2, this);
-            if (zzg != m03Var) {
+            if (zzg != r13Var) {
                 zzzqVar = zzi;
                 zzmfVar = zzb;
             }
-            return m03Var;
+            return r13Var;
         }
         if (i != 1) {
-            e9f.b(obj);
-            return qjc.a;
+            wjf.b(obj);
+            return fsc.a;
         }
         zzmfVar = (zzmf) this.zzb;
         zzzqVar = (zzzq) this.zza;
-        e9f.b(obj);
+        wjf.b(obj);
         zzmfVar.zzf();
         new Long(zzmfVar.zza(TimeUnit.MICROSECONDS));
         zzzqVar.zzf();
-        return qjc.a;
+        return fsc.a;
     }
 }

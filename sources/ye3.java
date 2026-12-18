@@ -1,53 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class ye3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
+    public final o51 a;
+    public final vr9 b;
+    public final si0 c;
+    public final ka3 d;
+    public final long e;
+    public final long f;
 
-    public ye3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public ye3(long j, vr9 vr9Var, si0 si0Var, o51 o51Var, long j2, ka3 ka3Var) {
+        this.e = j;
+        this.b = vr9Var;
+        this.c = si0Var;
+        this.f = j2;
+        this.a = o51Var;
+        this.d = ka3Var;
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
-                }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
-                }
-            }
+    public final ye3 a(long j, vr9 vr9Var) {
+        long n0;
+        ka3 b = this.b.b();
+        ka3 b2 = vr9Var.b();
+        if (b == null || b2 == null || !b.G0() || b.n1(j) == 0 || b2.n1(j) == 0) {
+            return new ye3(j, vr9Var, this.c, this.a, this.f, b2);
+        }
+        long n1 = b.n1(j);
+        long O0 = b.O0();
+        long d = b.d(O0);
+        long j2 = n1 + O0;
+        long j3 = j2 - 1;
+        long o = b.o(j3, j) + b.d(j3);
+        long O02 = b2.O0();
+        long d2 = b2.d(O02);
+        long j4 = this.f;
+        if (o == d2) {
+            n0 = (j2 - O02) + j4;
         } else {
-            j = -9223372036854775807L;
+            if (o < d2) {
+                throw new fj0();
+            }
+            n0 = d2 < d ? j4 - (b2.n0(d, j) - O0) : (b.n0(d2, j) - O02) + j4;
         }
-        if (this.e == j) {
-            return;
-        }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
+        return new ye3(j, vr9Var, this.c, this.a, n0, b2);
+    }
+
+    public final long b(long j) {
+        ka3 ka3Var = this.d;
+        ka3Var.getClass();
+        long j2 = this.e;
+        long C = ka3Var.C(j2, j) + this.f;
+        ka3Var.getClass();
+        return (ka3Var.o1(j2, j) + C) - 1;
+    }
+
+    public final long c() {
+        ka3 ka3Var = this.d;
+        ka3Var.getClass();
+        return ka3Var.n1(this.e);
+    }
+
+    public final long d(long j) {
+        long e = e(j);
+        ka3 ka3Var = this.d;
+        ka3Var.getClass();
+        return ka3Var.o(j - this.f, this.e) + e;
+    }
+
+    public final long e(long j) {
+        ka3 ka3Var = this.d;
+        ka3Var.getClass();
+        return ka3Var.d(j - this.f);
+    }
+
+    public final boolean f(long j, long j2) {
+        ka3 ka3Var = this.d;
+        ka3Var.getClass();
+        return ka3Var.G0() || j2 == -9223372036854775807L || d(j) <= j2;
     }
 }

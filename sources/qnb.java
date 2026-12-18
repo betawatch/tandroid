@@ -1,6 +1,106 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class qnb extends pnb {
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qnb extends onb {
+    public final ArrayList C;
+
+    public qnb(int i, ArrayList arrayList) {
+        super(i, 0L, 3, -1, null);
+        this.C = new ArrayList();
+        F(arrayList);
+    }
+
+    public final void F(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = this.i;
+        arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int size = arrayList.size();
+            i = this.c;
+            if (i2 >= size) {
+                break;
+            }
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
+            if (storyItem != null) {
+                storyItem.messageId = arrayList2.size();
+                ug7 ug7Var = new ug7(i, storyItem);
+                ug7Var.r0(false);
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(Integer.valueOf(arrayList2.size()));
+                this.C.add(arrayList3);
+                arrayList2.add(ug7Var);
+                i3++;
+            }
+            i2++;
+        }
+        if (i3 > 0) {
+            v18.f(i).k(v18.C5, this);
+        }
+    }
+
+    @Override // onb
+    public final ug7 f(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return (ug7) arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // onb
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override // onb
+    public final ArrayList h() {
+        return new ArrayList(this.C);
+    }
+
+    @Override // onb
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // onb
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // onb
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // onb
+    public final boolean q(int i, List list, boolean z) {
+        return false;
+    }
+
+    @Override // onb
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override // onb
+    public final void j() {
+    }
+
+    @Override // onb
+    public final void s() {
+    }
+
+    @Override // onb
+    public final void x() {
+    }
 }

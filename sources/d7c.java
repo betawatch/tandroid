@@ -1,29 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public enum d7c extends e7c {
-    public d7c() {
-        super("EndTagOpen", 8);
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d7c implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f7c b;
+
+    public /* synthetic */ d7c(f7c f7cVar, byte b) {
+        this.a = b;
+        this.b = f7cVar;
     }
 
-    @Override // e7c
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        boolean j = ul1Var.j();
-        z4c z4cVar = e7c.a;
-        if (j) {
-            o4cVar.l(this);
-            o4cVar.h("</");
-            o4cVar.c = z4cVar;
-        } else if (ul1Var.o()) {
-            o4cVar.d(false);
-            o4cVar.c = e7c.r;
-        } else if (ul1Var.m('>')) {
-            o4cVar.m(this);
-            o4cVar.a(z4cVar);
-        } else {
-            o4cVar.m(this);
-            o4cVar.a(e7c.g0);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        f7c f7cVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f7cVar.a.setStyleMorphProgress(floatValue);
+                f7cVar.x = floatValue;
+                f7cVar.requestLayout();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f7cVar.s = floatValue2;
+                f7cVar.x = floatValue2;
+                f7cVar.requestLayout();
+                f7cVar.invalidate();
+                break;
         }
     }
 }

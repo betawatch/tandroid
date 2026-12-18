@@ -1,64 +1,147 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class czb {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public cyb f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public fzb n;
-    public gzb o;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class czb implements zy6 {
+    public final MediaCodec a;
+    public final iu6 b;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
-    }
-
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        cyb cybVar = this.f;
-        if (cybVar == null) {
-            WeakReference weakReference = this.e;
-            cybVar = weakReference != null ? (cyb) weakReference.get() : null;
-        }
-        return izb.P(i, i2, b, f, cybVar);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, cyb cybVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (cybVar == null) {
-            this.e = null;
-            this.f = null;
+    public czb(MediaCodec mediaCodec, iu6 iu6Var) {
+        this.a = mediaCodec;
+        this.b = iu6Var;
+        if (Build.VERSION.SDK_INT < 35 || iu6Var == null) {
             return;
         }
-        Class<?> cls = cybVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = cybVar;
-        } else {
-            this.e = new WeakReference(cybVar);
-            this.f = null;
+        iu6Var.a(mediaCodec);
+    }
+
+    @Override // zy6
+    public final void c(int i, e83 e83Var, long j, int i2) {
+        this.a.queueSecureInputBuffer(i, 0, e83Var.i, j, i2);
+    }
+
+    @Override // zy6
+    public final void f(int i, int i2, int i3, long j) {
+        this.a.queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override // zy6
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override // zy6
+    public final void g(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override // zy6
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override // zy6
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override // zy6
+    public final MediaFormat getOutputFormat() {
+        return this.a.getOutputFormat();
+    }
+
+    @Override // zy6
+    public final void h() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override // zy6
+    public final boolean i(kn4 kn4Var) {
+        return false;
+    }
+
+    @Override // zy6
+    public final void j(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override // zy6
+    public final int k() {
+        return this.a.dequeueInputBuffer(0L);
+    }
+
+    @Override // zy6
+    public final int l(MediaCodec.BufferInfo bufferInfo) {
+        int dequeueOutputBuffer;
+        do {
+            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
+        } while (dequeueOutputBuffer == -3);
+        return dequeueOutputBuffer;
+    }
+
+    @Override // zy6
+    public final void m(z9c z9cVar) {
+        z9cVar.run();
+    }
+
+    @Override // zy6
+    public final void n(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override // zy6
+    public final void o(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override // zy6
+    public final void p(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override // zy6
+    public final void q(qz6 qz6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new ry(this, qz6Var, (byte) 1), handler);
+    }
+
+    @Override // zy6
+    public final void r(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    @Override // zy6
+    public final void release() {
+        iu6 iu6Var = this.b;
+        MediaCodec mediaCodec = this.a;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30 && i < 33) {
+                mediaCodec.stop();
+            }
+            if (i >= 35 && iu6Var != null) {
+                iu6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+        } catch (Throwable th) {
+            if (Build.VERSION.SDK_INT >= 35 && iu6Var != null) {
+                iu6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+            throw th;
         }
+    }
+
+    @Override // zy6
+    public final void setParameters(Bundle bundle) {
+        this.a.setParameters(bundle);
     }
 }

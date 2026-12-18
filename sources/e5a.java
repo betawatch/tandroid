@@ -1,51 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r5a b;
+    public final /* synthetic */ Exception c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class e5a extends FrameLayout implements zxb {
-    private final Path a;
-    public rm0 b;
-
-    public e5a(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public /* synthetic */ e5a(r5a r5aVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = r5aVar;
+        this.c = exc;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(rm0 rm0Var) {
-        this.b = rm0Var;
-        setBackground(rm0Var);
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.updateColors();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        r5a r5aVar = this.b;
+        switch (b) {
+            case 0:
+                r5aVar.k(exc);
+                break;
+            case 1:
+                r5aVar.k(exc);
+                break;
+            case 2:
+                r5aVar.k(exc);
+                break;
+            default:
+                r5aVar.k(exc);
+                break;
         }
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

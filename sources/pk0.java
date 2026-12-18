@@ -2,125 +2,135 @@
 
 import android.app.KeyguardManager;
 import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
 import android.os.Build;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.os.Handler;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class pk0 {
-    public final ok0 a;
-    public final BiometricManager b;
-    public final ok0 c;
+public final class pk0 implements m58 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wk0 b;
 
-    public pk0(ok0 ok0Var) {
-        Context context = ok0Var.a;
-        this.a = ok0Var;
-        int i = Build.VERSION.SDK_INT;
-        this.b = i >= 29 ? mk0.b(context) : null;
-        this.c = i <= 29 ? new ok0(context, (byte) 1) : null;
+    public /* synthetic */ pk0(wk0 wk0Var, byte b) {
+        this.a = b;
+        this.b = wk0Var;
     }
 
-    public final int a(int i) {
-        BiometricPrompt.CryptoObject b;
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = 1;
-        if (i2 >= 30) {
-            BiometricManager biometricManager = this.b;
-            if (biometricManager != null) {
-                return nk0.a(biometricManager, i);
-            }
-            Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-            return 1;
-        }
-        if (!p3e.c(i)) {
-            return -2;
-        }
-        if (i != 0) {
-            ok0 ok0Var = this.a;
-            Context context = ok0Var.a;
-            if (i46.a(context) != null) {
-                int i4 = 0;
-                if (p3e.b(i)) {
-                    KeyguardManager a = i46.a(context);
-                    return a == null ? false : i46.b(a) ? 0 : 11;
-                }
-                if (i2 != 29) {
-                    if (i2 != 28) {
-                        return b();
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00f7  */
+    @Override // m58
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b1(Object obj) {
+        ew7 ew7Var;
+        byte b = this.a;
+        wk0 wk0Var = this.b;
+        switch (b) {
+            case 0:
+                lk0 lk0Var = (lk0) obj;
+                if (lk0Var != null) {
+                    int i = lk0Var.a;
+                    CharSequence charSequence = lk0Var.b;
+                    switch (i) {
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 7:
+                        case 8:
+                        case 9:
+                        case 10:
+                        case 11:
+                        case 12:
+                        case 13:
+                        case 14:
+                        case 15:
+                            break;
+                        case 6:
+                        default:
+                            i = 8;
+                            break;
                     }
-                    if (context == null || context.getPackageManager() == null || !g38.a(context.getPackageManager())) {
-                        return 12;
-                    }
-                    KeyguardManager a2 = i46.a(ok0Var.a);
-                    return !(a2 == null ? false : i46.b(a2)) ? b() : b() == 0 ? 0 : -1;
-                }
-                if ((i & uv7.d4) == 255) {
-                    BiometricManager biometricManager2 = this.b;
-                    if (biometricManager2 != null) {
-                        return mk0.a(biometricManager2);
-                    }
-                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                    return 1;
-                }
-                Method c = mk0.c();
-                if (c != null && (b = pre.b(pre.a())) != null) {
-                    try {
-                        Object invoke = c.invoke(this.b, b);
-                        if (invoke instanceof Integer) {
-                            return ((Integer) invoke).intValue();
-                        }
-                        Log.w("BiometricManager", "Invalid return type for canAuthenticate(CryptoObject).");
-                    } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-                        Log.w("BiometricManager", "Failed to invoke canAuthenticate(CryptoObject).", e);
-                    }
-                }
-                BiometricManager biometricManager3 = this.b;
-                if (biometricManager3 == null) {
-                    Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                } else {
-                    i3 = mk0.a(biometricManager3);
-                }
-                String str = Build.MODEL;
-                if (Build.VERSION.SDK_INT < 30 && str != null) {
-                    for (String str2 : context.getResources().getStringArray(R.array.assume_strong_biometrics_models)) {
-                        if (str.equals(str2)) {
-                            return i3;
+                    Context n = wk0Var.n();
+                    int i2 = Build.VERSION.SDK_INT;
+                    int i3 = 0;
+                    if (i2 < 29 && ((i == 7 || i == 9) && n != null)) {
+                        KeyguardManager a = m96.a(n);
+                        if ((a == null ? false : m96.b(a)) && bee.b(wk0Var.p0.c())) {
+                            wk0Var.T();
+                            hl0 hl0Var = wk0Var.p0;
+                            ew7Var = hl0Var.q;
+                            if (ew7Var == null) {
+                                ew7Var = new ew7();
+                                hl0Var.q = ew7Var;
+                            }
+                            hl0.f(ew7Var, null);
+                            break;
                         }
                     }
+                    if (wk0Var.S()) {
+                        if (charSequence == null) {
+                            charSequence = r6f.a(wk0Var.n(), i);
+                        }
+                        hl0 hl0Var2 = wk0Var.p0;
+                        if (i == 5) {
+                            byte b2 = hl0Var2.j;
+                            if (b2 == 0 || b2 == 3) {
+                                wk0Var.V(i, charSequence);
+                            }
+                            wk0Var.P();
+                        } else {
+                            if (hl0Var2.u) {
+                                wk0Var.U(i, charSequence);
+                            } else {
+                                wk0Var.X(charSequence);
+                                Handler handler = wk0Var.o0;
+                                mk0 mk0Var = new mk0(wk0Var, i, charSequence, (byte) 1);
+                                Context n2 = wk0Var.n();
+                                if (n2 != null) {
+                                    String str = Build.MODEL;
+                                    if (i2 == 28 && str != null) {
+                                        for (String str2 : n2.getResources().getStringArray(R.array.hide_fingerprint_instantly_prefixes)) {
+                                            if (str.startsWith(str2)) {
+                                                handler.postDelayed(mk0Var, i3);
+                                            }
+                                        }
+                                    }
+                                }
+                                i3 = 2000;
+                                handler.postDelayed(mk0Var, i3);
+                            }
+                            wk0Var.p0.u = true;
+                        }
+                    } else {
+                        if (charSequence == null) {
+                            charSequence = wk0Var.q(R.string.default_error_msg) + " " + i;
+                        }
+                        wk0Var.U(i, charSequence);
+                    }
+                    hl0 hl0Var3 = wk0Var.p0;
+                    ew7Var = hl0Var3.q;
+                    if (ew7Var == null) {
+                    }
+                    hl0.f(ew7Var, null);
                 }
-                if (i3 != 0) {
-                    return i3;
+                break;
+            default:
+                if (((Boolean) obj).booleanValue()) {
+                    wk0Var.O(1);
+                    wk0Var.P();
+                    hl0 hl0Var4 = wk0Var.p0;
+                    ew7 ew7Var2 = hl0Var4.v;
+                    if (ew7Var2 == null) {
+                        ew7Var2 = new ew7();
+                        hl0Var4.v = ew7Var2;
+                    }
+                    hl0.f(ew7Var2, Boolean.FALSE);
+                    break;
                 }
-                KeyguardManager a3 = i46.a(ok0Var.a);
-                if (!(a3 == null ? false : i46.b(a3))) {
-                    i4 = b();
-                } else if (b() != 0) {
-                    i4 = -1;
-                }
-                return i4;
-            }
+                break;
         }
-        return 12;
-    }
-
-    public final int b() {
-        ok0 ok0Var = this.c;
-        if (ok0Var == null) {
-            Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
-            return 1;
-        }
-        Context context = ok0Var.a;
-        FingerprintManager c = dm4.c(context);
-        if (c == null || !dm4.e(c)) {
-            return 12;
-        }
-        FingerprintManager c2 = dm4.c(context);
-        return (c2 == null || !dm4.d(c2)) ? 11 : 0;
     }
 }

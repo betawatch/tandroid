@@ -1,30 +1,58 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class jpc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+public final class jpc extends wu4 implements RunnableFuture {
+    public volatile ipc n;
 
-    public jpc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    public jpc(Callable callable) {
+        this.n = new ipc(this, callable);
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayAdded(int i) {
+    @Override // t2
+    public final void d() {
+        ipc ipcVar;
+        Object obj = this.a;
+        if ((obj instanceof h2) && ((h2) obj).a && (ipcVar = this.n) != null) {
+            rw rwVar = ipc.e;
+            rw rwVar2 = ipc.d;
+            Runnable runnable = (Runnable) ipcVar.get();
+            if (runnable instanceof Thread) {
+                i36 i36Var = new i36(ipcVar);
+                i36Var.a(Thread.currentThread());
+                if (ipcVar.compareAndSet(runnable, i36Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) ipcVar.getAndSet(rwVar2)) == rwVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
+                }
+            }
+        }
+        this.n = null;
     }
 
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayRemoved(int i) {
+    @Override // t2
+    public final String j() {
+        ipc ipcVar = this.n;
+        if (ipcVar == null) {
+            return super.j();
+        }
+        return "task=[" + ipcVar + "]";
+    }
+
+    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    public final void run() {
+        ipc ipcVar = this.n;
+        if (ipcVar != null) {
+            ipcVar.run();
+        }
+        this.n = null;
     }
 }

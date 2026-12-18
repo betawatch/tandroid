@@ -1,90 +1,254 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.BitmapFactory;
+import android.os.Binder;
+import android.os.DeadObjectException;
+import android.os.Parcel;
+import android.os.PersistableBundle;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ct7 extends ul8 {
-    public ImageReceiver a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ db7 c;
-    public final /* synthetic */ pt7 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ct7 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ct7(pt7 pt7Var, int i, db7 db7Var) {
-        this.d = pt7Var;
-        this.b = i;
-        this.c = db7Var;
+    public /* synthetic */ ct7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // ul8, am8
-    public final void C() {
-        ImageReceiver imageReceiver = this.a;
-        if (imageReceiver != null) {
-            imageReceiver.v0(true, true);
-        }
-        this.a = null;
-    }
-
-    @Override // ul8, am8
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (db7Var != null) {
-            pt7 pt7Var = this.d;
-            lt7[] lt7VarArr = pt7Var.b;
-            int length = lt7VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        lyd lydVar;
+        int i;
+        switch (this.a) {
+            case 0:
+                qy qyVar = (qy) this.b;
+                qyVar.d.set(true);
+                try {
+                    Process.setThreadPriority(10);
+                    qyVar.a();
+                    Binder.flushPendingCommands();
+                    return null;
+                } catch (Throwable th) {
+                    try {
+                        qyVar.c.set(true);
+                        throw th;
+                    } finally {
+                        qyVar.b(null);
+                    }
                 }
-                kt7 kt7Var = lt7VarArr[i2].g;
-                if (kt7Var != null && kt7Var.H) {
-                    for (int i3 = 0; i3 < kt7Var.getChildCount(); i3++) {
-                        View childAt = kt7Var.getChildAt(i3);
-                        if (childAt instanceof fd4) {
-                            fd4 fd4Var = (fd4) childAt;
-                            ArrayList<db7> media = fd4Var.getMedia();
-                            int i4 = 0;
-                            while (i4 < media.size()) {
-                                db7 db7Var2 = media.get(i4);
-                                if (db7Var2.f1() == db7Var.f1() && db7.B0(db7Var2.k) == db7.B0(db7Var.k)) {
-                                    ArrayList arrayList = fd4Var.M;
-                                    mf0 mf0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (mf0) arrayList.get(i4);
-                                    if (mf0Var != null && mf0Var.isAttachedToWindow() && mf0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        mf0Var.getLocationInWindow(iArr);
-                                        bm8 bm8Var = new bm8();
-                                        bm8Var.b = iArr[0];
-                                        bm8Var.c = iArr[1];
-                                        bm8Var.d = kt7Var;
-                                        kt7Var.getLocationInWindow(iArr);
-                                        bm8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-                                        bm8Var.a = imageReceiver;
-                                        bm8Var.e = imageReceiver.p();
-                                        bm8Var.h = bm8Var.a.z();
-                                        bm8Var.f = db7.B0(db7Var.k);
-                                        bm8Var.j = pt7Var.N0();
-                                        this.a = bm8Var.a;
-                                        return bm8Var;
+            case 1:
+                ArrayList arrayList = new ArrayList();
+                Iterator it = ((kt) ((ShortcutInfoCompatSaverImpl) this.b).b.values()).iterator();
+                while (true) {
+                    ot otVar = (ot) it;
+                    if (!otVar.hasNext()) {
+                        return arrayList;
+                    }
+                    n1b n1bVar = ((t1b) otVar.next()).c;
+                    n1b n1bVar2 = new n1b();
+                    n1bVar2.a = n1bVar.a;
+                    n1bVar2.b = n1bVar.b;
+                    Intent[] intentArr = n1bVar.c;
+                    n1bVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                    n1bVar2.d = n1bVar.d;
+                    n1bVar2.e = n1bVar.e;
+                    n1bVar2.f = n1bVar.f;
+                    n1bVar2.g = n1bVar.g;
+                    n1bVar2.h = n1bVar.h;
+                    n1bVar2.k = n1bVar.k;
+                    n1bVar2.l = n1bVar.l;
+                    n1bVar2.m = n1bVar.m;
+                    km8[] km8VarArr = n1bVar.i;
+                    if (km8VarArr != null) {
+                        n1bVar2.i = (km8[]) Arrays.copyOf(km8VarArr, km8VarArr.length);
+                    }
+                    if (n1bVar.j != null) {
+                        n1bVar2.j = new HashSet(n1bVar.j);
+                    }
+                    PersistableBundle persistableBundle = n1bVar.n;
+                    if (persistableBundle != null) {
+                        n1bVar2.n = persistableBundle;
+                    }
+                    if (TextUtils.isEmpty(n1bVar2.e)) {
+                        nn6.k("Shortcut must have a non-empty label");
+                        return null;
+                    }
+                    Intent[] intentArr2 = n1bVar2.c;
+                    if (intentArr2 != null && intentArr2.length != 0) {
+                        arrayList.add(n1bVar2);
+                    }
+                }
+                nn6.k("Shortcut must have an intent");
+                return null;
+            case 2:
+                return BitmapFactory.decodeFile(((t1b) this.b).b);
+            case 3:
+                y2e y2eVar = (y2e) this.b;
+                qj0 qj0Var = y2eVar.d;
+                synchronized (qj0Var.a) {
+                    if (qj0Var.b != 3) {
+                        boolean z = qj0Var.b == 1;
+                        synchronized (qj0Var.a) {
+                            lydVar = qj0Var.i;
+                        }
+                        qj0 qj0Var2 = y2eVar.d;
+                        if (lydVar == null) {
+                            qj0Var2.k(0);
+                            bk0 bk0Var = s9e.h;
+                            qj0Var2.j(v18.r1, bk0Var);
+                            y2eVar.c(bk0Var);
+                        } else {
+                            String packageName = qj0Var2.g.getPackageName();
+                            int i2 = 25;
+                            int i3 = 3;
+                            int i4 = 25;
+                            while (true) {
+                                if (i4 >= 3) {
+                                    try {
+                                        ayd aydVar = (ayd) lydVar;
+                                        Parcel X = aydVar.X();
+                                        X.writeInt(i4);
+                                        X.writeString(packageName);
+                                        X.writeString("subs");
+                                        Parcel Y = aydVar.Y(X, 1);
+                                        int readInt = Y.readInt();
+                                        Y.recycle();
+                                        if (readInt == 0) {
+                                            z6e.g("BillingClient", "highestLevelSupportedForSubs: " + i4);
+                                            i3 = readInt;
+                                        } else {
+                                            i4--;
+                                            i3 = readInt;
+                                        }
+                                    } catch (Exception e) {
+                                        z6e.i("BillingClient", "Exception while checking if billing is supported; try to reconnect", e);
+                                        boolean z2 = e instanceof DeadObjectException;
+                                        int i5 = z2 ? 91 : e instanceof RemoteException ? 90 : e instanceof SecurityException ? 92 : 42;
+                                        String a = wz8.c(i5, 42) ? a9e.a(e) : null;
+                                        y2eVar.d.k(0);
+                                        y2eVar.b(z2 ? s9e.h : s9e.f, i5, a, z);
+                                        y2eVar.c(z2 ? s9e.h : s9e.f);
                                     }
                                 } else {
-                                    i4++;
+                                    i4 = 0;
                                 }
+                            }
+                            qj0Var2.k = i4 >= 3;
+                            if (i4 < 3) {
+                                z6e.g("BillingClient", "In-app billing API does not support subscription on this device.");
+                                i = 9;
+                            } else {
+                                i = 1;
+                            }
+                            while (true) {
+                                if (i2 >= 3) {
+                                    ayd aydVar2 = (ayd) lydVar;
+                                    Parcel X2 = aydVar2.X();
+                                    X2.writeInt(i2);
+                                    X2.writeString(packageName);
+                                    X2.writeString("inapp");
+                                    Parcel Y2 = aydVar2.Y(X2, 1);
+                                    int readInt2 = Y2.readInt();
+                                    Y2.recycle();
+                                    if (readInt2 == 0) {
+                                        qj0Var2.l = i2;
+                                        z6e.g("BillingClient", "mHighestLevelSupportedForInApp: " + i2);
+                                        i3 = readInt2;
+                                    } else {
+                                        i2--;
+                                        i3 = readInt2;
+                                    }
+                                }
+                            }
+                            int i6 = qj0Var2.l;
+                            qj0Var2.l = i6;
+                            qj0Var2.w = i6 >= 26;
+                            qj0Var2.v = i6 >= 24;
+                            qj0Var2.u = i6 >= 21;
+                            qj0Var2.t = i6 >= 20;
+                            qj0Var2.s = i6 >= 19;
+                            qj0Var2.r = i6 >= 17;
+                            qj0Var2.q = i6 >= 16;
+                            qj0Var2.p = i6 >= 15;
+                            qj0Var2.o = i6 >= 14;
+                            qj0Var2.n = i6 >= 9;
+                            qj0Var2.m = i6 >= 6;
+                            if (i6 < 3) {
+                                z6e.h("BillingClient", "In-app billing API version 3 is not supported on this device.");
+                                i = 36;
+                            }
+                            qj0.p(qj0Var2, i3);
+                            if (i3 != 0) {
+                                bk0 bk0Var2 = s9e.a;
+                                y2eVar.b(bk0Var2, i, null, z);
+                                y2eVar.c(bk0Var2);
+                            } else {
+                                try {
+                                    Long a2 = y2eVar.a(z);
+                                    if (z) {
+                                        o7f s = g8f.s();
+                                        s.b();
+                                        g8f.r((g8f) s.b, 6);
+                                        wgf r = ehf.r();
+                                        r.c(false);
+                                        r.d();
+                                        if (a2 != null) {
+                                            long longValue = a2.longValue();
+                                            r.b();
+                                            ehf.p((ehf) r.b, longValue);
+                                        }
+                                        qj0 qj0Var3 = y2eVar.d;
+                                        s.b();
+                                        g8f.q((g8f) s.b, (ehf) r.a());
+                                        qj0Var3.i((g8f) s.a());
+                                    } else {
+                                        pff p = agf.p();
+                                        n8f s2 = g9f.s();
+                                        s2.b();
+                                        g9f.r((g9f) s2.b, 0);
+                                        p.b();
+                                        agf.n((agf) p.b, (g9f) s2.a());
+                                        if (a2 != null) {
+                                            long longValue2 = a2.longValue();
+                                            p.b();
+                                            agf.o((agf) p.b, longValue2);
+                                        }
+                                        y2eVar.d.h.V((agf) p.a());
+                                    }
+                                } catch (Throwable th2) {
+                                    z6e.i("BillingClient", "Unable to log.", th2);
+                                }
+                                y2eVar.c(s9e.g);
                             }
                         }
                     }
                 }
-                i2++;
-            }
+                return null;
+            case 4:
+                return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
+            case 5:
+                return re6.c.a(((tnf) this.b).g);
+            case 6:
+                return re6.c.a(((grf) this.b).g);
+            case 7:
+                return re6.c.a(((auf) this.b).g);
+            case 8:
+                return re6.c.a(((h3g) this.b).a);
+            default:
+                return re6.c.a(((s4g) this.b).g);
         }
-        return null;
-    }
-
-    @Override // ul8, am8
-    public final void Y(gw1 gw1Var) {
-        this.d.F1(gw1Var, this.b, this.c);
     }
 }

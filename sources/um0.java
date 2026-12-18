@@ -1,15 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public interface um0 extends jm0 {
-    float O();
+public abstract class um0 {
+    public static final Matrix a = new Matrix();
+    public static final RectF b = new RectF();
+    public static final RectF c = new RectF();
+    public static final ArrayList d = new ArrayList();
+    public static final Matrix e = new Matrix();
+    public static int f;
 
-    float T();
+    public static void a(cu5 cu5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(cu5Var, canvas, rectF, view, viewGroup, v18.d4);
+    }
 
-    float W0();
+    public static void b(cu5 cu5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        if (i <= 0 || cu5Var == null) {
+            return;
+        }
+        RectF rectF2 = c;
+        if (s3d.c(view, viewGroup, rectF2)) {
+            float f2 = rectF2.left;
+            float f3 = rectF2.top;
+            RectF rectF3 = b;
+            rectF3.set(rectF);
+            rectF3.offset(-f2, -f3);
+            boolean z = (f2 == 0.0f && f3 == 0.0f) ? false : true;
+            boolean z2 = i != 255;
+            if (z) {
+                canvas.save();
+                canvas.translate(f2, f3);
+            }
+            if (z2) {
+                canvas.saveLayerAlpha(rectF3, i);
+            }
+            cu5Var.e(canvas, rectF3);
+            if (z2) {
+                canvas.restore();
+            }
+            if (z) {
+                canvas.restore();
+            }
+        }
+    }
 
-    float i0();
+    public static void c(Canvas canvas, RectF rectF, View view, q32 q32Var) {
+        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return;
+        }
+        int i = f;
+        ArrayList arrayList = d;
+        if (i == arrayList.size()) {
+            arrayList.add(new RectF());
+        }
+        int i2 = f;
+        f = i2 + 1;
+        RectF rectF2 = (RectF) arrayList.get(i2);
+        int save = canvas.save();
+        try {
+            canvas.translate(view.getLeft(), view.getTop());
+            rectF2.set(rectF);
+            rectF2.offset(-view.getLeft(), -view.getTop());
+            Matrix matrix = view.getMatrix();
+            if (!matrix.isIdentity()) {
+                canvas.concat(matrix);
+                Matrix matrix2 = e;
+                if (matrix.invert(matrix2)) {
+                    matrix2.mapRect(rectF2);
+                }
+            }
+            int scrollX = view.getScrollX();
+            int scrollY = view.getScrollY();
+            if (scrollX != 0 || scrollY != 0) {
+                canvas.translate(-scrollX, -scrollY);
+                rectF2.offset(scrollX, scrollY);
+            }
+            float alpha = view.getAlpha();
+            if (alpha < 1.0f) {
+                canvas.saveLayerAlpha(rectF2, (int) (alpha * 255.0f));
+            }
+            q32Var.a(canvas, rectF2);
+        } finally {
+            canvas.restoreToCount(save);
+            f--;
+        }
+    }
 
-    float r0();
+    public static void d(x95 x95Var, View view) {
+        Bitmap bitmap;
+        if (x95Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = x95Var.f) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
+            return;
+        }
+        Matrix matrix = a;
+        matrix.reset();
+        matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
+        x95Var.d(matrix);
+    }
+
+    public static tm0 e(hn0 hn0Var, int i, int i2) {
+        return new tm0(i, i2, hn0Var);
+    }
 }

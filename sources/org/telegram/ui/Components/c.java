@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class c {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -19,7 +19,7 @@ public final class c {
     public final View a() {
         ChatActivityEnterView chatActivityEnterView = this.a;
         View view = chatActivityEnterView;
-        while (view != null && view.getParent() != chatActivityEnterView.b2) {
+        while (view != null && view.getParent() != chatActivityEnterView.e2) {
             view = view.getParent() instanceof View ? (View) view.getParent() : null;
         }
         return view;
@@ -27,126 +27,126 @@ public final class c {
 
     public final boolean b(float[] fArr) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        af9 af9Var = chatActivityEnterView.i1;
+        vl9 vl9Var = chatActivityEnterView.l1;
         boolean z = false;
-        if (af9Var != null && chatActivityEnterView.Q3 != null && af9Var.getVisibility() == 0) {
-            fArr[0] = chatActivityEnterView.i1.getAudioLeft();
+        if (vl9Var != null && chatActivityEnterView.T3 != null && vl9Var.getVisibility() == 0) {
+            fArr[0] = chatActivityEnterView.l1.getAudioLeft();
             z = true;
-            fArr[1] = chatActivityEnterView.i1.getAudioRight();
-            fArr[2] = chatActivityEnterView.i1.p0 ? 1.0f : 0.0f;
+            fArr[1] = chatActivityEnterView.l1.getAudioRight();
+            fArr[2] = chatActivityEnterView.l1.s0 ? 1.0f : 0.0f;
         }
         return z;
     }
 
     public final boolean c() {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        return chatActivityEnterView.u3 || chatActivityEnterView.Q3 != null || MediaController.y().I();
+        return chatActivityEnterView.x3 || chatActivityEnterView.T3 != null || MediaController.x().I();
     }
 
     public final boolean d() {
-        int i = ChatActivityEnterView.U7;
+        float f = ChatActivityEnterView.j9;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.u3 || chatActivityEnterView.N2 || chatActivityEnterView.Y2) {
+        if (!chatActivityEnterView.x3 || chatActivityEnterView.Q2 || chatActivityEnterView.b3) {
             return false;
         }
-        if ((chatActivityEnterView.T2 && chatActivityEnterView.d1) || !chatActivityEnterView.z0 || chatActivityEnterView.l1 || chatActivityEnterView.E3 == null || chatActivityEnterView.F0 == null || MediaController.y().J()) {
+        if ((chatActivityEnterView.W2 && chatActivityEnterView.g1) || !chatActivityEnterView.C0 || chatActivityEnterView.o1 || chatActivityEnterView.H3 == null || chatActivityEnterView.I0 == null || MediaController.x().J()) {
             return false;
         }
-        zp3 zp3Var = chatActivityEnterView.j1;
-        return (zp3Var == null || !zp3Var.q()) && !chatActivityEnterView.T1;
+        ns3 ns3Var = chatActivityEnterView.m1;
+        return (ns3Var == null || !ns3Var.q()) && !chatActivityEnterView.W1;
     }
 
     public final void e() {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        if (!chatActivityEnterView.u3 || MediaController.y().J()) {
+        if (!chatActivityEnterView.x3 || MediaController.x().J()) {
             return;
         }
-        ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
-        if (recordCircle != null && ChatActivityEnterView.this.j5) {
-            chatActivityEnterView.x4 = true;
+        ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
+        if (recordCircle != null && ChatActivityEnterView.this.m5) {
+            chatActivityEnterView.A4 = true;
         }
-        MediaController.y().B0(chatActivityEnterView.P);
-        chatActivityEnterView.O3.m0(0);
-        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
+        MediaController.x().B0(chatActivityEnterView.S);
+        chatActivityEnterView.R3.s0(0);
+        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.c2;
         if (slideTextView != null) {
             slideTextView.setEnabled(false);
         }
     }
 
-    public final void f(Object obj, String str, cnc cncVar) {
-        if (!(obj instanceof uo3)) {
-            cncVar.a(null);
+    public final void f(Object obj, String str, yvc yvcVar) {
+        if (!(obj instanceof jr3)) {
+            yvcVar.a(null);
             return;
         }
-        int i = ChatActivityEnterView.U7;
-        zp3 C0 = this.a.C0();
-        C0.n();
+        float f = ChatActivityEnterView.j9;
+        ns3 E0 = this.a.E0();
+        E0.l();
         long uptimeMillis = SystemClock.uptimeMillis();
-        C0.H.a((uo3) obj, str, new m12(C0, uptimeMillis, cncVar));
+        E0.K.a((jr3) obj, str, new o22(E0, uptimeMillis, yvcVar));
     }
 
     public final void g(float f, float f2) {
         float f3;
         float f4;
         float f5;
-        int i = ChatActivityEnterView.U7;
+        float f6 = ChatActivityEnterView.j9;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        pwa pwaVar = chatActivityEnterView.b2;
-        RectF rectF = chatActivityEnterView.G4;
-        if (chatActivityEnterView.D2 != null) {
+        l4b l4bVar = chatActivityEnterView.e2;
+        RectF rectF = chatActivityEnterView.J4;
+        if (chatActivityEnterView.G2 != null) {
             boolean z = true;
-            if (Float.isNaN(f) || rectF.isEmpty() || pwaVar == null) {
+            if (Float.isNaN(f) || rectF.isEmpty() || l4bVar == null) {
                 f3 = 0.0f;
                 f4 = 1.0f;
                 f5 = 1.0f;
             } else {
-                chatActivityEnterView.D2.getLocationInWindow(new int[2]);
-                pwaVar.getLocationInWindow(new int[2]);
-                f3 = Math.min(0.0f, f - (rectF.centerY() + (((r6[1] - r2[1]) - chatActivityEnterView.D2.getTranslationY()) + chatActivityEnterView.c6)));
-                float i2 = Utilities.i(f2, 1.0f, 0.0f);
+                chatActivityEnterView.G2.getLocationInWindow(new int[2]);
+                l4bVar.getLocationInWindow(new int[2]);
+                f3 = Math.min(0.0f, f - (rectF.centerY() + (((r6[1] - r2[1]) - chatActivityEnterView.G2.getTranslationY()) + chatActivityEnterView.f6)));
+                float i = Utilities.i(f2, 1.0f, 0.0f);
                 if (f3 > -1.0f) {
                     f3 = 0.0f;
-                } else if (f3 > (-bm.M(90.0f))) {
-                    f3 *= (3.0f - (i2 * 2.0f)) * i2 * i2;
+                } else if (f3 > (-cm.M(90.0f))) {
+                    f3 *= (3.0f - (i * 2.0f)) * i * i;
                 } else {
-                    if (i2 < 0.42f) {
-                        float f6 = i2 / 0.42f;
-                        float f7 = 1.0f - f6;
-                        f4 = 1.0f - (f6 * 0.25f);
-                        f5 = f7;
+                    if (i < 0.42f) {
+                        float f7 = i / 0.42f;
+                        float f8 = 1.0f - f7;
+                        f4 = 1.0f - (f7 * 0.25f);
+                        f5 = f8;
                         f3 = 0.0f;
                     } else {
-                        float f8 = (i2 - 0.42f) / 0.58000004f;
-                        float f9 = 1.0f - f8;
-                        float i3 = (ds1.i(f9, f9, f9, 1.0f) * 0.25f) + 0.75f;
-                        f5 = Math.min(1.0f, f8 * 1.4f);
-                        f4 = i3;
+                        float f9 = (i - 0.42f) / 0.58000004f;
+                        float f10 = 1.0f - f9;
+                        float f11 = (fr1.f(f10, f10, f10, 1.0f) * 0.25f) + 0.75f;
+                        f5 = Math.min(1.0f, f9 * 1.4f);
+                        f4 = f11;
                     }
-                    chatActivityEnterView.D2.setPivotX(rectF.centerX());
-                    chatActivityEnterView.D2.setPivotY(rectF.centerY());
+                    chatActivityEnterView.G2.setPivotX(rectF.centerX());
+                    chatActivityEnterView.G2.setPivotY(rectF.centerY());
                 }
                 f4 = 1.0f;
                 f5 = 1.0f;
-                chatActivityEnterView.D2.setPivotX(rectF.centerX());
-                chatActivityEnterView.D2.setPivotY(rectF.centerY());
+                chatActivityEnterView.G2.setPivotX(rectF.centerX());
+                chatActivityEnterView.G2.setPivotY(rectF.centerY());
             }
             if (Float.isNaN(f)) {
-                chatActivityEnterView.e6 = 1.0f;
+                chatActivityEnterView.h6 = 1.0f;
             }
-            if (f5 >= 1.0f && (!chatActivityEnterView.h6 || !Float.isNaN(f))) {
+            if (f5 >= 1.0f && (!chatActivityEnterView.k6 || !Float.isNaN(f))) {
                 z = false;
             }
-            chatActivityEnterView.h6 = z;
-            if (Math.abs(f3 - chatActivityEnterView.d6) >= 0.5f || (f3 == 0.0f && chatActivityEnterView.d6 != 0.0f)) {
-                chatActivityEnterView.d6 = f3;
-                chatActivityEnterView.D2.setTranslationY(chatActivityEnterView.c6 + f3 + chatActivityEnterView.N7);
+            chatActivityEnterView.k6 = z;
+            if (Math.abs(f3 - chatActivityEnterView.g6) >= 0.5f || (f3 == 0.0f && chatActivityEnterView.g6 != 0.0f)) {
+                chatActivityEnterView.g6 = f3;
+                chatActivityEnterView.G2.setTranslationY(chatActivityEnterView.f6 + f3 + chatActivityEnterView.c9);
             }
-            if (Math.abs(f4 - chatActivityEnterView.f6) > 0.001f || Math.abs(f5 - chatActivityEnterView.g6) > 0.001f) {
-                chatActivityEnterView.f6 = f4;
-                chatActivityEnterView.g6 = f5;
-                chatActivityEnterView.D2.setScaleX(f4);
-                chatActivityEnterView.D2.setScaleY(f4);
-                chatActivityEnterView.D2.setAlpha(f5 * chatActivityEnterView.e6);
+            if (Math.abs(f4 - chatActivityEnterView.i6) > 0.001f || Math.abs(f5 - chatActivityEnterView.j6) > 0.001f) {
+                chatActivityEnterView.i6 = f4;
+                chatActivityEnterView.j6 = f5;
+                chatActivityEnterView.G2.setScaleX(f4);
+                chatActivityEnterView.G2.setScaleY(f4);
+                chatActivityEnterView.G2.setAlpha(f5 * chatActivityEnterView.h6);
             }
         }
     }

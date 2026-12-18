@@ -1,19 +1,15 @@
 // default package
 
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public final class ch4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final vha a;
-    public final vv4 b;
-    public final tv4 c;
+    public final String a;
+    public final boolean b;
+    public final Runnable c;
 
-    public ch4(vha vhaVar, vv4 vv4Var, tv4 tv4Var) {
-        this.a = vhaVar;
-        this.b = vv4Var;
-        this.c = tv4Var;
+    public ch4(Runnable runnable, String str, boolean z) {
+        this.a = str;
+        this.b = z;
+        this.c = runnable;
     }
 }

@@ -1,25 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class f37 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final g47 a;
-    public b37 b;
+public final /* synthetic */ class f37 implements Runnable {
+    public final /* synthetic */ l47 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ byte c;
 
-    public f37(Context context, String str, ap8 ap8Var, li9 li9Var, li9 li9Var2, li9 li9Var3, wuf wufVar, Bundle bundle, Bundle bundle2, il0 il0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (hashMap.containsKey(str)) {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
-            hashMap.put(str, this);
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ f37(l47 l47Var, long j, int i) {
+        this.a = l47Var;
+        this.b = j;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        l47 l47Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = l47Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        this.a = new g47(this, context, str, ap8Var, li9Var, li9Var2, li9Var3, wufVar, bundle, bundle2, il0Var);
     }
 }

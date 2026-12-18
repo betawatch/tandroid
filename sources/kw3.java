@@ -1,30 +1,33 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kw3 {
-    public static final kw3 a;
-    public static final kw3 b;
-    public static final kw3 c;
-    public static final /* synthetic */ kw3[] d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class kw3 implements i13 {
+    public final /* synthetic */ i13 a;
+    public final Throwable b;
 
-    static {
-        kw3 kw3Var = new kw3("NONE", 0);
-        a = kw3Var;
-        kw3 kw3Var2 = new kw3("VERTICAL", 1);
-        b = kw3Var2;
-        kw3 kw3Var3 = new kw3("FULL", 2);
-        c = kw3Var3;
-        d = new kw3[]{kw3Var, kw3Var2, kw3Var3};
+    public kw3(i13 i13Var, Throwable th) {
+        this.a = i13Var;
+        this.b = th;
     }
 
-    public static kw3 valueOf(String str) {
-        return (kw3) Enum.valueOf(kw3.class, str);
+    @Override // i13
+    public final Object fold(Object obj, l05 l05Var) {
+        return this.a.fold(obj, l05Var);
     }
 
-    public static kw3[] values() {
-        return (kw3[]) d.clone();
+    @Override // i13
+    public final g13 get(h13 h13Var) {
+        return this.a.get(h13Var);
+    }
+
+    @Override // i13
+    public final i13 minusKey(h13 h13Var) {
+        return this.a.minusKey(h13Var);
+    }
+
+    @Override // i13
+    public final i13 plus(i13 i13Var) {
+        return this.a.plus(i13Var);
     }
 }

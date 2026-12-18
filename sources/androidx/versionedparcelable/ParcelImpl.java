@@ -3,14 +3,14 @@ package androidx.versionedparcelable;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public class ParcelImpl implements Parcelable {
-    public static final Parcelable.Creator<ParcelImpl> CREATOR = new t37((byte) 5);
-    public final noc a;
+    public static final Parcelable.Creator<ParcelImpl> CREATOR = new k97((byte) 5);
+    public final mxc a;
 
     public ParcelImpl(Parcel parcel) {
-        this.a = new moc(parcel).h();
+        this.a = new lxc(parcel).h();
     }
 
     @Override // android.os.Parcelable
@@ -20,10 +20,10 @@ public class ParcelImpl implements Parcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        new moc(parcel).l(this.a);
+        new lxc(parcel).l(this.a);
     }
 
-    public ParcelImpl(noc nocVar) {
-        this.a = nocVar;
+    public ParcelImpl(mxc mxcVar) {
+        this.a = mxcVar;
     }
 }

@@ -1,48 +1,16 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ej6 extends d6 {
-    public final /* synthetic */ qj6 a;
-
-    public ej6(qj6 qj6Var) {
-        this.a = qj6Var;
-    }
-
-    @Override // d6
-    public final void b(int i) {
-        qj6 qj6Var = this.a;
-        if (i == -1) {
-            qj6Var.finishFragment();
-            return;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ej6 {
+    public static d36 a(long j, Object obj) {
+        d36 d36Var = (d36) ftc.h(j, obj);
+        if (((t3) d36Var).a) {
+            return d36Var;
         }
-        if (i != 1) {
-            if (i == 5) {
-                qj6Var.D0(false);
-                return;
-            }
-            if (i == 6) {
-                qj6Var.C0(null);
-                return;
-            }
-            if ((i == 2 || i == 3 || i == 4) && qj6Var.F != null) {
-                qj6Var.E0();
-                qj6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
-                return;
-            }
-            return;
-        }
-        try {
-            TLRPC.GeoPoint geoPoint = qj6Var.J0.k.media.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            qj6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+        int size = d36Var.size();
+        pc9 j2 = ((pc9) d36Var).j(size == 0 ? 10 : size << 1);
+        ftc.o(j, obj, j2);
+        return j2;
     }
 }

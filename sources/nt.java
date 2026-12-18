@@ -1,142 +1,96 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Collection;
+import java.util.AbstractSet;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nt implements Set {
-    public final /* synthetic */ pt a;
+public final class nt extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Map b;
 
-    public nt(pt ptVar) {
-        this.a = ptVar;
+    public /* synthetic */ nt(Map map, byte b) {
+        this.a = b;
+        this.b = map;
     }
 
-    @Override // java.util.Set, java.util.Collection
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (contains(entry)) {
+                    return false;
+                }
+                ((c5b) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                return true;
+            default:
+                return super.add(obj);
+        }
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Set, java.util.Collection
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final void clear() {
-        this.a.clear();
+        switch (this.a) {
+            case 1:
+                ((c5b) this.b).clear();
+                break;
+            default:
+                super.clear();
+                break;
+        }
     }
 
-    @Override // java.util.Set, java.util.Collection
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        return this.a.j(collection);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean equals(Object obj) {
-        pt ptVar = this.a;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set = (Set) obj;
-        try {
-            if (ptVar.c == set.size()) {
-                return ptVar.j(set);
-            }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                Object obj2 = ((c5b) this.b).get(entry.getKey());
+                Object value = entry.getValue();
+                return obj2 == value || (obj2 != null && obj2.equals(value));
+            default:
+                return super.contains(obj);
         }
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final int hashCode() {
-        pt ptVar = this.a;
-        int i = 0;
-        for (int i2 = ptVar.c - 1; i2 >= 0; i2--) {
-            Object f = ptVar.f(i2);
-            i += f == null ? 0 : f.hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     public final Iterator iterator() {
-        return new mt(this.a, (byte) 0);
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return new qt((rt) map);
+            default:
+                return new e5b((c5b) map);
+        }
     }
 
-    @Override // java.util.Set, java.util.Collection
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        pt ptVar = this.a;
-        int d = ptVar.d(obj);
-        if (d < 0) {
-            return false;
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (!contains(entry)) {
+                    return false;
+                }
+                ((c5b) this.b).remove(entry.getKey());
+                return true;
+            default:
+                return super.remove(obj);
         }
-        ptVar.g(d);
-        return true;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        return this.a.k(collection);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        pt ptVar = this.a;
-        int i = ptVar.c;
-        for (int i2 = i - 1; i2 >= 0; i2--) {
-            if (!collection.contains(ptVar.f(i2))) {
-                ptVar.g(i2);
-            }
-        }
-        return i != ptVar.c;
-    }
-
-    @Override // java.util.Set, java.util.Collection
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.a.c;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        pt ptVar = this.a;
-        int i = ptVar.c;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return ((rt) map).c;
+            default:
+                return ((c5b) map).size();
         }
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = ptVar.f(i2);
-        }
-        if (objArr.length > i) {
-            objArr[i] = null;
-        }
-        return objArr;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray() {
-        pt ptVar = this.a;
-        int i = ptVar.c;
-        Object[] objArr = new Object[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = ptVar.f(i2);
-        }
-        return objArr;
     }
 }

@@ -2,329 +2,109 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class l09 extends mf0 implements ur5 {
-    public static final pn h0 = new pn("crossfadeProgress", (byte) 11);
-    public boolean H;
-    public float I;
-    public float J;
-    public int K;
-    public int L;
-    public int M;
-    public boolean N;
-    public final Path O;
-    public final RectF P;
-    public final Paint Q;
-    public boolean R;
-    public float S;
-    public float T;
-    public ImageReceiver U;
-    public final ImageReceiver V;
-    public float W;
-    public yt5 a0;
-    public boolean b0;
-    public float c0;
-    public n29 d0;
-    public boolean e0;
-    public float f0;
-    public d29 g0;
+public final class l09 extends LinearLayout {
+    public int a;
+    public final TextView b;
+    public final mi6 c;
+    public LinearLayout d;
+    public final y98 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final /* synthetic */ m09 n;
 
-    public l09(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, l09] */
+    /* JADX WARN: Type inference failed for: r15v10, types: [u19] */
+    /* JADX WARN: Type inference failed for: r15v9, types: [zz8] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [s0d] */
+    public l09(m09 m09Var, Context context, int i) {
         super(context);
-        this.K = 0;
-        this.L = 0;
-        this.M = 0;
-        this.O = new Path();
-        this.P = new RectF();
-        this.R = true;
-        this.S = 1.0f;
-        this.b0 = true;
-        this.f0 = 1.0f;
-        this.g0 = null;
-        setLayerType(2, null);
-        this.V = new ImageReceiver(this);
-        Paint paint = new Paint(1);
-        this.Q = paint;
-        paint.setColor(-16777216);
-    }
-
-    @Override // ur5
-    public final void a(d29 d29Var) {
-        this.g0 = d29Var;
-    }
-
-    public float getForegroundAlpha() {
-        return this.W;
-    }
-
-    public r02 getPrevFragment() {
-        return null;
-    }
-
-    public int getRoundRadiusForExpand() {
-        return !this.N ? getRoundRadius()[0] : this.L;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        n29 n29Var = this.d0;
-        if (n29Var != null) {
-            n29Var.invalidate();
-        }
-        d29 d29Var = this.g0;
-        if (d29Var != null) {
-            d29Var.run();
-        }
-    }
-
-    @Override // mf0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.V.I();
-    }
-
-    @Override // mf0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.V.K();
-        yt5 yt5Var = this.a0;
-        if (yt5Var != null) {
-            yt5Var.a();
-            this.a0 = null;
-        }
-    }
-
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        e29 e29Var;
-        boolean z;
-        float f;
-        int i;
-        float f2;
-        float f3;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        n29 n29Var = this.d0;
-        boolean z2 = n29Var != null && n29Var.getVisibility() == 0 && this.N && this.I > 0.0f;
-        if (z2) {
-            e29 blurDrawer = this.d0.getBlurDrawer();
-            e29Var = blurDrawer;
-            z2 = blurDrawer != null;
+        hi0 hi0Var;
+        this.n = m09Var;
+        byte b = 1;
+        setOrientation(1);
+        j19 j19Var = (j19) m09Var.m1.get(i);
+        byte b2 = j19Var.a;
+        byte b3 = 0;
+        if (b2 == 0) {
+            hi0 hv3Var = new hv3(context, m09Var.K0);
+            hv3Var.b.setOnScrollListener(new f09(m09Var, b));
+            hi0Var = hv3Var;
+        } else if (b2 == 14 || b2 == 28) {
+            hi0 xf4Var = new xf4(b2 == 28 ? 1 : 0, m09Var.K0, context);
+            xf4Var.b.setOnScrollListener(new f09(m09Var, b3));
+            hi0Var = xf4Var;
         } else {
-            e29Var = null;
+            hi0Var = b2 == 5 ? new g09(context, m09Var.a) : b2 == 10 ? new zz8(context, m09Var.K0) : new s0d(context, m09Var.v1, m09Var.a, j19Var.a, m09Var.K0);
         }
-        float y = jo4.y(1.0f, this.W, this.f0, (1.0f - this.c0) * (this.e0 ? (int) bm.O(3.5f) : 0.0f));
-        qm qmVar = this.e;
-        ImageReceiver imageReceiver = qmVar != null ? qmVar.k : this.a;
-        int i2 = this.L;
-        if (i2 > 0) {
-            this.O.rewind();
-            RectF rectF = bm.P;
-            rectF.set(y, y, measuredWidth - y, measuredHeight - y);
-            float f4 = i2;
-            this.O.addRoundRect(rectF, f4, f4, Path.Direction.CW);
-            canvas.clipPath(this.O);
+        this.f = hi0Var;
+        addView(hi0Var);
+        this.e = hi0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setGravity(1);
+        int i2 = j6c.d5;
+        nk4.w(textView, i2, m09Var.K0, 1, 20.0f);
+        addView(textView, zdf.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        mi6 mi6Var = new mi6(context, null);
+        this.c = mi6Var;
+        mi6Var.setGravity(1);
+        mi6Var.setTextSize(1, 15.0f);
+        m7c.X(mi6Var, i2, m09Var.K0);
+        if (!m09Var.x1) {
+            mi6Var.setLines(2);
         }
+        addView(mi6Var, zdf.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
+        setClipChildren(false);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.f) {
+            return super.drawChild(canvas, view, j);
+        }
+        if (view instanceof hi0) {
+            setTranslationY(0.0f);
+            return super.drawChild(canvas, view, j);
+        }
+        setTranslationY(this.n.E1);
         canvas.save();
-        float f5 = this.S;
-        float f6 = measuredWidth;
-        float f7 = measuredHeight;
-        canvas.scale(f5, f5, f6 / 2.0f, f7 / 2.0f);
-        if (z2) {
-            measuredHeight = this.H ? Math.min(measuredHeight, measuredWidth) : (int) (f7 - bm.U1(0.0f, this.M / this.J, this.I));
-        }
-        ImageReceiver imageReceiver2 = this.U;
-        if (imageReceiver2 != null) {
-            float f8 = this.T;
-            float f9 = (1.0f - f8) * 1.0f;
-            if (f8 > 0.0f) {
-                float f10 = imageReceiver2.L0;
-                float f11 = imageReceiver2.M0;
-                f = 0.0f;
-                float f12 = imageReceiver2.N0;
-                i = 0;
-                float f13 = imageReceiver2.O0;
-                float alpha = imageReceiver2.getAlpha();
-                float f14 = y * 2.0f;
-                z = z2;
-                f3 = f9;
-                this.U.i0(y, y, f6 - f14, measuredHeight - f14);
-                this.U.setAlpha(f8);
-                this.U.h(canvas, null);
-                this.U.i0(f10, f11, f12, f13);
-                this.U.setAlpha(alpha);
-            } else {
-                z = z2;
-                f = 0.0f;
-                f3 = f9;
-                i = 0;
-            }
-            f2 = f3;
-        } else {
-            z = z2;
-            f = 0.0f;
-            i = 0;
-            f2 = 1.0f;
-        }
-        if (imageReceiver != null && f2 > f && (this.W < 1.0f || !this.b0)) {
-            float f15 = y * 2.0f;
-            imageReceiver.i0(y, y, f6 - f15, measuredHeight - f15);
-            float alpha2 = imageReceiver.getAlpha();
-            imageReceiver.setAlpha(alpha2 * f2);
-            if (this.R) {
-                int i3 = imageReceiver.X0[i];
-                if (z) {
-                    imageReceiver.q0(i);
-                }
-                imageReceiver.h(canvas, null);
-                if (z) {
-                    imageReceiver.q0(i3);
-                }
-            }
-            imageReceiver.setAlpha(alpha2);
-        }
-        if (this.W > f && this.b0 && f2 > f) {
-            ImageReceiver imageReceiver3 = this.V;
-            if (imageReceiver3.t() != null) {
-                float f16 = y * 2.0f;
-                imageReceiver3.i0(y, y, f6 - f16, measuredHeight - f16);
-                imageReceiver3.setAlpha(this.W * f2);
-                imageReceiver3.h(canvas, null);
-            } else {
-                RectF rectF2 = this.P;
-                float f17 = f;
-                rectF2.set(f17, f17, f6, measuredHeight);
-                int i4 = (int) (this.W * f2 * 255.0f);
-                Paint paint = this.Q;
-                paint.setAlpha(i4);
-                float f18 = imageReceiver3.X0[0];
-                canvas.drawRoundRect(rectF2, f18, f18, paint);
-            }
-        }
-        if (z) {
-            float f19 = measuredHeight;
-            canvas.translate(y, y + f19);
-            float f20 = y * 2.0f;
-            e29Var.d(canvas, this, f6 - f20, f19 - f20, true, (this.H || e29Var.a || this.d0.getRealPosition() == 0) ? 1.0f - this.I : 1.0f, f2);
-        }
+        canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
         canvas.restore();
+        return drawChild;
     }
 
-    public void setAnimateFromImageReceiver(ImageReceiver imageReceiver) {
-        this.U = imageReceiver;
-    }
-
-    public void setAvatarsViewPager(n29 n29Var) {
-        this.d0 = n29Var;
-    }
-
-    public void setCrossfadeProgress(float f) {
-        this.T = f;
-        invalidate();
-    }
-
-    public void setForegroundAlpha(float f) {
-        this.W = f;
-        invalidate();
-    }
-
-    public void setForegroundImageDrawable(yt5 yt5Var) {
-        if (yt5Var != null) {
-            this.V.g0(yt5Var.d);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof hi0;
+        m09 m09Var = this.n;
+        if (z) {
+            ((hi0) viewGroup).setTopOffset(m09Var.E1);
         }
-        yt5 yt5Var2 = this.a0;
-        if (yt5Var2 != null) {
-            yt5Var2.a();
-            this.a0 = null;
-        }
-        this.a0 = yt5Var;
-    }
-
-    public void setHasStories(boolean z) {
-        if (this.e0 == z) {
-            return;
-        }
-        this.e0 = z;
-        invalidate();
-    }
-
-    public void setProgressToExpand(float f) {
-        if (this.c0 == f) {
-            return;
-        }
-        this.c0 = f;
-        invalidate();
-    }
-
-    public void setProgressToStoriesInsets(float f) {
-        if (f == this.f0) {
-            return;
-        }
-        this.f0 = f;
-        invalidate();
-    }
-
-    @Override // mf0
-    public void setRoundRadius(int i) {
-        super.setRoundRadius(i);
-        this.V.q0(i);
-    }
-
-    public void setRoundRadiusCollapse(int i) {
-        int i2 = this.K;
-        this.K = i;
-        if (i2 != i) {
-            super.invalidate();
-        }
-    }
-
-    public void setRoundRadiusForExpand(int i) {
-        if (!this.N) {
-            setRoundRadius(i);
-        } else {
-            this.L = i;
-            setRoundRadius(i);
-        }
-    }
-
-    public final void v(int i) {
-        this.M = i;
-        this.N = true;
-    }
-
-    public final void w(vt5 vt5Var, String str, Drawable drawable) {
-        this.V.c0(vt5Var, str, drawable, 0L, null, null, 0);
-        yt5 yt5Var = this.a0;
-        if (yt5Var != null) {
-            yt5Var.a();
-            this.a0 = null;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        super.invalidate(rect);
-        d29 d29Var = this.g0;
-        if (d29Var != null) {
-            d29Var.run();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        d29 d29Var = this.g0;
-        if (d29Var != null) {
-            d29Var.run();
+        viewGroup.getLayoutParams().height = m09Var.s1;
+        mi6 mi6Var = this.c;
+        mi6Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - cm.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = cm.M(16.0f);
+            textView.setVisibility(8);
+            mi6Var.setVisibility(8);
+            super.onMeasure(i, i2);
         }
     }
 }

@@ -1,50 +1,15 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class sl3 implements bk, ou4 {
-    public final /* synthetic */ om3 a;
-
-    public /* synthetic */ sl3(om3 om3Var) {
-        this.a = om3Var;
-    }
-
-    @Override // bk
-    public final void H(int i, int i2, boolean z) {
-        om3 om3Var = this.a;
-        ArrayList arrayList = om3Var.K2;
-        om3Var.M2 = i;
-        om3Var.N2 = i2;
-        om3Var.O2 = false;
-        if (om3Var.E2 == null || arrayList.isEmpty()) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(bm7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
-        }
-        om3Var.E2.r(om3Var, arrayList2, om3Var.D1.getFieldText(), false, z, i, i2, null);
-    }
-
-    public final void a(ql4 ql4Var) {
-        om3 om3Var = this.a;
-        if (om3Var.s3) {
-            vl3 vl3Var = om3Var.D0;
-            if (vl3Var != null) {
-                vl3Var.D0.remove(ql4Var);
-                vl3 vl3Var2 = om3Var.D0;
-                String obj = om3Var.k0.getSearchField().getText().toString();
-                View currentView = vl3Var2.getCurrentView();
-                boolean z = TextUtils.isEmpty(vl3Var2.N0) ? true : !vl3Var2.h0;
-                vl3Var2.N0 = obj;
-                vl3Var2.P(currentView, vl3Var2.getCurrentPosition(), obj, z);
-            }
-            om3Var.u5(true, null, null, false, true);
-            om3Var.Z.a.l(om3Var.Y.r);
-        }
+public final class sl3 extends qm {
+    @Override // qm, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(cm.M(-2.0f), cm.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

@@ -1,45 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class g27 extends h27 {
-    public final Object a = new Object();
-    public Executor b;
-    public w64 c;
-    public l17 d;
-    public ArrayList e;
+public final /* synthetic */ class g27 implements Runnable {
+    public final /* synthetic */ l47 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ int n;
 
-    public String j() {
-        return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ g27(l47 l47Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = l47Var;
+        this.b = j;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
-    public String k() {
-        return null;
-    }
-
-    public final void l(l17 l17Var, ArrayList arrayList) {
-        if (l17Var == null) {
-            bbd.f("groupRoute must not be null");
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j = this.b;
+        boolean B = gl3.B(j);
+        boolean z = this.c;
+        int i = this.d;
+        byte b = this.e;
+        boolean z2 = z && (i == -1 || (i == 0 && b == 2)) && !B;
+        l47 l47Var = this.a;
+        long j2 = this.h;
+        if (z2 || (this.f == 1 && !B)) {
+            l47Var.f0(b, this.n, j, j2, false);
+        }
+        if (z2) {
             return;
         }
-        synchronized (this.a) {
-            Executor executor = this.b;
-            if (executor != null) {
-                executor.execute(new e27(this, this.c, l17Var, arrayList, (byte) 1));
-            } else {
-                this.d = l17Var;
-                this.e = new ArrayList(arrayList);
-            }
+        if (!z) {
+            l47Var.L1(b, i, j, j2);
         }
+        l47Var.getNotificationCenter().k(v18.Y, Long.valueOf(j), Long.valueOf(j2), Integer.valueOf((z && i == -1) ? 0 : i), Boolean.valueOf(z), Integer.valueOf(b));
     }
-
-    public abstract void m(String str);
-
-    public abstract void n(String str);
-
-    public abstract void o(List list);
 }

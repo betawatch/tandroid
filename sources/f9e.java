@@ -1,22 +1,11 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class f9e extends x43 {
-    public final cn7 b;
+public interface f9e {
+    public static final /* synthetic */ int G = 0;
 
-    public f9e(cn7 cn7Var) {
-        super((byte) 4);
-        this.b = cn7Var;
-    }
-
-    @Override // x43
-    public final Object a(Object obj) {
-        xs5 xs5Var = (xs5) obj;
-        Context b = this.b.b();
-        h65.b.getClass();
-        return new ese(xs5Var, a75.a(b) >= 204700000 ? new hzc(b, xs5Var) : new z41(b, xs5Var), flf.c());
+    static {
+        s8e.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", eaf.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", eaf.d, "com.android.vending.billing.ALTERNATIVE_BILLING", eaf.e}, null);
     }
 }

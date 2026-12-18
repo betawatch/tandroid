@@ -1,26 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class x32 extends rb6 {
-    public final /* synthetic */ js0 r;
+public interface x32 {
+    void C0(TLRPC.User user);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x32(js0 js0Var, Context context) {
-        super(context);
-        this.r = js0Var;
-    }
+    boolean F();
 
-    @Override // rb6
-    public final int k(int i, View view) {
-        return ss9.f(7.0f, ((z32) this.r.R).J.getPaddingTop(), super.k(i, view));
-    }
+    void G0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 
-    @Override // rb6
-    public final int m(int i) {
-        return super.m(i) << 1;
-    }
+    boolean J0();
+
+    void n0();
+
+    void s0();
+
+    void u(o1 o1Var);
+
+    void w0(Object obj);
+
+    void x0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
 }

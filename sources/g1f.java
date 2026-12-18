@@ -1,67 +1,95 @@
 // default package
 
-import java.math.RoundingMode;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class g1f {
-    public static int a(int i, int i2) {
-        long j = i + i2;
-        int i3 = (int) j;
-        if (j == ((long) i3)) {
-            return i3;
-        }
-        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
+public final class g1f extends x8e {
+    private static volatile bje zzbg;
+    private static final g1f zzbir;
+    private oae zzbiq = ake.c;
+
+    static {
+        g1f g1fVar = new g1f();
+        zzbir = g1fVar;
+        x8e.c(g1f.class, g1fVar);
     }
 
-    public static int b(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
+    public static g1f f() {
+        return zzbir;
+    }
+
+    public static g1f g(byte[] bArr) {
+        x8e x8eVar = (x8e) zzbir.a(4);
+        try {
+            uje ujeVar = uje.c;
+            ujeVar.getClass();
+            ujeVar.a(x8eVar.getClass()).c(x8eVar, bArr, 0, bArr.length, new y0e());
+            ujeVar.a(x8eVar.getClass()).b(x8eVar);
+            if (x8eVar.zzex != 0) {
+                throw new RuntimeException();
+            }
+            boolean z = true;
+            byte byteValue = ((Byte) x8eVar.a(1)).byteValue();
+            if (byteValue != 1) {
+                if (byteValue == 0) {
+                    z = false;
+                } else {
+                    z = ujeVar.a(x8eVar.getClass()).g(x8eVar);
+                    x8eVar.a(2);
+                }
+            }
+            if (z) {
+                return (g1f) x8eVar;
+            }
+            throw new xae(new pt2().getMessage());
+        } catch (IOException e) {
+            if (e.getCause() instanceof xae) {
+                throw ((xae) e.getCause());
+            }
+            throw new xae(e.getMessage());
+        } catch (IndexOutOfBoundsException unused) {
+            throw xae.a();
         }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
-        }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (sx5.a[roundingMode.ordinal()]) {
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [bje, java.lang.Object] */
+    @Override // x8e
+    public final Object a(int i) {
+        bje bjeVar;
+        switch (q1f.a[i - 1]) {
             case 1:
-                l4f.b(i4 == 0);
-                return i3;
+                return new g1f();
             case 2:
-                return i3;
+                return new d1f(zzbir);
             case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
+                return new fke(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", f1f.class});
             case 4:
-                break;
+                return zzbir;
             case 5:
-                if (i5 <= 0) {
-                    return i3;
+                bje bjeVar2 = zzbg;
+                if (bjeVar2 != null) {
+                    return bjeVar2;
                 }
-                break;
+                synchronized (g1f.class) {
+                    bje bjeVar3 = zzbg;
+                    bjeVar = bjeVar3;
+                    if (bjeVar3 == null) {
+                        ?? w8eVar = new w8e();
+                        zzbg = w8eVar;
+                        bjeVar = w8eVar;
+                    }
+                }
+                return bjeVar;
             case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
+                return (byte) 1;
             default:
-                j95.i();
-                return 0;
+                hpd.a();
+            case 7:
+                return null;
         }
-        return i3 + i5;
+    }
+
+    public final oae e() {
+        return this.zzbiq;
     }
 }

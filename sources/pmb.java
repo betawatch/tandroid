@@ -1,25 +1,31 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class pmb {
-    public View a;
-    public ImageReceiver b;
-    public ImageReceiver c;
-    public lb9 d;
-    public nmb e;
-    public mmb f;
-    public View g;
-    public float h;
-    public float i;
-    public Paint j;
-    public float k;
-    public ImageReceiver l;
-    public rgb m;
-    public boolean n;
-    public int o;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class pmb implements TextWatcher {
+    public final /* synthetic */ NumberTextView a;
+    public final /* synthetic */ omb b;
+
+    public pmb(NumberTextView numberTextView, omb ombVar) {
+        this.a = numberTextView;
+        this.b = ombVar;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
+        this.b.setErrorText(null);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 }

@@ -1,47 +1,57 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class usf extends hsf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class usf extends Handler {
+    public boolean a;
+    public final bqf b;
+    public final /* synthetic */ WearAuthListenerService c;
 
-    public usf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public usf(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new bqf();
     }
 
-    @Override // hsf, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
+    public final synchronized void a(String str) {
+        if (this.a) {
+            if (Log.isLoggable("WearableLS", 2)) {
+                Log.v("WearableLS", "unbindService: " + str + ", " + String.valueOf(this.c.a));
+            }
+            try {
+                this.c.unbindService(this.b);
+            } catch (RuntimeException e) {
+                Log.e("WearableLS", "Exception when unbinding from local service", e);
+            }
+            this.a = false;
+        }
     }
 
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        ysf ysfVar = new ysf(Executors.callable(runnable, null));
-        return new jsf(ysfVar, this.b.schedule(ysfVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tsf tsfVar = new tsf(runnable);
-        return new jsf(tsfVar, this.b.scheduleAtFixedRate(tsfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        tsf tsfVar = new tsf(runnable);
-        return new jsf(tsfVar, this.b.scheduleWithFixedDelay(tsfVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        ysf ysfVar = new ysf(callable);
-        return new jsf(ysfVar, this.b.schedule(ysfVar, j, timeUnit));
+    @Override // android.os.Handler
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+                }
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
+            }
+        }
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
+        }
     }
 }

@@ -1,57 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class yka extends jic {
-    static {
-        jic.h(new yka());
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class yka extends x98 {
+    public final /* synthetic */ kub c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ bla e;
+
+    public yka(bla blaVar, kub kubVar, Context context) {
+        this.e = blaVar;
+        this.c = kubVar;
+        this.d = context;
     }
 
-    public static kic i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        kic M = kic.M(yka.class);
-        M.d = i;
-        M.k = i4;
-        M.m = charSequence;
-        M.n = charSequence2;
-        M.o = charSequence3;
-        M.C = (i3 << 32) | (i2 & 4294967295L);
-        return M;
+    @Override // x98
+    public final void a(z2d z2dVar, Object obj) {
+        z2dVar.removeView((View) obj);
+        this.e.K.remove(obj);
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        long j = kicVar.C;
-        int i = (int) j;
-        int i2 = (int) (j >>> 32);
-        zka zkaVar = (zka) view;
-        int i3 = kicVar.k;
-        CharSequence charSequence = kicVar.m;
-        CharSequence charSequence2 = kicVar.n;
-        CharSequence charSequence3 = kicVar.o;
-        TextView textView = zkaVar.e;
-        TextView textView2 = zkaVar.f;
-        zkaVar.n = (i == 0 && i2 == 0) ? false : true;
-        zkaVar.c.setVisibility(i3 != 0 ? 0 : 8);
-        textView.setTranslationX(i3 == 0 ? bm.M(2.0f) : 0.0f);
-        textView2.setTranslationX(i3 == 0 ? bm.M(2.0f) : 0.0f);
-        zkaVar.b.b(i, i2);
-        zkaVar.d.setImageResource(i3);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        zkaVar.r = !isEmpty;
-        textView2.setVisibility(isEmpty ? 8 : 0);
-        textView2.setText(charSequence2);
-        zkaVar.setValue(charSequence3);
-        zkaVar.updateColors();
+    @Override // x98
+    public final int b() {
+        return this.e.J.size();
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new zka(context, cybVar);
+    @Override // x98
+    public final Object e(z2d z2dVar, int i) {
+        bla blaVar = this.e;
+        xka xkaVar = new xka(this, this.c, this.d, blaVar.L, new nx9(this, (byte) 5));
+        xkaVar.setTag(Integer.valueOf(i));
+        xkaVar.setShadowDrawable(blaVar.s);
+        xkaVar.setPadding(0, cm.M(16.0f), 0, 0);
+        xkaVar.f(blaVar.H, (ala) blaVar.J.get(i));
+        xkaVar.setListBottomPadding(blaVar.d);
+        z2dVar.addView(xkaVar);
+        blaVar.K.add(xkaVar);
+        return xkaVar;
+    }
+
+    @Override // x98
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

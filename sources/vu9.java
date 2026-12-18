@@ -1,42 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class vu9 extends ViewGroup {
-    public final int a;
-    public final /* synthetic */ wu9 b;
+public final class vu9 implements u4c {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vu9(wu9 wu9Var, Context context) {
-        super(context);
-        this.b = wu9Var;
-        this.a = bm.M(16.0f);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public vu9(StaticLayout staticLayout, Rect rect) {
+        this.b = staticLayout;
+        this.c = rect;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        yu9 yu9Var = this.b.w;
-        int measuredWidth = yu9Var.getMeasuredWidth();
-        int measuredHeight = yu9Var.getMeasuredHeight();
-        int i5 = this.a;
-        yu9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    @Override // u4c, cv7
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (StaticLayout) obj;
+            default:
+                vmd vmdVar = (vmd) obj;
+                wmd wmdVar = vmdVar.h;
+                if (wmdVar != null) {
+                    return wmdVar;
+                }
+                wmd wmdVar2 = new wmd(vmdVar);
+                vmdVar.h = wmdVar2;
+                return wmdVar2;
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = this.a;
-        int max = Math.max(0, size + i3);
-        yu9 yu9Var = this.b.w;
-        yu9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
-        int measuredWidth = yu9Var.getMeasuredWidth();
-        setMeasuredDimension(Math.max(0, measuredWidth - i3), yu9Var.getMeasuredHeight());
+    @Override // u4c
+    public final Rect c() {
+        switch (this.a) {
+            case 0:
+                return (Rect) this.c;
+            default:
+                return null;
+        }
+    }
+
+    @Override // u4c
+    public final CharSequence getPrefix() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // u4c
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((j2a) this.c).a0;
+        }
+    }
+
+    @Override // u4c
+    public final CharSequence getText() {
+        switch (this.a) {
+            case 0:
+                StaticLayout staticLayout = (StaticLayout) this.b;
+                if (staticLayout != null) {
+                    return staticLayout.getText();
+                }
+                return null;
+            default:
+                Layout a = a();
+                if (a != null) {
+                    return a.getText();
+                }
+                return null;
+        }
+    }
+
+    @Override // u4c
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                j2a j2aVar = (j2a) this.c;
+                return (j2aVar.Y - j2aVar.p0) + ((vmd) this.b).b;
+        }
+    }
+
+    @Override // u4c
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((j2a) this.c).Z + ((vmd) this.b).c;
+        }
+    }
+
+    public vu9(j2a j2aVar, vmd vmdVar) {
+        this.c = j2aVar;
+        this.b = vmdVar;
     }
 }

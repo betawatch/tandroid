@@ -1,52 +1,49 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g82 implements cnc {
+public final class g82 implements pn9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cnc b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ g82(cnc cncVar, byte b) {
+    public /* synthetic */ g82(Object obj, byte b) {
         this.a = b;
-        this.b = cncVar;
+        this.b = obj;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        cnc cncVar = this.b;
-        switch (b) {
+    @Override // pn9
+    public final void b(View view) {
+        switch (this.a) {
             case 0:
-                cncVar.a(new bq8((String) obj));
-                break;
-            case 1:
-                b6d b6dVar = (b6d) obj;
-                if (b6dVar != null) {
-                    cncVar.a(b6dVar);
-                    break;
-                }
-                break;
-            case 2:
-                String str = (String) obj;
-                ib5.m("disconnect session", str);
-                cncVar.a(str);
-                break;
-            case 3:
-                int[] iArr = (int[]) obj;
-                boolean z = false;
-                if (iArr.length >= 1 && iArr[0] == 0) {
-                    z = true;
-                }
-                cncVar.a(Boolean.valueOf(z));
-                break;
-            case 4:
-                cncVar.a((TL_stars.StarGift) obj);
                 break;
             default:
-                cncVar.a((Boolean) obj);
+                ((b95) this.b).i++;
                 break;
         }
+    }
+
+    @Override // pn9
+    public final void c(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                if ((view instanceof mn8) && (view.getTag() instanceof Integer)) {
+                    chatAttachAlertPhotoLayout.V.L((mn8) view, ((Integer) view.getTag()).intValue());
+                }
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                chatAttachAlertPhotoLayout.V0(view, chatAttachAlertPhotoLayout.r0());
+                break;
+            default:
+                ((b95) obj).i++;
+                break;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

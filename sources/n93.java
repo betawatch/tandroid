@@ -1,27 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public enum n93 implements ty7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    c(2),
-    d(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF43(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF51(5);
+public final class n93 extends Binder implements IInterface {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    n93(int i) {
-        this.a = i;
+    public n93(c5g c5gVar) {
+        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
+        this.b = new Handler(Looper.getMainLooper());
     }
 
-    @Override // ty7
-    public final int a() {
-        return this.a;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        byte b = 4;
+        switch (this.a) {
+            case 0:
+                Handler handler = (Handler) this.b;
+                if (i == 2) {
+                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                    handler.post(new rw(this, parcel.readInt(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null));
+                    parcel2.writeNoException();
+                    break;
+                } else {
+                    byte b2 = 3;
+                    if (i == 3) {
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        handler.post(new rw(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b2));
+                        parcel2.writeNoException();
+                        break;
+                    } else if (i == 4) {
+                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                        handler.post(new rw(this, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b));
+                        parcel2.writeNoException();
+                        break;
+                    } else {
+                        byte b3 = 5;
+                        if (i == 5) {
+                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
+                            handler.post(new rw(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b3));
+                            parcel2.writeNoException();
+                            break;
+                        } else if (i == 1598968902) {
+                            parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
+                            break;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            default:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                }
+                if (i == 1) {
+                    ((hzf) this.b).a((Status) r6e.a(parcel, Status.CREATOR));
+                    break;
+                } else if (i == 2) {
+                    break;
+                } else if (i == 4) {
+                    break;
+                }
+                break;
+        }
+        return true;
+    }
+
+    public n93(hzf hzfVar) {
+        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
+        this.b = hzfVar;
     }
 }

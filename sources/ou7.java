@@ -1,622 +1,536 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ou7 extends xjc implements qv7 {
-    public nu7 F;
-    public int H;
-    public final yl4 e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean x;
-    public final ArrayList r = new ArrayList();
-    public final HashSet s = new HashSet();
-    public final HashSet w = new HashSet();
-    public final ArrayList y = new ArrayList();
-    public final HashSet E = new HashSet();
-    public final HashSet G = new HashSet();
-    public int I = -1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ou7 implements x04 {
+    public String e;
+    public rkc f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final jd8 a = new jd8(2, new byte[15]);
+    public final eg1 b = new eg1();
+    public final jd8 c = new jd8();
+    public final p11 p = new p11();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-    public ou7(yl4 yl4Var) {
-        this.e = yl4Var;
-    }
-
-    public static td4 f0(String str) {
-        td4 td4Var = new td4("settings_".concat(str), str);
-        td4Var.d = true;
-        return td4Var;
-    }
-
-    @Override // xjc
-    public final void a0(ArrayList arrayList, vjc vjcVar) {
-        int i = 0;
-        arrayList.add(kic.G(13, 0));
-        if (this.x) {
-            ArrayList arrayList2 = this.r;
-            if (!arrayList2.isEmpty()) {
-                arrayList.add(kic.v(ki6.M0(2131747926, null)));
-                td4 f0 = f0("interests");
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
-                    String valueOf = String.valueOf(interestCategory.id);
-                    rd4 rd4Var = new rd4(interestCategory.title, valueOf, interestCategory.emoji);
-                    rd4Var.d = interestCategory.emoji_document_id;
-                    f0.i.add(rd4Var);
-                    if (this.s.contains(Integer.valueOf(interestCategory.id))) {
-                        f0.j.add(valueOf);
-                    }
-                }
-                f0.k = new ku7(this, (byte) 2);
-                arrayList.add(sd4.i(f0));
-                arrayList.add(kic.E(ki6.M0(2131747925, null)));
-            }
-        }
-        boolean p = getUserConfig().p();
-        boolean z = p && hu7.e(this.currentAccount).d;
-        byte b = 3;
-        if (p) {
-            if (this.F == null) {
-                nu7 nu7Var = new nu7(this, getParentActivity(), getResourceProvider());
-                this.F = nu7Var;
-                TextView[] textViewArr = {nu7Var.c, nu7Var.d};
-                for (int i3 = 0; i3 < 2; i3++) {
-                    TextView textView = textViewArr[i3];
-                    textView.setTextSize(1, 15.0f);
-                    textView.setTypeface(bm.o());
-                }
-                this.F.setPadding(bm.M(20.0f), bm.M(15.0f), bm.M(21.0f), bm.M(4.0f));
-                this.F.setLayoutParams(new ViewGroup.LayoutParams(-1, -2));
-            }
-            String l = vu7.l(this.currentAccount);
-            String A0 = bec.A0(bec.F0(l, null, null, true));
-            this.F.a(ki6.M0(2131747919, null).concat(" "), A0 == null ? l : A0, null, new gc7(this, b), false, null, null);
-            this.F.updateColors();
-            arrayList.add(kic.j(10, this.F));
-            kic i4 = kic.i(2, ki6.M0(2131747920, null));
-            i4.N(z);
-            arrayList.add(i4);
-            arrayList.add(kic.G(11, bm.M(14.0f)));
-        }
-        if (z) {
-            arrayList.add(kic.v(ki6.M0(2131747903, null)));
-            td4 f02 = f0("languages");
-            pt7.i0(f02, this.currentAccount, this.G);
-            f02.k = new ku7(this, (byte) 3);
-            arrayList.add(sd4.i(f02));
-            arrayList.add(kic.G(12, bm.M(14.0f)));
-        }
-        kic i5 = kic.i(1, ki6.M0(2131747928, null));
-        i5.N(hu7.e(this.currentAccount).a);
-        arrayList.add(i5);
-        arrayList.add(kic.E(ki6.M0(2131747927, null)));
-        ArrayList arrayList3 = this.y;
-        if (!arrayList3.isEmpty()) {
-            arrayList.add(kic.v(ki6.M0(2131747933, null)));
-            td4 f03 = f0("folders");
-            int size2 = arrayList3.size();
-            while (i < size2) {
-                Object obj2 = arrayList3.get(i);
-                i++;
-                ti7 ti7Var = (ti7) obj2;
-                f03.i.add(new rd4(ti7Var.b, String.valueOf(ti7Var.a), null));
-                if (this.E.contains(Integer.valueOf(ti7Var.a))) {
-                    f03.j.add(String.valueOf(ti7Var.a));
-                }
-            }
-            f03.k = new ku7(this, (byte) 4);
-            arrayList.add(sd4.i(f03));
-            arrayList.add(kic.E(ki6.M0(2131747932, null)));
-        }
-        if (this.H > 0) {
-            String M0 = ki6.M0(2131747931, null);
-            String valueOf2 = String.valueOf(this.H);
-            kic kicVar = new kic(43);
-            kicVar.d = 3;
-            kicVar.m = M0;
-            kicVar.n = valueOf2;
-            arrayList.add(kicVar);
-            arrayList.add(kic.E(ki6.M0(2131747929, null)));
-        }
-    }
-
-    @Override // xjc
-    public final CharSequence b0() {
-        return ki6.M0(2131747934, null);
-    }
-
-    @Override // xjc
-    public final void c0(kic kicVar, View view) {
-        int i = kicVar.d;
-        if (i == 3) {
-            presentFragment(new vt7(new ku7(this, (byte) 5)));
-            return;
-        }
-        if (i == 1) {
-            int i2 = this.currentAccount;
-            boolean z = !hu7.e(i2).a;
-            if (!oj7.s1(i2).a4.getBoolean("news_src_archive_answered", false)) {
-                oj7.s1(i2).a4.edit().putBoolean("news_src_archive_answered", true).apply();
-            }
-            hu7 e = hu7.e(i2);
-            e.a = z;
-            e.q(i2);
-            this.h = true;
-        } else {
-            if (i != 2) {
-                return;
-            }
-            boolean z2 = hu7.e(this.currentAccount).d;
-            boolean z3 = !z2;
-            if (!z2 && hu7.g(this.currentAccount) == null) {
-                HashSet hashSet = this.G;
-                hashSet.clear();
-                hashSet.addAll(hu7.c(this.currentAccount));
-                hu7.o(this.currentAccount, hashSet);
-            }
-            int i3 = this.currentAccount;
-            if (!oj7.s1(i3).a4.getBoolean("news_tr_answered", false)) {
-                oj7.s1(i3).a4.edit().putBoolean("news_tr_answered", true).apply();
-            }
-            hu7 e2 = hu7.e(i3);
-            e2.d = z3;
-            e2.q(i3);
-            this.n = true;
-        }
-        this.f = true;
-        this.a.h3.O(true);
-    }
-
-    @Override // xjc, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.y1();
-        this.a.setSectionsDrawBackground(true);
-        za zaVar = this.a;
-        mu7 mu7Var = new mu7(this);
-        mu7Var.m = false;
-        mu7Var.C = true;
-        mu7Var.o(f73.h);
-        mu7Var.n(350L);
-        zaVar.setItemAnimator(mu7Var);
-        return this.fragmentView;
-    }
-
-    @Override // xjc
-    public final boolean d0(kic kicVar, View view) {
-        return false;
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.R) {
-            if (!this.h) {
-                HashSet hashSet = this.E;
-                hashSet.clear();
-                HashSet hashSet2 = new HashSet(hu7.e(this.currentAccount).b);
-                ArrayList arrayList = this.y;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    ti7 ti7Var = (ti7) obj;
-                    if (hashSet2.isEmpty() || hashSet2.contains(Integer.valueOf(ti7Var.a))) {
-                        hashSet.add(Integer.valueOf(ti7Var.a));
-                    }
-                }
-            }
-            if (!this.n) {
-                HashSet hashSet3 = this.G;
-                hashSet3.clear();
-                HashSet g = hu7.g(this.currentAccount);
-                if (g != null) {
-                    hashSet3.addAll(g);
-                } else {
-                    hashSet3.addAll(hu7.c(this.currentAccount));
-                }
-            }
-            za zaVar = this.a;
-            if (zaVar != null) {
-                zaVar.h3.O(true);
-            }
-        }
-    }
-
-    public final void e0() {
-        this.f = true;
-        this.a.h3.O(true);
-    }
-
-    public final /* synthetic */ void g0(HashSet hashSet) {
-        HashSet hashSet2 = this.G;
-        hashSet2.clear();
-        hashSet2.addAll(hashSet);
-        hu7.o(this.currentAccount, hashSet2);
-        this.n = true;
-        e0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final gg9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    public final void h0(String str) {
-        if (str.equals(vu7.l(this.currentAccount))) {
-            return;
-        }
-        boolean equals = "more".equals(str);
-        HashSet hashSet = this.G;
-        if (equals) {
-            y5f.b(this, vd4.P, vu7.l(this.currentAccount), new HashSet(hashSet), null, new ku7(this, (byte) 0));
-            return;
-        }
-        if (!hashSet.remove(str)) {
-            hashSet.add(str);
-        }
-        hu7.o(this.currentAccount, hashSet);
-        this.n = true;
-        e0();
-    }
-
-    public final void i0(String str) {
-        int parseInt = Integer.parseInt(str);
-        Integer valueOf = Integer.valueOf(parseInt);
-        HashSet hashSet = this.E;
-        if (hashSet.contains(valueOf) && hashSet.size() == 1) {
-            return;
-        }
-        if (!hashSet.remove(Integer.valueOf(parseInt))) {
-            hashSet.add(Integer.valueOf(parseInt));
-        }
-        HashSet hashSet2 = new HashSet();
-        ArrayList arrayList = this.y;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            hashSet2.add(Integer.valueOf(((ti7) obj).a));
-        }
-        hu7.n(this.currentAccount, hashSet2, hashSet);
-        this.h = true;
-        e0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0(TLObject tLObject) {
-        za zaVar;
-        if (tLObject instanceof TL_feed.TL_interestCategories) {
-            TL_feed.TL_interestCategories tL_interestCategories = (TL_feed.TL_interestCategories) tLObject;
-            int i = this.currentAccount;
-            hu7 e = hu7.e(i);
-            e.i = true;
-            e.h = tL_interestCategories;
-            e.r(i);
-            if (!n0(tL_interestCategories) || (zaVar = this.a) == null) {
-                return;
-            }
-            zaVar.h3.O(true);
-        }
-    }
-
-    public final void k0(TLObject tLObject) {
-        if (tLObject instanceof TL_feed.HiddenChannels) {
-            int i = ((TL_feed.HiddenChannels) tLObject).count;
-            if (i == 0) {
-                int i2 = this.currentAccount;
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = hu7.e(i2).g;
-                arrayList2.clear();
-                arrayList2.addAll(arrayList);
-            }
-            if (i != this.H) {
-                this.H = i;
-                za zaVar = this.a;
-                if (zaVar != null) {
-                    zaVar.h3.O(true);
-                }
-            }
-        }
-    }
-
-    public final void l0() {
-        y5f.b(this, this.F.b, vu7.l(this.currentAccount), null, new ku7(this, (byte) 1), null);
-    }
-
-    public final void m0(String str) {
-        int i = this.currentAccount;
-        hu7 e = hu7.e(i);
-        e.e = str;
-        e.q(i);
-        this.n = true;
-        e0();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0075  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0402  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x045e A[SYNTHETIC] */
+    @Override // x04
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean n0(TL_feed.TL_interestCategories tL_interestCategories) {
-        boolean z;
-        HashSet hashSet;
-        boolean equals;
-        ArrayList j = hu7.j(tL_interestCategories.categories);
-        HashSet hashSet2 = new HashSet(tL_interestCategories.selected);
-        int size = j.size();
-        ArrayList arrayList = this.r;
-        if (size == arrayList.size()) {
-            for (int i = 0; i < j.size(); i++) {
-                TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) j.get(i);
-                TL_feed.InterestCategory interestCategory2 = (TL_feed.InterestCategory) arrayList.get(i);
-                if (interestCategory.id == interestCategory2.id && TextUtils.equals(interestCategory.title, interestCategory2.title) && TextUtils.equals(interestCategory.emoji, interestCategory2.emoji) && interestCategory.emoji_document_id == interestCategory2.emoji_document_id) {
-                }
-            }
-            z = true;
-            HashSet hashSet3 = this.s;
-            hashSet = this.w;
-            equals = hashSet3.equals(hashSet);
-            if (!z && this.x && (!equals || hashSet2.equals(hashSet))) {
-                return false;
-            }
-            arrayList.clear();
-            arrayList.addAll(j);
-            if (equals) {
-                hashSet3.clear();
-                hashSet3.addAll(hashSet2);
-            }
-            hashSet.clear();
-            hashSet.addAll(hashSet2);
-            this.x = true;
-            return true;
-        }
-        z = false;
-        HashSet hashSet32 = this.s;
-        hashSet = this.w;
-        equals = hashSet32.equals(hashSet);
-        if (!z) {
-        }
-        arrayList.clear();
-        arrayList.addAll(j);
-        if (equals) {
-        }
-        hashSet.clear();
-        hashSet.addAll(hashSet2);
-        this.x = true;
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        ArrayList d = hu7.d(this.currentAccount);
-        ArrayList arrayList = this.y;
-        arrayList.addAll(d);
-        final byte b = 0;
-        if (arrayList.isEmpty()) {
-            ArrayList T0 = getMessagesController().T0();
-            int size = T0.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = T0.get(i);
-                i++;
-                ti7 ti7Var = (ti7) obj;
-                if (hu7.i(ti7Var)) {
-                    arrayList.add(ti7Var);
-                }
-            }
-        }
-        HashSet hashSet = new HashSet(hu7.e(this.currentAccount).b);
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList.get(i2);
-            i2++;
-            ti7 ti7Var2 = (ti7) obj2;
-            if (hashSet.isEmpty() || hashSet.contains(Integer.valueOf(ti7Var2.a))) {
-                this.E.add(Integer.valueOf(ti7Var2.a));
-            }
-        }
-        HashSet g = hu7.g(this.currentAccount);
-        HashSet hashSet2 = this.G;
-        if (g != null) {
-            hashSet2.addAll(g);
-        } else {
-            hashSet2.addAll(hu7.c(this.currentAccount));
-        }
-        TL_feed.TL_feed_getHiddenChannels tL_feed_getHiddenChannels = new TL_feed.TL_feed_getHiddenChannels();
-        final byte b2 = 1;
-        tL_feed_getHiddenChannels.limit = 1;
-        getConnectionsManager().sendRequest(tL_feed_getHiddenChannels, new RequestDelegate(this) { // from class: iu7
-            public final /* synthetic */ ou7 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                byte b3 = b2;
-                final ou7 ou7Var = this.b;
-                switch (b3) {
-                    case 0:
-                        final byte b4 = 0;
-                        bm.f3(new Runnable() { // from class: ju7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b5 = b4;
-                                TLObject tLObject2 = tLObject;
-                                ou7 ou7Var2 = ou7Var;
-                                switch (b5) {
-                                    case 0:
-                                        ou7Var2.j0(tLObject2);
-                                        break;
-                                    default:
-                                        ou7Var2.k0(tLObject2);
-                                        break;
+    public final void b(jd8 jd8Var) {
+        int i;
+        byte b;
+        int i2;
+        int i3;
+        int i4;
+        char c;
+        byte[] bArr;
+        double d;
+        int i5;
+        long j;
+        this.f.getClass();
+        while (jd8Var.a() > 0) {
+            byte b2 = this.d;
+            int i6 = 8;
+            int i7 = 3;
+            int i8 = 1;
+            if (b2 != 0) {
+                jd8 jd8Var2 = this.c;
+                p11 p11Var = this.p;
+                if (b2 == 1) {
+                    int a = jd8Var.a();
+                    jd8 jd8Var3 = this.a;
+                    int min = Math.min(a, jd8Var3.a());
+                    jd8Var.k(jd8Var3.b, min, jd8Var3.a);
+                    jd8Var3.O(min);
+                    if (jd8Var3.a() == 0) {
+                        int i9 = jd8Var3.c;
+                        byte[] bArr2 = jd8Var3.a;
+                        eg1 eg1Var = this.b;
+                        eg1Var.j(i9, bArr2);
+                        eg1Var.d();
+                        int a2 = ggf.a(eg1Var, 3, 8, 8);
+                        p11Var.b = a2;
+                        if (a2 != -1) {
+                            sef.a(sef.a(3L, 255L), 4294967296L);
+                            if (eg1Var.b() >= 2) {
+                                long h = eg1Var.h(2);
+                                if (h == 3) {
+                                    if (eg1Var.b() >= 8) {
+                                        long h2 = eg1Var.h(8);
+                                        h += h2;
+                                        if (h2 == 255) {
+                                            if (eg1Var.b() >= 32) {
+                                                h = eg1Var.h(32) + h;
+                                            }
+                                        }
+                                    }
+                                }
+                                j = h;
+                                p11Var.c = j;
+                                if (j != -1) {
+                                    if (j > 16) {
+                                        throw md8.d("Contains sub-stream with an invalid packet label " + p11Var.c);
+                                    }
+                                    if (j == 0) {
+                                        int i10 = p11Var.b;
+                                        if (i10 == 1) {
+                                            throw md8.a("Mpegh3daConfig packet with invalid packet label 0", null);
+                                        }
+                                        if (i10 == 2) {
+                                            throw md8.a("Mpegh3daFrame packet with invalid packet label 0", null);
+                                        }
+                                        if (i10 == 17) {
+                                            throw md8.a("AudioTruncation packet with invalid packet label 0", null);
+                                        }
+                                    }
+                                    int a3 = ggf.a(eg1Var, 11, 24, 24);
+                                    p11Var.d = a3;
+                                    if (a3 != -1) {
+                                        this.n = 0;
+                                        this.o = a3 + i9 + this.o;
+                                        jd8Var3.N(0);
+                                        this.f.e(jd8Var3.c, jd8Var3);
+                                        jd8Var3.K(2);
+                                        jd8Var2.K(p11Var.d);
+                                        this.m = true;
+                                        this.d = (byte) 2;
+                                    }
                                 }
                             }
-                        });
-                        break;
-                    default:
-                        final byte b5 = 1;
-                        bm.f3(new Runnable() { // from class: ju7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                TLObject tLObject2 = tLObject;
-                                ou7 ou7Var2 = ou7Var;
-                                switch (b52) {
+                            j = -1;
+                            p11Var.c = j;
+                            if (j != -1) {
+                            }
+                        }
+                        int i11 = jd8Var3.c;
+                        if (i11 < 15) {
+                            jd8Var3.M(i11 + 1);
+                            this.m = false;
+                        }
+                    } else {
+                        this.m = false;
+                    }
+                } else {
+                    if (b2 != 2) {
+                        wzb.a();
+                        return;
+                    }
+                    int i12 = p11Var.b;
+                    if (i12 == 1 || i12 == 17) {
+                        int i13 = jd8Var.b;
+                        int min2 = Math.min(jd8Var.a(), jd8Var2.a());
+                        jd8Var.k(jd8Var2.b, min2, jd8Var2.a);
+                        jd8Var2.O(min2);
+                        jd8Var.N(i13);
+                    }
+                    int min3 = Math.min(jd8Var.a(), p11Var.d - this.n);
+                    this.f.e(min3, jd8Var);
+                    int i14 = this.n + min3;
+                    this.n = i14;
+                    if (i14 != p11Var.d) {
+                        continue;
+                    } else {
+                        int i15 = p11Var.b;
+                        if (i15 == 1) {
+                            byte[] bArr3 = jd8Var2.a;
+                            eg1 eg1Var2 = new eg1(bArr3.length, bArr3);
+                            int f = eg1Var2.f(8);
+                            int f2 = eg1Var2.f(5);
+                            if (f2 != 31) {
+                                switch (f2) {
                                     case 0:
-                                        ou7Var2.j0(tLObject2);
+                                        i3 = 96000;
                                         break;
+                                    case 1:
+                                        i3 = 88200;
+                                        break;
+                                    case 2:
+                                        i3 = 64000;
+                                        break;
+                                    case 3:
+                                        i3 = 48000;
+                                        break;
+                                    case 4:
+                                        i3 = 44100;
+                                        break;
+                                    case 5:
+                                        i3 = 32000;
+                                        break;
+                                    case 6:
+                                        i3 = 24000;
+                                        break;
+                                    case 7:
+                                        i3 = 22050;
+                                        break;
+                                    case 8:
+                                        i3 = te1.AUDIO_CONTENT_SAMPLING_RATE;
+                                        break;
+                                    case 9:
+                                        i3 = 12000;
+                                        break;
+                                    case 10:
+                                        i3 = 11025;
+                                        break;
+                                    case 11:
+                                        i3 = 8000;
+                                        break;
+                                    case 12:
+                                        i3 = 7350;
+                                        break;
+                                    case 13:
+                                    case 14:
                                     default:
-                                        ou7Var2.k0(tLObject2);
+                                        throw md8.d("Unsupported sampling rate index " + f2);
+                                    case 15:
+                                        i3 = 57600;
+                                        break;
+                                    case 16:
+                                        i3 = 51200;
+                                        break;
+                                    case 17:
+                                        i3 = 40000;
+                                        break;
+                                    case 18:
+                                        i3 = 38400;
+                                        break;
+                                    case 19:
+                                        i3 = 34150;
+                                        break;
+                                    case 20:
+                                        i3 = 28800;
+                                        break;
+                                    case 21:
+                                        i3 = 25600;
+                                        break;
+                                    case 22:
+                                        i3 = 20000;
+                                        break;
+                                    case 23:
+                                        i3 = 19200;
+                                        break;
+                                    case 24:
+                                        i3 = 17075;
+                                        break;
+                                    case 25:
+                                        i3 = 14400;
+                                        break;
+                                    case 26:
+                                        i3 = 12800;
+                                        break;
+                                    case 27:
+                                        i3 = 9600;
                                         break;
                                 }
+                            } else {
+                                i3 = eg1Var2.f(24);
                             }
-                        });
-                        break;
+                            int f3 = eg1Var2.f(3);
+                            if (f3 == 0) {
+                                i4 = 768;
+                            } else if (f3 == 1) {
+                                i4 = 1024;
+                            } else if (f3 == 2 || f3 == 3) {
+                                i4 = 2048;
+                            } else {
+                                if (f3 != 4) {
+                                    throw md8.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                }
+                                i4 = TLObject.FLAG_12;
+                            }
+                            int i16 = i4;
+                            if (f3 == 0 || f3 == 1) {
+                                c = 0;
+                            } else if (f3 == 2) {
+                                c = 2;
+                            } else if (f3 == 3) {
+                                c = 3;
+                            } else {
+                                if (f3 != 4) {
+                                    throw md8.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                }
+                                c = 1;
+                            }
+                            eg1Var2.n(2);
+                            ggf.c(eg1Var2);
+                            int f4 = eg1Var2.f(5);
+                            int i17 = 0;
+                            int i18 = 0;
+                            while (true) {
+                                int i19 = i8;
+                                int i20 = 16;
+                                if (i17 < f4 + 1) {
+                                    int f5 = eg1Var2.f(3);
+                                    i18 = ggf.a(eg1Var2, 5, 8, 16) + 1 + i18;
+                                    if ((f5 == 0 || f5 == 2) && eg1Var2.e()) {
+                                        ggf.c(eg1Var2);
+                                    }
+                                    i17++;
+                                    i8 = i19;
+                                } else {
+                                    int a4 = ggf.a(eg1Var2, 4, 8, 16) + 1;
+                                    eg1Var2.m();
+                                    int i21 = 0;
+                                    while (i21 < a4) {
+                                        int f6 = eg1Var2.f(2);
+                                        if (f6 == 0) {
+                                            eg1Var2.n(i7);
+                                            if (eg1Var2.e()) {
+                                                eg1Var2.n(13);
+                                            }
+                                            if (c > 0) {
+                                                ggf.b(eg1Var2);
+                                            }
+                                        } else if (f6 == i19) {
+                                            eg1Var2.n(i7);
+                                            if (eg1Var2.e()) {
+                                                eg1Var2.n(13);
+                                                eg1Var2.m();
+                                            }
+                                            if (c > 0) {
+                                                ggf.b(eg1Var2);
+                                                i5 = eg1Var2.f(2);
+                                            } else {
+                                                i5 = 0;
+                                            }
+                                            if (i5 > 0) {
+                                                eg1Var2.n(6);
+                                                int f7 = eg1Var2.f(2);
+                                                eg1Var2.n(4);
+                                                if (eg1Var2.e()) {
+                                                    eg1Var2.n(5);
+                                                }
+                                                if (i5 == 2 || i5 == i7) {
+                                                    eg1Var2.n(6);
+                                                }
+                                                if (f7 == 2) {
+                                                    eg1Var2.m();
+                                                }
+                                            }
+                                            int floor = ((int) Math.floor(Math.log(i18 - 1) / 0.6931471805599453d)) + 1;
+                                            int f8 = eg1Var2.f(2);
+                                            if (f8 > 0 && eg1Var2.e()) {
+                                                eg1Var2.n(floor);
+                                            }
+                                            if (eg1Var2.e()) {
+                                                eg1Var2.n(floor);
+                                            }
+                                            if (c == 0 && f8 == 0) {
+                                                eg1Var2.m();
+                                            }
+                                        } else if (f6 == i7) {
+                                            ggf.a(eg1Var2, 4, i6, i20);
+                                            int a5 = ggf.a(eg1Var2, 4, i6, i20);
+                                            if (eg1Var2.e()) {
+                                                ggf.a(eg1Var2, i6, i20, 0);
+                                            }
+                                            eg1Var2.m();
+                                            if (a5 > 0) {
+                                                eg1Var2.n(a5 << 3);
+                                            }
+                                        }
+                                        i21++;
+                                        i6 = 8;
+                                        i7 = 3;
+                                        i20 = 16;
+                                        i19 = 1;
+                                    }
+                                    if (eg1Var2.e()) {
+                                        int i22 = 8;
+                                        int a6 = ggf.a(eg1Var2, 2, 4, 8) + 1;
+                                        int i23 = 0;
+                                        bArr = null;
+                                        while (i23 < a6) {
+                                            int a7 = ggf.a(eg1Var2, 4, i22, 16);
+                                            int a8 = ggf.a(eg1Var2, 4, i22, 16);
+                                            if (a7 == 7) {
+                                                int f9 = eg1Var2.f(4) + 1;
+                                                eg1Var2.n(4);
+                                                byte[] bArr4 = new byte[f9];
+                                                int i24 = 0;
+                                                while (i24 < f9) {
+                                                    bArr4[i24] = (byte) eg1Var2.f(i22);
+                                                    i24++;
+                                                    i22 = 8;
+                                                }
+                                                bArr = bArr4;
+                                            } else {
+                                                eg1Var2.n(a8 << 3);
+                                            }
+                                            i23++;
+                                            i22 = 8;
+                                        }
+                                    } else {
+                                        bArr = null;
+                                    }
+                                    switch (i3) {
+                                        case 14700:
+                                        case te1.AUDIO_CONTENT_SAMPLING_RATE /* 16000 */:
+                                            d = 3.0d;
+                                            break;
+                                        case 22050:
+                                        case 24000:
+                                            d = 2.0d;
+                                            break;
+                                        case 29400:
+                                        case 32000:
+                                        case 58800:
+                                        case 64000:
+                                            d = 1.5d;
+                                            break;
+                                        case 44100:
+                                        case 48000:
+                                        case 88200:
+                                        case 96000:
+                                            d = 1.0d;
+                                            break;
+                                        default:
+                                            throw md8.d("Unsupported sampling rate " + i3);
+                                    }
+                                    this.q = (int) (i3 * d);
+                                    this.r = (int) (i16 * d);
+                                    long j2 = this.t;
+                                    long j3 = p11Var.c;
+                                    if (j2 != j3) {
+                                        this.t = j3;
+                                        String concat = f != -1 ? "mhm1".concat(String.format(".%02X", Integer.valueOf(f))) : "mhm1";
+                                        hp9 v = (bArr == null || bArr.length <= 0) ? null : uz5.v(ovc.b, bArr);
+                                        dw4 dw4Var = new dw4();
+                                        dw4Var.a = this.e;
+                                        dw4Var.r = ns7.n("video/mp2t");
+                                        dw4Var.s = ns7.n("audio/mhm1");
+                                        dw4Var.O = this.q;
+                                        dw4Var.k = concat;
+                                        dw4Var.v = v;
+                                        this.f.g(new ew4(dw4Var));
+                                    }
+                                    b = 1;
+                                    this.u = true;
+                                }
+                            }
+                        } else {
+                            if (i15 == 17) {
+                                byte[] bArr5 = jd8Var2.a;
+                                eg1 eg1Var3 = new eg1(bArr5.length, bArr5);
+                                if (eg1Var3.e()) {
+                                    eg1Var3.n(2);
+                                    i2 = eg1Var3.f(13);
+                                } else {
+                                    i2 = 0;
+                                }
+                                this.s = i2;
+                            } else if (i15 == 2) {
+                                if (this.u) {
+                                    this.j = false;
+                                    i = 1;
+                                } else {
+                                    i = 0;
+                                }
+                                double d2 = ((this.r - this.s) * 1000000.0d) / this.q;
+                                long round = Math.round(this.g);
+                                if (this.i) {
+                                    this.i = false;
+                                    this.g = this.h;
+                                } else {
+                                    this.g += d2;
+                                }
+                                this.f.a(round, i, this.o, 0, null);
+                                this.u = false;
+                                this.s = 0;
+                                this.o = 0;
+                            }
+                            b = 1;
+                        }
+                        this.d = b;
+                    }
+                }
+            } else {
+                int i25 = this.k;
+                if ((i25 & 2) == 0) {
+                    jd8Var.N(jd8Var.c);
+                } else {
+                    if ((i25 & 4) == 0) {
+                        while (jd8Var.a() > 0) {
+                            int i26 = this.l << 8;
+                            this.l = i26;
+                            int A = i26 | jd8Var.A();
+                            this.l = A;
+                            if ((A & 16777215) == 12583333) {
+                                jd8Var.N(jd8Var.b - 3);
+                                this.l = 0;
+                            }
+                        }
+                    }
+                    this.d = (byte) 1;
                 }
             }
-        });
-        TL_feed.TL_interestCategories f = hu7.f(this.currentAccount);
-        if (f != null) {
-            n0(f);
         }
-        int i3 = this.currentAccount;
-        ConnectionsManager.getInstance(i3).sendRequest(new TL_feed.TL_feed_getSettings(), new nx0(i3, (byte) 3));
-        getConnectionsManager().sendRequest(new TL_feed.TL_feed_getInterestCategories(), new RequestDelegate(this) { // from class: iu7
-            public final /* synthetic */ ou7 b;
+    }
 
-            {
-                this.b = this;
+    @Override // x04
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override // x04
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
+        }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
             }
-
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-                byte b3 = b;
-                final ou7 ou7Var = this.b;
-                switch (b3) {
-                    case 0:
-                        final byte b4 = 0;
-                        bm.f3(new Runnable() { // from class: ju7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b4;
-                                TLObject tLObject2 = tLObject;
-                                ou7 ou7Var2 = ou7Var;
-                                switch (b52) {
-                                    case 0:
-                                        ou7Var2.j0(tLObject2);
-                                        break;
-                                    default:
-                                        ou7Var2.k0(tLObject2);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    default:
-                        final byte b5 = 1;
-                        bm.f3(new Runnable() { // from class: ju7
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                TLObject tLObject2 = tLObject;
-                                ou7 ou7Var2 = ou7Var;
-                                switch (b52) {
-                                    case 0:
-                                        ou7Var2.j0(tLObject2);
-                                        break;
-                                    default:
-                                        ou7Var2.k0(tLObject2);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                }
-            }
-        });
-        getNotificationCenter().a(this, uv7.R);
-        return super.onFragmentCreate();
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        yl4 yl4Var;
-        getNotificationCenter().n(this, uv7.R);
-        super.onFragmentDestroy();
-        boolean z = this.x;
-        HashSet hashSet = this.s;
-        boolean z2 = (!z || hashSet.isEmpty() || hashSet.equals(this.w)) ? false : true;
-        boolean z3 = this.h;
-        boolean z4 = this.f;
-        boolean z5 = z4 || z2;
-        if (z4 && (yl4Var = this.e) != null) {
-            pt7 pt7Var = (pt7) yl4Var.b;
-            pt7Var.n0 = null;
-            lt7[] lt7VarArr = pt7Var.b;
-            pt7Var.Z1(lt7VarArr[0]);
-            pt7Var.Z1(lt7VarArr[1]);
-            pt7Var.q0();
-        }
-        int i = this.currentAccount;
-        int[] iArr = {1};
-        lu7 lu7Var = new lu7(new boolean[]{false}, iArr, z5, this.e, z3);
-        if (z2) {
-            iArr[0] = 2;
-            TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories = new TL_feed.TL_feed_setInterestCategories();
-            tL_feed_setInterestCategories.category_ids.addAll(hashSet);
-            ConnectionsManager.getInstance(i).sendRequest(tL_feed_setInterestCategories, new zh7(i, (Object) tL_feed_setInterestCategories, (Object) lu7Var, (byte) 12));
-        }
-        if (z3) {
-            iArr[0] = iArr[0] + 1;
-            hu7.l(i, lu7Var);
-        }
-        if (this.n) {
-            iArr[0] = iArr[0] + 1;
-            hu7.k(i, lu7Var);
-        }
-        lu7Var.a(Boolean.TRUE);
+    @Override // x04
+    public final void h(re4 re4Var, mpc mpcVar) {
+        mpcVar.a();
+        mpcVar.b();
+        this.e = mpcVar.e;
+        mpcVar.b();
+        this.f = re4Var.I1(mpcVar.d, 1);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        int i = this.I;
-        this.I = -1;
-        if (i < 0 || i == this.H) {
-            return;
-        }
-        bm.g3(new mi7((Object) this, i, (byte) 5), i == 0 ? 320L : 0L);
+    @Override // x04
+    public final void e() {
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // x04
+    public final void f() {
     }
 }

@@ -1,41 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class zsb implements gs4 {
+    public final /* synthetic */ qtb a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public class zsb {
-    public int a;
-    public int b;
-    public int c;
-
-    public zsb() {
-        c();
+    public zsb(qtb qtbVar) {
+        this.a = qtbVar;
     }
 
-    public int a(itb itbVar, btb btbVar, usb usbVar, int i, boolean z) {
-        return this.a - usbVar.a(btbVar, i);
+    @Override // gs4
+    public final void setInvert(float f) {
+        qtb qtbVar = this.a;
+        cm.m3(qtbVar.n, f > 0.5f);
+        cm.p3(qtbVar.n, f > 0.5f);
     }
 
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            usb usbVar = itb.U;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
-        }
-        return this.a + this.b;
+    @Override // gs4
+    public final void invalidate() {
     }
 }

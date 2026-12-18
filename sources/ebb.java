@@ -1,48 +1,112 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ebb {
-    public final qo4 a;
-    public hb6 b;
-    public final int c;
-    public final /* synthetic */ fbb d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ebb extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final hn d;
+    private final Path e;
+    public final qhb f;
+    public int g;
+    public int h;
 
-    public ebb(fbb fbbVar, int i) {
-        this.d = fbbVar;
-        this.c = i;
-        qo4 qo4Var = new qo4(fbbVar.getContext());
-        qo4Var.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        qo4Var.e = textPaint;
-        qo4Var.f = new Paint(1);
+    public ebb() {
         Paint paint = new Paint(1);
-        qo4Var.h = paint;
         Paint paint2 = new Paint(1);
-        qo4Var.n = paint2;
-        qo4Var.x = bm.M(35.0f);
-        qo4Var.y = bm.M(22.0f);
-        qo4Var.E = bm.M(8.0f);
-        qo4Var.F = bm.M(3.5f);
-        qo4Var.G = new RectF();
-        qo4Var.H = 0.0f;
-        textPaint.setTextSize(bm.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(bm.O(1.5f));
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new hn(1.0f, new cla(this, (byte) 28), 0L, 420L, i83.h);
+        this.e = new Path();
+        this.f = new qhb(1, 45);
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(cm.O(1.0f));
         paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        this.a = qo4Var;
-        qo4Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        fbbVar.h.addView(qo4Var);
-        fbbVar.n.add(this);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(cm.O(0.6666667f));
+    }
+
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
+            return;
+        }
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.e(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        cm.P.set(getBounds());
+        float M = cm.M(24.0f);
+        int i = 0;
+        float e = this.d.e(false, 1.0f);
+        while (true) {
+            LinearGradient[] linearGradientArr = this.b;
+            if (i >= linearGradientArr.length) {
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF = cm.P;
+                path.addRoundRect(rectF, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                qhb qhbVar = this.f;
+                qhbVar.g(rectF);
+                qhbVar.h = 30.0f;
+                qhbVar.d();
+                qhbVar.a(canvas, j6c.p1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                cm.Q(canvas, rectF, M);
+                return;
+            }
+            if (linearGradientArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.c;
+                    matrix.reset();
+                    RectF rectF2 = cm.P;
+                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
+                    linearGradientArr[i].setLocalMatrix(matrix);
+                    LinearGradient linearGradient = linearGradientArr[i];
+                    Paint paint = this.a;
+                    paint.setShader(linearGradient);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF2, M, M, paint);
+                }
+            }
+            i++;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,80 +1,151 @@
 // default package
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.opengl.Matrix;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class gbb extends fbb {
-    public final int w;
-    public final /* synthetic */ vbb x;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class gbb {
+    public final hbb a;
+    public r9b d;
+    public int f;
+    public byte g;
+    public float j;
+    public float k;
+    public final ArrayList b = new ArrayList();
+    public int c = 0;
+    public boolean e = false;
+    public final float[] h = new float[16];
+    public float[] i = new float[16];
+    public boolean l = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gbb(vbb vbbVar, Context context, int i, int i2, wg0 wg0Var) {
-        super(context, i2, wg0Var, null);
-        this.x = vbbVar;
-        this.w = i;
+    public gbb(hbb hbbVar) {
+        this.a = hbbVar;
     }
 
-    @Override // fbb
-    public final void b(hbb hbbVar) {
-        int i;
-        vbb vbbVar = this.x;
-        i = ((e) vbbVar).classGuid;
-        hbbVar.a(this.w, i, vbbVar.a.stats_dc, new eq1(vbbVar, this.r, (byte) 1));
+    public final void a(int i) {
+        this.b.add(new fbb(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
     }
 
-    @Override // fbb
-    public final void c() {
-        int i;
-        if (this.r.c <= 0) {
-            performClick();
-            xg0 xg0Var = this.b;
-            if (xg0Var.u0.H) {
-                long selectedDate = xg0Var.getSelectedDate();
-                hbb hbbVar = this.r;
-                if (this.s == 4) {
-                    hbbVar.e = new c0b(hbbVar.d, selectedDate);
-                    g(false);
+    public final void b() {
+        r9b r9bVar;
+        boolean z = this.e;
+        hbb hbbVar = this.a;
+        if (!z) {
+            int i = this.c;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                fbb fbbVar = (fbb) arrayList.get(this.c);
+                this.c++;
+                int i2 = fbbVar.a;
+                int i3 = fbbVar.e;
+                float f = fbbVar.b;
+                byte b = fbbVar.d;
+                int F = wz8.F(i2);
+                if (F == 0) {
+                    e59 e59Var = fbbVar.h;
+                    if (e59Var != null) {
+                        e59Var.run();
+                    }
+                    b();
                     return;
                 }
-                if (hbbVar.g == null) {
+                if (F == 1) {
+                    hbbVar.d = (fbbVar.c * 0.01f) + hbbVar.d;
+                    hbbVar.e = (f * 0.01f) + hbbVar.e;
+                    this.f = 1;
+                    this.g = (byte) 1;
                     return;
                 }
-                vbb vbbVar = this.x;
-                vbbVar.d0();
-                String str = this.r.g + "_" + selectedDate;
-                am1 am1Var = (am1) vbbVar.V.i(str);
-                if (am1Var != null) {
-                    this.r.e = am1Var;
-                    g(false);
+                if (F == 2) {
+                    this.f = b;
+                    this.g = b;
                     return;
                 }
-                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                tL_loadAsyncGraph.token = this.r.g;
-                if (selectedDate != 0) {
-                    tL_loadAsyncGraph.x = selectedDate;
-                    tL_loadAsyncGraph.flags |= 1;
+                byte b2 = 16;
+                if (F == 3) {
+                    System.arraycopy(hbbVar.c, 0, this.h, 0, 16);
+                    float f2 = fbbVar.f;
+                    float[] fArr = new float[16];
+                    Matrix.setIdentityM(fArr, 0);
+                    if (f2 != 0.0f) {
+                        Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
+                    }
+                    if (i3 == 0) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 1) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
+                    } else if (i3 == 2) {
+                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 3) {
+                        Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
+                    } else if (i3 == 4) {
+                        Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
+                    }
+                    this.i = fArr;
+                    this.g = b;
+                    this.f = b;
+                    this.j = hbbVar.d;
+                    this.k = hbbVar.e;
+                    return;
                 }
-                ubb ubbVar = new ubb();
-                vbbVar.Z = ubbVar;
-                vbbVar.T.getClass();
-                ubbVar.a = RecyclerView.T(this);
-                xg0Var.u0.d(true, false);
-                int i2 = this.w;
-                int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new kw8(this, str, ubbVar, (byte) 23), null, null, 0, vbbVar.a.stats_dc, 1, true);
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                i = ((e) vbbVar).classGuid;
-                connectionsManager.bindRequestToGuid(sendRequest, i);
+                if (F != 4) {
+                    if (F == 5) {
+                        hbbVar.f = f > 0.0f;
+                        b();
+                        return;
+                    }
+                    return;
+                }
+                this.l = true;
+                mbb mbbVar = fbbVar.g;
+                int i4 = hbb.N;
+                ValueAnimator valueAnimator = hbbVar.K;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    hbbVar.K = null;
+                }
+                RectF rectF = new RectF();
+                rectF.left = mbbVar.getX() - hbbVar.getX();
+                rectF.top = mbbVar.getY() - hbbVar.getY();
+                rectF.right = rectF.left + mbbVar.getWidth();
+                rectF.bottom = rectF.top + mbbVar.getHeight();
+                cm.E2(mbbVar);
+                int childCount = hbbVar.getChildCount();
+                hbbVar.addView(mbbVar, zdf.e(64, 64, 17));
+                hbbVar.w.add(Integer.valueOf(i3));
+                hbbVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
+                hbbVar.y.put(Integer.valueOf(childCount), rectF);
+                hbbVar.J = childCount;
+                hbbVar.I = 0.0f;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                hbbVar.K = ofFloat;
+                ofFloat.addUpdateListener(new vha(hbbVar, b2));
+                hbbVar.K.addListener(new t79((Object) hbbVar, (byte) 27));
+                hbbVar.K.setDuration(b << 4);
+                hbbVar.K.setInterpolator(i83.h);
+                hbbVar.K.start();
+                return;
             }
         }
+        hbbVar.L = null;
+        if (this.e || (r9bVar = this.d) == null) {
+            return;
+        }
+        r9bVar.run();
     }
 
-    @Override // fbb
-    public final void f() {
-        this.x.d0();
+    public final void c(float f, float f2) {
+        this.b.add(new fbb(2, f, f2, 0, -1, 0.0f, null, null));
+    }
+
+    public final void d(boolean z) {
+        this.b.add(new fbb(6, z ? 1.0f : -1.0f, 0.0f, 0, -1, 0.0f, null, null));
+    }
+
+    public final void e(mbb mbbVar, int i, float f) {
+        this.b.add(new fbb(5, 0.0f, 0.0f, 32, i, f, mbbVar, null));
     }
 }

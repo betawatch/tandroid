@@ -1,78 +1,115 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kv4 implements Choreographer.FrameCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class kv4 extends Drawable {
+    public final Drawable a;
+    private final Path b;
+    public boolean c = true;
+    public final Paint d;
+    public final Paint e;
 
-    public /* synthetic */ kv4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public kv4(Context context, int i, int i2) {
+        this.a = context.getResources().getDrawable(i);
+        if (i2 < 0) {
+            this.b = null;
+            this.d = null;
+            this.e = null;
+            return;
+        }
+        this.b = new Path();
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-16777216);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint.setPathEffect(new CornerPathEffect(cm.M(1.0f)));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        paint2.setStyle(Paint.Style.FILL);
+        int[] iArr = j6c.l8;
+        paint2.setColor(j6c.v0(null, iArr[i2 % iArr.length], false));
+        paint2.setPathEffect(new CornerPathEffect(cm.M(1.0f)));
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                nv4 nv4Var = (nv4) obj;
-                if (nv4Var.G.get()) {
-                    long j2 = nv4Var.b;
-                    if (j2 == 0) {
-                        nv4Var.b = j;
-                    } else {
-                        long j3 = j - j2;
-                        int i = nv4Var.a;
-                        if (j3 >= 1000000000) {
-                            nv4Var.c = i;
-                            nv4Var.f = nv4Var.e.getAndSet(0);
-                            nv4Var.a = 0;
-                            nv4Var.b = j;
-                        } else {
-                            nv4Var.a = i + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(nv4Var.d);
-                    break;
-                }
-                break;
-            case 1:
-                fr6 fr6Var = (fr6) obj;
-                fr6Var.j = false;
-                fr6Var.e();
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            case 3:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                break;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j4 = zVar.v;
-                if (!zVar.A && j4 != 0 && zVar.o.compareAndSet(false, true)) {
-                    boolean z = zVar.L && (zVar.r.getAndSet(false) || zVar.q.get());
-                    boolean z2 = zVar.L && zVar.p.getAndSet(false);
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j4, (j - zVar.m) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    break;
-                }
-                break;
+    public final int a(float f) {
+        return cm.X1(f, getBounds().left, getBounds().right);
+    }
+
+    public final int b(float f) {
+        return cm.X1(f, getBounds().top, getBounds().bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Path path = this.b;
+        Drawable drawable = this.a;
+        if (path == null) {
+            drawable.setBounds(getBounds());
+            drawable.draw(canvas);
+            return;
         }
+        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, v18.d4);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        boolean z = this.c;
+        Paint paint = this.d;
+        if (z) {
+            this.b.rewind();
+            this.b.moveTo(a(0.4871f), b(0.6025f));
+            this.b.lineTo(a(0.8974f), b(0.6025f));
+            this.b.lineTo(a(1.0f), b(0.7564f));
+            this.b.lineTo(a(0.8974f), b(0.9102f));
+            this.b.lineTo(a(0.4871f), b(0.9102f));
+            this.b.close();
+            this.c = false;
+            paint.setStrokeWidth(cm.M(3.0f));
+        }
+        canvas.drawPath(this.b, paint);
+        canvas.drawPath(this.b, this.e);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.c = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

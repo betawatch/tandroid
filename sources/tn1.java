@@ -1,41 +1,74 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tn1 implements View.OnClickListener {
+public final /* synthetic */ class tn1 implements rvc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ zw1 b;
 
-    public /* synthetic */ tn1(gw1 gw1Var, ArrayList arrayList, byte b) {
+    public /* synthetic */ tn1(zw1 zw1Var, byte b) {
         this.a = b;
-        this.b = gw1Var;
-        this.c = arrayList;
+        this.b = zw1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        switch (this.a) {
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        zw1 zw1Var = this.b;
+        switch (b) {
             case 0:
-                gw1 gw1Var = this.b;
-                if (gw1Var.getParentActivity() != null && gw1Var.getParentActivity() != null) {
-                    new m14(gw1Var, gw1Var.getParentActivity(), gw1Var.Ga, this.c).show();
-                    gw1Var.L5(true);
+                x95 x95Var = zw1Var.V8;
+                x95Var.c((Bitmap) obj2);
+                um0.d(x95Var, zw1Var.fragmentView);
+                zw1Var.W8.d();
+                break;
+            case 1:
+                zw1Var.X8 = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                zw1Var.Z8 = paint;
+                Bitmap bitmap = zw1Var.X8;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                zw1Var.Y8 = bitmapShader;
+                paint.setShader(bitmapShader);
+                zw1Var.a9 = new Matrix();
+                x95 x95Var2 = zw1Var.V8;
+                x95Var2.c((Bitmap) obj2);
+                um0.d(x95Var2, zw1Var.fragmentView);
+                zw1Var.W8.d();
+                break;
+            case 2:
+                Boolean bool = (Boolean) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                boolean z = false;
+                zw1Var.gd = false;
+                if (!zw1Var.isFinished && d51.a(zw1Var)) {
+                    z = true;
+                }
+                d51 b0 = z ? d51.b0(zw1Var) : d51.Y();
+                if (bool.booleanValue()) {
+                    b0.I(R.raw.contact_check, on6.M0(2131747729, null), on6.M0(2131747730, null)).j();
+                } else {
+                    b0.Z(tL_error).j();
+                }
+                if (z) {
+                    zw1Var.Hd(true);
                     break;
                 }
                 break;
+            case 3:
+                zw1Var.D8((Integer) obj, (Boolean) obj2);
+                break;
             default:
-                gw1 gw1Var2 = this.b;
-                ar1 ar1Var = new ar1(gw1Var2, gw1Var2, gw1Var2.getParentActivity(), gw1Var2.Ga, this.c);
-                boolean U7 = gw1Var2.U7();
-                ar1Var.g0 = U7;
-                ar1Var.h = U7;
-                ar1Var.n0 = false;
-                gw1Var2.L5(false);
-                gw1Var2.showDialog(ar1Var);
+                zw1Var.E8((Long) obj, (Boolean) obj2);
                 break;
         }
     }

@@ -1,85 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import java.io.File;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class mw3 extends mx3 {
-    public final /* synthetic */ cyb d0;
-    public final /* synthetic */ boolean e0;
-    public final /* synthetic */ pw3 f0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mw3 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qw3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mw3(pw3 pw3Var, Context context, pwa pwaVar, cyb cybVar, boolean z) {
-        super(context, pwaVar, null, 4, true, null);
-        this.f0 = pw3Var;
-        this.d0 = cybVar;
-        this.e0 = z;
+    public /* synthetic */ mw3(qw3 qw3Var, byte b) {
+        this.a = b;
+        this.b = qw3Var;
     }
 
-    @Override // mx3
-    public final boolean a() {
-        return this.f0.r && super.a();
-    }
-
-    @Override // mx3
-    public final boolean b() {
-        return this.f0.s;
-    }
-
-    @Override // mx3
-    public final int i() {
-        return this.f0.a();
-    }
-
-    @Override // mx3
-    public final void j(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(R.id.menu_bold) != null) {
-            return;
+    @Override // yvc
+    public final void a(Object obj) {
+        File file;
+        File file2;
+        byte b = this.a;
+        qw3 qw3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                long currentTimeMillis = System.currentTimeMillis();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    aqb a = ((pw3) arrayList.get(i)).a();
+                    if ((a.v() || ((file = a.L) != null && file.exists())) && currentTimeMillis - a.d <= 604800000) {
+                        arrayList4.add(a);
+                        arrayList2.add(Long.valueOf(a.b));
+                    } else {
+                        arrayList3.add(a);
+                    }
+                }
+                qw3Var.c(arrayList3);
+                qw3Var.f = false;
+                qw3Var.e = true;
+                vnb O1 = ep7.s1(qw3Var.a).O1();
+                int size = arrayList4.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList4.get(i2);
+                    i2++;
+                    unb unbVar = new unb(O1, (aqb) obj2);
+                    O1.c(unbVar.N, unbVar, O1.b, false);
+                }
+                v18.f(O1.a).k(v18.A5, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList5 = (ArrayList) obj;
+                qw3Var.getClass();
+                long currentTimeMillis2 = System.currentTimeMillis();
+                ArrayList arrayList6 = new ArrayList();
+                ArrayList arrayList7 = new ArrayList();
+                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
+                    aqb a2 = ((pw3) arrayList5.get(i3)).a();
+                    if ((a2.v() || ((file2 = a2.L) != null && file2.exists())) && (!a2.g ? currentTimeMillis2 - a2.d <= 604800000 : currentTimeMillis2 <= a2.J)) {
+                        qw3Var.b.add(a2);
+                        arrayList6.add(Long.valueOf(a2.b));
+                    } else {
+                        arrayList7.add(a2);
+                    }
+                }
+                qw3Var.c(arrayList7);
+                qw3Var.d = false;
+                qw3Var.c = true;
+                v18.f(qw3Var.a).k(v18.D5, new Object[0]);
+                break;
         }
-        menu.removeItem(android.R.id.shareText);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, ki6.M0(2131744822, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131753658, null));
-        spannableStringBuilder.setSpan(new hic(bm.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131748808, null));
-        spannableStringBuilder2.setSpan(new hic(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ki6.M0(2131743993, null));
-        zwb zwbVar = new zwb();
-        zwbVar.a |= 8;
-        spannableStringBuilder3.setSpan(new axb(zwbVar, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, ki6.M0(2131745979, null));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        pw3 pw3Var = this.f0;
-        io ioVar = pw3Var.y;
-        fm fmVar = pw3Var.w;
-        if (fmVar != null) {
-            ioVar.u(fmVar.a(gyb.u0(pw3Var.x <= 0 ? gyb.j7 : gyb.J5, this.d0), false));
-        }
-        int min = Math.min(bm.M(48.0f), getHeight());
-        boolean z = this.e0;
-        float f = z ? 0.0f : -bm.M(1.0f);
-        ioVar.o(getScrollX(), (getHeight() + f) - min, (getWidth() + getScrollX()) - bm.M((z ? 0 : 44) + 12), f + getHeight());
-        ioVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.f0.y || super.verifyDrawable(drawable);
     }
 }

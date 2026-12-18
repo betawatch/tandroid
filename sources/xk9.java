@@ -1,35 +1,46 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xk9 extends yk9 {
-    public final sb9 f;
-    public final lv8 h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xk9 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ e c;
 
-    public xk9(is4 is4Var, bv5 bv5Var, n8a n8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(is4Var, bv5Var, n8aVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((gi0) bv5Var.get(0)).a);
-        long j = n8aVar.e;
-        sb9 sb9Var = j <= 0 ? null : new sb9(n8aVar.d, j, null);
-        this.f = sb9Var;
-        this.h = sb9Var == null ? new lv8(new sb9(0L, -1L, null), (byte) 16) : null;
+    public /* synthetic */ xk9(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
-    @Override // yk9
-    public final String a() {
-        return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(njb.l0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
+                break;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                break;
+        }
     }
 
-    @Override // yk9
-    public final e93 b() {
-        return this.h;
-    }
-
-    @Override // yk9
-    public final sb9 d() {
-        return this.f;
+    public /* synthetic */ xk9(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

@@ -1,64 +1,59 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.TextUtils;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class gwa extends zh0 {
-    public final int F;
-    public final is4 G;
-    public long H;
-    public boolean I;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class gwa {
+    public jd9 a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
 
-    public gwa(ca3 ca3Var, ia3 ia3Var, is4 is4Var, int i, Object obj, long j, long j2, long j3, int i2, is4 is4Var2) {
-        super(ca3Var, ia3Var, is4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = is4Var2;
+    public gwa(jd9 jd9Var) {
+        this.a = jd9Var;
     }
 
-    @Override // jh6
-    public final void a() {
-        acb acbVar = this.r;
-        vj2 vj2Var = this.y;
-        vj2Var.getClass();
-        int i = 0;
-        for (y1a y1aVar : (y1a[]) vj2Var.c) {
-            if (y1aVar.I != 0) {
-                y1aVar.I = 0L;
-                y1aVar.C = true;
-            }
+    public static gwa a(int i, SerializedData serializedData) {
+        long j;
+        long j2;
+        ji6 a = jd9.a();
+        String readString = serializedData.readString(false);
+        if (readString == null) {
+            readString = "";
         }
-        hcc P = vj2Var.P(this.F);
-        P.g(this.G);
-        try {
-            long open = acbVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            yd3 yd3Var = new yd3(acbVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i == -1) {
-                    P.a(this.h, 1, (int) j, 0, null);
-                    use.a(acbVar);
-                    this.I = true;
-                    return;
-                }
-                this.H = j + i;
-                i = P.f(yd3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
-            }
-        } catch (Throwable th) {
-            use.a(acbVar);
-            throw th;
+        a.c = readString;
+        a.b = serializedData.readInt32(false);
+        String readString2 = serializedData.readString(false);
+        if (readString2 == null) {
+            readString2 = "";
         }
-    }
-
-    @Override // at6
-    public final boolean d() {
-        return this.I;
-    }
-
-    @Override // jh6
-    public final void c() {
+        a.d = readString2;
+        String readString3 = serializedData.readString(false);
+        if (readString3 == null) {
+            readString3 = "";
+        }
+        a.e = readString3;
+        String readString4 = serializedData.readString(false);
+        a.f = readString4 != null ? readString4 : "";
+        if (i >= 2) {
+            j = serializedData.readInt64(false);
+            j2 = serializedData.readInt64(false);
+        } else {
+            j = 0;
+            j2 = 0;
+        }
+        if (i >= 3) {
+            a.o(jd9.f(serializedData.readInt32(false)));
+        } else {
+            a.o(TextUtils.isEmpty(readString4) ? 1 : 2);
+        }
+        gwa gwaVar = new gwa(a.c());
+        gwaVar.e = j2;
+        gwaVar.b = j;
+        gwaVar.d = j > 0;
+        return gwaVar;
     }
 }

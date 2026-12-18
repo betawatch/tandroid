@@ -1,42 +1,31 @@
 // default package
 
-import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cjd implements i65, j65 {
-    public final ap a;
-    public final boolean b;
-    public lhd c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cjd implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public cjd(ap apVar, boolean z) {
-        this.a = apVar;
-        this.b = z;
+    public /* synthetic */ cjd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // i65
-    public final void onConnected(Bundle bundle) {
-        n7f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // j65
-    public final void onConnectionFailed(mv2 mv2Var) {
-        ap apVar = this.a;
-        boolean z = this.b;
-        n7f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        lhd lhdVar = this.c;
-        lhdVar.a.lock();
-        try {
-            lhdVar.m.h1(mv2Var, apVar, z);
-        } finally {
-            lhdVar.a.unlock();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new mad((djd) obj, tLObject, (byte) 22));
+                break;
+            default:
+                cm.f3(new uld(tLObject, (zld) obj, (byte) 3));
+                break;
         }
-    }
-
-    @Override // i65
-    public final void onConnectionSuspended(int i) {
-        n7f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
     }
 }

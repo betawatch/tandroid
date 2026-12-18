@@ -1,48 +1,84 @@
 // default package
 
-import android.opengl.GLES20;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class gx9 extends ae0 {
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+public final /* synthetic */ class gx9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ky9 b;
+    public final /* synthetic */ mm0 c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gx9(boolean z, boolean z2) {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
-        String replace;
-        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
-        if (z2) {
-            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
-        } else {
-            replace = str.replace("sampleOldMip", "texture2D");
-        }
-        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
-        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
-        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
-        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
-        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
-        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
-        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
-        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
-        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
-        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
-        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
-        GLES20.glUseProgram(this.a);
-        GLES20.glUniform1i(glGetUniformLocation, 1);
-        GLES20.glUniform1i(glGetUniformLocation2, 2);
-        GLES20.glUniform1i(glGetUniformLocation3, 3);
-        if (z) {
-            GLES20.glUniform1i(glGetUniformLocation4, 4);
-            GLES20.glUniform1i(glGetUniformLocation5, 5);
-            GLES20.glUniform1i(glGetUniformLocation6, 6);
+    public /* synthetic */ gx9(ky9 ky9Var, mm0 mm0Var, int i, byte b) {
+        this.a = b;
+        this.b = ky9Var;
+        this.c = mm0Var;
+        this.d = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        View J1;
+        byte b = this.a;
+        int i = this.d;
+        mm0 mm0Var = this.c;
+        ky9 ky9Var = this.b;
+        switch (b) {
+            case 0:
+                J1 = mm0Var != null ? ky9Var.J1(mm0Var) : null;
+                if (J1 instanceof g2a) {
+                    g2a g2aVar = (g2a) J1;
+                    g2aVar.A();
+                    g2aVar.getEditText().setSelection(Math.min(i, g2aVar.getEditText().length()));
+                    break;
+                }
+                break;
+            case 1:
+                J1 = mm0Var != null ? ky9Var.J1(mm0Var) : null;
+                if (J1 instanceof g2a) {
+                    g2a g2aVar2 = (g2a) J1;
+                    g2aVar2.A();
+                    g2aVar2.getEditText().setSelection(Math.min(i, g2aVar2.getEditText().length()));
+                    break;
+                }
+                break;
+            case 2:
+                View J12 = ky9Var.J1(mm0Var);
+                if (J12 instanceof g2a) {
+                    g2a g2aVar3 = (g2a) J12;
+                    g2aVar3.A();
+                    g2aVar3.getEditText().setSelection(Math.max(0, Math.min(i, g2aVar3.getEditText().length())));
+                    break;
+                }
+                break;
+            case 3:
+                View J13 = ky9Var.J1(mm0Var);
+                if (J13 instanceof g2a) {
+                    g2a g2aVar4 = (g2a) J13;
+                    g2aVar4.A();
+                    g2aVar4.getEditText().setSelection(Math.max(0, Math.min(i, g2aVar4.getEditText().length())));
+                    break;
+                }
+                break;
+            case 4:
+                View J14 = ky9Var.J1(mm0Var);
+                if (J14 instanceof g2a) {
+                    g2a g2aVar5 = (g2a) J14;
+                    g2aVar5.A();
+                    g2aVar5.getEditText().setSelection(Math.max(0, Math.min(i, g2aVar5.getEditText().length())));
+                    break;
+                }
+                break;
+            default:
+                View J15 = ky9Var.J1(mm0Var);
+                if (J15 instanceof g2a) {
+                    g2a g2aVar6 = (g2a) J15;
+                    g2aVar6.A();
+                    g2aVar6.getEditText().setSelection(Math.max(0, Math.min(i, g2aVar6.getEditText().length())));
+                    break;
+                }
+                break;
         }
     }
 }

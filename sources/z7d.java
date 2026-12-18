@@ -1,15 +1,32 @@
 // default package
 
-import java.util.TimeZone;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class z7d {
-    public static String a;
-    public static y7d b;
+public final class z7d extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b8d b;
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        return (id.startsWith("US/") || "America/Nassau".equals(id) || "America/Belize".equals(id) || "America/Cayman".equals(id) || "Pacific/Palau".equals(id)) ? false : true;
+    public /* synthetic */ z7d(b8d b8dVar, byte b) {
+        this.a = b;
+        this.b = b8dVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        b8d b8dVar = this.b;
+        switch (b) {
+            case 0:
+                b8dVar.r = 0;
+                b8dVar.invalidate();
+                break;
+            default:
+                b8dVar.s = 0;
+                b8dVar.invalidate();
+                break;
+        }
     }
 }

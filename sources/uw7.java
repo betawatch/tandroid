@@ -1,11 +1,21 @@
 // default package
 
-import android.app.Notification;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class uw7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, boolean z) {
-        return builder.setAuthenticationRequired(z);
+public final class uw7 {
+    public final uz5 a;
+    public final int[] b;
+
+    public uw7(hp9 hp9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = uz5.q(hp9Var);
+                this.b = iArr;
+                break;
+            default:
+                this.a = uz5.q(hp9Var);
+                this.b = iArr;
+                break;
+        }
     }
 }

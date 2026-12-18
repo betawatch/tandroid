@@ -7,10 +7,10 @@ import android.os.SystemClock;
 import java.io.ByteArrayOutputStream;
 import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class w extends Binder implements yr5 {
-    public final ubd a;
+public final class w extends Binder implements qw5 {
+    public final dmd a;
     public final WidgetSandboxBackend b;
     public volatile long c;
     public final ByteArrayOutputStream d;
@@ -19,26 +19,26 @@ public final class w extends Binder implements yr5 {
     public long i;
     public final /* synthetic */ x j;
 
-    public w(x xVar, ubd ubdVar, WidgetSandboxBackend widgetSandboxBackend) {
+    public w(x xVar, dmd dmdVar, WidgetSandboxBackend widgetSandboxBackend) {
         this.j = xVar;
         attachInterface(this, "org.telegram.utils.twidget.IWidgetEngineCallback");
         this.d = new ByteArrayOutputStream();
         this.e = new Semaphore(4);
         this.f = 2000.0d;
         this.i = SystemClock.elapsedRealtime();
-        this.a = ubdVar;
+        this.a = dmdVar;
         this.b = widgetSandboxBackend;
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void B(int i, byte[] bArr) {
         a(new s(this, bArr, i, (byte) 0));
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void E(final int i, final int i2, final byte[] bArr) {
-        a(new tbd() { // from class: org.telegram.utils.twidget.v
-            @Override // tbd
+        a(new cmd() { // from class: org.telegram.utils.twidget.v
+            @Override // cmd
             public final Object run() {
                 w wVar = w.this;
                 wVar.b.recordLayer(i, i2, wVar.b(bArr));
@@ -47,12 +47,12 @@ public final class w extends Binder implements yr5 {
         });
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void I(byte[] bArr) {
-        a(new o7d(this, bArr));
+        a(new fed(this, bArr, (byte) 4));
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void J(int i, float f) {
         try {
             this.b.state(i, f);
@@ -60,17 +60,17 @@ public final class w extends Binder implements yr5 {
         }
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void O(int i) {
         a(new q(this, i, (byte) 0));
     }
 
-    public final Object a(tbd tbdVar) {
+    public final Object a(cmd cmdVar) {
         if (this.a.w == 0) {
             this.a.w = Binder.getCallingPid();
         }
         if (!this.e.tryAcquire()) {
-            vrb.b("Widget engine: too many calls at once");
+            wzb.b("Widget engine: too many calls at once");
             return null;
         }
         try {
@@ -78,7 +78,7 @@ public final class w extends Binder implements yr5 {
                 throw new IllegalStateException("Widget engine: too many calls at once");
             }
             try {
-                return tbdVar.run();
+                return cmdVar.run();
             } finally {
                 this.j.i.release();
             }
@@ -95,22 +95,22 @@ public final class w extends Binder implements yr5 {
         return byteArray;
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void m(int i, int i2, int i3, byte[] bArr) {
         a(new i(this, i, i2, i3, bArr, (byte) 1));
     }
 
-    @Override // yr5
+    @Override // qw5
     public final byte[] n(final int i, final int i2, final int i3, final int i4, final int i5) {
-        return (byte[]) a(new tbd() { // from class: org.telegram.utils.twidget.u
-            @Override // tbd
+        return (byte[]) a(new cmd() { // from class: org.telegram.utils.twidget.u
+            @Override // cmd
             public final Object run() {
                 return w.this.b.canvasRead(i, i2, i3, i4, i5);
             }
         });
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void o(int i) {
         a(new q(this, i, (byte) 1));
     }
@@ -184,10 +184,10 @@ public final class w extends Binder implements yr5 {
         }
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void p(final byte[] bArr, final byte[] bArr2, final double d, final int i, final int i2, final float f, final float f2, final int i3, final int i4) {
-        a(new tbd() { // from class: org.telegram.utils.twidget.t
-            @Override // tbd
+        a(new cmd() { // from class: org.telegram.utils.twidget.t
+            @Override // cmd
             public final Object run() {
                 int i5;
                 w wVar = w.this;
@@ -205,33 +205,33 @@ public final class w extends Binder implements yr5 {
                         return null;
                     }
                 }
-                ji6.j("Frame size");
+                nn6.k("Frame size");
                 return null;
             }
         });
     }
 
-    @Override // yr5
+    @Override // qw5
     public final float[] q(final int i, final byte[] bArr, final float f, final int i2, final boolean z, final byte[] bArr2) {
-        return (float[]) a(new tbd() { // from class: org.telegram.utils.twidget.r
-            @Override // tbd
+        return (float[]) a(new cmd() { // from class: org.telegram.utils.twidget.r
+            @Override // cmd
             public final Object run() {
                 return w.this.b.defineFont(i, bArr, f, i2, z, bArr2);
             }
         });
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void w(byte[] bArr) {
         a(new l(this, bArr, (byte) 2));
     }
 
-    @Override // yr5
+    @Override // qw5
     public final float y(int i, byte[] bArr) {
         return ((Float) a(new s(this, bArr, i, (byte) 1))).floatValue();
     }
 
-    @Override // yr5
+    @Override // qw5
     public final void z(int i, int i2, int i3, int[] iArr) {
         a(new i(this, i, i2, i3, iArr, (byte) 2));
     }

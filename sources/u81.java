@@ -1,27 +1,18 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class u81 extends oa {
-    public final byte d;
-    public final ArrayList e = new ArrayList();
+public final class u81 extends r81 {
+    public final /* synthetic */ c91 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u81(int i) {
-        this.d = i;
-    }
-
-    public abstract void F();
-
-    @Override // lg9
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        return ((c91) this.e.get(i)).a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u81(c91 c91Var, Context context) {
+        super(context);
+        this.d = c91Var;
+        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = cm.M(5.0f);
+        this.a.setOnClickListener(new j1(this, (byte) 28));
     }
 }

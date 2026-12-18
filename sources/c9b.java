@@ -1,93 +1,70 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class c9b extends wz0 implements qv7 {
-    public final FrameLayout O1;
-    public vjc P1;
-    public boolean Q1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c9b implements yvc {
+    public final /* synthetic */ pcb a;
+    public final /* synthetic */ e65 b;
+    public final /* synthetic */ kk c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TLRPC.TL_textWithEntities f;
+    public final /* synthetic */ boolean g;
 
-    public c9b(Context context, cyb cybVar) {
-        super(context, null, false, false, cybVar);
-        gg9 gg9Var = this.j1;
-        int i = this.s0;
-        gg9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new jc9(this, (byte) 15));
-        ve3 ve3Var = new ve3();
-        ve3Var.m = false;
-        ve3Var.C = false;
-        ve3Var.o(f73.h);
-        ve3Var.n(350L);
-        this.j1.setItemAnimator(ve3Var);
-        int i2 = gyb.X5;
-        p0(i2);
-        I(i2);
-        this.k1.setTitle(ki6.M0(2131744711, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.O1 = frameLayout;
-        id6 id6Var = new id6(context, cybVar);
-        frameLayout.setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
-        id6Var.setTextSize(1, 12.0f);
-        izb.X(id6Var, gyb.v6, cybVar);
-        izb.G(id6Var, gyb.Rc, cybVar);
-        id6Var.setText(bm.Q2(ki6.M0(2131744527, null), -1, 0, new g8b((Object) this, (byte) 2), null));
-        id6Var.setGravity(17);
-        id6Var.setMaxWidth(xm5.a(id6Var.getText(), id6Var.getPaint()));
-        frameLayout.addView(id6Var, l3f.e(-2, -1, 17));
-        izb.h(gyb.b5, cybVar, frameLayout);
-        this.b.addView(new rn4(getContext()), l3f.c(-1.0f, -1));
-        vjc vjcVar = this.P1;
-        if (vjcVar != null) {
-            vjcVar.O(false);
+    public /* synthetic */ c9b(pcb pcbVar, e65 e65Var, kk kkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.a = pcbVar;
+        this.b = e65Var;
+        this.c = kkVar;
+        this.d = tL_starGiftUnique;
+        this.e = j;
+        this.f = tL_textWithEntities;
+        this.g = z;
+    }
+
+    @Override // yvc
+    public final void a(Object obj) {
+        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+        final pcb pcbVar = this.a;
+        pcbVar.e2.setLoading(false);
+        final e65 e65Var = this.b;
+        if (e65Var != null) {
+            e65Var.y0(false);
         }
-    }
-
-    @Override // wz0
-    public final fg9 B0(gg9 gg9Var) {
-        vjc vjcVar = new vjc(this.j1, getContext(), this.a, 0, true, new ir8(this, (byte) 29), this.H0);
-        this.P1 = vjcVar;
-        vjcVar.r = false;
-        return vjcVar;
-    }
-
-    @Override // wz0
-    public final CharSequence E0() {
-        return ki6.M0(2131744711, null);
-    }
-
-    @Override // vy0
-    public final void F() {
-        super.F();
-        uv7.f(this.a).n(this, uv7.y3);
-        uv7.f(this.a).n(this, uv7.B3);
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        vjc vjcVar;
-        if ((i == uv7.y3 || i == uv7.B3) && (vjcVar = this.P1) != null) {
-            vjcVar.O(true);
+        if (tL_payments_paymentFormStarGift == null) {
+            return;
         }
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        ws1 ws1Var;
-        long j = g7b.v(this.a, false).m().amount;
-        e Q = LaunchActivity.Q();
-        if (Q instanceof gw1) {
-            gw1 gw1Var = (gw1) Q;
-            if (gw1Var.U7() && (ws1Var = gw1Var.a0) != null) {
-                ws1Var.V();
+        sbb sbbVar = new sbb(this.c, tL_payments_paymentFormStarGift);
+        Context context = pcbVar.getContext();
+        f6c f6cVar = pcbVar.K0;
+        int i = pcbVar.a;
+        String p1 = pcbVar.p1();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+        final long j = this.e;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
+        final boolean z = this.g;
+        ubb ubbVar = new ubb(context, f6cVar, tL_starGiftUnique, sbbVar, i, j, p1, false, new rvc() { // from class: s9b
+            @Override // rvc
+            public final void a(Object obj2, Object obj3) {
+                sbb sbbVar2 = (sbb) obj2;
+                k21 k21Var = (k21) obj3;
+                k21Var.d();
+                pcb pcbVar2 = pcb.this;
+                afb u = afb.u(pcbVar2.a, sbbVar2.a);
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = sbbVar2.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                long j2 = j;
+                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new ri8(pcbVar2, k21Var, tL_starGiftUnique2, j2, e65Var, (byte) 1));
             }
+        });
+        ubbVar.p = tL_textWithEntities;
+        ubbVar.q = z;
+        if (j88.g(pcbVar.a, tL_starGiftUnique, j)) {
+            ubbVar.k = new ru0(pcbVar, tL_starGiftUnique, j, tL_textWithEntities, z, e65Var, (byte) 7);
         }
-        super.show();
-        uv7.f(this.a).b(this, uv7.y3);
-        uv7.f(this.a).b(this, uv7.B3);
+        ubbVar.b();
     }
 }

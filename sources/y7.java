@@ -29,127 +29,127 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class y7 extends FrameLayout implements zxb {
-    public final Paint E;
-    public final Paint F;
-    public final Paint G;
+public abstract class y7 extends FrameLayout implements c6c {
     public final Paint H;
     public final Paint I;
     public final Paint J;
     public final Paint K;
     public final Paint L;
-    public boolean M;
-    public float[] N;
-    public boolean O;
-    public LinearGradient P;
-    public int Q;
-    public int R;
-    public Matrix S;
+    public final Paint M;
+    public final Paint N;
+    public final Paint O;
+    public boolean P;
+    public float[] Q;
+    public boolean R;
+    public LinearGradient S;
     public int T;
-    public ValueAnimator U;
-    public int V;
-    public boolean W;
+    public int U;
+    public Matrix V;
+    public int W;
     public float a;
-    public boolean a0;
-    public vmc b;
-    public final c1 b0;
+    public ValueAnimator a0;
+    public rvc b;
+    public int b0;
     public final u7 c;
-    public PorterDuffColorFilter c0;
+    public boolean c0;
     public final u7 d;
-    public float d0;
-    public final gn e;
-    public float e0;
+    public boolean d0;
+    public final hn e;
+    public final b1 e0;
     public Bitmap f;
-    public long f0;
-    public boolean g0;
+    public PorterDuffColorFilter f0;
+    public float g0;
     public BitmapShader h;
+    public float h0;
+    public long i0;
+    public boolean j0;
     public Matrix n;
     public final int[] r;
     public float s;
     public boolean w;
     public boolean x;
-    public final cyb y;
+    public final f6c y;
 
-    public y7(Context context, cyb cybVar) {
+    public y7(Context context, f6c f6cVar) {
         super(context);
         this.a = 0.5f;
-        f73 f73Var = f73.h;
-        this.e = new gn(1.0f, this, 0L, 320L, f73Var);
+        i83 i83Var = i83.h;
+        this.e = new hn(1.0f, this, 0L, 320L, i83Var);
         this.r = new int[2];
         this.s = 0.0f;
         Paint paint = new Paint(1);
-        this.E = paint;
+        this.H = paint;
         Paint paint2 = new Paint(1);
-        this.F = paint2;
-        this.G = new Paint(1);
+        this.I = paint2;
+        this.J = new Paint(1);
         Paint paint3 = new Paint(1);
-        this.H = paint3;
+        this.K = paint3;
         Paint paint4 = new Paint(1);
-        this.I = paint4;
+        this.L = paint4;
         Paint paint5 = new Paint(1);
-        this.J = paint5;
-        this.K = new Paint(1);
+        this.M = paint5;
+        this.N = new Paint(1);
         Paint paint6 = new Paint(1);
-        this.L = paint6;
-        this.O = true;
-        this.a0 = false;
-        this.b0 = new c1(this, (byte) 5);
-        this.y = cybVar;
+        this.O = paint6;
+        this.R = true;
+        this.d0 = false;
+        this.e0 = new b1(this, (byte) 5);
+        this.y = f6cVar;
         setWillNotDraw(false);
         u7 u7Var = new u7(this, (byte) 0);
         this.c = u7Var;
         u7Var.setCallback(this);
-        u7Var.x(bm.o());
-        u7Var.n(0.3f, 165L, f73Var);
-        u7Var.w(bm.O(14.0f));
+        u7Var.x(cm.o());
+        u7Var.n(0.3f, 165L, i83Var);
+        u7Var.w(cm.O(14.0f));
         Paint.Style style = Paint.Style.FILL_AND_STROKE;
         TextPaint textPaint = u7Var.a;
         textPaint.setStyle(style);
-        textPaint.setStrokeWidth(bm.O(0.3f));
-        u7Var.b = ki6.a0 ? 5 : 3;
+        textPaint.setStrokeWidth(cm.O(0.3f));
+        u7Var.b = on6.a0 ? 5 : 3;
         u7 u7Var2 = new u7(this, (byte) 1);
         this.d = u7Var2;
         u7Var2.setCallback(this);
-        u7Var2.x(bm.o());
-        u7Var2.n(0.3f, 165L, f73Var);
-        u7Var2.w(bm.O(14.0f));
+        u7Var2.x(cm.o());
+        u7Var2.n(0.3f, 165L, i83Var);
+        u7Var2.w(cm.O(14.0f));
         TextPaint textPaint2 = u7Var2.a;
         textPaint2.setStyle(style);
-        textPaint2.setStrokeWidth(bm.O(0.3f));
-        u7Var2.b = ki6.a0 ? 3 : 5;
+        textPaint2.setStrokeWidth(cm.O(0.3f));
+        u7Var2.b = on6.a0 ? 3 : 5;
         paint.setColor(0);
-        paint.setShadowLayer(bm.O(1.33f), 0.0f, bm.O(0.33f), 1056964608);
+        paint.setShadowLayer(cm.O(1.33f), 0.0f, cm.O(0.33f), 1056964608);
         ColorMatrix colorMatrix = new ColorMatrix();
-        bm.i(colorMatrix, -0.4f);
-        bm.h(colorMatrix, 0.1f);
+        cm.i(colorMatrix, -0.4f);
+        cm.h(colorMatrix, 0.1f);
         paint5.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        int u0 = gyb.u0(gyb.A8, cybVar);
-        this.V = u0;
+        int u0 = j6c.u0(j6c.A8, f6cVar);
+        this.b0 = u0;
         paint2.setColor(u0);
-        boolean z = bm.B(paint2.getColor()) <= 0.721f;
-        this.M = z;
+        boolean z = cm.B(paint2.getColor()) <= 0.721f;
+        this.P = z;
         u7Var.u(z ? -1 : -16777216);
-        u7Var2.u(this.M ? -1 : -16777216);
-        paint4.setColor(gyb.p1(0.025f, -16777216));
-        paint3.setColor(gyb.p1(0.35f, -1));
-        paint6.setColor(gyb.p1(0.2f, -1));
+        u7Var2.u(this.P ? -1 : -16777216);
+        paint4.setColor(j6c.p1(0.025f, -16777216));
+        paint3.setColor(j6c.p1(0.35f, -1));
+        paint6.setColor(j6c.p1(0.2f, -1));
     }
 
     public final void a(Canvas canvas) {
-        if (this.N == null) {
+        if (this.Q == null) {
             return;
         }
         int i = 0;
         while (true) {
-            float[] fArr = this.N;
+            float[] fArr = this.Q;
             if (i >= fArr.length) {
                 return;
             }
             float f = fArr[i];
-            RectF rectF = bm.P;
-            canvas.drawRect((rectF.width() * f) + rectF.left, rectF.top, (rectF.width() * f) + rectF.left + bm.M(0.66f), rectF.bottom, this.L);
+            RectF rectF = cm.P;
+            canvas.drawRect((rectF.width() * f) + rectF.left, rectF.top, (rectF.width() * f) + rectF.left + cm.M(0.66f), rectF.bottom, this.O);
             i++;
         }
     }
@@ -158,65 +158,65 @@ public abstract class y7 extends FrameLayout implements zxb {
         PorterDuffColorFilter porterDuffColorFilter;
         PorterDuffColorFilter porterDuffColorFilter2 = null;
         if (z) {
-            porterDuffColorFilter = this.c0;
+            porterDuffColorFilter = this.f0;
             if (porterDuffColorFilter == null) {
                 porterDuffColorFilter = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-                this.c0 = porterDuffColorFilter;
+                this.f0 = porterDuffColorFilter;
             }
         } else {
             porterDuffColorFilter = null;
         }
         u7 u7Var = this.c;
         u7Var.setColorFilter(porterDuffColorFilter);
-        u7Var.setBounds(bm.M(20.0f) + getPaddingLeft(), getMeasuredHeight() / 2, (getMeasuredWidth() - getPaddingRight()) - bm.M(20.0f), getMeasuredHeight() / 2);
+        u7Var.setBounds(cm.M(20.0f) + getPaddingLeft(), getMeasuredHeight() / 2, (getMeasuredWidth() - getPaddingRight()) - cm.M(20.0f), getMeasuredHeight() / 2);
         u7Var.draw(canvas);
-        if (z && (porterDuffColorFilter2 = this.c0) == null) {
+        if (z && (porterDuffColorFilter2 = this.f0) == null) {
             porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
-            this.c0 = porterDuffColorFilter2;
+            this.f0 = porterDuffColorFilter2;
         }
         u7 u7Var2 = this.d;
         u7Var2.setColorFilter(porterDuffColorFilter2);
-        u7Var2.setBounds(bm.M(20.0f) + getPaddingLeft(), getMeasuredHeight() / 2, (getMeasuredWidth() - getPaddingRight()) - bm.M(20.0f), getMeasuredHeight() / 2);
+        u7Var2.setBounds(cm.M(20.0f) + getPaddingLeft(), getMeasuredHeight() / 2, (getMeasuredWidth() - getPaddingRight()) - cm.M(20.0f), getMeasuredHeight() / 2);
         u7Var2.draw(canvas);
     }
 
     public final int c(float f) {
-        int i = gyb.bk;
-        cyb cybVar = this.y;
-        return hp2.f(q4f.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), gyb.u0(i, cybVar), gyb.u0(gyb.ck, cybVar));
+        int i = j6c.bk;
+        f6c f6cVar = this.y;
+        return lq2.f(dff.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), j6c.u0(i, f6cVar), j6c.u0(j6c.ck, f6cVar));
     }
 
     public final void d(boolean z, float f) {
-        ValueAnimator valueAnimator = this.U;
+        ValueAnimator valueAnimator = this.a0;
         if (valueAnimator != null) {
             valueAnimator.cancel();
-            this.U = null;
+            this.a0 = null;
         }
-        float a = q4f.a(f, 0.0f, 1.0f);
+        float a = dff.a(f, 0.0f, 1.0f);
         byte b = 1;
         if (z) {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, a);
-            this.U = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, b));
-            this.U.addListener(new v7(this, a, (byte) 0));
-            this.U.setInterpolator(f73.h);
-            this.U.setDuration(220L);
-            this.U.start();
+            this.a0 = ofFloat;
+            ofFloat.addUpdateListener(new f0(this, b));
+            this.a0.addListener(new v7(this, a, (byte) 0));
+            this.a0.setInterpolator(i83.h);
+            this.a0.setDuration(220L);
+            this.a0.start();
         } else {
             this.a = a;
             invalidate();
         }
         x7 x7Var = (x7) this;
-        String str = x7Var.i0;
+        String str = x7Var.l0;
         if (str == null) {
-            str = rya.a((a * 2.8f) + 0.2f).concat("x");
+            str = n6b.a((a * 2.8f) + 0.2f).concat("x");
         }
         u7 u7Var = this.c;
         if (!TextUtils.equals(u7Var.i, str)) {
             u7Var.a();
             u7Var.t(str, true, true);
         }
-        String concat = x7Var.i0 != null ? rya.a((2.8f * a) + 0.2f).concat("x") : null;
+        String concat = x7Var.l0 != null ? n6b.a((2.8f * a) + 0.2f).concat("x") : null;
         if (concat != null) {
             u7 u7Var2 = this.d;
             if (!TextUtils.equals(u7Var2.i, concat)) {
@@ -224,7 +224,7 @@ public abstract class y7 extends FrameLayout implements zxb {
                 u7Var2.t(concat, true, true);
             }
         }
-        this.K.setColor(c(a));
+        this.N.setColor(c(a));
     }
 
     public float getValue() {
@@ -234,61 +234,61 @@ public abstract class y7 extends FrameLayout implements zxb {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        RectF rectF = bm.P;
+        RectF rectF = cm.P;
         rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
         if (this.w) {
-            canvas.drawRoundRect(rectF, bm.M(this.s), bm.M(this.s), this.E);
+            canvas.drawRoundRect(rectF, cm.M(this.s), cm.M(this.s), this.H);
         }
         boolean z = this.x;
-        Paint paint = this.K;
+        Paint paint = this.N;
         if (z) {
             float e = this.e.e(false, this.f != null ? 1.0f : 0.0f);
             if (e < 1.0f) {
-                if (this.S == null || this.T != ((int) rectF.width())) {
-                    Matrix matrix = this.S;
+                if (this.V == null || this.W != ((int) rectF.width())) {
+                    Matrix matrix = this.V;
                     if (matrix == null) {
-                        this.S = new Matrix();
+                        this.V = new Matrix();
                     } else {
                         matrix.reset();
                     }
-                    Matrix matrix2 = this.S;
+                    Matrix matrix2 = this.V;
                     int width = (int) rectF.width();
-                    this.T = width;
+                    this.W = width;
                     matrix2.postScale(width, 1.0f);
-                    this.P.setLocalMatrix(this.S);
+                    this.S.setLocalMatrix(this.V);
                 }
-                Paint paint2 = this.J;
+                Paint paint2 = this.M;
                 paint2.setAlpha((int) ((1.0f - e) * 255.0f));
-                canvas.drawRoundRect(rectF, bm.M(this.s), bm.M(this.s), paint2);
+                canvas.drawRoundRect(rectF, cm.M(this.s), cm.M(this.s), paint2);
             }
             if (this.f != null && this.a < 1.0f && e > 0.0f) {
-                Paint paint3 = this.G;
+                Paint paint3 = this.J;
                 paint3.setAlpha((int) (e * 255.0f));
-                canvas.drawRoundRect(rectF, bm.M(this.s), bm.M(this.s), paint3);
+                canvas.drawRoundRect(rectF, cm.M(this.s), cm.M(this.s), paint3);
             }
-            canvas.drawRoundRect(rectF, bm.M(this.s), bm.M(this.s), this.H);
-            canvas.drawRoundRect(rectF, bm.M(this.s), bm.M(this.s), this.I);
+            canvas.drawRoundRect(rectF, cm.M(this.s), cm.M(this.s), this.K);
+            canvas.drawRoundRect(rectF, cm.M(this.s), cm.M(this.s), this.L);
             paint.setColor(-1);
         } else {
-            canvas.drawRoundRect(rectF, bm.M(this.s), bm.M(this.s), this.F);
+            canvas.drawRoundRect(rectF, cm.M(this.s), cm.M(this.s), this.I);
         }
         a(canvas);
-        if (!this.M) {
+        if (!this.P) {
             b(canvas, false);
         }
         if (this.a < 1.0f) {
             canvas.save();
             canvas.clipRect(getPaddingLeft(), getPaddingTop(), (((getWidth() - getPaddingLeft()) - getPaddingRight()) * this.a) + getPaddingLeft(), getHeight() - getPaddingBottom());
         }
-        canvas.drawRoundRect(rectF, bm.M(this.s), bm.M(this.s), paint);
+        canvas.drawRoundRect(rectF, cm.M(this.s), cm.M(this.s), paint);
         a(canvas);
-        if (!this.M) {
+        if (!this.P) {
             b(canvas, true);
         }
         if (this.a < 1.0f) {
             canvas.restore();
         }
-        if (this.M) {
+        if (this.P) {
             b(canvas, false);
         }
     }
@@ -316,22 +316,22 @@ public abstract class y7 extends FrameLayout implements zxb {
                 invalidate();
             }
         }
-        boolean z2 = this.O;
-        cyb cybVar = this.y;
+        boolean z2 = this.R;
+        f6c f6cVar = this.y;
         if (z2) {
-            Drawable p0 = gyb.p0();
+            Drawable p0 = j6c.p0();
             if (p0 instanceof ColorDrawable) {
                 u0 = ((ColorDrawable) p0).getColor();
             } else {
                 Pair pair = null;
-                Bitmap bitmap = p0 instanceof ao7 ? ((ao7) p0).h : p0 instanceof BitmapDrawable ? ((BitmapDrawable) p0).getBitmap() : null;
+                Bitmap bitmap = p0 instanceof rt7 ? ((rt7) p0).h : p0 instanceof BitmapDrawable ? ((BitmapDrawable) p0).getBitmap() : null;
                 if (bitmap != null) {
                     int i6 = iArr[0];
-                    Point point = bm.q;
+                    Point point = cm.q;
                     float f = i6 / point.x;
                     int width = (int) (f * bitmap.getWidth());
                     int measuredWidth = (int) (((getMeasuredWidth() + i6) / point.x) * bitmap.getWidth());
-                    int currentActionBarHeight = (int) ((((iArr[1] - bm.m) - a.getCurrentActionBarHeight()) / point.y) * bitmap.getHeight());
+                    int currentActionBarHeight = (int) ((((iArr[1] - cm.m) - a.getCurrentActionBarHeight()) / point.y) * bitmap.getHeight());
                     if (width >= 0 && width < bitmap.getWidth() && measuredWidth >= 0 && measuredWidth < bitmap.getWidth() && currentActionBarHeight >= 0 && currentActionBarHeight < bitmap.getHeight()) {
                         pair = new Pair(Integer.valueOf(bitmap.getPixel(width, currentActionBarHeight)), Integer.valueOf(bitmap.getPixel(measuredWidth, currentActionBarHeight)));
                     }
@@ -339,31 +339,31 @@ public abstract class y7 extends FrameLayout implements zxb {
                 if (pair != null) {
                     u0 = ((Integer) pair.first).intValue();
                     i5 = ((Integer) pair.second).intValue();
-                    if (this.P == null && this.Q == u0 && this.R == i5) {
+                    if (this.S == null && this.T == u0 && this.U == i5) {
                         return;
                     }
-                    this.Q = u0;
-                    this.R = i5;
+                    this.T = u0;
+                    this.U = i5;
                     LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{u0, i5}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                    this.P = linearGradient;
-                    this.J.setShader(linearGradient);
+                    this.S = linearGradient;
+                    this.M.setShader(linearGradient);
                 }
-                u0 = gyb.p1(0.25f, gyb.u0(gyb.X5, cybVar));
+                u0 = j6c.p1(0.25f, j6c.u0(j6c.X5, f6cVar));
             }
         } else {
-            u0 = gyb.u0(gyb.X5, cybVar);
-            if (!gyb.I.o()) {
-                u0 = gyb.s(u0, gyb.p1(0.18f, -16777216));
+            u0 = j6c.u0(j6c.X5, f6cVar);
+            if (!j6c.I.o()) {
+                u0 = j6c.s(u0, j6c.p1(0.18f, -16777216));
             }
         }
         i5 = u0;
-        if (this.P == null) {
+        if (this.S == null) {
         }
-        this.Q = u0;
-        this.R = i5;
+        this.T = u0;
+        this.U = i5;
         LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{u0, i5}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.P = linearGradient2;
-        this.J.setShader(linearGradient2);
+        this.S = linearGradient2;
+        this.M.setShader(linearGradient2);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -371,10 +371,10 @@ public abstract class y7 extends FrameLayout implements zxb {
         if (this.w) {
             i = View.MeasureSpec.makeMeasureSpec(getPaddingLeft() + getPaddingRight() + View.MeasureSpec.getSize(i), TLObject.FLAG_30);
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + bm.M(44.0f), TLObject.FLAG_30));
-        boolean z = joa.o() >= 2 && bf6.e(256);
-        if (this.x && this.f == null && !this.a0 && z) {
-            this.b0.run();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + cm.M(44.0f), TLObject.FLAG_30));
+        boolean z = hwa.o() >= 2 && fk6.e(256);
+        if (this.x && this.f == null && !this.d0 && z) {
+            this.e0.run();
         }
     }
 
@@ -383,58 +383,58 @@ public abstract class y7 extends FrameLayout implements zxb {
         float x = motionEvent.getX() - getPaddingLeft();
         int action = motionEvent.getAction();
         if (action == 0) {
-            this.g0 = true;
-            this.d0 = x;
-            this.e0 = this.a;
-            this.f0 = System.currentTimeMillis();
+            this.j0 = true;
+            this.g0 = x;
+            this.h0 = this.a;
+            this.i0 = System.currentTimeMillis();
             return true;
         }
         if (action == 2 || action == 1) {
             int i = 0;
             if (action == 1) {
-                this.g0 = false;
-                if (System.currentTimeMillis() - this.f0 < ViewConfiguration.getTapTimeout()) {
+                this.j0 = false;
+                if (System.currentTimeMillis() - this.i0 < ViewConfiguration.getTapTimeout()) {
                     float paddingLeft = (x - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-                    if (this.N != null) {
+                    if (this.Q != null) {
                         while (true) {
-                            float[] fArr = this.N;
+                            float[] fArr = this.Q;
                             if (i >= fArr.length) {
                                 break;
                             }
                             if (Math.abs(paddingLeft - fArr[i]) < 0.1f) {
-                                paddingLeft = this.N[i];
+                                paddingLeft = this.Q[i];
                                 break;
                             }
                             i++;
                         }
                     }
-                    vmc vmcVar = this.b;
-                    if (vmcVar != null) {
-                        vmcVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
+                    rvc rvcVar = this.b;
+                    if (rvcVar != null) {
+                        rvcVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
                         return true;
                     }
                 }
             }
-            float max = ((x - this.d0) / Math.max(1, (getWidth() - getPaddingLeft()) - getPaddingRight())) + this.e0;
-            if (this.N != null) {
+            float max = ((x - this.g0) / Math.max(1, (getWidth() - getPaddingLeft()) - getPaddingRight())) + this.h0;
+            if (this.Q != null) {
                 int i2 = 0;
                 while (true) {
-                    float[] fArr2 = this.N;
+                    float[] fArr2 = this.Q;
                     if (i2 >= fArr2.length) {
                         break;
                     }
                     if (Math.abs(max - fArr2[i2]) < 0.05f) {
-                        max = this.N[i2];
+                        max = this.Q[i2];
                         break;
                     }
                     i2++;
                 }
             }
-            boolean z = !this.g0;
+            boolean z = !this.j0;
             d(false, max);
-            vmc vmcVar2 = this.b;
-            if (vmcVar2 != null) {
-                vmcVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
+            rvc rvcVar2 = this.b;
+            if (rvcVar2 != null) {
+                rvcVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
             }
         }
         return true;
@@ -442,12 +442,12 @@ public abstract class y7 extends FrameLayout implements zxb {
 
     @Override // android.view.View
     public void setBackgroundColor(int i) {
-        Paint paint = this.F;
+        Paint paint = this.I;
         paint.setColor(i);
-        boolean z = bm.B(paint.getColor()) <= 0.721f;
-        this.M = z;
+        boolean z = cm.B(paint.getColor()) <= 0.721f;
+        this.P = z;
         this.c.u(z ? -1 : -16777216);
-        this.d.u(this.M ? -1 : -16777216);
+        this.d.u(this.P ? -1 : -16777216);
     }
 
     public void setDrawBlur(boolean z) {
@@ -457,13 +457,13 @@ public abstract class y7 extends FrameLayout implements zxb {
 
     public void setDrawShadow(boolean z) {
         this.w = z;
-        int M = z ? bm.M(8.0f) : 0;
+        int M = z ? cm.M(8.0f) : 0;
         setPadding(M, M, M, M);
         invalidate();
     }
 
-    public void setOnValueChange(vmc vmcVar) {
-        this.b = vmcVar;
+    public void setOnValueChange(rvc rvcVar) {
+        this.b = rvcVar;
     }
 
     public void setRoundRadiusDp(float f) {
@@ -472,50 +472,50 @@ public abstract class y7 extends FrameLayout implements zxb {
     }
 
     public void setStops(float[] fArr) {
-        this.N = fArr;
+        this.Q = fArr;
     }
 
     public void setTextColor(int i) {
-        this.W = true;
+        this.c0 = true;
         this.c.u(i);
         this.d.u(i);
     }
 
-    @Override // zxb
+    @Override // c6c
     public final void updateColors() {
         int u0;
-        Paint paint = this.F;
+        Paint paint = this.I;
         if (paint != null) {
             try {
-                if (paint.getColor() == this.V && (u0 = gyb.u0(gyb.A8, this.y)) != this.V) {
-                    this.V = u0;
+                if (paint.getColor() == this.b0 && (u0 = j6c.u0(j6c.A8, this.y)) != this.b0) {
+                    this.b0 = u0;
                     paint.setColor(u0);
-                    boolean z = bm.B(u0) <= 0.721f;
-                    this.M = z;
-                    if (!this.W) {
+                    boolean z = cm.B(u0) <= 0.721f;
+                    this.P = z;
+                    if (!this.c0) {
                         u7 u7Var = this.c;
                         if (u7Var != null) {
                             u7Var.u(z ? -1 : -16777216);
                         }
                         u7 u7Var2 = this.d;
                         if (u7Var2 != null) {
-                            u7Var2.u(this.M ? -1 : -16777216);
+                            u7Var2.u(this.P ? -1 : -16777216);
                         }
                     }
                 }
             } catch (Exception e) {
-                cg4.g(e, true);
+                pj4.g(e, true);
                 return;
             }
         }
-        Paint paint2 = this.K;
+        Paint paint2 = this.N;
         if (paint2 != null) {
             paint2.setColor(c(this.a));
         }
         invalidate();
     }
 
-    @Override // zxb
+    @Override // c6c
     public final void addColorKeys(HashSet hashSet) {
     }
 }

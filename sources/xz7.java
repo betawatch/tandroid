@@ -1,323 +1,157 @@
 // default package
 
-import java.security.cert.CertificateParsingException;
-import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLException;
-import javax.net.ssl.SSLSession;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xz7 implements HostnameVerifier {
-    public static final xz7 a = new xz7();
-    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xz7 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ LinearLayout a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ ValueAnimator[] e;
+    public final /* synthetic */ float[] f;
+    public final /* synthetic */ y56 h;
 
-    public static List a(X509Certificate x509Certificate, int i) {
-        Integer num;
-        String str;
-        ArrayList arrayList = new ArrayList();
-        try {
-            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
-            if (subjectAlternativeNames == null) {
-                return Collections.EMPTY_LIST;
-            }
-            for (List<?> list : subjectAlternativeNames) {
-                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
-                    arrayList.add(str);
-                }
-            }
-            return arrayList;
-        } catch (CertificateParsingException unused) {
-            return Collections.EMPTY_LIST;
-        }
+    public xz7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, y56 y56Var) {
+        this.a = linearLayout;
+        this.b = iArr;
+        this.c = i;
+        this.d = i2;
+        this.e = valueAnimatorArr;
+        this.f = fArr;
+        this.h = y56Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:134:0x01af, code lost:
-    
-        vrb.b("Unexpected end of DN: ".concat(r1));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x01b6, code lost:
-    
-        return r16;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0202  */
-    /* JADX WARN: Removed duplicated region for block: B:68:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00a9  */
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static boolean b(String str, X509Certificate x509Certificate) {
-        boolean z;
-        boolean z2;
-        String str2;
-        char[] cArr;
-        char c;
-        char[] cArr2;
+    public final void onGlobalLayout() {
+        final float f;
+        ValueAnimator valueAnimator;
+        final float f2;
+        final float f3;
         int i;
-        char c2;
-        boolean z3 = false;
-        boolean z4 = true;
-        if (b.matcher(str).matches()) {
-            List a2 = a(x509Certificate, 7);
-            int size = a2.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                if (str.equalsIgnoreCase((String) a2.get(i2))) {
-                    return true;
+        int y;
+        int i2;
+        final LinearLayout linearLayout = this.a;
+        if (!linearLayout.isAttachedToWindow()) {
+            linearLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+            return;
+        }
+        int[] iArr = this.b;
+        if (iArr[1] == 0) {
+            int[] iArr2 = new int[2];
+            linearLayout.getLocationOnScreen(iArr2);
+            iArr[1] = iArr2[1];
+        }
+        WeakHashMap weakHashMap = c2d.a;
+        cod a = v1d.a(linearLayout);
+        boolean z = a != null && a.a.p(8);
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (z) {
+            int i4 = iArr[0];
+            if ((i4 != Integer.MAX_VALUE && i4 != Integer.MIN_VALUE) || (i2 = a.a.f(8).d) <= 0) {
+                return;
+            }
+            View rootView = linearLayout.getRootView();
+            int[] iArr3 = new int[2];
+            rootView.getLocationOnScreen(iArr3);
+            i3 = (rootView.getHeight() + iArr3[1]) - i2;
+        }
+        if (i3 != iArr[0]) {
+            iArr[0] = i3;
+            int i5 = this.c;
+            final float f4 = i5;
+            float f5 = 0.0f;
+            if (z && (y = ny6.y(8.0f, i3, (i = iArr[1]))) < i5) {
+                int i6 = this.d;
+                float max = Math.max(y, i6);
+                if (y >= i6) {
+                    f = 0.0f;
+                    f4 = max;
+                    ValueAnimator[] valueAnimatorArr = this.e;
+                    valueAnimator = valueAnimatorArr[0];
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    final float[] fArr = this.f;
+                    f2 = fArr[0];
+                    f3 = fArr[1];
+                    if (f2 == f || f3 != f4) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        valueAnimatorArr[0] = ofFloat;
+                        final y56 y56Var = this.h;
+                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: wz7
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                float f6 = f;
+                                float f7 = f2;
+                                float z2 = nk4.z(f6, f7, floatValue, f7);
+                                float[] fArr2 = fArr;
+                                fArr2[0] = z2;
+                                float f8 = f4;
+                                float f9 = f3;
+                                fArr2[1] = nk4.z(f8, f9, floatValue, f9);
+                                y56Var.a0(z2);
+                                LinearLayout linearLayout2 = linearLayout;
+                                linearLayout2.getLayoutParams().height = Math.round(fArr2[1]);
+                                linearLayout2.requestLayout();
+                            }
+                        });
+                        valueAnimatorArr[0].setDuration(250L);
+                        valueAnimatorArr[0].setInterpolator(new i83(0.2d, 0.0d, 0.0d, 1.0d));
+                        valueAnimatorArr[0].start();
+                    }
+                    return;
                 }
+                int max2 = Math.max(0, Math.min(i6 - y, i - (cm.M(8.0f) + (a.getCurrentActionBarHeight() + cm.m))));
+                f5 = -max2;
+                f4 = Math.min(i5, y + max2);
             }
-            return false;
-        }
-        String lowerCase = str.toLowerCase(Locale.US);
-        char c3 = 2;
-        List a3 = a(x509Certificate, 2);
-        int size2 = a3.size();
-        int i3 = 0;
-        Object[] objArr = false;
-        while (i3 < size2) {
-            if (c(lowerCase, (String) a3.get(i3))) {
-                return true;
+            f = f5;
+            ValueAnimator[] valueAnimatorArr2 = this.e;
+            valueAnimator = valueAnimatorArr2[0];
+            if (valueAnimator != null) {
             }
-            i3++;
-            objArr = true;
-        }
-        if (objArr == false) {
-            gs3 gs3Var = new gs3(x509Certificate.getSubjectX500Principal());
-            gs3Var.c = 0;
-            gs3Var.d = 0;
-            gs3Var.e = 0;
-            gs3Var.f = 0;
-            String str3 = gs3Var.a;
-            gs3Var.g = str3.toCharArray();
-            String c4 = gs3Var.c();
-            String str4 = null;
-            if (c4 != null) {
-                while (true) {
-                    int i4 = gs3Var.c;
-                    int i5 = gs3Var.b;
-                    if (i4 == i5) {
-                        break;
-                    }
-                    char c5 = gs3Var.g[i4];
-                    char c6 = c3;
-                    z = z3;
-                    if (c5 == '\"') {
-                        z2 = z4;
-                        int i6 = i4 + 1;
-                        gs3Var.c = i6;
-                        gs3Var.d = i6;
-                        gs3Var.e = i6;
-                        while (true) {
-                            int i7 = gs3Var.c;
-                            if (i7 == i5) {
-                                vrb.b("Unexpected end of DN: ".concat(str3));
-                                return z;
-                            }
-                            char[] cArr3 = gs3Var.g;
-                            char c7 = cArr3[i7];
-                            if (c7 == '\"') {
-                                gs3Var.c = i7 + 1;
-                                while (true) {
-                                    int i8 = gs3Var.c;
-                                    if (i8 >= i5 || gs3Var.g[i8] != ' ') {
-                                        break;
-                                    }
-                                    gs3Var.c = i8 + 1;
-                                }
-                                char[] cArr4 = gs3Var.g;
-                                int i9 = gs3Var.d;
-                                str2 = new String(cArr4, i9, gs3Var.e - i9);
-                            } else {
-                                int i10 = gs3Var.e;
-                                if (c7 == '\\') {
-                                    cArr3[i10] = gs3Var.b();
-                                } else {
-                                    cArr3[i10] = c7;
-                                }
-                                gs3Var.c++;
-                                gs3Var.e++;
-                            }
-                        }
-                    } else if (c5 == '#') {
-                        z2 = z4;
-                        if (i4 + 4 >= i5) {
-                            vrb.b("Unexpected end of DN: ".concat(str3));
-                            return z;
-                        }
-                        gs3Var.d = i4;
-                        gs3Var.c = i4 + 1;
-                        while (true) {
-                            int i11 = gs3Var.c;
-                            if (i11 == i5 || (c = (cArr = gs3Var.g)[i11]) == '+' || c == ',' || c == ';') {
-                                break;
-                            }
-                            if (c == ' ') {
-                                gs3Var.e = i11;
-                                gs3Var.c = i11 + 1;
-                                while (true) {
-                                    int i12 = gs3Var.c;
-                                    if (i12 >= i5 || gs3Var.g[i12] != ' ') {
-                                        break;
-                                    }
-                                    gs3Var.c = i12 + 1;
-                                }
-                            } else {
-                                if (c >= 'A' && c <= 'F') {
-                                    cArr[i11] = (char) (c + ' ');
-                                }
-                                gs3Var.c = i11 + 1;
-                            }
-                        }
-                        int i13 = gs3Var.e;
-                        int i14 = gs3Var.d;
-                        int i15 = i13 - i14;
-                        if (i15 < 5 || (i15 & 1) == 0) {
-                            break;
-                        }
-                        int i16 = i15 / 2;
-                        byte[] bArr = new byte[i16];
-                        int i17 = i14 + 1;
-                        for (int i18 = z ? 1 : 0; i18 < i16; i18++) {
-                            bArr[i18] = (byte) gs3Var.a(i17);
-                            i17 += 2;
-                        }
-                        str2 = new String(gs3Var.g, gs3Var.d, i15);
-                    } else if (c5 == '+' || c5 == ',' || c5 == ';') {
-                        z2 = z4;
-                        str2 = "";
-                    } else {
-                        gs3Var.d = i4;
-                        gs3Var.e = i4;
-                        while (true) {
-                            int i19 = gs3Var.c;
-                            cArr2 = gs3Var.g;
-                            if (i19 >= i5) {
-                                int i20 = gs3Var.d;
-                                str2 = new String(cArr2, i20, gs3Var.e - i20);
-                                z2 = z4;
-                                break;
-                            }
-                            char c8 = cArr2[i19];
-                            if (c8 == ' ') {
-                                z2 = z4;
-                                int i21 = gs3Var.e;
-                                gs3Var.f = i21;
-                                gs3Var.c = i19 + 1;
-                                gs3Var.e = i21 + 1;
-                                cArr2[i21] = ' ';
-                                while (true) {
-                                    i = gs3Var.c;
-                                    if (i >= i5) {
-                                        break;
-                                    }
-                                    char[] cArr5 = gs3Var.g;
-                                    if (cArr5[i] != ' ') {
-                                        break;
-                                    }
-                                    int i22 = gs3Var.e;
-                                    gs3Var.e = i22 + 1;
-                                    cArr5[i22] = ' ';
-                                    gs3Var.c = i + 1;
-                                }
-                                if (i == i5 || (c2 = gs3Var.g[i]) == ',' || c2 == '+' || c2 == ';') {
-                                    break;
-                                }
-                                z4 = z2;
-                            } else {
-                                if (c8 == ';') {
-                                    break;
-                                }
-                                if (c8 == '\\') {
-                                    z2 = z4;
-                                    int i23 = gs3Var.e;
-                                    gs3Var.e = i23 + 1;
-                                    cArr2[i23] = gs3Var.b();
-                                    gs3Var.c++;
-                                } else {
-                                    if (c8 == '+' || c8 == ',') {
-                                        break;
-                                    }
-                                    int i24 = gs3Var.e;
-                                    z2 = z4;
-                                    gs3Var.e = i24 + 1;
-                                    cArr2[i24] = c8;
-                                    gs3Var.c = i19 + 1;
-                                }
-                                z4 = z2;
-                            }
-                        }
-                        z2 = z4;
-                        int i25 = gs3Var.d;
-                        str2 = new String(cArr2, i25, gs3Var.e - i25);
-                    }
-                    if ("cn".equalsIgnoreCase(c4)) {
-                        str4 = str2;
-                        break;
-                    }
-                    int i26 = gs3Var.c;
-                    if (i26 >= i5) {
-                        break;
-                    }
-                    char c9 = gs3Var.g[i26];
-                    if (c9 != ',' && c9 != ';' && c9 != '+') {
-                        vrb.b("Malformed DN: ".concat(str3));
-                        return z;
-                    }
-                    gs3Var.c = i26 + 1;
-                    c4 = gs3Var.c();
-                    if (c4 == null) {
-                        vrb.b("Malformed DN: ".concat(str3));
-                        return z;
-                    }
-                    c3 = c6;
-                    z3 = z ? 1 : 0;
-                    z4 = z2;
+            final float[] fArr2 = this.f;
+            f2 = fArr2[0];
+            f3 = fArr2[1];
+            if (f2 == f) {
+            }
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            valueAnimatorArr2[0] = ofFloat2;
+            final y56 y56Var2 = this.h;
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: wz7
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                    float f6 = f;
+                    float f7 = f2;
+                    float z2 = nk4.z(f6, f7, floatValue, f7);
+                    float[] fArr22 = fArr2;
+                    fArr22[0] = z2;
+                    float f8 = f4;
+                    float f9 = f3;
+                    fArr22[1] = nk4.z(f8, f9, floatValue, f9);
+                    y56Var2.a0(z2);
+                    LinearLayout linearLayout2 = linearLayout;
+                    linearLayout2.getLayoutParams().height = Math.round(fArr22[1]);
+                    linearLayout2.requestLayout();
                 }
-                return str4 == null ? c(lowerCase, str4) : z;
-            }
-            z = z3;
-            if (str4 == null) {
-            }
-        }
-        return false;
-    }
-
-    public static boolean c(String str, String str2) {
-        if (str == null || str.length() == 0 || str.startsWith(".") || str.endsWith("..") || str2 == null || str2.length() == 0 || str2.startsWith(".") || str2.endsWith("..")) {
-            return false;
-        }
-        if (!str.endsWith(".")) {
-            str = str.concat(".");
-        }
-        if (!str2.endsWith(".")) {
-            str2 = str2.concat(".");
-        }
-        String lowerCase = str2.toLowerCase(Locale.US);
-        if (!lowerCase.contains("*")) {
-            return str.equals(lowerCase);
-        }
-        if (!lowerCase.startsWith("*.") || lowerCase.indexOf(42, 1) != -1 || str.length() < lowerCase.length() || "*.".equals(lowerCase)) {
-            return false;
-        }
-        String substring = lowerCase.substring(1);
-        if (!str.endsWith(substring)) {
-            return false;
-        }
-        int length = str.length() - substring.length();
-        return length <= 0 || str.lastIndexOf(46, length - 1) == -1;
-    }
-
-    @Override // javax.net.ssl.HostnameVerifier
-    public final boolean verify(String str, SSLSession sSLSession) {
-        try {
-            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
-        } catch (SSLException unused) {
-            return false;
+            });
+            valueAnimatorArr2[0].setDuration(250L);
+            valueAnimatorArr2[0].setInterpolator(new i83(0.2d, 0.0d, 0.0d, 1.0d));
+            valueAnimatorArr2[0].start();
         }
     }
 }

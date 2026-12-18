@@ -1,32 +1,51 @@
 // default package
 
-import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class d8e {
-    public final glf a;
-    public final Boolean b;
-    public final isf c;
+public final class d8e extends z5e {
+    public final transient mxd c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    public /* synthetic */ d8e(dyd dydVar) {
-        this.a = (glf) dydVar.b;
-        this.b = (Boolean) dydVar.c;
-        this.c = (isf) dydVar.d;
+    public d8e(mxd mxdVar, Object[] objArr, int i) {
+        this.c = mxdVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
         }
-        if (!(obj instanceof d8e)) {
-            return false;
-        }
-        d8e d8eVar = (d8e) obj;
-        return l6f.a(this.a, d8eVar.a) && l6f.a(this.b, d8eVar.b) && l6f.a(null, null) && l6f.a(this.c, d8eVar.c);
+        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+    @Override // p4e
+    public final int f(Object[] objArr) {
+        return k().f(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override // z5e
+    public final g5e n() {
+        return new w7e(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.e;
     }
 }

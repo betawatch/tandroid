@@ -1,58 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class rgc {
-    public final byte[] a = new byte[10];
-    public boolean b;
-    public int c;
-    public long d;
-    public int e;
-    public int f;
-    public int g;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    public final void a(hcc hccVar, gcc gccVar) {
-        if (this.c > 0) {
-            hccVar.a(this.d, this.e, this.f, this.g, gccVar);
-            this.c = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class rgc extends FrameLayout implements c6c {
+    public boolean a;
+    public xf0 b;
+    public TextView c;
+    public TextView d;
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.W8));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(cm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, j6c.h0);
         }
     }
 
-    public final void b(hcc hccVar, long j, int i, int i2, int i3, gcc gccVar) {
-        o7f.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
-        if (this.b) {
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            if (i4 == 0) {
-                this.d = j;
-                this.e = i;
-                this.f = 0;
-            }
-            this.f += i2;
-            this.g = i3;
-            if (i5 >= 16) {
-                a(hccVar, gccVar);
-            }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(56.0f), TLObject.FLAG_30));
     }
 
-    public final void c(db4 db4Var) {
-        if (this.b) {
-            return;
-        }
-        byte[] bArr = this.a;
-        db4Var.b(0, 10, bArr);
-        db4Var.i();
-        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
-            byte b = bArr[7];
-            if ((b & 254) == 186) {
-                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
+    @Override // c6c
+    public final void updateColors() {
+        xf0 xf0Var = this.b;
+        if (xf0Var != null) {
+            try {
+                if (xf0Var.getImageReceiver() == null || !(xf0Var.getImageReceiver().s() instanceof kw4)) {
+                    return;
+                }
+                ((kw4) xf0Var.getImageReceiver().s()).a(j6c.v0(null, j6c.W8, false));
+                xf0Var.invalidate();
+            } catch (Exception e) {
+                pj4.g(e, true);
             }
         }
-        if (r1 == 0) {
-            return;
-        }
-        this.b = true;
     }
 }

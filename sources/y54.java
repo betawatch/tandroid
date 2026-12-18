@@ -1,153 +1,63 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class y54 implements List, Serializable, RandomAccess {
-    public static final y54 a = new y54();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class y54 extends z2d {
+    public final /* synthetic */ i84 A0;
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ void add(int i, Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y54(i84 i84Var, Context context) {
+        super(context);
+        this.A0 = i84Var;
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ boolean contains(Object obj) {
-        return false;
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        return collection.isEmpty();
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean equals(Object obj) {
-        return (obj instanceof List) && ((List) obj).isEmpty();
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        throw new IndexOutOfBoundsException("Empty list doesn't contain element at index " + i + '.');
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final int hashCode() {
-        return 1;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ int indexOf(Object obj) {
-        return -1;
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean isEmpty() {
-        return true;
-    }
-
-    @Override // java.util.List, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return x54.a;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ int lastIndexOf(Object obj) {
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final ListIterator listIterator(int i) {
-        if (i == 0) {
-            return x54.a;
+    @Override // z2d, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.A0.f) {
+            return false;
         }
-        wu3.g(ss9.j(i, "Index: "));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final int size() {
-        return 0;
-    }
-
-    @Override // java.util.List
-    public final List subList(int i, int i2) {
-        if (i == 0 && i2 == 0) {
-            return this;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
         }
-        wu3.g(o40.i(i, i2, "fromIndex: ", ", toIndex: "));
-        return null;
+        try {
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused) {
+            return false;
+        }
     }
 
-    @Override // java.util.List, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        return gc3.c(this, objArr);
-    }
-
-    public final String toString() {
-        return "[]";
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // java.util.List, java.util.Collection
-    public final Object[] toArray() {
-        return gc3.b(this);
-    }
-
-    @Override // java.util.List
-    public final ListIterator listIterator() {
-        return x54.a;
+    @Override // z2d
+    public final void x(int i, boolean z) {
+        i84 i84Var = this.A0;
+        o64 o64Var = i84Var.M;
+        i84Var.Q(i == 1);
+        if (i != getCurrentItem()) {
+            super.x(i, z);
+            return;
+        }
+        if (i != 0) {
+            if (i == 1) {
+                i84Var.l0.E0(0);
+                return;
+            } else {
+                i84Var.H0.E0(1);
+                return;
+            }
+        }
+        i84Var.U0[1] = 0;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(o64Var, (Property<o64, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
+        ofFloat.setDuration(150L);
+        ofFloat.setInterpolator(i83.h);
+        ofFloat.start();
+        i84Var.D(1, 0);
+        if (o64Var != null) {
+            o64Var.j(0, true);
+        }
     }
 }

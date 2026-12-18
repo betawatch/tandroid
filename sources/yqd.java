@@ -1,21 +1,39 @@
 // default package
 
-import android.os.SystemClock;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class yqd {
-    public static final kqd a;
+public abstract class yqd implements Runnable {
+    private final TaskCompletionSource a;
 
-    static {
-        kqd kqdVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            kqdVar = new kqd((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            kqdVar = new kqd((byte) 1);
+    public yqd() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
         }
-        a = kqdVar;
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public yqd(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

@@ -1,112 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import android.widget.ToggleButton;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class m51 implements rkc {
+    public final int a;
+    public final ew4 b;
+    public final eu3 c = new eu3();
+    public ew4 d;
+    public rkc e;
+    public long f;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class m51 extends ImageView {
-    public final /* synthetic */ byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m51(mx3 mx3Var, Context context) {
-        super(context);
-        this.a = (byte) 1;
+    public m51(int i, int i2, ew4 ew4Var) {
+        this.a = i2;
+        this.b = ew4Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // rkc
+    public final void a(long j, int i, int i2, int i3, qkc qkcVar) {
+        long j2 = this.f;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            this.e = this.c;
         }
+        rkc rkcVar = this.e;
+        String str = ovc.a;
+        rkcVar.a(j, i, i2, i3, qkcVar);
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 3:
-                super.onDraw(canvas);
-                invalidate();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // rkc
+    public final void b(jd8 jd8Var, int i, int i2) {
+        rkc rkcVar = this.e;
+        String str = ovc.a;
+        rkcVar.e(i, jd8Var);
+    }
+
+    @Override // rkc
+    public final int c(ab3 ab3Var, int i, boolean z) {
+        rkc rkcVar = this.e;
+        String str = ovc.a;
+        return rkcVar.f(ab3Var, i, z);
+    }
+
+    @Override // rkc
+    public final /* synthetic */ void e(int i, jd8 jd8Var) {
+        cyb.d(this, jd8Var, i);
+    }
+
+    @Override // rkc
+    public final int f(ab3 ab3Var, int i, boolean z) {
+        return c(ab3Var, i, z);
+    }
+
+    @Override // rkc
+    public final void g(ew4 ew4Var) {
+        ew4 ew4Var2 = this.b;
+        if (ew4Var2 != null) {
+            ew4Var = ew4Var.e(ew4Var2);
         }
+        this.d = ew4Var;
+        rkc rkcVar = this.e;
+        String str = ovc.a;
+        rkcVar.g(ew4Var);
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 5:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
-                accessibilityNodeInfo.setCheckable(true);
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
-                    break;
-                }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                Matrix imageMatrix = getImageMatrix();
-                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
-                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
-                int intrinsicWidth = getDrawable().getIntrinsicWidth();
-                int intrinsicHeight = getDrawable().getIntrinsicHeight();
-                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
-                    f = measuredHeight;
-                    f2 = intrinsicHeight;
-                } else {
-                    f = measuredWidth;
-                    f2 = intrinsicWidth;
-                }
-                float f3 = f / f2;
-                imageMatrix.setScale(f3, f3);
-                setImageMatrix(imageMatrix);
-                break;
-            case 1:
-            case 3:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-            case 4:
-                int size = View.MeasureSpec.getSize(i);
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m51(Context context, byte b) {
-        super(context);
-        this.a = b;
+    @Override // rkc
+    public final void d(long j) {
     }
 }

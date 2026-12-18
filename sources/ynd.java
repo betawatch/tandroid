@@ -1,53 +1,34 @@
 // default package
 
-import j$.util.Objects;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ynd extends omd {
-    public static final ynd w = new ynd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class ynd extends xnd {
+    public static final cod s;
 
-    public ynd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = cod.h(null, windowInsets);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        tlf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public ynd(cod codVar, WindowInsets windowInsets) {
+        super(codVar, windowInsets);
     }
 
-    @Override // omd, efd
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // xnd, tnd, znd
+    public u16 f(int i) {
+        return u16.c(this.c.getInsets(bod.a(i)));
     }
 
-    @Override // efd
-    public final int q() {
-        return this.s;
+    @Override // xnd, tnd, znd
+    public u16 g(int i) {
+        return u16.c(this.c.getInsetsIgnoringVisibility(bod.a(i)));
     }
 
-    @Override // efd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // efd
-    public final Object[] v() {
-        return this.r;
+    @Override // xnd, tnd, znd
+    public boolean p(int i) {
+        return this.c.isVisible(bod.a(i));
     }
 }

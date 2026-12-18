@@ -1,36 +1,17 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class p8b extends ReplacementSpan {
-    public final Paint a;
-    public final xub b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class p8b {
+    public final TL_stars.starGiftAttributeBackdrop a;
+    public final TL_stars.starGiftAttributePattern b;
+    public final TL_stars.starGiftAttributeModel c;
 
-    public p8b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(gyb.p1(0.1f, i));
-        this.b = new xub(str, 13.0f, bm.o());
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = bm.P;
-        rectF.set(f, (r12 - bm.M(20.0f)) / 2.0f, bm.M(12.0f) + f + this.b.c, (bm.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + bm.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (bm.M(12.0f) + this.b.c);
+    public p8b(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributebackdrop;
+        this.b = stargiftattributepattern;
+        this.c = stargiftattributemodel;
     }
 }

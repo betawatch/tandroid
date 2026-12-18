@@ -1,82 +1,63 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.DrawableWrapper;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class uy0 extends DrawableWrapper {
-    public final /* synthetic */ byte a = 0;
-    public Object b;
+public enum uy0 {
+    e(new long[]{7}, new int[]{65}, new long[]{60}),
+    f(new long[]{7}, new int[]{v18.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{v18.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{v18.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{v18.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{v18.d3, 0, v18.d3, 0, v18.d4, 0, v18.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{v18.E2, 0, v18.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{v18.B3, 0, v18.E2}, new long[]{65, 60, 40}),
+    y(new long[]{1}, new int[]{65}, new long[]{30}),
+    H(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uy0(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, zv9 zv9Var) {
-        super(zv9Var);
-        this.b = scrollSlidingTextTabStrip;
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
+
+    uy0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final ColorFilter getColorFilter() {
-        switch (this.a) {
-            case 0:
-                return (ColorFilter) this.b;
-            default:
-                return super.getColorFilter();
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT < 26) {
+            Vibrator vibrator = cm.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                cm.J = vibrator;
+            }
+            vibrator.vibrate(jArr, -1);
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                if (((ScrollSlidingTextTabStrip) this.b).m0) {
-                    rect.set(0, 0, 0, 0);
-                    return false;
-                }
-                rect.set(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-                return true;
-            default:
-                return super.getPadding(rect);
+        Vibrator vibrator2 = cm.J;
+        if (vibrator2 == null) {
+            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+            cm.J = vibrator2;
         }
-    }
-
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = getDrawable();
-                if (drawable != null) {
-                    ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) this.b;
-                    int height = rect.height();
-                    int i = ScrollSlidingTextTabStrip.q0;
-                    int d = scrollSlidingTextTabStrip.d(height);
-                    drawable.setBounds(bm.M(4.0f) + rect.left, rect.top + d, rect.right - bm.M(4.0f), rect.bottom - d);
-                    break;
-                }
-                break;
-            default:
-                super.onBoundsChange(rect);
-                break;
+        Vibrator vibrator3 = vibrator2;
+        if (this.d == null) {
+            if (vibrator3 == null) {
+                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+                cm.J = vibrator3;
+            }
+            if (vibrator3.hasAmplitudeControl()) {
+                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+            } else {
+                this.d = VibrationEffect.createWaveform(jArr, -1);
+            }
         }
-    }
-
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                this.b = colorFilter;
-                super.setColorFilter(colorFilter);
-                break;
-            default:
-                super.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    public /* synthetic */ uy0(Drawable drawable) {
-        super(drawable);
+        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

@@ -1,29 +1,16 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class oca {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class oca extends FrameLayout {
+    public jwa a;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && oca.class == obj.getClass()) {
-                oca ocaVar = (oca) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(ocaVar.c)) || Objects.equals(this.c, ocaVar.c);
-                if (this.a != ocaVar.a || this.b != ocaVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
     }
 }

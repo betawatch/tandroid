@@ -1,267 +1,257 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
+import android.text.TextUtils;
+import java.util.ArrayList;
 import java.util.Locale;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class cr7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final m02 e = new m02(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final /* synthetic */ class cr7 implements Runnable {
+    public final /* synthetic */ sr7 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ cu6 e;
+    public final /* synthetic */ cu6 f;
+    public final /* synthetic */ ArrayList h;
+    public final /* synthetic */ ArrayList n;
+    public final /* synthetic */ CountDownLatch r;
 
-    public cr7(int i, String str, InputStream inputStream, long j) {
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        this.n = j < 0;
-        this.s = true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ cr7(sr7 sr7Var, int i, ArrayList arrayList, int i2, cu6 cu6Var, cu6 cu6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
+        this.a = sr7Var;
+        this.b = i;
+        this.c = arrayList;
+        this.d = i2;
+        this.e = cu6Var;
+        this.f = cu6Var2;
+        this.h = arrayList2;
+        this.n = arrayList3;
+        this.r = countDownLatch;
     }
 
-    public static void c(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
-        }
-    }
-
-    public final void d(OutputStream outputStream) {
-        int i;
-        String str = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
+    /* JADX WARN: Can't wrap try/catch for region: R(4:(8:4|5|6|(4:8|9|(3:11|12|(3:18|19|20)(3:14|15|16))(1:21)|17)(1:37)|22|23|28|29)|24|25|(1:27)) */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0218, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x021b, code lost:
+    
+        r9.dispose();
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0211  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x021b  */
+    /* JADX WARN: Type inference failed for: r12v10, types: [org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.NativeByteBuffer] */
+    /* JADX WARN: Type inference failed for: r13v6, types: [java.lang.Object, org.telegram.tgnet.TLRPC$Message] */
+    /* JADX WARN: Type inference failed for: r2v13, types: [org.telegram.SQLite.SQLiteCursor] */
+    /* JADX WARN: Type inference failed for: r2v23, types: [org.telegram.SQLite.SQLiteCursor] */
+    /* JADX WARN: Type inference failed for: r2v24 */
+    /* JADX WARN: Type inference failed for: r2v25 */
+    /* JADX WARN: Type inference failed for: r2v26 */
+    /* JADX WARN: Type inference failed for: r2v3, types: [org.telegram.SQLite.SQLiteCursor] */
+    /* JADX WARN: Type inference failed for: r2v4 */
+    /* JADX WARN: Type inference failed for: r2v5 */
+    /* JADX WARN: Type inference failed for: r3v0, types: [cu6] */
+    /* JADX WARN: Type inference failed for: r7v1 */
+    /* JADX WARN: Type inference failed for: r7v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r7v20 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLiteCursor sQLiteCursor;
+        boolean z;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ?? r7;
+        ?? queryFinalized;
+        ArrayList arrayList3;
+        boolean z2;
+        cu6 cu6Var;
+        boolean z3;
+        ArrayList arrayList4;
+        TLRPC.TL_dialog tL_dialog;
+        sr7 sr7Var = this.a;
+        int i = this.b;
+        ?? r3 = this.f;
+        ArrayList arrayList5 = this.h;
+        ArrayList arrayList6 = this.n;
+        CountDownLatch countDownLatch = this.r;
         try {
-            if (i2 == 0) {
-                throw new Error("sendResponse(): Status can't be null.");
-            }
-            String str2 = new xq7(str).b;
-            if (str2 == null) {
-                str2 = "US-ASCII";
-            }
-            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
-            PrintWriter append = printWriter.append("HTTP/1.1 ");
-            StringBuilder sb = new StringBuilder("");
-            switch (i2) {
-                case 1:
-                    i = 101;
-                    break;
-                case 2:
-                    i = uv7.d3;
-                    break;
-                case 3:
-                    i = uv7.e3;
-                    break;
-                case 4:
-                    i = uv7.f3;
-                    break;
-                case 5:
-                    i = uv7.h3;
-                    break;
-                case 6:
-                    i = uv7.j3;
-                    break;
-                case 7:
-                    i = uv7.k3;
-                    break;
-                case 8:
-                    i = uv7.X4;
-                    break;
-                case 9:
-                    i = uv7.Y4;
-                    break;
-                case 10:
-                    i = uv7.Z4;
-                    break;
-                case 11:
-                    i = uv7.a5;
-                    break;
-                case 12:
-                    i = uv7.d5;
-                    break;
-                case 13:
-                    i = 400;
-                    break;
-                case 14:
-                    i = 401;
-                    break;
-                case 15:
-                    i = 403;
-                    break;
-                case 16:
-                    i = 404;
-                    break;
-                case 17:
-                    i = 405;
-                    break;
-                case 18:
-                    i = 406;
-                    break;
-                case 19:
-                    i = 408;
-                    break;
-                case 20:
-                    i = 409;
-                    break;
-                case 21:
-                    i = 410;
-                    break;
-                case 22:
-                    i = 411;
-                    break;
-                case 23:
-                    i = 412;
-                    break;
-                case 24:
-                    i = 413;
-                    break;
-                case 25:
-                    i = 415;
-                    break;
-                case 26:
-                    i = 416;
-                    break;
-                case 27:
-                    i = 417;
-                    break;
-                case 28:
-                    i = 429;
-                    break;
-                case 29:
-                    i = 500;
-                    break;
-                case uv7.S /* 30 */:
-                    i = 501;
-                    break;
-                case 31:
-                    i = 503;
-                    break;
-                case 32:
-                    i = 505;
-                    break;
-                default:
-                    throw null;
-            }
-            sb.append(i);
-            sb.append(" ");
-            sb.append(g37.b(i2));
-            append.append(sb.toString()).append(" \r\n");
-            if (str != null) {
-                c(printWriter, "Content-Type", str);
-            }
-            if (a("date") == null) {
-                c(printWriter, "Date", simpleDateFormat.format(new Date()));
-            }
-            for (Map.Entry entry : this.e.entrySet()) {
-                c(printWriter, (String) entry.getKey(), (String) entry.getValue());
-            }
-            if (a("connection") == null) {
-                c(printWriter, "Connection", this.s ? "keep-alive" : "close");
-            }
-            if (a("content-length") != null) {
-                this.r = false;
-            }
-            if (this.r) {
-                c(printWriter, "Content-Encoding", "gzip");
-                this.n = true;
-            }
-            InputStream inputStream = this.c;
-            long j = inputStream != null ? this.d : 0L;
-            if (this.h != 5 && this.n) {
-                c(printWriter, "Transfer-Encoding", "chunked");
-            } else if (!this.r) {
-                j = f(printWriter, j);
-            }
-            printWriter.append("\r\n");
-            printWriter.flush();
-            if (this.h != 5 && this.n) {
-                br7 br7Var = new br7(outputStream);
-                if (this.r) {
-                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(br7Var);
-                    e(gZIPOutputStream, -1L);
-                    gZIPOutputStream.finish();
-                } else {
-                    e(br7Var, -1L);
-                }
-                br7Var.a();
-            } else if (this.r) {
-                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                e(gZIPOutputStream2, -1L);
-                gZIPOutputStream2.finish();
-            } else {
-                e(outputStream, j);
-            }
-            outputStream.flush();
-            er7.c(inputStream);
-        } catch (IOException e) {
-            er7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
-        }
-    }
-
-    public final void e(OutputStream outputStream, long j) {
-        byte[] bArr = new byte[TLObject.FLAG_14];
-        boolean z = j == -1;
-        while (true) {
-            if (j <= 0 && !z) {
-                return;
-            }
-            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
-            if (read <= 0) {
-                return;
-            }
-            outputStream.write(bArr, 0, read);
-            if (!z) {
-                j -= read;
-            }
-        }
-    }
-
-    public final long f(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
             try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                er7.d.severe("content-length was no number ".concat(a));
+                arrayList = new ArrayList();
+                arrayList2 = new ArrayList();
+                SQLiteDatabase sQLiteDatabase = sr7Var.b;
+                Locale locale = Locale.US;
+                r7 = 0;
+                queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i + " ORDER BY ord ASC", new Object[0]);
+            } catch (Exception e) {
+                e = e;
+                sQLiteCursor = null;
             }
+            while (true) {
+                try {
+                    try {
+                        boolean next = queryFinalized.next();
+                        arrayList3 = this.c;
+                        if (!next) {
+                            break;
+                        }
+                        try {
+                            long longValue = queryFinalized.longValue(0);
+                            if (longValue != -1) {
+                                arrayList3.add(Long.valueOf(longValue));
+                                if (gl3.D(longValue)) {
+                                    arrayList.add(Long.valueOf(longValue));
+                                } else {
+                                    arrayList2.add(Long.valueOf(-longValue));
+                                }
+                            }
+                        } catch (Exception e2) {
+                            e = e2;
+                            sQLiteCursor = queryFinalized;
+                            z = true;
+                        }
+                        e = e2;
+                        sQLiteCursor = queryFinalized;
+                        z = true;
+                    } catch (Exception e3) {
+                        e = e3;
+                        sQLiteCursor = queryFinalized;
+                        z = true;
+                        sr7Var.p(e, z);
+                        if (sQLiteCursor != null) {
+                        }
+                        countDownLatch.countDown();
+                    }
+                    countDownLatch.countDown();
+                } catch (Throwable th) {
+                    th = th;
+                    sQLiteCursor = queryFinalized;
+                    if (sQLiteCursor != null) {
+                    }
+                    countDownLatch.countDown();
+                    throw th;
+                }
+                sr7Var.p(e, z);
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+            }
+            queryFinalized.dispose();
+            if (arrayList3.isEmpty() && this.d) {
+                try {
+                    queryFinalized = sr7Var.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
+                    while (queryFinalized.next()) {
+                        long longValue2 = queryFinalized.longValue(0);
+                        arrayList3.add(Long.valueOf(longValue2));
+                        if (gl3.D(longValue2)) {
+                            arrayList.add(Long.valueOf(longValue2));
+                        } else {
+                            arrayList2.add(Long.valueOf(-longValue2));
+                        }
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e4) {
+                    e = e4;
+                    z = true;
+                    sQLiteCursor = null;
+                }
+            }
+            boolean isEmpty = arrayList3.isEmpty();
+            SQLiteDatabase sQLiteDatabase2 = sr7Var.b;
+            if (isEmpty) {
+                z2 = true;
+                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.folder_id = 0 ORDER BY d.pinned DESC, d.date DESC LIMIT 0,10", new Object[0]);
+            } else {
+                Locale locale2 = Locale.US;
+                z2 = false;
+                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.did IN(" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
+            }
+            while (true) {
+                boolean next2 = queryFinalized.next();
+                cu6Var = this.e;
+                z3 = z2;
+                if (!next2) {
+                    break;
+                }
+                long longValue3 = queryFinalized.longValue(r7);
+                if (gl3.C(longValue3)) {
+                    arrayList4 = arrayList3;
+                } else {
+                    if (z3) {
+                        arrayList3.add(Long.valueOf(longValue3));
+                    }
+                    TLRPC.TL_dialog tL_dialog2 = new TLRPC.TL_dialog();
+                    tL_dialog2.id = longValue3;
+                    tL_dialog2.top_message = queryFinalized.intValue(1);
+                    tL_dialog2.unread_count = queryFinalized.intValue(2);
+                    tL_dialog2.last_message_date = queryFinalized.intValue(3);
+                    arrayList4 = arrayList3;
+                    cu6Var.k(tL_dialog2.id, tL_dialog2);
+                    ?? byteBufferValue = queryFinalized.byteBufferValue(4);
+                    if (byteBufferValue != 0) {
+                        ?? TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r7), r7);
+                        TLdeserialize.readAttachPath(byteBufferValue, sr7Var.getUserConfig().n);
+                        byteBufferValue.reuse();
+                        ug7.T5(queryFinalized.intValue(5), TLdeserialize);
+                        TLdeserialize.id = queryFinalized.intValue(6);
+                        TLdeserialize.send_state = queryFinalized.intValue(7);
+                        int intValue = queryFinalized.intValue(8);
+                        if (intValue != 0) {
+                            tL_dialog = tL_dialog2;
+                            tL_dialog.last_message_date = intValue;
+                        } else {
+                            tL_dialog = tL_dialog2;
+                        }
+                        long j = tL_dialog.id;
+                        TLdeserialize.dialog_id = j;
+                        r3.k(j, TLdeserialize);
+                        sr7.d(TLdeserialize, arrayList, arrayList2, null);
+                    }
+                }
+                arrayList3 = arrayList4;
+                z2 = z3;
+                r7 = 0;
+            }
+            ArrayList arrayList7 = arrayList3;
+            queryFinalized.dispose();
+            if (!z3 && arrayList7.size() > cu6Var.m()) {
+                int size = arrayList7.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    Long l = (Long) arrayList7.get(i2);
+                    long longValue4 = l.longValue();
+                    if (cu6Var.f(((Long) arrayList7.get(i2)).longValue()) == null) {
+                        TLRPC.TL_dialog tL_dialog3 = new TLRPC.TL_dialog();
+                        tL_dialog3.id = longValue4;
+                        cu6Var.k(longValue4, tL_dialog3);
+                        if (gl3.y(longValue4)) {
+                            long j2 = -longValue4;
+                            if (arrayList2.contains(Long.valueOf(j2))) {
+                                arrayList2.add(Long.valueOf(j2));
+                            }
+                        } else if (arrayList.contains(l)) {
+                            arrayList.add(l);
+                        }
+                    }
+                }
+            }
+            if (!arrayList2.isEmpty()) {
+                sr7Var.R(TextUtils.join(",", arrayList2), arrayList5);
+            }
+            if (!arrayList.isEmpty()) {
+                sr7Var.m0(arrayList, arrayList6, false);
+            }
+            countDownLatch.countDown();
+        } catch (Throwable th2) {
+            th = th2;
+            sQLiteCursor = null;
         }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
     }
 }

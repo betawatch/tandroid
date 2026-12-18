@@ -1,33 +1,37 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.t;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class p7c implements Runnable {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class p7c extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
+    public final /* synthetic */ ThemeEditorView b;
 
-    public /* synthetic */ p7c(Toolbar toolbar, byte b) {
+    public /* synthetic */ p7c(ThemeEditorView themeEditorView, byte b) {
         this.a = b;
-        this.b = toolbar;
+        this.b = themeEditorView;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Toolbar toolbar = this.b;
+        ThemeEditorView themeEditorView = this.b;
         switch (b) {
             case 0:
-                r7c r7cVar = toolbar.f0;
-                r87 r87Var = r7cVar == null ? null : r7cVar.b;
-                if (r87Var != null) {
-                    r87Var.collapseActionView();
+                t tVar = themeEditorView.c;
+                if (tVar != null) {
+                    tVar.setBackground(null);
+                    themeEditorView.j.removeView(themeEditorView.c);
                     break;
                 }
                 break;
             default:
-                toolbar.m();
+                j6c.v1(themeEditorView.o, true, false, false);
+                themeEditorView.a();
                 break;
         }
     }

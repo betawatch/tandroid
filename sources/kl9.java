@@ -1,26 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kl9 implements qv7 {
-    public final /* synthetic */ uv7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ cnc d;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public kl9(uv7 uv7Var, int i, boolean z, cnc cncVar) {
-        this.a = uv7Var;
-        this.b = i;
-        this.c = z;
-        this.d = cncVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kl9 implements rvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pl9 b;
+
+    public /* synthetic */ kl9(pl9 pl9Var, byte b) {
+        this.a = b;
+        this.b = pl9Var;
     }
 
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        this.a.n(this, uv7.I3);
-        km9 f0 = km9.f0(this.b, this.c);
-        if (f0 != null) {
-            this.d.a(f0);
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        pl9 pl9Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                arrayList.clear();
+                ArrayList arrayList2 = pl9Var.j;
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj3 = arrayList2.get(i);
+                    i++;
+                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
+                    long n = gl3.n(messagePeerVote.peer);
+                    TLObject b2 = ep7.s1(pl9Var.a).b2(n);
+                    int i2 = messagePeerVote.date;
+                    c00 c00Var = new c00(pl9Var, n, (byte) 5);
+                    int i3 = ml9.b;
+                    zqc M = zqc.M(ml9.class);
+                    M.H = b2;
+                    M.C = n;
+                    M.A = i2;
+                    M.E = c00Var;
+                    arrayList.add(M);
+                }
+                if (!pl9Var.h) {
+                    if (!arrayList2.isEmpty()) {
+                        int i4 = ol9.b;
+                        arrayList.add(zqc.M(ol9.class));
+                        break;
+                    } else {
+                        int i5 = nl9.b;
+                        arrayList.add(zqc.M(nl9.class));
+                        arrayList.add(zqc.M(nl9.class));
+                        arrayList.add(zqc.M(nl9.class));
+                        arrayList.add(zqc.M(nl9.class));
+                        arrayList.add(zqc.M(nl9.class));
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
+                int i6 = pl9Var.a;
+                pl9Var.i = false;
+                if (tL_messages_votesList == null) {
+                    pl9Var.g = null;
+                    pl9Var.h = true;
+                    break;
+                } else {
+                    ep7.s1(i6).k4(tL_messages_votesList.users, false);
+                    ep7.s1(i6).d4(tL_messages_votesList.chats, false);
+                    String str = tL_messages_votesList.next_offset;
+                    pl9Var.g = str;
+                    pl9Var.h = str == null;
+                    pl9Var.j.addAll(tL_messages_votesList.votes);
+                    pl9Var.e.run();
+                    break;
+                }
         }
     }
 }

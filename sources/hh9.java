@@ -1,215 +1,53 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.WeakHashMap;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public abstract class hh9 {
-    public static final List u = Collections.EMPTY_LIST;
-    public final View a;
-    public WeakReference b;
-    public int l;
-    public RecyclerView t;
-    public int c = -1;
-    public int d = -1;
-    public long e = -1;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public hh9 j = null;
-    public hh9 k = null;
-    public ArrayList m = null;
-    public List n = null;
-    public int o = 0;
-    public yj2 p = null;
-    public boolean q = false;
-    public int r = 0;
-    public int s = -1;
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final gh9 c;
+    public static final gh9 d;
+    public static final gh9 e;
+    public static final gh9 f;
+    public static final gh9 g;
+    public static final gh9 h;
+    public static final gh9 i;
+    public static final gh9 j;
+    public static final gh9 k;
+    public static final gh9 l;
+    public static final gh9 m;
+    public static final gh9 n;
+    public static final gh9 o;
+    public static final gh9 p;
+    public static final gh9 q;
+    public static final gh9 r;
+    public static final gh9 s;
+    public static final gh9 t;
 
-    public hh9(View view) {
-        if (view != null) {
-            this.a = view;
-        } else {
-            ji6.j("itemView may not be null");
-            throw null;
-        }
-    }
-
-    public final void a(int i) {
-        this.l |= i;
-    }
-
-    public final int b() {
-        RecyclerView recyclerView = this.t;
-        if (recyclerView == null) {
-            return -1;
-        }
-        return recyclerView.P(this);
-    }
-
-    public final int c() {
-        int i = this.g;
-        return i == -1 ? this.c : i;
-    }
-
-    public final List d() {
-        ArrayList arrayList;
-        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
-    }
-
-    public final boolean e(int i) {
-        return (this.l & i) != 0;
-    }
-
-    public final boolean f() {
-        View view = this.a;
-        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
-    }
-
-    public final boolean g() {
-        return (this.l & 1) != 0;
-    }
-
-    public final boolean h() {
-        return (this.l & 4) != 0;
-    }
-
-    public final boolean i() {
-        if ((this.l & 16) != 0) {
-            return false;
-        }
-        WeakHashMap weakHashMap = vrc.a;
-        return !this.a.hasTransientState();
-    }
-
-    public final boolean j() {
-        return (this.l & 8) != 0;
-    }
-
-    public final boolean k() {
-        return this.p != null;
-    }
-
-    public final boolean l() {
-        return (this.l & 256) != 0;
-    }
-
-    public final boolean m() {
-        return (this.l & 2) != 0;
-    }
-
-    public final void n(int i, boolean z) {
-        if (this.d == -1) {
-            this.d = this.c;
-        }
-        int i2 = this.g;
-        if (i2 == -1) {
-            i2 = this.c;
-            this.g = i2;
-        }
-        if (z) {
-            this.g = i2 + i;
-        }
-        this.c += i;
-        View view = this.a;
-        if (view.getLayoutParams() != null) {
-            ((tg9) view.getLayoutParams()).c = true;
-        }
-    }
-
-    public final void o() {
-        this.l = 0;
-        int i = this.c;
-        if (i != -1) {
-            this.h = i;
-        }
-        this.c = -1;
-        this.d = -1;
-        this.e = -1L;
-        this.g = -1;
-        this.o = 0;
-        this.j = null;
-        this.k = null;
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            arrayList.clear();
-        }
-        this.l &= -1025;
-        this.r = 0;
-        this.s = -1;
-        RecyclerView.o(this);
-    }
-
-    public final void p(int i, int i2) {
-        this.l = (this.l & (~i2)) | (i & i2);
-    }
-
-    public final void q(boolean z) {
-        int i = this.o;
-        int i2 = z ? i - 1 : i + 1;
-        this.o = i2;
-        if (i2 < 0) {
-            this.o = 0;
-            boolean z2 = o21.a;
-            rfc.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
-        } else if (z) {
-            if (i2 == 0) {
-                this.l &= -17;
-            }
-        } else if (i2 == 1) {
-            this.l |= 16;
-        }
-    }
-
-    public final boolean r() {
-        return (this.l & 128) != 0;
-    }
-
-    public final boolean s() {
-        return (this.l & 32) != 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
-        if (k()) {
-            sb.append(" scrap ");
-            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
-        }
-        if (h()) {
-            sb.append(" invalid");
-        }
-        if (!g()) {
-            sb.append(" unbound");
-        }
-        if ((this.l & 2) != 0) {
-            sb.append(" update");
-        }
-        if (j()) {
-            sb.append(" removed");
-        }
-        if (r()) {
-            sb.append(" ignored");
-        }
-        if (l()) {
-            sb.append(" tmpDetached");
-        }
-        if (!i()) {
-            sb.append(" not recyclable(" + this.o + ")");
-        }
-        if ((this.l & 512) != 0 || h()) {
-            sb.append(" undefined adapter position");
-        }
-        if (this.a.getParent() == null) {
-            sb.append(" no parent");
-        }
-        sb.append("}");
-        return sb.toString();
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = ih9.j(new DecelerateInterpolator(), 0, 240, 240, false);
+        d = ih9.j(linearInterpolator, 0, 240, 240, false);
+        e = ih9.j(new DecelerateInterpolator(), v18.w3, 240, 240, false);
+        f = ih9.j(new i83(0.7f, -0.6f, 0.4f, 1.0f), 0, v18.d3, 560, false);
+        g = ih9.j(new i83(0.7f, -0.6f, 0.4f, 1.0f), v18.d3, 400, 560, true);
+        h = ih9.j(new DecelerateInterpolator(), 0, v18.f2, 560, false);
+        i = ih9.j(new DecelerateInterpolator(), v18.n3, 425, 560, false);
+        i83 i83Var = i83.h;
+        j = ih9.j(i83Var, 0, v18.q5, 560, false);
+        k = ih9.j(i83Var, 40, v18.q5, 560, false);
+        l = ih9.j(new DecelerateInterpolator(), 0, v18.Y3, 560, false);
+        m = ih9.j(i83Var, 0, 460, 560, false);
+        n = ih9.j(i83Var, 0, v18.v5, 560, false);
+        o = ih9.j(new DecelerateInterpolator(), v18.f2, v18.Y3, 560, false);
+        p = ih9.j(new DecelerateInterpolator(), v18.d3, 480, 560, false);
+        q = ih9.j(i83Var, 60, v18.q5, 560, false);
+        r = ih9.j(i83Var, 90, 380, 560, false);
+        s = ih9.j(i83Var, v18.u1, 440, 560, false);
+        t = ih9.j(new DecelerateInterpolator(), v18.d3, 460, 560, false);
     }
 }

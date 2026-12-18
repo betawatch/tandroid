@@ -1,243 +1,112 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class jx9 implements gn8 {
-    public final jn8 a = bf3.c().k(this);
-    public kn8 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jx9 implements q1a, wv9 {
+    public final /* synthetic */ ky9 a;
 
-    @Override // gn8
-    public final boolean C2() {
-        return false;
+    public /* synthetic */ jx9(ky9 ky9Var) {
+        this.a = ky9Var;
     }
 
-    @Override // gn8
-    public final View E0() {
-        return null;
-    }
-
-    @Override // gn8
-    public final boolean F() {
-        TLRPC.Message message;
-        db7 db7Var = MediaController.y().v0;
-        if (db7Var == null) {
-            return false;
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0051  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(yv9 yv9Var, yy9 yy9Var, boolean z) {
+        int spanEnd;
+        int i;
+        char c;
+        Editable text;
+        ky9 ky9Var = this.a;
+        iy9 iy9Var = ky9Var.t3;
+        Editable text2 = yv9Var.getText();
+        if (text2 == null) {
+            i = -1;
+            spanEnd = -1;
+        } else {
+            int spanStart = text2.getSpanStart(yy9Var);
+            spanEnd = text2.getSpanEnd(yy9Var);
+            i = spanStart;
         }
-        if (!db7Var.h4() && ((message = db7Var.k) == null || !message.noforwards)) {
-            long B0 = db7.B0(message);
-            if (!si3.B(B0) && !oj7.s1(db7Var.K1).E2(B0)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // gn8
-    public final boolean J0() {
-        return false;
-    }
-
-    @Override // gn8
-    public final int L0() {
-        return 1;
-    }
-
-    @Override // gn8
-    public final int R1() {
-        return 1;
-    }
-
-    @Override // gn8
-    public final boolean S() {
-        return false;
-    }
-
-    @Override // gn8
-    public final boolean T(boolean z, float f, d8a d8aVar) {
-        return false;
-    }
-
-    @Override // gn8
-    public final boolean U() {
-        return false;
-    }
-
-    @Override // gn8
-    public final int U0() {
-        return 1;
-    }
-
-    @Override // gn8
-    public final float Z1() {
-        return 0.0f;
-    }
-
-    public final void a() {
-        this.a.b();
-    }
-
-    @Override // gn8
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override // gn8
-    public final void f() {
-        db7 db7Var = MediaController.y().v0;
-        if (db7Var != null) {
-            MediaController.y().P(db7Var, true);
-        }
-    }
-
-    @Override // gn8
-    public final void g(long j) {
-        db7 db7Var = MediaController.y().v0;
-        long duration = getDuration();
-        if (db7Var == null || duration <= 0) {
+        if (i < 0 || spanEnd <= i) {
             return;
         }
-        MediaController.y().f0(db7Var, j / duration);
-    }
-
-    @Override // gn8
-    public final boolean g1() {
-        return false;
-    }
-
-    @Override // gn8
-    public final long getDuration() {
-        db7 db7Var = MediaController.y().v0;
-        if (db7Var != null) {
-            return (long) (db7Var.M0() * 1000.0d);
+        if (z) {
+            ky9Var.r3(false);
+            iy9Var.J(new jy9(ky9Var, yv9Var, i, spanEnd, yy9Var), yv9Var);
+            return;
         }
-        return 0L;
-    }
-
-    @Override // gn8
-    public final boolean k() {
-        return (MediaController.y().v0 == null || MediaController.y().G()) ? false : true;
-    }
-
-    @Override // gn8
-    public final void l() {
-        db7 db7Var = MediaController.y().v0;
-        if (db7Var != null) {
-            MediaController.y().Q(db7Var);
-        }
-    }
-
-    @Override // gn8
-    public final ap8 m1() {
-        return null;
-    }
-
-    @Override // gn8
-    public final long n() {
-        db7 db7Var = MediaController.y().v0;
-        if (db7Var == null) {
-            return 0L;
-        }
-        return (long) (db7Var.M0() * db7Var.b0 * 1000.0d);
-    }
-
-    @Override // gn8
-    public final void p0(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // gn8
-    public final View r0(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // gn8
-    public final boolean r1() {
-        return false;
-    }
-
-    @Override // gn8
-    public final int v() {
-        return 0;
-    }
-
-    @Override // gn8
-    public final void v1() {
-        this.b = null;
-        MediaController y = MediaController.y();
-        boolean z = this.a.f;
-        if (y.I0 == this) {
-            y.I0 = null;
-            xpc xpcVar = y.F0;
-            if (xpcVar != null) {
-                xpcVar.z0(null);
+        TL_iv.textButton textbutton = yy9Var.a;
+        if (textbutton != null) {
+            xw9 xw9Var = ky9Var.V3;
+            if (xw9Var != null) {
+                xw9Var.d();
             }
-            if (z) {
-                y.l(true, true, false, false);
+            TL_keyboard.RichButtonStyle richButtonStyle = textbutton.style;
+            if (richButtonStyle != null) {
+                if (richButtonStyle.bg_primary) {
+                    c = 2;
+                } else if (richButtonStyle.bg_danger) {
+                    c = 3;
+                } else if (richButtonStyle.bg_success) {
+                    c = 0;
+                }
+                if (richButtonStyle == null) {
+                    richButtonStyle = new TL_keyboard.RichButtonStyle();
+                }
+                richButtonStyle.flags = 0;
+                richButtonStyle.bg_primary = c != 1;
+                richButtonStyle.bg_danger = c != 2;
+                richButtonStyle.bg_success = c != 3;
+                richButtonStyle.link = false;
+                textbutton.style = richButtonStyle;
+                text = yv9Var.getText();
+                if (text != null || text.getSpanStart(yy9Var) < 0) {
+                }
+                b0a b0aVar = yy9Var.b;
+                if (b0aVar != null && yy9Var.c == yv9Var) {
+                    b0aVar.h = null;
+                    b0aVar.a.a.h(yv9Var);
+                    yy9Var.c = null;
+                }
+                text.removeSpan(yy9Var);
+                yy9 yy9Var2 = new yy9(textbutton);
+                yy9Var2.a(ky9Var.r3, ky9Var.s3, yv9Var);
+                text.setSpan(yy9Var2, i, spanEnd, 33);
+                jz3 jz3Var = yv9Var.X1;
+                if (jz3Var != null) {
+                    jz3Var.i();
+                }
+                yv9Var.z2 = true;
+                yv9Var.invalidate();
+                yv9Var.requestLayout();
+                yv9Var.f();
+                iy9Var.onContentChanged();
+                return;
+            }
+            c = 1;
+            if (richButtonStyle == null) {
+            }
+            richButtonStyle.flags = 0;
+            richButtonStyle.bg_primary = c != 1;
+            richButtonStyle.bg_danger = c != 2;
+            richButtonStyle.bg_success = c != 3;
+            richButtonStyle.link = false;
+            textbutton.style = richButtonStyle;
+            text = yv9Var.getText();
+            if (text != null) {
             }
         }
-    }
-
-    @Override // gn8
-    public final boolean v2() {
-        return false;
-    }
-
-    @Override // gn8
-    public final void y(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override // gn8
-    public final void A0(View view) {
-    }
-
-    @Override // gn8
-    public final void D2(int i) {
-    }
-
-    @Override // gn8
-    public final void K0(kn8 kn8Var) {
-    }
-
-    @Override // gn8
-    public final void K1(View view) {
-    }
-
-    @Override // gn8
-    public final void O1() {
-    }
-
-    @Override // gn8
-    public final void P0() {
-    }
-
-    @Override // gn8
-    public final void W0(float f) {
-    }
-
-    @Override // gn8
-    public final void o(View view) {
-    }
-
-    @Override // gn8
-    public final void s0(View view) {
-    }
-
-    @Override // gn8
-    public final void m2(int i, ArrayList arrayList) {
-    }
-
-    @Override // gn8
-    public final void p2(Canvas canvas, int i, int i2) {
     }
 }

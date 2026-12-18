@@ -1,29 +1,25 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class k6a extends xg9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ko0 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class k6a implements e21, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ q6a a;
+    public final /* synthetic */ NativeInstance b;
 
-    public /* synthetic */ k6a(ko0 ko0Var, byte b) {
-        this.a = b;
-        this.b = ko0Var;
+    public /* synthetic */ k6a(q6a q6aVar, NativeInstance nativeInstance) {
+        this.a = q6aVar;
+        this.b = nativeInstance;
     }
 
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        ko0 ko0Var = this.b;
-        switch (b) {
-            case 0:
-                ((vl3) ko0Var.c).T();
-                break;
-            default:
-                ((vl3) ko0Var.c).T();
-                break;
-        }
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        cm.f3(new gc1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
+    }
+
+    @Override // e21
+    public final void onRejoinRequested() {
+        cm.f3(new ay9(this.a, this.b, (byte) 13));
     }
 }

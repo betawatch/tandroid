@@ -1,51 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class evf extends zmf {
-    public static final evf r = new evf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final /* synthetic */ class evf implements z88 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lf4[] b;
 
-    public evf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public /* synthetic */ evf(lf4[] lf4VarArr, byte b) {
+        this.a = b;
+        this.b = lf4VarArr;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        thf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // zmf, vod
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // vod
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // vod
-    public final int j() {
-        return 0;
-    }
-
-    @Override // vod
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // z88
+    public final lf4[] a() {
+        byte b = this.a;
+        lf4[] lf4VarArr = this.b;
+        switch (b) {
+            case 0:
+                lf4[] lf4VarArr2 = a98.a;
+                break;
+            default:
+                lf4[] lf4VarArr3 = a98.a;
+                break;
+        }
+        return lf4VarArr;
     }
 }

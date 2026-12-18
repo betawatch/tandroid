@@ -1,81 +1,70 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class du2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
+public final class du2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
+    public Runnable b;
+    public final /* synthetic */ fu2 d;
+    public final long a = SystemClock.uptimeMillis() + 10000;
+    public boolean c = false;
 
-    static {
-        Unsafe unsafe = cy.a;
-        a = unsafe.objectFieldOffset(du2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(du2.class.getDeclaredField("_prev$volatile"));
+    public du2(fu2 fu2Var) {
+        this.d = fu2Var;
     }
 
-    public du2(i8a i8aVar) {
-        this._prev$volatile = i8aVar;
-    }
-
-    public final void b() {
-        cy.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final du2 c() {
-        Object objectVolatile = cy.a.getObjectVolatile(this, a);
-        if (objectVolatile == pg3.a) {
-            return null;
-        }
-        return (du2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        du2 du2Var;
-        Unsafe unsafe;
-        if (c() == null) {
+    public final void a(View view) {
+        if (this.c) {
             return;
         }
-        while (true) {
-            Unsafe unsafe2 = cy.a;
-            long j = b;
-            du2 du2Var2 = (du2) unsafe2.getObjectVolatile(this, j);
-            while (du2Var2 != null && du2Var2.d()) {
-                du2Var2 = (du2) cy.a.getObjectVolatile(du2Var2, j);
-            }
-            du2 c2 = c();
-            c2.getClass();
-            do {
-                du2Var = c2;
-                if (!du2Var.d()) {
-                    break;
-                } else {
-                    c2 = du2Var.c();
-                }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = cy.a.getObjectVolatile(du2Var, j);
-                du2 du2Var3 = ((du2) objectVolatile) == null ? null : du2Var2;
-                do {
-                    unsafe = cy.a;
-                    if (unsafe.compareAndSwapObject(du2Var, b, objectVolatile, du2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(du2Var, j) == objectVolatile);
-            }
-            if (du2Var2 != null) {
-                unsafe.putObjectVolatile(du2Var2, a, du2Var);
-            }
-            if (!du2Var.d() || du2Var.c() == null) {
-                if (du2Var2 == null || !du2Var2.d()) {
-                    return;
-                }
-            }
+        this.c = true;
+        view.getViewTreeObserver().addOnDrawListener(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.b = runnable;
+        View decorView = this.d.getWindow().getDecorView();
+        if (!this.c) {
+            decorView.postOnAnimation(new og2(this, (byte) 11));
+        } else if (Looper.myLooper() == Looper.getMainLooper()) {
+            decorView.invalidate();
+        } else {
+            decorView.postInvalidate();
         }
+    }
+
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        boolean z;
+        Runnable runnable = this.b;
+        if (runnable == null) {
+            if (SystemClock.uptimeMillis() > this.a) {
+                this.c = false;
+                this.d.getWindow().getDecorView().post(this);
+                return;
+            }
+            return;
+        }
+        runnable.run();
+        this.b = null;
+        ty tyVar = this.d.s;
+        synchronized (tyVar.c) {
+            z = tyVar.b;
+        }
+        if (z) {
+            this.c = false;
+            this.d.getWindow().getDecorView().post(this);
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
     }
 }

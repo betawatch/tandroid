@@ -1,8 +1,176 @@
 // default package
 
-import android.widget.LinearLayout;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jg8 extends LinearLayout {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class jg8 extends FrameLayout implements zv3 {
+    public final TextView a;
+    public final TextView b;
+    public final xf0 c;
+    public final gi9 d;
+    public int e;
+    public dfa f;
+    public final int h;
+    public final /* synthetic */ lg8 n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jg8(lg8 lg8Var, Activity activity) {
+        super(activity);
+        int i;
+        this.n = lg8Var;
+        i = ((e) lg8Var).currentAccount;
+        this.h = bw3.q(i).k();
+        this.d = new gi9(this);
+        xf0 xf0Var = new xf0(activity);
+        this.c = xf0Var;
+        addView(xf0Var, zdf.d(48, 48.0f, (on6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        m7c.X(textView, j6c.A6, null);
+        wz8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((on6.a0 ? 5 : 3) | 16);
+        boolean z = on6.a0;
+        addView(textView, zdf.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        m7c.X(textView2, j6c.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(on6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        boolean z2 = on6.a0;
+        addView(textView2, zdf.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
+        setWillNotDraw(false);
+    }
+
+    @Override // zv3
+    public final void F(boolean z) {
+        a(false);
+    }
+
+    @Override // zv3
+    public final void S(String str) {
+        this.d.e(true, 1.0f);
+        a(true);
+    }
+
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String s = kj4.s(null, this.f);
+        kj4.H(ztc.w0);
+        boolean exists = kj4.K(this.f).exists();
+        boolean isEmpty = TextUtils.isEmpty(s);
+        gi9 gi9Var = this.d;
+        if (isEmpty) {
+            gi9Var.d(null, false, false);
+            return;
+        }
+        dfa dfaVar = this.f;
+        String str = dfaVar.c;
+        lg8 lg8Var = this.n;
+        if (str != null) {
+            if (dfaVar.d != null) {
+                i4 = ((e) lg8Var).currentAccount;
+                bw3.q(i4).v(this);
+                gi9Var.d(null, false, z);
+                this.e = -1;
+                return;
+            }
+            i3 = ((e) lg8Var).currentAccount;
+            bw3.q(i3).a(this.f.c, null, this);
+            this.e = 1;
+            Float s2 = py5.z().s(this.f.c);
+            gi9Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+            gi9Var.e(false, s2 != null ? s2.floatValue() : 0.0f);
+            invalidate();
+            return;
+        }
+        if (exists) {
+            i2 = ((e) lg8Var).currentAccount;
+            bw3.q(i2).v(this);
+            this.e = -1;
+            gi9Var.d(null, false, z);
+            invalidate();
+            return;
+        }
+        i = ((e) lg8Var).currentAccount;
+        bw3.q(i).a(s, null, this);
+        this.e = 1;
+        Float s3 = py5.z().s(s);
+        gi9Var.d(getResources().getDrawable(R.drawable.circle), true, z);
+        gi9Var.e(z, s3 != null ? s3.floatValue() : 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view == this.c) {
+            this.d.a(canvas);
+        }
+        return drawChild;
+    }
+
+    @Override // zv3
+    public int getObserverTag() {
+        return this.h;
+    }
+
+    @Override // zv3
+    public final void i(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+        if (this.e != 1) {
+            a(false);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // zv3
+    public final void n(long j, long j2) {
+        this.d.e(true, Math.min(1.0f, j / j2));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(on6.a0 ? 0.0f : cm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (on6.a0 ? cm.M(20.0f) : 0), getMeasuredHeight() - 1, j6c.h0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        xf0 xf0Var = this.c;
+        int measuredWidth = ((xf0Var.getMeasuredWidth() - cm.M(24.0f)) / 2) + xf0Var.getLeft();
+        int measuredHeight = ((xf0Var.getMeasuredHeight() - cm.M(24.0f)) / 2) + xf0Var.getTop();
+        this.d.f(measuredWidth, measuredHeight, cm.M(24.0f) + measuredWidth, cm.M(24.0f) + measuredHeight);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(64.0f) + 1, TLObject.FLAG_30));
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

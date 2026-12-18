@@ -1,61 +1,54 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class w59 {
-    public static final w59 c = new w59();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final ekd a = new ekd((byte) 1);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class w59 extends ug6 {
+    public final /* synthetic */ ProfileActivity I;
 
-    public final f3a a(Class cls) {
-        va4 va4Var;
-        f3a w;
-        Class cls2;
-        by5.a(cls, "messageType");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        f3a f3aVar = (f3a) concurrentHashMap.get(cls);
-        if (f3aVar != null) {
-            return f3aVar;
-        }
-        Class cls3 = i3a.a;
-        if (!cz4.class.isAssignableFrom(cls) && (cls2 = i3a.a) != null && !cls2.isAssignableFrom(cls)) {
-            ji6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        ac9 a = ((zq6) this.a.a).a(cls);
-        if ((a.d & 2) == 2) {
-            if (cz4.class.isAssignableFrom(cls)) {
-                w = new fd7(i3a.c, wa4.a, a.a);
-            } else {
-                dkc dkcVar = i3a.b;
-                va4 va4Var2 = wa4.b;
-                if (va4Var2 == null) {
-                    vrb.b("Protobuf runtime is not correctly loaded.");
-                    return null;
+    public w59(ProfileActivity profileActivity) {
+        this.I = profileActivity;
+    }
+
+    @Override // ug6, nn9
+    public final int n0(int i, bl2 bl2Var, zn9 zn9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.J0) {
+            int top = m.getTop() - profileActivity.v2();
+            if (profileActivity.s2) {
+                if (i >= top) {
+                    profileActivity.s2 = false;
+                    i = top;
+                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.t2) {
+                    i /= 2;
                 }
-                w = new fd7(dkcVar, va4Var2, a.a);
-            }
-        } else if (cz4.class.isAssignableFrom(cls)) {
-            w = jc7.w(a, js7.b, be6.b, i3a.c, ft8.F(a.a()) != 1 ? wa4.a : null, er6.b);
-        } else {
-            is7 is7Var = js7.a;
-            ae6 ae6Var = be6.a;
-            dkc dkcVar2 = i3a.b;
-            if (ft8.F(a.a()) != 1) {
-                va4 va4Var3 = wa4.b;
-                if (va4Var3 == null) {
-                    vrb.b("Protobuf runtime is not correctly loaded.");
-                    return null;
+            } else if (top > i) {
+                if (!profileActivity.r0.b1.isEmpty() && profileActivity.i0.getImageReceiver().D() && !cm.D1() && ((!profileActivity.r2 && !cm.R1()) || profileActivity.M0)) {
+                    profileActivity.s2 = profileActivity.N2 == null;
                 }
-                va4Var = va4Var3;
-            } else {
-                va4Var = null;
+                i = top;
             }
-            w = jc7.w(a, is7Var, ae6Var, dkcVar2, va4Var, er6.a);
         }
-        f3a f3aVar2 = (f3a) concurrentHashMap.putIfAbsent(cls, w);
-        return f3aVar2 != null ? f3aVar2 : w;
+        if (!profileActivity.R1 || profileActivity.a.T0) {
+            return super.n0(i, bl2Var, zn9Var);
+        }
+        return 0;
+    }
+
+    @Override // ug6, nn9
+    public final boolean x0() {
+        return this.I.u0 != null;
+    }
+
+    @Override // ug6
+    public final void y0(zn9 zn9Var, int[] iArr) {
+        super.y0(zn9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.v7;
+        iArr[0] = Math.max(i, this.I.t2());
     }
 }

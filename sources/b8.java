@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class b8 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -25,9 +25,9 @@ public final class b8 extends AnimatorListenerAdapter {
         float f = this.a ? 1.0f : 0.0f;
         int i = this.b;
         int i2 = this.c;
-        int f2 = hp2.f(f, i, i2);
+        int f2 = lq2.f(f, i, i2);
         c8 c8Var = this.e;
         c8Var.setTextColor(f2);
-        c8Var.setIconColor(hp2.f(f, this.d, i2));
+        c8Var.setIconColor(lq2.f(f, this.d, i2));
     }
 }

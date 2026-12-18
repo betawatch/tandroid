@@ -1,27 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class y5e extends c4 {
-    public static final Parcelable.Creator<y5e> CREATOR = new m5e((byte) 1);
-    public final int a;
-    public final int b;
+public final class y5e extends e3e {
+    public final transient i6e h;
+    public final transient c6e n;
 
-    public y5e(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public y5e(i6e i6eVar, c6e c6eVar) {
+        super((byte) 1);
+        this.h = i6eVar;
+        this.n = c6eVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q9f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // dzd
+    public final int f(Object[] objArr) {
+        return this.n.f(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

@@ -1,27 +1,28 @@
 // default package
 
-import android.os.Message;
-import java.util.ArrayList;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class drb {
-    public Message a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class drb extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = erb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
+    public drb(f6c f6cVar, Context context, boolean z) {
+        super(context);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        nk4.w(textView, j6c.d5, f6cVar, 1, 20.0f);
+        addView(textView, zdf.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        m7c.X(textView2, j6c.k5, f6cVar);
+        textView2.setTextSize(1, 14.0f);
+        if (z) {
+            addView(textView2, zdf.t(-1, -2, 55, 27, 0, 27, 13));
         }
-    }
-
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
     }
 }

@@ -1,276 +1,244 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class q4b extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+public final class q4b extends FrameLayout implements c6c {
+    public final f6c a;
+    public final ko b;
+    public final ko c;
+    public final ko d;
+    public final a11 e;
+    public int f;
+    public int h;
+    public yvc n;
+    public p4b r;
+    public CharSequence s;
+    public float w;
+    public float x;
+    public ValueAnimator y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q4b(Context context) {
+    public q4b(Context context, f6c f6cVar) {
         super(context);
-        this.a = (byte) 0;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, l3f.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(bm.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        addView(textView, l3f.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
+        this.h = TLObject.FLAG_31;
+        this.x = -1.0f;
+        this.a = f6cVar;
+        ko koVar = new ko(context, true, true, true);
+        this.b = koVar;
+        i83 i83Var = i83.h;
+        koVar.b(0.3f, 220L, i83Var);
+        koVar.setTextSize(cm.M(13.0f));
+        int i = j6c.s6;
+        m7c.U(koVar, i, f6cVar);
+        koVar.setGravity(3);
+        koVar.setEmojiCacheType(19);
+        koVar.setEmojiColor(-1);
+        koVar.setImportantForAccessibility(2);
+        addView(koVar, zdf.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        ko koVar2 = new ko(context, false, true, true);
+        this.c = koVar2;
+        koVar2.b(0.3f, 220L, i83Var);
+        koVar2.setTextSize(cm.M(13.0f));
+        koVar2.setGravity(17);
+        m7c.U(koVar2, j6c.C6, f6cVar);
+        koVar2.setEmojiColor(-1);
+        koVar2.setEmojiCacheType(19);
+        koVar2.setImportantForAccessibility(2);
+        addView(koVar2, zdf.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        ko koVar3 = new ko(context, true, true, true);
+        this.d = koVar3;
+        koVar3.b(0.3f, 220L, i83Var);
+        koVar3.setTextSize(cm.M(13.0f));
+        koVar3.setGravity(5);
+        koVar3.setTextColor(j6c.u0(i, f6cVar));
+        koVar3.setEmojiColor(-1);
+        koVar3.setEmojiCacheType(19);
+        koVar3.setImportantForAccessibility(2);
+        addView(koVar3, zdf.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
+        a11 a11Var = new a11(context, false, f6cVar, (byte) 2);
+        this.e = a11Var;
+        a11Var.setReportChanges(true);
+        a11Var.setDelegate(new d99((Object) this, (byte) 13));
+        addView(a11Var, zdf.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
     }
 
-    public final void a(int i, CharSequence charSequence, boolean z) {
-        ImageView imageView = (ImageView) this.b;
-        if (z) {
-            bm.O3(imageView, i);
-        } else {
-            imageView.setImageResource(i);
-        }
-        ((TextView) this.c).setText(charSequence);
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 4:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 4:
-                m1d m1dVar = (m1d) this.c;
-                if (view != m1dVar.A0 || !m1dVar.G) {
-                    return super.drawChild(canvas, view, j);
+    public static int[] a(int[] iArr, int i) {
+        boolean z = false;
+        int i2 = 0;
+        for (int i3 : iArr) {
+            if (i3 <= i) {
+                i2++;
+                if (i3 == i) {
+                    z = true;
                 }
-                int save = canvas.save();
-                canvas.concat(m1dVar.J);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restoreToCount(save);
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+            }
         }
+        if (!z) {
+            i2++;
+        }
+        if (i2 == iArr.length) {
+            return iArr;
+        }
+        int[] iArr2 = new int[i2];
+        int i4 = 0;
+        for (int i5 : iArr) {
+            if (i5 <= i) {
+                iArr2[i4] = i5;
+                i4++;
+            }
+        }
+        if (!z) {
+            iArr2[i4] = i;
+        }
+        return iArr2;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.a) {
-            case 2:
-                super.invalidate();
-                m7 m7Var = ((a1c) this.c).v0;
-                if (m7Var != null) {
-                    m7Var.invalidate();
+    public final float b(int i) {
+        p4b p4bVar = this.r;
+        if (p4bVar.c != null) {
+            int i2 = 1;
+            while (true) {
+                p4b p4bVar2 = this.r;
+                int[] iArr = p4bVar2.c;
+                if (i2 >= iArr.length) {
+                    p4bVar = p4bVar2;
                     break;
                 }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 4:
-                super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((nd) this.b);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 4:
-                getViewTreeObserver().removeOnPreDrawListener((nd) this.b);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 1:
-                int intrinsicHeight = gyb.c3.getIntrinsicHeight();
-                gyb.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                gyb.c3.draw(canvas);
-                Paint paint = (Paint) obj;
-                paint.setColor(((a1c) obj2).getThemedColor(gyb.De));
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-                break;
-            case 2:
-                int[] iArr = (int[]) obj;
-                a1c a1cVar = (a1c) obj2;
-                if (!bm.D) {
-                    getLocationInWindow(iArr);
-                    if (a1cVar.u0.getTranslationY() != iArr[1]) {
-                        a1cVar.u0.setTranslationY(-r0);
-                        a1cVar.v0.invalidate();
-                    }
-                    if (SystemClock.elapsedRealtime() < a1cVar.R) {
-                        invalidate();
-                        break;
-                    }
+                int i3 = iArr[i2 - 1];
+                int i4 = iArr[i2];
+                if (i >= i3 && i <= i4) {
+                    return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i3) / (i4 - i3)) * p4bVar2.d) / this.r.d) + r4);
                 }
-                break;
-            case 3:
-                canvas.save();
-                qvc qvcVar = ((rvc) obj2).b;
-                canvas.scale(qvcVar.getScaleX(), qvcVar.getScaleY(), qvcVar.getPivotX() + qvcVar.getLeft(), qvcVar.getPivotY() + qvcVar.getTop());
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(qvcVar.getLeft() - bm.M(2.0f), qvcVar.getTop() - bm.M(2.0f), bm.M(2.0f) + qvcVar.getRight(), bm.M(2.0f) + qvcVar.getBottom());
-                drawable.draw(canvas);
-                canvas.restore();
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+                i2++;
+            }
+        }
+        return Utilities.l((i - p4bVar.b()) / (this.r.a() - this.r.b()));
+    }
+
+    public final int c(int i) {
+        if (this.r.c != null) {
+            int i2 = 1;
+            while (true) {
+                int[] iArr = this.r.c;
+                if (i2 >= iArr.length) {
+                    break;
+                }
+                int i3 = i2 - 1;
+                int i4 = iArr[i3];
+                int i5 = iArr[i2];
+                if (i >= i4 && i <= i5) {
+                    return i3;
+                }
+                i2++;
+            }
+        }
+        return i;
+    }
+
+    public final void d(int i, p4b p4bVar, yvc yvcVar) {
+        this.f = i;
+        this.r = p4bVar;
+        this.n = yvcVar;
+        this.e.e(false, b(i));
+        e(i, false);
+    }
+
+    public final void e(int i, boolean z) {
+        p4b p4bVar = this.r;
+        if (p4bVar == null || p4bVar.e == null) {
+            return;
+        }
+        ko koVar = this.b;
+        koVar.a();
+        ko koVar2 = this.d;
+        koVar2.a();
+        ko koVar3 = this.c;
+        koVar3.a();
+        koVar3.c((CharSequence) this.r.e.i(0, Integer.valueOf(i)), z, true);
+        koVar.c((CharSequence) this.r.e.i(-1, Integer.valueOf(this.r.b())), z, true);
+        koVar2.c((CharSequence) this.r.e.i(1, Integer.valueOf(this.r.a())), z, true);
+        koVar2.c.v(j6c.u0(i >= this.r.a() ? j6c.C6 : j6c.s6, this.a), z);
+        koVar2.invalidate();
+        float f = i >= this.r.a() ? 1.0f : 0.0f;
+        if (Math.abs(this.x - f) >= 0.01f) {
+            ValueAnimator valueAnimator = this.y;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.y = null;
+            }
+            this.x = f;
+            if (z) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
+                this.y = ofFloat;
+                ofFloat.addUpdateListener(new vha(this, (byte) 13));
+                this.y.addListener(new v7(this, f, (byte) 7));
+                this.y.setDuration(240L);
+                this.y.start();
+                return;
+            }
+            ColorMatrix colorMatrix = new ColorMatrix();
+            this.w = f;
+            colorMatrix.setSaturation(f);
+            if (j6c.I.o()) {
+                cm.h(colorMatrix, (1.0f - this.w) * (-0.3f));
+            }
+            koVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
         }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        boolean z;
-        int i3;
-        int i4;
-        float f;
-        StaticLayout staticLayout;
-        float f2;
-        switch (this.a) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i) - bm.M(8.0f);
-                TextView textView = (TextView) this.c;
-                CharSequence text = textView.getText();
-                if (size > 0 && !TextUtils.isEmpty(text)) {
-                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-                    TextPaint textPaint = new TextPaint(textView.getPaint());
-                    textPaint.setTextSize(bm.M(12.0f));
-                    float measureText = textPaint.measureText(text, 0, text.length());
-                    float f3 = size;
-                    if (measureText > f3) {
-                        textPaint.setTextSize(bm.M(11.0f));
-                        String[] split = text.toString().split("\\s+");
-                        int length = split.length;
-                        int i5 = 0;
-                        while (true) {
-                            if (i5 >= length) {
-                                f2 = 12.0f;
-                                z = true;
-                                i3 = 2;
-                                staticLayout = new StaticLayout(text, textPaint, size, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-                            } else if (textPaint.measureText(split[i5]) > f3) {
-                                staticLayout = null;
-                                z = true;
-                                f2 = 12.0f;
-                                i3 = 2;
-                            } else {
-                                i5++;
-                            }
-                        }
-                        if (staticLayout == null || staticLayout.getLineCount() > i3) {
-                            f = Math.max(8.0f, (f3 * f2) / measureText);
-                            i4 = z ? 1 : 0;
-                        } else {
-                            i4 = i3;
-                            f = 11.0f;
-                        }
-                    } else {
-                        z = true;
-                        i3 = 2;
-                        i4 = 1;
-                        f = 12.0f;
-                    }
-                    textView.setTextSize(z ? 1 : 0, f);
-                    textView.setMaxLines(i4);
-                    textView.setSingleLine(i4 == z ? z ? 1 : 0 : false);
-                    textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
-                    if (i4 == i3) {
-                        z = false;
-                    }
-                    textView.setIncludeFontPadding(z);
-                    layoutParams.topMargin = bm.M(i4 == i3 ? 29.0f : 35.0f);
-                    ((FrameLayout.LayoutParams) ((ImageView) this.b).getLayoutParams()).topMargin = bm.M(i4 == i3 ? 4.0f : 8.0f);
-                }
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(75.0f), TLObject.FLAG_30));
+        if (Build.VERSION.SDK_INT >= 29) {
+            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, cm.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - cm.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q4b(m1d m1dVar, Context context) {
-        super(context);
-        this.a = (byte) 4;
-        this.c = m1dVar;
-        this.b = new nd(this, (byte) 10);
+    public void setLabel(CharSequence charSequence) {
+        this.s = charSequence;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q4b(a1c a1cVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = a1cVar;
-                super(context);
-                this.b = new int[2];
-                break;
-            default:
-                this.c = a1cVar;
-                this.b = new Paint();
-                break;
+    public void setMinValueAllowed(int i) {
+        this.h = i;
+        if (this.f < i) {
+            this.f = i;
+        }
+        if (this.r == null) {
+            return;
+        }
+        this.e.setMinProgress(b(i));
+        e(this.f, false);
+        invalidate();
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        ko koVar;
+        try {
+            p4b p4bVar = this.r;
+            if (p4bVar == null || (koVar = this.d) == null) {
+                return;
+            }
+            koVar.c.v(j6c.u0(this.f >= p4bVar.a() ? j6c.C6 : j6c.s6, this.a), false);
+            koVar.invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q4b(rvc rvcVar, Context context, Drawable drawable) {
-        super(context);
-        this.a = (byte) 3;
-        this.c = rvcVar;
-        this.b = drawable;
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

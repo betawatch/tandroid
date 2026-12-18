@@ -1,58 +1,31 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class su9 implements twb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ TL_iv.pageTableCell e;
+public final class su9 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public su9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
+    static {
+        yqc.h(new su9());
     }
 
-    @Override // twb
-    public final Layout a() {
-        return this.a;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((tu9) view).h((mm0) zqcVar.H, (ey9) zqcVar.I);
     }
 
-    @Override // twb
-    public final Rect c() {
-        return null;
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        tu9 tu9Var = new tu9(i, f6cVar, context);
+        tu9Var.setBackground(new qw9(j6c.u0(j6c.X5, f6cVar)));
+        return tu9Var;
     }
 
-    @Override // twb
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // twb
-    public final int getRow() {
-        return this.d;
-    }
-
-    @Override // twb
-    public final CharSequence getText() {
-        return jtb.h(this.e);
-    }
-
-    @Override // twb
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override // twb
-    public final int getY() {
-        return this.c;
+    @Override // yqc
+    public final boolean f() {
+        return false;
     }
 }

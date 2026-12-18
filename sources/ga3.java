@@ -1,57 +1,66 @@
 // default package
 
-import java.io.InputStream;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ga3 extends InputStream {
-    public final ca3 a;
-    public final ia3 b;
-    public boolean d = false;
-    public boolean e = false;
-    public final byte[] c = new byte[1];
+public final class ga3 implements km6 {
+    public final /* synthetic */ ja3 a;
 
-    public ga3(ca3 ca3Var, ia3 ia3Var) {
-        this.a = ca3Var;
-        this.b = ia3Var;
+    public /* synthetic */ ga3(ja3 ja3Var) {
+        this.a = ja3Var;
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        if (this.e) {
-            return;
-        }
-        this.a.close();
-        this.e = true;
+    @Override // km6
+    public final lm6 V(nm6 nm6Var, long j, long j2, IOException iOException, int i) {
+        od8 od8Var = (od8) nm6Var;
+        ja3 ja3Var = this.a;
+        lq lqVar = ja3Var.r;
+        hm6 hm6Var = new hm6(od8Var.a, od8Var.b, j);
+        sjb sjbVar = od8Var.d;
+        hm6Var.d = sjbVar.c;
+        hm6Var.e = sjbVar.d;
+        hm6Var.f = j2;
+        hm6Var.g = sjbVar.b;
+        lqVar.t(new im6(hm6Var), od8Var.c, iOException, true);
+        ja3Var.n.getClass();
+        ja3Var.y(iOException);
+        return p97.y;
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        o7f.p(!this.e);
-        boolean z = this.d;
-        ca3 ca3Var = this.a;
-        if (!z) {
-            ca3Var.open(this.b);
-            this.d = true;
+    public final void a() {
+        long j;
+        ja3 ja3Var = this.a;
+        synchronized (i3e.b) {
+            j = i3e.c ? i3e.d : -9223372036854775807L;
         }
-        int read = ca3Var.read(bArr, i, i2);
-        if (read == -1) {
-            return -1;
-        }
-        return read;
+        ja3Var.N = j;
+        ja3Var.z(true);
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr) {
-        return read(bArr, 0, bArr.length);
+    @Override // km6
+    public final void o(nm6 nm6Var, long j, long j2, boolean z) {
+        this.a.x((od8) nm6Var, j, j2);
     }
 
-    @Override // java.io.InputStream
-    public final int read() {
-        byte[] bArr = this.c;
-        if (read(bArr, 0, bArr.length) == -1) {
-            return -1;
-        }
-        return bArr[0] & 255;
+    @Override // km6
+    public final void x(nm6 nm6Var, long j, long j2) {
+        od8 od8Var = (od8) nm6Var;
+        ja3 ja3Var = this.a;
+        hm6 hm6Var = new hm6(od8Var.a, od8Var.b, j);
+        sjb sjbVar = od8Var.d;
+        hm6Var.d = sjbVar.c;
+        hm6Var.e = sjbVar.d;
+        hm6Var.f = j2;
+        hm6Var.g = sjbVar.b;
+        im6 im6Var = new im6(hm6Var);
+        ja3Var.n.getClass();
+        ja3Var.r.q(im6Var, od8Var.c);
+        ja3Var.N = ((Long) od8Var.f).longValue() - j;
+        ja3Var.z(true);
+    }
+
+    @Override // km6
+    public final void G(nm6 nm6Var, long j, long j2, int i) {
     }
 }

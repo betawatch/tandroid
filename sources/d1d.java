@@ -1,16 +1,78 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class d1d extends CharacterStyle implements UpdateAppearance {
-    public int a;
+public final class d1d extends View {
+    public final Paint a;
+    public final jo b;
+    public boolean c;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(this.a);
+    public d1d(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = true;
+        paint.setColor(TLObject.FLAG_31);
+        jo joVar = new jo(false, true, true);
+        this.b = joVar;
+        joVar.n(0.2f, 200L, i83.h);
+        joVar.w(cm.M(13.0f));
+        joVar.u(-1);
+        joVar.x(cm.o());
+        joVar.setCallback(this);
+        joVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (TextUtils.equals(sb, joVar.i)) {
+            return;
+        }
+        joVar.a();
+        joVar.t(sb, false, true);
+    }
+
+    public final void a(boolean z) {
+        if (this.c || !z) {
+            this.c = false;
+            animate().cancel();
+            if (z) {
+                wz8.u(animate().translationY(cm.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), i83.h, 220L);
+                return;
+            }
+            setTranslationY(cm.M(6.0f));
+            setScaleX(0.8f);
+            setScaleY(0.8f);
+            setAlpha(0.0f);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        jo joVar = this.b;
+        float c = joVar.c();
+        RectF rectF = cm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - cm.M(6.0f), cm.M(2.0f), ((getWidth() + c) / 2.0f) + cm.M(6.0f), cm.M(23.0f));
+        canvas.drawRoundRect(rectF, cm.M(5.0f), cm.M(5.0f), this.a);
+        joVar.setBounds((int) rectF.left, ((int) rectF.top) - cm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        joVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(25.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || super.verifyDrawable(drawable);
     }
 }

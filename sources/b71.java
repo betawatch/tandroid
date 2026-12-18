@@ -1,96 +1,108 @@
 // default package
 
-import java.io.InputStream;
+import android.content.Context;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class b71 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public il1 e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public class b71 extends mi6 {
+    private final Path P;
+    public final RectF Q;
+    public c71 R;
+    public c71 S;
 
-    public final int a() {
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
+    public b71(Context context) {
+        super(context, null);
+        this.P = new Path();
+        this.Q = new RectF();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.S == null || getMeasuredWidth() <= 0) {
+            return;
+        }
+        SpannableString spannableString = new SpannableString(" btn");
+        spannableString.setSpan(this.S, 1, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.S.a()) - cm.M(4.0f), TextUtils.TruncateAt.END));
+        spannableStringBuilder.append((CharSequence) spannableString);
+        setText(spannableStringBuilder);
+        this.S = null;
+    }
+
+    @Override // mi6, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        c71 c71Var;
+        Runnable runnable;
+        c71 c71Var2;
+        Layout layout;
+        int action = motionEvent.getAction();
+        float x = motionEvent.getX() - getPaddingLeft();
+        int y = ((int) motionEvent.getY()) - getPaddingTop();
+        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
+            int lineForVertical = layout.getLineForVertical(y);
+            Spanned spanned = (Spanned) getText();
+            c71[] c71VarArr = (c71[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), c71.class);
+            for (int i = 0; i < c71VarArr.length; i++) {
+                c71Var = c71VarArr[i];
+                layout.getSelectionPath(spanned.getSpanStart(c71Var), spanned.getSpanEnd(c71Var), this.P);
+                Path path = this.P;
+                RectF rectF = this.Q;
+                path.computeBounds(rectF, true);
+                if (rectF.contains(x, y)) {
+                    break;
+                }
             }
         }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        il1 il1Var = this.e;
-        char c = i2 == 0 ? '0' : '1';
-        int i3 = il1Var.c;
-        char[] cArr = il1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            il1Var.c = i3 + 1;
+        c71Var = null;
+        if (action == 0) {
+            this.R = c71Var;
+            if (c71Var != null) {
+                v61 v61Var = c71Var.e;
+                if (v61Var == null) {
+                    v61Var = new v61(this);
+                    c71Var.e = v61Var;
+                }
+                v61Var.c(true);
+                return true;
+            }
+        } else if (action == 1 || action == 3) {
+            c71 c71Var3 = this.R;
+            if (c71Var3 != null) {
+                v61 v61Var2 = c71Var3.e;
+                if (v61Var2 == null) {
+                    v61Var2 = new v61(this);
+                    c71Var3.e = v61Var2;
+                }
+                v61Var2.c(false);
+                if (action == 1 && (runnable = this.R.d) != null) {
+                    runnable.run();
+                }
+            }
+            this.R = null;
+        } else if (action == 2 && (c71Var2 = this.R) != null && c71Var2 != c71Var) {
+            v61 v61Var3 = c71Var2.e;
+            if (v61Var3 == null) {
+                v61Var3 = new v61(this);
+                c71Var2.e = v61Var3;
+            }
+            v61Var3.c(false);
+            this.R = null;
         }
-        f++;
-        return i2;
+        return this.R != null || super.onTouchEvent(motionEvent);
     }
 
-    public final boolean b(String str) {
-        boolean z = a() != 0;
-        f(str, z ? "1" : "0");
-        return z;
-    }
-
-    public final long c(int i) {
-        if (i > 64) {
-            ji6.j("Can not readByte more then 64 bit");
-            return 0L;
-        }
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 1) | a();
-        }
-        return j;
-    }
-
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
-        }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        il1 il1Var = this.e;
-        String valueOf = String.valueOf(i - il1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - il1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(il1Var);
-        sb.append(" (" + str2 + ")");
-        il1Var.c = 0;
+    public b71(Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.P = new Path();
+        this.Q = new RectF();
     }
 }

@@ -1,63 +1,30 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public abstract class xjf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = ft8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-            i2++;
+    public static void a(ar9 ar9Var, f6c f6cVar) {
+        ar9Var.p(j6c.u0(j6c.xi, f6cVar), f6cVar != null ? f6cVar.a() : j6c.I.o());
+    }
+
+    public static int b(mm0 mm0Var) {
+        if (mm0Var == null) {
+            return 0;
         }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+        return c(mm0Var) + (Math.max(0, mm0Var.c) > 0 ? cm.M(fr1.i(r4, 1, 24, 28)) : 0);
+    }
+
+    public static int c(mm0 mm0Var) {
+        if ((mm0Var == null ? 0 : mm0Var.k.size()) <= 0) {
+            return 0;
         }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
+        return cm.M(((r1 - 1) << 4) + 12);
+    }
+
+    public static int d(mm0 mm0Var) {
+        if ((mm0Var == null ? 0 : mm0Var.k.size()) <= 0) {
+            return 0;
         }
-        return sb2.toString();
+        return cm.M(((r1 - 1) << 4) + 8);
     }
 }

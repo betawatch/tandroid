@@ -1,44 +1,30 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ooc implements View.OnLayoutChangeListener {
-    public Boolean a;
+public final class ooc implements k4b {
+    public int a;
     public boolean b;
-    public final /* synthetic */ en9 c;
+    public final /* synthetic */ poc c;
 
-    public ooc(en9 en9Var, View view) {
-        this.c = en9Var;
-        pza pzaVar = new pza((Object) view, (to4) pza.p, 0.0f);
-        en9Var.c = pzaVar;
-        pzaVar.m.a(1.0f);
-        ((pza) en9Var.c).m.b(350.0f);
+    public ooc(poc pocVar) {
+        this.c = pocVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        Point point = bm.q;
-        boolean z = point.x > point.y;
-        Boolean bool = this.a;
-        if (bool == null || bool.booleanValue() != z) {
-            this.a = Boolean.valueOf(z);
-            this.b = true;
-        }
-        if (i6 == 0 || i6 == i2 || this.b) {
-            this.b = false;
+    @Override // k4b
+    public final void Q(int i, boolean z) {
+        if (this.a == i && this.b == z) {
             return;
         }
-        en9 en9Var = this.c;
-        ((pza) en9Var.c).d();
-        if (view.getVisibility() != 0) {
-            view.setTranslationY(0.0f);
-            return;
+        this.a = i;
+        this.b = z;
+        if (i > cm.M(20.0f)) {
+            poc pocVar = this.c;
+            if (pocVar.b0) {
+                return;
+            }
+            pocVar.i0.s0 = false;
+            pocVar.b0 = true;
         }
-        ((pza) en9Var.c).m.i = 0.0d;
-        view.setTranslationY((i6 - i2) + 0.0f);
-        ((pza) en9Var.c).h();
     }
 }

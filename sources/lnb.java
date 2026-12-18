@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class lnb {
-    public static void a(StringBuilder sb, Object obj, vv4 vv4Var) {
-        if (vv4Var != null) {
-            sb.append((CharSequence) vv4Var.invoke(obj));
-            return;
-        }
-        if (obj == null ? true : obj instanceof CharSequence) {
-            sb.append((CharSequence) obj);
-        } else if (obj instanceof Character) {
-            sb.append(((Character) obj).charValue());
-        } else {
-            sb.append((CharSequence) obj.toString());
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lnb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ onb b;
+
+    public /* synthetic */ lnb(onb onbVar, byte b) {
+        this.a = b;
+        this.b = onbVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        onb onbVar = this.b;
+        switch (b) {
+            case 0:
+                onbVar.u = false;
+                onbVar.w = true;
+                v18.f(onbVar.c).k(v18.C5, onbVar, Boolean.FALSE);
+                break;
+            case 1:
+                onbVar.z = false;
+                break;
+            case 2:
+                onbVar.k.clear();
+                onbVar.d(true);
+                break;
+            default:
+                v18.f(onbVar.c).k(v18.C5, onbVar);
+                break;
         }
     }
 }

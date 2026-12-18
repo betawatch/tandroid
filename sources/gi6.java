@@ -2,20 +2,35 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class gi6 {
-    public boolean a;
-    public long b;
-    public int c;
-    public int d;
-    public ArrayList e;
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
     public final void a() {
-        ArrayList arrayList = this.e;
-        this.e = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((Runnable) arrayList.get(i)).run();
+        if (this.i) {
+            String a = pa4.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? pa4.a(sb.toString()) : null;
+            String str = this.e;
+            fi6 fi6Var = new fi6();
+            fi6Var.g = str;
+            fi6Var.h = a;
+            fi6Var.i = a2;
+            this.c.add(fi6Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
         }
     }
 }

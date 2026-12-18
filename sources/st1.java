@@ -1,62 +1,21 @@
 // default package
 
-import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class st1 extends UndoView {
-    public final /* synthetic */ byte k0 = 0;
-    public final /* synthetic */ Object l0;
+public final class st1 extends gx1 {
+    public final /* synthetic */ zw1 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public st1(gw1 gw1Var, Activity activity, gw1 gw1Var2, cyb cybVar) {
-        super(activity, gw1Var2, true, cybVar);
-        this.l0 = gw1Var;
+    public st1(zw1 zw1Var, Context context, f6c f6cVar, ms1 ms1Var, jn0 jn0Var) {
+        super(context, f6cVar, ms1Var, jn0Var);
+        this.Q = zw1Var;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.k0) {
-            case 0:
-                ((gw1) this.l0).l6(characterStyle, false, null, null);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.UndoView, android.view.View
-    public final void invalidate() {
-        switch (this.k0) {
-            case 1:
-                super.invalidate();
-                ((td5) this.l0).invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        int i2;
-        switch (this.k0) {
-            case 0:
-                qs1 qs1Var = ((gw1) this.l0).m2;
-                setAdditionalTranslationY((qs1Var == null || !(((i2 = qs1Var.U) == 1 || i2 == 3) && qs1Var.T)) ? 0.0f : bm.M(qs1Var.getStyleHeight()));
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public st1(td5 td5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.l0 = td5Var;
+    @Override // gx1, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.Q.Nd.s(3, i == 0, getMeasuredWidth() > 0);
     }
 }

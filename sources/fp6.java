@@ -1,65 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fp6 extends c4 {
-    public static final Parcelable.Creator<fp6> CREATOR = new wff((byte) 20);
-    public ArrayList E;
-    public String F;
-    public String G;
-    public ArrayList H;
-    public boolean I;
-    public ArrayList J;
-    public ArrayList K;
-    public ArrayList L;
-    public dp6 M;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public int w;
-    public ArrayList x;
-    public a2c y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fp6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp6 b;
+    public final /* synthetic */ ArrayList c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.l(parcel, 3, this.b);
-        q9f.l(parcel, 4, this.c);
-        q9f.l(parcel, 5, this.d);
-        q9f.l(parcel, 6, this.e);
-        q9f.l(parcel, 7, this.f);
-        q9f.l(parcel, 8, this.h);
-        q9f.l(parcel, 9, this.n);
-        q9f.l(parcel, 10, this.r);
-        q9f.l(parcel, 11, this.s);
-        int i2 = this.w;
-        q9f.q(parcel, 12, 4);
-        parcel.writeInt(i2);
-        q9f.p(parcel, 13, this.x);
-        q9f.k(parcel, 14, this.y, i);
-        q9f.p(parcel, 15, this.E);
-        q9f.l(parcel, 16, this.F);
-        q9f.l(parcel, 17, this.G);
-        q9f.p(parcel, 18, this.H);
-        boolean z = this.I;
-        q9f.q(parcel, 19, 4);
-        parcel.writeInt(z ? 1 : 0);
-        q9f.p(parcel, 20, this.J);
-        q9f.p(parcel, 21, this.K);
-        q9f.p(parcel, 22, this.L);
-        q9f.k(parcel, 23, this.M, i);
-        q9f.s(parcel, r);
+    public /* synthetic */ fp6(jp6 jp6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = jp6Var;
+        this.c = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        jp6 jp6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList2 = jp6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    ip6 ip6Var = (ip6) arrayList2.get(i);
+                    jp6Var.a.k(ip6Var.a, ip6Var);
+                }
+                cm.f3(new fp6(jp6Var, arrayList, (byte) 1));
+                break;
+            default:
+                jp6Var.M.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ip6 ip6Var2 = (ip6) arrayList.get(i2);
+                    jp6Var.N.k(ip6Var2.a, ip6Var2);
+                }
+                jp6.q();
+                v18.e().k(v18.I4, new Object[0]);
+                break;
+        }
     }
 }

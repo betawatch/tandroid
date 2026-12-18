@@ -1,67 +1,49 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class dl8 extends Fade {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ PhotoViewer d;
+public final class dl8 implements gk9 {
+    public final /* synthetic */ xl8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dl8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                break;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                break;
+    public dl8(xl8 xl8Var) {
+        this.a = xl8Var;
+    }
+
+    @Override // gk9
+    public final boolean A() {
+        return true;
+    }
+
+    @Override // gk9
+    public final boolean E() {
+        ((bub) this.a.u1).b(false);
+        return false;
+    }
+
+    @Override // gk9
+    public final boolean S() {
+        return false;
+    }
+
+    @Override // gk9
+    public final void z(View view, vk9 vk9Var, boolean z, boolean z2) {
+        yf8 yf8Var = new yf8(this, vk9Var, view, (byte) 5);
+        if (z) {
+            yf8Var.run();
+        } else {
+            this.a.X(yf8Var);
         }
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.R1) {
-                    onAppear.addListener(new e48(this, (byte) 16));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new vf6(this, (byte) 14));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    @Override // gk9
+    public final void O() {
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.R1) {
-                    onDisappear.addListener(new e48(this, (byte) 17));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new vf6(this, (byte) 15));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    @Override // gk9
+    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

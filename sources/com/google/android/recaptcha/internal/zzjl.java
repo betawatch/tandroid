@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Collection;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class zzjl implements zzjt {
     public static final zzjl zza = new zzjl();
@@ -15,7 +15,7 @@ public final class zzjl implements zzjt {
         String f;
         String str;
         if (zzztVarArr.length != 1) {
-            bbd.c(4, 3, null);
+            hpd.d(4, 3, null);
             return;
         }
         int i2 = 0;
@@ -24,7 +24,7 @@ public final class zzjl implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            bbd.c(4, 5, null);
+            hpd.d(4, 5, null);
             return;
         }
         if (zza2 instanceof int[]) {
@@ -46,7 +46,7 @@ public final class zzjl implements zzjt {
             f = sb.toString();
         } else {
             if (zza2 instanceof byte[]) {
-                str = new String((byte[]) zza2, wl1.a);
+                str = new String((byte[]) zza2, sm1.a);
             } else if (zza2 instanceof long[]) {
                 long[] jArr = (long[]) zza2;
                 StringBuilder sb2 = new StringBuilder();
@@ -118,13 +118,13 @@ public final class zzjl implements zzjt {
             } else if (zza2 instanceof char[]) {
                 str = new String((char[]) zza2);
             } else if (zza2 instanceof Object[]) {
-                f = st.f((Object[]) zza2);
+                f = ut.f((Object[]) zza2);
             } else {
                 if (!(zza2 instanceof Collection)) {
-                    bbd.c(4, 5, null);
+                    hpd.d(4, 5, null);
                     return;
                 }
-                f = eo2.f((Iterable) zza2, ",", "[", "]", null, 56);
+                f = hp2.f((Iterable) zza2, ",", "[", "]", null, 56);
             }
             f = str;
         }

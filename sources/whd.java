@@ -1,11 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class whd extends rid {
-    public abstract yb4[] f(ohd ohdVar);
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-    public abstract boolean g(ohd ohdVar);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class whd extends FrameLayout implements c6c {
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.U6));
+    }
 
-    public abstract int h(ohd ohdVar);
+    @Override // c6c
+    public final void updateColors() {
+    }
 }

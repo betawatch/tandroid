@@ -1,47 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class x61 extends z61 {
-    public final int e;
-    public final int f;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 
-    public x61(byte[] bArr, int i, int i2) {
-        super(bArr);
-        z61.i(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class x61 {
+    public float a;
+    public float b;
+    public int c;
+    public StaticLayout d;
+    public TextPaint e;
+    public final ArrayList f = new ArrayList();
+    public final AtomicReference g = new AtomicReference();
+    public ym h;
+    public final /* synthetic */ y61 i;
+
+    public x61(y61 y61Var) {
+        this.i = y61Var;
     }
 
-    @Override // z61
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.e = textPaint;
+        this.c = i;
+        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
+        this.d = staticLayout;
+        y61 y61Var = this.i;
+        ug7 ug7Var = y61Var.i;
+        ArrayList arrayList = this.f;
+        if (ug7Var == null || !ug7Var.N0) {
+            b7b.b(y61Var.a, staticLayout, -1, i, null, arrayList);
+        } else {
+            arrayList.clear();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(ss9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // z61
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
-    }
-
-    @Override // z61
-    public final int l() {
-        return this.e;
-    }
-
-    @Override // z61
-    public final byte m(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // z61
-    public final int size() {
-        return this.f;
+        this.h = cn.update(0, (View) y61Var.a, false, this.h, this.d);
     }
 }

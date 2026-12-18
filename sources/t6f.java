@@ -1,35 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class t6f {
-    public static final d7f a = new d7f();
-    public static final r7f b = new r7f();
+public final class t6f implements j58 {
+    public static final t6f a = new t6f();
 
-    public abstract void a(h3f h3fVar, h3f h3fVar2, long j);
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
 
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) dgf.l(obj, j);
-        if (list instanceof y6f) {
-            unmodifiableList = ((y6f) list).zze();
-        } else {
-            if (d7f.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof sbf) && (list instanceof e5f)) {
-                e5f e5fVar = (e5f) list;
-                if (e5fVar.zza()) {
-                    e5fVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        dgf.d(j, obj, unmodifiableList);
+        throw null;
     }
 }

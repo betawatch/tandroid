@@ -1,28 +1,76 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class w9c extends na {
-    public final TLRPC.TL_forumTopic c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class w9c extends d76 {
+    public static final /* synthetic */ long h = ey.a.objectFieldOffset(w9c.class.getDeclaredField("_state$volatile"));
+    private volatile /* synthetic */ int _state$volatile;
+    public final Thread e = Thread.currentThread();
+    public tu3 f;
 
-    public w9c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, true);
-        this.c = tL_forumTopic;
+    public static void n(int i) {
+        throw new IllegalStateException(("Illegal state " + i).toString());
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && w9c.class == obj.getClass()) {
-            w9c w9cVar = (w9c) obj;
-            int i = this.a;
-            if (i == w9cVar.a && i == 0 && this.c.id == w9cVar.c.id) {
-                return true;
+    @Override // d76
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // d76
+    public final void l(Throwable th) {
+        while (true) {
+            Unsafe unsafe = ey.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
+                    return;
+                }
+                n(intVolatile);
+                throw null;
             }
+            w9c w9cVar = this;
+            if (unsafe.compareAndSwapInt(w9cVar, h, intVolatile, 2)) {
+                w9cVar.e.interrupt();
+                unsafe.putIntVolatile(w9cVar, j, 3);
+                return;
+            }
+            this = w9cVar;
         }
-        return false;
+    }
+
+    public final void m() {
+        w9c w9cVar;
+        while (true) {
+            Unsafe unsafe = ey.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == 0) {
+                w9cVar = this;
+                if (unsafe.compareAndSwapInt(w9cVar, j, intVolatile, 1)) {
+                    tu3 tu3Var = w9cVar.f;
+                    if (tu3Var != null) {
+                        tu3Var.dispose();
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (intVolatile != 2) {
+                    if (intVolatile == 3) {
+                        Thread.interrupted();
+                        return;
+                    } else {
+                        n(intVolatile);
+                        throw null;
+                    }
+                }
+                w9cVar = this;
+            }
+            this = w9cVar;
+        }
     }
 }

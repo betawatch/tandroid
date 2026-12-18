@@ -1,24 +1,28 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class q56 implements tw4, Serializable {
-    public final byte a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class q56 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final /* synthetic */ y56 a0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q56(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q56(y56 y56Var, Context context, f6c f6cVar, int i) {
+        super(R.drawable.popup_fixed_alert4, i, f6cVar, context);
+        this.a0 = y56Var;
     }
 
-    @Override // tw4
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        uh9.a.getClass();
-        return vh9.a(this);
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        y56 y56Var = this.a0;
+        if (this == y56Var.H && (i3 = y56Var.p0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
+        }
+        super.onMeasure(i, i2);
     }
 }

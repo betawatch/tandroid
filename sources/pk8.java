@@ -2,51 +2,52 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.SurfaceView;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public final class pk8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ PhotoViewer c;
+    public final /* synthetic */ xl8 b;
 
-    public /* synthetic */ pk8(PhotoViewer photoViewer, View view, byte b) {
+    public /* synthetic */ pk8(xl8 xl8Var, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = view;
+        this.b = xl8Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
+        tk8 tk8Var;
+        Runnable runnable;
         byte b = this.a;
-        View view = this.b;
-        PhotoViewer photoViewer = this.c;
+        xl8 xl8Var = this.b;
         switch (b) {
             case 0:
-                photoViewer.B3 = false;
-                photoViewer.i4.run();
-                bm.g3(new k28(this, view, (byte) 27), 100L);
+                xl8Var.X2 = 0.0f;
+                xl8Var.V2.setAlpha(1.0f);
+                xl8Var.V2.setVisibility(8);
+                xl8Var.V2.k();
                 break;
             default:
-                photoViewer.B3 = false;
-                view.setOutlineProvider(null);
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.setOutlineProvider(null);
+                super.onAnimationEnd(animator);
+                xl8Var.r2.e();
+                xl8Var.l2 = xl8Var.S1;
+                rk8 rk8Var = xl8Var.F1;
+                if (rk8Var != null && (runnable = rk8Var.x) != null) {
+                    runnable.run();
+                    rk8Var.x = null;
                 }
-                vl8 vl8Var = photoViewer.F2;
-                if (vl8Var != null) {
-                    vl8Var.setOutlineProvider(null);
+                if (xl8Var.o1 && !xl8Var.Z1) {
+                    kub kubVar = ((bub) xl8Var.u1).d;
+                    if (kubVar.y) {
+                        kubVar.y = false;
+                        kubVar.U();
+                    }
                 }
-                SurfaceView surfaceView = photoViewer.D2;
-                if (surfaceView != null) {
-                    surfaceView.setVisibility(0);
-                    break;
+                if (!xl8Var.Z1 && (tk8Var = xl8Var.H2) != null) {
+                    tk8Var.setVisibility(8);
                 }
+                xl8Var.z2 = true;
+                xl8Var.invalidate();
                 break;
         }
     }

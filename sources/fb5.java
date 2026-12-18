@@ -1,20 +1,30 @@
 // default package
 
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
+import com.google.android.gms.location.LocationRequest;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class fb5 {
-    public final String a;
-    public final byte[] b;
-    public final byte[] c;
-    public TL_wallet.walletOwnershipProof d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class fb5 implements uu5 {
+    public LocationRequest a;
 
-    public fb5(JSONObject jSONObject) {
-        this.a = jSONObject.getString("clientId");
-        this.b = jSONObject.has("challengeAnswer") ? Base64.decode(jSONObject.getString("challengeAnswer"), 2) : null;
-        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
+    public final void a() {
+        this.a.c = 1000L;
+    }
+
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
+        }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

@@ -1,63 +1,39 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.graphics.Bitmap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xid implements Handler.Callback {
-    public final nx8 a;
-    public final di9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xid implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ TLObject c;
 
-    public xid(Looper looper, nx8 nx8Var) {
-        this.a = nx8Var;
-        this.n = new di9(looper, this);
+    public /* synthetic */ xid(Object obj, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = tLObject;
     }
 
-    public final void a(j65 j65Var) {
-        n7f.h(j65Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(j65Var)) {
-                String valueOf = String.valueOf(j65Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(j65Var);
-            }
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLObject tLObject = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                fjd fjdVar = (fjd) obj2;
+                fjdVar.getClass();
+                cm.f3(new i4d(fjdVar, (ejd) tLObject, (Bitmap) obj, (byte) 17));
+                break;
+            default:
+                TLRPC.Message message = (TLRPC.Message) tLObject;
+                ep7 messagesController = ((jw1) obj2).a.getMessagesController();
+                long n = gl3.n(message.peer_id);
+                messagesController.t(message.id, -1, n, (String) obj, true);
+                break;
         }
-    }
-
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-            return false;
-        }
-        i65 i65Var = (i65) message.obj;
-        synchronized (this.r) {
-            if (this.e && this.a.P() && this.b.contains(i65Var)) {
-                i65Var.onConnected(null);
-            }
-        }
-        return true;
     }
 }

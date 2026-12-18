@@ -1,25 +1,42 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class i35 extends om {
-    public final /* synthetic */ j35 N;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class i35 extends bx5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i35(j35 j35Var, View view, int i) {
-        super(i, view);
-        this.N = j35Var;
+    public i35(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
     }
 
-    @Override // om, ym
-    public final void invalidate() {
-        super.invalidate();
-        Drawable drawable = this.N;
-        if (drawable.getCallback() != null) {
-            drawable.getCallback().invalidateDrawable(drawable);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || i35.class != obj.getClass()) {
+            return false;
+        }
+        i35 i35Var = (i35) obj;
+        return Objects.equals(this.b, i35Var.b) && this.c.equals(i35Var.c) && this.d.equals(i35Var.d) && Arrays.equals(this.e, i35Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + xv2.k(xv2.k((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override // bx5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

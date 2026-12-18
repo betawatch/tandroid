@@ -1,35 +1,315 @@
 // default package
 
 import android.content.Context;
-import android.text.TextPaint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class y2b extends TextView {
-    public final /* synthetic */ float a;
+public final class y2b extends FrameLayout {
+    public final t3b[] a;
+    public t3b b;
+    public t3b c;
+    public CharSequence d;
+    public int e;
+    public int f;
+    public Runnable h;
+    public byte n;
+    public final int[] r;
+    public boolean s;
+    public final /* synthetic */ z2b w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y2b(Context context, float f) {
+    public y2b(z2b z2bVar, Context context) {
         super(context);
-        this.a = f;
+        this.w = z2bVar;
+        this.a = new t3b[2];
+        this.r = new int[2];
+        setClipChildren(false);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f = this.a;
-            textPaint.setTextSize(f);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f = (float) Math.floor((f * r3) / r1);
+    public static void d(t3b t3bVar, int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31);
+        t3bVar.forceLayout();
+        t3bVar.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_31), makeMeasureSpec);
+        int min = Math.min(i, t3bVar.getPaddingRight() + t3bVar.getSideDrawablesSize() + t3bVar.getTextWidth() + t3bVar.getPaddingLeft());
+        if (min != t3bVar.getMeasuredWidth()) {
+            t3bVar.measure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), makeMeasureSpec);
+        }
+    }
+
+    public final void a(int i) {
+        t3b t3bVar = this.a[i];
+        if (t3bVar != null) {
+            this.r[i] = this.n;
+            t3bVar.i(null);
+            t3bVar.setLeftDrawable((Drawable) null);
+            t3bVar.setDrawablePadding(cm.M(4.0f));
+            byte b = this.n;
+            z2b z2bVar = this.w;
+            if (b == 1) {
+                Drawable mutate = getContext().getDrawable(R.drawable.ic_arrow_drop_down).mutate();
+                mutate.setColorFilter(new PorterDuffColorFilter(z2bVar.s0, PorterDuff.Mode.SRC_IN));
+                t3bVar.i(new InsetDrawable(mutate, -cm.M(7.0f), 0, -cm.M(7.0f), 0));
+                t3bVar.setRightDrawableTopPadding(-cm.M(1.0f));
+                t3bVar.setDrawablePadding(cm.M(6.0f));
+                return;
             }
-            if (getTextSize() != f) {
-                setTextSize(0, f);
+            if (b == 2 || b == 3) {
+                Drawable mutate2 = getContext().getDrawable(this.n == 2 ? R.drawable.attach_arrow_right : R.drawable.attach_arrow_left).mutate();
+                mutate2.setColorFilter(new PorterDuffColorFilter(z2bVar.s0, PorterDuff.Mode.SRC_IN));
+                if (this.n == 2) {
+                    t3bVar.i(mutate2);
+                    t3bVar.setRightDrawableTopPadding(cm.M(1.0f));
+                } else {
+                    t3bVar.setLeftDrawable(mutate2);
+                    t3bVar.setLeftDrawableTopPadding(cm.M(1.0f));
+                }
             }
         }
-        super.onMeasure(i, i2);
+    }
+
+    public final t3b b() {
+        t3b t3bVar = new t3b(getContext());
+        t3bVar.setGravity(17);
+        t3bVar.setTextSize(14);
+        t3bVar.setTextColor(this.w.t0);
+        addView(t3bVar, zdf.e(-2, -2, 51));
+        return t3bVar;
+    }
+
+    public final void c(int i) {
+        t3b[] t3bVarArr = this.a;
+        if (t3bVarArr[i] != null) {
+            return;
+        }
+        t3b t3bVar = new t3b(getContext());
+        t3bVar.setGravity(17);
+        t3bVar.setTypeface(cm.o());
+        t3bVar.setTextSize(17);
+        z2b z2bVar = this.w;
+        t3bVar.setTextColor(z2bVar.s0);
+        t3bVar.setEmojiColor(z2bVar.s0);
+        t3bVar.setDrawablePadding(cm.M(4.0f));
+        t3bVar.setPadding(0, cm.M(8.0f), 0, cm.M(8.0f));
+        t3bVar.setRightDrawableTopPadding(-cm.M(1.0f));
+        t3bVarArr[i] = t3bVar;
+        if (this.n != 0) {
+            a(i);
+        }
+        addView(t3bVar, 0, zdf.e(-2, -2, 51));
+    }
+
+    public final void e(CharSequence charSequence) {
+        this.d = charSequence;
+        t3b t3bVar = this.c;
+        if (t3bVar != null) {
+            t3bVar.animate().cancel();
+            this.c.setVisibility(8);
+        }
+        t3b t3bVar2 = this.b;
+        if (t3bVar2 == null) {
+            if (TextUtils.isEmpty(charSequence)) {
+                return;
+            }
+            t3bVar2 = b();
+            this.b = t3bVar2;
+        }
+        t3bVar2.animate().cancel();
+        this.b.setAlpha(1.0f);
+        this.b.setTranslationY(0.0f);
+        this.b.k(charSequence);
+        this.b.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
+        requestLayout();
+    }
+
+    public final void f(CharSequence charSequence, boolean z, long j, i83 i83Var) {
+        c(0);
+        byte b = 1;
+        c(1);
+        t3b[] t3bVarArr = this.a;
+        t3b t3bVar = t3bVarArr[0];
+        t3b t3bVar2 = t3bVarArr[1];
+        t3bVarArr[0] = t3bVar2;
+        t3bVarArr[1] = t3bVar;
+        int[] iArr = this.r;
+        int i = iArr[0];
+        iArr[0] = iArr[1];
+        iArr[1] = i;
+        t3bVar2.animate().cancel();
+        t3bVar2.k(charSequence);
+        t3bVar2.setVisibility(0);
+        t3bVar2.setAlpha(0.0f);
+        int M = cm.M(16.0f);
+        if (!z) {
+            M = -M;
+        }
+        t3bVar2.setTranslationY(M);
+        t3bVar2.animate().alpha(1.0f).translationY(0.0f).setDuration(j).setInterpolator(i83Var).start();
+        t3bVar.animate().cancel();
+        t3bVar.animate().alpha(0.0f).translationY(z ? -cm.M(16.0f) : cm.M(16.0f)).setDuration(j).setInterpolator(i83Var).withEndAction(new x2b(t3bVar, b)).start();
+        requestLayout();
+    }
+
+    public final void g() {
+        z2b z2bVar;
+        int i = 0;
+        while (true) {
+            t3b[] t3bVarArr = this.a;
+            int length = t3bVarArr.length;
+            z2bVar = this.w;
+            if (i >= length) {
+                break;
+            }
+            t3b t3bVar = t3bVarArr[i];
+            if (t3bVar != null) {
+                t3bVar.setTextColor(z2bVar.s0);
+                t3bVar.setEmojiColor(z2bVar.s0);
+                int i2 = this.r[i];
+                if (i2 != 0) {
+                    Drawable leftDrawable = i2 == 3 ? t3bVar.getLeftDrawable() : t3bVar.getRightDrawable();
+                    if (leftDrawable != null) {
+                        leftDrawable.setColorFilter(new PorterDuffColorFilter(z2bVar.s0, PorterDuff.Mode.SRC_IN));
+                    }
+                }
+            }
+            i++;
+        }
+        t3b t3bVar2 = this.b;
+        if (t3bVar2 != null) {
+            t3bVar2.setTextColor(z2bVar.t0);
+        }
+        t3b t3bVar3 = this.c;
+        if (t3bVar3 != null) {
+            t3bVar3.setTextColor(z2bVar.t0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        t3b t3bVar = this.b;
+        boolean z2 = (t3bVar == null || t3bVar.getVisibility() == 8) ? false : true;
+        t3b[] t3bVarArr = this.a;
+        for (t3b t3bVar2 : t3bVarArr) {
+            if (t3bVar2 != null && t3bVar2.getVisibility() != 8) {
+                int M = z2 ? cm.M(5.0f) + (((i6 / 2) - t3bVar2.getTextHeight()) / 2) : (i6 - t3bVar2.getTextHeight()) / 2;
+                int measuredWidth = t3bVar2.getMeasuredWidth();
+                int max = Math.max(this.e, Math.min((i5 - measuredWidth) / 2, (i5 - this.f) - measuredWidth));
+                int paddingTop = M - t3bVar2.getPaddingTop();
+                t3bVar2.layout(max, paddingTop, t3bVar2.getMeasuredWidth() + max, t3bVar2.getMeasuredHeight() + paddingTop);
+            }
+        }
+        if (z2) {
+            t3b[] t3bVarArr2 = {this.b, this.c};
+            for (int i7 = 0; i7 < 2; i7++) {
+                t3b t3bVar3 = t3bVarArr2[i7];
+                if (t3bVar3 != null && t3bVar3.getVisibility() != 8) {
+                    int i8 = i6 / 2;
+                    int textHeight = (((i8 - t3bVar3.getTextHeight()) / 2) + i8) - cm.M(2.0f);
+                    int measuredWidth2 = t3bVar3.getMeasuredWidth();
+                    int max2 = Math.max(this.e, Math.min((i5 - measuredWidth2) / 2, (i5 - this.f) - measuredWidth2));
+                    t3bVar3.layout(max2, textHeight, t3bVar3.getMeasuredWidth() + max2, t3bVar3.getTextHeight() + textHeight);
+                }
+            }
+        }
+        int childCount = getChildCount();
+        for (int i9 = 0; i9 < childCount; i9++) {
+            View childAt = getChildAt(i9);
+            if (childAt != t3bVarArr[0] && childAt != t3bVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int i10 = layoutParams.leftMargin;
+                int measuredHeight = (((i6 - childAt.getMeasuredHeight()) / 2) + layoutParams.topMargin) - layoutParams.bottomMargin;
+                childAt.layout(i10, measuredHeight, childAt.getMeasuredWidth() + i10, childAt.getMeasuredHeight() + measuredHeight);
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int max = Math.max(0, (size - this.e) - this.f);
+        t3b[] t3bVarArr = this.a;
+        for (t3b t3bVar : t3bVarArr) {
+            if (t3bVar != null && t3bVar.getVisibility() != 8) {
+                d(t3bVar, max, t3bVar.getPaddingBottom() + t3bVar.getPaddingTop() + cm.M(24.0f));
+            }
+        }
+        t3b t3bVar2 = this.b;
+        if (t3bVar2 != null && t3bVar2.getVisibility() != 8) {
+            d(this.b, max, cm.M(20.0f));
+        }
+        t3b t3bVar3 = this.c;
+        if (t3bVar3 != null && t3bVar3.getVisibility() != 8) {
+            d(this.c, max, cm.M(20.0f));
+        }
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt != t3bVarArr[0] && childAt != t3bVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
+                measureChildWithMargins(childAt, i, 0, i2, 0);
+            }
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0064  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float titlePillLeft;
+        boolean z;
+        int actionMasked;
+        float titlePillRight;
+        t3b t3bVar = this.a[0];
+        if (this.h == null || t3bVar == null || t3bVar.getVisibility() != 0) {
+            this.s = false;
+            return false;
+        }
+        float x = getX() + motionEvent.getX();
+        float y = motionEvent.getY();
+        z2b z2bVar = this.w;
+        titlePillLeft = z2bVar.getTitlePillLeft();
+        if (x >= titlePillLeft) {
+            titlePillRight = z2bVar.getTitlePillRight();
+            if (x <= titlePillRight && y >= 0.0f && y <= getHeight()) {
+                z = true;
+                actionMasked = motionEvent.getActionMasked();
+                if (actionMasked != 0) {
+                    this.s = z;
+                    return z;
+                }
+                if (actionMasked != 1) {
+                    if (actionMasked != 3) {
+                        return this.s;
+                    }
+                    this.s = false;
+                    return true;
+                }
+                if (this.s && z) {
+                    playSoundEffect(0);
+                    this.h.run();
+                }
+                this.s = false;
+                return true;
+            }
+        }
+        z = false;
+        actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+        }
     }
 }

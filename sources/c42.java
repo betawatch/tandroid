@@ -1,28 +1,71 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class c42 extends rb6 {
-    public final /* synthetic */ d42 r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class c42 extends View {
+    public final int a;
+    public final y93 b;
+    public final zb5 c;
+    public final zb5 d;
+    public int e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c42(d42 d42Var, Context context) {
+    public c42(Context context, int i, y93 y93Var) {
         super(context);
-        this.r = d42Var;
+        this.c = new zb5(2);
+        this.d = new zb5(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = y93Var;
+        this.a = i;
     }
 
-    @Override // rb6
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        o42 o42Var = (o42) this.r.V;
-        return ss9.f(8.0f, o42Var.L.getPaddingTop() - o42Var.d.T.c, k);
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = c2d.a;
+        cod a = v1d.a(this);
+        return a != null ? cm.I0(a, false).b : cm.m;
     }
 
-    @Override // rb6
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
+            return;
+        }
+        this.e = width;
+        this.f = statusBarInset;
+        int M = cm.M(12.0f) + statusBarInset;
+        zb5 zb5Var = this.c;
+        zb5Var.c(M, 0);
+        zb5Var.setBounds(0, 0, width, cm.M(52.0f) + statusBarInset);
+        zb5 zb5Var2 = this.d;
+        zb5Var2.c(statusBarInset / 3, 0);
+        zb5Var2.setBounds(0, 0, width, statusBarInset);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        y93 y93Var = this.b;
+        int p1 = j6c.p1(0.5f, j6c.u0(i, y93Var));
+        zb5 zb5Var = this.c;
+        zb5Var.b(p1);
+        zb5Var.draw(canvas);
+        int p12 = j6c.p1(0.95f, j6c.u0(i, y93Var));
+        zb5 zb5Var2 = this.d;
+        zb5Var2.b(p12);
+        zb5Var2.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 }

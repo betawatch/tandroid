@@ -1,23 +1,19 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class ub0 {
-    public final zl2 a;
-    public final HashMap b;
+    public final String a;
+    public final String b;
 
-    public ub0(zl2 zl2Var, HashMap hashMap) {
-        this.a = zl2Var;
-        this.b = hashMap;
-    }
-
-    public final long a(pv8 pv8Var, long j, int i) {
-        long c = j - this.a.c();
-        vb0 vb0Var = (vb0) this.b.get(pv8Var);
-        long j2 = vb0Var.a;
-        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), c), vb0Var.b);
+    public ub0(String str, String str2) {
+        this.a = str;
+        if (str2 != null) {
+            this.b = str2;
+        } else {
+            ild.c("Null version");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
@@ -36,6 +32,9 @@ public final class ub0 {
     }
 
     public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        sb.append(this.a);
+        sb.append(", version=");
+        return y40.k(sb, this.b, "}");
     }
 }

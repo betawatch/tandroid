@@ -1,13 +1,132 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class jnb {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class jnb extends onb {
+    public final String C;
+    public final String D;
+    public final TL_stories.MediaArea E;
+    public final ArrayList F;
+    public boolean G;
+    public String H;
+    public int I;
+    public int J;
 
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
+    public jnb(int i, String str, String str2) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = str2;
+        this.D = str;
+        this.E = null;
+    }
+
+    @Override // onb
+    public final ug7 f(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return (ug7) arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // onb
+    public final int g() {
+        return this.J;
+    }
+
+    @Override // onb
+    public final ArrayList h() {
+        return this.F;
+    }
+
+    @Override // onb
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // onb
+    public final boolean k() {
+        return this.G;
+    }
+
+    @Override // onb
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // onb
+    public final boolean q(int i, List list, boolean z) {
+        if (this.G || this.H == null) {
+            return false;
+        }
+        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
+        tL_stories_searchPosts.offset = this.H;
+        tL_stories_searchPosts.limit = i;
+        String str = this.C;
+        if (str != null) {
+            tL_stories_searchPosts.flags |= 1;
+            tL_stories_searchPosts.hashtag = str;
+        }
+        TL_stories.MediaArea mediaArea = this.E;
+        if (mediaArea != null) {
+            tL_stories_searchPosts.flags |= 2;
+            tL_stories_searchPosts.area = mediaArea;
+        }
+        this.G = true;
+        String str2 = this.D;
+        boolean isEmpty = TextUtils.isEmpty(str2);
+        TLObject tLObject = null;
+        int i2 = this.c;
+        if (!isEmpty) {
+            TLObject c2 = ep7.s1(i2).c2(str2);
+            if (c2 == null) {
+                ep7.s1(i2).a2().a(str2, null, new v52(this, z, i, list));
+                return true;
+            }
+            tLObject = c2;
+        }
+        if (tLObject != null) {
+            tL_stories_searchPosts.flags |= 4;
+            tL_stories_searchPosts.peer = ep7.k1(tLObject);
+        }
+        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new u2a(this, (byte) 11));
+        return true;
+    }
+
+    @Override // onb
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override // onb
+    public final void j() {
+    }
+
+    @Override // onb
+    public final void s() {
+    }
+
+    @Override // onb
+    public final void x() {
+    }
+
+    public jnb(int i, TL_stories.MediaArea mediaArea) {
+        super(i, 0L, 3, -1, null);
+        this.F = new ArrayList();
+        this.H = "";
+        this.C = null;
+        this.D = null;
+        this.E = mediaArea;
     }
 }

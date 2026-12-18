@@ -1,39 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class xh2 extends ve3 {
-    public final qo F = new qo((int[]) null);
-    public final /* synthetic */ ji2 G;
+public final class xh2 {
+    public final a54 a;
+    public Drawable b;
+    public int c;
+    public boolean d;
 
-    public xh2(ji2 ji2Var) {
-        this.G = ji2Var;
+    public xh2(a54 a54Var) {
+        this.a = a54Var;
     }
 
-    @Override // ve3
-    public final void N() {
-        this.F.e();
-    }
-
-    @Override // ve3
-    public final void O() {
-        this.G.c.invalidate();
-    }
-
-    @Override // ve3
-    public final void P(hh9 hh9Var) {
-        this.G.c.invalidate();
-    }
-
-    @Override // ve3, qg9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            this.F.d();
+    public final String a() {
+        a54 a54Var = this.a;
+        if (a54Var == null || a54Var.a) {
+            return null;
         }
-        super.m();
+        return a54Var.e;
     }
 }

@@ -1,277 +1,113 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qi5 extends ij1 {
-    public bj1 A0;
-    public float B0;
-    public boolean C0;
+public final class qi5 extends FrameLayout {
+    public final Rect a;
+    public final RectF b;
+    final Path c;
+    public final /* synthetic */ rk5 d;
 
-    public qi5(long j) {
-        super(j);
-        this.d = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qi5(rk5 rk5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.d = rk5Var;
+        this.a = new Rect();
+        this.b = new RectF();
+        this.c = new Path();
     }
 
-    @Override // ij1
-    public final void A0() {
-        z0();
-        gg9 gg9Var = this.N;
-        if (gg9Var != null) {
-            gg9Var.setBackgroundColor(getThemedColor(gyb.U6));
-        }
-        FrameLayout frameLayout = this.P;
-        if (frameLayout == null || !(frameLayout.getBackground() instanceof lp2)) {
-            return;
-        }
-        Drawable drawable = ((lp2) this.P.getBackground()).a;
-        if (drawable instanceof ColorDrawable) {
-            ((ColorDrawable) drawable).setColor(gyb.u0(gyb.X5, this.resourceProvider));
-            this.P.invalidate();
-        }
-    }
-
-    @Override // ij1
-    public final void C0() {
-        cv cvVar = new cv(this, getParentActivity(), this.resourceProvider, (byte) 25);
-        this.N = cvVar;
-        cvVar.setOnScrollListener(new br2(this, (byte) 18));
-        this.N.setSections(true);
-    }
-
-    @Override // ij1
-    public final int E0() {
-        return getMessagesController().n4.h2.f();
-    }
-
-    @Override // ij1
-    public final int F0() {
-        return 2131749162;
-    }
-
-    @Override // ij1
-    public final int G0() {
-        return 2131749164;
-    }
-
-    @Override // ij1
-    public final int J0() {
-        return 2131749160;
-    }
-
-    @Override // ij1
-    public final int K0() {
-        return getMessagesController().n4.l2.f();
-    }
-
-    @Override // ij1
-    public final int L0() {
-        return 2131749161;
-    }
-
-    @Override // ij1
-    public final int M0() {
-        return getMessagesController().n4.m2.f();
-    }
-
-    @Override // ij1
-    public final int N0() {
-        return 4;
-    }
-
-    @Override // ij1
-    public final int O0() {
-        return getMessagesController().n4.n2.f();
-    }
-
-    @Override // ij1
-    public final int P0() {
-        return 2131749125;
-    }
-
-    @Override // ij1
-    public final int Q0() {
-        return 2131749119;
-    }
-
-    @Override // ij1
-    public final int R0() {
-        return 2131749120;
-    }
-
-    @Override // ij1
-    public final int S0() {
-        return 2131749105;
-    }
-
-    @Override // ij1
-    public final int T0() {
-        return getMessagesController().n4.k2.f();
-    }
-
-    @Override // ij1
-    public final int U0() {
-        return 2131749106;
-    }
-
-    @Override // ij1
-    public final boolean W0() {
-        return bf2.c0(getMessagesController().M0(Long.valueOf(-this.a)));
-    }
-
-    @Override // ij1
-    public final void b1(final int i) {
-        if (this.c == null || this.C0) {
-            return;
-        }
-        this.C0 = true;
-        oj7.s1(this.currentAccount).G0().b(this.a, this.c, new cnc() { // from class: ni5
-            @Override // cnc
-            public final void a(Object obj) {
-                qi5.this.p1(i, (ii1) obj);
-            }
-        });
-    }
-
-    @Override // ij1, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        View createView = super.createView(context);
-        h1(false);
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setTitle("");
-        ((ViewGroup) createView).addView(this.actionBar);
-        createView.getViewTreeObserver().addOnGlobalLayoutListener(new oi5(this, (FrameLayout) createView));
-        return createView;
-    }
-
-    @Override // ij1, qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        super.didReceivedNotification(i, i2, objArr);
-        if (i == uv7.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
-            j1();
-        }
-    }
-
-    @Override // ij1
-    public final void f1(boolean z) {
-        super.f1(z);
-        bj1 bj1Var = this.A0;
-        if (bj1Var != null) {
-            TextView textView = bj1Var.d;
-            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.c;
-            textView.setText(bm.V2(ki6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
-        }
-    }
-
-    @Override // ij1
-    public final void h1(boolean z) {
-        super.h1(z);
-        this.actionBar.setBackgroundColor(0);
-        lp2 lp2Var = new lp2(new ColorDrawable(gyb.u0(gyb.X5, this.resourceProvider)), gyb.W0(getParentActivity(), R.drawable.greydivider_bottom, gyb.V6), 0, 0);
-        lp2Var.x = true;
-        this.P.setBackground(lp2Var);
-        this.N.setBackgroundColor(getThemedColor(gyb.U6));
-        bj1 bj1Var = this.A0;
-        if (bj1Var == null || z) {
-            return;
-        }
-        bj1Var.a.b(this.currentAccount, this.s, false);
-        this.A0.b.b(this.s, false);
-        this.A0.updateColors();
-    }
-
-    @Override // ij1
-    public final void k1() {
-        vi1 vi1Var;
-        vi1 vi1Var2;
-        this.a0 = 0;
-        this.b0 = true;
-        this.c0 = 2;
-        this.S = 4;
-        this.d0 = 3;
-        if (this.x != 0 || this.s >= 0) {
-            boolean z = this.f0 >= 0;
-            this.S = 5;
-            this.f0 = 4;
-            if (!z && (vi1Var = this.O) != null) {
-                vi1Var.i(4);
-                this.O.g(this.d0);
-                this.N.A0(0);
-            }
-        } else {
-            int i = this.f0;
-            this.f0 = -1;
-            if (i >= 0 && (vi1Var2 = this.O) != null) {
-                vi1Var2.s(i);
-                this.O.g(this.d0);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        View view;
+        rl5 rl5Var;
+        rk5 rk5Var = this.d;
+        oi5 oi5Var = rk5Var.k1;
+        if (rk5Var.V3 != 1.0f) {
+            if (rk5Var.L4 != null && rk5Var.P4) {
+                canvas.save();
+                float measuredHeight = (rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / rk5Var.L4.getAvatarImageView().getMeasuredHeight());
+                float f = (1.0f - rk5Var.V3) * measuredHeight;
+                float M = cm.M(13.0f);
+                float f2 = rk5Var.V3;
+                int i = (int) ((M * f2) + f);
+                int i2 = (int) ((1.0f - f2) * measuredHeight);
+                rk5Var.L4.getAvatarWavesDrawable().a(canvas, rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2, rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2, this);
+                rk5Var.L4.getAvatarImageView().getImageReceiver().h0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                rk5Var.L4.getAvatarImageView().t(i, i, i2, i2);
+                rk5Var.L4.getAvatarImageView().getImageReceiver().g(canvas);
+                rk5Var.L4.getAvatarImageView().setRoundRadius(rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
+            } else if (rk5Var.O4 != null && rk5Var.N4 == null && rk5Var.D4) {
+                canvas.save();
+                float measuredHeight2 = (rk5Var.O4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / rk5Var.O4.getAvatarImageView().getMeasuredHeight());
+                float f3 = (1.0f - rk5Var.V3) * measuredHeight2;
+                float M2 = cm.M(13.0f);
+                float f4 = rk5Var.V3;
+                int i3 = (int) ((M2 * f4) + f3);
+                int i4 = (int) ((1.0f - f4) * measuredHeight2);
+                rk5Var.O4.getAvatarImageView().getImageReceiver().h0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                rk5Var.O4.getAvatarImageView().t(i3, i3, i4, i4);
+                rk5Var.O4.getAvatarImageView().getImageReceiver().g(canvas);
+                rk5Var.O4.getAvatarImageView().setRoundRadius(rk5Var.O4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
             }
         }
-        int i2 = this.S;
-        this.e0 = i2;
-        this.i0 = i2 + 1;
-        this.j0 = i2 + 2;
-        this.g0 = i2 + 3;
-        this.S = i2 + 5;
-        this.h0 = i2 + 4;
-        TLRPC.ChatFull N0 = getMessagesController().N0(-this.a);
-        if (N0 == null || !N0.can_set_stickers) {
-            this.k0 = -1;
-            this.l0 = -1;
-        } else {
-            int i3 = this.S;
-            this.k0 = i3;
-            this.S = i3 + 2;
-            this.l0 = i3 + 1;
+        oi5Var.setAlpha(rk5Var.V3);
+        this.c.reset();
+        float measuredHeight3 = getMeasuredHeight();
+        float measuredWidth = getMeasuredWidth();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredHeight3, measuredWidth);
+        this.c.addRoundRect(rectF, new float[]{cm.M(13.0f), cm.M(13.0f), cm.M(13.0f), cm.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
+        canvas.save();
+        canvas.clipPath(this.c);
+        if (oi5Var.m1) {
+            for (int i5 = 0; i5 < oi5Var.getChildCount(); i5++) {
+                view = oi5Var.getChildAt(i5);
+                if (view instanceof c99) {
+                    break;
+                }
+            }
         }
-        int i4 = this.S;
-        this.T = i4;
-        this.X = i4 + 1;
-        this.Y = i4 + 2;
-        this.S = i4 + 4;
-        this.Z = i4 + 3;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        bj1 bj1Var = this.A0;
-        if (bj1Var != null) {
-            bj1Var.a();
+        view = null;
+        if (view != null && (rl5Var = rk5Var.N4) != null && rl5Var.w && !rk5Var.u4) {
+            canvas.save();
+            Rect rect = this.a;
+            rect.setEmpty();
+            oi5Var.getChildVisibleRect(view, rect, null);
+            int i6 = rect.left;
+            if (i6 < (-oi5Var.getMeasuredWidth())) {
+                i6 += oi5Var.getMeasuredWidth() << 1;
+            } else if (i6 > oi5Var.getMeasuredWidth()) {
+                i6 -= oi5Var.getMeasuredWidth() << 1;
+            }
+            canvas.translate(i6, 0.0f);
+            rk5Var.N4.draw(canvas);
+            canvas.restore();
         }
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // ij1, org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        uv7.f(this.currentAccount).b(this, uv7.V);
-        return super.onFragmentCreate();
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.d.b.invalidate();
     }
 
-    @Override // ij1, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        uv7.f(this.currentAccount).n(this, uv7.V);
-    }
-
-    public final void p1(int i, ii1 ii1Var) {
-        if (ii1Var == null || getParentActivity() == null) {
-            this.C0 = false;
-            return;
-        }
-        pi5 pi5Var = new pi5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
-        pi5Var.m1(ii1Var);
-        pi5Var.l1(this.c, true);
-        pi5Var.n1(this.a);
-        pi5Var.show();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + min, TLObject.FLAG_30));
     }
 }

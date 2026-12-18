@@ -1,14 +1,12 @@
 // default package
 
-import java.io.IOException;
-
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class r0e extends IOException {
-    public static r0e a() {
-        return new r0e("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
+public abstract class r0e {
+    public static final c5g a = new c5g(18);
 
-    public static r0e b() {
-        return new r0e("Failed to parse the message.");
+    public static final void a(j86 j86Var, opa opaVar) {
+        opaVar.getClass();
+        j36.a(opaVar.e(), svb.b);
     }
 }

@@ -1,47 +1,76 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ql4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final byte d;
-    public final TLRPC.MessagesFilter e;
-    public TLObject f;
-    public ol4 g;
-    public boolean h;
+public final class ql4 extends FrameLayout implements c6c {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ql4(int i, int i2, String str) {
-        this.h = true;
-        this.a = i;
-        this.c = str;
-        this.e = null;
-        this.d = i2;
+    public ql4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(j6c.v0(null, j6c.xi, false));
     }
 
-    public final boolean a() {
-        byte b = this.d;
-        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
     }
 
-    public final boolean b(ql4 ql4Var) {
-        if (this.d != ql4Var.d) {
-            return a() && ql4Var.a();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = cm.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - cm.X1(this.d, 0, cm.M(4.0f)), getMeasuredHeight());
+        a(cm.M(8.0f), cm.X1(this.d, 0, cm.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + cm.X1(this.d, 0, cm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(cm.X1(this.d, 0, cm.M(8.0f)), cm.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        try {
+            this.a.setColor(j6c.v0(null, j6c.xi, false));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ql4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
-        this.h = true;
-        this.a = i;
-        this.b = i2;
-        this.e = messagesFilter;
-        this.d = i3;
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

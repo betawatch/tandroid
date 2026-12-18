@@ -1,52 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class oc8 extends f1c {
-    public final /* synthetic */ byte K = 1;
+public final /* synthetic */ class oc8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sc8 b;
+    public final /* synthetic */ cua c;
 
-    public /* synthetic */ oc8(Context context, ir5 ir5Var, int i) {
-        super(context, ir5Var, i);
+    public /* synthetic */ oc8(sc8 sc8Var, cua cuaVar, byte b) {
+        this.a = b;
+        this.b = sc8Var;
+        this.c = cuaVar;
     }
 
-    public final /* synthetic */ void c(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.K) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cua cuaVar = this.c;
+        sc8 sc8Var = this.b;
+        switch (b) {
             case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    lsc.a(canvas, this, new ob7(this, (byte) 12));
-                    break;
-                } else {
-                    super.draw(canvas);
+                sc8Var.c = cuaVar;
+                RectF rectF = sc8Var.h;
+                if (rectF == null) {
+                    rectF = new RectF();
+                    sc8Var.h = rectF;
+                }
+                sc8Var.c.a(rectF);
+                it8 it8Var = sc8Var.a;
+                if (it8Var != null) {
+                    it8Var.B1();
                     break;
                 }
+                break;
             default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // f1c, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.K) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                if (cuaVar != null && sc8Var.q == 0) {
+                    sc8Var.q = h5c.b(sc8Var.g);
+                }
+                byte b2 = 0;
+                if (sc8Var.H == (cuaVar != null)) {
+                    if (cuaVar != sc8Var.d) {
+                        sc8Var.d = cuaVar;
+                        it8 it8Var2 = sc8Var.a;
+                        if (it8Var2 != null) {
+                            it8Var2.B1();
+                            break;
+                        }
+                    }
+                } else {
+                    sc8Var.H = cuaVar != null;
+                    ValueAnimator valueAnimator = sc8Var.K;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        sc8Var.K = null;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(sc8Var.I, sc8Var.H ? 1.0f : 0.0f);
+                    sc8Var.K = ofFloat;
+                    ofFloat.addUpdateListener(new nc8(sc8Var, b2));
+                    sc8Var.K.addListener(new rc8(sc8Var, b2));
+                    sc8Var.K.setInterpolator(i83.h);
+                    sc8Var.K.start();
+                    sc8Var.d = cuaVar;
+                    it8 it8Var3 = sc8Var.a;
+                    if (it8Var3 != null) {
+                        it8Var3.B1();
+                    }
+                    if (sc8Var.H) {
+                        uy0.y.a();
+                        break;
+                    }
                 }
                 break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    public /* synthetic */ oc8(Context context, ir5 ir5Var, int i, long j, cyb cybVar) {
-        super(context, ir5Var, i, j, cybVar);
     }
 }

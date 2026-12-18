@@ -1,34 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xb0 {
-    public final yb0 a;
-    public final ac0 b;
-    public final zb0 c;
+import java.util.ArrayList;
 
-    public xb0(yb0 yb0Var, ac0 ac0Var, zb0 zb0Var) {
-        this.a = yb0Var;
-        this.b = ac0Var;
-        this.c = zb0Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xb0 extends fq6 {
+    public final long a;
+    public final long b;
+    public final t90 c;
+    public final Integer d;
+    public final String e;
+    public final ArrayList f;
+
+    public xb0(long j, long j2, t90 t90Var, Integer num, String str, ArrayList arrayList) {
+        pe9 pe9Var = pe9.a;
+        this.a = j;
+        this.b = j2;
+        this.c = t90Var;
+        this.d = num;
+        this.e = str;
+        this.f = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof xb0)) {
+        if (!(obj instanceof fq6)) {
             return false;
         }
-        xb0 xb0Var = (xb0) obj;
-        return this.a.equals(xb0Var.a) && this.b.equals(xb0Var.b) && this.c.equals(xb0Var.c);
+        xb0 xb0Var = (xb0) ((fq6) obj);
+        if (this.a != xb0Var.a || this.b != xb0Var.b || !this.c.equals(xb0Var.c)) {
+            return false;
+        }
+        Integer num = xb0Var.d;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
+        }
+        String str = xb0Var.e;
+        String str2 = this.e;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        if (!this.f.equals(xb0Var.f)) {
+            return false;
+        }
+        Object obj2 = pe9.a;
+        return obj2.equals(obj2);
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        Integer num = this.d;
+        int hashCode2 = (hashCode ^ (num == null ? 0 : num.hashCode())) * 1000003;
+        String str = this.e;
+        return ((((hashCode2 ^ (str != null ? str.hashCode() : 0)) * 1000003) ^ this.f.hashCode()) * 1000003) ^ pe9.a.hashCode();
     }
 
     public final String toString() {
-        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
+        return "LogRequest{requestTimeMs=" + this.a + ", requestUptimeMs=" + this.b + ", clientInfo=" + this.c + ", logSource=" + this.d + ", logSourceName=" + this.e + ", logEvents=" + this.f + ", qosTier=" + pe9.a + "}";
     }
 }

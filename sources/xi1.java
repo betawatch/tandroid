@@ -1,58 +1,244 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class xi1 extends fg9 {
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ cyb d;
-    public final /* synthetic */ int e;
+public final class xi1 extends oa {
+    public int d = -1;
+    public int e = -1;
     public final /* synthetic */ zi1 f;
 
-    public xi1(zi1 zi1Var, Activity activity, cyb cybVar, int i) {
+    public xi1(zi1 zi1Var) {
         this.f = zi1Var;
-        this.c = activity;
-        this.d = cybVar;
-        this.e = i;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return true;
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return ((yi1) this.f.y.get(co9Var.b())).b;
     }
 
-    @Override // lg9
+    @Override // gn9
     public final int b() {
-        ej7 ej7Var = oj7.s1(this.e).H3;
-        if (ej7Var == null) {
-            return 0;
-        }
-        return ej7Var.c.size();
+        return this.f.y.size();
     }
 
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        yi1 yi1Var = (yi1) hh9Var.a;
-        izb.h(gyb.X5, this.d, yi1Var);
-        boolean z = i == this.f.e;
-        yi1Var.s = z;
-        yi1Var.w.f(z, true);
-        yi1Var.invalidate();
-        ej7 ej7Var = oj7.s1(this.e).H3;
-        if (ej7Var != null) {
-            ArrayList arrayList = ej7Var.c;
-            if (i < 0 || i >= arrayList.size()) {
+    @Override // gn9
+    public final int d(int i) {
+        return ((yi1) this.f.y.get(i)).a;
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        zi1 zi1Var;
+        int i2;
+        int i3 = co9Var.f;
+        if (i3 != 4) {
+            if (i3 == 1 || i3 == 12) {
+                ym1 ym1Var = (ym1) co9Var.a;
+                ym1Var.setTitle(((yi1) this.f.y.get(i)).c);
+                ym1Var.c(false);
+                if (co9Var.f == 12) {
+                    ym1Var.setPadding(cm.M(3.0f), ym1Var.getPaddingTop(), ym1Var.getPaddingRight(), ym1Var.getPaddingBottom());
+                    return;
+                }
                 return;
             }
-            yi1Var.a((dj7) arrayList.get(i));
+            if (i3 == 0) {
+                ijb ijbVar = (ijb) co9Var.a;
+                ijbVar.a(Integer.toString(this.f.d.level), 0, null, on6.M0(2131753146, null));
+                zi1 zi1Var2 = this.f;
+                TL_stats.TL_statsPercentValue tL_statsPercentValue = zi1Var2.d.premium_audience;
+                if (tL_statsPercentValue != null) {
+                    double d = tL_statsPercentValue.total;
+                    if (d != 0.0d) {
+                        ijbVar.a("≈" + ((int) this.f.d.premium_audience.part), 1, String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%"), on6.M0(dg2.V(this.f.M) ? 2131746537 : 2131746647, null));
+                        ijbVar.a(String.valueOf(this.f.d.boosts), 2, null, on6.M0(2131753149, null));
+                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.f.d;
+                        ijbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, on6.M0(2131753144, null));
+                        return;
+                    }
+                }
+                ijbVar.a("≈0", 1, "0%", on6.M0(dg2.V(zi1Var2.M) ? 2131746537 : 2131746647, null));
+                ijbVar.a(String.valueOf(this.f.d.boosts), 2, null, on6.M0(2131753149, null));
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.f.d;
+                ijbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, on6.M0(2131753144, null));
+                return;
+            }
+            if (i3 == 5) {
+                TL_stories.Boost boost = ((yi1) this.f.y.get(i)).d;
+                TLRPC.User X1 = ep7.s1(this.f.b).X1(Long.valueOf(boost.user_id));
+                v75 v75Var = (v75) co9Var.a;
+                int i4 = boost.multiplier;
+                int i5 = boost.expires;
+                v75Var.d(X1, gz2.p(X1), i4 > 1 ? on6.a0("BoostsExpireOn", null, 2131753148, on6.r(i5, false)) : on6.a0("BoostExpireOn", null, 2131753648, on6.r(i5, false)), !((yi1) this.f.y.get(i)).f);
+                v75Var.setStatus(boost);
+                v75Var.setAvatarPadding(5);
+                return;
+            }
+            if (i3 == 6) {
+                ((r3c) co9Var.a).setText(((yi1) this.f.y.get(i)).c);
+                return;
+            }
+            if (i3 == 9) {
+                lv6 lv6Var = (lv6) co9Var.a;
+                zi1 zi1Var3 = this.f;
+                if (zi1Var3.H == 0) {
+                    lv6Var.b(R.drawable.arrow_more, 5, on6.G(zi1Var3.s, "BoostingShowMoreBoosts", new Object[0]), false);
+                    return;
+                } else {
+                    lv6Var.b(R.drawable.arrow_more, 5, on6.G(zi1Var3.x, "BoostingShowMoreGifts", new Object[0]), false);
+                    return;
+                }
+            }
+            if (i3 == 3) {
+                ((gh6) co9Var.a).setLink(((yi1) this.f.y.get(i)).c);
+                return;
+            }
+            if (i3 == 11) {
+                TL_stories.PrepaidGiveaway prepaidGiveaway = ((yi1) this.f.y.get(i)).e;
+                y75 y75Var = (y75) co9Var.a;
+                if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
+                    y75Var.d(prepaidGiveaway, on6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), on6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", on6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !r11.f);
+                } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
+                    TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
+                    y75Var.d(prepaidGiveaway, on6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), on6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !r11.f);
+                }
+                y75Var.setImage(prepaidGiveaway);
+                y75Var.setAvatarPadding(5);
+                return;
+            }
+            if (i3 == 13) {
+                int i6 = this.d;
+                zi1 zi1Var4 = this.f;
+                int i7 = zi1Var4.S;
+                if (i6 == i7 && this.e == zi1Var4.R) {
+                    return;
+                }
+                this.d = i7;
+                this.e = zi1Var4.R;
+                zi1Var4.f.g();
+                zi1 zi1Var5 = this.f;
+                zi1Var5.f.a(0, on6.G(zi1Var5.S, "BoostingBoostsCount", new Object[0]), null);
+                if (ep7.s1(this.f.b).q4.Y1.f && (i2 = (zi1Var = this.f).R) > 0 && i2 != zi1Var.S) {
+                    zi1Var.f.a(1, on6.G(i2, "BoostingGiftsCount", new Object[0]), null);
+                }
+                zi1 zi1Var6 = this.f;
+                zi1Var6.f.setInitialTabId(zi1Var6.H);
+                this.f.f.c();
+            }
         }
     }
 
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        return new qf9(new yi1(this.f, this.c));
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        View view;
+        zi1 zi1Var = this.f;
+        f6c f6cVar = zi1Var.e;
+        njb njbVar = zi1Var.c;
+        byte b = 17;
+        byte b2 = 1;
+        f6c f6cVar2 = null;
+        switch (i) {
+            case 0:
+                view = new ijb(zi1Var.getContext(), 2);
+                break;
+            case 1:
+                View ym1Var = new ym1(zi1Var.getContext(), null);
+                ym1Var.setPadding(ym1Var.getPaddingLeft(), cm.M(16.0f), ym1Var.getRight(), cm.M(16.0f));
+                view = ym1Var;
+                break;
+            case 2:
+                Context context = viewGroup.getContext();
+                int i2 = j6c.U6;
+                View auaVar = new aua(context, j6c.v0(null, i2, false), 0);
+                m7c.h(i2, null, auaVar);
+                view = auaVar;
+                break;
+            case 3:
+                gh6 gh6Var = new gh6(zi1Var.getContext(), zi1Var.c, null, false, false);
+                gh6Var.d.setVisibility(8);
+                gh6Var.a.setGravity(17);
+                gh6Var.h.setVisibility(8);
+                gh6Var.w.setVisibility(8);
+                gh6Var.setPadding(cm.M(11.0f), 0, cm.M(11.0f), cm.M(24.0f));
+                view = gh6Var;
+                break;
+            case 4:
+                LimitPreviewView limitPreviewView = new LimitPreviewView(zi1Var.getContext(), R.drawable.filled_limit_boost, 0, 0, zi1Var.e);
+                limitPreviewView.g0 = true;
+                limitPreviewView.setTag(-33024);
+                limitPreviewView.setPadding(0, cm.M(20.0f), 0, cm.M(20.0f));
+                limitPreviewView.h(zi1Var.d, false);
+                view = limitPreviewView;
+                break;
+            case 5:
+                view = new v75(zi1Var.getContext());
+                break;
+            case 6:
+                view = new r3c(20, f6cVar, viewGroup.getContext());
+                break;
+            case 7:
+                view = new qr4(zi1Var.getContext(), 8, (byte) 0);
+                break;
+            case 8:
+                b6 b6Var = new b6(zi1Var.getContext(), (byte) 3);
+                TextView textView = new TextView(zi1Var.getContext());
+                nk4.u(14.0f, dg2.V(zi1Var.M) ? 2131747844 : 2131747845, 1, textView, null);
+                m7c.X(textView, j6c.s6, null);
+                textView.setGravity(17);
+                b6Var.addView(textView, zdf.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
+                view = b6Var;
+                break;
+            case 9:
+                cq0 cq0Var = new cq0(zi1Var.getContext(), f6cVar2, b2);
+                cq0Var.a(j6c.p6, j6c.o6);
+                view = cq0Var;
+                break;
+            case 10:
+                b3c b3cVar = new b3c(zi1Var.getContext());
+                b3cVar.o(R.drawable.msg_gift_premium, on6.a0("BoostingGetBoostsViaGifts", null, 2131753499, new Object[0]), false);
+                b3cVar.s = 64;
+                int i3 = j6c.k6;
+                b3cVar.g(i3, i3);
+                view = b3cVar;
+                break;
+            case 11:
+                view = new y75(zi1Var.getContext());
+                break;
+            case 12:
+                View ym1Var2 = new ym1(zi1Var.getContext(), null);
+                ym1Var2.setPadding(ym1Var2.getPaddingLeft(), cm.M(16.0f), ym1Var2.getRight(), cm.M(8.0f));
+                view = ym1Var2;
+                break;
+            case 13:
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(njbVar.getParentActivity(), f6cVar);
+                zi1Var.f = scrollSlidingTextTabStrip;
+                int i4 = j6c.oi;
+                int i5 = j6c.ni;
+                scrollSlidingTextTabStrip.P = i4;
+                scrollSlidingTextTabStrip.Q = i5;
+                scrollSlidingTextTabStrip.updateColors();
+                zi1Var.f.setCompactPills(true);
+                gfa gfaVar = new gfa(this, njbVar.getParentActivity());
+                zi1Var.f.setDelegate(new y2a(this, b));
+                gfaVar.addView(zi1Var.f, zdf.c(48.0f, -2));
+                view = gfaVar;
+                break;
+            default:
+                hpd.a();
+                return null;
+        }
+        return ny6.g(view, view, -1, -2);
     }
 }

@@ -1,143 +1,119 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class go9 {
-    public final bp9 a;
-    public final cyb b;
-    public final fo9 c;
-    public boolean d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class go9 implements rn9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final fo9 k;
+    public int b = -1;
+    public final int j = cm.M(80.0f);
+    public final zi7 l = new zi7(this, (byte) 15);
 
-    public go9(Context context, cyb cybVar, fo9 fo9Var) {
-        this.b = cybVar;
-        this.c = fo9Var;
-        bp9 bp9Var = new bp9(context, cybVar);
-        this.a = bp9Var;
-        bp9Var.setPadding(bm.M(2.0f), bm.M(4.0f), bm.M(2.0f), bm.M(2.0f));
-        bp9Var.setAllowNewlines(false);
-        bp9Var.setInputType(147457);
-        bp9Var.setGravity(8388659);
-        bp9Var.setTextSize(1, Math.max(8, joa.S0 - 2));
-        bp9Var.setHint(ki6.M0(2131754447, null));
-        bp9Var.setListener(new rq4(this, fo9Var, false, (byte) 22));
-        bp9Var.setDelegate(new se8((Object) this, (Object) fo9Var, (byte) 23));
-        a();
+    public go9(fo9 fo9Var) {
+        this.k = fo9Var;
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption == null) {
-                pageCaption = new TL_iv.PageCaption();
-                pageBlock.caption = pageCaption;
-            }
-            if (pageCaption.text == null) {
-                pageCaption.text = new TL_iv.textEmpty();
-            }
-            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
-            if (pageCaption2.credit == null) {
-                pageCaption2.credit = new TL_iv.textEmpty();
-            }
-        }
-    }
-
-    public final void a() {
-        bp9 bp9Var = this.a;
-        bp9Var.updateColors();
-        int i = gyb.A6;
-        cyb cybVar = this.b;
-        gyb.u0(i, cybVar);
-        izb.Y(bp9Var, izb.K(0.5f, i), cybVar);
-        ezb K = izb.K(0.35f, i);
-        izb.n(bp9Var, 1, K.a, -1, 2, K.d, cybVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        wl0 V0 = this.c.V0();
-        if (V0 == null || (pageBlock = V0.b) == null) {
+    @Override // rn9
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        View H = recyclerView.H(motionEvent.getX(), motionEvent.getY());
+        int U = H != null ? RecyclerView.U(H) : -1;
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        fo9 fo9Var = this.k;
+        zi7 zi7Var = this.l;
+        if (action == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            cm.r(zi7Var);
+            fo9Var.g(false);
             return;
         }
-        d(pageBlock);
-        TL_iv.RichText richText = V0.b.caption.text;
-        String l = lv9.l(richText);
-        bp9 bp9Var = this.a;
-        if (String.valueOf(bp9Var.getText()).equals(l)) {
-            return;
+        if (action == 2) {
+            if (this.j > -1) {
+                if (y >= 0.0f && y <= this.d) {
+                    this.h = false;
+                    if (!this.g) {
+                        this.g = true;
+                        cm.r(zi7Var);
+                        cm.f3(zi7Var);
+                    }
+                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                } else if (y >= this.e && y <= this.f) {
+                    this.g = false;
+                    if (!this.h) {
+                        this.h = true;
+                        cm.r(zi7Var);
+                        cm.f3(zi7Var);
+                    }
+                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
+                } else if (this.g || this.h) {
+                    cm.r(zi7Var);
+                    this.g = false;
+                    this.h = false;
+                }
+            }
+            if (U == -1 || this.b == U) {
+                return;
+            }
+            this.b = U;
+            fo9Var.P(H, !fo9Var.U(U));
         }
-        bp9Var.setTextSilently(lv9.r(richText, null, true));
-        bp9Var.f();
     }
 
-    public final void c(Canvas canvas) {
-        fo9 fo9Var = this.c;
-        jwb E0 = fo9Var.E0();
-        if (E0 != null) {
-            if (this.a.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r4.getPaddingLeft() + r4.getLeft(), r4.getPaddingTop() + r4.getTop());
-                E0.Y(canvas, fo9Var.P0(), 0);
-                canvas.restore();
+    @Override // rn9
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
+        if (z) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
             }
         }
+        if (z && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            cm.r(this.l);
+            this.k.g(false);
+        }
+        return z;
     }
 
-    public final void e(ArrayList arrayList) {
-        bp9 bp9Var = this.a;
-        Layout layout = bp9Var.getLayout();
-        if (layout == null) {
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
             return;
         }
-        arrayList.add(new eo9(this, layout, bp9Var.getPaddingLeft() + bp9Var.getLeft(), bp9Var.getPaddingTop() + bp9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        bp9 bp9Var = this.a;
-        Layout layout = bp9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (bp9Var.getPaddingLeft() + bp9Var.getLeft());
-        int paddingTop = i2 - (bp9Var.getPaddingTop() + bp9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        int M = bm.M(16.0f) + i;
-        int max = Math.max(M, (i3 - i2) - bm.M(16.0f));
-        bp9 bp9Var = this.a;
-        bp9Var.layout(M, i4, max, bp9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (bm.M(16.0f) << 1)), TLObject.FLAG_30);
-        bp9 bp9Var = this.a;
-        bp9Var.measure(makeMeasureSpec, 0);
-        return bp9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        wl0 V0 = this.c.V0();
-        if (V0 == null || (pageBlock = V0.b) == null) {
+        this.b = -1;
+        cm.r(this.l);
+        this.g = false;
+        this.h = false;
+        fo9 fo9Var = this.k;
+        if (!fo9Var.t(i)) {
+            this.c = false;
             return;
         }
-        d(pageBlock);
-        V0.b.caption.text = lv9.f(this.a.getText());
+        fo9Var.g(true);
+        fo9Var.P(view, z);
+        this.c = true;
+        this.b = i;
+    }
+
+    @Override // rn9
+    public final void c(boolean z) {
     }
 }

@@ -1,193 +1,50 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.webrtc.EglBase;
-import org.webrtc.GlTextureFrameBuffer;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class euc implements VideoSink {
-    public VideoFrame E;
-    public final Object F;
-    public float G;
-    public boolean H;
-    public int I;
-    public final GlTextureFrameBuffer J;
-    public final duc K;
-    public final duc L;
-    public boolean a;
-    public final String b;
-    public final Object c;
-    public d1 d;
-    public final ArrayList e;
-    public final Object f;
-    public long h;
-    public long n;
-    public ztc r;
-    public final bxc s;
-    public bvc w;
-    public final Matrix x;
-    public final Object y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class euc extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public euc(String str) {
-        bxc bxcVar = new bxc();
-        this.c = new Object();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.x = new Matrix();
-        this.y = new Object();
-        this.F = new Object();
-        this.J = new GlTextureFrameBuffer(6408);
-        this.K = new duc(this, false);
-        this.L = new duc(this, true);
-        this.b = str;
-        this.s = bxcVar;
+    static {
+        yqc.h(new euc());
     }
 
-    public final void a(SurfaceTexture surfaceTexture, boolean z) {
-        if (!z) {
-            this.K.a(surfaceTexture);
-            e(this.K);
-            return;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        fuc fucVar = (fuc) view;
+        int i = zqcVar.k;
+        CharSequence charSequence = zqcVar.m;
+        CharSequence charSequence2 = zqcVar.n;
+        boolean z2 = zqcVar.r;
+        boolean z3 = zqcVar.s;
+        int i2 = zqcVar.A;
+        TextView textView = fucVar.e;
+        fucVar.h = z2;
+        fucVar.n = z3;
+        fucVar.b.setImageResource(i);
+        ImageView imageView = fucVar.f;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
         }
-        this.L.a(surfaceTexture);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(this.L);
-            } else {
-                cg4.b("can't create background surface. render thread is null");
-            }
-        }
+        fucVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
+        int M = cm.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
+        fucVar.c.setPadding(0, M, 0, M);
+        fucVar.updateColors();
     }
 
-    public final void b(EglBase.Context context, int[] iArr, bvc bvcVar) {
-        synchronized (this.c) {
-            if (this.d != null) {
-                throw new IllegalStateException(this.b + "Already initialized");
-            }
-            c("Initializing VoIPEglRenderer");
-            this.w = bvcVar;
-            this.a = false;
-            HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
-            handlerThread.start();
-            d1 d1Var = new d1(handlerThread.getLooper(), (Object) new cuc((ixb) this), (byte) 14);
-            this.d = d1Var;
-            d1Var.post(new jub((ixb) this, context, iArr, (byte) 25));
-            this.d.post(this.K);
-        }
-    }
-
-    public final void c(String str) {
-        Logging.d("VoIPEglRenderer", this.b + str);
-    }
-
-    public final void d(boolean z) {
-        ArrayList arrayList = this.e;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        Matrix matrix = this.x;
-        matrix.reset();
-        matrix.preTranslate(0.5f, 0.5f);
-        matrix.preRotate(this.I);
-        matrix.preScale(this.H ? -1.0f : 1.0f, 1.0f);
-        matrix.preScale(1.0f, -1.0f);
-        matrix.preTranslate(-0.5f, -0.5f);
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            if (it.next() != null) {
-                rfc.e();
-            } else {
-                if (!z) {
-                    throw null;
-                }
-                it.remove();
-                throw null;
-            }
-        }
-    }
-
-    public final void e(Runnable runnable) {
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(runnable);
-            }
-        }
-    }
-
-    public final void f(lq3 lq3Var, boolean z) {
-        this.K.a(null);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.removeCallbacks(this.K);
-                this.d.postAtFrontOfQueue(new auc(this, z, lq3Var));
-            } else if (lq3Var != null) {
-                lq3Var.run();
-            }
-        }
-    }
-
-    public void g(float f) {
-        long j;
-        c("setFpsReduction: " + f);
-        synchronized (this.f) {
-            long j2 = this.n;
-            if (f <= 0.0f) {
-                j = Long.MAX_VALUE;
-                this.n = Long.MAX_VALUE;
-            } else {
-                j = (long) (1.0E9f / f);
-                this.n = j;
-            }
-            if (j != j2) {
-                this.h = System.nanoTime();
-            }
-        }
-    }
-
-    public final void h(boolean z) {
-        c("setMirrorHorizontally: " + z);
-        synchronized (this.F) {
-            this.H = z;
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.F) {
-            this.I = i;
-        }
-    }
-
-    @Override // org.webrtc.VideoSink
-    public void onFrame(VideoFrame videoFrame) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Dropping frame - Not initialized or already released.");
-                return;
-            }
-            synchronized (this.y) {
-                try {
-                    VideoFrame videoFrame2 = this.E;
-                    if (videoFrame2 != null) {
-                        videoFrame2.release();
-                    }
-                    this.E = videoFrame;
-                    videoFrame.retain();
-                    this.d.post(new buc(this, (byte) 0));
-                } catch (Throwable th) {
-                    throw th;
-                }
-            }
-        }
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new fuc(context, f6cVar);
     }
 }

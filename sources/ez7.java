@@ -1,53 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ez7 {
-    public final Object a;
-    public int b;
-    public final /* synthetic */ fz7 c;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public ez7(fz7 fz7Var, int i) {
-        this.c = fz7Var;
-        this.a = fz7Var.a[i];
-        this.b = i;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ez7 extends jh4 {
+    public final /* synthetic */ int I;
+    public final /* synthetic */ ap0 J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ez7(ap0 ap0Var, Context context, kz7 kz7Var, f6c f6cVar, do7 do7Var, int i) {
+        super(context, kz7Var, f6cVar, do7Var);
+        this.J = ap0Var;
+        this.I = i;
     }
 
-    public final int a() {
-        int i = this.b;
-        Object obj = this.a;
-        fz7 fz7Var = this.c;
-        if (i == -1 || i >= fz7Var.c || !k6f.a(obj, fz7Var.a[i])) {
-            this.b = fz7Var.c(obj);
-        }
-        int i2 = this.b;
-        if (i2 == -1) {
-            return 0;
-        }
-        return fz7Var.b[i2];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ez7) {
-            ez7 ez7Var = (ez7) obj;
-            if (a() == ez7Var.a() && k6f.a(this.a, ez7Var.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        return (obj == null ? 0 : obj.hashCode()) ^ a();
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int a = a();
-        if (a == 1) {
-            return valueOf;
-        }
-        return valueOf + " x " + a;
+    @Override // jh4, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !((pz7) this.J.c).e1(this.I) && super.onInterceptTouchEvent(motionEvent);
     }
 }

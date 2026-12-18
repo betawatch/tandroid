@@ -1,30 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class q25 extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class q25 implements s25 {
+    public final /* synthetic */ WeakReference a;
+    public final /* synthetic */ r25 b;
 
-    static {
-        jic.h(new q25());
+    public q25(WeakReference weakReference, r25 r25Var) {
+        this.a = weakReference;
+        this.b = r25Var;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        fca fcaVar = (fca) view;
-        TLRPC.Chat chat = (TLRPC.Chat) kicVar.H;
-        fcaVar.h(chat.participants_count, chat);
-        fcaVar.setDivider(z);
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        fca fcaVar = new fca(context, false, false, cybVar, false);
-        fcaVar.setCellBackgroundVisible(false);
-        return fcaVar;
+    @Override // s25
+    public final void a(p25 p25Var, int[] iArr) {
+        Object obj = this.a.get();
+        if (obj == null) {
+            t25.a().c(this);
+        } else {
+            this.b.c(obj, p25Var, iArr);
+        }
     }
 }

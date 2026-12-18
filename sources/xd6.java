@@ -1,45 +1,93 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xd6 extends y1 {
-    public final vd6 a;
-    public boolean b;
-    public int c;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-    public xd6(vd6 vd6Var) {
-        this.a = vd6Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xd6 implements OnBackAnimationCallback {
+    public boolean b;
+    public boolean e;
+    public final /* synthetic */ LaunchActivity f;
+    public final ro a = new ro((int[]) null);
+    public boolean c = false;
+    public boolean d = false;
+
+    public xd6(LaunchActivity launchActivity) {
+        this.f = launchActivity;
     }
 
-    @Override // y1
-    public final boolean b(rl0 rl0Var) {
-        if (!(rl0Var instanceof ce6)) {
-            return false;
-        }
-        if (this.b && this.c == 1) {
+    public final void onBackCancelled() {
+        ActionBarLayout actionBarLayout;
+        this.c = false;
+        this.d = false;
+        if (this.b) {
+            this.a.e();
             this.b = false;
         }
-        return true;
-    }
-
-    @Override // y1
-    public final rl0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // y1
-    public final cn2 h(ms3 ms3Var) {
-        if (ms3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
+        if (cm.R1() || (actionBarLayout = this.f.s0) == null || !actionBarLayout.m1) {
+            return;
         }
-        return cn2.a(ms3Var.b);
+        actionBarLayout.m1 = false;
+        actionBarLayout.d(true);
+    }
+
+    public final void onBackInvoked() {
+        this.d = true;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        boolean R1 = cm.R1();
+        LaunchActivity launchActivity = this.f;
+        if (R1) {
+            launchActivity.onBackPressed();
+            return;
+        }
+        if (launchActivity.d0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.s0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.m1) {
+                actionBarLayout.E();
+            } else {
+                actionBarLayout.m1 = false;
+                actionBarLayout.d(false);
+            }
+        }
+    }
+
+    public final void onBackProgressed(BackEvent backEvent) {
+        ActionBarLayout actionBarLayout;
+        ActionBarLayout actionBarLayout2;
+        if (this.c && this.d) {
+            return;
+        }
+        float progress = backEvent.getProgress();
+        boolean z = this.e;
+        LaunchActivity launchActivity = this.f;
+        if (!z && progress > 0.015f) {
+            this.e = true;
+            if (!cm.R1() && launchActivity.d0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.F(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
+                this.a.d();
+                this.b = true;
+            }
+        }
+        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
+        if (cm.R1() || (actionBarLayout = launchActivity.s0) == null || !actionBarLayout.m1) {
+            return;
+        }
+        float interpolation = i83.l.getInterpolation(max) * cm.M(56.0f);
+        actionBarLayout.o1 = max > 0.0f;
+        actionBarLayout.s.setTranslationX(interpolation);
+        actionBarLayout.setInnerTranslationX(interpolation);
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        this.c = true;
+        this.d = false;
+        this.e = false;
     }
 }

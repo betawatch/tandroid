@@ -1,97 +1,39 @@
 // default package
 
-import java.io.OutputStream;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class j96 extends OutputStream {
-    public final /* synthetic */ byte a;
-    public long b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class j96 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ k96 c;
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        int i3;
-        int length;
-        int i4;
-        int length2;
-        int i5;
-        int length3;
-        int i6;
-        int length4;
-        int i7;
-        switch (this.a) {
-            case 0:
-                if (i < 0 || i > bArr.length || i2 < 0 || (i3 = i + i2) > bArr.length || i3 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 1:
-                if (i < 0 || i > (length = bArr.length) || i2 < 0 || (i4 = i + i2) > length || i4 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 2:
-                if (i < 0 || i > (length2 = bArr.length) || i2 < 0 || (i5 = i + i2) > length2 || i5 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 3:
-                if (i < 0 || i > (length3 = bArr.length) || i2 < 0 || (i6 = i + i2) > length3 || i6 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            default:
-                if (i < 0 || i > (length4 = bArr.length) || i2 < 0 || (i7 = i + i2) > length4 || i7 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-        }
+    public j96(k96 k96Var, boolean z, View view) {
+        this.c = k96Var;
+        this.a = z;
+        this.b = view;
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        switch (this.a) {
-            case 0:
-                this.b += bArr.length;
-                break;
-            case 1:
-                this.b += bArr.length;
-                break;
-            case 2:
-                this.b += bArr.length;
-                break;
-            case 3:
-                this.b += bArr.length;
-                break;
-            default:
-                this.b += bArr.length;
-                break;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        k96 k96Var = this.c;
+        if (z) {
+            k96Var.b = view.getRootView();
         }
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(k96Var.j);
+        view2.addOnLayoutChangeListener(k96Var.i);
     }
 
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        switch (this.a) {
-            case 0:
-                this.b++;
-                break;
-            case 1:
-                this.b++;
-                break;
-            case 2:
-                this.b++;
-                break;
-            case 3:
-                this.b++;
-                break;
-            default:
-                this.b++;
-                break;
-        }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        k96 k96Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(k96Var.j);
+        view2.removeOnLayoutChangeListener(k96Var.i);
     }
 }

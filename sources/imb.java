@@ -1,15 +1,13 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class imb extends fp5 {
-    public final /* synthetic */ smb S0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public interface imb {
+    boolean b();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public imb(smb smbVar, int i, Context context, smb smbVar2, s83 s83Var) {
-        super(i, context, smbVar2, s83Var);
-        this.S0 = smbVar;
-    }
+    boolean d();
+
+    void e(TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, boolean z2, int i, int i2);
 }

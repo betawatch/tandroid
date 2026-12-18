@@ -1,65 +1,74 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class u9e extends bqd {
-    public static final u9e c;
-    public final ArrayList b;
-
-    static {
-        u9e u9eVar = new u9e(new ArrayList(10));
-        c = u9eVar;
-        u9eVar.a = false;
-    }
-
-    public u9e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // i0e
-    public final i0e f(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            ld8.h();
-            return null;
+public final class u9e extends srf {
+    @Override // srf
+    public final o9e a(tee teeVar) {
+        o9e o9eVar;
+        o9e o9eVar2 = o9e.d;
+        synchronized (teeVar) {
+            o9eVar = teeVar.b;
+            if (o9eVar != o9eVar2) {
+                teeVar.b = o9eVar2;
+            }
         }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new u9e(arrayList2);
+        return o9eVar;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.get(i);
+    @Override // srf
+    public final w9e b(tee teeVar) {
+        w9e w9eVar;
+        w9e w9eVar2 = w9e.c;
+        synchronized (teeVar) {
+            w9eVar = teeVar.c;
+            if (w9eVar != w9eVar2) {
+                teeVar.c = w9eVar2;
+            }
+        }
+        return w9eVar;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
+    @Override // srf
+    public final void c(w9e w9eVar, w9e w9eVar2) {
+        w9eVar.b = w9eVar2;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
+    @Override // srf
+    public final void d(w9e w9eVar, Thread thread) {
+        w9eVar.a = thread;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
+    @Override // srf
+    public final boolean e(tee teeVar, o9e o9eVar, o9e o9eVar2) {
+        synchronized (teeVar) {
+            if (teeVar.b != o9eVar) {
+                return false;
+            }
+            teeVar.b = o9eVar2;
+            return true;
+        }
+    }
+
+    @Override // srf
+    public final boolean f(cae caeVar, Object obj, Object obj2) {
+        synchronized (caeVar) {
+            if (caeVar.a != obj) {
+                return false;
+            }
+            caeVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // srf
+    public final boolean g(cae caeVar, w9e w9eVar, w9e w9eVar2) {
+        synchronized (caeVar) {
+            if (caeVar.c != w9eVar) {
+                return false;
+            }
+            caeVar.c = w9eVar2;
+            return true;
+        }
     }
 }

@@ -1,35 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class rr1 extends o8 {
-    public final /* synthetic */ gw1 p;
+public final class rr1 extends h44 {
+    public final /* synthetic */ zw1 P1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rr1(gw1 gw1Var, or1 or1Var) {
-        super(or1Var, -2, -2);
-        this.p = gw1Var;
+    public rr1(zw1 zw1Var, e eVar, Activity activity, f6c f6cVar, ArrayList arrayList) {
+        super(eVar, activity, f6cVar, arrayList);
+        this.P1 = zw1Var;
     }
 
-    @Override // o8, android.widget.PopupWindow
+    @Override // h44, jz0, android.app.Dialog, android.content.DialogInterface, uh0
     public final void dismiss() {
-        d(true);
-        gw1 gw1Var = this.p;
-        if (gw1Var.i9 == this) {
-            gw1Var.i9 = null;
-            gw1Var.n9 = null;
-            gw1Var.m9 = null;
-            gw1Var.C0.R = true;
-            if (gw1Var.j9) {
-                gw1Var.x6(false, true, 0.0f);
-            } else {
-                gw1Var.j9 = true;
-            }
-            ws1 ws1Var = gw1Var.a0;
-            if (ws1Var == null || ws1Var.getEditField() == null) {
-                return;
-            }
-            gw1Var.a0.getEditField().setAllowDrawCursor(true);
-        }
+        super.dismiss();
+        this.P1.E6(false, true, 0.0f);
     }
 }

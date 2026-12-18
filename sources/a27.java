@@ -1,91 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageButton;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class a27 extends v17 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final h6 H;
-    public final /* synthetic */ b27 I;
-    public final View z;
+public final /* synthetic */ class a27 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l47 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public a27(b27 b27Var, View view) {
-        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
-        this.I = b27Var;
-        d27 d27Var = b27Var.x;
-        this.H = new h6(this, (byte) 12);
-        this.z = view;
-        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
-        this.B = progressBar;
-        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
-        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
-        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
-        this.E = checkBox;
-        Context context = d27Var.E;
-        Drawable a = i2e.a(context, R.drawable.mr_cast_checkbox);
-        if (x4f.h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
-        }
-        checkBox.setButtonDrawable(a);
-        x4f.i(context, progressBar);
-        this.F = x4f.c(context);
-        Resources resources = context.getResources();
-        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-        TypedValue typedValue = new TypedValue();
-        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
-        this.G = (int) typedValue.getDimension(displayMetrics);
+    public /* synthetic */ a27(l47 l47Var, boolean z, int i, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = z;
+        this.d = i;
     }
 
-    public final boolean v(p27 p27Var) {
-        if (!p27Var.g()) {
-            pd3 b = this.I.x.r.b(p27Var);
-            if (b == null) {
-                return false;
-            }
-            f27 f27Var = (f27) b.b;
-            if ((f27Var != null ? f27Var.b : 1) != 3) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
-        }
-        if (z2) {
-            this.I.D(z ? this.G : 0, this.D);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        boolean z = this.c;
+        l47 l47Var = this.b;
+        switch (b) {
+            case 0:
+                l47Var.u0[z ? 1 : 0] = i;
+                break;
+            default:
+                l47Var.A0[z ? 1 : 0] = false;
+                l47Var.B0[z ? 1 : 0] = true;
+                l47Var.u0[z ? 1 : 0] = i;
+                break;
         }
     }
 }

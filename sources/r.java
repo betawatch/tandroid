@@ -1,254 +1,92 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.SparseIntArray;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_aicompose;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r implements dnc {
+public final /* synthetic */ class r implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
-
-    public /* synthetic */ r(Context context, cyb cybVar, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 4;
-        this.d = context;
-        this.c = cybVar;
-        this.b = editTextBoldCursor;
-    }
-
-    @Override // dnc
-    public final Object a(Object obj) {
-        byte b = this.a;
-        final byte b2 = 0;
-        boolean z = true;
-        char c = 1;
-        char c2 = 1;
-        char c3 = 1;
-        Object obj2 = this.b;
-        Object obj3 = this.c;
-        Object obj4 = this.d;
-        switch (b) {
-            case 0:
-                final b1 b1Var = (b1) obj2;
-                final cyb cybVar = (cyb) obj3;
-                Context context = (Context) obj4;
-                z0 z0Var = (z0) obj;
-                TL_aicompose.AiComposeTone aiComposeTone = z0Var.e;
-                if (!(aiComposeTone instanceof TL_aicompose.TL_aiComposeTone)) {
-                    return Boolean.FALSE;
-                }
-                final TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone;
-                v06 I = v06.I(b1Var.c, cybVar, z0Var);
-                I.Z(gyb.Y(bm.M(12.0f), gyb.u0(gyb.X5, cybVar)));
-                I.l(R.drawable.msg_edit, ki6.M0(2131754993, null), new Runnable() { // from class: g
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TL_aicompose.TL_aiComposeTone tL_aiComposeTone2 = tL_aiComposeTone;
-                        cyb cybVar2 = cybVar;
-                        b1 b1Var2 = b1Var;
-                        switch (b3) {
-                            case 0:
-                                s0 s0Var = new s0(b1Var2.getContext(), cybVar2);
-                                s0Var.a2 = tL_aiComposeTone2;
-                                s0Var.Y1 = Long.valueOf(tL_aiComposeTone2.emoji_id);
-                                s0Var.V0();
-                                s0Var.R1.setText(s0Var.a2.title);
-                                s0Var.S1.setText(s0Var.a2.prompt);
-                                s0Var.U1.a(s0Var.a2.author_id != 0, false);
-                                s0Var.k1.setTitle(ki6.M0(2131754993, null));
-                                s0Var.X1.setText(ki6.M0(2131754976, null));
-                                s0Var.U0();
-                                s0Var.e2.O(false);
-                                s0Var.c2 = new h(b1Var2, (byte) 2);
-                                s0Var.show();
-                                break;
-                            default:
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar2, b1Var2.getContext());
-                                String M0 = ki6.M0(2131754995, null);
-                                de deVar = alertDialog$Builder.a;
-                                deVar.S = M0;
-                                deVar.U = ki6.M0(2131754994, null);
-                                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                                alertDialog$Builder.j(ki6.M0(2131751557, null), new o(b1Var2, tL_aiComposeTone2, (byte) 0));
-                                alertDialog$Builder.c(-1);
-                                alertDialog$Builder.o();
-                                break;
-                        }
-                    }
-                }, tL_aiComposeTone.creator);
-                I.b(R.drawable.msg_share, ki6.M0(2131754980, null), new eg7(b1Var, tL_aiComposeTone, context, cybVar, (byte) 5), false);
-                I.m(R.drawable.msg_delete, new ch2(b1Var, tL_aiComposeTone, (byte) 15), ki6.M0(2131754982, null), !tL_aiComposeTone.creator, true);
-                boolean z2 = tL_aiComposeTone.creator;
-                String M0 = ki6.M0(2131754995, null);
-                final char c4 = c == true ? 1 : 0;
-                I.m(R.drawable.msg_delete, new Runnable() { // from class: g
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = c4;
-                        TL_aicompose.TL_aiComposeTone tL_aiComposeTone2 = tL_aiComposeTone;
-                        cyb cybVar2 = cybVar;
-                        b1 b1Var2 = b1Var;
-                        switch (b3) {
-                            case 0:
-                                s0 s0Var = new s0(b1Var2.getContext(), cybVar2);
-                                s0Var.a2 = tL_aiComposeTone2;
-                                s0Var.Y1 = Long.valueOf(tL_aiComposeTone2.emoji_id);
-                                s0Var.V0();
-                                s0Var.R1.setText(s0Var.a2.title);
-                                s0Var.S1.setText(s0Var.a2.prompt);
-                                s0Var.U1.a(s0Var.a2.author_id != 0, false);
-                                s0Var.k1.setTitle(ki6.M0(2131754993, null));
-                                s0Var.X1.setText(ki6.M0(2131754976, null));
-                                s0Var.U0();
-                                s0Var.e2.O(false);
-                                s0Var.c2 = new h(b1Var2, (byte) 2);
-                                s0Var.show();
-                                break;
-                            default:
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cybVar2, b1Var2.getContext());
-                                String M02 = ki6.M0(2131754995, null);
-                                de deVar = alertDialog$Builder.a;
-                                deVar.S = M02;
-                                deVar.U = ki6.M0(2131754994, null);
-                                alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-                                alertDialog$Builder.j(ki6.M0(2131751557, null), new o(b1Var2, tL_aiComposeTone2, (byte) 0));
-                                alertDialog$Builder.c(-1);
-                                alertDialog$Builder.o();
-                                break;
-                        }
-                    }
-                }, M0, z2, true);
-                I.c0();
-                return Boolean.TRUE;
-            case 1:
-                View view = (View) obj;
-                db7 db7Var = ((eq8) obj4).b;
-                return zp8.d(view, (String) obj2, (String) obj3, db7Var.F0(), db7Var);
-            case 2:
-                u58 u58Var = (u58) obj2;
-                boolean[] zArr = (boolean[]) obj3;
-                j58 j58Var = (j58) obj4;
-                my0 my0Var = j58Var.c;
-                Integer num = (Integer) obj;
-                p58 p58Var = u58Var.s0;
-                gr5 gr5Var = u58Var.h1;
-                if (num.intValue() == 0) {
-                    zArr[0] = false;
-                    u58Var.F0(null, new jy4((Object) u58Var, (byte) 27));
-                    return Boolean.TRUE;
-                }
-                if (num.intValue() == 5) {
-                    zArr[0] = false;
-                    b7f.c(R.raw.permission_request_location, 2131746944, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new va((byte) 11, new va((byte) 10, new o85(u58Var, j58Var, (byte) 19), z), c3 == true ? 1 : 0));
-                    return Boolean.FALSE;
-                }
-                if (num.intValue() == 6) {
-                    td1 td1Var = u58Var.L1;
-                    if (td1Var != null) {
-                        td1Var.a();
-                    }
-                    return Boolean.TRUE;
-                }
-                if (num.intValue() == 2) {
-                    j58Var.dismiss();
-                    zlb zlbVar = ((dlb) u58Var).f2;
-                    zlbVar.d1.M.b(true);
-                    zlbVar.v();
-                    zlbVar.s(true);
-                    zlbVar.d(true);
-                    return Boolean.TRUE;
-                }
-                byte b3 = 3;
-                if (num.intValue() == 1) {
-                    zArr[0] = false;
-                    taa taaVar = new taa(u58Var.getContext(), false, null, new ob7(u58Var, (byte) 9), new s83());
-                    taaVar.n(new x48(u58Var, b3));
-                    taaVar.show();
-                    return Boolean.TRUE;
-                }
-                if (num.intValue() == 3) {
-                    u58Var.Q1 = true;
-                    u58Var.U(u58Var.c0(true));
-                    return Boolean.TRUE;
-                }
-                if (num.intValue() != 4) {
-                    return Boolean.FALSE;
-                }
-                if (!ilc.h(u58Var.g1).p()) {
-                    try {
-                        my0Var.performHapticFeedback(3);
-                    } catch (Exception unused) {
-                    }
-                    new m41(my0Var, gr5Var).Q(R.raw.star_premium_2, 36, bm.Q2(ki6.M0(2131744192, null), -1, 2, new x48(u58Var, c2 == true ? 1 : 0), null)).k(true);
-                    return Boolean.FALSE;
-                }
-                int i = 0;
-                for (int i2 = 0; i2 < p58Var.getChildCount(); i2++) {
-                    if (p58Var.getChildAt(i2) instanceof ld6) {
-                        i++;
-                    }
-                }
-                if (i >= 3) {
-                    new m41(my0Var, gr5Var).I(R.raw.linkbroken, ki6.M0(2131744195, null), ki6.G(3, "StoryLinkLimitMessage", new Object[0])).k(true);
-                    return Boolean.FALSE;
-                }
-                zArr[0] = false;
-                u58Var.E0(null);
-                j58Var.dismiss();
-                return Boolean.TRUE;
-            case 3:
-                gg9 gg9Var = (gg9) obj2;
-                dnc dncVar = (dnc) obj3;
-                SparseIntArray sparseIntArray = (SparseIntArray) obj4;
-                View view2 = (View) obj;
-                try {
-                    if (view2.getParent() != gg9Var) {
-                        return Boolean.FALSE;
-                    }
-                    Boolean bool = (Boolean) dncVar.a(view2);
-                    boolean booleanValue = bool.booleanValue();
-                    hh9 V = gg9Var.V(view2);
-                    if (V != null) {
-                        sparseIntArray.put(V.f, booleanValue ? 1 : 0);
-                    }
-                    return bool;
-                } catch (Exception unused2) {
-                    return Boolean.FALSE;
-                }
-            default:
-                cyb cybVar2 = (cyb) obj3;
-                Long l = (Long) obj;
-                TextView textView = new TextView((Context) obj4);
-                textView.setGravity(17);
-                textView.setTextSize(1, 13.0f);
-                textView.setTypeface(bm.o());
-                int i3 = gyb.xi;
-                izb.X(textView, i3, cybVar2);
-                ShapeDrawable Y = gyb.Y(bm.M(13.0f), gyb.p1(0.15f, gyb.u0(i3, cybVar2)));
-                ezb K = izb.K(0.15f, i3);
-                textView.setBackground(Y);
-                izb.j(textView, Y, K, null, cybVar2);
-                textView.setText(m9b.S0(m9b.L0(l.longValue()) + " 💎", 0.75f));
-                v9f.a(textView);
-                textView.setOnClickListener(new ny8((EditTextBoldCursor) obj2, l, (byte) 17));
-                return textView;
-        }
-    }
 
     public /* synthetic */ r(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
         this.b = obj;
         this.c = obj2;
         this.d = obj3;
+    }
+
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        yz1 yz1Var;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                a1 a1Var = (a1) obj3;
+                f6c f6cVar = (f6c) obj2;
+                Context context = (Context) obj;
+                if (!a1Var.g2) {
+                    if (a1Var.i2 != null) {
+                        if (a1Var.a1() == null) {
+                        }
+                    } else if (a1Var.h2 == null || a1Var.b1() == null) {
+                    }
+                    boolean z = a1Var.f2 == ztc.h(a1Var.a).e();
+                    y56 I = y56.I(a1Var.c, f6cVar, a1Var.B2);
+                    I.l(R.drawable.input_notify_off, on6.M0(2131745181, null), new a(a1Var, (byte) 4), !z);
+                    I.b(R.drawable.msg_calendar2, on6.M0(z ? 2131745112 : 2131745463, null), new e47(a1Var, context, f6cVar, (byte) 6), false);
+                    I.c0();
+                    break;
+                }
+                break;
+            default:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
+                ug7 ug7Var = (ug7) obj2;
+                pg7 pg7Var = (pg7) obj;
+                float f = ChatActivityEnterView.j9;
+                f6c f6cVar2 = chatActivityEnterView.N4;
+                if (!ug7Var.K3() && (yz1Var = chatActivityEnterView.I0) != null && !TextUtils.isEmpty(yz1Var.getTextToUse())) {
+                    if (pg7Var == null || (pg7Var.c && !pg7Var.i)) {
+                        int i = ug7Var.D;
+                        if (i == 1 || i == 3 || i == 8) {
+                            ui7 ui7Var = new ui7(chatActivityEnterView.getContext(), f6cVar2);
+                            ui7Var.k0 = true;
+                            ArrayList arrayList = new ArrayList();
+                            if (pg7Var != null) {
+                                ArrayList arrayList2 = pg7Var.d;
+                                int i2 = 0;
+                                while (i2 < arrayList2.size()) {
+                                    arrayList.add(chatActivityEnterView.C0((ug7) arrayList2.get(i2), i2 == 0));
+                                    i2++;
+                                }
+                            } else {
+                                arrayList.add(chatActivityEnterView.C0(ug7Var, true));
+                            }
+                            ui7Var.r(arrayList);
+                            y56 I2 = y56.I(chatActivityEnterView.e2, f6cVar2, chatActivityEnterView.x2);
+                            uh7 uh7Var = new uh7(chatActivityEnterView.getContext(), R.raw.position_below, on6.M0(2131752535, null), R.raw.position_above, on6.M0(2131752534, null), chatActivityEnterView.N4);
+                            uh7Var.a(!chatActivityEnterView.x8, false);
+                            uh7Var.setOnClickListener(new xg((Object) chatActivityEnterView, (Object) arrayList, (Object) uh7Var, (Object) ui7Var, (byte) 8));
+                            I2.q(uh7Var);
+                            I2.b0();
+                            ui7Var.q(I2);
+                            ui7Var.s(chatActivityEnterView.x2, false, new xg((Object) chatActivityEnterView, (Object) pg7Var, (Object) ug7Var, (Object) ui7Var, (byte) 9));
+                            ui7Var.show();
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
+        return true;
     }
 }

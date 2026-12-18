@@ -1,118 +1,40 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class hn3 extends vjc {
-    public final int Q;
-    public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final xf3 f0;
+public final class hn3 extends FragmentContextView {
+    public final /* synthetic */ byte a1;
+    public final /* synthetic */ bp3 b1;
 
-    public hn3(gg9 gg9Var, Activity activity, int i, int i2) {
-        super(gg9Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.Y = new ArrayList();
-        h6a h6aVar = (h6a) this;
-        this.f0 = new xf3(h6aVar, (byte) 12);
-        this.w = new la2(h6aVar, (byte) 20);
-        this.Q = i;
-        this.R = i2;
-        O(false);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void W(boolean z) {
-        this.Z = true;
-        int i = this.d0 + 1;
-        this.d0 = i;
-        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-        tL_messages_searchGlobal.broadcasts_only = true;
-        int i2 = this.R;
-        if (i2 != 0) {
-            tL_messages_searchGlobal.flags |= 1;
-            tL_messages_searchGlobal.folder_id = i2;
-        }
-        tL_messages_searchGlobal.q = this.e0;
-        tL_messages_searchGlobal.limit = 25;
-        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-        int i3 = this.Q;
-        if (z) {
-            ArrayList arrayList = this.S;
-            if (!arrayList.isEmpty()) {
-                db7 db7Var = (db7) o40.h(1, arrayList);
-                tL_messages_searchGlobal.offset_rate = this.c0;
-                tL_messages_searchGlobal.offset_id = db7Var.f1();
-                if (db7Var.k.peer_id == null) {
-                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-                } else {
-                    tL_messages_searchGlobal.offset_peer = oj7.s1(i3).m1(db7Var.k.peer_id);
-                }
-                bm.g3(new wt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
-                if (z) {
-                    this.a0 = true;
-                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
-                    tL_contacts_search.limit = 20;
-                    tL_contacts_search.broadcasts = true;
-                    tL_contacts_search.q = this.e0;
-                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new tc((byte) 0), new xg2(this, tL_contacts_search, (byte) 11));
-                    return;
-                }
-                return;
-            }
-        }
-        tL_messages_searchGlobal.offset_rate = 0;
-        tL_messages_searchGlobal.offset_id = 0;
-        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        bm.g3(new wt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
-        if (z) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hn3(bp3 bp3Var, Context context, bp3 bp3Var2, byte b) {
+        super(context, bp3Var2, true);
+        this.a1 = b;
+        switch (b) {
+            case 1:
+                this.b1 = bp3Var;
+                super(context, bp3Var2, false);
+                break;
+            default:
+                this.b1 = bp3Var;
+                break;
         }
     }
 
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = oj7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = oj7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && bf2.V(M0) && bf2.t0(M0) && !bf2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
-                }
-            }
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        bp3 bp3Var = this.b1;
+        switch (b) {
+            case 0:
+                bp3Var.O1.j(bp3Var.L1, i == 0, true);
+                break;
+            default:
+                bp3Var.O1.j(bp3Var.N1, i == 0, true);
+                break;
         }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
     }
 }

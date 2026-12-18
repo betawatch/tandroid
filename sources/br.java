@@ -1,57 +1,36 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class br implements PopupWindow.OnDismissListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class br implements AdapterView.OnItemClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ br(Object obj, Object obj2, byte b) {
+    public /* synthetic */ br(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = obj;
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        View view;
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
         byte b = this.a;
         Object obj = this.b;
-        Object obj2 = this.c;
         switch (b) {
             case 0:
-                ViewTreeObserver viewTreeObserver = ((cr) obj2).X.getViewTreeObserver();
-                if (viewTreeObserver != null) {
-                    viewTreeObserver.removeGlobalOnLayoutListener((uq) obj);
-                    break;
+                dr drVar = (dr) obj;
+                gr grVar = drVar.a0;
+                grVar.setSelection(i);
+                if (grVar.getOnItemClickListener() != null) {
+                    grVar.performItemClick(view, i, drVar.X.getItemId(i));
                 }
+                drVar.dismiss();
                 break;
             default:
-                v06 v06Var = (v06) obj2;
-                v06Var.m = null;
-                v06Var.w((ViewGroup) obj);
-                View view2 = v06Var.I0;
-                if (view2 != null) {
-                    view2.setPressed(false);
-                    v06Var.I0 = null;
-                }
-                if (v06Var.H0 != null && (view = v06Var.f) != null) {
-                    view.setOnTouchListener(null);
-                }
-                v06Var.H0 = null;
-                v06Var.Q();
-                Runnable runnable = v06Var.p;
-                if (runnable != null) {
-                    runnable.run();
-                    v06Var.p = null;
-                    break;
-                }
+                ((SearchView) obj).m(i);
                 break;
         }
     }

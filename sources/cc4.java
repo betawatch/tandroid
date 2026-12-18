@@ -1,8 +1,37 @@
 // default package
 
-import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class cc4 extends FrameLayout implements zxb {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public interface cc4 {
+    int C();
+
+    void F(byte[] bArr, wv8 wv8Var);
+
+    boolean G(String str, byte[] bArr);
+
+    Map a(byte[] bArr);
+
+    bc4 c();
+
+    void e(uu6 uu6Var);
+
+    qz4 l(byte[] bArr);
+
+    byte[] n();
+
+    void o(byte[] bArr, byte[] bArr2);
+
+    void q(byte[] bArr);
+
+    void release();
+
+    byte[] s(byte[] bArr, byte[] bArr2);
+
+    void u(byte[] bArr);
+
+    ac4 w(byte[] bArr, List list, int i, HashMap hashMap);
 }

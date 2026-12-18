@@ -1,80 +1,910 @@
 // default package
 
+import android.accounts.Account;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.database.CursorWindow;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.IBinder;
 import android.os.Parcel;
 import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ird extends c4 {
-    public static final Parcelable.Creator<ird> CREATOR = new rvf(13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+public final class ird implements Parcelable.Creator {
+    public final /* synthetic */ byte a;
 
-    public ird() {
-        this.a = 0;
-        this.b = true;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = false;
+    public /* synthetic */ ird(byte b) {
+        this.a = b;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            ft8.A("{ completionToken: '", str, "' } ", sb);
+    @Override // android.os.Parcelable.Creator
+    public final Object createFromParcel(Parcel parcel) {
+        int i = 0;
+        boolean z = false;
+        boolean z2 = false;
+        boolean z3 = false;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        boolean z4 = false;
+        int i6 = 0;
+        int i7 = 0;
+        ArrayList arrayList = null;
+        LatLng latLng = null;
+        String str = null;
+        byte[] bArr = null;
+        String str2 = null;
+        PendingIntent pendingIntent = null;
+        GoogleSignInAccount googleSignInAccount = null;
+        Account account = null;
+        sw2 sw2Var = null;
+        std stdVar = null;
+        ArrayList arrayList2 = null;
+        Uri uri = null;
+        ArrayList arrayList3 = null;
+        ArrayList arrayList4 = null;
+        Intent intent = null;
+        PendingIntent pendingIntent2 = null;
+        switch (this.a) {
+            case 0:
+                int z5 = gkf.z(parcel);
+                while (parcel.dataPosition() < z5) {
+                    int readInt = parcel.readInt();
+                    char c = (char) readInt;
+                    if (c == 1) {
+                        i = gkf.u(parcel, readInt);
+                    } else if (c != 2) {
+                        gkf.y(parcel, readInt);
+                    } else {
+                        arrayList = gkf.l(parcel, readInt, ls7.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z5);
+                return new p2c(i, arrayList);
+            case 1:
+                int z6 = gkf.z(parcel);
+                while (parcel.dataPosition() < z6) {
+                    int readInt2 = parcel.readInt();
+                    if (((char) readInt2) != 1) {
+                        gkf.y(parcel, readInt2);
+                    } else {
+                        pendingIntent2 = (PendingIntent) gkf.g(parcel, readInt2, PendingIntent.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z6);
+                return new ft7(pendingIntent2);
+            case 2:
+                int z7 = gkf.z(parcel);
+                int i8 = 0;
+                while (parcel.dataPosition() < z7) {
+                    int readInt3 = parcel.readInt();
+                    char c2 = (char) readInt3;
+                    if (c2 == 1) {
+                        i7 = gkf.u(parcel, readInt3);
+                    } else if (c2 == 2) {
+                        i8 = gkf.u(parcel, readInt3);
+                    } else if (c2 != 3) {
+                        gkf.y(parcel, readInt3);
+                    } else {
+                        intent = (Intent) gkf.g(parcel, readInt3, Intent.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z7);
+                return new hrd(i7, i8, intent);
+            case 3:
+                int z8 = gkf.z(parcel);
+                long j = 0;
+                String str3 = null;
+                String str4 = null;
+                String str5 = null;
+                String str6 = null;
+                Uri uri2 = null;
+                String str7 = null;
+                String str8 = null;
+                ArrayList arrayList5 = null;
+                String str9 = null;
+                String str10 = null;
+                while (parcel.dataPosition() < z8) {
+                    int readInt4 = parcel.readInt();
+                    switch ((char) readInt4) {
+                        case 2:
+                            str3 = gkf.h(parcel, readInt4);
+                            break;
+                        case 3:
+                            str4 = gkf.h(parcel, readInt4);
+                            break;
+                        case 4:
+                            str5 = gkf.h(parcel, readInt4);
+                            break;
+                        case 5:
+                            str6 = gkf.h(parcel, readInt4);
+                            break;
+                        case 6:
+                            uri2 = (Uri) gkf.g(parcel, readInt4, Uri.CREATOR);
+                            break;
+                        case 7:
+                            str7 = gkf.h(parcel, readInt4);
+                            break;
+                        case '\b':
+                            j = gkf.w(parcel, readInt4);
+                            break;
+                        case '\t':
+                            str8 = gkf.h(parcel, readInt4);
+                            break;
+                        case '\n':
+                            arrayList5 = gkf.l(parcel, readInt4, Scope.CREATOR);
+                            break;
+                        case 11:
+                            str9 = gkf.h(parcel, readInt4);
+                            break;
+                        case '\f':
+                            str10 = gkf.h(parcel, readInt4);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt4);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z8);
+                return new GoogleSignInAccount(str3, str4, str5, str6, uri2, str7, j, str8, arrayList5, str9, str10);
+            case 4:
+                int z9 = gkf.z(parcel);
+                long j2 = 0;
+                int i9 = 0;
+                int i10 = 0;
+                boolean z10 = false;
+                String str11 = null;
+                while (parcel.dataPosition() < z9) {
+                    int readInt5 = parcel.readInt();
+                    char c3 = (char) readInt5;
+                    if (c3 == 1) {
+                        i9 = gkf.u(parcel, readInt5);
+                    } else if (c3 == 2) {
+                        str11 = gkf.h(parcel, readInt5);
+                    } else if (c3 == 3) {
+                        j2 = gkf.w(parcel, readInt5);
+                    } else if (c3 == 4) {
+                        i10 = gkf.u(parcel, readInt5);
+                    } else if (c3 != 5) {
+                        gkf.y(parcel, readInt5);
+                    } else {
+                        z10 = gkf.n(parcel, readInt5);
+                    }
+                }
+                gkf.m(parcel, z9);
+                return new urd(i9, i10, j2, str11, z10);
+            case 5:
+                int z11 = gkf.z(parcel);
+                boolean z12 = false;
+                while (parcel.dataPosition() < z11) {
+                    int readInt6 = parcel.readInt();
+                    char c4 = (char) readInt6;
+                    if (c4 == 1) {
+                        i6 = gkf.u(parcel, readInt6);
+                    } else if (c4 != 2) {
+                        gkf.y(parcel, readInt6);
+                    } else {
+                        z12 = gkf.n(parcel, readInt6);
+                    }
+                }
+                gkf.m(parcel, z11);
+                return new gt7(i6, z12);
+            case 6:
+                int z13 = gkf.z(parcel);
+                String str12 = null;
+                String str13 = null;
+                while (parcel.dataPosition() < z13) {
+                    int readInt7 = parcel.readInt();
+                    char c5 = (char) readInt7;
+                    if (c5 == 1) {
+                        arrayList4 = gkf.l(parcel, readInt7, lf4.CREATOR);
+                    } else if (c5 == 2) {
+                        z4 = gkf.n(parcel, readInt7);
+                    } else if (c5 == 3) {
+                        str12 = gkf.h(parcel, readInt7);
+                    } else if (c5 != 4) {
+                        gkf.y(parcel, readInt7);
+                    } else {
+                        str13 = gkf.h(parcel, readInt7);
+                    }
+                }
+                gkf.m(parcel, z13);
+                return new gp(arrayList4, z4, str12, str13);
+            case 7:
+                int z14 = gkf.z(parcel);
+                int i11 = 0;
+                int i12 = 0;
+                String[] strArr = null;
+                CursorWindow[] cursorWindowArr = null;
+                Bundle bundle = null;
+                while (parcel.dataPosition() < z14) {
+                    int readInt8 = parcel.readInt();
+                    char c6 = (char) readInt8;
+                    if (c6 == 1) {
+                        strArr = gkf.i(parcel, readInt8);
+                    } else if (c6 == 2) {
+                        cursorWindowArr = (CursorWindow[]) gkf.k(parcel, readInt8, CursorWindow.CREATOR);
+                    } else if (c6 == 3) {
+                        i12 = gkf.u(parcel, readInt8);
+                    } else if (c6 == 4) {
+                        bundle = gkf.a(parcel, readInt8);
+                    } else if (c6 != 1000) {
+                        gkf.y(parcel, readInt8);
+                    } else {
+                        i11 = gkf.u(parcel, readInt8);
+                    }
+                }
+                gkf.m(parcel, z14);
+                DataHolder dataHolder = new DataHolder(i11, strArr, cursorWindowArr, i12, bundle);
+                dataHolder.c = new Bundle();
+                int i13 = 0;
+                while (true) {
+                    String[] strArr2 = dataHolder.b;
+                    if (i13 >= strArr2.length) {
+                        CursorWindow[] cursorWindowArr2 = dataHolder.d;
+                        dataHolder.h = new int[cursorWindowArr2.length];
+                        int i14 = 0;
+                        for (int i15 = 0; i15 < cursorWindowArr2.length; i15++) {
+                            dataHolder.h[i15] = i14;
+                            i14 += cursorWindowArr2[i15].getNumRows() - (i14 - cursorWindowArr2[i15].getStartPosition());
+                        }
+                        dataHolder.n = i14;
+                        return dataHolder;
+                    }
+                    dataHolder.c.putInt(strArr2[i13], i13);
+                    i13++;
+                }
+            case 8:
+                int z15 = gkf.z(parcel);
+                int i16 = 0;
+                boolean z16 = false;
+                boolean z17 = false;
+                boolean z18 = false;
+                ArrayList arrayList6 = null;
+                Account account2 = null;
+                String str14 = null;
+                String str15 = null;
+                String str16 = null;
+                while (parcel.dataPosition() < z15) {
+                    int readInt9 = parcel.readInt();
+                    switch ((char) readInt9) {
+                        case 1:
+                            i16 = gkf.u(parcel, readInt9);
+                            break;
+                        case 2:
+                            arrayList6 = gkf.l(parcel, readInt9, Scope.CREATOR);
+                            break;
+                        case 3:
+                            account2 = (Account) gkf.g(parcel, readInt9, Account.CREATOR);
+                            break;
+                        case 4:
+                            z16 = gkf.n(parcel, readInt9);
+                            break;
+                        case 5:
+                            z17 = gkf.n(parcel, readInt9);
+                            break;
+                        case 6:
+                            z18 = gkf.n(parcel, readInt9);
+                            break;
+                        case 7:
+                            str14 = gkf.h(parcel, readInt9);
+                            break;
+                        case '\b':
+                            str15 = gkf.h(parcel, readInt9);
+                            break;
+                        case '\t':
+                            arrayList3 = gkf.l(parcel, readInt9, qb5.CREATOR);
+                            break;
+                        case '\n':
+                            str16 = gkf.h(parcel, readInt9);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt9);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z15);
+                return new GoogleSignInOptions(i16, arrayList6, account2, z16, z17, z18, str14, str15, GoogleSignInOptions.c(arrayList3), str16);
+            case 9:
+                int z19 = gkf.z(parcel);
+                int i17 = 0;
+                int i18 = 0;
+                while (parcel.dataPosition() < z19) {
+                    int readInt10 = parcel.readInt();
+                    char c7 = (char) readInt10;
+                    if (c7 == 1) {
+                        i5 = gkf.u(parcel, readInt10);
+                    } else if (c7 == 2) {
+                        uri = (Uri) gkf.g(parcel, readInt10, Uri.CREATOR);
+                    } else if (c7 == 3) {
+                        i17 = gkf.u(parcel, readInt10);
+                    } else if (c7 != 4) {
+                        gkf.y(parcel, readInt10);
+                    } else {
+                        i18 = gkf.u(parcel, readInt10);
+                    }
+                }
+                gkf.m(parcel, z19);
+                return new wid(i5, uri, i17, i18);
+            case 10:
+                int z20 = gkf.z(parcel);
+                String str17 = null;
+                while (parcel.dataPosition() < z20) {
+                    int readInt11 = parcel.readInt();
+                    char c8 = (char) readInt11;
+                    if (c8 == 1) {
+                        arrayList2 = gkf.j(parcel, readInt11);
+                    } else if (c8 != 2) {
+                        gkf.y(parcel, readInt11);
+                    } else {
+                        str17 = gkf.h(parcel, readInt11);
+                    }
+                }
+                gkf.m(parcel, z20);
+                return new btd(str17, arrayList2);
+            case 11:
+                int z21 = gkf.z(parcel);
+                while (parcel.dataPosition() < z21) {
+                    int readInt12 = parcel.readInt();
+                    char c9 = (char) readInt12;
+                    if (c9 == 1) {
+                        i4 = gkf.u(parcel, readInt12);
+                    } else if (c9 != 2) {
+                        gkf.y(parcel, readInt12);
+                    } else {
+                        stdVar = (std) gkf.g(parcel, readInt12, std.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z21);
+                return new dtd(i4, stdVar);
+            case 12:
+                int z22 = gkf.z(parcel);
+                utd utdVar = null;
+                while (parcel.dataPosition() < z22) {
+                    int readInt13 = parcel.readInt();
+                    char c10 = (char) readInt13;
+                    if (c10 == 1) {
+                        i3 = gkf.u(parcel, readInt13);
+                    } else if (c10 == 2) {
+                        sw2Var = (sw2) gkf.g(parcel, readInt13, sw2.CREATOR);
+                    } else if (c10 != 3) {
+                        gkf.y(parcel, readInt13);
+                    } else {
+                        utdVar = (utd) gkf.g(parcel, readInt13, utd.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z22);
+                return new jtd(i3, sw2Var, utdVar);
+            case 13:
+                int z23 = gkf.z(parcel);
+                long j3 = 0;
+                long j4 = 0;
+                int i19 = -1;
+                int i20 = 0;
+                int i21 = 0;
+                int i22 = 0;
+                int i23 = 0;
+                String str18 = null;
+                String str19 = null;
+                while (parcel.dataPosition() < z23) {
+                    int readInt14 = parcel.readInt();
+                    switch ((char) readInt14) {
+                        case 1:
+                            i20 = gkf.u(parcel, readInt14);
+                            break;
+                        case 2:
+                            i21 = gkf.u(parcel, readInt14);
+                            break;
+                        case 3:
+                            i22 = gkf.u(parcel, readInt14);
+                            break;
+                        case 4:
+                            j3 = gkf.w(parcel, readInt14);
+                            break;
+                        case 5:
+                            j4 = gkf.w(parcel, readInt14);
+                            break;
+                        case 6:
+                            str18 = gkf.h(parcel, readInt14);
+                            break;
+                        case 7:
+                            str19 = gkf.h(parcel, readInt14);
+                            break;
+                        case '\b':
+                            i23 = gkf.u(parcel, readInt14);
+                            break;
+                        case '\t':
+                            i19 = gkf.u(parcel, readInt14);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt14);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z23);
+                return new ls7(i20, i21, i22, j3, j4, str18, str19, i23, i19);
+            case 14:
+                int z24 = gkf.z(parcel);
+                int i24 = 0;
+                GoogleSignInAccount googleSignInAccount2 = null;
+                while (parcel.dataPosition() < z24) {
+                    int readInt15 = parcel.readInt();
+                    char c11 = (char) readInt15;
+                    if (c11 == 1) {
+                        i2 = gkf.u(parcel, readInt15);
+                    } else if (c11 == 2) {
+                        account = (Account) gkf.g(parcel, readInt15, Account.CREATOR);
+                    } else if (c11 == 3) {
+                        i24 = gkf.u(parcel, readInt15);
+                    } else if (c11 != 4) {
+                        gkf.y(parcel, readInt15);
+                    } else {
+                        googleSignInAccount2 = (GoogleSignInAccount) gkf.g(parcel, readInt15, GoogleSignInAccount.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z24);
+                return new std(i2, account, i24, googleSignInAccount2);
+            case 15:
+                int z25 = gkf.z(parcel);
+                int i25 = 0;
+                boolean z26 = false;
+                boolean z27 = false;
+                IBinder iBinder = null;
+                sw2 sw2Var2 = null;
+                while (parcel.dataPosition() < z25) {
+                    int readInt16 = parcel.readInt();
+                    char c12 = (char) readInt16;
+                    if (c12 == 1) {
+                        i25 = gkf.u(parcel, readInt16);
+                    } else if (c12 == 2) {
+                        iBinder = gkf.t(parcel, readInt16);
+                    } else if (c12 == 3) {
+                        sw2Var2 = (sw2) gkf.g(parcel, readInt16, sw2.CREATOR);
+                    } else if (c12 == 4) {
+                        z26 = gkf.n(parcel, readInt16);
+                    } else if (c12 != 5) {
+                        gkf.y(parcel, readInt16);
+                    } else {
+                        z27 = gkf.n(parcel, readInt16);
+                    }
+                }
+                gkf.m(parcel, z25);
+                return new utd(i25, iBinder, sw2Var2, z26, z27);
+            case 16:
+                int z28 = gkf.z(parcel);
+                String str20 = "";
+                String str21 = "";
+                while (parcel.dataPosition() < z28) {
+                    int readInt17 = parcel.readInt();
+                    char c13 = (char) readInt17;
+                    if (c13 == 4) {
+                        str20 = gkf.h(parcel, readInt17);
+                    } else if (c13 == 7) {
+                        googleSignInAccount = (GoogleSignInAccount) gkf.g(parcel, readInt17, GoogleSignInAccount.CREATOR);
+                    } else if (c13 != '\b') {
+                        gkf.y(parcel, readInt17);
+                    } else {
+                        str21 = gkf.h(parcel, readInt17);
+                    }
+                }
+                gkf.m(parcel, z28);
+                return new SignInAccount(str20, googleSignInAccount, str21);
+            case 17:
+                int z29 = gkf.z(parcel);
+                boolean z30 = false;
+                int i26 = 0;
+                boolean z31 = false;
+                cj0 cj0Var = null;
+                zi0 zi0Var = null;
+                String str22 = null;
+                bj0 bj0Var = null;
+                aj0 aj0Var = null;
+                while (parcel.dataPosition() < z29) {
+                    int readInt18 = parcel.readInt();
+                    switch ((char) readInt18) {
+                        case 1:
+                            cj0Var = (cj0) gkf.g(parcel, readInt18, cj0.CREATOR);
+                            break;
+                        case 2:
+                            zi0Var = (zi0) gkf.g(parcel, readInt18, zi0.CREATOR);
+                            break;
+                        case 3:
+                            str22 = gkf.h(parcel, readInt18);
+                            break;
+                        case 4:
+                            z30 = gkf.n(parcel, readInt18);
+                            break;
+                        case 5:
+                            i26 = gkf.u(parcel, readInt18);
+                            break;
+                        case 6:
+                            bj0Var = (bj0) gkf.g(parcel, readInt18, bj0.CREATOR);
+                            break;
+                        case 7:
+                            aj0Var = (aj0) gkf.g(parcel, readInt18, aj0.CREATOR);
+                            break;
+                        case '\b':
+                            z31 = gkf.n(parcel, readInt18);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt18);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z29);
+                return new dj0(cj0Var, zi0Var, str22, z30, i26, bj0Var, aj0Var, z31);
+            case 18:
+                int z32 = gkf.z(parcel);
+                while (parcel.dataPosition() < z32) {
+                    int readInt19 = parcel.readInt();
+                    if (((char) readInt19) != 1) {
+                        gkf.y(parcel, readInt19);
+                    } else {
+                        pendingIntent = (PendingIntent) gkf.g(parcel, readInt19, PendingIntent.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z32);
+                return new ej0(pendingIntent);
+            case 19:
+                int z33 = gkf.z(parcel);
+                boolean z34 = false;
+                boolean z35 = false;
+                boolean z36 = false;
+                String str23 = null;
+                String str24 = null;
+                String str25 = null;
+                ArrayList arrayList7 = null;
+                while (parcel.dataPosition() < z33) {
+                    int readInt20 = parcel.readInt();
+                    switch ((char) readInt20) {
+                        case 1:
+                            z34 = gkf.n(parcel, readInt20);
+                            break;
+                        case 2:
+                            str23 = gkf.h(parcel, readInt20);
+                            break;
+                        case 3:
+                            str24 = gkf.h(parcel, readInt20);
+                            break;
+                        case 4:
+                            z35 = gkf.n(parcel, readInt20);
+                            break;
+                        case 5:
+                            str25 = gkf.h(parcel, readInt20);
+                            break;
+                        case 6:
+                            arrayList7 = gkf.j(parcel, readInt20);
+                            break;
+                        case 7:
+                            z36 = gkf.n(parcel, readInt20);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt20);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z33);
+                return new zi0(z34, str23, str24, z35, str25, arrayList7, z36);
+            case 20:
+                int z37 = gkf.z(parcel);
+                while (parcel.dataPosition() < z37) {
+                    int readInt21 = parcel.readInt();
+                    char c14 = (char) readInt21;
+                    if (c14 == 1) {
+                        z3 = gkf.n(parcel, readInt21);
+                    } else if (c14 != 2) {
+                        gkf.y(parcel, readInt21);
+                    } else {
+                        str2 = gkf.h(parcel, readInt21);
+                    }
+                }
+                gkf.m(parcel, z37);
+                return new aj0(str2, z3);
+            case 21:
+                int z38 = gkf.z(parcel);
+                String str26 = null;
+                while (parcel.dataPosition() < z38) {
+                    int readInt22 = parcel.readInt();
+                    char c15 = (char) readInt22;
+                    if (c15 == 1) {
+                        z2 = gkf.n(parcel, readInt22);
+                    } else if (c15 == 2) {
+                        bArr = gkf.b(parcel, readInt22);
+                    } else if (c15 != 3) {
+                        gkf.y(parcel, readInt22);
+                    } else {
+                        str26 = gkf.h(parcel, readInt22);
+                    }
+                }
+                gkf.m(parcel, z38);
+                return new bj0(z2, bArr, str26);
+            case 22:
+                int z39 = gkf.z(parcel);
+                while (parcel.dataPosition() < z39) {
+                    int readInt23 = parcel.readInt();
+                    if (((char) readInt23) != 1) {
+                        gkf.y(parcel, readInt23);
+                    } else {
+                        z = gkf.n(parcel, readInt23);
+                    }
+                }
+                gkf.m(parcel, z39);
+                return new cj0(z);
+            case 23:
+                int z40 = gkf.z(parcel);
+                GoogleSignInOptions googleSignInOptions = null;
+                while (parcel.dataPosition() < z40) {
+                    int readInt24 = parcel.readInt();
+                    char c16 = (char) readInt24;
+                    if (c16 == 2) {
+                        str = gkf.h(parcel, readInt24);
+                    } else if (c16 != 5) {
+                        gkf.y(parcel, readInt24);
+                    } else {
+                        googleSignInOptions = (GoogleSignInOptions) gkf.g(parcel, readInt24, GoogleSignInOptions.CREATOR);
+                    }
+                }
+                gkf.m(parcel, z40);
+                return new SignInConfiguration(str, googleSignInOptions);
+            case 24:
+                int z41 = gkf.z(parcel);
+                String str27 = null;
+                String str28 = null;
+                String str29 = null;
+                String str30 = null;
+                Uri uri3 = null;
+                String str31 = null;
+                String str32 = null;
+                String str33 = null;
+                td9 td9Var = null;
+                while (parcel.dataPosition() < z41) {
+                    int readInt25 = parcel.readInt();
+                    switch ((char) readInt25) {
+                        case 1:
+                            str27 = gkf.h(parcel, readInt25);
+                            break;
+                        case 2:
+                            str28 = gkf.h(parcel, readInt25);
+                            break;
+                        case 3:
+                            str29 = gkf.h(parcel, readInt25);
+                            break;
+                        case 4:
+                            str30 = gkf.h(parcel, readInt25);
+                            break;
+                        case 5:
+                            uri3 = (Uri) gkf.g(parcel, readInt25, Uri.CREATOR);
+                            break;
+                        case 6:
+                            str31 = gkf.h(parcel, readInt25);
+                            break;
+                        case 7:
+                            str32 = gkf.h(parcel, readInt25);
+                            break;
+                        case '\b':
+                            str33 = gkf.h(parcel, readInt25);
+                            break;
+                        case '\t':
+                            td9Var = (td9) gkf.g(parcel, readInt25, td9.CREATOR);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt25);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z41);
+                return new g2b(str27, str28, str29, str30, uri3, str31, str32, str33, td9Var);
+            case 25:
+                try {
+                    return Transport.a(parcel.readString());
+                } catch (coc e) {
+                    nhc.n(e);
+                    return null;
+                }
+            case 26:
+                try {
+                    return qz.a(parcel.readString());
+                } catch (pz e2) {
+                    nhc.n(e2);
+                    return null;
+                }
+            case 27:
+                int z42 = gkf.z(parcel);
+                long j5 = 0;
+                long j6 = 0;
+                String str34 = null;
+                String str35 = null;
+                String str36 = null;
+                String str37 = null;
+                String str38 = null;
+                String str39 = null;
+                String str40 = null;
+                String str41 = null;
+                String str42 = null;
+                mwc mwcVar = null;
+                while (parcel.dataPosition() < z42) {
+                    int readInt26 = parcel.readInt();
+                    switch ((char) readInt26) {
+                        case 2:
+                            str34 = gkf.h(parcel, readInt26);
+                            break;
+                        case 3:
+                            str35 = gkf.h(parcel, readInt26);
+                            break;
+                        case 4:
+                            j5 = gkf.w(parcel, readInt26);
+                            break;
+                        case 5:
+                            str36 = gkf.h(parcel, readInt26);
+                            break;
+                        case 6:
+                            str37 = gkf.h(parcel, readInt26);
+                            break;
+                        case 7:
+                            str38 = gkf.h(parcel, readInt26);
+                            break;
+                        case '\b':
+                            str39 = gkf.h(parcel, readInt26);
+                            break;
+                        case '\t':
+                            str40 = gkf.h(parcel, readInt26);
+                            break;
+                        case '\n':
+                            str41 = gkf.h(parcel, readInt26);
+                            break;
+                        case 11:
+                            j6 = gkf.w(parcel, readInt26);
+                            break;
+                        case '\f':
+                            str42 = gkf.h(parcel, readInt26);
+                            break;
+                        case '\r':
+                            mwcVar = (mwc) gkf.g(parcel, readInt26, mwc.CREATOR);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt26);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z42);
+                return new ca(str34, str35, j5, str36, str37, str38, str39, str40, str41, j6, str42, mwcVar);
+            case 28:
+                int z43 = gkf.z(parcel);
+                boolean z44 = false;
+                boolean z45 = false;
+                String str43 = null;
+                String str44 = null;
+                IBinder iBinder2 = null;
+                b38 b38Var = null;
+                while (parcel.dataPosition() < z43) {
+                    int readInt27 = parcel.readInt();
+                    switch ((char) readInt27) {
+                        case 2:
+                            str43 = gkf.h(parcel, readInt27);
+                            break;
+                        case 3:
+                            str44 = gkf.h(parcel, readInt27);
+                            break;
+                        case 4:
+                            iBinder2 = gkf.t(parcel, readInt27);
+                            break;
+                        case 5:
+                            b38Var = (b38) gkf.g(parcel, readInt27, b38.CREATOR);
+                            break;
+                        case 6:
+                            z44 = gkf.n(parcel, readInt27);
+                            break;
+                        case 7:
+                            z45 = gkf.n(parcel, readInt27);
+                            break;
+                        default:
+                            gkf.y(parcel, readInt27);
+                            break;
+                    }
+                }
+                gkf.m(parcel, z43);
+                return new of1(str43, str44, iBinder2, b38Var, z44, z45);
+            default:
+                int z46 = gkf.z(parcel);
+                float f = 0.0f;
+                float f2 = 0.0f;
+                float f3 = 0.0f;
+                while (parcel.dataPosition() < z46) {
+                    int readInt28 = parcel.readInt();
+                    char c17 = (char) readInt28;
+                    if (c17 == 2) {
+                        latLng = (LatLng) gkf.g(parcel, readInt28, LatLng.CREATOR);
+                    } else if (c17 == 3) {
+                        f = gkf.r(parcel, readInt28);
+                    } else if (c17 == 4) {
+                        f2 = gkf.r(parcel, readInt28);
+                    } else if (c17 != 5) {
+                        gkf.y(parcel, readInt28);
+                    } else {
+                        f3 = gkf.r(parcel, readInt28);
+                    }
+                }
+                gkf.m(parcel, z46);
+                return new CameraPosition(latLng, f, f2, f3);
         }
-        String str2 = this.d;
-        if (str2 != null) {
-            ft8.A("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
-            }
-            sb.append("] } ");
-        }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        int i2 = this.a;
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.l(parcel, 3, this.c);
-        q9f.l(parcel, 4, this.d);
-        q9f.c(parcel, 5, this.e);
-        q9f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        q9f.s(parcel, r);
-    }
-
-    public ird(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
+    @Override // android.os.Parcelable.Creator
+    public final /* synthetic */ Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new p2c[i];
+            case 1:
+                return new ft7[i];
+            case 2:
+                return new hrd[i];
+            case 3:
+                return new GoogleSignInAccount[i];
+            case 4:
+                return new urd[i];
+            case 5:
+                return new gt7[i];
+            case 6:
+                return new gp[i];
+            case 7:
+                return new DataHolder[i];
+            case 8:
+                return new GoogleSignInOptions[i];
+            case 9:
+                return new wid[i];
+            case 10:
+                return new btd[i];
+            case 11:
+                return new dtd[i];
+            case 12:
+                return new jtd[i];
+            case 13:
+                return new ls7[i];
+            case 14:
+                return new std[i];
+            case 15:
+                return new utd[i];
+            case 16:
+                return new SignInAccount[i];
+            case 17:
+                return new dj0[i];
+            case 18:
+                return new ej0[i];
+            case 19:
+                return new zi0[i];
+            case 20:
+                return new aj0[i];
+            case 21:
+                return new bj0[i];
+            case 22:
+                return new cj0[i];
+            case 23:
+                return new SignInConfiguration[i];
+            case 24:
+                return new g2b[i];
+            case 25:
+                return new Transport[i];
+            case 26:
+                return new qz[i];
+            case 27:
+                return new ca[i];
+            case 28:
+                return new of1[i];
+            default:
+                return new CameraPosition[i];
+        }
     }
 }

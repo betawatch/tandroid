@@ -1,37 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class yl9 extends c8 {
-    public final int b0;
-    public long c0;
-    public wl9 d0;
+public final class yl9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
 
-    public yl9(int i, cyb cybVar, Context context) {
-        super(0, cybVar, context, false, false);
-        this.b0 = i;
-        setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        int i2 = gyb.y8;
-        int i3 = gyb.z8;
-        c(i2, i3);
-        h(gyb.u0(i3, cybVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(bm.M(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new id(this, (byte) 16));
-    }
-
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = bm.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    public yl9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 }

@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class zzja {
     private final Map zza = new LinkedHashMap();
@@ -16,7 +16,7 @@ public final class zzja {
 
     private final List zzh(List list) {
         List list2 = list;
-        ArrayList arrayList = new ArrayList(go2.c(list2, 10));
+        ArrayList arrayList = new ArrayList(jp2.c(list2, 10));
         Iterator it = list2.iterator();
         while (it.hasNext()) {
             arrayList.add(zza((zzzt) it.next()));
@@ -40,27 +40,27 @@ public final class zzja {
                 if (zzo.length == 1) {
                     return Byte.valueOf(zzo[0]);
                 }
-                bbd.c(4, 6, null);
+                hpd.d(4, 6, null);
                 return null;
             case 3:
                 String zzO = zzztVar.zzO();
                 if (zzO.length() == 1) {
                     return Character.valueOf(zzO.charAt(0));
                 }
-                bbd.c(4, 6, null);
+                hpd.d(4, 6, null);
                 return null;
             case 4:
                 int zzj = zzztVar.zzj();
                 if (zzj >= -32768 && zzj <= 32767) {
                     return Short.valueOf((short) zzj);
                 }
-                bbd.c(4, 6, null);
+                hpd.d(4, 6, null);
                 return null;
             case 5:
                 return Integer.valueOf(zzztVar.zzk());
             case 6:
             case 8:
-                bbd.c(4, 6, null);
+                hpd.d(4, 6, null);
                 return null;
             case 7:
                 return Long.valueOf(zzztVar.zzl());
@@ -71,7 +71,7 @@ public final class zzja {
             case 11:
                 return zzztVar.zzP();
             default:
-                bbd.c(4, 5, null);
+                hpd.d(4, 5, null);
             case 12:
                 return null;
         }
@@ -86,8 +86,8 @@ public final class zzja {
     }
 
     public final void zzd(int i, Object obj) {
-        zze(uv7.C2, obj);
-        this.zzb.add(Integer.valueOf(uv7.C2));
+        zze(v18.C2, obj);
+        this.zzb.add(Integer.valueOf(v18.C2));
     }
 
     public final void zze(int i, Object obj) {
@@ -96,7 +96,7 @@ public final class zzja {
 
     public final Class[] zzf(List list) {
         List zzh = zzh(list);
-        ArrayList arrayList = new ArrayList(go2.c(zzh, 10));
+        ArrayList arrayList = new ArrayList(jp2.c(zzh, 10));
         Iterator it = zzh.iterator();
         while (it.hasNext()) {
             arrayList.add(zziy.zza(it.next()));

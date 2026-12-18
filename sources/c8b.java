@@ -1,35 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c8b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ Runnable c;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-    public /* synthetic */ c8b(Runnable runnable, Runnable runnable2, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = runnable2;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class c8b implements zj3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
+
+    public c8b(char c) {
+        this.a = c;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        Runnable runnable2 = this.b;
-        switch (b) {
-            case 0:
-                runnable2.run();
-                runnable.run();
+    @Override // zj3
+    public final void a(z2c z2cVar, z2c z2cVar2, int i) {
+        zj3 zj3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                zj3Var = (zj3) linkedList.getFirst();
                 break;
-            default:
-                pxb.b(runnable2);
-                if (runnable != null) {
-                    bm.f3(runnable);
+            } else {
+                zj3Var = (zj3) it.next();
+                if (zj3Var.c() <= i) {
                     break;
                 }
-                break;
+            }
         }
+        zj3Var.a(z2cVar, z2cVar2, i);
+    }
+
+    @Override // zj3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // zj3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // zj3
+    public final int d(yj3 yj3Var, yj3 yj3Var2) {
+        zj3 zj3Var;
+        int i = yj3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                zj3Var = (zj3) linkedList.getFirst();
+                break;
+            }
+            zj3Var = (zj3) it.next();
+            if (zj3Var.c() <= i) {
+                break;
+            }
+        }
+        return zj3Var.d(yj3Var, yj3Var2);
+    }
+
+    @Override // zj3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(zj3 zj3Var) {
+        int c = zj3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((zj3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(zj3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(zj3Var);
+        this.b = c;
     }
 }

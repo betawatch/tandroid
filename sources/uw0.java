@@ -1,467 +1,1382 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.app.DownloadManager;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Environment;
 import android.view.View;
-import android.webkit.CookieManager;
+import android.webkit.URLUtil;
 import android.webkit.WebView;
-import java.util.HashMap;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.m;
+import java.net.URLDecoder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class uw0 extends WebView {
-    public static final /* synthetic */ int W = 0;
-    public String E;
-    public boolean F;
-    public vy0 G;
-    public int H;
-    public int I;
-    public Runnable J;
-    public boolean K;
-    public String L;
-    public String M;
-    public boolean N;
-    public boolean O;
-    public Bitmap P;
-    public final HashMap Q;
-    public zw0 R;
-    public boolean S;
-    public nx8 T;
-    public yw0 U;
-    public Runnable V;
-    public final int a;
-    public boolean b;
-    public final boolean c;
-    public String d;
-    public w11 e;
-    public uw0 f;
-    public boolean h;
-    public String n;
-    public String r;
-    public boolean s;
-    public boolean w;
-    public int x;
-    public int y;
+public final class uw0 implements View.OnLongClickListener {
+    public final /* synthetic */ ix0 a;
 
-    public uw0(Context context, boolean z, long j) {
-        super(context);
-        int i = zw0.S0;
-        zw0.S0 = i + 1;
-        this.a = i;
-        this.E = "about:blank";
-        this.Q = new HashMap();
-        this.c = z;
-        b("created new webview " + this);
-        setOnLongClickListener(new gw0(this));
-        setWebViewClient(new iw0(this, z, context));
-        setWebChromeClient(new rw0(this, context, z, j));
-        setFindListener(new sw0(this));
-        if (z) {
-            return;
-        }
-        setDownloadListener(new tw0(this));
+    public uw0(ix0 ix0Var) {
+        this.a = ix0Var;
     }
 
-    public final void a(d9d d9dVar) {
-        cw0 cw0Var;
-        if (d9dVar != null) {
-            zw0 zw0Var = this.R;
-            boolean z = false;
-            if (zw0Var != null && (cw0Var = zw0Var.c) != null) {
-                int i = d9dVar.e;
-                if (i != 0) {
-                    cw0Var.o(i, true);
-                    this.s = true;
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
+        final byte b = 0;
+        final byte b2 = 1;
+        if (hitTestResult.getType() == 7) {
+            final String extra = hitTestResult.getExtra();
+            cm.f3(new Runnable(this) { // from class: sw0
+                public final /* synthetic */ uw0 b;
+
+                {
+                    this.b = this;
                 }
-                int i2 = d9dVar.f;
-                if (i2 != 0) {
-                    this.R.c.o(i2, false);
-                    this.w = true;
-                } else {
-                    i2 = -1;
+
+                /* JADX WARN: Can't wrap try/catch for region: R(8:22|23|24|(4:28|30|31|32)|37|30|31|32) */
+                /* JADX WARN: Code restructure failed: missing block: B:35:0x00ae, code lost:
+                
+                    r4 = e;
+                 */
+                @Override // java.lang.Runnable
+                /*
+                    Code decompiled incorrectly, please refer to instructions dump.
+                */
+                public final void run() {
+                    String str;
+                    String str2;
+                    Uri parse;
+                    String str3;
+                    String str4;
+                    byte b3 = b;
+                    final String str5 = extra;
+                    final uw0 uw0Var = this.b;
+                    final byte b4 = 0;
+                    final byte b5 = 1;
+                    switch (b3) {
+                        case 0:
+                            ix0 ix0Var = uw0Var.a;
+                            jz0 i = le9.i(1, null, ix0Var.getContext(), false);
+                            try {
+                                parse = Uri.parse(str5);
+                            } catch (Exception e) {
+                                try {
+                                    pj4.g(e, false);
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    str = str5;
+                                    pj4.g(e, true);
+                                    str2 = str;
+                                    i.T = true;
+                                    i.R = str2;
+                                    i.S = false;
+                                    CharSequence[] charSequenceArr = {on6.M0(2131747398, null), on6.M0(2131747400, null), on6.M0(2131751726, null)};
+                                    DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: tw0
+                                        @Override // android.content.DialogInterface.OnClickListener
+                                        public final void onClick(DialogInterface dialogInterface, int i2) {
+                                            byte b6 = b5;
+                                            String str6 = str5;
+                                            uw0 uw0Var2 = uw0Var;
+                                            switch (b6) {
+                                                case 0:
+                                                    ix0 ix0Var2 = uw0Var2.a;
+                                                    if (i2 != 0) {
+                                                        if (i2 != 1) {
+                                                            if (i2 == 2) {
+                                                                cm.g(str6);
+                                                                nx0 nx0Var = ix0Var2.U;
+                                                                if (nx0Var != null) {
+                                                                    new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                                    break;
+                                                                }
+                                                            }
+                                                        } else {
+                                                            try {
+                                                                String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                                if (guessFileName == null) {
+                                                                    guessFileName = "image.png";
+                                                                }
+                                                                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                                request.setMimeType("image/*");
+                                                                request.setDescription(on6.M0(2131742347, null));
+                                                                request.setNotificationVisibility(1);
+                                                                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                                DownloadManager downloadManager = (DownloadManager) ix0Var2.getContext().getSystemService("download");
+                                                                if (downloadManager != null) {
+                                                                    downloadManager.enqueue(request);
+                                                                }
+                                                                nx0 nx0Var2 = ix0Var2.U;
+                                                                if (nx0Var2 != null) {
+                                                                    new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                                    break;
+                                                                }
+                                                            } catch (Exception e3) {
+                                                                pj4.g(e3, true);
+                                                                return;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                            intent.putExtra("create_new_tab", true);
+                                                            intent.putExtra("com.android.browser.application_id", ix0Var2.getContext().getPackageName());
+                                                            ix0Var2.getContext().startActivity(intent);
+                                                            break;
+                                                        } catch (Exception e4) {
+                                                            pj4.g(e4, true);
+                                                            ix0Var2.loadUrl(str6);
+                                                            return;
+                                                        }
+                                                    }
+                                                    break;
+                                                default:
+                                                    ix0 ix0Var3 = uw0Var2.a;
+                                                    if (i2 != 0) {
+                                                        if (i2 != 1) {
+                                                            if (i2 == 2) {
+                                                                cm.g(str6);
+                                                                nx0 nx0Var3 = ix0Var3.U;
+                                                                if (nx0Var3 != null) {
+                                                                    new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                                    break;
+                                                                }
+                                                            }
+                                                        } else {
+                                                            try {
+                                                                Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                                intent2.putExtra("create_new_tab", true);
+                                                                intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                                ix0Var3.getContext().startActivity(intent2);
+                                                                break;
+                                                            } catch (Exception e5) {
+                                                                pj4.g(e5, true);
+                                                                ix0Var3.loadUrl(str6);
+                                                                return;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        ix0Var3.loadUrl(str6);
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    };
+                                    i.O = charSequenceArr;
+                                    i.N = onClickListener;
+                                    i.show();
+                                    ix0Var.J = i;
+                                    return;
+                                }
+                            }
+                            if (parse != null && !parse.getScheme().equalsIgnoreCase("data")) {
+                                str = l21.x(parse, null, null, l21.a(parse.getHost()), null);
+                                str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
+                                i.T = true;
+                                i.R = str2;
+                                i.S = false;
+                                CharSequence[] charSequenceArr2 = {on6.M0(2131747398, null), on6.M0(2131747400, null), on6.M0(2131751726, null)};
+                                DialogInterface.OnClickListener onClickListener2 = new DialogInterface.OnClickListener() { // from class: tw0
+                                    @Override // android.content.DialogInterface.OnClickListener
+                                    public final void onClick(DialogInterface dialogInterface, int i2) {
+                                        byte b6 = b5;
+                                        String str6 = str5;
+                                        uw0 uw0Var2 = uw0Var;
+                                        switch (b6) {
+                                            case 0:
+                                                ix0 ix0Var2 = uw0Var2.a;
+                                                if (i2 != 0) {
+                                                    if (i2 != 1) {
+                                                        if (i2 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var = ix0Var2.U;
+                                                            if (nx0Var != null) {
+                                                                new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                            if (guessFileName == null) {
+                                                                guessFileName = "image.png";
+                                                            }
+                                                            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                            request.setMimeType("image/*");
+                                                            request.setDescription(on6.M0(2131742347, null));
+                                                            request.setNotificationVisibility(1);
+                                                            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                            DownloadManager downloadManager = (DownloadManager) ix0Var2.getContext().getSystemService("download");
+                                                            if (downloadManager != null) {
+                                                                downloadManager.enqueue(request);
+                                                            }
+                                                            nx0 nx0Var2 = ix0Var2.U;
+                                                            if (nx0Var2 != null) {
+                                                                new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                                break;
+                                                            }
+                                                        } catch (Exception e3) {
+                                                            pj4.g(e3, true);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent.putExtra("create_new_tab", true);
+                                                        intent.putExtra("com.android.browser.application_id", ix0Var2.getContext().getPackageName());
+                                                        ix0Var2.getContext().startActivity(intent);
+                                                        break;
+                                                    } catch (Exception e4) {
+                                                        pj4.g(e4, true);
+                                                        ix0Var2.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                ix0 ix0Var3 = uw0Var2.a;
+                                                if (i2 != 0) {
+                                                    if (i2 != 1) {
+                                                        if (i2 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var3 = ix0Var3.U;
+                                                            if (nx0Var3 != null) {
+                                                                new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                            intent2.putExtra("create_new_tab", true);
+                                                            intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                            ix0Var3.getContext().startActivity(intent2);
+                                                            break;
+                                                        } catch (Exception e5) {
+                                                            pj4.g(e5, true);
+                                                            ix0Var3.loadUrl(str6);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    ix0Var3.loadUrl(str6);
+                                                    break;
+                                                }
+                                                break;
+                                        }
+                                    }
+                                };
+                                i.O = charSequenceArr2;
+                                i.N = onClickListener2;
+                                i.show();
+                                ix0Var.J = i;
+                            }
+                            str = str5;
+                            str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
+                            i.T = true;
+                            i.R = str2;
+                            i.S = false;
+                            CharSequence[] charSequenceArr22 = {on6.M0(2131747398, null), on6.M0(2131747400, null), on6.M0(2131751726, null)};
+                            DialogInterface.OnClickListener onClickListener22 = new DialogInterface.OnClickListener() { // from class: tw0
+                                @Override // android.content.DialogInterface.OnClickListener
+                                public final void onClick(DialogInterface dialogInterface, int i2) {
+                                    byte b6 = b5;
+                                    String str6 = str5;
+                                    uw0 uw0Var2 = uw0Var;
+                                    switch (b6) {
+                                        case 0:
+                                            ix0 ix0Var2 = uw0Var2.a;
+                                            if (i2 != 0) {
+                                                if (i2 != 1) {
+                                                    if (i2 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var = ix0Var2.U;
+                                                        if (nx0Var != null) {
+                                                            new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                        if (guessFileName == null) {
+                                                            guessFileName = "image.png";
+                                                        }
+                                                        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                        request.setMimeType("image/*");
+                                                        request.setDescription(on6.M0(2131742347, null));
+                                                        request.setNotificationVisibility(1);
+                                                        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                        DownloadManager downloadManager = (DownloadManager) ix0Var2.getContext().getSystemService("download");
+                                                        if (downloadManager != null) {
+                                                            downloadManager.enqueue(request);
+                                                        }
+                                                        nx0 nx0Var2 = ix0Var2.U;
+                                                        if (nx0Var2 != null) {
+                                                            new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                            break;
+                                                        }
+                                                    } catch (Exception e3) {
+                                                        pj4.g(e3, true);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                    intent.putExtra("create_new_tab", true);
+                                                    intent.putExtra("com.android.browser.application_id", ix0Var2.getContext().getPackageName());
+                                                    ix0Var2.getContext().startActivity(intent);
+                                                    break;
+                                                } catch (Exception e4) {
+                                                    pj4.g(e4, true);
+                                                    ix0Var2.loadUrl(str6);
+                                                    return;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ix0 ix0Var3 = uw0Var2.a;
+                                            if (i2 != 0) {
+                                                if (i2 != 1) {
+                                                    if (i2 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var3 = ix0Var3.U;
+                                                        if (nx0Var3 != null) {
+                                                            new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent2.putExtra("create_new_tab", true);
+                                                        intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                        ix0Var3.getContext().startActivity(intent2);
+                                                        break;
+                                                    } catch (Exception e5) {
+                                                        pj4.g(e5, true);
+                                                        ix0Var3.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                ix0Var3.loadUrl(str6);
+                                                break;
+                                            }
+                                            break;
+                                    }
+                                }
+                            };
+                            i.O = charSequenceArr22;
+                            i.N = onClickListener22;
+                            i.show();
+                            ix0Var.J = i;
+                            break;
+                        default:
+                            ix0 ix0Var2 = uw0Var.a;
+                            jz0 i2 = le9.i(1, null, ix0Var2.getContext(), false);
+                            try {
+                                Uri parse2 = Uri.parse(str5);
+                                str3 = l21.x(parse2, null, null, l21.a(parse2.getHost()), null);
+                            } catch (Exception e3) {
+                                try {
+                                    pj4.g(e3, false);
+                                    str3 = str5;
+                                } catch (Exception e4) {
+                                    e = e4;
+                                    str3 = str5;
+                                    pj4.g(e, true);
+                                    str4 = str3;
+                                    i2.T = true;
+                                    i2.R = str4;
+                                    i2.S = false;
+                                    CharSequence[] charSequenceArr3 = {on6.M0(2131747400, null), on6.M0(2131754934, null), on6.M0(2131751721, null)};
+                                    DialogInterface.OnClickListener onClickListener3 = new DialogInterface.OnClickListener() { // from class: tw0
+                                        @Override // android.content.DialogInterface.OnClickListener
+                                        public final void onClick(DialogInterface dialogInterface, int i22) {
+                                            byte b6 = b4;
+                                            String str6 = str5;
+                                            uw0 uw0Var2 = uw0Var;
+                                            switch (b6) {
+                                                case 0:
+                                                    ix0 ix0Var22 = uw0Var2.a;
+                                                    if (i22 != 0) {
+                                                        if (i22 != 1) {
+                                                            if (i22 == 2) {
+                                                                cm.g(str6);
+                                                                nx0 nx0Var = ix0Var22.U;
+                                                                if (nx0Var != null) {
+                                                                    new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                                    break;
+                                                                }
+                                                            }
+                                                        } else {
+                                                            try {
+                                                                String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                                if (guessFileName == null) {
+                                                                    guessFileName = "image.png";
+                                                                }
+                                                                DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                                request.setMimeType("image/*");
+                                                                request.setDescription(on6.M0(2131742347, null));
+                                                                request.setNotificationVisibility(1);
+                                                                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                                DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                                if (downloadManager != null) {
+                                                                    downloadManager.enqueue(request);
+                                                                }
+                                                                nx0 nx0Var2 = ix0Var22.U;
+                                                                if (nx0Var2 != null) {
+                                                                    new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                                    break;
+                                                                }
+                                                            } catch (Exception e32) {
+                                                                pj4.g(e32, true);
+                                                                return;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                            intent.putExtra("create_new_tab", true);
+                                                            intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                            ix0Var22.getContext().startActivity(intent);
+                                                            break;
+                                                        } catch (Exception e42) {
+                                                            pj4.g(e42, true);
+                                                            ix0Var22.loadUrl(str6);
+                                                            return;
+                                                        }
+                                                    }
+                                                    break;
+                                                default:
+                                                    ix0 ix0Var3 = uw0Var2.a;
+                                                    if (i22 != 0) {
+                                                        if (i22 != 1) {
+                                                            if (i22 == 2) {
+                                                                cm.g(str6);
+                                                                nx0 nx0Var3 = ix0Var3.U;
+                                                                if (nx0Var3 != null) {
+                                                                    new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                                    break;
+                                                                }
+                                                            }
+                                                        } else {
+                                                            try {
+                                                                Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                                intent2.putExtra("create_new_tab", true);
+                                                                intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                                ix0Var3.getContext().startActivity(intent2);
+                                                                break;
+                                                            } catch (Exception e5) {
+                                                                pj4.g(e5, true);
+                                                                ix0Var3.loadUrl(str6);
+                                                                return;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        ix0Var3.loadUrl(str6);
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    };
+                                    i2.O = charSequenceArr3;
+                                    i2.N = onClickListener3;
+                                    i2.show();
+                                    ix0Var2.J = i2;
+                                }
+                            }
+                            try {
+                                str4 = URLDecoder.decode(str3.replaceAll("\\+", "%2b"), "UTF-8");
+                            } catch (Exception e5) {
+                                e = e5;
+                                pj4.g(e, true);
+                                str4 = str3;
+                                i2.T = true;
+                                i2.R = str4;
+                                i2.S = false;
+                                CharSequence[] charSequenceArr32 = {on6.M0(2131747400, null), on6.M0(2131754934, null), on6.M0(2131751721, null)};
+                                DialogInterface.OnClickListener onClickListener32 = new DialogInterface.OnClickListener() { // from class: tw0
+                                    @Override // android.content.DialogInterface.OnClickListener
+                                    public final void onClick(DialogInterface dialogInterface, int i22) {
+                                        byte b6 = b4;
+                                        String str6 = str5;
+                                        uw0 uw0Var2 = uw0Var;
+                                        switch (b6) {
+                                            case 0:
+                                                ix0 ix0Var22 = uw0Var2.a;
+                                                if (i22 != 0) {
+                                                    if (i22 != 1) {
+                                                        if (i22 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var = ix0Var22.U;
+                                                            if (nx0Var != null) {
+                                                                new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                            if (guessFileName == null) {
+                                                                guessFileName = "image.png";
+                                                            }
+                                                            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                            request.setMimeType("image/*");
+                                                            request.setDescription(on6.M0(2131742347, null));
+                                                            request.setNotificationVisibility(1);
+                                                            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                            DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                            if (downloadManager != null) {
+                                                                downloadManager.enqueue(request);
+                                                            }
+                                                            nx0 nx0Var2 = ix0Var22.U;
+                                                            if (nx0Var2 != null) {
+                                                                new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                                break;
+                                                            }
+                                                        } catch (Exception e32) {
+                                                            pj4.g(e32, true);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent.putExtra("create_new_tab", true);
+                                                        intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                        ix0Var22.getContext().startActivity(intent);
+                                                        break;
+                                                    } catch (Exception e42) {
+                                                        pj4.g(e42, true);
+                                                        ix0Var22.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                ix0 ix0Var3 = uw0Var2.a;
+                                                if (i22 != 0) {
+                                                    if (i22 != 1) {
+                                                        if (i22 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var3 = ix0Var3.U;
+                                                            if (nx0Var3 != null) {
+                                                                new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                            intent2.putExtra("create_new_tab", true);
+                                                            intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                            ix0Var3.getContext().startActivity(intent2);
+                                                            break;
+                                                        } catch (Exception e52) {
+                                                            pj4.g(e52, true);
+                                                            ix0Var3.loadUrl(str6);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    ix0Var3.loadUrl(str6);
+                                                    break;
+                                                }
+                                                break;
+                                        }
+                                    }
+                                };
+                                i2.O = charSequenceArr32;
+                                i2.N = onClickListener32;
+                                i2.show();
+                                ix0Var2.J = i2;
+                            }
+                            i2.T = true;
+                            i2.R = str4;
+                            i2.S = false;
+                            CharSequence[] charSequenceArr322 = {on6.M0(2131747400, null), on6.M0(2131754934, null), on6.M0(2131751721, null)};
+                            DialogInterface.OnClickListener onClickListener322 = new DialogInterface.OnClickListener() { // from class: tw0
+                                @Override // android.content.DialogInterface.OnClickListener
+                                public final void onClick(DialogInterface dialogInterface, int i22) {
+                                    byte b6 = b4;
+                                    String str6 = str5;
+                                    uw0 uw0Var2 = uw0Var;
+                                    switch (b6) {
+                                        case 0:
+                                            ix0 ix0Var22 = uw0Var2.a;
+                                            if (i22 != 0) {
+                                                if (i22 != 1) {
+                                                    if (i22 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var = ix0Var22.U;
+                                                        if (nx0Var != null) {
+                                                            new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                        if (guessFileName == null) {
+                                                            guessFileName = "image.png";
+                                                        }
+                                                        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                        request.setMimeType("image/*");
+                                                        request.setDescription(on6.M0(2131742347, null));
+                                                        request.setNotificationVisibility(1);
+                                                        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                        DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                        if (downloadManager != null) {
+                                                            downloadManager.enqueue(request);
+                                                        }
+                                                        nx0 nx0Var2 = ix0Var22.U;
+                                                        if (nx0Var2 != null) {
+                                                            new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                            break;
+                                                        }
+                                                    } catch (Exception e32) {
+                                                        pj4.g(e32, true);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                    intent.putExtra("create_new_tab", true);
+                                                    intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                    ix0Var22.getContext().startActivity(intent);
+                                                    break;
+                                                } catch (Exception e42) {
+                                                    pj4.g(e42, true);
+                                                    ix0Var22.loadUrl(str6);
+                                                    return;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ix0 ix0Var3 = uw0Var2.a;
+                                            if (i22 != 0) {
+                                                if (i22 != 1) {
+                                                    if (i22 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var3 = ix0Var3.U;
+                                                        if (nx0Var3 != null) {
+                                                            new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent2.putExtra("create_new_tab", true);
+                                                        intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                        ix0Var3.getContext().startActivity(intent2);
+                                                        break;
+                                                    } catch (Exception e52) {
+                                                        pj4.g(e52, true);
+                                                        ix0Var3.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                ix0Var3.loadUrl(str6);
+                                                break;
+                                            }
+                                            break;
+                                    }
+                                }
+                            };
+                            i2.O = charSequenceArr322;
+                            i2.N = onClickListener322;
+                            i2.show();
+                            ix0Var2.J = i2;
+                    }
                 }
-                Bitmap bitmap = d9dVar.i;
-                if (bitmap != null) {
-                    zw0 zw0Var2 = this.R;
-                    this.P = bitmap;
-                    zw0Var2.getClass();
-                    this.N = true;
-                }
-                if (!TextUtils.isEmpty(d9dVar.d)) {
-                    String str = d9dVar.d;
-                    this.r = str;
-                    zw0 zw0Var3 = this.R;
-                    this.L = str;
-                    zw0Var3.F();
-                    z = true;
-                }
-                if (joa.r0) {
-                    setBackgroundColor(i2);
-                }
-            }
-            if (z) {
-                return;
-            }
-            setTitle(null);
-            zw0 zw0Var4 = this.R;
-            if (zw0Var4 != null) {
-                zw0Var4.F();
-            }
+            });
+            return true;
         }
-    }
-
-    public final void b(String str) {
-        cg4.b("[webview] #" + this.a + " " + str);
-    }
-
-    public final void c(String str) {
-        evaluateJavascript(str, new dw0());
-    }
-
-    @Override // android.webkit.WebView
-    public final void clearHistory() {
-        b("clearHistory");
-        super.clearHistory();
-    }
-
-    public final void d(String str, d9d d9dVar) {
-        vy0 vy0Var = this.G;
-        if (vy0Var != null) {
-            vy0Var.dismiss();
-            this.G = null;
-        }
-        a(d9dVar);
-        this.d = str;
-        String X = zw0.X(str);
-        b("loadUrl " + X + " with cached meta");
-        super.loadUrl(X);
-        zw0 zw0Var = this.R;
-        if (zw0Var != null) {
-            zw0Var.G(!super.canGoBack(), !canGoForward());
-        }
-    }
-
-    @Override // android.webkit.WebView
-    public final void destroy() {
-        b("destroy");
-        super.destroy();
-    }
-
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    public final void e() {
-        if (this.c) {
-            return;
-        }
-        d9d a = d9d.a(this);
-        hb4 c = hb4.c();
-        if (a == null) {
-            c.getClass();
-        } else {
-            if (((HashMap) c.d) == null) {
-                c.d = new HashMap();
-            }
-            if (!TextUtils.isEmpty(a.b)) {
-                ((HashMap) c.d).put(a.b, a);
-                c.d();
-                c.e();
-            }
-        }
-        w11 w11Var = this.e;
-        if (w11Var == null || a == null) {
-            return;
-        }
-        w11Var.d = a;
-        k5e.c(w11Var);
-    }
-
-    public final void f(zw0 zw0Var, yw0 yw0Var) {
-        b("setContainers(" + zw0Var + ", " + yw0Var + ")");
-        boolean z = this.R == null && zw0Var != null;
-        this.R = zw0Var;
-        this.U = yw0Var;
-        if (!z || this.c) {
-            return;
-        }
-        c("window.__tg__postBackgroundChange && window.__tg__postBackgroundChange()");
-    }
-
-    @Override // android.webkit.WebView
-    public Bitmap getFavicon() {
-        if (this.h) {
-            return null;
-        }
-        return this.P;
-    }
-
-    public String getOpenURL() {
-        return this.d;
-    }
-
-    public float getScrollProgress() {
-        float max = Math.max(1, computeVerticalScrollRange() - computeVerticalScrollExtent());
-        if (max <= getHeight()) {
-            return 0.0f;
-        }
-        return Utilities.l(getScrollY() / max);
-    }
-
-    public int getSearchCount() {
-        return this.I;
-    }
-
-    public int getSearchIndex() {
-        return this.H;
-    }
-
-    @Override // android.webkit.WebView
-    public String getTitle() {
-        return this.L;
-    }
-
-    @Override // android.webkit.WebView
-    public String getUrl() {
-        return this.F ? this.E : super.getUrl();
-    }
-
-    @Override // android.webkit.WebView
-    public final void goBack() {
-        b("goBack");
-        super.goBack();
-    }
-
-    @Override // android.webkit.WebView
-    public final void goForward() {
-        b("goForward");
-        super.goForward();
-    }
-
-    @Override // android.webkit.WebView
-    public final void loadData(String str, String str2, String str3) {
-        this.d = null;
-        StringBuilder l = n4c.l("loadData ", str, " ", str2, " ");
-        l.append(str3);
-        b(l.toString());
-        super.loadData(str, str2, str3);
-    }
-
-    @Override // android.webkit.WebView
-    public final void loadDataWithBaseURL(String str, String str2, String str3, String str4, String str5) {
-        this.d = null;
-        StringBuilder l = n4c.l("loadDataWithBaseURL ", str, " ", str2, " ");
-        g37.u(l, str3, " ", str4, " ");
-        l.append(str5);
-        b(l.toString());
-        super.loadDataWithBaseURL(str, str2, str3, str4, str5);
-    }
-
-    @Override // android.webkit.WebView
-    public final void loadUrl(String str, Map map) {
-        vy0 vy0Var = this.G;
-        if (vy0Var != null) {
-            vy0Var.dismiss();
-            this.G = null;
-        }
-        if (!this.c) {
-            a(hb4.c().b(bm.K0(str, true)));
-        }
-        this.d = str;
-        String X = zw0.X(str);
-        b("loadUrl " + X + " " + map);
-        super.loadUrl(X, map);
-        zw0 zw0Var = this.R;
-        if (zw0Var != null) {
-            zw0Var.G(!super.canGoBack(), !canGoForward());
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        b("attached");
-        bm.u(getContext(), true);
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onCheckIsTextEditor() {
-        zw0 zw0Var = this.R;
-        if (zw0Var == null) {
-            b("onCheckIsTextEditor: no container");
+        if (hitTestResult.getType() != 5) {
             return false;
         }
-        boolean isFocusable = zw0Var.isFocusable();
-        b("onCheckIsTextEditor: " + isFocusable);
-        return isFocusable;
-    }
+        final String extra2 = hitTestResult.getExtra();
+        cm.f3(new Runnable(this) { // from class: sw0
+            public final /* synthetic */ uw0 b;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        b("detached");
-        bm.u(getContext(), false);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-    }
-
-    @Override // android.webkit.WebView
-    public final void onPause() {
-        b("onPause");
-        super.onPause();
-    }
-
-    @Override // android.webkit.WebView
-    public final void onResume() {
-        b("onResume");
-        super.onResume();
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        yw0 yw0Var = this.U;
-        if (yw0Var != null) {
-            getScrollX();
-            getScrollY();
-            ((m) ((bw9) yw0Var).b).M.d0();
-        }
-        getScrollX();
-        getScrollY();
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.R != null && motionEvent.getAction() == 0) {
-            this.R.Q = System.currentTimeMillis();
-            if (this.R.Q0 == null) {
-                getSettings().setMediaPlaybackRequiresUserGesture(false);
+            {
+                this.b = this;
             }
-        }
-        return super.onTouchEvent(motionEvent);
-    }
 
-    @Override // android.webkit.WebView
-    public final void pauseTimers() {
-        b("pauseTimers");
-        super.pauseTimers();
-    }
-
-    @Override // android.webkit.WebView
-    public final void postUrl(String str, byte[] bArr) {
-        b("postUrl " + str + " " + bArr);
-        super.postUrl(str, bArr);
-    }
-
-    @Override // android.webkit.WebView
-    public final void reload() {
-        CookieManager.getInstance().flush();
-        b("reload");
-        super.reload();
-    }
-
-    @Override // android.webkit.WebView
-    public final void resumeTimers() {
-        b("resumeTimers");
-        super.resumeTimers();
-    }
-
-    public void setCloseListener(Runnable runnable) {
-        this.V = runnable;
-    }
-
-    @Override // android.view.View
-    public void setFocusable(int i) {
-        b("setFocusable " + i);
-        super.setFocusable(i);
-    }
-
-    @Override // android.view.View
-    public void setFocusableInTouchMode(boolean z) {
-        b("setFocusableInTouchMode " + z);
-        super.setFocusableInTouchMode(z);
-    }
-
-    @Override // android.view.View
-    public void setFocusedByDefault(boolean z) {
-        b("setFocusedByDefault " + z);
-        super.setFocusedByDefault(z);
-    }
-
-    public void setScrollProgress(float f) {
-        setScrollY((int) (f * Math.max(1, computeVerticalScrollRange() - computeVerticalScrollExtent())));
-    }
-
-    @Override // android.view.View
-    public void setScrollX(int i) {
-        super.setScrollX(i);
-    }
-
-    @Override // android.view.View
-    public void setScrollY(int i) {
-        super.setScrollY(i);
-    }
-
-    public void setTitle(String str) {
-        this.L = str;
-    }
-
-    @Override // android.webkit.WebView
-    public final void stopLoading() {
-        b("stopLoading");
-        super.stopLoading();
-    }
-
-    @Override // android.view.View
-    public final void stopNestedScroll() {
-        b("stopNestedScroll");
-        super.stopNestedScroll();
-    }
-
-    @Override // android.view.View
-    public void setFocusable(boolean z) {
-        b("setFocusable " + z);
-        super.setFocusable(z);
-    }
-
-    @Override // android.webkit.WebView
-    public final void loadUrl(String str) {
-        vy0 vy0Var = this.G;
-        if (vy0Var != null) {
-            vy0Var.dismiss();
-            this.G = null;
-        }
-        if (!this.c) {
-            a(hb4.c().b(bm.K0(str, true)));
-        }
-        this.d = str;
-        String X = zw0.X(str);
-        b("loadUrl " + X);
-        super.loadUrl(X);
-        zw0 zw0Var = this.R;
-        if (zw0Var != null) {
-            zw0Var.G(!super.canGoBack(), !canGoForward());
-        }
+            /* JADX WARN: Can't wrap try/catch for region: R(8:22|23|24|(4:28|30|31|32)|37|30|31|32) */
+            /* JADX WARN: Code restructure failed: missing block: B:35:0x00ae, code lost:
+            
+                r4 = e;
+             */
+            @Override // java.lang.Runnable
+            /*
+                Code decompiled incorrectly, please refer to instructions dump.
+            */
+            public final void run() {
+                String str;
+                String str2;
+                Uri parse;
+                String str3;
+                String str4;
+                byte b3 = b2;
+                final String str5 = extra2;
+                final uw0 uw0Var = this.b;
+                final byte b4 = 0;
+                final byte b5 = 1;
+                switch (b3) {
+                    case 0:
+                        ix0 ix0Var = uw0Var.a;
+                        jz0 i = le9.i(1, null, ix0Var.getContext(), false);
+                        try {
+                            parse = Uri.parse(str5);
+                        } catch (Exception e) {
+                            try {
+                                pj4.g(e, false);
+                            } catch (Exception e2) {
+                                e = e2;
+                                str = str5;
+                                pj4.g(e, true);
+                                str2 = str;
+                                i.T = true;
+                                i.R = str2;
+                                i.S = false;
+                                CharSequence[] charSequenceArr22 = {on6.M0(2131747398, null), on6.M0(2131747400, null), on6.M0(2131751726, null)};
+                                DialogInterface.OnClickListener onClickListener22 = new DialogInterface.OnClickListener() { // from class: tw0
+                                    @Override // android.content.DialogInterface.OnClickListener
+                                    public final void onClick(DialogInterface dialogInterface, int i22) {
+                                        byte b6 = b5;
+                                        String str6 = str5;
+                                        uw0 uw0Var2 = uw0Var;
+                                        switch (b6) {
+                                            case 0:
+                                                ix0 ix0Var22 = uw0Var2.a;
+                                                if (i22 != 0) {
+                                                    if (i22 != 1) {
+                                                        if (i22 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var = ix0Var22.U;
+                                                            if (nx0Var != null) {
+                                                                new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                            if (guessFileName == null) {
+                                                                guessFileName = "image.png";
+                                                            }
+                                                            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                            request.setMimeType("image/*");
+                                                            request.setDescription(on6.M0(2131742347, null));
+                                                            request.setNotificationVisibility(1);
+                                                            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                            DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                            if (downloadManager != null) {
+                                                                downloadManager.enqueue(request);
+                                                            }
+                                                            nx0 nx0Var2 = ix0Var22.U;
+                                                            if (nx0Var2 != null) {
+                                                                new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                                break;
+                                                            }
+                                                        } catch (Exception e32) {
+                                                            pj4.g(e32, true);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent.putExtra("create_new_tab", true);
+                                                        intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                        ix0Var22.getContext().startActivity(intent);
+                                                        break;
+                                                    } catch (Exception e42) {
+                                                        pj4.g(e42, true);
+                                                        ix0Var22.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                ix0 ix0Var3 = uw0Var2.a;
+                                                if (i22 != 0) {
+                                                    if (i22 != 1) {
+                                                        if (i22 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var3 = ix0Var3.U;
+                                                            if (nx0Var3 != null) {
+                                                                new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                            intent2.putExtra("create_new_tab", true);
+                                                            intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                            ix0Var3.getContext().startActivity(intent2);
+                                                            break;
+                                                        } catch (Exception e52) {
+                                                            pj4.g(e52, true);
+                                                            ix0Var3.loadUrl(str6);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    ix0Var3.loadUrl(str6);
+                                                    break;
+                                                }
+                                                break;
+                                        }
+                                    }
+                                };
+                                i.O = charSequenceArr22;
+                                i.N = onClickListener22;
+                                i.show();
+                                ix0Var.J = i;
+                                return;
+                            }
+                        }
+                        if (parse != null && !parse.getScheme().equalsIgnoreCase("data")) {
+                            str = l21.x(parse, null, null, l21.a(parse.getHost()), null);
+                            str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
+                            i.T = true;
+                            i.R = str2;
+                            i.S = false;
+                            CharSequence[] charSequenceArr222 = {on6.M0(2131747398, null), on6.M0(2131747400, null), on6.M0(2131751726, null)};
+                            DialogInterface.OnClickListener onClickListener222 = new DialogInterface.OnClickListener() { // from class: tw0
+                                @Override // android.content.DialogInterface.OnClickListener
+                                public final void onClick(DialogInterface dialogInterface, int i22) {
+                                    byte b6 = b5;
+                                    String str6 = str5;
+                                    uw0 uw0Var2 = uw0Var;
+                                    switch (b6) {
+                                        case 0:
+                                            ix0 ix0Var22 = uw0Var2.a;
+                                            if (i22 != 0) {
+                                                if (i22 != 1) {
+                                                    if (i22 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var = ix0Var22.U;
+                                                        if (nx0Var != null) {
+                                                            new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                        if (guessFileName == null) {
+                                                            guessFileName = "image.png";
+                                                        }
+                                                        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                        request.setMimeType("image/*");
+                                                        request.setDescription(on6.M0(2131742347, null));
+                                                        request.setNotificationVisibility(1);
+                                                        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                        DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                        if (downloadManager != null) {
+                                                            downloadManager.enqueue(request);
+                                                        }
+                                                        nx0 nx0Var2 = ix0Var22.U;
+                                                        if (nx0Var2 != null) {
+                                                            new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                            break;
+                                                        }
+                                                    } catch (Exception e32) {
+                                                        pj4.g(e32, true);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                    intent.putExtra("create_new_tab", true);
+                                                    intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                    ix0Var22.getContext().startActivity(intent);
+                                                    break;
+                                                } catch (Exception e42) {
+                                                    pj4.g(e42, true);
+                                                    ix0Var22.loadUrl(str6);
+                                                    return;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ix0 ix0Var3 = uw0Var2.a;
+                                            if (i22 != 0) {
+                                                if (i22 != 1) {
+                                                    if (i22 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var3 = ix0Var3.U;
+                                                        if (nx0Var3 != null) {
+                                                            new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent2.putExtra("create_new_tab", true);
+                                                        intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                        ix0Var3.getContext().startActivity(intent2);
+                                                        break;
+                                                    } catch (Exception e52) {
+                                                        pj4.g(e52, true);
+                                                        ix0Var3.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                ix0Var3.loadUrl(str6);
+                                                break;
+                                            }
+                                            break;
+                                    }
+                                }
+                            };
+                            i.O = charSequenceArr222;
+                            i.N = onClickListener222;
+                            i.show();
+                            ix0Var.J = i;
+                        }
+                        str = str5;
+                        str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
+                        i.T = true;
+                        i.R = str2;
+                        i.S = false;
+                        CharSequence[] charSequenceArr2222 = {on6.M0(2131747398, null), on6.M0(2131747400, null), on6.M0(2131751726, null)};
+                        DialogInterface.OnClickListener onClickListener2222 = new DialogInterface.OnClickListener() { // from class: tw0
+                            @Override // android.content.DialogInterface.OnClickListener
+                            public final void onClick(DialogInterface dialogInterface, int i22) {
+                                byte b6 = b5;
+                                String str6 = str5;
+                                uw0 uw0Var2 = uw0Var;
+                                switch (b6) {
+                                    case 0:
+                                        ix0 ix0Var22 = uw0Var2.a;
+                                        if (i22 != 0) {
+                                            if (i22 != 1) {
+                                                if (i22 == 2) {
+                                                    cm.g(str6);
+                                                    nx0 nx0Var = ix0Var22.U;
+                                                    if (nx0Var != null) {
+                                                        new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                        break;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                    if (guessFileName == null) {
+                                                        guessFileName = "image.png";
+                                                    }
+                                                    DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                    request.setMimeType("image/*");
+                                                    request.setDescription(on6.M0(2131742347, null));
+                                                    request.setNotificationVisibility(1);
+                                                    request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                    DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                    if (downloadManager != null) {
+                                                        downloadManager.enqueue(request);
+                                                    }
+                                                    nx0 nx0Var2 = ix0Var22.U;
+                                                    if (nx0Var2 != null) {
+                                                        new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                        break;
+                                                    }
+                                                } catch (Exception e32) {
+                                                    pj4.g(e32, true);
+                                                    return;
+                                                }
+                                            }
+                                        } else {
+                                            try {
+                                                Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                intent.putExtra("create_new_tab", true);
+                                                intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                ix0Var22.getContext().startActivity(intent);
+                                                break;
+                                            } catch (Exception e42) {
+                                                pj4.g(e42, true);
+                                                ix0Var22.loadUrl(str6);
+                                                return;
+                                            }
+                                        }
+                                        break;
+                                    default:
+                                        ix0 ix0Var3 = uw0Var2.a;
+                                        if (i22 != 0) {
+                                            if (i22 != 1) {
+                                                if (i22 == 2) {
+                                                    cm.g(str6);
+                                                    nx0 nx0Var3 = ix0Var3.U;
+                                                    if (nx0Var3 != null) {
+                                                        new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                        break;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                    intent2.putExtra("create_new_tab", true);
+                                                    intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                    ix0Var3.getContext().startActivity(intent2);
+                                                    break;
+                                                } catch (Exception e52) {
+                                                    pj4.g(e52, true);
+                                                    ix0Var3.loadUrl(str6);
+                                                    return;
+                                                }
+                                            }
+                                        } else {
+                                            ix0Var3.loadUrl(str6);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        };
+                        i.O = charSequenceArr2222;
+                        i.N = onClickListener2222;
+                        i.show();
+                        ix0Var.J = i;
+                        break;
+                    default:
+                        ix0 ix0Var2 = uw0Var.a;
+                        jz0 i2 = le9.i(1, null, ix0Var2.getContext(), false);
+                        try {
+                            Uri parse2 = Uri.parse(str5);
+                            str3 = l21.x(parse2, null, null, l21.a(parse2.getHost()), null);
+                        } catch (Exception e3) {
+                            try {
+                                pj4.g(e3, false);
+                                str3 = str5;
+                            } catch (Exception e4) {
+                                e = e4;
+                                str3 = str5;
+                                pj4.g(e, true);
+                                str4 = str3;
+                                i2.T = true;
+                                i2.R = str4;
+                                i2.S = false;
+                                CharSequence[] charSequenceArr322 = {on6.M0(2131747400, null), on6.M0(2131754934, null), on6.M0(2131751721, null)};
+                                DialogInterface.OnClickListener onClickListener322 = new DialogInterface.OnClickListener() { // from class: tw0
+                                    @Override // android.content.DialogInterface.OnClickListener
+                                    public final void onClick(DialogInterface dialogInterface, int i22) {
+                                        byte b6 = b4;
+                                        String str6 = str5;
+                                        uw0 uw0Var2 = uw0Var;
+                                        switch (b6) {
+                                            case 0:
+                                                ix0 ix0Var22 = uw0Var2.a;
+                                                if (i22 != 0) {
+                                                    if (i22 != 1) {
+                                                        if (i22 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var = ix0Var22.U;
+                                                            if (nx0Var != null) {
+                                                                new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                            if (guessFileName == null) {
+                                                                guessFileName = "image.png";
+                                                            }
+                                                            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                            request.setMimeType("image/*");
+                                                            request.setDescription(on6.M0(2131742347, null));
+                                                            request.setNotificationVisibility(1);
+                                                            request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                            DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                            if (downloadManager != null) {
+                                                                downloadManager.enqueue(request);
+                                                            }
+                                                            nx0 nx0Var2 = ix0Var22.U;
+                                                            if (nx0Var2 != null) {
+                                                                new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                                break;
+                                                            }
+                                                        } catch (Exception e32) {
+                                                            pj4.g(e32, true);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent.putExtra("create_new_tab", true);
+                                                        intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                        ix0Var22.getContext().startActivity(intent);
+                                                        break;
+                                                    } catch (Exception e42) {
+                                                        pj4.g(e42, true);
+                                                        ix0Var22.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                                break;
+                                            default:
+                                                ix0 ix0Var3 = uw0Var2.a;
+                                                if (i22 != 0) {
+                                                    if (i22 != 1) {
+                                                        if (i22 == 2) {
+                                                            cm.g(str6);
+                                                            nx0 nx0Var3 = ix0Var3.U;
+                                                            if (nx0Var3 != null) {
+                                                                new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                                break;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                            intent2.putExtra("create_new_tab", true);
+                                                            intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                            ix0Var3.getContext().startActivity(intent2);
+                                                            break;
+                                                        } catch (Exception e52) {
+                                                            pj4.g(e52, true);
+                                                            ix0Var3.loadUrl(str6);
+                                                            return;
+                                                        }
+                                                    }
+                                                } else {
+                                                    ix0Var3.loadUrl(str6);
+                                                    break;
+                                                }
+                                                break;
+                                        }
+                                    }
+                                };
+                                i2.O = charSequenceArr322;
+                                i2.N = onClickListener322;
+                                i2.show();
+                                ix0Var2.J = i2;
+                            }
+                        }
+                        try {
+                            str4 = URLDecoder.decode(str3.replaceAll("\\+", "%2b"), "UTF-8");
+                        } catch (Exception e5) {
+                            e = e5;
+                            pj4.g(e, true);
+                            str4 = str3;
+                            i2.T = true;
+                            i2.R = str4;
+                            i2.S = false;
+                            CharSequence[] charSequenceArr3222 = {on6.M0(2131747400, null), on6.M0(2131754934, null), on6.M0(2131751721, null)};
+                            DialogInterface.OnClickListener onClickListener3222 = new DialogInterface.OnClickListener() { // from class: tw0
+                                @Override // android.content.DialogInterface.OnClickListener
+                                public final void onClick(DialogInterface dialogInterface, int i22) {
+                                    byte b6 = b4;
+                                    String str6 = str5;
+                                    uw0 uw0Var2 = uw0Var;
+                                    switch (b6) {
+                                        case 0:
+                                            ix0 ix0Var22 = uw0Var2.a;
+                                            if (i22 != 0) {
+                                                if (i22 != 1) {
+                                                    if (i22 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var = ix0Var22.U;
+                                                        if (nx0Var != null) {
+                                                            new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                        if (guessFileName == null) {
+                                                            guessFileName = "image.png";
+                                                        }
+                                                        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                        request.setMimeType("image/*");
+                                                        request.setDescription(on6.M0(2131742347, null));
+                                                        request.setNotificationVisibility(1);
+                                                        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                        DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                        if (downloadManager != null) {
+                                                            downloadManager.enqueue(request);
+                                                        }
+                                                        nx0 nx0Var2 = ix0Var22.U;
+                                                        if (nx0Var2 != null) {
+                                                            new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                            break;
+                                                        }
+                                                    } catch (Exception e32) {
+                                                        pj4.g(e32, true);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                    intent.putExtra("create_new_tab", true);
+                                                    intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                    ix0Var22.getContext().startActivity(intent);
+                                                    break;
+                                                } catch (Exception e42) {
+                                                    pj4.g(e42, true);
+                                                    ix0Var22.loadUrl(str6);
+                                                    return;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            ix0 ix0Var3 = uw0Var2.a;
+                                            if (i22 != 0) {
+                                                if (i22 != 1) {
+                                                    if (i22 == 2) {
+                                                        cm.g(str6);
+                                                        nx0 nx0Var3 = ix0Var3.U;
+                                                        if (nx0Var3 != null) {
+                                                            new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                            break;
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                        intent2.putExtra("create_new_tab", true);
+                                                        intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                        ix0Var3.getContext().startActivity(intent2);
+                                                        break;
+                                                    } catch (Exception e52) {
+                                                        pj4.g(e52, true);
+                                                        ix0Var3.loadUrl(str6);
+                                                        return;
+                                                    }
+                                                }
+                                            } else {
+                                                ix0Var3.loadUrl(str6);
+                                                break;
+                                            }
+                                            break;
+                                    }
+                                }
+                            };
+                            i2.O = charSequenceArr3222;
+                            i2.N = onClickListener3222;
+                            i2.show();
+                            ix0Var2.J = i2;
+                        }
+                        i2.T = true;
+                        i2.R = str4;
+                        i2.S = false;
+                        CharSequence[] charSequenceArr32222 = {on6.M0(2131747400, null), on6.M0(2131754934, null), on6.M0(2131751721, null)};
+                        DialogInterface.OnClickListener onClickListener32222 = new DialogInterface.OnClickListener() { // from class: tw0
+                            @Override // android.content.DialogInterface.OnClickListener
+                            public final void onClick(DialogInterface dialogInterface, int i22) {
+                                byte b6 = b4;
+                                String str6 = str5;
+                                uw0 uw0Var2 = uw0Var;
+                                switch (b6) {
+                                    case 0:
+                                        ix0 ix0Var22 = uw0Var2.a;
+                                        if (i22 != 0) {
+                                            if (i22 != 1) {
+                                                if (i22 == 2) {
+                                                    cm.g(str6);
+                                                    nx0 nx0Var = ix0Var22.U;
+                                                    if (nx0Var != null) {
+                                                        new d51(nx0Var, nx0Var.e).k(false).k(true);
+                                                        break;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    String guessFileName = URLUtil.guessFileName(str6, null, "image/*");
+                                                    if (guessFileName == null) {
+                                                        guessFileName = "image.png";
+                                                    }
+                                                    DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
+                                                    request.setMimeType("image/*");
+                                                    request.setDescription(on6.M0(2131742347, null));
+                                                    request.setNotificationVisibility(1);
+                                                    request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
+                                                    DownloadManager downloadManager = (DownloadManager) ix0Var22.getContext().getSystemService("download");
+                                                    if (downloadManager != null) {
+                                                        downloadManager.enqueue(request);
+                                                    }
+                                                    nx0 nx0Var2 = ix0Var22.U;
+                                                    if (nx0Var2 != null) {
+                                                        new d51(nx0Var2, nx0Var2.e).Q(R.raw.ic_download, 36, cm.V2(on6.a0(null, null, 2131742346, guessFileName))).k(true);
+                                                        break;
+                                                    }
+                                                } catch (Exception e32) {
+                                                    pj4.g(e32, true);
+                                                    return;
+                                                }
+                                            }
+                                        } else {
+                                            try {
+                                                Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                intent.putExtra("create_new_tab", true);
+                                                intent.putExtra("com.android.browser.application_id", ix0Var22.getContext().getPackageName());
+                                                ix0Var22.getContext().startActivity(intent);
+                                                break;
+                                            } catch (Exception e42) {
+                                                pj4.g(e42, true);
+                                                ix0Var22.loadUrl(str6);
+                                                return;
+                                            }
+                                        }
+                                        break;
+                                    default:
+                                        ix0 ix0Var3 = uw0Var2.a;
+                                        if (i22 != 0) {
+                                            if (i22 != 1) {
+                                                if (i22 == 2) {
+                                                    cm.g(str6);
+                                                    nx0 nx0Var3 = ix0Var3.U;
+                                                    if (nx0Var3 != null) {
+                                                        new d51(nx0Var3, nx0Var3.e).k(false).k(true);
+                                                        break;
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    Intent intent2 = new Intent("android.intent.action.VIEW", Uri.parse(str6));
+                                                    intent2.putExtra("create_new_tab", true);
+                                                    intent2.putExtra("com.android.browser.application_id", ix0Var3.getContext().getPackageName());
+                                                    ix0Var3.getContext().startActivity(intent2);
+                                                    break;
+                                                } catch (Exception e52) {
+                                                    pj4.g(e52, true);
+                                                    ix0Var3.loadUrl(str6);
+                                                    return;
+                                                }
+                                            }
+                                        } else {
+                                            ix0Var3.loadUrl(str6);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        };
+                        i2.O = charSequenceArr32222;
+                        i2.N = onClickListener32222;
+                        i2.show();
+                        ix0Var2.J = i2;
+                }
+            }
+        });
+        return true;
     }
 }

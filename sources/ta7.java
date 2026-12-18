@@ -1,32 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ta7 implements nm {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public class ta7 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public /* synthetic */ ta7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ta7(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // nm
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new qo6(obj, (Object) document, (byte) 21));
-                break;
-            case 1:
-                bm.f3(new z79((j89) obj, document));
-                break;
-            default:
-                bm.f3(new dra(obj, (Object) document, (byte) 28));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ta7)) {
+            return false;
+        }
+        ta7 ta7Var = (ta7) obj;
+        int i = ta7Var.c;
+        String str = ta7Var.a;
+        int i2 = ta7Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

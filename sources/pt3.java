@@ -1,65 +1,17 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class pt3 {
-    public static double a;
-    public static long b;
-    public static final int[] c = new int[0];
-    public static final long[] d = new long[0];
-    public static final Object[] e = new Object[0];
+public interface pt3 {
+    void e(String str, String str2);
 
-    public static final int a(int i, int i2, int[] iArr) {
-        iArr.getClass();
-        int i3 = i - 1;
-        int i4 = 0;
-        while (i4 <= i3) {
-            int i5 = (i4 + i3) >>> 1;
-            int i6 = iArr[i5];
-            if (i6 < i2) {
-                i4 = i5 + 1;
-            } else {
-                if (i6 <= i2) {
-                    return i5;
-                }
-                i3 = i5 - 1;
-            }
-        }
-        return ~i4;
-    }
+    void f(String[] strArr, float[] fArr, int i);
 
-    public static final int b(long[] jArr, int i, long j) {
-        jArr.getClass();
-        int i2 = i - 1;
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) >>> 1;
-            long j2 = jArr[i4];
-            if (j2 < j) {
-                i3 = i4 + 1;
-            } else {
-                if (j2 <= j) {
-                    return i4;
-                }
-                i2 = i4 - 1;
-            }
-        }
-        return ~i3;
-    }
+    void g(float f);
 
-    public static synchronized long c() {
-        synchronized (pt3.class) {
-            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
-                return gd3.d(a.b).b();
-            }
-            return (long) a;
-        }
-    }
+    void i(String str);
 
-    public static boolean d() {
-        return c() >= 3000000;
-    }
+    void m(int i, String str);
+
+    void n(String str);
 }

@@ -1,9 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface dpd {
-    void g(String str, long j, int i, ood oodVar, long j2, long j3);
+import java.util.Random;
 
-    void i(String str, long j, long j2, long j3);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class dpd extends Random {
+    public long a;
+    public long b;
+
+    @Override // java.util.Random
+    public final int next(int i) {
+        return ((int) nextLong()) >>> (32 - i);
+    }
+
+    @Override // java.util.Random
+    public final boolean nextBoolean() {
+        return nextLong() >= 0;
+    }
+
+    @Override // java.util.Random
+    public final void nextBytes(byte[] bArr) {
+        int length = bArr.length;
+        int i = 0;
+        while (i < length) {
+            long nextLong = (int) nextLong();
+            int min = Math.min(length - i, 8);
+            while (true) {
+                int i2 = min - 1;
+                if (min > 0) {
+                    bArr[i] = (byte) nextLong;
+                    nextLong >>>= 8;
+                    i++;
+                    min = i2;
+                }
+            }
+        }
+    }
+
+    @Override // java.util.Random
+    public final double nextDouble() {
+        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    }
+
+    @Override // java.util.Random
+    public final float nextFloat() {
+        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    }
+
+    @Override // java.util.Random
+    public final int nextInt() {
+        return (int) nextLong();
+    }
+
+    @Override // java.util.Random
+    public final long nextLong() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = j + j2;
+        long j4 = j2 ^ j;
+        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
+        this.b = Long.rotateLeft(j4, 36);
+        return j3;
+    }
+
+    @Override // java.util.Random
+    public final void setSeed(long j) {
+        if (this.a == 0 && this.b == 0) {
+            return;
+        }
+        cq4.i("No seed set");
+    }
 }

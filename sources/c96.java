@@ -1,35 +1,20 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class c96 implements d69 {
-    public volatile Set a;
-    public volatile Set b;
+public final class c96 {
+    public static final /* synthetic */ c96[] a = {new c96("PUBLIC", 0), new c96("PROTECTED", 1), new c96("INTERNAL", 2), new c96("PRIVATE", 3)};
 
-    public final synchronized void a() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            this.b.add(((d69) it.next()).get());
-        }
-        this.a = null;
+    /* JADX INFO: Fake field, exist only in values array */
+    c96 EF5;
+
+    public static c96 valueOf(String str) {
+        return (c96) Enum.valueOf(c96.class, str);
     }
 
-    @Override // d69
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
-                }
-            }
-        }
-        return DesugarCollections.unmodifiableSet(this.b);
+    public static c96[] values() {
+        return (c96[]) a.clone();
     }
 }

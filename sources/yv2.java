@@ -1,71 +1,46 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.io.Serializable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Serializable e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class yv2 extends rv2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public /* synthetic */ yv2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = serializable;
-        this.f = obj;
+    public final void u() {
+        this.h = 25;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) obj2, (String) obj);
-                break;
-            default:
-                Bitmap[] bitmapArr = (Bitmap[]) obj2;
-                cnc cncVar = (cnc) obj;
-                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                Path path = new Path();
-                RectF rectF = new RectF();
-                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
-                float f = i;
-                path.addRoundRect(rectF, f, f, Path.Direction.CW);
-                canvas.clipPath(path);
-                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
-                    if (bitmapArr[i4] != null) {
-                        canvas.save();
-                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
-                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
-                        canvas.scale(max, max);
-                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
-                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
-                        canvas.restore();
-                        bm.z2(bitmapArr[i4]);
-                    }
-                }
-                Utilities.stackBlurBitmap(createBitmap, 1);
-                bm.f3(new hl8(cncVar, createBitmap, (byte) 9));
-                break;
+    public final zv2 v(fw2 fw2Var) {
+        IntSupplier b7aVar;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            b7aVar = intSupplier;
+        } else {
+            int i = this.d;
+            r(i >= this.f && i <= this.g, Integer.valueOf(i));
+            b7aVar = new b7a(this.d);
+        }
+        zv2 zv2Var = new zv2(s(), b7aVar, this.f, this.g, this.h, this.a);
+        q(fw2Var, zv2Var);
+        return zv2Var;
+    }
+
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i > i2) {
+            nn6.k(y40.h(i, i2, "range ", ".."));
+        } else {
+            this.f = i;
+            this.g = i2;
         }
     }
 }

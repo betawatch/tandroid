@@ -1,80 +1,111 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
+import android.hardware.camera2.CameraDevice;
+import android.os.HandlerThread;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class n3a extends x43 {
-    public long b;
-    public long[] c;
-    public long[] d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class n3a extends CameraDevice.StateCallback {
+    public final CameraDevice.StateCallback a;
+    public final boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ o3a f;
 
-    public static Serializable h(int i, v68 v68Var) {
-        if (i == 0) {
-            return Double.valueOf(Double.longBitsToDouble(v68Var.u()));
-        }
-        if (i == 1) {
-            return Boolean.valueOf(v68Var.A() == 1);
-        }
-        if (i == 2) {
-            return j(v68Var);
-        }
-        if (i != 3) {
-            if (i == 8) {
-                return i(v68Var);
+    public n3a(o3a o3aVar, CameraDevice.StateCallback stateCallback, boolean z) {
+        this.f = o3aVar;
+        this.a = stateCallback;
+        this.b = z;
+        o3aVar.z0++;
+    }
+
+    public final void a() {
+        boolean z = this.b;
+        o3a o3aVar = this.f;
+        if (z) {
+            if (o3aVar.y0 == this) {
+                o3aVar.y0 = null;
             }
-            if (i != 10) {
-                if (i != 11) {
-                    return null;
-                }
-                Date date = new Date((long) Double.longBitsToDouble(v68Var.u()));
-                v68Var.O(2);
-                return date;
-            }
-            int E = v68Var.E();
-            ArrayList arrayList = new ArrayList(E);
-            for (int i2 = 0; i2 < E; i2++) {
-                Serializable h = h(v68Var.A(), v68Var);
-                if (h != null) {
-                    arrayList.add(h);
-                }
-            }
-            return arrayList;
-        }
-        HashMap hashMap = new HashMap();
-        while (true) {
-            String j = j(v68Var);
-            int A = v68Var.A();
-            if (A == 9) {
-                return hashMap;
-            }
-            Serializable h2 = h(A, v68Var);
-            if (h2 != null) {
-                hashMap.put(j, h2);
-            }
+        } else if (o3aVar.x0 == this) {
+            o3aVar.x0 = null;
         }
     }
 
-    public static HashMap i(v68 v68Var) {
-        int E = v68Var.E();
-        HashMap hashMap = new HashMap(E);
-        for (int i = 0; i < E; i++) {
-            String j = j(v68Var);
-            Serializable h = h(v68Var.A(), v68Var);
-            if (h != null) {
-                hashMap.put(j, h);
-            }
+    public final boolean b() {
+        if (this.f.w0) {
+            return false;
         }
-        return hashMap;
+        boolean z = this.b;
+        o3a o3aVar = this.f;
+        return (z ? o3aVar.y0 : o3aVar.x0) == this;
     }
 
-    public static String j(v68 v68Var) {
-        int H = v68Var.H();
-        int i = v68Var.b;
-        v68Var.O(H);
-        return new String(v68Var.a, i, H);
+    public final void c() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        o3a o3aVar = this.f;
+        int i = o3aVar.z0 - 1;
+        o3aVar.z0 = i;
+        HandlerThread handlerThread = o3aVar.A0;
+        if (i > 0 || handlerThread == null) {
+            return;
+        }
+        o3aVar.A0 = null;
+        o3aVar.j.b("camera open results settled after release; quitting thread");
+        handlerThread.quitSafely();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        if (!this.e || this.f.w0) {
+            return;
+        }
+        this.a.onClosed(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean b = b();
+        c();
+        if (this.f.w0 || !(this.d || b)) {
+            cameraDevice.close();
+            return;
+        }
+        a();
+        this.e = true;
+        this.a.onDisconnected(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        boolean b = b();
+        c();
+        if (!this.f.w0 && (this.d || b)) {
+            a();
+            this.e = true;
+            this.a.onError(cameraDevice, i);
+            return;
+        }
+        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + o3a.e(i) + ", warm=" + this.b);
+        cameraDevice.close();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        boolean b = b();
+        a();
+        c();
+        if (b) {
+            this.d = true;
+            this.e = true;
+            this.f.u0.add(cameraDevice);
+            this.a.onOpened(cameraDevice);
+            return;
+        }
+        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.w0);
+        cameraDevice.close();
     }
 }

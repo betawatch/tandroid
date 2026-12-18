@@ -1,22 +1,19 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface thd {
-    void a();
+public final class thd {
+    public final int a;
+    public final long b;
 
-    boolean b(rjd rjdVar);
+    public thd(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
 
-    void c();
-
-    void d(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void e();
-
-    boolean f();
-
-    th0 g(th0 th0Var);
+    public static thd a(tf3 tf3Var, jd8 jd8Var) {
+        tf3Var.l(jd8Var.a, 0, 8, false);
+        jd8Var.N(0);
+        return new thd(jd8Var.m(), jd8Var.r());
+    }
 }

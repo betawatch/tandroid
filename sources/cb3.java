@@ -1,72 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cb3 extends fqb implements vv4 {
-    public Throwable a;
-    public byte b;
-    public final /* synthetic */ jb3 c;
+import org.telegram.ui.DataSettingsActivity;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cb3(jb3 jb3Var, qz2 qz2Var) {
-        super(1, qz2Var);
-        this.c = jb3Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cb3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataSettingsActivity b;
+
+    public /* synthetic */ cb3(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
-    @Override // yg0
-    public final qz2 create(qz2 qz2Var) {
-        return new cb3(this.c, qz2Var);
-    }
-
-    @Override // vv4
-    public final Object invoke(Object obj) {
-        return ((cb3) create((qz2) obj)).invokeSuspend(qjc.a);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0028, code lost:
-    
-        if (r7 != r4) goto L14;
-     */
-    @Override // yg0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Throwable th;
-        hab habVar;
-        byte b = this.b;
-        jb3 jb3Var = this.c;
-        m03 m03Var = m03.a;
-        try {
-        } catch (Throwable th2) {
-            zx5 c = jb3Var.c();
-            this.a = th2;
-            this.b = (byte) 2;
-            Object b2 = c.b(this);
-            if (b2 != m03Var) {
-                obj = b2;
-                th = th2;
-            }
-            return m03Var;
-        }
-        if (b == 0) {
-            e9f.b(obj);
-            this.b = (byte) 1;
-            obj = jb3Var.h(true, this);
-        } else {
-            if (b != 1) {
-                if (b != 2) {
-                    vrb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                break;
+            case 1:
+                dataSettingsActivity.a0 = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.A0(r9 == true ? 1 : 0);
+                    break;
                 }
-                th = this.a;
-                e9f.b(obj);
-                habVar = new ee9(((Number) obj).intValue(), th);
-                return new i68(habVar, Boolean.TRUE);
-            }
-            e9f.b(obj);
+                break;
+            default:
+                c91.n0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                cb3 cb3Var = new cb3(dataSettingsActivity2, b2);
+                cm.g3(cb3Var, 100L);
+                c91.k0(new pnc((Object) dataSettingsActivity2, (Object) cb3Var, System.currentTimeMillis(), (byte) 1));
+                break;
         }
-        habVar = (hab) obj;
-        return new i68(habVar, Boolean.TRUE);
     }
 }

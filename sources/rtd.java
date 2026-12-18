@@ -1,113 +1,64 @@
 // default package
 
-import java.io.StringReader;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserFactory;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class rtd {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+public final class rtd extends oa5 {
+    public final q2c F;
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005e, code lost:
-    
-        if (r6 == (-1)) goto L21;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static jj2 a(String str) {
-        XmlPullParser newPullParser = XmlPullParserFactory.newInstance().newPullParser();
-        newPullParser.setInput(new StringReader(str));
-        newPullParser.next();
-        if (!wef.c(newPullParser, "x:xmpmeta")) {
-            throw y68.a("Couldn't find xmp metadata", null);
-        }
-        zu5 zu5Var = bv5.b;
-        li9 li9Var = li9.e;
-        long j = -9223372036854775807L;
-        loop0: while (true) {
-            newPullParser.next();
-            byte b2 = 4;
-            if (wef.c(newPullParser, "rdf:Description")) {
-                int i = 0;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= 4) {
-                        break loop0;
-                    }
-                    String a2 = wef.a(newPullParser, a[i2]);
-                    if (a2 == null) {
-                        i2++;
-                    } else {
-                        if (Integer.parseInt(a2) != 1) {
-                            break;
-                        }
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= 4) {
-                                break;
-                            }
-                            String a3 = wef.a(newPullParser, b[i3]);
-                            if (a3 != null) {
-                                j = Long.parseLong(a3);
-                            } else {
-                                i3++;
-                            }
-                        }
-                        j = -9223372036854775807L;
-                        while (true) {
-                            if (i >= 2) {
-                                zu5 zu5Var2 = bv5.b;
-                                li9Var = li9.e;
-                                break;
-                            }
-                            String a4 = wef.a(newPullParser, c[i]);
-                            if (a4 != null) {
-                                li9Var = bv5.v(new bo7("image/jpeg", "Primary", 0L, 0L), new bo7("video/mp4", "MotionPhoto", Long.parseLong(a4), 0L));
-                                break;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            } else if (wef.c(newPullParser, "Container:Directory")) {
-                li9Var = b(newPullParser, "Container", "Item");
-            } else if (wef.c(newPullParser, "GContainer:Directory")) {
-                li9Var = b(newPullParser, "GContainer", "GContainerItem");
-            }
-            if (wef.b(newPullParser, "x:xmpmeta")) {
-                if (!li9Var.isEmpty()) {
-                    return new jj2(j, li9Var, b2);
-                }
-            }
-        }
-        return null;
+    public rtd(Context context, Looper looper, wk4 wk4Var, q2c q2cVar, wa5 wa5Var, xa5 xa5Var) {
+        super(v18.s4, wk4Var, wa5Var, xa5Var, context, looper);
+        this.F = q2cVar;
     }
 
-    public static li9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        yu5 p = bv5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (wef.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = wef.a(xmlPullParser, concat3);
-                String a3 = wef.a(xmlPullParser, concat4);
-                String a4 = wef.a(xmlPullParser, concat5);
-                String a5 = wef.a(xmlPullParser, concat6);
-                if (a2 == null || a3 == null) {
-                    return li9.e;
-                }
-                p.c(new bo7(a2, a3, a4 != null ? Long.parseLong(a4) : 0L, a5 != null ? Long.parseLong(a5) : 0L));
-            }
-        } while (!wef.b(xmlPullParser, concat2));
-        return p.f();
+    @Override // di0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof htd ? (htd) queryLocalInterface : new htd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override // di0
+    public final lf4[] f() {
+        return d4e.c;
+    }
+
+    @Override // di0
+    public final Bundle h() {
+        q2c q2cVar = this.F;
+        q2cVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = q2cVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override // di0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // di0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // di0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // di0
+    public final boolean p() {
+        return true;
     }
 }

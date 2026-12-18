@@ -1,17 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class rxf {
-    public final Integer a;
-    public final long b = System.currentTimeMillis();
-    public final Boolean c;
-    public long d;
-    public final byte e;
-
-    public rxf(mn8 mn8Var) {
-        this.e = mn8Var.a;
-        this.a = (Integer) mn8Var.b;
-        this.c = (Boolean) mn8Var.c;
-    }
+public abstract class rxf {
 }

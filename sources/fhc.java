@@ -1,57 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class fhc extends kt2 {
-    public final /* synthetic */ byte d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class fhc implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ khc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fhc(byte b) {
-        super((byte) 2);
-        this.d = b;
+    public fhc(khc khcVar, long j, int i) {
+        this.c = khcVar;
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // u6d
-    public final void H(Canvas canvas, i6d i6dVar) {
-        byte b = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bitmap a = i6dVar.a();
-                Paint paint = (Paint) this.a;
-                paint.setAlpha(i6dVar.a);
-                canvas.save();
-                canvas.concat(i6dVar.c);
-                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
-                canvas.restore();
-                b(canvas, i6dVar.c(), i6dVar);
-                break;
-            case 1:
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(i6dVar.b());
-                paint2.setAlpha(i6dVar.a);
-                canvas.drawRect(i6dVar.b, paint2);
-                b(canvas, i6dVar.c(), i6dVar);
-                break;
-            default:
-                Paint paint3 = (Paint) obj;
-                paint3.setColor(i6dVar.j);
-                paint3.setAlpha(i6dVar.a);
-                canvas.drawRect(i6dVar.b, paint3);
-                Paint paint4 = (Paint) this.c;
-                paint4.setShader(null);
-                paint4.setColor(i6dVar.e());
-                Bitmap bitmap = i6dVar.k;
-                paint4.setAlpha(i6dVar.a);
-                canvas.save();
-                canvas.concat(i6dVar.d);
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
-                canvas.restore();
-                break;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            khc khcVar = this.c;
+            ep7 messagesController = khcVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.W3(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                khcVar.c(this.b, i3, j);
+            }
         }
     }
 }

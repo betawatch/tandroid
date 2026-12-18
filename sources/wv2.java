@@ -1,77 +1,70 @@
 // default package
 
-import android.os.SystemClock;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wv2 implements OnSuccessListener, OnFailureListener, qhb {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class wv2 extends uv2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
 
-    public /* synthetic */ wv2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = str;
+    public wv2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
     }
 
-    @Override // qhb
-    public final void a(phb phbVar, boolean z) {
-        String str;
-        xhb xhbVar = (xhb) this.d;
-        String[] strArr = new String[1];
-        boolean[] zArr = new boolean[1];
-        int i = this.a;
-        lp3 lp3Var = null;
-        if (!z && phbVar != null && phbVar.a != null) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            try {
-                lp3Var = DictationAsr.t(phbVar.a, strArr, zArr);
-            } catch (Throwable th) {
-                cg4.e("Dictation: captions: can't hear the video", th);
-            }
-            StringBuilder l = ss9.l(i, "Dictation: captions: chunk ", " heard in ");
-            l.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-            l.append(" ms (decoded in ");
-            l.append(elapsedRealtime - this.b);
-            l.append(" ms): ");
-            if (lp3Var != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(lp3Var);
-                sb.append(zArr[0] ? "" : ", unsure");
-                str = sb.toString();
-            } else {
-                str = strArr[0];
-                if (str == null) {
-                    str = "no verdict";
-                }
-            }
-            ss9.r(str, l);
+    @Override // uv2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
         }
-        bm.f3(new rl7(xhbVar, i, z, this.c, lp3Var, zArr, phbVar, strArr));
+        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Float.isNaN(f) || Float.isInfinite(f)) {
+            return false;
+        }
+        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+        if (max == this.f) {
+            return false;
+        }
+        this.f = max;
+        editor.putFloat(e(), max);
+        return true;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, (String) this.d, exc);
+    @Override // uv2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        float f = this.f;
+        float f2 = this.d;
+        if (f == f2) {
+            return false;
+        }
+        this.f = f2;
+        editor.remove(e());
+        return true;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
+    @Override // uv2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            pj4.g(e, true);
+            this.f = this.d;
+        }
     }
 
-    public /* synthetic */ wv2(xhb xhbVar, int i, long j, int i2) {
-        this.d = xhbVar;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
+    public final float f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

@@ -1,86 +1,28 @@
 package org.telegram.ui.Components;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class a0 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ b0 b;
+public final class a0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ ThemeEditorView.EditorAlert a;
 
-    public a0(b0 b0Var, int i) {
-        this.b = b0Var;
-        this.a = i;
+    public a0(ThemeEditorView.EditorAlert editorAlert) {
+        this.a = editorAlert;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x007f A[LOOP:0: B:13:0x0075->B:15:0x007f, LOOP_END] */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        int i;
-        int i2;
-        int i3;
-        b0 b0Var = this.b;
-        EditTextBoldCursor[] editTextBoldCursorArr = b0Var.n;
-        ThemeEditorView.EditorAlert editorAlert = b0Var.J;
-        if (editorAlert.A1) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ThemeEditorView.EditorAlert editorAlert = this.a;
+        if (editorAlert.l1.getAdapter() == editorAlert.r1) {
+            g0 g0Var = editorAlert.o1.b;
+            g0Var.requestFocus();
+            cm.H3(g0Var);
         }
-        editorAlert.A1 = true;
-        int intValue = Utilities.z(editable.toString()).intValue();
-        int i4 = this.a;
-        if (intValue < 0) {
-            editTextBoldCursorArr[i4].setText("0");
-            EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[i4];
-            editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            intValue = 0;
-        } else if (intValue > 255) {
-            editTextBoldCursorArr[i4].setText("255");
-            EditTextBoldCursor editTextBoldCursor2 = editTextBoldCursorArr[i4];
-            editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
-            intValue = 255;
-        }
-        int b = b0Var.b();
-        if (i4 == 2) {
-            i = b & (-256);
-            i2 = intValue & uv7.d4;
-        } else if (i4 == 1) {
-            i = b & (-65281);
-            i2 = (intValue & uv7.d4) << 8;
-        } else {
-            if (i4 != 0) {
-                if (i4 == 3) {
-                    i = b & 16777215;
-                    i2 = (intValue & uv7.d4) << 24;
-                }
-                b0Var.c(b);
-                for (i3 = 0; i3 < ThemeEditorView.this.e.size(); i3++) {
-                    ((kzb) ThemeEditorView.this.e.get(i3)).e(b0Var.b(), false, true);
-                }
-                ThemeEditorView.this.c();
-                editorAlert.A1 = false;
-            }
-            i = b & (-16711681);
-            i2 = (intValue & uv7.d4) << 16;
-        }
-        b = i | i2;
-        b0Var.c(b);
-        while (i3 < ThemeEditorView.this.e.size()) {
-        }
-        ThemeEditorView.this.c();
+        editorAlert.k1.setVisibility(8);
+        editorAlert.t1.setVisibility(8);
         editorAlert.A1 = false;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

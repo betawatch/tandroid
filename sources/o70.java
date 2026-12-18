@@ -1,26 +1,17 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class o70 implements iz7 {
+public final class o70 implements j58 {
     public static final o70 a = new o70();
-    public static final se4 b = se4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final se4 c = se4.c("reason");
-    public static final se4 d = se4.c("frames");
-    public static final se4 e = se4.c("causedBy");
-    public static final se4 f = se4.c("overflowCount");
+    public static final fi4 b = fi4.c("files");
+    public static final fi4 c = fi4.c("orgId");
 
-    @Override // m64
+    @Override // g94
     public final void a(Object obj, Object obj2) {
-        c23 c23Var = (c23) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, ((ha0) c23Var).a);
-        ha0 ha0Var = (ha0) c23Var;
-        jz7Var.a(c, ha0Var.b);
-        jz7Var.a(d, ha0Var.c);
-        jz7Var.a(e, ha0Var.d);
-        jz7Var.e(f, ha0Var.e);
+        a33 a33Var = (a33) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, ((ca0) a33Var).a);
+        k58Var.a(c, ((ca0) a33Var).b);
     }
 }

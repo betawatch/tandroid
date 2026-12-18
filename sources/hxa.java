@@ -1,71 +1,34 @@
 // default package
 
-import java.util.Map;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class hxa implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final /* synthetic */ gxa c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hxa implements wd, qr7 {
+    public final /* synthetic */ m0b a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    public hxa(gxa gxaVar, Comparable comparable, Object obj) {
-        this.c = gxaVar;
-        this.a = comparable;
-        this.b = obj;
+    public /* synthetic */ hxa(m0b m0bVar, TL_stories.StoryItem storyItem) {
+        this.a = m0bVar;
+        this.b = storyItem;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((hxa) obj).a);
+    @Override // qr7
+    public final void a(String str) {
+        this.a.D0(this.b, str);
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null ? key == null : comparable.equals(key)) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null ? value == null : obj2.equals(value)) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        Comparable comparable = this.a;
-        int hashCode = comparable == null ? 0 : comparable.hashCode();
-        Object obj = this.b;
-        return hashCode ^ (obj != null ? obj.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        m0b m0bVar = this.a;
+        e eVar = m0bVar.i1;
+        eVar.getMessagesController().O1().r(arrayList, m0bVar.a1);
+        d51.b0(eVar).Q(R.raw.ic_delete, 36, on6.G(1, "StoriesDeleted", new Object[0])).j();
+        m0bVar.E(false);
     }
 }

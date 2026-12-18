@@ -1,81 +1,47 @@
 // default package
 
-import java.math.BigInteger;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.util.Arrays;
-import javax.crypto.Cipher;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class q7d {
-    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
-    public static final BigInteger b = BigInteger.valueOf(2);
-    public static vy0 c;
-    public static mo2 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q7d implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r7d b;
 
-    public static byte[] a(mo2 mo2Var, String str, int i, boolean z) {
-        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.putInt(bytes.length);
-        allocate.put(bytes);
-        allocate.putInt(i);
-        allocate.put(z ? (byte) 1 : (byte) 0);
-        byte[] array = allocate.array();
-        byte[] bArr = new byte[12];
-        new SecureRandom().nextBytes(bArr);
-        byte[] bArr2 = (byte[]) mo2Var.f;
-        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(1, new SecretKeySpec(bArr2, "AES"), new GCMParameterSpec(128, bArr));
-        byte[] doFinal = cipher.doFinal(array);
-        byte[] bArr3 = new byte[doFinal.length + 28];
-        System.arraycopy((byte[]) mo2Var.b, 0, bArr3, 0, 16);
-        System.arraycopy(bArr, 0, bArr3, 16, 12);
-        System.arraycopy(doFinal, 0, bArr3, 28, doFinal.length);
-        return bArr3;
+    public /* synthetic */ q7d(r7d r7dVar, byte b) {
+        this.a = b;
+        this.b = r7dVar;
     }
 
-    public static byte[] b(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length == 256) {
-            return byteArray;
-        }
-        if (byteArray.length == 257 && byteArray[0] == 0) {
-            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
-        }
-        if (byteArray.length >= 256) {
-            bbd.d(byteArray.length, "unexpected DH value size ");
-            return null;
-        }
-        byte[] bArr = new byte[256];
-        System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
-        return bArr;
-    }
-
-    public static String c(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b2 : bArr) {
-            sb.append(String.format("%02x", Byte.valueOf(b2)));
-        }
-        return sb.toString();
-    }
-
-    public static byte[] d(byte[]... bArr) {
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            for (byte[] bArr2 : bArr) {
-                messageDigest.update(bArr2);
-            }
-            return messageDigest.digest();
-        } catch (Exception e) {
-            vrb.c(e);
-            return null;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r7d r7dVar = this.b;
+        switch (b) {
+            case 0:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                r7dVar.d = intValue;
+                r7dVar.e = intValue;
+                r7dVar.f = intValue;
+                r7dVar.h = intValue;
+                r7dVar.n = intValue;
+                r7dVar.invalidate();
+                break;
+            default:
+                r7dVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r7dVar.d = cm.X1(floatValue, r7dVar.J, cm.M(56.0f));
+                r7dVar.e = cm.X1(floatValue, r7dVar.J, cm.M(36.0f));
+                r7dVar.f = cm.X1(floatValue, r7dVar.J, cm.M(60.0f));
+                r7dVar.h = cm.X1(floatValue, r7dVar.J, cm.M(36.0f));
+                r7dVar.n = cm.X1(floatValue, r7dVar.J, cm.M(64.0f));
+                r7dVar.r = cm.X1(floatValue, 0, cm.M(50.0f));
+                r7dVar.s = cm.X1(floatValue, 0, cm.M(20.0f));
+                r7dVar.w = cm.X1(floatValue, 0, 0);
+                r7dVar.x = cm.X1(floatValue, 0, cm.M(-20.0f));
+                r7dVar.y = cm.X1(floatValue, 0, cm.M(-40.0f));
+                r7dVar.invalidate();
+                break;
         }
     }
 }

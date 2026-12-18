@@ -1,26 +1,94 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kta extends rz2 {
-    public String a;
-    public ita b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ lta d;
-    public int e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class kta extends ImageSpan {
+    public static mlc b;
+    public final /* synthetic */ byte a = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kta(lta ltaVar, qz2 qz2Var) {
-        super(qz2Var);
-        this.d = ltaVar;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public kta() {
+        super(r0, 0);
+        mlc mlcVar = b;
+        if (mlcVar == null) {
+            mlcVar = new mlc(j6c.i2);
+            b = mlcVar;
+        }
+        float textSize = j6c.i2.getTextSize() * 0.89f;
+        int i = (int) (0.02f * textSize);
+        getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(null, null, this);
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = getDrawable();
+                canvas.save();
+                int i6 = paint.getFontMetricsInt().descent;
+                canvas.translate(f, ((i4 + i6) - ((i6 - r3.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
+                if (on6.a0) {
+                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
+                }
+                drawable.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+                break;
+        }
+    }
+
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                Rect bounds = getDrawable().getBounds();
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.descent;
+                    int i4 = fontMetricsInt2.ascent;
+                    int i5 = ((i3 - i4) / 2) + i4;
+                    int i6 = (bounds.bottom - bounds.top) / 2;
+                    int i7 = i5 - i6;
+                    fontMetricsInt.ascent = i7;
+                    fontMetricsInt.top = i7;
+                    int i8 = i5 + i6;
+                    fontMetricsInt.bottom = i8;
+                    fontMetricsInt.descent = i8;
+                }
+                return bounds.right;
+            default:
+                return getDrawable().getBounds().width();
+        }
+    }
+
+    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 1:
+                float textSize = textPaint.getTextSize() * 0.89f;
+                int i = (int) (0.02f * textSize);
+                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
+                super.updateDrawState(textPaint);
+                break;
+            default:
+                super.updateDrawState(textPaint);
+                break;
+        }
+    }
+
+    public /* synthetic */ kta(Drawable drawable) {
+        super(drawable);
     }
 }

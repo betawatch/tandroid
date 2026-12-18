@@ -1,153 +1,516 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Point;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class l35 extends jic {
-    public static final /* synthetic */ int b = 0;
+public final class l35 {
+    public static final int x;
+    public static final int y;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final c1 f;
+    public final k35 g;
+    public j35 h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public MotionEvent n;
+    public MotionEvent o;
+    public MotionEvent p;
+    public boolean q;
+    public float r;
+    public float s;
+    public float t;
+    public float u;
+    public boolean v;
+    public VelocityTracker w;
 
     static {
-        jic.h(new l35());
+        ViewConfiguration.getLongPressTimeout();
+        x = ViewConfiguration.getTapTimeout();
+        y = ViewConfiguration.getDoubleTapTimeout();
     }
 
-    public static kic i(int i, TL_stars.StarGift starGift, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        kic M = kic.M(l35.class);
-        M.v = 1;
-        M.A = i;
-        M.H = starGift;
-        M.e = z;
-        M.I = Boolean.valueOf(z2);
-        M.s = z4;
-        M.r = z3;
-        M.u = z5;
-        return M;
-    }
-
-    @Override // jic
-    public final void a(gg9 gg9Var, View view, kic kicVar) {
-        ((m35) view).e(kicVar.h, false);
-    }
-
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        m35 m35Var = (m35) view;
-        Object obj = kicVar.H;
-        boolean z2 = false;
-        if (obj instanceof k25) {
-            k25 k25Var = (k25) obj;
-            kd kdVar = m35Var.K;
-            TextView textView = m35Var.J;
-            TextView textView2 = m35Var.I;
-            TextView textView3 = m35Var.N;
-            j35 j35Var = m35Var.e;
-            mf0 mf0Var = m35Var.E;
-            TextView textView4 = m35Var.M;
-            int d = k25Var.d();
-            if (m35Var.l0 != k25Var) {
-                c8b h1 = m9b.h1(mf0Var, mf0Var.getImageReceiver(), d);
-                m35Var.O = h1;
-                h1.run();
-                m35Var.O = null;
-            }
-            j35Var.e(null);
-            j35Var.f(null);
-            j35Var.h(null);
-            textView2.setText(ki6.G(d, "Gift2Months", new Object[0]));
-            textView.setText(ki6.M0(2131743786, null));
-            textView2.setVisibility(0);
-            textView.setVisibility(0);
-            mf0Var.setTranslationY(-bm.M(8.0f));
-            m35Var.n.setVisibility(8);
-            m35Var.G.setVisibility(8);
-            if (k25Var.c == null && k25Var.d == null) {
-                textView3.setVisibility(8);
-            } else {
-                textView3.setTextColor(gyb.I.o() ? -1333971 : -2722014);
-                textView3.setVisibility(0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.E(k25Var.g(), ','));
-                spannableStringBuilder.setSpan(new hic(bm.o()), 0, spannableStringBuilder.length(), 33);
-                ip2[] ip2VarArr = new ip2[1];
-                textView3.setText(m9b.c1(false, ki6.V(null, null, 2131746672, spannableStringBuilder), 0.48f, ip2VarArr));
-                ip2VarArr[0].H = 0.8f;
-            }
-            FrameLayout.LayoutParams layoutParams = m35Var.F;
-            layoutParams.gravity = 49;
-            mf0Var.setLayoutParams(layoutParams);
-            textView4.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
-            textView4.setTextSize(1, 12.0f);
-            textView4.setText(k25Var.c());
-            m35Var.u0 = (byte) 0;
-            m35Var.L.setBackground(gyb.Y(bm.M(13.0f), 422810068));
-            textView4.setTextColor(-13397548);
-            ((ViewGroup.MarginLayoutParams) kdVar.getLayoutParams()).topMargin = bm.M(130.0f);
-            ((FrameLayout.LayoutParams) kdVar.getLayoutParams()).gravity = 49;
-            m35Var.l0 = k25Var;
-            m35Var.m0 = null;
-            m35Var.c0 = k25Var;
-            m35Var.d0 = null;
-            m35Var.f0 = false;
-            m35Var.g0 = null;
-            m35Var.h0 = false;
-            m35Var.i0 = false;
-            m35Var.j0 = false;
-            m35Var.R = null;
-            m35Var.S = null;
-            m35Var.d(false, false);
-            m35Var.l();
-        } else if (obj instanceof TL_stars.StarGift) {
-            TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-            boolean z3 = kicVar.e;
-            Object obj2 = kicVar.I;
-            m35Var.h(starGift, z3, obj2 instanceof Boolean ? ((Boolean) obj2).booleanValue() : false, kicVar.r, kicVar.s, kicVar.u);
-        } else if (obj instanceof TL_stars.SavedStarGift) {
-            z2 = m35Var.i((TL_stars.SavedStarGift) obj, kicVar.r, kicVar.s);
+    public l35(Context context, k35 k35Var) {
+        int scaledTouchSlop;
+        int i;
+        int i2;
+        this.f = new c1(this, (byte) 4);
+        this.g = k35Var;
+        if (k35Var instanceof j35) {
+            this.h = (j35) k35Var;
         }
-        if (kicVar.f) {
-            m35Var.c(kicVar.e, z2);
+        this.v = true;
+        if (context == null) {
+            i = ViewConfiguration.getTouchSlop();
+            this.d = ViewConfiguration.getMinimumFlingVelocity();
+            this.e = ViewConfiguration.getMaximumFlingVelocity();
+            i2 = 100;
+            scaledTouchSlop = i;
+        } else {
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
+            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
+            i = scaledTouchSlop2;
+            i2 = scaledDoubleTapSlop;
         }
-        m35Var.e(kicVar.h, z2);
-        m35Var.d.setAlpha(kicVar.g ? 1.0f : 0.65f);
-        m35Var.f.setAlpha(kicVar.g ? 1.0f : 0.5f);
+        this.a = i * i;
+        this.b = scaledTouchSlop * scaledTouchSlop;
+        this.c = i2 * i2;
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new m35(i, cybVar, context);
-    }
-
-    @Override // jic
-    public final boolean e(kic kicVar, kic kicVar2) {
-        if (kicVar.r != kicVar2.r) {
+    /* JADX WARN: Code restructure failed: missing block: B:187:0x0411, code lost:
+    
+        if (java.lang.Math.sqrt(java.lang.Math.pow(((r2.y + cm.m) / 2.0f) - r4.getY(), 2.0d) + java.lang.Math.pow((r2.x / 2.0f) - r4.getX(), 2.0d)) < cm.M(40.0f)) goto L233;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:193:0x046d, code lost:
+    
+        if (r2 > r5) goto L224;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:197:0x047a, code lost:
+    
+        if (r4 > r5) goto L229;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:204:0x04ab  */
+    /* JADX WARN: Removed duplicated region for block: B:207:0x04c2  */
+    /* JADX WARN: Removed duplicated region for block: B:229:0x0366  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean a(MotionEvent motionEvent) {
+        boolean z;
+        MotionEvent motionEvent2;
+        MotionEvent motionEvent3;
+        long j;
+        long j2;
+        boolean z2;
+        boolean z3;
+        MotionEvent motionEvent4;
+        boolean z4;
+        yr8 yr8Var;
+        ug7 ug7Var;
+        yr8 yr8Var2;
+        j35 j35Var;
+        boolean z5;
+        boolean onScroll;
+        int i;
+        int i2;
+        boolean z6;
+        int action = motionEvent.getAction();
+        MotionEvent motionEvent5 = this.o;
+        if (motionEvent5 != null) {
+            motionEvent5.recycle();
+        }
+        this.o = MotionEvent.obtain(motionEvent);
+        VelocityTracker velocityTracker = this.w;
+        if (velocityTracker == null) {
+            velocityTracker = VelocityTracker.obtain();
+            this.w = velocityTracker;
+        }
+        velocityTracker.addMovement(motionEvent);
+        int i3 = action & v18.d4;
+        boolean z7 = i3 == 6;
+        int actionIndex = z7 ? motionEvent.getActionIndex() : -1;
+        int pointerCount = motionEvent.getPointerCount();
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (int i4 = 0; i4 < pointerCount; i4++) {
+            if (actionIndex != i4) {
+                f += motionEvent.getX(i4);
+                f2 += motionEvent.getY(i4);
+            }
+        }
+        float f3 = z7 ? pointerCount - 1 : pointerCount;
+        float f4 = f / f3;
+        float f5 = f2 / f3;
+        k35 k35Var = this.g;
+        c1 c1Var = this.f;
+        if (i3 != 0) {
+            int i5 = this.e;
+            if (i3 == 1) {
+                boolean z8 = false;
+                this.i = false;
+                k35Var.x();
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                if (!this.q) {
+                    if (this.k) {
+                        c1Var.removeMessages(3);
+                        this.k = false;
+                    } else if (this.l) {
+                        boolean onSingleTapUp = k35Var.onSingleTapUp(motionEvent);
+                        if (this.j && (j35Var = this.h) != null) {
+                            ((PhotoViewer) j35Var).f1(motionEvent);
+                        }
+                        z8 = onSingleTapUp;
+                    } else {
+                        VelocityTracker velocityTracker2 = this.w;
+                        int pointerId = motionEvent.getPointerId(0);
+                        velocityTracker2.computeCurrentVelocity(1000, i5);
+                        float yVelocity = velocityTracker2.getYVelocity(pointerId);
+                        float xVelocity = velocityTracker2.getXVelocity(pointerId);
+                        float abs = Math.abs(yVelocity);
+                        int i6 = this.d;
+                        if (abs > i6 || Math.abs(xVelocity) > i6) {
+                            z8 = k35Var.onFling(this.n, motionEvent, xVelocity, yVelocity);
+                        }
+                    }
+                    z8 = false;
+                }
+                MotionEvent motionEvent6 = this.p;
+                if (motionEvent6 != null) {
+                    motionEvent6.recycle();
+                }
+                this.p = obtain;
+                VelocityTracker velocityTracker3 = this.w;
+                if (velocityTracker3 != null) {
+                    velocityTracker3.recycle();
+                    this.w = null;
+                }
+                this.q = false;
+                this.j = false;
+                c1Var.removeMessages(1);
+                c1Var.removeMessages(2);
+                return z8;
+            }
+            if (i3 != 2) {
+                if (i3 == 3) {
+                    c1Var.removeMessages(1);
+                    c1Var.removeMessages(2);
+                    c1Var.removeMessages(3);
+                    this.w.recycle();
+                    this.w = null;
+                    this.q = false;
+                    this.i = false;
+                    this.l = false;
+                    this.m = false;
+                    this.j = false;
+                    this.k = false;
+                    return false;
+                }
+                if (i3 == 5) {
+                    this.r = f4;
+                    this.t = f4;
+                    this.s = f5;
+                    this.u = f5;
+                    c1Var.removeMessages(1);
+                    c1Var.removeMessages(2);
+                    c1Var.removeMessages(3);
+                    this.q = false;
+                    this.l = false;
+                    this.m = false;
+                    this.j = false;
+                    this.k = false;
+                    return false;
+                }
+                if (i3 == 6) {
+                    this.r = f4;
+                    this.t = f4;
+                    this.s = f5;
+                    this.u = f5;
+                    this.w.computeCurrentVelocity(1000, i5);
+                    int actionIndex2 = motionEvent.getActionIndex();
+                    int pointerId2 = motionEvent.getPointerId(actionIndex2);
+                    float xVelocity2 = this.w.getXVelocity(pointerId2);
+                    float yVelocity2 = this.w.getYVelocity(pointerId2);
+                    for (int i7 = 0; i7 < pointerCount; i7++) {
+                        if (i7 != actionIndex2) {
+                            int pointerId3 = motionEvent.getPointerId(i7);
+                            if ((this.w.getYVelocity(pointerId3) * yVelocity2) + (this.w.getXVelocity(pointerId3) * xVelocity2) < 0.0f) {
+                                this.w.clear();
+                                return false;
+                            }
+                        }
+                    }
+                }
+            } else if (!this.k) {
+                int i8 = Build.VERSION.SDK_INT;
+                int classification = i8 >= 29 ? motionEvent.getClassification() : 0;
+                boolean hasMessages = c1Var.hasMessages(2);
+                float f6 = this.r - f4;
+                float f7 = this.s - f5;
+                if (this.q) {
+                    i = 29;
+                    onScroll = false;
+                    z5 = hasMessages;
+                } else {
+                    if (this.l) {
+                        int i9 = (int) (f4 - this.t);
+                        int i10 = (int) (f5 - this.u);
+                        int i11 = (i10 * i10) + (i9 * i9);
+                        boolean z9 = i8 >= 29 && classification == 1;
+                        int i12 = this.a;
+                        if (hasMessages && z9) {
+                            if (i11 > i12) {
+                                c1Var.removeMessages(2);
+                                i2 = i11;
+                                z5 = hasMessages;
+                                c1Var.sendMessageDelayed(c1Var.obtainMessage(2, 0, 0), (long) (ViewConfiguration.getLongPressTimeout() * 2.0f));
+                            } else {
+                                i2 = i11;
+                                z5 = hasMessages;
+                            }
+                            i12 = (int) (i12 * 4.0f);
+                        } else {
+                            i2 = i11;
+                            z5 = hasMessages;
+                        }
+                        int i13 = i2;
+                        if (i13 > i12) {
+                            onScroll = k35Var.onScroll(this.n, motionEvent, f6, f7);
+                            this.r = f4;
+                            this.s = f5;
+                            z6 = false;
+                            this.l = false;
+                            c1Var.removeMessages(3);
+                            c1Var.removeMessages(1);
+                            c1Var.removeMessages(2);
+                        } else {
+                            z6 = false;
+                            onScroll = false;
+                        }
+                        if (i13 > this.b) {
+                            this.m = z6;
+                        }
+                    } else {
+                        z5 = hasMessages;
+                        if (Math.abs(f6) >= 1.0f || Math.abs(f7) >= 1.0f) {
+                            onScroll = k35Var.onScroll(this.n, motionEvent, f6, f7);
+                            this.r = f4;
+                            this.s = f5;
+                        } else {
+                            i = 29;
+                            onScroll = false;
+                        }
+                    }
+                    i = 29;
+                }
+                if (i8 >= i && classification == 2 && z5) {
+                    c1Var.removeMessages(2);
+                    c1Var.sendMessage(c1Var.obtainMessage(2, 0, 0));
+                }
+                return onScroll;
+            }
             return false;
         }
-        Object obj = kicVar.H;
-        if (obj != null || kicVar2.H != null) {
-            if (obj instanceof k25) {
-                return obj == kicVar2.H;
-            }
-            if (obj instanceof TL_stars.StarGift) {
-                Object obj2 = kicVar2.H;
-                if (obj2 instanceof TL_stars.StarGift) {
-                    return ((TL_stars.StarGift) obj).id == ((TL_stars.StarGift) obj2).id;
+        this.j = false;
+        j35 j35Var2 = this.h;
+        if (j35Var2 != null) {
+            PhotoViewer photoViewer = (PhotoViewer) j35Var2;
+            if (photoViewer.R0.getVisibility() != 0) {
+                boolean[] zArr = photoViewer.A1;
+                if (!zArr[0] && !zArr[1]) {
+                    float x2 = motionEvent.getX();
+                    if ((x2 < Math.min(v18.S1, photoViewer.i0.getMeasuredWidth() / 8) || x2 > photoViewer.i0.getMeasuredWidth() - r4) && (ug7Var = photoViewer.V4) != null && ((!ug7.Q4(ug7Var.k) && ((yr8Var2 = photoViewer.j0) == null || !yr8Var2.y)) || SystemClock.elapsedRealtime() - photoViewer.y1 < 500 || !photoViewer.i(motionEvent))) {
+                        this.j = true;
+                    }
                 }
             }
-            if (obj instanceof TL_stars.SavedStarGift) {
-                Object obj3 = kicVar2.H;
-                if (obj3 instanceof TL_stars.SavedStarGift) {
-                    TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                    TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj3;
-                    return savedStarGift.gift.id == savedStarGift2.gift.id && savedStarGift.date == savedStarGift2.date && savedStarGift.saved_id == savedStarGift2.saved_id;
+            boolean hasMessages2 = c1Var.hasMessages(3);
+            if (hasMessages2) {
+                c1Var.removeMessages(3);
+            }
+            MotionEvent motionEvent7 = this.n;
+            int i14 = y;
+            if (motionEvent7 != null && (motionEvent3 = this.p) != null && hasMessages2 && this.m) {
+                long eventTime = motionEvent.getEventTime() - motionEvent3.getEventTime();
+                if (eventTime <= i14 && eventTime >= 40) {
+                    int x3 = ((int) motionEvent7.getX()) - ((int) motionEvent.getX());
+                    int y2 = ((int) motionEvent7.getY()) - ((int) motionEvent.getY());
+                    if ((y2 * y2) + (x3 * x3) < this.c) {
+                        this.q = true;
+                        j35 j35Var3 = this.h;
+                        MotionEvent motionEvent8 = this.n;
+                        PhotoViewer photoViewer2 = (PhotoViewer) j35Var3;
+                        if ((photoViewer2.J2 != null || ((yr8Var = photoViewer2.j0) != null && yr8Var.y)) && photoViewer2.o3) {
+                            long l0 = photoViewer2.l0();
+                            j = 0;
+                            long y0 = photoViewer2.y0();
+                            float x4 = motionEvent8.getX();
+                            int h0 = photoViewer2.h0(photoViewer2.w4) / 3;
+                            float f8 = h0 << 1;
+                            if (photoViewer2.i(motionEvent8)) {
+                                long j3 = x4 >= f8 ? l0 + 10000 : x4 < ((float) h0) ? l0 - 10000 : l0;
+                                if (l0 != j3) {
+                                    if (j3 > y0) {
+                                        j2 = y0;
+                                    } else {
+                                        if (j3 < 0) {
+                                            z2 = j3 >= -9000;
+                                            j2 = 0;
+                                            if (z2) {
+                                                photoViewer2.D1.c(true);
+                                                photoViewer2.D1.b(x4 < ((float) h0));
+                                                iyc iycVar = photoViewer2.D1;
+                                                long j4 = iycVar.o + 10000;
+                                                iycVar.o = j4;
+                                                iycVar.p = on6.G((int) (j4 / 1000), "Seconds", new Object[0]);
+                                                photoViewer2.C1(j2);
+                                                photoViewer2.i0.invalidate();
+                                                photoViewer2.t3.h(true, j2 / y0);
+                                                photoViewer2.u3.invalidate();
+                                            }
+                                            z3 = true;
+                                            this.h.getClass();
+                                            z = z3;
+                                            this.r = f4;
+                                            this.t = f4;
+                                            this.s = f5;
+                                            this.u = f5;
+                                            motionEvent2 = this.n;
+                                            if (motionEvent2 != null) {
+                                                motionEvent2.recycle();
+                                            }
+                                            this.n = MotionEvent.obtain(motionEvent);
+                                            this.l = true;
+                                            this.m = true;
+                                            this.i = true;
+                                            this.k = false;
+                                            if (this.v) {
+                                                c1Var.removeMessages(2);
+                                                c1Var.sendMessageDelayed(c1Var.obtainMessage(2, 0, 0), ViewConfiguration.getLongPressTimeout());
+                                            }
+                                            c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                                            return z | k35Var.onDown(motionEvent);
+                                        }
+                                        j2 = j3;
+                                    }
+                                    z2 = true;
+                                    if (z2) {
+                                    }
+                                    z3 = true;
+                                    this.h.getClass();
+                                    z = z3;
+                                    this.r = f4;
+                                    this.t = f4;
+                                    this.s = f5;
+                                    this.u = f5;
+                                    motionEvent2 = this.n;
+                                    if (motionEvent2 != null) {
+                                    }
+                                    this.n = MotionEvent.obtain(motionEvent);
+                                    this.l = true;
+                                    this.m = true;
+                                    this.i = true;
+                                    this.k = false;
+                                    if (this.v) {
+                                    }
+                                    c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                                    return z | k35Var.onDown(motionEvent);
+                                }
+                            }
+                        } else {
+                            j = 0;
+                        }
+                        if (photoViewer2.K6 && ((photoViewer2.c6 != 1.0f || (photoViewer2.a6 == 0.0f && photoViewer2.Z5 == 0.0f)) && photoViewer2.p6 == j && photoViewer2.p4 == 0)) {
+                            uq8 uq8Var = photoViewer2.a1[0];
+                            if (uq8Var == null || !uq8Var.p || uq8Var.h == -1) {
+                                motionEvent4 = motionEvent8;
+                            } else {
+                                Point point = cm.q;
+                                motionEvent4 = motionEvent8;
+                            }
+                            if (photoViewer2.c6 == 1.0f) {
+                                float x5 = cyb.x(3.0f, photoViewer2.c6, (motionEvent4.getX() - (photoViewer2.h0(photoViewer2.w4) / 2)) - photoViewer2.Z5, motionEvent4.getX() - (photoViewer2.h0(photoViewer2.w4) / 2));
+                                float x6 = cyb.x(3.0f, photoViewer2.c6, (motionEvent4.getY() - (photoViewer2.f0() / 2)) - photoViewer2.a6, motionEvent4.getY() - (photoViewer2.f0() / 2));
+                                photoViewer2.I2(3.0f);
+                                float f9 = photoViewer2.G6;
+                                if (x5 >= f9) {
+                                    f9 = photoViewer2.H6;
+                                }
+                                x5 = f9;
+                                float f10 = photoViewer2.I6;
+                                if (x6 >= f10) {
+                                    f10 = photoViewer2.J6;
+                                }
+                                x6 = f10;
+                                z4 = true;
+                                photoViewer2.b(3.0f, x5, x6, true);
+                            } else {
+                                z4 = true;
+                                photoViewer2.b(1.0f, 0.0f, 0.0f, true);
+                            }
+                            photoViewer2.Q6 = z4;
+                            photoViewer2.E0();
+                            z3 = true;
+                            this.h.getClass();
+                            z = z3;
+                            this.r = f4;
+                            this.t = f4;
+                            this.s = f5;
+                            this.u = f5;
+                            motionEvent2 = this.n;
+                            if (motionEvent2 != null) {
+                            }
+                            this.n = MotionEvent.obtain(motionEvent);
+                            this.l = true;
+                            this.m = true;
+                            this.i = true;
+                            this.k = false;
+                            if (this.v) {
+                            }
+                            c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                            return z | k35Var.onDown(motionEvent);
+                        }
+                        z3 = false;
+                        this.h.getClass();
+                        z = z3;
+                        this.r = f4;
+                        this.t = f4;
+                        this.s = f5;
+                        this.u = f5;
+                        motionEvent2 = this.n;
+                        if (motionEvent2 != null) {
+                        }
+                        this.n = MotionEvent.obtain(motionEvent);
+                        this.l = true;
+                        this.m = true;
+                        this.i = true;
+                        this.k = false;
+                        if (this.v) {
+                        }
+                        c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+                        return z | k35Var.onDown(motionEvent);
+                    }
                 }
             }
+            c1Var.sendEmptyMessageDelayed(3, i14);
         }
-        return kicVar.A == kicVar2.A && kicVar.e == kicVar2.e && kicVar.C == kicVar2.C && TextUtils.equals(kicVar.m, kicVar2.m);
+        z = false;
+        this.r = f4;
+        this.t = f4;
+        this.s = f5;
+        this.u = f5;
+        motionEvent2 = this.n;
+        if (motionEvent2 != null) {
+        }
+        this.n = MotionEvent.obtain(motionEvent);
+        this.l = true;
+        this.m = true;
+        this.i = true;
+        this.k = false;
+        if (this.v) {
+        }
+        c1Var.sendEmptyMessageAtTime(1, this.n.getDownTime() + x);
+        return z | k35Var.onDown(motionEvent);
+    }
+
+    public l35(Context context, PhotoViewer photoViewer) {
+        this(context, (k35) photoViewer);
     }
 }

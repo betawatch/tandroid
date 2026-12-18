@@ -1,56 +1,30 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface tqc {
-    boolean a();
+public final class tqc extends sqc {
+    @Override // sqc
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            nhc.n(e);
+            return null;
+        }
+    }
 
-    Surface b();
-
-    void c(float f);
-
-    void d(Surface surface, lwa lwaVar);
-
-    void e();
-
-    void f();
-
-    void g(is4 is4Var, long j, int i, List list);
-
-    void h(long j);
-
-    void i();
-
-    void j(int i);
-
-    void k();
-
-    boolean l(long j, tt6 tt6Var);
-
-    boolean m(is4 is4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(fpc fpcVar);
-
-    void t();
-
-    void u(pd3 pd3Var);
-
-    boolean v();
-
-    void w();
+    @Override // sqc
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
+    }
 }

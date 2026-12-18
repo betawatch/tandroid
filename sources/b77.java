@@ -1,58 +1,55 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.app.Dialog;
+import android.content.res.Configuration;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class b77 extends m77 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public class b77 extends dl3 {
+    public boolean E0 = false;
+    public eq F0;
+    public b87 G0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b77(zv0 zv0Var, zv0 zv0Var2, FrameLayout frameLayout, long j) {
-        super(zv0Var2, frameLayout, j, true);
-        this.F = zv0Var;
-    }
-
-    @Override // m77
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((zv0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
-            default:
-                u02 u02Var = (u02) obj;
-                zcb zcbVar = u02Var.M1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        u02Var.r1.L.setText("");
-                        break;
-                    }
-                } else if (zcbVar.getVisibility() != 4) {
-                    zcbVar.setVisibility(4);
-                    break;
-                }
-                break;
+    public b77() {
+        this.u0 = true;
+        Dialog dialog = this.z0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b77(u02 u02Var, e eVar, my0 my0Var, long j) {
-        super(eVar, my0Var, j, false);
-        this.F = u02Var;
+    @Override // dl3, ax4
+    public final void I() {
+        super.I();
+        eq eqVar = this.F0;
+        if (eqVar == null || this.E0) {
+            return;
+        }
+        ((a77) eqVar).i(false);
+    }
+
+    @Override // dl3
+    public final Dialog P() {
+        if (this.E0) {
+            v77 v77Var = new v77(n());
+            this.F0 = v77Var;
+            v77Var.i(this.G0);
+        } else {
+            this.F0 = new a77(n());
+        }
+        return this.F0;
+    }
+
+    @Override // ax4, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.Y = true;
+        eq eqVar = this.F0;
+        if (eqVar != null) {
+            if (this.E0) {
+                ((v77) eqVar).j();
+            } else {
+                ((a77) eqVar).s();
+            }
+        }
     }
 }

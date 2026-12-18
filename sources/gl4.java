@@ -1,54 +1,67 @@
 // default package
 
+import android.os.Environment;
 import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class gl4 extends na {
-    public CharSequence c;
-    public ti7 d;
-    public TLRPC.TL_dialogFilterSuggested e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class gl4 extends Thread {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gl4(n3b n3bVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = n3bVar;
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(hwa.d0)) {
+                    ArrayList f1 = cm.f1();
+                    int size = f1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) f1.get(i);
+                            if (file.getAbsolutePath().startsWith(hwa.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
+                }
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                pj4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                cm.f3(new b24((Object) this, (byte) 22));
+                break;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        ffa.o(e);
+                    }
+                } while (((n3b) this.b).j());
         }
-        if (!(obj instanceof gl4)) {
-            return false;
-        }
-        gl4 gl4Var = (gl4) obj;
-        int i = gl4Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, gl4Var.c)) {
-            return false;
-        }
-        int i3 = this.a;
-        if (i3 == 2) {
-            ti7 ti7Var = this.d;
-            boolean z = ti7Var == null;
-            ti7 ti7Var2 = gl4Var.d;
-            if (z != (ti7Var2 == null)) {
-                return false;
-            }
-            if (ti7Var != null && ti7Var.a != ti7Var2.a) {
-                return false;
-            }
-        }
-        if (i3 == 5) {
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
-            boolean z2 = tL_dialogFilterSuggested == null;
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = gl4Var.e;
-            if (z2 != (tL_dialogFilterSuggested2 == null)) {
-                return false;
-            }
-            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
-                return false;
-            }
-        }
-        return true;
+    }
+
+    public gl4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

@@ -1,333 +1,499 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.util.SparseArray;
+import android.graphics.drawable.BitmapDrawable;
+import android.util.Property;
+import android.view.ScaleGestureDetector;
+import android.view.View;
+import android.view.ViewConfiguration;
 import android.widget.ImageView;
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
+import j$.util.Objects;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class zt8 extends ImageView {
-    public static final /* synthetic */ int M = 0;
-    public Paint E;
-    public ImageReceiver F;
-    public qm G;
-    public float H;
-    public boolean I;
-    public boolean J;
-    public tf1 K;
-    public Integer L;
-    public final byte a;
-    public final float[] b;
-    public final b5b c;
-    public final cyb d;
-    public boolean e;
-    public final float f;
+public final class zt8 {
+    public final wt8 a;
+    public final vg3 b;
+    public byte c = 0;
+    public byte d = 0;
+    public nt4 e;
+    public boolean f;
+    public boolean g;
     public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public LinearGradient w;
-    Path x;
-    public Paint y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zt8(int i, cyb cybVar, Context context) {
-        super(context);
-        this.b = new float[3];
-        this.f = 1.0f;
-        this.h = false;
-        this.n = -1;
-        this.w = null;
-        this.x = new Path();
-        this.y = new Paint(1);
-        this.H = 1.0f;
-        this.a = i;
-        this.d = cybVar;
-        setImageResource(i == 0 ? R.drawable.msg_premium_lock2 : R.drawable.msg_mini_premiumlock);
-        if (i == 0) {
-            b5b b5bVar = new b5b(5);
-            this.c = b5bVar;
-            b5bVar.g();
-            b5bVar.L = false;
-            b5bVar.s = (byte) 4;
-            b5bVar.t = (byte) 4;
-            b5bVar.r = (byte) 2;
-            b5bVar.o = 0.1f;
-            b5bVar.c();
+    public zt8(vg3 vg3Var, wt8 wt8Var) {
+        this.b = vg3Var;
+        this.a = wt8Var;
+    }
+
+    public final void a(yvc yvcVar) {
+        nt4 nt4Var;
+        if (this.c != 1 || (nt4Var = this.e) == null) {
             return;
         }
-        if (i == 2) {
-            this.f = 0.8f;
-            this.y.setColor(gyb.v0(null, gyb.U6, false));
-        } else if (i == 3) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(R.drawable.msg_archive_hide);
-        } else if (i == 4) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(R.drawable.msg_limit_pin);
-        }
+        this.e = null;
+        this.c = (byte) 0;
+        nt4Var.O = true;
+        nt4Var.d();
+        cm.g3(new hm4(nt4Var, yvcVar, (byte) 15), 100L);
+        this.b.d();
     }
 
-    public final void a() {
-        if (!this.e || getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
+    public final void b() {
+        c(true, false);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        byte b = this.c;
+        if (b == 3) {
             return;
         }
-        int i = this.n;
-        float[] fArr = this.b;
-        Color.colorToHSV(i, fArr);
-        fArr[1] = fArr[1] * 1.0f;
-        if (fArr[2] > 0.7f) {
-            fArr[2] = 0.7f;
-        }
-        int HSVToColor = Color.HSVToColor(fArr);
-        int i2 = gyb.X5;
-        cyb cybVar = this.d;
-        int f = hp2.f(0.5f, HSVToColor, gyb.u0(i2, cybVar));
-        int f2 = hp2.f(0.4f, HSVToColor, gyb.u0(i2, cybVar));
-        if (this.w != null && this.r == f2 && this.s == f) {
+        this.c = (byte) 3;
+        this.f = z2;
+        nt4 nt4Var = this.e;
+        vg3 vg3Var = this.b;
+        wt8 wt8Var = this.a;
+        if (nt4Var == null) {
+            wt8Var.e0();
+            vg3Var.g(this, b);
             return;
         }
-        if (this.J) {
-            Paint paint = this.y;
-            this.E = paint;
-            paint.setAlpha(uv7.d4);
-            this.H = 0.0f;
+        this.e = null;
+        boolean z3 = z && b == 1;
+        Objects.requireNonNull(wt8Var);
+        pr8 pr8Var = new pr8(wt8Var, (byte) 10);
+        if (!nt4Var.O) {
+            nt4Var.O = true;
+            nt4Var.d();
+            j7b j7bVar = nt4Var.H;
+            if (j7bVar != null) {
+                j7bVar.d();
+                nt4Var.I.d();
+            }
+            if (z3 && nt4Var.i) {
+                AnimatorSet animatorSet = new AnimatorSet();
+                animatorSet.setDuration(250L);
+                animatorSet.setInterpolator(i83.f);
+                animatorSet.playTogether(ObjectAnimator.ofFloat(nt4Var.k, (Property<mt4, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(nt4Var.k, (Property<mt4, Float>) View.SCALE_X, 0.1f), ObjectAnimator.ofFloat(nt4Var.k, (Property<mt4, Float>) View.SCALE_Y, 0.1f));
+                animatorSet.addListener(new v5((Object) nt4Var, (Object) pr8Var, (byte) 23));
+                animatorSet.start();
+            } else {
+                nt4Var.f(pr8Var);
+            }
         }
-        this.y = new Paint(1);
-        float measuredHeight = getMeasuredHeight();
-        this.r = f2;
-        this.s = f;
-        LinearGradient linearGradient = new LinearGradient(0.0f, measuredHeight, 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
-        this.w = linearGradient;
-        this.y.setShader(linearGradient);
-        invalidate();
+        vg3Var.g(this, b);
     }
 
-    public ImageReceiver getImageReceiver() {
-        return this.F;
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        if (this.a != 0) {
-            a();
+    public final Bitmap d() {
+        Bitmap bitmap;
+        nt4 nt4Var = this.e;
+        if (nt4Var == null) {
+            return null;
+        }
+        try {
+            ImageView imageView = nt4Var.o;
+            if (imageView != null && imageView.getVisibility() == 0 && (nt4Var.o.getDrawable() instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) nt4Var.o.getDrawable()).getBitmap()) != null && !bitmap.isRecycled()) {
+                return bitmap.copy(bitmap.getConfig() != null ? bitmap.getConfig() : Bitmap.Config.ARGB_8888, false);
+            }
+            au8 au8Var = nt4Var.m;
+            if (au8Var == null || !au8Var.isAvailable()) {
+                return null;
+            }
+            return nt4Var.m.getBitmap();
+        } catch (Throwable th) {
+            pj4.g(th, true);
+            return null;
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        Paint paint = this.y;
-        if (paint != null && this.a != 2) {
-            paint.setShader(null);
-            this.y = null;
+    public final void e() {
+        nt4 nt4Var = this.e;
+        if (nt4Var != null) {
+            nt4Var.l();
         }
-        this.w = null;
-        this.J = false;
+        this.b.d();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0078  */
-    @Override // android.widget.ImageView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
+    public final boolean f() {
+        return this.c != 3;
+    }
+
+    public final boolean g() {
+        if (this.e == null) {
+            return false;
+        }
+        byte b = this.c;
+        return b == 1 || (b == 2 && this.d == 1);
+    }
+
+    public final void h() {
+        byte b = this.c;
+        if (b == 3) {
+            return;
+        }
+        if (b != 0) {
+            b();
+        } else {
+            this.c = (byte) 3;
+            this.b.g(this, 0);
+        }
+    }
+
+    public final au8 i(Activity activity, Bitmap bitmap, boolean z) {
+        vg3 vg3Var;
+        wt8 wt8Var;
+        float f;
         int i;
-        hm hmVar;
-        if (this.I) {
-            ImageReceiver imageReceiver = this.F;
-            if (imageReceiver == null || imageReceiver.n() == null) {
-                qm qmVar = this.G;
-                if (qmVar != null) {
-                    SparseArray sparseArray = qm.r;
-                    long h = qmVar.h();
-                    if (h != 0) {
-                        HashMap hashMap = qm.x;
-                        if (hashMap == null) {
-                            hashMap = new HashMap();
-                            qm.x = hashMap;
-                        }
-                        Integer num = (Integer) hashMap.get(Long.valueOf(h));
-                        if (num == null && (hmVar = qmVar.k) != null && hmVar.n() != null) {
-                            HashMap hashMap2 = qm.x;
-                            Long valueOf = Long.valueOf(h);
-                            Integer valueOf2 = Integer.valueOf(bm.J0(qmVar.k.n()));
-                            hashMap2.put(valueOf, valueOf2);
-                            num = valueOf2;
-                        }
-                        if (num != null) {
-                            i = num.intValue();
-                            if (i == 0) {
-                                this.I = false;
-                                setColor(i);
-                            } else {
-                                invalidate();
+        byte b;
+        if (this.c != 0) {
+            hpd.f(this.c, "startFloating in state ");
+            return null;
+        }
+        vg3 vg3Var2 = this.b;
+        ArrayList arrayList = (ArrayList) vg3Var2.c;
+        final byte b2 = 1;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            zt8 zt8Var = (zt8) arrayList.get(size);
+            if (zt8Var != this && zt8Var.g() && zt8Var.a.Q() == this.a.Q()) {
+                zt8Var.b();
+            }
+        }
+        final nt4 nt4Var = new nt4(this, activity);
+        this.e = nt4Var;
+        RectF rectF = new RectF();
+        wt8 wt8Var2 = nt4Var.b;
+        boolean z2 = nt4Var.d;
+        if (z2) {
+            float M = cm.M(126.0f);
+            SharedPreferences sharedPreferences = kt4.b(true).a;
+            float f2 = sharedPreferences.getFloat("x", -1.0f);
+            float f3 = sharedPreferences.getFloat("y", -1.0f);
+            float p = f2 != -1.0f ? nt4.p(f2, M) : (cm.q.x - M) - nt4.n();
+            float e = (f3 != -1.0f ? nt4.e(f3, M) : nt4.e(nt4.n() + a.getCurrentActionBarHeight(), M)) + cm.m;
+            rectF.set(p, e, p + M, M + e);
+            nt4Var.E = 1.0f;
+            nt4Var.D = 1.0f;
+        } else {
+            nt4.k(rectF, wt8Var2.V(), wt8Var2.i0());
+            nt4Var.D = kt4.b(z2).a.getFloat("scale_factor", 1.0f);
+            Point point = cm.q;
+            nt4Var.E = (Math.min(point.x, point.y) - (nt4.n() * 2.0f)) / nt4Var.i();
+        }
+        nt4Var.B = (int) rectF.width();
+        nt4Var.C = (int) rectF.height();
+        nt4Var.F = rectF.left;
+        nt4Var.G = rectF.top - cm.m;
+        int V = wt8Var2.V();
+        int i0 = wt8Var2.i0();
+        float f4 = ((V <= 0 || i0 <= 0) ? 0.5625f : ((float) i0) / ((float) V)) < 1.0f ? 0.6f : 0.45f;
+        iyc iycVar = nt4Var.J;
+        iycVar.q = f4;
+        iycVar.a();
+        j7b j7bVar = new j7b(nt4Var, nt4.X);
+        k7b k7bVar = new k7b();
+        k7bVar.a(0.75f);
+        k7bVar.b(650.0f);
+        j7bVar.m = k7bVar;
+        final byte b3 = 0;
+        j7bVar.a(new dy3() { // from class: et4
+            @Override // dy3
+            public final void a(j7b j7bVar2, boolean z3, float f5, float f6) {
+                byte b4 = b3;
+                nt4 nt4Var2 = nt4Var;
+                switch (b4) {
+                    case 0:
+                        kt4.b(nt4Var2.d).a.edit().putFloat("x", f5).apply();
+                        nt4Var2.a.b.d();
+                        break;
+                    default:
+                        kt4.b(nt4Var2.d).a.edit().putFloat("y", f5).apply();
+                        nt4Var2.a.b.d();
+                        break;
+                }
+            }
+        });
+        nt4Var.H = j7bVar;
+        j7b j7bVar2 = new j7b(nt4Var, nt4.Y);
+        k7b k7bVar2 = new k7b();
+        k7bVar2.a(0.75f);
+        k7bVar2.b(650.0f);
+        j7bVar2.m = k7bVar2;
+        j7bVar2.a(new dy3() { // from class: et4
+            @Override // dy3
+            public final void a(j7b j7bVar22, boolean z3, float f5, float f6) {
+                byte b4 = b2;
+                nt4 nt4Var2 = nt4Var;
+                switch (b4) {
+                    case 0:
+                        kt4.b(nt4Var2.d).a.edit().putFloat("x", f5).apply();
+                        nt4Var2.a.b.d();
+                        break;
+                    default:
+                        kt4.b(nt4Var2.d).a.edit().putFloat("y", f5).apply();
+                        nt4Var2.a.b.d();
+                        break;
+                }
+            }
+        });
+        nt4Var.I = j7bVar2;
+        Activity activity2 = nt4Var.c;
+        int scaledTouchSlop = ViewConfiguration.get(activity2).getScaledTouchSlop();
+        ScaleGestureDetector scaleGestureDetector = new ScaleGestureDetector(activity2, new k73(nt4Var, b2));
+        nt4Var.t = scaleGestureDetector;
+        scaleGestureDetector.setQuickScaleEnabled(false);
+        nt4Var.t.setStylusScaleEnabled(false);
+        nt4Var.u = new kn4(activity2, new jt4(nt4Var, scaledTouchSlop));
+        nt4Var.l = new ft4(nt4Var, activity2, b2);
+        mt4 mt4Var = new mt4(nt4Var, activity2);
+        nt4Var.k = mt4Var;
+        mt4Var.addView(nt4Var.l, zdf.c(-1.0f, -1));
+        ft4 ft4Var = nt4Var.l;
+        if (z2) {
+            ft4Var.setOutlineProvider(t2d.a);
+        } else {
+            float M2 = cm.M(10.0f);
+            tj tjVar = t2d.a;
+            ft4Var.setOutlineProvider(new r2d(0, M2));
+            m7c.h(j6c.Pg, null, nt4Var.l);
+        }
+        ft4 ft4Var2 = nt4Var.l;
+        boolean z3 = nt4Var.e;
+        ft4Var2.setClipToOutline(!z3);
+        ImageView imageView = new ImageView(activity2);
+        nt4Var.o = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+        nt4Var.o.setVisibility(8);
+        nt4Var.l.addView(nt4Var.o, zdf.c(-1.0f, -1));
+        byte b4 = 3;
+        if (z2) {
+            lt4 lt4Var = new lt4(nt4Var, activity2);
+            nt4Var.s = lt4Var;
+            nt4Var.l.addView(lt4Var, zdf.c(-1.0f, -1));
+            vg3Var = vg3Var2;
+            f = -1.0f;
+            wt8Var = wt8Var2;
+            i = -1;
+        } else {
+            iycVar.n = new ah3(nt4Var);
+            nt4Var.p = new ft4(nt4Var, activity2, b3);
+            ft4 ft4Var3 = nt4Var.p;
+            Objects.requireNonNull(ft4Var3);
+            nt4Var.K = new vfa(new cp4(ft4Var3, b4), true);
+            nt4Var.p.setWillNotDraw(false);
+            nt4Var.p.setAlpha(0.0f);
+            View view = new View(activity2);
+            view.setBackgroundColor(1275068416);
+            nt4Var.p.addView(view, zdf.c(-1.0f, -1));
+            int M3 = cm.M(8.0f);
+            ImageView imageView2 = new ImageView(activity2);
+            imageView2.setImageResource(R.drawable.pip_video_close);
+            int i2 = j6c.Qg;
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            m7c.s(imageView2, i2, null, mode);
+            vg3Var = vg3Var2;
+            int i3 = j6c.c6;
+            wt8Var = wt8Var2;
+            w2a c0 = j6c.c0(j6c.v0(null, i3, false), 1, -1);
+            i7c M4 = m7c.M(i3);
+            imageView2.setBackground(c0);
+            m7c.j(imageView2, c0, null, M4, null);
+            imageView2.setPadding(M3, M3, M3, M3);
+            imageView2.setOnClickListener(new View.OnClickListener() { // from class: ct4
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    LaunchActivity launchActivity;
+                    byte b5 = b3;
+                    nt4 nt4Var2 = nt4Var;
+                    switch (b5) {
+                        case 0:
+                            nt4Var2.a.c(true, true);
+                            break;
+                        case 1:
+                            zt8 zt8Var2 = nt4Var2.a;
+                            if (zt8Var2.c == 1) {
+                                vg3 vg3Var3 = zt8Var2.b;
+                                pr8 pr8Var = new pr8(zt8Var2, (byte) 11);
+                                if (vg3Var3.b && (launchActivity = (LaunchActivity) vg3Var3.f) != null && !cm.I1(launchActivity)) {
+                                    pr8Var.run();
+                                    break;
+                                } else {
+                                    ((ArrayList) vg3Var3.d).add(pr8Var);
+                                    if (((LaunchActivity) vg3Var3.f) != null && !vg3Var3.a) {
+                                        try {
+                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) vg3Var3.f).getClass());
+                                            intent.addFlags(TLObject.FLAG_28);
+                                            org.telegram.messenger.a.b.startActivity(intent);
+                                            break;
+                                        } catch (Exception e2) {
+                                            pj4.g(e2, true);
+                                            return;
+                                        }
+                                    }
+                                }
                             }
-                        }
+                            break;
+                        default:
+                            nt4Var2.r();
+                            break;
                     }
-                    i = 0;
-                    if (i == 0) {
-                    }
-                } else {
-                    invalidate();
                 }
-            } else {
-                this.I = false;
-                setColor(bm.J0(this.F.n()));
-            }
+            });
+            nt4Var.p.addView(imageView2, zdf.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
+            ImageView imageView3 = new ImageView(activity2);
+            imageView3.setImageResource(R.drawable.pip_video_expand);
+            m7c.s(imageView3, i2, null, mode);
+            final byte b5 = 1;
+            w2a c02 = j6c.c0(j6c.v0(null, i3, false), 1, -1);
+            i7c M5 = m7c.M(i3);
+            imageView3.setBackground(c02);
+            m7c.j(imageView3, c02, null, M5, null);
+            imageView3.setPadding(M3, M3, M3, M3);
+            imageView3.setOnClickListener(new View.OnClickListener() { // from class: ct4
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    LaunchActivity launchActivity;
+                    byte b52 = b5;
+                    nt4 nt4Var2 = nt4Var;
+                    switch (b52) {
+                        case 0:
+                            nt4Var2.a.c(true, true);
+                            break;
+                        case 1:
+                            zt8 zt8Var2 = nt4Var2.a;
+                            if (zt8Var2.c == 1) {
+                                vg3 vg3Var3 = zt8Var2.b;
+                                pr8 pr8Var = new pr8(zt8Var2, (byte) 11);
+                                if (vg3Var3.b && (launchActivity = (LaunchActivity) vg3Var3.f) != null && !cm.I1(launchActivity)) {
+                                    pr8Var.run();
+                                    break;
+                                } else {
+                                    ((ArrayList) vg3Var3.d).add(pr8Var);
+                                    if (((LaunchActivity) vg3Var3.f) != null && !vg3Var3.a) {
+                                        try {
+                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) vg3Var3.f).getClass());
+                                            intent.addFlags(TLObject.FLAG_28);
+                                            org.telegram.messenger.a.b.startActivity(intent);
+                                            break;
+                                        } catch (Exception e2) {
+                                            pj4.g(e2, true);
+                                            return;
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        default:
+                            nt4Var2.r();
+                            break;
+                    }
+                }
+            });
+            nt4Var.p.addView(imageView3, zdf.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
+            ImageView imageView4 = new ImageView(activity2);
+            nt4Var.q = imageView4;
+            m7c.s(imageView4, i2, null, mode);
+            m7c.R(nt4Var.q, j6c.c0(j6c.v0(null, i3, false), 1, -1), null, m7c.M(i3), null);
+            final byte b6 = 2;
+            nt4Var.q.setOnClickListener(new View.OnClickListener() { // from class: ct4
+                @Override // android.view.View.OnClickListener
+                public final void onClick(View view2) {
+                    LaunchActivity launchActivity;
+                    byte b52 = b6;
+                    nt4 nt4Var2 = nt4Var;
+                    switch (b52) {
+                        case 0:
+                            nt4Var2.a.c(true, true);
+                            break;
+                        case 1:
+                            zt8 zt8Var2 = nt4Var2.a;
+                            if (zt8Var2.c == 1) {
+                                vg3 vg3Var3 = zt8Var2.b;
+                                pr8 pr8Var = new pr8(zt8Var2, (byte) 11);
+                                if (vg3Var3.b && (launchActivity = (LaunchActivity) vg3Var3.f) != null && !cm.I1(launchActivity)) {
+                                    pr8Var.run();
+                                    break;
+                                } else {
+                                    ((ArrayList) vg3Var3.d).add(pr8Var);
+                                    if (((LaunchActivity) vg3Var3.f) != null && !vg3Var3.a) {
+                                        try {
+                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) vg3Var3.f).getClass());
+                                            intent.addFlags(TLObject.FLAG_28);
+                                            org.telegram.messenger.a.b.startActivity(intent);
+                                            break;
+                                        } catch (Exception e2) {
+                                            pj4.g(e2, true);
+                                            return;
+                                        }
+                                    }
+                                }
+                            }
+                            break;
+                        default:
+                            nt4Var2.r();
+                            break;
+                    }
+                }
+            });
+            nt4Var.q.setVisibility(wt8Var.y0() ? 0 : 8);
+            nt4Var.p.addView(nt4Var.q, zdf.e(38, 38, 17));
+            dt1 dt1Var = new dt1(nt4Var, activity2);
+            nt4Var.r = dt1Var;
+            dt1Var.setVisibility(wt8Var.y0() ? 0 : 8);
+            f = -1.0f;
+            i = -1;
+            nt4Var.p.addView(nt4Var.r, zdf.c(-1.0f, -1));
+            nt4Var.l.addView(nt4Var.p, zdf.c(-1.0f, -1));
         }
-        Paint paint = this.y;
-        if (paint != null) {
-            byte b = this.a;
-            if (b == 2) {
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2.0f, measuredWidth, this.y);
-            } else if (b == 0) {
-                if (this.n != 0) {
-                    canvas.drawPath(this.x, paint);
-                } else {
-                    yt8.d().f(-bm.M(24.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    canvas.drawPath(this.x, yt8.d().e());
-                }
-                tf1 tf1Var = this.K;
-                if (tf1Var == null) {
-                    tf1Var = new tf1();
-                    this.K = tf1Var;
-                }
-                tf1Var.f = getMeasuredWidth() / 2;
-                tf1 tf1Var2 = this.K;
-                tf1Var2.k = false;
-                Path path = this.x;
-                tf1Var2.c(this);
-                canvas.drawPath(path, tf1Var2.a);
-                if (tf1Var2.k) {
-                    canvas.drawPath(path, tf1Var2.c);
-                }
-                canvas.save();
-                canvas.clipPath(this.x);
-                this.c.d(canvas);
-                canvas.restore();
-                invalidate();
-            } else {
-                float measuredWidth2 = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                if (this.E == null) {
-                    this.H = 1.0f;
-                }
-                float f = this.H;
-                Paint paint2 = this.y;
-                if (f != 1.0f) {
-                    paint2.setAlpha((int) (f * 255.0f));
-                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, this.E);
-                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, this.y);
-                    float f2 = this.H + 0.10666667f;
-                    this.H = f2;
-                    if (f2 > 1.0f) {
-                        this.H = 1.0f;
-                        this.E = null;
-                    }
-                    invalidate();
-                    this.y.setAlpha(uv7.d4);
-                } else {
-                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, paint2);
-                }
+        View L = wt8Var.L();
+        nt4Var.n = L;
+        if (L != null) {
+            cm.E2(L);
+            nt4Var.l.addView(nt4Var.n, 0, zdf.c(f, i));
+        } else {
+            au8 au8Var = new au8(activity2);
+            nt4Var.m = au8Var;
+            if (z2 && !z3) {
+                au8Var.setScaleX(1.0166667f);
+                nt4Var.m.setScaleY(1.0166667f);
             }
+            nt4Var.l.addView(nt4Var.m, 0, zdf.c(-1.0f, -1));
         }
-        float f3 = this.f;
-        boolean z = f3 != 1.0f;
+        if (bitmap != null && nt4Var.m != null) {
+            nt4Var.o.setImageBitmap(bitmap);
+            nt4Var.o.setVisibility(0);
+            nt4Var.m.setFirstFrameCallback(new dt4(nt4Var, (byte) 3));
+        }
+        nt4Var.a();
         if (z) {
-            canvas.save();
-            canvas.scale(f3, f3, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            nt4Var.k.setAlpha(0.0f);
+            nt4Var.k.setScaleX(0.1f);
+            nt4Var.k.setScaleY(0.1f);
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.setDuration(250L);
+            animatorSet.setInterpolator(i83.f);
+            b = 1;
+            animatorSet.playTogether(ObjectAnimator.ofFloat(nt4Var.k, (Property<mt4, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(nt4Var.k, (Property<mt4, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(nt4Var.k, (Property<mt4, Float>) View.SCALE_Y, 1.0f));
+            animatorSet.start();
+        } else {
+            b = 1;
         }
-        super.onDraw(canvas);
-        if (z) {
-            canvas.restore();
-        }
-        this.J = true;
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.a != 0) {
-            a();
-            return;
-        }
-        this.x.rewind();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        Path path = this.x;
-        float width = rectF.width() / 2.0f;
-        float centerY = rectF.centerY();
-        float width2 = rectF.width() / 2.0f;
-        Path.Direction direction = Path.Direction.CW;
-        path.addCircle(width, centerY, width2, direction);
-        rectF.set((getMeasuredWidth() / 2.0f) + bm.M(2.5f), bm.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.O(0.2f), getMeasuredHeight());
-        this.x.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), direction);
-        this.x.close();
-        b5b b5bVar = this.c;
-        b5bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        b5bVar.a.inset(bm.M(6.0f), bm.M(6.0f));
-    }
-
-    public void setAnimatedEmojiDrawable(qm qmVar) {
-        this.G = qmVar;
-        if (qmVar != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setBlendWithColor(Integer num) {
-        this.L = num;
-    }
-
-    public void setColor(int i) {
-        this.h = true;
-        Integer num = this.L;
-        if (num != null) {
-            i = gyb.s(i, num.intValue());
-        }
-        if (this.n != i) {
-            this.n = i;
-            byte b = this.a;
-            if (b == 0 || b == 2) {
-                Paint paint = this.y;
-                if (paint != null) {
-                    paint.setColor(i);
-                }
-            } else {
-                a();
-            }
-            invalidate();
-        }
-    }
-
-    public void setImageReceiver(ImageReceiver imageReceiver) {
-        this.F = imageReceiver;
-        if (imageReceiver != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setLocked(boolean z) {
-        if (this.a != 0) {
-            setImageResource(z ? R.drawable.msg_mini_premiumlock : R.drawable.msg_mini_stickerstar);
-        }
+        nt4Var.l();
+        au8 au8Var2 = nt4Var.m;
+        this.c = b;
+        vg3Var.d();
+        return au8Var2;
     }
 }

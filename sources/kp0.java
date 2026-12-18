@@ -1,49 +1,30 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kp0 implements Runnable {
+public final /* synthetic */ class kp0 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ up0 b;
+    public final /* synthetic */ Comparator b;
 
-    public /* synthetic */ kp0(up0 up0Var, byte b) {
+    public /* synthetic */ kp0(Comparator comparator, byte b) {
         this.a = b;
-        this.b = up0Var;
+        this.b = comparator;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        byte b2 = 0;
-        up0 up0Var = this.b;
+        Comparator comparator = this.b;
         switch (b) {
             case 0:
-                up0Var.h0 = false;
-                up0Var.K0(true);
-                break;
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                up0Var.G0(countDownLatch, null);
-                up0Var.H0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                uv7.f(up0Var.T).d(new kp0(up0Var, (byte) 4));
-                break;
-            case 2:
-                up0Var.h0 = false;
-                up0Var.K0(true);
-                break;
-            case 3:
-                up0Var.h0 = false;
-                up0Var.K0(true);
-                break;
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             default:
-                bm.f3(new kp0(up0Var, b2));
-                break;
+                return comparator.compare(((c23) obj).a, ((c23) obj2).a);
         }
     }
 }

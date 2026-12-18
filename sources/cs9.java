@@ -1,29 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class cs9 extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cs9 implements zab, wvc {
+    public final /* synthetic */ it9 a;
 
-    static {
-        jic.h(new cs9());
+    public /* synthetic */ cs9(it9 it9Var) {
+        this.a = it9Var;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((ds9) view).g((wl0) kicVar.H, (bs9) kicVar.I);
+    @Override // zab
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+        this.a.r0(tL_starGiftUnique, j, z);
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new ds9(i, cybVar, context);
-    }
-
-    @Override // jic
-    public final boolean f() {
-        return false;
+    @Override // wvc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.v0((zqc) obj);
     }
 }

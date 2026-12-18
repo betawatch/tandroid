@@ -1,38 +1,45 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class hb1 {
-    public Serializable a;
-    public jb1 b;
-    public pm9 c;
-    public boolean d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class hb1 extends xn5 {
+    public final /* synthetic */ e A0;
+    public final /* synthetic */ int z0;
 
-    public final void a() {
-        this.d = true;
-        jb1 jb1Var = this.b;
-        if (jb1Var == null || !jb1Var.b.k(null)) {
-            return;
-        }
-        this.a = null;
-        this.b = null;
-        this.c = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hb1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.z0 = i;
+        this.A0 = eVar;
     }
 
-    public final void finalize() {
-        pm9 pm9Var;
-        jb1 jb1Var = this.b;
-        if (jb1Var != null) {
-            ib1 ib1Var = jb1Var.b;
-            if (!ib1Var.isDone()) {
-                ib1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+    @Override // xn5
+    public final void y0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.z0;
+        if (size == 1) {
+            TLRPC.User X1 = ep7.s1(i).X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = ep7.s1(i).Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = ep7.s1(i).o1(X1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new qn7((Object) this, i, (Object) X1, (byte) 2));
+                return;
             }
+            u5d.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new qn7(i, (Object) hashSet, (Object) this.A0, (byte) 3));
         }
-        if (this.d || (pm9Var = this.c) == null) {
-            return;
-        }
-        pm9Var.k(null);
+        finishFragment();
     }
 }

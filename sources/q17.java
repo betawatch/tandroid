@@ -1,29 +1,139 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class q17 extends hh9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final /* synthetic */ r17 z;
+public final /* synthetic */ class q17 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q17(r17 r17Var, View view) {
-        super(view);
-        this.z = r17Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
-        x4f.i(r17Var.r.n, progressBar);
+    public /* synthetic */ q17(l47 l47Var, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
+        this.a = (byte) 1;
+        this.b = l47Var;
+        this.c = j;
+        this.d = j2;
+        this.e = tL_channels_getMessages;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        long j2;
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                l47 l47Var = (l47) obj2;
+                int[] iArr = (int[]) obj;
+                l47Var.getClass();
+                for (int i3 = 0; i3 < 9; i3++) {
+                    if (iArr[i3] < 0) {
+                        iArr[i3] = 0;
+                    }
+                }
+                boolean z = tLObject instanceof Vector;
+                long j3 = this.c;
+                long j4 = this.d;
+                if (z) {
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
+                        TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
+                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
+                            i2 = 0;
+                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
+                            i2 = 1;
+                        } else {
+                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
+                                i = 2;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
+                                i = 3;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
+                                i = 4;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
+                                i = 5;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
+                                i = 6;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
+                                i = 7;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
+                                i = 8;
+                            } else {
+                                j = j3;
+                                j2 = j4;
+                                i4++;
+                                j3 = j;
+                                j4 = j2;
+                            }
+                            i2 = i;
+                        }
+                        int i5 = tL_messages_searchCounter.count;
+                        iArr[i2] = i5;
+                        long j5 = j3;
+                        long j6 = j4;
+                        l47Var.L1(i2, i5, j5, j6);
+                        j = j5;
+                        j2 = j6;
+                        i4++;
+                        j3 = j;
+                        j4 = j2;
+                    }
+                }
+                cm.f3(new p17(l47Var, j3, j4, iArr, (byte) 2));
+                break;
+            case 1:
+                l47 l47Var2 = (l47) obj2;
+                TLRPC.TL_channels_getMessages tL_channels_getMessages = (TLRPC.TL_channels_getMessages) obj;
+                long j7 = this.d;
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    l47.O1(messages_messages.messages);
+                    if (!messages_messages.messages.isEmpty()) {
+                        l47Var2.getMessagesController().M0(Long.valueOf(this.c));
+                        py5.T(messages_messages.messages);
+                        l47Var2.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
+                        l47Var2.getMessagesStorage().q1(messages_messages.users, messages_messages.chats, true, true);
+                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                        if (!arrayList.isEmpty()) {
+                            l47Var2.getMessagesStorage().a.b(new xn6((Object) l47Var2, (Object) arrayList, j7, (byte) 3));
+                            break;
+                        }
+                    }
+                }
+                l47Var2.getMessagesStorage().i2(j7, tL_channels_getMessages.id, false, -1, 0, false, null);
+                break;
+            case 2:
+                pcb pcbVar = (pcb) obj2;
+                yvc yvcVar = (yvc) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    ep7.s1(pcbVar.a).Z3((TLRPC.Updates) tLObject, false);
+                }
+                cm.f3(new de5(pcbVar, yvcVar, tL_error, tLObject, this.c, this.d));
+                break;
+            default:
+                cm.f3(new b45(obj2, tLObject, (TLObject) obj, this.c, this.d, (byte) 1));
+                break;
+        }
+    }
+
+    public /* synthetic */ q17(Object obj, Object obj2, long j, long j2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.c = j;
+        this.d = j2;
     }
 }

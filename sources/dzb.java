@@ -1,15 +1,14 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class dzb {
-    public final czb[] a = new czb[6];
-    public ArrayList b;
-    public ArrayList c;
-    public Drawable d;
-    public czb e;
-    public czb f;
+    public static final dzb a = new dzb();
+
+    public final fzb a(Looper looper, Handler.Callback callback) {
+        return new fzb(new Handler(looper, callback));
+    }
 }

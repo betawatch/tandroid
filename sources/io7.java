@@ -1,51 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class io7 implements lm7 {
-    public final float a;
-    public final ho7 b;
-    public final ho7 c;
+public final class io7 {
+    public final int a;
+    public final long b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e;
+    public int f;
+    public int g;
 
-    public io7(float f, ho7 ho7Var, ho7 ho7Var2) {
-        this.a = f;
-        this.b = ho7Var;
-        this.c = ho7Var2;
-    }
-
-    @Override // lm7
-    public final is4 a() {
-        return null;
-    }
-
-    @Override // lm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof io7)) {
-            return false;
+    public io7(int i, long j) {
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.f = -1;
+        this.a = i;
+        this.b = j;
+        if (this.c || this.d) {
+            return;
         }
-        io7 io7Var = (io7) obj;
-        return Float.compare(this.a, io7Var.a) == 0 && Objects.equals(this.b, io7Var.b) && Objects.equals(this.c, io7Var.c);
-    }
-
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        ho7 ho7Var = this.b;
-        int hashCode = (floatToIntBits + (ho7Var != null ? ho7Var.hashCode() : 0)) * 31;
-        ho7 ho7Var2 = this.c;
-        return hashCode + (ho7Var2 != null ? ho7Var2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override // lm7
-    public final void b(tz6 tz6Var) {
+        boolean isEmpty = arrayList.isEmpty();
+        this.c = true;
+        TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+        tL_messages_getCommonChats.user_id = ep7.s1(i).o1(j);
+        tL_messages_getCommonChats.max_id = arrayList.isEmpty() ? 0L : ((TLRPC.Chat) y40.g(1, arrayList)).id;
+        tL_messages_getCommonChats.limit = isEmpty ? 15 : 30;
+        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new el1((Object) this, (Object) r7, isEmpty, (byte) 10));
+        this.f = sendRequest;
+        int[] iArr = {sendRequest};
     }
 }

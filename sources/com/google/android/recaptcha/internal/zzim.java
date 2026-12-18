@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-final class zzim extends fqb implements jw4 {
+final class zzim extends gyb implements l05 {
     public static final /* synthetic */ int zze = 0;
     int zza;
     final /* synthetic */ zziz zzb;
@@ -13,35 +13,35 @@ final class zzim extends fqb implements jw4 {
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzim(zziz zzizVar, List list, zzip zzipVar, qz2 qz2Var) {
-        super(2, qz2Var);
+    public zzim(zziz zzizVar, List list, zzip zzipVar, v03 v03Var) {
+        super(2, v03Var);
         this.zzb = zzizVar;
         this.zzc = list;
         this.zzd = zzipVar;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        zzim zzimVar = new zzim(this.zzb, this.zzc, this.zzd, qz2Var);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        zzim zzimVar = new zzim(this.zzb, this.zzc, this.zzd, v03Var);
         zzimVar.zzf = obj;
         return zzimVar;
     }
 
-    @Override // jw4
+    @Override // l05
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzim) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
+        return ((zzim) create((q13) obj, (v03) obj2)).invokeSuspend(fsc.a);
     }
 
-    @Override // yg0
+    @Override // jh0
     public final Object invokeSuspend(Object obj) {
         Object zzh;
         int i = this.zza;
-        qjc qjcVar = qjc.a;
-        e9f.b(obj);
+        fsc fscVar = fsc.a;
+        wjf.b(obj);
         if (i != 0) {
-            return qjcVar;
+            return fscVar;
         }
-        l03 l03Var = (l03) this.zzf;
+        q13 q13Var = (q13) this.zzf;
         while (true) {
             zziz zzizVar = this.zzb;
             if (zzizVar.zza() < 0) {
@@ -49,8 +49,8 @@ final class zzim extends fqb implements jw4 {
             }
             List list = this.zzc;
             if (zzizVar.zza() < list.size()) {
-                u16 u16Var = (u16) l03Var.c().get(cm5.c);
-                if (!(u16Var != null ? u16Var.isActive() : true)) {
+                z66 z66Var = (z66) q13Var.c().get(bt7.b);
+                if (!(z66Var != null ? z66Var.isActive() : true)) {
                     break;
                 }
                 zzzu zzzuVar = (zzzu) list.get(zzizVar.zza());
@@ -58,11 +58,11 @@ final class zzim extends fqb implements jw4 {
                     zzip.zzf(this.zzd, zzzuVar, zzizVar);
                 } catch (Exception e) {
                     zzzuVar.zzk();
-                    d5e.a(zzzuVar.zzg());
+                    bge.a(zzzuVar.zzg());
                     List zzj = zzzuVar.zzj();
                     final zzip zzipVar = this.zzd;
-                    eo2.f(zzj, null, null, null, new vv4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
-                        @Override // vv4
+                    hp2.f(zzj, null, null, null, new xz4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
+                        @Override // xz4
                         public final Object invoke(Object obj2) {
                             ((zzzt) obj2).getClass();
                             return "";
@@ -71,15 +71,15 @@ final class zzim extends fqb implements jw4 {
                     zziz zzizVar2 = this.zzb;
                     this.zza = 1;
                     zzh = zzipVar.zzh(e, zzizVar2, this);
-                    m03 m03Var = m03.a;
-                    if (zzh == m03Var) {
-                        return m03Var;
+                    r13 r13Var = r13.a;
+                    if (zzh == r13Var) {
+                        return r13Var;
                     }
                 }
             } else {
                 break;
             }
         }
-        return qjcVar;
+        return fscVar;
     }
 }

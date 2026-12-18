@@ -1,42 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class zdc extends View {
-    public final /* synthetic */ byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zdc(Context context, byte b) {
-        super(context);
-        this.a = b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum zdc extends lfc {
+    public zdc() {
+        super("BeforeAttributeValue", 36);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                canvas.drawLine(ki6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, gyb.h0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        dec decVar = lfc.g0;
+        if (d == 0) {
+            vccVar.m(this);
+            vccVar.i.v((char) 65533);
+            vccVar.c = decVar;
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (bm.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        if (d != ' ') {
+            if (d == '\"') {
+                vccVar.c = lfc.e0;
+                return;
+            }
+            if (d != '`') {
+                gdc gdcVar = lfc.a;
+                if (d == 65535) {
+                    vccVar.l(this);
+                    vccVar.k();
+                    vccVar.c = gdcVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                if (d == '&') {
+                    qm1Var.q();
+                    vccVar.c = decVar;
+                    return;
+                }
+                if (d == '\'') {
+                    vccVar.c = lfc.f0;
+                    return;
+                }
+                switch (d) {
+                    case v18.w0 /* 60 */:
+                    case v18.x0 /* 61 */:
+                        break;
+                    case v18.y0 /* 62 */:
+                        vccVar.m(this);
+                        vccVar.k();
+                        vccVar.c = gdcVar;
+                        break;
+                    default:
+                        qm1Var.q();
+                        vccVar.c = decVar;
+                        break;
+                }
+                return;
+            }
+            vccVar.m(this);
+            vccVar.i.v(d);
+            vccVar.c = decVar;
         }
     }
 }

@@ -1,57 +1,55 @@
 // default package
 
-import android.util.Log;
-import java.util.Locale;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class vi0 {
-    public int a;
-    public String b;
-    public String c;
+public final class vi0 extends xd3 {
+    public long r;
+    public int s;
+    public byte w;
 
-    public vi0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
+    @Override // xd3, w21
+    public final void clear() {
+        super.clear();
+        this.s = 0;
+    }
+
+    public final boolean f(xd3 xd3Var) {
+        ByteBuffer byteBuffer;
+        nif.f(!xd3Var.getFlag(TLObject.FLAG_30));
+        nif.f(!xd3Var.hasSupplementalData());
+        nif.f(!xd3Var.isEndOfStream());
+        if (g()) {
+            if (this.s >= this.w) {
+                return false;
             }
-            sb2.append("] ");
-            sb = sb2.toString();
+            ByteBuffer byteBuffer2 = xd3Var.c;
+            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                    return false;
+                }
+            }
         }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        n7f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = xd3Var.e;
+            if (xd3Var.isKeyFrame()) {
+                setFlags(1);
+            }
         }
-        this.a = i;
+        ByteBuffer byteBuffer3 = xd3Var.c;
+        if (byteBuffer3 != null) {
+            c(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = xd3Var.e;
+        return true;
     }
 
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
-        }
-    }
-
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
-    }
-
-    public vi0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    public final boolean g() {
+        return this.s > 0;
     }
 }

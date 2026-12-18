@@ -1,58 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class fmb implements a31 {
-    public final float[] a = new float[2];
-    public final /* synthetic */ gmb b;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-    public fmb(gmb gmbVar) {
-        this.b = gmbVar;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class fmb extends FrameLayout implements c6c {
+    public f6c a;
+    public ShapeDrawable b;
+    public View c;
 
-    @Override // a31
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // a31
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // a31
-    public final int e(int i) {
-        smb smbVar = this.b.j0;
-        hf8 w = smbVar.w();
-        if (w == null) {
-            return 0;
+    @Override // c6c
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                j6c.A1(j6c.p1(0.12f, j6c.u0(j6c.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        ne8 ne8Var = w.D0;
-        gmb gmbVar = smbVar.s;
-        float[] fArr = this.a;
-        bm.s1(ne8Var, gmbVar, fArr);
-        return (int) (r3.getMeasuredHeight() - (fArr[1] + ne8Var.getMeasuredHeight()));
     }
 
-    @Override // a31
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // a31
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // a31
-    public final void b(float f) {
-    }
-
-    @Override // a31
-    public final void c(e41 e41Var) {
-    }
-
-    @Override // a31
-    public final void g(e41 e41Var) {
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

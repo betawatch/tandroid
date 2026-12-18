@@ -1,34 +1,34 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class sk3 extends n79 {
-    public final /* synthetic */ byte f0 = 1;
-    public final /* synthetic */ Object g0;
+public final class sk3 implements Interpolator {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sk3(dac dacVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
-        super(spannableStringBuilder, spannableStringBuilder2);
-        this.g0 = dacVar;
+    public /* synthetic */ sk3(byte b) {
+        this.a = b;
     }
 
-    @Override // n79
-    public final float d() {
-        byte b = this.f0;
-        Object obj = this.g0;
-        switch (b) {
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
             case 0:
-                return ((nm3) obj).a.getViewOffset();
+                if (f < 0.33f) {
+                    return (f / 0.33f) * 0.1f;
+                }
+                float f2 = f - 0.33f;
+                return f2 < 0.33f ? cyb.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+            case 1:
+                return f * f * f * f * f;
+            case 2:
+            case 3:
             default:
-                return ((dac) obj).O.n3;
+                float f3 = f - 1.0f;
+                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
+            case 4:
+                return (float) Math.pow(f, 2.0d);
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sk3(String str, String str2, nm3 nm3Var) {
-        super(str, str2);
-        this.g0 = nm3Var;
     }
 }

@@ -1,46 +1,11 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.o;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class lw extends View {
-    public final /* synthetic */ mw a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lw(mw mwVar, Activity activity) {
-        super(activity);
-        this.a = mwVar;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float i;
-        mw mwVar = this.a;
-        if (mwVar.e == null) {
-            return;
-        }
-        int b = mwVar.c.b();
-        int M = bm.M(4.0f) + ss9.x(6.0f, b - 1, bm.M(7.0f) * b);
-        float f = mwVar.x + mwVar.w;
-        if (M < getMeasuredWidth()) {
-            i = (getMeasuredWidth() - M) / 2.0f;
-        } else {
-            float M2 = bm.M(4.0f);
-            int M3 = bm.M(13.0f);
-            i = M2 - (Utilities.i(f - (((getMeasuredWidth() - bm.M(8.0f)) / 2) / M3), Math.max(0, (b - (r10 << 1)) - 1), 0.0f) * M3);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        for (int i2 = 0; i2 < mwVar.e.items.size(); i2++) {
-            float max = Math.max(0.0f, 1.0f - Math.abs(i2 - f));
-            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(bm.M(4.0f) + i + (bm.M(13.0f) * i2), getMeasuredHeight() / 2.0f, (bm.M(1.0f) * max) + bm.M(2.0f), o.D1);
-        }
-        canvas.restore();
-    }
+public final class lw {
+    public TL_iv.PageBlock a;
+    public FrameLayout b;
 }

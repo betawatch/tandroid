@@ -1,37 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class e5e extends xhe {
-    private static final e5e zzb;
-    private int zzd;
-    private i6e zze;
-    private i6e zzf;
-    private int zzg;
+public final class e5e implements j58 {
+    public static final e5e a = new e5e();
 
     static {
-        e5e e5eVar = new e5e();
-        zzb = e5eVar;
-        xhe.k(e5e.class, e5eVar);
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // xhe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new pqe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", t6e.b});
-        }
-        if (i2 == 3) {
-            return new e5e();
-        }
-        if (i2 == 4) {
-            return new z4e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

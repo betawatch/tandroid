@@ -1,559 +1,242 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.LayerDrawable;
-import android.location.Location;
-import android.location.LocationManager;
-import android.media.MediaCrypto;
-import android.media.MediaFormat;
-import android.os.Build;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Base64;
 import android.util.Log;
-import android.view.Surface;
-import com.google.android.gms.tasks.Tasks;
-import j$.util.Objects;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.concurrent.ExecutionException;
-import org.telegram.messenger.a;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import androidx.appcompat.widget.Toolbar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class eq {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+public abstract class eq extends hu2 {
+    public cq d;
+    public final dq e;
 
-    public eq(byte b) {
-        switch (b) {
-            case 1:
-                Paint paint = new Paint(1);
-                this.a = paint;
-                this.d = new RectF();
-                this.f = new Matrix();
-                Bitmap createBitmap = Bitmap.createBitmap(30, 40, Bitmap.Config.ARGB_8888);
-                this.c = createBitmap;
-                this.b = new Canvas(createBitmap);
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(createBitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
-                r();
-                break;
-            case 2:
-                this.a = new RectF();
-                this.b = new RectF();
-                this.c = new RectF();
-                this.d = new RectF();
-                break;
-            case 4:
-                this.a = new pd3((byte) 9);
-                this.c = new IdentityHashMap();
-                this.d = new ArrayList();
-                this.e = new ArrayList();
-                break;
-            case 8:
-                this.a = new ArrayList();
-                this.b = new ArrayList();
-                this.c = new ArrayList();
-                this.d = new ArrayList();
-                this.e = new ArrayList();
-                this.f = new ArrayList();
-                break;
-            default:
-                this.a = new int[]{R.drawable.abc_textfield_search_default_mtrl_alpha, R.drawable.abc_textfield_default_mtrl_alpha, R.drawable.abc_ab_share_pack_mtrl_alpha};
-                this.b = new int[]{R.drawable.abc_ic_commit_search_api_mtrl_alpha, R.drawable.abc_seekbar_tick_mark_material, R.drawable.abc_ic_menu_share_mtrl_alpha, R.drawable.abc_ic_menu_copy_mtrl_am_alpha, R.drawable.abc_ic_menu_cut_mtrl_alpha, R.drawable.abc_ic_menu_selectall_mtrl_alpha, R.drawable.abc_ic_menu_paste_mtrl_am_alpha};
-                this.c = new int[]{R.drawable.abc_textfield_activated_mtrl_alpha, R.drawable.abc_textfield_search_activated_mtrl_alpha, R.drawable.abc_cab_background_top_mtrl_alpha, R.drawable.abc_text_cursor_material, R.drawable.abc_text_select_handle_left_mtrl, R.drawable.abc_text_select_handle_middle_mtrl, R.drawable.abc_text_select_handle_right_mtrl};
-                this.d = new int[]{R.drawable.abc_popup_background_mtrl_mult, R.drawable.abc_cab_background_internal_bg, R.drawable.abc_menu_hardkey_panel_mtrl_mult};
-                this.e = new int[]{R.drawable.abc_tab_indicator_material, R.drawable.abc_textfield_search_material};
-                this.f = new int[]{R.drawable.abc_btn_check_material, R.drawable.abc_btn_radio_material, R.drawable.abc_btn_check_material_anim, R.drawable.abc_btn_radio_material_anim};
-                break;
-        }
-    }
-
-    public static boolean b(int[] iArr, int i) {
-        for (int i2 : iArr) {
-            if (i2 == i) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static ColorStateList d(Context context, int i) {
-        int c = n1c.c(context, R.attr.colorControlHighlight);
-        return new ColorStateList(new int[][]{n1c.b, n1c.d, n1c.c, n1c.f}, new int[]{n1c.b(context, R.attr.colorButtonNormal), hp2.k(c, i), hp2.k(c, i), i});
-    }
-
-    public static c67 e(r94 r94Var, bv5 bv5Var, c67 c67Var, i2c i2cVar) {
-        l2c y0 = r94Var.y0();
-        int A = r94Var.A();
-        Object l = y0.p() ? null : y0.l(A);
-        int b = (r94Var.j() || y0.p()) ? -1 : y0.f(A, i2cVar, false).b(smc.T(r94Var.n()) - i2cVar.e);
-        for (int i = 0; i < bv5Var.size(); i++) {
-            c67 c67Var2 = (c67) bv5Var.get(i);
-            if (i(c67Var2, l, r94Var.j(), r94Var.k0(), r94Var.L(), b)) {
-                return c67Var2;
-            }
-        }
-        if (bv5Var.isEmpty() && c67Var != null && i(c67Var, l, r94Var.j(), r94Var.k0(), r94Var.L(), b)) {
-            return c67Var;
-        }
-        return null;
-    }
-
-    public static LayerDrawable g(sm9 sm9Var, Context context, int i) {
-        BitmapDrawable bitmapDrawable;
-        BitmapDrawable bitmapDrawable2;
-        BitmapDrawable bitmapDrawable3;
-        int dimensionPixelSize = context.getResources().getDimensionPixelSize(i);
-        Drawable g = sm9Var.g(context, R.drawable.abc_star_black_48dp);
-        Drawable g2 = sm9Var.g(context, R.drawable.abc_star_half_black_48dp);
-        if ((g instanceof BitmapDrawable) && g.getIntrinsicWidth() == dimensionPixelSize && g.getIntrinsicHeight() == dimensionPixelSize) {
-            bitmapDrawable = (BitmapDrawable) g;
-            bitmapDrawable2 = new BitmapDrawable(bitmapDrawable.getBitmap());
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Type inference failed for: r2v2, types: [dq] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public eq(ContextThemeWrapper contextThemeWrapper, int i) {
+        super(contextThemeWrapper, r2);
+        int i2;
+        if (i == 0) {
+            TypedValue typedValue = new TypedValue();
+            contextThemeWrapper.getTheme().resolveAttribute(R.attr.dialogTheme, typedValue, true);
+            i2 = typedValue.resourceId;
         } else {
-            Bitmap createBitmap = Bitmap.createBitmap(dimensionPixelSize, dimensionPixelSize, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            g.setBounds(0, 0, dimensionPixelSize, dimensionPixelSize);
-            g.draw(canvas);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-            bitmapDrawable2 = new BitmapDrawable(createBitmap);
+            i2 = i;
         }
-        bitmapDrawable2.setTileModeX(Shader.TileMode.REPEAT);
-        if ((g2 instanceof BitmapDrawable) && g2.getIntrinsicWidth() == dimensionPixelSize && g2.getIntrinsicHeight() == dimensionPixelSize) {
-            bitmapDrawable3 = (BitmapDrawable) g2;
-        } else {
-            Bitmap createBitmap2 = Bitmap.createBitmap(dimensionPixelSize, dimensionPixelSize, Bitmap.Config.ARGB_8888);
-            Canvas canvas2 = new Canvas(createBitmap2);
-            g2.setBounds(0, 0, dimensionPixelSize, dimensionPixelSize);
-            g2.draw(canvas2);
-            bitmapDrawable3 = new BitmapDrawable(createBitmap2);
+        this.e = new i96() { // from class: dq
+            @Override // i96
+            public final boolean i(KeyEvent keyEvent) {
+                return eq.this.d(keyEvent);
+            }
+        };
+        qp c = c();
+        if (i == 0) {
+            TypedValue typedValue2 = new TypedValue();
+            contextThemeWrapper.getTheme().resolveAttribute(R.attr.dialogTheme, typedValue2, true);
+            i = typedValue2.resourceId;
         }
-        LayerDrawable layerDrawable = new LayerDrawable(new Drawable[]{bitmapDrawable, bitmapDrawable3, bitmapDrawable2});
-        layerDrawable.setId(0, android.R.id.background);
-        layerDrawable.setId(1, android.R.id.secondaryProgress);
-        layerDrawable.setId(2, android.R.id.progress);
-        return layerDrawable;
+        ((cq) c).g0 = i;
+        c.a();
     }
 
-    public static boolean i(c67 c67Var, Object obj, boolean z, int i, int i2, int i3) {
-        Object obj2 = c67Var.a;
-        int i4 = c67Var.b;
-        if (!obj2.equals(obj)) {
-            return false;
-        }
-        if (z && i4 == i && c67Var.c == i2) {
-            return true;
-        }
-        return !z && i4 == -1 && c67Var.e == i3;
+    @Override // hu2, android.app.Dialog
+    public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        cq cqVar = (cq) c();
+        cqVar.k();
+        ((ViewGroup) cqVar.N.findViewById(android.R.id.content)).addView(view, layoutParams);
+        cqVar.h.a(cqVar.f.getCallback());
     }
 
-    public static void m(Drawable drawable, int i, PorterDuff.Mode mode) {
-        PorterDuffColorFilter h;
-        int[] iArr = cu3.a;
-        Drawable mutate = drawable.mutate();
-        if (mode == null) {
-            mode = fq.b;
+    public final qp c() {
+        cq cqVar = this.d;
+        if (cqVar != null) {
+            return cqVar;
         }
-        PorterDuff.Mode mode2 = fq.b;
-        synchronized (fq.class) {
-            h = sm9.h(i, mode);
-        }
-        mutate.setColorFilter(h);
+        int i = qp.a;
+        cq cqVar2 = new cq(this, this);
+        this.d = cqVar2;
+        return cqVar2;
     }
 
-    public final void a(kq kqVar, c67 c67Var, l2c l2cVar) {
-        if (c67Var != null) {
-            if (l2cVar.b(c67Var.a) != -1) {
-                kqVar.w(c67Var, l2cVar);
+    public final boolean d(KeyEvent keyEvent) {
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public void dismiss() {
+        super.dismiss();
+        cq cqVar = (cq) c();
+        eq eqVar = cqVar.d;
+        if (cqVar.l0) {
+            cqVar.f.getDecorView().removeCallbacks(cqVar.n0);
+        }
+        cqVar.d0 = true;
+        if (cqVar.f0 != -100) {
+            eq eqVar2 = cqVar.d;
+        }
+        cq.u0.remove(cqVar.d.getClass().getName());
+        yp ypVar = cqVar.j0;
+        if (ypVar != null) {
+            ypVar.c();
+        }
+        yp ypVar2 = cqVar.k0;
+        if (ypVar2 != null) {
+            ypVar2.c();
+        }
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        return pdf.a(this.e, getWindow().getDecorView(), this, keyEvent);
+    }
+
+    @Override // android.app.Dialog
+    public final View findViewById(int i) {
+        cq cqVar = (cq) c();
+        cqVar.k();
+        return cqVar.f.findViewById(i);
+    }
+
+    @Override // android.app.Dialog
+    public final void invalidateOptionsMenu() {
+        cq cqVar = (cq) c();
+        if (cqVar.n != null) {
+            cqVar.p().getClass();
+            cqVar.q(0);
+        }
+    }
+
+    @Override // hu2, android.app.Dialog
+    public void onCreate(Bundle bundle) {
+        cq cqVar = (cq) c();
+        LayoutInflater from = LayoutInflater.from(cqVar.e);
+        if (from.getFactory() == null) {
+            from.setFactory2(cqVar);
+        } else if (!(from.getFactory2() instanceof cq)) {
+            Log.i("AppCompatDelegate", "The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's");
+        }
+        super.onCreate(bundle);
+        c().a();
+    }
+
+    @Override // hu2, android.app.Dialog
+    public final void onStop() {
+        v3d v3dVar;
+        super.onStop();
+        gnd p = ((cq) c()).p();
+        if (p == null || (v3dVar = p.s) == null) {
+            return;
+        }
+        v3dVar.a();
+    }
+
+    @Override // hu2, android.app.Dialog
+    public final void setContentView(int i) {
+        cq cqVar = (cq) c();
+        cqVar.k();
+        ViewGroup viewGroup = (ViewGroup) cqVar.N.findViewById(android.R.id.content);
+        viewGroup.removeAllViews();
+        LayoutInflater.from(cqVar.e).inflate(i, viewGroup);
+        cqVar.h.a(cqVar.f.getCallback());
+    }
+
+    @Override // android.app.Dialog
+    public void setTitle(int i) {
+        super.setTitle(i);
+        qp c = c();
+        String string = getContext().getString(i);
+        cq cqVar = (cq) c;
+        cqVar.r = string;
+        ActionBarOverlayLayout actionBarOverlayLayout = cqVar.s;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setWindowTitle(string);
+            return;
+        }
+        gnd gndVar = cqVar.n;
+        if (gndVar == null) {
+            TextView textView = cqVar.O;
+            if (textView != null) {
+                textView.setText(string);
                 return;
             }
-            l2c l2cVar2 = (l2c) ((qi9) this.c).get(c67Var);
-            if (l2cVar2 != null) {
-                kqVar.w(c67Var, l2cVar2);
-            }
-        }
-    }
-
-    public final void c() {
-        ((LocationManager) this.b).removeUpdates((ck6) this.c);
-        ((LocationManager) this.b).removeUpdates((ck6) this.d);
-        this.f = null;
-        this.e = null;
-    }
-
-    public final lu6 f(lu6 lu6Var) {
-        ArrayList arrayList = (ArrayList) this.d;
-        if (lu6Var == null) {
-            return null;
-        }
-        for (int i = 0; i < arrayList.size(); i++) {
-            lu6 lu6Var2 = (lu6) arrayList.get(i);
-            if (lu6Var2 == lu6Var || (lu6Var2.a == lu6Var.a && lu6Var2.b == lu6Var.b)) {
-                return lu6Var2;
-            }
-        }
-        return null;
-    }
-
-    public final ColorStateList h(Context context, int i) {
-        if (i == R.drawable.abc_edit_text_material) {
-            return td.e(context, R.color.abc_tint_edittext);
-        }
-        if (i == R.drawable.abc_switch_track_mtrl_alpha) {
-            return td.e(context, R.color.abc_tint_switch_track);
-        }
-        if (i != R.drawable.abc_switch_thumb_material) {
-            if (i == R.drawable.abc_btn_default_mtrl_shape) {
-                return d(context, n1c.c(context, R.attr.colorButtonNormal));
-            }
-            if (i == R.drawable.abc_btn_borderless_material) {
-                return d(context, 0);
-            }
-            if (i == R.drawable.abc_btn_colored_material) {
-                return d(context, n1c.c(context, R.attr.colorAccent));
-            }
-            if (i == R.drawable.abc_spinner_mtrl_am_alpha || i == R.drawable.abc_spinner_textfield_background_material) {
-                return td.e(context, R.color.abc_tint_spinner);
-            }
-            if (b((int[]) this.b, i)) {
-                return n1c.d(context, R.attr.colorControlNormal);
-            }
-            if (b((int[]) this.e, i)) {
-                return td.e(context, R.color.abc_tint_default);
-            }
-            if (b((int[]) this.f, i)) {
-                return td.e(context, R.color.abc_tint_btn_checkable);
-            }
-            if (i == R.drawable.abc_seekbar_thumb_material) {
-                return td.e(context, R.color.abc_tint_seek_thumb);
-            }
-            return null;
-        }
-        int[][] iArr = new int[3][];
-        int[] iArr2 = new int[3];
-        ColorStateList d = n1c.d(context, R.attr.colorSwitchThumbNormal);
-        if (d == null || !d.isStateful()) {
-            iArr[0] = n1c.b;
-            iArr2[0] = n1c.b(context, R.attr.colorSwitchThumbNormal);
-            iArr[1] = n1c.e;
-            iArr2[1] = n1c.c(context, R.attr.colorControlActivated);
-            iArr[2] = n1c.f;
-            iArr2[2] = n1c.c(context, R.attr.colorSwitchThumbNormal);
-        } else {
-            int[] iArr3 = n1c.b;
-            iArr[0] = iArr3;
-            iArr2[0] = d.getColorForState(iArr3, 0);
-            iArr[1] = n1c.e;
-            iArr2[1] = n1c.c(context, R.attr.colorControlActivated);
-            iArr[2] = n1c.f;
-            iArr2[2] = d.getDefaultColor();
-        }
-        return new ColorStateList(iArr, iArr2);
-    }
-
-    public final void j(float f, float f2, float f3, float f4) {
-        RectF rectF = bm.P;
-        rectF.set(f, f2, f3, f4);
-        RectF rectF2 = (RectF) this.d;
-        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
             return;
         }
-        rectF2.set(rectF);
-        r();
-    }
-
-    public final void k(String str, Bundle bundle, boolean z) {
-        String str2;
-        String str3;
-        bundle.putString("scope", "*");
-        bundle.putString("sender", str);
-        bundle.putString("subtype", str);
-        jm4 jm4Var = (jm4) this.a;
-        jm4Var.a();
-        bundle.putString("gmp_app_id", jm4Var.c.b);
-        bundle.putString("gmsv", Integer.toString(((mm7) this.b).c()));
-        bundle.putString("osv", Integer.toString(Build.VERSION.SDK_INT));
-        bundle.putString("app_ver", ((mm7) this.b).a());
-        mm7 mm7Var = (mm7) this.b;
-        synchronized (mm7Var) {
-            if (((String) mm7Var.e) == null) {
-                mm7Var.f();
-            }
-            str2 = (String) mm7Var.e;
-        }
-        bundle.putString("app_ver_name", str2);
-        jm4 jm4Var2 = (jm4) this.a;
-        jm4Var2.a();
-        try {
-            str3 = Base64.encodeToString(MessageDigest.getInstance("SHA-1").digest(jm4Var2.b.getBytes()), 11);
-        } catch (NoSuchAlgorithmException unused) {
-            str3 = "[HASH-ERROR]";
-        }
-        bundle.putString("firebase-app-name-hash", str3);
-        if (z) {
-            jm4 jm4Var3 = (jm4) this.a;
-            jm4Var3.a();
-            bundle.putString("Goog-Api-Key", jm4Var3.c.a);
-        }
-        try {
-            String str4 = ((ib0) Tasks.await(((rm4) ((sm4) this.f)).f())).a;
-            if (TextUtils.isEmpty(str4)) {
-                Log.w("FirebaseMessaging", "FIS auth token is empty");
-            } else {
-                bundle.putString("Goog-Firebase-Installations-Auth", str4);
-            }
-        } catch (InterruptedException | ExecutionException e) {
-            Log.e("FirebaseMessaging", "Failed to get FIS auth token", e);
-        }
-        bundle.putString("appid", (String) Tasks.await(((rm4) ((sm4) this.f)).e()));
-        bundle.putString("cliv", "fcm-25.1.3");
-        em5 em5Var = (em5) ((d69) this.e).get();
-        ig3 ig3Var = (ig3) ((d69) this.d).get();
-        if (em5Var == null || ig3Var == null) {
+        dgc dgcVar = (dgc) gndVar.e;
+        if (dgcVar.g) {
             return;
         }
-        int a = ((de3) em5Var).a();
-        int i = 1;
-        if (a != 1) {
-            if (a == 1) {
-                i = 0;
-            } else if (a != 2) {
-                i = 3;
-                if (a == 3) {
-                    i = 2;
-                } else if (a != 4) {
-                    throw null;
+        Toolbar toolbar = dgcVar.a;
+        dgcVar.h = string;
+        if ((dgcVar.b & 8) != 0) {
+            toolbar.setTitle(string);
+            if (dgcVar.g) {
+                c2d.m(toolbar.getRootView(), string);
+            }
+        }
+    }
+
+    @Override // hu2, android.app.Dialog
+    public final void setContentView(View view) {
+        cq cqVar = (cq) c();
+        cqVar.k();
+        ViewGroup viewGroup = (ViewGroup) cqVar.N.findViewById(android.R.id.content);
+        viewGroup.removeAllViews();
+        viewGroup.addView(view);
+        cqVar.h.a(cqVar.f.getCallback());
+    }
+
+    @Override // hu2, android.app.Dialog
+    public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        cq cqVar = (cq) c();
+        cqVar.k();
+        ViewGroup viewGroup = (ViewGroup) cqVar.N.findViewById(android.R.id.content);
+        viewGroup.removeAllViews();
+        viewGroup.addView(view, layoutParams);
+        cqVar.h.a(cqVar.f.getCallback());
+    }
+
+    @Override // android.app.Dialog
+    public void setTitle(CharSequence charSequence) {
+        super.setTitle(charSequence);
+        cq cqVar = (cq) c();
+        cqVar.r = charSequence;
+        ActionBarOverlayLayout actionBarOverlayLayout = cqVar.s;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setWindowTitle(charSequence);
+            return;
+        }
+        gnd gndVar = cqVar.n;
+        if (gndVar != null) {
+            dgc dgcVar = (dgc) gndVar.e;
+            if (dgcVar.g) {
+                return;
+            }
+            Toolbar toolbar = dgcVar.a;
+            dgcVar.h = charSequence;
+            if ((dgcVar.b & 8) != 0) {
+                toolbar.setTitle(charSequence);
+                if (dgcVar.g) {
+                    c2d.m(toolbar.getRootView(), charSequence);
+                    return;
                 }
+                return;
             }
-            bundle.putString("Firebase-Client-Log-Type", Integer.toString(i));
-            bundle.putString("Firebase-Client", ig3Var.a());
-        }
-    }
-
-    public final void l(float f, float f2, float f3, float f4) {
-        Matrix matrix = (Matrix) this.f;
-        matrix.reset();
-        Bitmap bitmap = (Bitmap) this.c;
-        matrix.postRotate(f4, bitmap.getWidth() / 2.0f, bitmap.getHeight() / 2.0f);
-        matrix.postScale(f3, f3);
-        matrix.postTranslate(f, f2);
-        ((BitmapShader) this.e).setLocalMatrix(matrix);
-    }
-
-    public final void n() {
-        LocationManager locationManager = (LocationManager) this.b;
-        if (locationManager == null) {
-            locationManager = (LocationManager) a.b.getSystemService("location");
-            this.b = locationManager;
-        }
-        try {
-            locationManager.requestLocationUpdates("gps", 1L, 0.0f, (ck6) this.c);
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        try {
-            ((LocationManager) this.b).requestLocationUpdates("network", 1L, 0.0f, (ck6) this.d);
-        } catch (Exception e2) {
-            cg4.g(e2, true);
-        }
-        try {
-            Location lastKnownLocation = ((LocationManager) this.b).getLastKnownLocation("gps");
-            this.f = lastKnownLocation;
-            if (lastKnownLocation == null) {
-                this.f = ((LocationManager) this.b).getLastKnownLocation("network");
-            }
-        } catch (Exception e3) {
-            cg4.g(e3, true);
-        }
-        bfa bfaVar = (bfa) this.e;
-        if (bfaVar != null) {
-            bm.r(bfaVar);
-        }
-        bfa bfaVar2 = new bfa(this, (byte) 3);
-        this.e = bfaVar2;
-        bm.g3(bfaVar2, 5000L);
-    }
-
-    public void o() {
-        if (((LocationManager) this.b) == null) {
             return;
         }
-        bfa bfaVar = (bfa) this.e;
-        if (bfaVar != null) {
-            bm.r(bfaVar);
+        TextView textView = cqVar.O;
+        if (textView != null) {
+            textView.setText(charSequence);
         }
-        c();
-    }
-
-    public final void p(boolean z) {
-        ArrayList arrayList = (ArrayList) this.c;
-        ArrayList arrayList2 = (ArrayList) this.b;
-        ArrayList arrayList3 = (ArrayList) this.a;
-        for (int i = 0; i < arrayList3.size(); i++) {
-            ((ValueAnimator) arrayList3.get(i)).cancel();
-            if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) ((ArrayList) this.d).get(i)).floatValue(), 0.0f);
-                ofFloat.addUpdateListener(new reb(this, i, (byte) 0));
-                ofFloat.setDuration(100L);
-                ofFloat.start();
-            }
-        }
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            ((ValueAnimator) arrayList2.get(i2)).cancel();
-            if (z) {
-                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(((Float) ((ArrayList) this.e).get(i2)).floatValue(), 0.0f);
-                ofFloat2.addUpdateListener(new reb(this, i2, (byte) 1));
-                ofFloat2.setDuration(100L);
-                ofFloat2.start();
-            }
-        }
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            ((ValueAnimator) arrayList.get(i3)).cancel();
-            if (z) {
-                ValueAnimator ofFloat3 = ValueAnimator.ofFloat(((Float) ((ArrayList) this.f).get(i3)).floatValue(), 0.0f);
-                ofFloat3.addUpdateListener(new reb(this, i3, (byte) 2));
-                ofFloat3.setDuration(100L);
-                ofFloat3.start();
-            }
-        }
-        arrayList.clear();
-        arrayList2.clear();
-        arrayList3.clear();
-    }
-
-    public final boolean q(oy4 oy4Var, gy4 gy4Var) {
-        if (oy4Var == null || oy4Var == ((oy4) this.b)) {
-            return false;
-        }
-        this.b = oy4Var;
-        ((pd3) this.a).P(oy4Var, gy4Var);
-        IdentityHashMap identityHashMap = new IdentityHashMap();
-        this.d = t(oy4Var.h, identityHashMap);
-        this.e = t(oy4Var.i, identityHashMap);
-        this.c = identityHashMap;
-        kx4 kx4Var = oy4Var.e;
-        this.f = kx4Var != null ? (lu6) identityHashMap.get(kx4Var) : null;
-        kx4 kx4Var2 = oy4Var.f;
-        if (kx4Var2 != null) {
-        }
-        kx4 kx4Var3 = oy4Var.g;
-        if (kx4Var3 == null) {
-            return true;
-        }
-        return true;
-    }
-
-    public final void r() {
-        Bitmap bitmap = (Bitmap) this.c;
-        RectF rectF = (RectF) this.d;
-        Matrix matrix = (Matrix) this.f;
-        BitmapShader bitmapShader = (BitmapShader) this.e;
-        if (bitmapShader == null) {
-            return;
-        }
-        float width = rectF.width() / bitmap.getWidth();
-        float height = rectF.height() / bitmap.getHeight();
-        matrix.reset();
-        matrix.postTranslate(rectF.left, rectF.top);
-        matrix.preScale(width, height);
-        bitmapShader.setLocalMatrix(matrix);
-    }
-
-    public final void s(l2c l2cVar) {
-        bv5 bv5Var;
-        kq kqVar = new kq(4);
-        if (((bv5) this.b).isEmpty()) {
-            a(kqVar, (c67) this.e, l2cVar);
-            if (!Objects.equals((c67) this.f, (c67) this.e)) {
-                a(kqVar, (c67) this.f, l2cVar);
-            }
-            if (!Objects.equals((c67) this.d, (c67) this.e) && !Objects.equals((c67) this.d, (c67) this.f)) {
-                a(kqVar, (c67) this.d, l2cVar);
-            }
-        } else {
-            int i = 0;
-            while (true) {
-                int size = ((bv5) this.b).size();
-                bv5Var = (bv5) this.b;
-                if (i >= size) {
-                    break;
-                }
-                a(kqVar, (c67) bv5Var.get(i), l2cVar);
-                i++;
-            }
-            if (!bv5Var.contains((c67) this.d)) {
-                a(kqVar, (c67) this.d, l2cVar);
-            }
-        }
-        this.c = kqVar.e(true);
-    }
-
-    public final ArrayList t(List list, IdentityHashMap identityHashMap) {
-        ArrayList arrayList = new ArrayList(list.size());
-        for (int i = 0; i < list.size(); i++) {
-            kx4 kx4Var = (kx4) list.get(i);
-            lu6 lu6Var = (lu6) ((IdentityHashMap) this.c).get(kx4Var);
-            if (lu6Var == null) {
-                lu6Var = new lu6(kx4Var, (pd3) this.a);
-            }
-            identityHashMap.put(kx4Var, lu6Var);
-            arrayList.add(lu6Var);
-        }
-        return arrayList;
-    }
-
-    public eq(int i, int i2) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.d = new RectF();
-        this.f = new Matrix();
-        Bitmap createBitmap = Bitmap.createBitmap(Math.max(1, i), Math.max(1, i2), Bitmap.Config.ARGB_8888);
-        this.c = createBitmap;
-        this.b = new Canvas(createBitmap);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        BitmapShader bitmapShader = new BitmapShader(createBitmap, tileMode, tileMode);
-        this.e = bitmapShader;
-        paint.setShader(bitmapShader);
-        r();
-    }
-
-    public eq(it6 it6Var, MediaFormat mediaFormat, is4 is4Var, Surface surface, MediaCrypto mediaCrypto, cp6 cp6Var) {
-        this.a = it6Var;
-        this.b = mediaFormat;
-        this.c = is4Var;
-        this.d = surface;
-        this.e = mediaCrypto;
-        this.f = cp6Var;
-    }
-
-    public eq(pga pgaVar) {
-        byte b = 1;
-        this.c = new ck6(this, b);
-        this.d = new ck6(this, b);
-        this.a = pgaVar;
     }
 }

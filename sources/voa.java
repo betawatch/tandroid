@@ -1,33 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class voa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nra b;
-    public final /* synthetic */ int c;
+public final class voa implements v31 {
+    public final /* synthetic */ w41 a;
+    public final /* synthetic */ xoa b;
 
-    public /* synthetic */ voa(nra nraVar, int i, byte b) {
-        this.a = b;
-        this.b = nraVar;
-        this.c = i;
+    public voa(xoa xoaVar, w41 w41Var) {
+        this.b = xoaVar;
+        this.a = w41Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        nra nraVar = this.b;
-        switch (b) {
-            case 0:
-                nraVar.h.scrollBy(0, i);
-                break;
-            case 1:
-                nraVar.h.scrollBy(0, i);
-                break;
-            default:
-                nraVar.h.scrollBy(0, i);
-                break;
-        }
+    @Override // v31
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override // v31
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override // v31
+    public final void c() {
+    }
+
+    @Override // v31
+    public final void d(w41 w41Var) {
     }
 }

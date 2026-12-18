@@ -1,271 +1,271 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class ds9 extends xn9 implements zxb, iwb, ho9 {
-    public static final /* synthetic */ int N = 0;
-    public final ImageReceiver E;
-    public final Drawable F;
-    public final View G;
-    public bs9 H;
-    public int I;
-    public String J;
-    public Drawable K;
-    public int L;
-    public final go9 M;
-    public final int n;
-    public final cyb r;
-    public final Paint s;
-    public final Paint w;
-    public final Paint x;
-    public final TextPaint y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ds9 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ it9 b;
 
-    public ds9(int i, cyb cybVar, Context context) {
-        super(context);
-        this.s = new Paint(1);
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.y = textPaint;
-        this.n = i;
-        this.r = cybVar;
-        setWillNotDraw(false);
-        textPaint.setTextSize(bm.M(15.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        this.E = new ImageReceiver(this);
-        this.F = getContext().getResources().getDrawable(R.drawable.msg_map).mutate();
-        f(bm.M(16.0f), bm.M(6.0f), bm.M(16.0f), bm.M(4.0f));
-        View view = new View(context);
-        this.G = view;
-        view.setOnClickListener(new su8(this, (byte) 13));
-        addView(view, l3f.e(-1, -2, 51));
-        go9 go9Var = new go9(context, cybVar, new lv8(this, (byte) 8));
-        this.M = go9Var;
-        addView(go9Var.a, l3f.e(-2, -2, 51));
-        updateColors();
+    public /* synthetic */ ds9(it9 it9Var, byte b) {
+        this.a = b;
+        this.b = it9Var;
     }
 
-    private TL_iv.pageBlockMap getMap() {
-        wl0 wl0Var = this.a;
-        if (wl0Var == null) {
-            return null;
-        }
-        TL_iv.PageBlock pageBlock = wl0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockMap) {
-            return (TL_iv.pageBlockMap) pageBlock;
-        }
-        return null;
-    }
-
-    @Override // ho9
-    public final boolean a(int i, int i2) {
-        return this.M.f(i, i2);
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.af));
-        hashSet.add(Integer.valueOf(gyb.re));
-        hashSet.add(Integer.valueOf(gyb.fg));
-        hashSet.add(Integer.valueOf(gyb.A6));
-    }
-
-    @Override // ho9
-    public final void b() {
-        this.M.i();
-    }
-
-    @Override // xn9
-    public final int d() {
-        return 0;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.M.c(canvas);
-    }
-
-    public final void g(wl0 wl0Var, bs9 bs9Var) {
-        this.a = wl0Var;
-        this.H = bs9Var;
-        c(wl0Var);
-        this.J = null;
-        this.M.b();
-        h();
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // ho9
-    public bp9 getCaptionEditText() {
-        return this.M.a;
-    }
-
-    @Override // ho9
-    public wl0 getRow() {
-        return this.a;
-    }
-
-    public final void h() {
-        TL_iv.pageBlockMap map = getMap();
-        ImageReceiver imageReceiver = this.E;
-        if (map == null || !(map.geo instanceof TLRPC.TL_geoPoint)) {
-            imageReceiver.g0(null);
-            this.J = null;
-            return;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int i = this.L;
-        if (measuredWidth <= 0 || i <= 0) {
-            return;
-        }
-        float f = bm.p;
-        int i2 = (int) (measuredWidth / f);
-        int i3 = (int) (i / f);
-        String str = map.geo.lat + "_" + map.geo._long + "_" + i2 + "x" + i3;
-        if (str.equals(this.J)) {
-            return;
-        }
-        this.J = str;
-        int i4 = oj7.s1(this.n).h3;
-        this.I = i4;
-        if (i4 == 2) {
-            imageReceiver.d0(vt5.p(p8d.b(map.geo, i2, i3, 15, Math.min(2, (int) Math.ceil(bm.p)))), null, null, null, null, 0);
-            return;
-        }
-        TLRPC.GeoPoint geoPoint = map.geo;
-        imageReceiver.e0(bm.f0(this.n, geoPoint.lat, geoPoint._long, i2, i3, true, 15, -1), null, null, null, 0L);
-    }
-
-    @Override // iwb
-    public final void j(ArrayList arrayList) {
-        this.M.e(arrayList);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.E.I();
-        this.J = null;
-        h();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.E.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        jwb textSelectionHelper;
-        if (getMap() != null) {
-            ImageReceiver imageReceiver = this.E;
-            canvas2 = canvas;
-            canvas2.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), this.s);
-            int r = (int) imageReceiver.r();
-            int s = (int) imageReceiver.s();
-            Drawable drawable = this.F;
-            if (drawable != null) {
-                int A = ds1.A(2, r, drawable);
-                int z = ds1.z(2, s, drawable);
-                drawable.setBounds(A, z, drawable.getIntrinsicWidth() + A, drawable.getIntrinsicHeight() + z);
-                drawable.draw(canvas2);
-            }
-            TL_iv.pageBlockMap map = getMap();
-            if (map != null && (map.geo instanceof TLRPC.TL_geoPoint)) {
-                imageReceiver.h(canvas2, null);
-                if (this.I == 2 && imageReceiver.E()) {
-                    Drawable drawable2 = this.K;
-                    if (drawable2 == null) {
-                        drawable2 = getContext().getResources().getDrawable(R.drawable.map_pin).mutate();
-                        this.K = drawable2;
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00a5  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x00ec  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0131  */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x013c  */
+    @Override // yvc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Object obj) {
+        boolean z;
+        int n0;
+        ksc kscVar;
+        ys9 ys9Var;
+        boolean z2;
+        HashSet hashSet;
+        boolean z3;
+        HashSet hashSet2;
+        boolean z4;
+        byte b = this.a;
+        Long l = null;
+        it9 it9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = 0;
+                HashSet hashSet3 = (HashSet) obj;
+                ys9 ys9Var2 = it9Var.d;
+                if (!hashSet3.equals(it9Var.E0())) {
+                    it9Var.P = null;
+                    it9Var.R = null;
+                    ys9Var2.l.clear();
+                    if (!hashSet3.isEmpty()) {
+                        ArrayList arrayList = ys9Var2.h;
+                        int size = arrayList.size();
+                        while (i < size) {
+                            Object obj2 = arrayList.get(i);
+                            i++;
+                            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj2;
+                            TLRPC.Document document = stargiftattributemodel.document;
+                            if (document != null && !hashSet3.contains(Long.valueOf(document.id))) {
+                                ys9Var2.l.add(Long.valueOf(stargiftattributemodel.document.id));
+                            }
+                        }
                     }
-                    int intrinsicWidth = (int) (drawable2.getIntrinsicWidth() * 0.8f);
-                    int intrinsicHeight = (int) (this.K.getIntrinsicHeight() * 0.8f);
-                    int r2 = (int) (imageReceiver.r() - (intrinsicWidth / 2.0f));
-                    int s2 = (int) (imageReceiver.s() - intrinsicHeight);
-                    this.K.setAlpha((int) (imageReceiver.i1 * 255.0f));
-                    this.K.setBounds(r2, s2, intrinsicWidth + r2, intrinsicHeight + s2);
-                    this.K.draw(canvas2);
+                    ys9Var2.r();
+                    it9Var.L0();
+                    break;
                 }
-            }
-        } else {
-            canvas2 = canvas;
-        }
-        bs9 bs9Var = this.H;
-        if (bs9Var == null || (textSelectionHelper = ((ir9) bs9Var).a.getTextSelectionHelper()) == null || !textSelectionHelper.w() || !(getParent() instanceof RecyclerView)) {
-            return;
-        }
-        ((RecyclerView) getParent()).getClass();
-        int T = RecyclerView.T(this);
-        if (T < 0 || T <= textSelectionHelper.p0 || T > textSelectionHelper.s0) {
-            return;
-        }
-        canvas2.drawRect(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop() + this.L, this.x);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        int i5 = i3 - i;
-        int max = Math.max(0, (i5 - paddingLeft) - paddingRight);
-        this.E.i0(paddingLeft, getPaddingTop(), max, this.L);
-        this.G.layout(paddingLeft, getPaddingTop(), max + paddingLeft, getPaddingTop() + this.L);
-        this.M.g(paddingLeft, paddingRight, i5, getPaddingTop() + this.L);
-        h();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        int max = Math.max(0, (size - paddingLeft) - paddingRight);
-        TL_iv.pageBlockMap map = getMap();
-        if (map == null || map.w <= 0 || map.h <= 0) {
-            this.L = (bm.M(200.0f) - getPaddingTop()) - getPaddingBottom();
-        } else {
-            this.L = Math.max(Math.min((int) (((max - bm.M(32.0f)) * map.h) / map.w), bm.M(420.0f)), bm.M(120.0f));
-        }
-        int h = this.M.h(paddingLeft, paddingRight, size);
-        this.G.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.L, TLObject.FLAG_30));
-        setMeasuredDimension(size, getPaddingBottom() + getPaddingTop() + this.L + h);
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        int i = gyb.af;
-        cyb cybVar = this.r;
-        this.s.setColor(gyb.u0(i, cybVar));
-        this.w.setColor(gyb.u0(gyb.re, cybVar));
-        this.x.setColor(gyb.u0(gyb.fg, cybVar));
-        int i2 = gyb.A6;
-        this.y.setColor(gyb.p1(0.5f, gyb.u0(i2, cybVar)));
-        this.F.setColorFilter(new PorterDuffColorFilter(gyb.p1(0.5f, gyb.u0(i2, cybVar)), PorterDuff.Mode.SRC_IN));
-        go9 go9Var = this.M;
-        if (go9Var != null) {
-            go9Var.a();
+                break;
+            case 1:
+                it9Var.s0((HashSet) obj);
+                break;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                ys9 ys9Var3 = it9Var.d;
+                if (!it9Var.S) {
+                    e29 e29Var = it9Var.R;
+                    if (e29Var != null) {
+                        boolean z5 = ys9Var3.z;
+                        ArrayList arrayList2 = ys9Var3.j;
+                        ArrayList arrayList3 = ys9Var3.i;
+                        ArrayList arrayList4 = ys9Var3.h;
+                        if (!z5 && (!arrayList4.isEmpty() || !arrayList3.isEmpty() || !arrayList2.isEmpty())) {
+                            it9Var.R = null;
+                            if (!ys9Var3.m()) {
+                                HashSet hashSet4 = (HashSet) e29Var.b;
+                                HashSet hashSet5 = ys9Var3.l;
+                                if (!hashSet4.isEmpty()) {
+                                    ArrayList arrayList5 = new ArrayList();
+                                    int size2 = arrayList4.size();
+                                    boolean z6 = false;
+                                    int i2 = 0;
+                                    while (i2 < size2) {
+                                        Object obj3 = arrayList4.get(i2);
+                                        i2++;
+                                        TL_stars.starGiftAttributeModel stargiftattributemodel2 = (TL_stars.starGiftAttributeModel) obj3;
+                                        TLRPC.Document document2 = stargiftattributemodel2.document;
+                                        ys9 ys9Var4 = ys9Var3;
+                                        if (document2 != null) {
+                                            l = Long.valueOf(document2.id);
+                                        }
+                                        if (l != null) {
+                                            String str = stargiftattributemodel2.name;
+                                            if (str == null || !hashSet4.contains(it9.t0(str))) {
+                                                arrayList5.add(l);
+                                            } else {
+                                                z6 = true;
+                                            }
+                                        }
+                                        ys9Var3 = ys9Var4;
+                                        l = null;
+                                    }
+                                    ys9Var = ys9Var3;
+                                    if (z6) {
+                                        hashSet5.clear();
+                                        hashSet5.addAll(arrayList5);
+                                        z2 = true;
+                                        hashSet = (HashSet) e29Var.c;
+                                        ys9Var3 = ys9Var;
+                                        HashSet hashSet6 = ys9Var3.m;
+                                        if (!hashSet.isEmpty()) {
+                                            ArrayList arrayList6 = new ArrayList();
+                                            int size3 = arrayList3.size();
+                                            boolean z7 = false;
+                                            int i3 = 0;
+                                            while (i3 < size3) {
+                                                Object obj4 = arrayList3.get(i3);
+                                                i3++;
+                                                TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj4;
+                                                Integer valueOf = Integer.valueOf(stargiftattributebackdrop.backdrop_id);
+                                                String str2 = stargiftattributebackdrop.name;
+                                                if (str2 == null || !hashSet.contains(it9.t0(str2))) {
+                                                    arrayList6.add(valueOf);
+                                                } else {
+                                                    z7 = true;
+                                                }
+                                            }
+                                            if (z7) {
+                                                hashSet6.clear();
+                                                hashSet6.addAll(arrayList6);
+                                                z3 = true;
+                                                boolean z8 = z2 | z3;
+                                                hashSet2 = (HashSet) e29Var.d;
+                                                HashSet hashSet7 = ys9Var3.n;
+                                                if (!hashSet2.isEmpty()) {
+                                                    ArrayList arrayList7 = new ArrayList();
+                                                    int size4 = arrayList2.size();
+                                                    boolean z9 = false;
+                                                    int i4 = 0;
+                                                    while (i4 < size4) {
+                                                        Object obj5 = arrayList2.get(i4);
+                                                        i4++;
+                                                        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj5;
+                                                        TLRPC.Document document3 = stargiftattributepattern.document;
+                                                        Long valueOf2 = document3 == null ? null : Long.valueOf(document3.id);
+                                                        if (valueOf2 != null) {
+                                                            String str3 = stargiftattributepattern.name;
+                                                            if (str3 == null || !hashSet2.contains(it9.t0(str3))) {
+                                                                arrayList7.add(valueOf2);
+                                                            } else {
+                                                                z9 = true;
+                                                            }
+                                                        }
+                                                    }
+                                                    if (z9) {
+                                                        hashSet7.clear();
+                                                        hashSet7.addAll(arrayList7);
+                                                        z4 = true;
+                                                        z = z8 | z4;
+                                                        if (z) {
+                                                            ys9Var3.r();
+                                                        }
+                                                        if (!z) {
+                                                            it9Var.L0();
+                                                            break;
+                                                        } else {
+                                                            TL_stars.StarGiftAttribute starGiftAttribute = it9Var.P;
+                                                            if (starGiftAttribute != null && !ys9Var3.z) {
+                                                                it9Var.P = null;
+                                                                if (!ys9Var3.m() && ys9Var3.k(it9Var.Q) && it9Var.h0(starGiftAttribute)) {
+                                                                    it9Var.L0();
+                                                                    break;
+                                                                }
+                                                            }
+                                                            za zaVar = it9Var.h;
+                                                            if (zaVar != null && (kscVar = zaVar.k3) != null) {
+                                                                kscVar.O(true);
+                                                                if (booleanValue) {
+                                                                    it9Var.h.B0(0);
+                                                                }
+                                                            }
+                                                            it9Var.L0();
+                                                            if (it9Var.M != null && (n0 = it9Var.n0()) != it9Var.N) {
+                                                                it9Var.N = n0;
+                                                                it9Var.M.run();
+                                                            }
+                                                            if (it9Var.h != null && it9Var.q0()) {
+                                                                ys9Var3.q(false);
+                                                                break;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                z4 = false;
+                                                z = z8 | z4;
+                                                if (z) {
+                                                }
+                                                if (!z) {
+                                                }
+                                            }
+                                        }
+                                        z3 = false;
+                                        boolean z82 = z2 | z3;
+                                        hashSet2 = (HashSet) e29Var.d;
+                                        HashSet hashSet72 = ys9Var3.n;
+                                        if (!hashSet2.isEmpty()) {
+                                        }
+                                        z4 = false;
+                                        z = z82 | z4;
+                                        if (z) {
+                                        }
+                                        if (!z) {
+                                        }
+                                    }
+                                    z2 = false;
+                                    hashSet = (HashSet) e29Var.c;
+                                    ys9Var3 = ys9Var;
+                                    HashSet hashSet62 = ys9Var3.m;
+                                    if (!hashSet.isEmpty()) {
+                                    }
+                                    z3 = false;
+                                    boolean z822 = z2 | z3;
+                                    hashSet2 = (HashSet) e29Var.d;
+                                    HashSet hashSet722 = ys9Var3.n;
+                                    if (!hashSet2.isEmpty()) {
+                                    }
+                                    z4 = false;
+                                    z = z822 | z4;
+                                    if (z) {
+                                    }
+                                    if (!z) {
+                                    }
+                                }
+                            }
+                            ys9Var = ys9Var3;
+                            z2 = false;
+                            hashSet = (HashSet) e29Var.c;
+                            ys9Var3 = ys9Var;
+                            HashSet hashSet622 = ys9Var3.m;
+                            if (!hashSet.isEmpty()) {
+                            }
+                            z3 = false;
+                            boolean z8222 = z2 | z3;
+                            hashSet2 = (HashSet) e29Var.d;
+                            HashSet hashSet7222 = ys9Var3.n;
+                            if (!hashSet2.isEmpty()) {
+                            }
+                            z4 = false;
+                            z = z8222 | z4;
+                            if (z) {
+                            }
+                            if (!z) {
+                            }
+                        }
+                    }
+                    z = false;
+                    if (!z) {
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,58 +1,52 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class yr1 extends aa2 {
-    public final /* synthetic */ gw1 B0;
+public final class yr1 extends o8 {
+    public final /* synthetic */ hk9 p;
+    public final /* synthetic */ zw1 q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yr1(gw1 gw1Var, Context context, gw1 gw1Var2, boolean z, cyb cybVar) {
-        super(context, gw1Var2, z, cybVar);
-        this.B0 = gw1Var;
+    public yr1(zw1 zw1Var, oh1 oh1Var, hk9 hk9Var) {
+        super(oh1Var, -2, -2);
+        this.q = zw1Var;
+        this.p = hk9Var;
     }
 
-    @Override // aa2
-    public final boolean a() {
-        boolean z;
-        gw1 gw1Var = this.B0;
-        if (gw1Var.rb || gw1Var.isInPreviewMode()) {
-            return false;
+    @Override // o8
+    public final void d(boolean z) {
+        super.d(z);
+        hk9 hk9Var = this.p;
+        if (hk9Var != null) {
+            hk9Var.a(z);
         }
-        z = ((e) gw1Var).inBubbleMode;
-        if (z || gw1Var.k0 == null || gw1Var.H3) {
-            return false;
-        }
-        return (!gw1Var.g8() || gw1Var.x4) && !wlc.B(gw1Var.f);
     }
 
-    @Override // aa2
-    public final boolean d() {
-        gw1 gw1Var = this.B0;
-        TLRPC.User user = gw1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            gw1Var.showDialog(new ir2(gw1Var, gw1Var.f.linked_community_id, null, null));
-            return true;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        zw1 zw1Var = this.q;
+        if (zw1Var.m9 == this) {
+            w41 w41Var = w41.x;
+            w41 w41Var2 = zw1Var.F1;
+            if (w41Var == w41Var2 && w41Var2 != null) {
+                w41Var2.b();
+                zw1Var.F1 = null;
+            }
+            zw1Var.m9 = null;
+            zw1Var.r9 = null;
+            zw1Var.q9 = null;
+            zw1Var.F0.R = true;
+            if (zw1Var.n9) {
+                zw1Var.E6(false, true, 0.0f);
+            } else {
+                zw1Var.n9 = true;
+            }
+            ot1 ot1Var = zw1Var.d0;
+            if (ot1Var == null || ot1Var.getEditField() == null) {
+                return;
+            }
+            zw1Var.d0.getEditField().setAllowDrawCursor(true);
         }
-        TLRPC.Chat chat = gw1Var.e;
-        if (chat == null || chat.linked_community_id == 0) {
-            return false;
-        }
-        gw1Var.showDialog(new ir2(gw1Var, gw1Var.e.linked_community_id, null, null));
-        return true;
-    }
-
-    @Override // aa2
-    public final void f() {
-        gw1 gw1Var = this.B0;
-        gw1Var.ya(gw1Var.f8() ? "" : null);
-    }
-
-    @Override // aa2
-    public final boolean o() {
-        return this.B0.g4 == 3;
     }
 }

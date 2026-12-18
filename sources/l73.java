@@ -1,133 +1,164 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class l73 implements oob {
-    public static final p61 c = new p61(new y41(3), gr7.b);
-    public final bv5 a;
-    public final long[] b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class l73 {
+    public final ScaleGestureDetector a;
+    public z73 b;
+    public float c;
+    public float d;
+    public final float f;
+    public VelocityTracker g;
+    public boolean h;
+    public long k;
+    public boolean l;
+    public final float e = cm.M(1.0f);
+    public int i = -1;
+    public int j = 0;
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public l73(li9 li9Var) {
-        long j;
-        int i = li9Var.d;
-        long j2 = -9223372036854775807L;
-        int i2 = 0;
-        if (i == 1) {
-            zu5 listIterator = li9Var.listIterator(0);
-            Object next = listIterator.next();
-            if (listIterator.hasNext()) {
-                StringBuilder sb = new StringBuilder("expected one element but was: <");
-                sb.append(next);
-                while (i2 < 4 && listIterator.hasNext()) {
-                    sb.append(", ");
-                    sb.append(listIterator.next());
-                    i2++;
-                }
-                if (listIterator.hasNext()) {
-                    sb.append(", ...");
-                }
-                sb.append('>');
-                throw new IllegalArgumentException(sb.toString());
+    public l73(Context context) {
+        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
+        this.a = new ScaleGestureDetector(context, new k73(this, (byte) 0));
+    }
+
+    public final void a(MotionEvent motionEvent) {
+        float x;
+        float y;
+        float x2;
+        float y2;
+        float x3;
+        float y3;
+        y73 y73Var;
+        this.a.onTouchEvent(motionEvent);
+        int action = motionEvent.getAction() & v18.d4;
+        if (action == 0) {
+            this.i = motionEvent.getPointerId(0);
+            this.k = SystemClock.elapsedRealtime();
+        } else if (action == 1 || action == 3) {
+            if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (y73Var = this.b.Q) != null) {
+                y73Var.X0();
             }
-            k73 k73Var = (k73) next;
-            long j3 = k73Var.b;
-            long j4 = k73Var.c;
-            long j5 = j3 == -9223372036854775807L ? 0L : j3;
-            bv5 bv5Var = k73Var.a;
-            if (j4 == -9223372036854775807L) {
-                this.a = bv5.u(bv5Var);
-                this.b = new long[]{j5};
-                return;
-            } else {
-                zu5 zu5Var = bv5.b;
-                this.a = bv5.v(bv5Var, li9.e);
-                this.b = new long[]{j5, j4 + j5};
-                return;
+            this.i = -1;
+        } else if (action == 6) {
+            int action2 = (motionEvent.getAction() & 65280) >> 8;
+            if (motionEvent.getPointerId(action2) == this.i) {
+                int i = action2 == 0 ? 1 : 0;
+                this.i = motionEvent.getPointerId(i);
+                this.c = motionEvent.getX(i);
+                this.d = motionEvent.getY(i);
             }
         }
-        long[] jArr = new long[i << 1];
-        this.b = jArr;
-        Arrays.fill(jArr, Long.MAX_VALUE);
-        ArrayList arrayList = new ArrayList();
-        li9 w = bv5.w(c, li9Var);
-        int i3 = 0;
-        while (i2 < w.d) {
-            k73 k73Var2 = (k73) w.get(i2);
-            long j6 = k73Var2.b;
-            long j7 = k73Var2.c;
-            bv5 bv5Var2 = k73Var2.a;
-            j6 = j6 == j2 ? 0L : j6;
-            long j8 = j6 + j7;
-            if (i3 != 0) {
-                int i4 = i3 - 1;
-                long j9 = this.b[i4];
-                if (j9 >= j6) {
-                    if (j9 == j6 && ((bv5) arrayList.get(i4)).isEmpty()) {
-                        arrayList.set(i4, bv5Var2);
-                        j = j2;
-                    } else {
-                        j = j2;
-                        nqd.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
-                        this.b[i4] = j6;
-                        arrayList.set(i4, bv5Var2);
+        int i2 = this.i;
+        if (i2 == -1) {
+            i2 = 0;
+        }
+        this.j = motionEvent.findPointerIndex(i2);
+        int action3 = motionEvent.getAction();
+        if (action3 != 0) {
+            if (action3 == 1) {
+                if (this.h) {
+                    if (this.g != null) {
+                        try {
+                            x3 = motionEvent.getX(this.j);
+                        } catch (Exception unused) {
+                            x3 = motionEvent.getX();
+                        }
+                        this.c = x3;
+                        try {
+                            y3 = motionEvent.getY(this.j);
+                        } catch (Exception unused2) {
+                            y3 = motionEvent.getY();
+                        }
+                        this.d = y3;
+                        this.g.addMovement(motionEvent);
+                        this.g.computeCurrentVelocity(1000);
+                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
+                            this.b.getClass();
+                        }
                     }
-                    if (j7 == j) {
-                        this.b[i3] = j8;
-                        arrayList.add(li9.e);
-                        i3++;
-                    }
-                    i2++;
-                    j2 = j;
+                    this.h = false;
                 }
+                VelocityTracker velocityTracker = this.g;
+                if (velocityTracker != null) {
+                    velocityTracker.recycle();
+                    this.g = null;
+                }
+                this.l = false;
+                return;
             }
-            j = j2;
-            this.b[i3] = j6;
-            arrayList.add(bv5Var2);
-            i3++;
-            if (j7 == j) {
+            if (action3 != 2) {
+                if (action3 == 3) {
+                    VelocityTracker velocityTracker2 = this.g;
+                    if (velocityTracker2 != null) {
+                        velocityTracker2.recycle();
+                        this.g = null;
+                    }
+                    this.l = false;
+                    this.h = false;
+                    return;
+                }
+                return;
             }
-            i2++;
-            j2 = j;
         }
-        this.a = bv5.q(arrayList);
-    }
-
-    @Override // oob
-    public final int b(long j) {
-        int b = smc.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
+        if (!this.l) {
+            VelocityTracker obtain = VelocityTracker.obtain();
+            this.g = obtain;
+            if (obtain != null) {
+                obtain.addMovement(motionEvent);
+            }
+            try {
+                x2 = motionEvent.getX(this.j);
+            } catch (Exception unused3) {
+                x2 = motionEvent.getX();
+            }
+            this.c = x2;
+            try {
+                y2 = motionEvent.getY(this.j);
+            } catch (Exception unused4) {
+                y2 = motionEvent.getY();
+            }
+            this.d = y2;
+            this.h = false;
+            this.l = true;
+            return;
         }
-        return -1;
-    }
-
-    @Override // oob
-    public final long d(int i) {
-        o7f.f(i < this.a.size());
-        return this.b[i];
-    }
-
-    @Override // oob
-    public final List g(long j) {
-        int f = smc.f(this.b, j, false);
-        if (f != -1) {
-            return (bv5) this.a.get(f);
+        try {
+            x = motionEvent.getX(this.j);
+        } catch (Exception unused5) {
+            x = motionEvent.getX();
         }
-        zu5 zu5Var = bv5.b;
-        return li9.e;
-    }
-
-    @Override // oob
-    public final int h() {
-        return this.a.size();
+        try {
+            y = motionEvent.getY(this.j);
+        } catch (Exception unused6) {
+            y = motionEvent.getY();
+        }
+        float f = x - this.c;
+        float f2 = y - this.d;
+        boolean z = this.h;
+        if (!z) {
+            boolean z2 = ((float) Math.sqrt((double) ((f2 * f2) + (f * f)))) >= this.e;
+            this.h = z2;
+            z = z2;
+        }
+        if (z) {
+            z73 z73Var = this.b;
+            if (!z73Var.J) {
+                z73Var.P.g(f, f2);
+                z73Var.r(false);
+            }
+            this.c = x;
+            this.d = y;
+            VelocityTracker velocityTracker3 = this.g;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+            }
+        }
     }
 }

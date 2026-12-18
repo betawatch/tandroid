@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class aaf implements iz7 {
-    public static final aaf a = new aaf();
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-    static {
-        n4c.y(n4c.p(byd.class, new wvd(1)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public abstract class aaf {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

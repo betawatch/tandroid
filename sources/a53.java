@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface a53 {
-    void M(Object obj);
+import android.os.Bundle;
 
-    void onResult(Object obj);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class a53 {
+    public final Bundle a;
+
+    public a53(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = bundle;
+    }
 }

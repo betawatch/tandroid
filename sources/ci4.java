@@ -1,61 +1,64 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ci4 extends x1 {
+    public final bi4 a;
+    public String b;
+    public final StringBuilder c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class ci4 extends FrameLayout {
-    public float[] E;
-    public FrameLayout a;
-    public yva b;
-    public yva c;
-    public ImageView d;
-    public bi4 e;
-    public ac f;
-    public ac h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public o8 y;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
-    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        while (frameLayout != frameLayout2) {
-            float y = frameLayout.getY() + f;
-            f2 += frameLayout.getX();
-            if (frameLayout instanceof ScrollView) {
-                y -= frameLayout.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout.getParent() instanceof View)) {
-                break;
-            }
-            frameLayout = (View) frameLayout.getParent();
-            if (!(frameLayout instanceof ViewGroup)) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public ci4(char c, int i, int i2) {
+        bi4 bi4Var = new bi4();
+        this.a = bi4Var;
+        this.c = new StringBuilder();
+        bi4Var.g = c;
+        bi4Var.h = i;
+        bi4Var.i = i2;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(127.0f), TLObject.FLAG_30));
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        if (this.b == null) {
+            this.b = charSequence.toString();
+            return;
+        }
+        StringBuilder sb = this.c;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override // x1
+    public final void d() {
+        String a = pa4.a(this.b.trim());
+        bi4 bi4Var = this.a;
+        bi4Var.j = a;
+        bi4Var.k = this.c.toString();
+    }
+
+    @Override // x1
+    public final hm0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final fo2 h(bv3 bv3Var) {
+        int i = bv3Var.e;
+        int i2 = bv3Var.b;
+        String str = bv3Var.a;
+        int i3 = bv3Var.g;
+        bi4 bi4Var = this.a;
+        if (i3 < 4) {
+            char c = bi4Var.g;
+            int i4 = bi4Var.h;
+            int b = phf.b(c, str, i, str.length()) - i;
+            if (b >= i4 && phf.c(i + b, str.length(), str) == str.length()) {
+                return new fo2(-1, -1, true);
+            }
+        }
+        int length = str.length();
+        for (int i5 = bi4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
+            i2++;
+        }
+        return fo2.a(i2);
     }
 }

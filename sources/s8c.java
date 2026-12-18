@@ -1,49 +1,29 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class s8c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d9c b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class s8c extends tva {
+    public final /* synthetic */ u8c T2;
 
-    public /* synthetic */ s8c(d9c d9cVar, byte b) {
-        this.a = b;
-        this.b = d9cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s8c(u8c u8cVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.T2 = u8cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d9c d9cVar = this.b;
-        switch (b) {
-            case 0:
-                uv7 f = uv7.f(d9cVar.currentAccount);
-                int i = oj7.w5;
-                f.k(2, 512);
-                break;
-            default:
-                d9cVar.a.b();
-                d9cVar.b.b();
-                d9cVar.d.clear();
-                SharedPreferences.Editor edit = d9cVar.getUserConfig().j().edit();
-                for (String str : d9cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                break;
+    @Override // tva
+    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = cu6Var.m();
+            f9c f9cVar = this.T2.a;
+            if (m == 1) {
+                f9cVar.q0.m(((TLRPC.Dialog) cu6Var.n(0)).id, Integer.valueOf(i), 61);
+            } else {
+                f9cVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(cu6Var.m()), null, null);
+            }
         }
     }
 }

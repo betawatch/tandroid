@@ -1,26 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class zs extends na {
-    public final String c;
-    public final byte d;
+import androidx.recyclerview.widget.RecyclerView;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zs(int i, int i2, String str) {
-        super(i, false);
-        this.d = i2;
-        this.c = str;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class zs extends ug6 {
+    public final /* synthetic */ byte I;
+
+    public zs(ci1 ci1Var) {
+        this.I = (byte) 2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ug6
+    public final int V0(zn9 zn9Var) {
+        switch (this.I) {
+            case 4:
+                return 5000;
+            case 12:
+                return cm.M(4000.0f);
+            default:
+                return super.V0(zn9Var);
         }
-        if (obj == null || zs.class != obj.getClass()) {
-            return false;
+    }
+
+    @Override // ug6, nn9
+    public final boolean e() {
+        switch (this.I) {
+            case 7:
+                return false;
+            default:
+                return super.e();
         }
-        zs zsVar = (zs) obj;
-        return this.d == zsVar.d && this.c.equals(zsVar.c);
+    }
+
+    @Override // nn9
+    public final void u0(RecyclerView recyclerView, zn9 zn9Var, int i) {
+        switch (this.I) {
+            case 2:
+                wg6 wg6Var = new wg6(recyclerView.getContext(), 0);
+                wg6Var.a = i;
+                v0(wg6Var);
+                break;
+            case 11:
+                br8 br8Var = new br8(recyclerView.getContext());
+                br8Var.a = i;
+                v0(br8Var);
+                break;
+            default:
+                super.u0(recyclerView, zn9Var, i);
+                break;
+        }
+    }
+
+    @Override // ug6, nn9
+    public final boolean x0() {
+        switch (this.I) {
+            case 0:
+            case 3:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 13:
+            case 14:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                return false;
+            case 1:
+            case 4:
+            case 7:
+            case 11:
+            case 12:
+            default:
+                return super.x0();
+            case 2:
+            case 15:
+            case 16:
+                return true;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zs(byte b, int i, boolean z) {
+        super(i, z);
+        this.I = b;
+    }
+
+    public /* synthetic */ zs(byte b) {
+        this.I = b;
     }
 }

@@ -1,97 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.tgnet.SerializedData;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ri6 {
-    public static SparseIntArray b;
-    public static final ri6 c = new ri6();
-    public final SparseArray a;
+public final class ri6 implements a96 {
+    public final a96 a;
+    public final qi6 b;
 
-    public ri6(qi6 qi6Var) {
-        SparseArray sparseArray = qi6Var.a;
-        this.a = sparseArray == null ? new SparseArray() : sparseArray;
+    public ri6(a96 a96Var) {
+        zub zubVar = zub.a;
+        this.a = a96Var;
+        this.b = new qi6(zub.b, a96Var.d());
     }
 
-    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
-        try {
-            SerializedData serializedData = new SerializedData(bufferedInputStream);
-            int readInt32 = serializedData.readInt32(true);
-            int i = 0;
-            if (sparseArray == null) {
-                sparseArray = new SparseArray(readInt32);
-                while (i < readInt32) {
-                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
-                }
+    @Override // a96
+    public final void b(u40 u40Var, Object obj) {
+        Map map = (Map) obj;
+        map.getClass();
+        map.size();
+        qi6 qi6Var = this.b;
+        u40 a = u40Var.a(qi6Var);
+        Map map2 = (Map) obj;
+        map2.getClass();
+        int i = 0;
+        for (Map.Entry entry : map2.entrySet()) {
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            int i2 = i + 1;
+            a.i(qi6Var, i, zub.a, key);
+            i += 2;
+            a.i(qi6Var, i2, this.a, value);
+        }
+        a.l(qi6Var);
+    }
+
+    @Override // a96
+    public final Object c(i6g i6gVar) {
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        int size = linkedHashMap.size() << 1;
+        i6g a = i6gVar.a(d());
+        while (true) {
+            int b = a.b(d());
+            if (b == -1) {
+                a.o(d());
+                return linkedHashMap;
+            }
+            int i = b + size;
+            LinkedHashMap linkedHashMap2 = linkedHashMap;
+            zub zubVar = zub.a;
+            qi6 qi6Var = this.b;
+            Object k = a.k(qi6Var, i, zubVar, null);
+            int b2 = a.b(qi6Var);
+            if (b2 == i + 1) {
+                boolean containsKey = linkedHashMap2.containsKey(k);
+                a96 a96Var = this.a;
+                linkedHashMap2.put(k, (!containsKey || (a96Var.d().e() instanceof g29)) ? a.k(qi6Var, b2, a96Var, null) : a.k(qi6Var, b2, a96Var, kx6.a(linkedHashMap2, k)));
             } else {
-                while (i < readInt32) {
-                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
-                }
+                ffa.l(y40.h(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
             }
-            bufferedInputStream.close();
-            return sparseArray;
-        } catch (Throwable th) {
-            try {
-                bufferedInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
         }
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return (String) this.a.get(str.hashCode());
-    }
-
-    public final String b(int i, Context context, String str) {
-        String a = str != null ? a(str) : null;
-        if (a != null || i == 0) {
-            return a;
-        }
-        if (context != null && i != 0) {
-            SparseIntArray sparseIntArray = b;
-            if (sparseIntArray == null) {
-                try {
-                    BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
-                    try {
-                        SerializedData serializedData = new SerializedData(bufferedInputStream);
-                        int readInt32 = serializedData.readInt32(true);
-                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
-                        for (int i2 = 0; i2 < readInt32; i2++) {
-                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
-                        }
-                        bufferedInputStream.close();
-                        b = sparseIntArray2;
-                        sparseIntArray = sparseIntArray2;
-                    } finally {
-                    }
-                } catch (IOException e) {
-                    vrb.c(e);
-                    return null;
-                }
-            }
-            int i3 = sparseIntArray.get(i);
-            if (i3 != 0) {
-                return (String) this.a.get(i3);
-            }
-        }
-        return null;
-    }
-
-    public ri6() {
-        this.a = new SparseArray();
+    @Override // a96
+    public final opa d() {
+        return this.b;
     }
 }

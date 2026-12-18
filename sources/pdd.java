@@ -1,35 +1,56 @@
 // default package
 
-import android.view.WindowInsets;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class pdd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pdd implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ pdd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // yvc
+    public final void a(Object obj) {
+        ksc kscVar;
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
+            case 0:
+                cm.f3(new mad((zdd) obj2, (TLRPC.UserFull) obj, (byte) 9));
+                break;
+            case 1:
+                ced cedVar = (ced) obj2;
+                byte b3 = ((Integer) obj).intValue() == 0 ? (byte) 12 : (byte) 24;
+                if (cedVar.a != b3) {
+                    cedVar.a = b3;
+                    cedVar.g0(cedVar.getParentActivity());
+                    cedVar.k0();
+                    cedVar.h.setText(cedVar.s != null ? on6.V(null, null, 2131742608, Integer.valueOf(b3)) : on6.V(null, null, 2131742606, Integer.valueOf(b3)));
+                    break;
                 }
-                i2 |= statusBars;
-            }
+                break;
+            case 2:
+                uid uidVar = (uid) obj2;
+                uidVar.r = ((ArrayList) obj).size();
+                za zaVar = uidVar.a;
+                if (zaVar != null && (kscVar = zaVar.k3) != null && zaVar.K) {
+                    kscVar.O(true);
+                    break;
+                }
+                break;
+            default:
+                kod kodVar = (kod) obj2;
+                if (((l96) obj) == l96.d && ((b = kodVar.s) == 2 || b == 3)) {
+                    kodVar.s = (byte) 1;
+                }
+                kodVar.h.run();
+                break;
         }
-        return i2;
     }
 }

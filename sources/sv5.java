@@ -1,21 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.IInterface;
+import android.support.v4.media.session.PlaybackStateCompat;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class sv5 implements tv5 {
-    public final av7 a;
+public interface sv5 extends IInterface {
+    void C(ov5 ov5Var);
 
-    public sv5(av7 av7Var) {
-        this.a = av7Var;
-    }
+    void F(ov5 ov5Var);
 
-    @Override // tv5
-    public final av7 b() {
-        return this.a;
-    }
-
-    @Override // tv5
-    public final boolean isActive() {
-        return false;
-    }
+    PlaybackStateCompat h();
 }

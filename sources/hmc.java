@@ -1,107 +1,22 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hmc implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class hmc extends rmc {
+    public final /* synthetic */ Runnable S1;
 
-    public /* synthetic */ hmc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hmc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.S1 = runnable;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                imc imcVar = (imc) obj;
-                if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    bm.w1(imcVar.L);
-                }
-                return false;
-            case 1:
-                g4d g4dVar = (g4d) obj;
-                if (i != 3) {
-                    return false;
-                }
-                bm.w1(g4dVar.b);
-                return true;
-            case 2:
-                x4d x4dVar = (x4d) obj;
-                if (i == 6) {
-                    o61 o61Var = x4dVar.e0;
-                    if (o61Var.e0) {
-                        o61Var.performClick();
-                        return true;
-                    }
-                }
-                return false;
-            case 3:
-                n5d n5dVar = (n5d) obj;
-                if (i != 6) {
-                    return false;
-                }
-                n5dVar.o0();
-                return true;
-            default:
-                a6d a6dVar = (a6d) obj;
-                EditText editText = a6dVar.a;
-                boolean z = keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160);
-                if (i != 5 && !z) {
-                    return false;
-                }
-                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
-                    return true;
-                }
-                String lowerCase = editText.getText().toString().trim().toLowerCase();
-                if (!lowerCase.isEmpty() && a6dVar.b()) {
-                    a6dVar.setError(false);
-                    a6dVar.a();
-                    Runnable runnable = a6dVar.r;
-                    if (runnable == null) {
-                        return true;
-                    }
-                    editText.post(runnable);
-                    return true;
-                }
-                String str = null;
-                if (!lowerCase.isEmpty()) {
-                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
-                    int length = mnemonicWordlist.length;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < length) {
-                            String str2 = mnemonicWordlist[i2];
-                            if (str2.startsWith(lowerCase)) {
-                                str = str2;
-                            } else {
-                                i2++;
-                            }
-                        }
-                    }
-                }
-                if (str == null) {
-                    a6dVar.setError(true);
-                    return true;
-                }
-                editText.setText(str);
-                editText.setSelection(str.length());
-                a6dVar.setError(false);
-                a6dVar.a();
-                Runnable runnable2 = a6dVar.r;
-                if (runnable2 == null) {
-                    return true;
-                }
-                editText.post(runnable2);
-                return true;
-        }
+    @Override // rmc, jz0, android.app.Dialog, android.content.DialogInterface, uh0
+    public final void dismiss() {
+        super.dismiss();
+        this.S1.run();
     }
 }

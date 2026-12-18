@@ -1,66 +1,27 @@
 // default package
 
-import android.view.ViewTreeObserver;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class oq1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a = 0;
-    public boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final /* synthetic */ class oq1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o8 b;
 
-    public oq1(xf5 xf5Var, af2 af2Var, boolean z) {
-        this.d = xf5Var;
-        this.c = af2Var;
-        this.b = z;
+    public /* synthetic */ oq1(o8 o8Var, byte b) {
+        this.a = b;
+        this.b = o8Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
+        o8 o8Var = this.b;
         switch (b) {
             case 0:
-                gw1 gw1Var = (gw1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                yr1 yr1Var = gw1Var.p1;
-                if (yr1Var != null) {
-                    yr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return gw1Var.N6();
+                o8Var.d(true);
+                break;
             default:
-                xf5 xf5Var = (xf5) obj2;
-                gf5 gf5Var = xf5Var.F1;
-                gf5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                xf5Var.e4 = null;
-                af2 af2Var = (af2) obj;
-                xf5Var.P3.h(af2Var);
-                if (xf5Var.h2) {
-                    xf5Var.h2 = false;
-                    xf5Var.y0(true);
-                    if (this.b && af2Var != null) {
-                        gf5Var.A0(0);
-                    }
-                    xf5Var.h2 = true;
-                } else {
-                    xf5Var.y0(true);
-                }
-                xf5Var.b.requestLayout();
-                return false;
+                o8Var.d(true);
+                break;
         }
-    }
-
-    public oq1(gw1 gw1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = gw1Var;
-        this.c = viewTreeObserver;
     }
 }

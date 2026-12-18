@@ -2,68 +2,44 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class q0d extends EditTextBoldCursor {
-    public int N1;
-    public final fm O1;
-    public final io P1;
-    public final /* synthetic */ cyb Q1;
+public final class q0d extends iy {
+    private final Path h;
+    public final /* synthetic */ s0d n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q0d(Context context, cyb cybVar) {
+    public q0d(s0d s0dVar, Context context) {
         super(context);
-        this.Q1 = cybVar;
-        this.N1 = 960;
-        this.O1 = new fm(this);
-        io ioVar = new io(false, true, true);
-        this.P1 = ioVar;
-        ioVar.n(0.2f, 160L, f73.h);
-        ioVar.w(bm.M(15.33f));
-        ioVar.b = 5;
-        ioVar.setCallback(this);
+        this.n = s0dVar;
+        this.h = new Path();
     }
 
-    @Override // android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.O1.a(gyb.u0(this.N1 <= 0 ? gyb.j7 : gyb.J5, this.Q1), false);
-        io ioVar = this.P1;
-        ioVar.u(a);
-        int M = bm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        ioVar.setBounds(M - bm.M(48.0f), height - Math.min(bm.M(44.0f), getHeight()), M, height);
-        ioVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, cx3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
         canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
+        canvas.clipPath(this.h);
+        super.dispatchDraw(canvas);
         canvas.restore();
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, cx3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        io ioVar = this.P1;
-        if (ioVar == null) {
-            return;
+    @Override // iy, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        RectF rectF;
+        super.onMeasure(i, i2);
+        this.h.reset();
+        s0d s0dVar = this.n;
+        if (s0dVar.d) {
+            rectF = cm.P;
+            rectF.set(0.0f, -s0dVar.Q, getMeasuredWidth(), getMeasuredHeight());
+        } else {
+            rectF = cm.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + s0dVar.Q));
         }
-        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        ioVar.a();
-        int i4 = this.N1;
-        ioVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
-        invalidate();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+        float M = s0dVar.Q - cm.M(3.0f);
+        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

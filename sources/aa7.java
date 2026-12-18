@@ -1,62 +1,118 @@
 // default package
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class aa7 {
-    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
-        tL_message.voiceTranscription = message.voiceTranscription;
-        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
-        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
-        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
-        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
-        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
-        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
-        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
-        tL_message.voiceTranscriptionExpanded = message.voiceTranscriptionExpanded;
-        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
-        tL_message.originalLanguage = message.originalLanguage;
-        tL_message.videoSpeechLanguage = message.videoSpeechLanguage;
-        tL_message.translatedToLanguage = message.translatedToLanguage;
-        tL_message.translatedPoll = message.translatedPoll;
-        tL_message.translatedText = message.translatedText;
-        tL_message.translatedRichMessage = message.translatedRichMessage;
-        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
-        tL_message.errorNewPriceStars = message.errorNewPriceStars;
-        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
-        tL_message.summarizedOpen = message.summarizedOpen;
-        tL_message.summaryText = message.summaryText;
-        tL_message.translatedSummaryText = message.translatedSummaryText;
-        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
+public final /* synthetic */ class aa7 implements ma7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ na7 b;
+
+    public /* synthetic */ aa7(na7 na7Var, ti9 ti9Var) {
+        this.a = (byte) 1;
+        this.b = na7Var;
     }
 
-    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
-            return;
-        }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new z97(message).readParams(nativeByteBuffer, true);
-        } else {
-            lm4.j(ss9.j(readInt32, "can't read params version = "));
+    @Override // ma7
+    public final void a(v87 v87Var) {
+        byte b = this.a;
+        na7 na7Var = this.b;
+        switch (b) {
+            case 0:
+                na7Var.j.m(v87Var);
+                break;
+            case 1:
+                w97 w97Var = na7Var.j;
+                w97Var.t();
+                if (w97Var.t.S0() != null) {
+                    e4g e4gVar = w97Var.e;
+                    w97Var.q(v87Var);
+                    e4gVar.getClass();
+                    l9f.c(new lra(-6));
+                    break;
+                }
+                break;
+            case 2:
+                w97 w97Var2 = na7Var.j;
+                w97Var2.t();
+                w97Var2.t.S();
+                break;
+            case 3:
+                w97 w97Var3 = na7Var.j;
+                w97Var3.t();
+                w97Var3.t.C();
+                break;
+            case 4:
+                w97 w97Var4 = na7Var.j;
+                w97Var4.t();
+                w97Var4.t.L0();
+                break;
+            case 5:
+                w97 w97Var5 = na7Var.j;
+                w97Var5.t();
+                w97Var5.t.K0();
+                break;
+            case 6:
+                w97 w97Var6 = na7Var.j;
+                w97Var6.getClass();
+                jz5 c = l9f.c(Boolean.TRUE);
+                s97 s97Var = new s97(w97Var6, v87Var, true);
+                c.b(new a15((Object) c, (Object) s97Var, (byte) 0), new zh2(w97Var6, (byte) 2));
+                break;
+            case 7:
+                w97 w97Var7 = na7Var.j;
+                w97Var7.t();
+                w97Var7.t.d();
+                break;
+            case 8:
+                w97 w97Var8 = na7Var.j;
+                w97Var8.t();
+                w97Var8.t.stop();
+                break;
+            case 9:
+                w97 w97Var9 = na7Var.j;
+                w97Var9.t();
+                cw8 cw8Var = w97Var9.t;
+                if (!ovc.i0(cw8Var, w97Var9.p)) {
+                    if (cw8Var != null && cw8Var.m0(1)) {
+                        cw8Var.a();
+                        break;
+                    }
+                } else {
+                    ovc.N(cw8Var);
+                    break;
+                }
+                break;
+            case 10:
+                w97 w97Var10 = na7Var.j;
+                w97Var10.t();
+                w97Var10.t.J0();
+                break;
+            case 11:
+                w97 w97Var11 = na7Var.j;
+                w97Var11.t();
+                w97Var11.t.d0();
+                break;
+            default:
+                w97 w97Var12 = na7Var.j;
+                w97Var12.t();
+                cw8 cw8Var2 = w97Var12.t;
+                String str = ovc.a;
+                if (cw8Var2 != null && cw8Var2.m0(1)) {
+                    cw8Var2.a();
+                    break;
+                }
+                break;
         }
     }
 
-    public static NativeByteBuffer c(TLRPC.Message message) {
-        TLRPC.MessageAction messageAction = message.action;
-        if (!((messageAction instanceof TLRPC.TL_messageActionGramTransfer) && ((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.voiceTranscriptionExpanded && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.videoSpeechLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
-            return null;
-        }
-        z97 z97Var = new z97(message);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(z97Var.getObjectSize());
-            z97Var.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public /* synthetic */ aa7(na7 na7Var, byte b) {
+        this.a = b;
+        this.b = na7Var;
+    }
+
+    public /* synthetic */ aa7(na7 na7Var, mqa mqaVar, Bundle bundle) {
+        this.a = (byte) 0;
+        this.b = na7Var;
     }
 }

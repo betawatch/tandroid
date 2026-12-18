@@ -1,33 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class k5a extends fue {
-    public final /* synthetic */ o5a a;
+public final class k5a {
+    public static final k5a a;
+    public static final k5a b;
+    public static final /* synthetic */ k5a[] c;
 
-    public k5a(o5a o5aVar) {
-        this.a = o5aVar;
+    static {
+        k5a k5aVar = new k5a("FRONT", 0);
+        a = k5aVar;
+        k5a k5aVar2 = new k5a("BACK", 1);
+        b = k5aVar2;
+        c = new k5a[]{k5aVar, k5aVar2};
     }
 
-    @Override // fue
-    public final boolean a(int i, int i2) {
-        o5a o5aVar = this.a;
-        return ((l5a) o5aVar.n.get(i)).equals(o5aVar.r.get(i2));
+    public static k5a valueOf(String str) {
+        return (k5a) Enum.valueOf(k5a.class, str);
     }
 
-    @Override // fue
-    public final boolean b(int i, int i2) {
-        o5a o5aVar = this.a;
-        return ((l5a) o5aVar.n.get(i)).a.h == ((l5a) o5aVar.r.get(i2)).a.h;
-    }
-
-    @Override // fue
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override // fue
-    public final int d() {
-        return this.a.n.size();
+    public static k5a[] values() {
+        return (k5a[]) c.clone();
     }
 }

@@ -1,25 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface v01 {
-    void a(String str);
+public final class v01 {
+    public final int a;
+    public final int b;
+    public final short c;
+    public final boolean d;
+    public final int e;
+    public final int f;
 
-    void b(float f);
-
-    void c(c11 c11Var);
-
-    void d(long j);
-
-    void e(m01 m01Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    qh i(z01 z01Var, y01 y01Var);
-
-    u01 j(Runnable runnable, long j);
+    /* JADX WARN: Multi-variable type inference failed */
+    public v01(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+        this.e = i4;
+        this.f = i5;
+    }
 }

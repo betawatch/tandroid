@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class dle extends pje {
-    public static final dle w = new dle(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class dle implements j58 {
+    public static final dle a = new dle();
 
-    public dle(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        shf.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // pje, efd
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // efd
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // efd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // efd
-    public final Object[] x() {
-        return this.r;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

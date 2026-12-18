@@ -1,66 +1,54 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class o31 implements ld9 {
+public final class o31 extends FrameLayout {
     public final /* synthetic */ p31 a;
 
-    public o31(p31 p31Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o31(p31 p31Var, Context context) {
+        super(context);
         this.a = p31Var;
     }
 
-    @Override // ld9
-    public final void m(View view, ae9 ae9Var, boolean z, boolean z2) {
+    @Override // android.view.ViewGroup
+    public final void addView(View view) {
+        super.addView(view);
+        this.a.show();
+    }
+
+    public WindowManager.LayoutParams getLayout() {
+        return this.a.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
         p31 p31Var = this.a;
-        e eVar = p31Var.f;
-        if (p31Var.e == null) {
+        super.removeView(view);
+        try {
+            p31Var.dismiss();
+        } catch (Exception unused) {
+        }
+        w41.h(p31Var.a);
+    }
+
+    public void setTouchable(boolean z) {
+        p31 p31Var = this.a;
+        WindowManager.LayoutParams layoutParams = p31Var.b;
+        if (layoutParams == null) {
             return;
         }
-        boolean z3 = (eVar instanceof gw1) && ((gw1) eVar).a() == ilc.h(eVar.getCurrentAccount()).e();
-        int i = 0;
-        for (int i2 = 0; i2 < p31Var.e.size(); i2++) {
-            int keyAt = p31Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            db7 db7Var = new db7(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(ae9Var);
-            eVar.getSendMessagesHelper().r0(db7Var, arrayList, ae9Var, false, false, p31Var.f, null);
-            i = message.id;
+        int i = layoutParams.flags;
+        if (z) {
+            layoutParams.flags = i & (-17);
+        } else {
+            layoutParams.flags = i | 16;
         }
-        p31Var.j();
-        e41.e();
-        bm.g3(new n31(this, ae9Var, !z3, eVar.getCurrentAccount(), i), 300L);
-    }
-
-    @Override // ld9
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // ld9
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // ld9
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // ld9
-    public final void u() {
-    }
-
-    @Override // ld9
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        p31Var.getWindow().setAttributes(layoutParams);
     }
 }

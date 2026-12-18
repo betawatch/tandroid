@@ -1,61 +1,154 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class li1 implements xmc {
-    public final /* synthetic */ ij1 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class li1 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ int b;
-    public final /* synthetic */ View c;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ f6c d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ Context f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ li1(ij1 ij1Var, int i, View view) {
-        this.a = ij1Var;
+    public /* synthetic */ li1(int i, jz0 jz0Var, f6c f6cVar, LinearLayout linearLayout, long j, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.b = i;
-        this.c = view;
+        this.c = jz0Var;
+        this.d = f6cVar;
+        this.n = linearLayout;
+        this.e = j;
+        this.f = context;
+        this.h = connectedbotstarref;
     }
 
-    @Override // xmc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        ij1 ij1Var = this.a;
-        int i = ij1Var.V;
-        int i2 = this.b;
-        if (i2 == i) {
-            ij1Var.n = l.longValue();
-            ij1Var.i1(true);
-        } else if (i2 == ij1Var.d0) {
-            ij1Var.x = l.longValue();
-            ij1Var.j1();
-        } else if (i2 == ij1Var.g0) {
-            if (l.longValue() == 0) {
-                ij1Var.E = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = oj7.p0(tL_starGiftUnique);
-                if (num != null) {
-                    p0.flags |= 1;
-                    p0.until = num.intValue();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        long j;
+        byte b = this.a;
+        Object obj = this.n;
+        Object obj2 = this.c;
+        Object obj3 = this.h;
+        switch (b) {
+            case 0:
+                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj3;
+                jz0 jz0Var = (jz0) obj2;
+                tl7 tl7Var = (tl7) obj;
+                if (!connectedbotstarref.revoked) {
+                    tl7Var.run();
+                    break;
+                } else {
+                    int i = this.b;
+                    TLRPC.User X1 = ep7.s1(i).X1(Long.valueOf(connectedbotstarref.bot_id));
+                    if (X1 != null) {
+                        ep7.s1(i).f3(X1, 0, true, new hi1(jz0Var, this.f, i, this.e, this.d, (byte) 0));
+                        break;
+                    }
                 }
-                ij1Var.E = p0;
-                ij1Var.s = -1;
-                ij1Var.x = 0L;
-            } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
+                break;
+            case 1:
+                jz0 jz0Var2 = (jz0) obj2;
+                LinearLayout linearLayout = (LinearLayout) obj;
+                TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj3;
+                int i2 = this.b;
+                hv0 g = hv0.g(i2);
+                g.n();
+                g.o();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = g.j;
+                if (arrayList2 != null) {
+                    arrayList.addAll(arrayList2);
                 }
-                ij1Var.E = tL_emojiStatus;
-            }
-            ij1Var.j1();
+                ArrayList arrayList3 = g.l;
+                if (arrayList3 != null) {
+                    arrayList.addAll(arrayList3);
+                }
+                arrayList.add(0, ztc.h(i2).f());
+                ViewGroup viewGroup = jz0Var2.b;
+                f6c f6cVar = this.d;
+                y56 y56Var = new y56(viewGroup, f6cVar, linearLayout, false, false, true);
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    int i4 = i3 + 1;
+                    TLObject tLObject = (TLObject) arrayList.get(i3);
+                    if (tLObject instanceof TLRPC.User) {
+                        j = ((TLRPC.User) tLObject).id;
+                    } else {
+                        if (tLObject instanceof TLRPC.Chat) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            if (dg2.V(chat)) {
+                                j = -chat.id;
+                            }
+                        }
+                        i3 = i4;
+                    }
+                    f6c f6cVar2 = f6cVar;
+                    TL_payments.connectedBotStarRef connectedbotstarref3 = connectedbotstarref2;
+                    y56Var.f(tLObject, j == this.e, new cf(i2, j, jz0Var2, f6cVar2, this.f, connectedbotstarref3));
+                    connectedbotstarref2 = connectedbotstarref3;
+                    i3 = i4;
+                    f6cVar = f6cVar2;
+                }
+                y56Var.t = false;
+                y56Var.s = (short) 0;
+                y56Var.Y(5);
+                y56Var.d0(cm.M(24.0f), 0.0f);
+                y56Var.c0();
+                break;
+            default:
+                hj7 hj7Var = (hj7) obj3;
+                yvc yvcVar = (yvc) obj;
+                if (((zw1) obj2) != null && hj7Var.q1.h0) {
+                    int i5 = this.b;
+                    if (!ep7.s1(i5).x2()) {
+                        afb v = afb.v(i5, false);
+                        jk m = v.e ? jk.m(v.m()) : null;
+                        if (!hj7Var.l1 && (m == null || m.b < hj7Var.u1.b)) {
+                            long a = hj7Var.u1.a();
+                            long j2 = this.e;
+                            new ugb(this.f, this.d, a, 13, lw4.h(i5, j2), null, j2).show();
+                            break;
+                        } else {
+                            yvcVar.a(new ij7(hj7Var.u1, hj7Var.v1));
+                            hj7Var.dismiss();
+                            break;
+                        }
+                    } else {
+                        i5.b(i5);
+                        break;
+                    }
+                }
+                break;
         }
-        ij1Var.f1(true);
-        ((wi1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
-        ij1Var.h1(true);
+    }
+
+    public /* synthetic */ li1(hj7 hj7Var, zw1 zw1Var, int i, Context context, f6c f6cVar, long j, yvc yvcVar) {
+        this.h = hj7Var;
+        this.c = zw1Var;
+        this.b = i;
+        this.f = context;
+        this.d = f6cVar;
+        this.e = j;
+        this.n = yvcVar;
+    }
+
+    public /* synthetic */ li1(TL_payments.connectedBotStarRef connectedbotstarref, int i, jz0 jz0Var, Context context, long j, f6c f6cVar, tl7 tl7Var) {
+        this.h = connectedbotstarref;
+        this.b = i;
+        this.c = jz0Var;
+        this.f = context;
+        this.e = j;
+        this.d = f6cVar;
+        this.n = tl7Var;
     }
 }

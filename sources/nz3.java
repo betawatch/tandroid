@@ -1,67 +1,170 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class nz3 extends y14 {
-    public final /* synthetic */ qz3 g0;
+public class nz3 extends FrameLayout implements c6c {
+    public boolean H;
+    public final f6c a;
+    public int b;
+    public boolean c;
+    public final mz3 d;
+    public final int e;
+    public boolean f;
+    public int h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final gm w;
+    public int x;
+    public final jo y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nz3(qz3 qz3Var, Context context, cyb cybVar) {
-        super(context, cybVar, false, false, false, true, 0, null, gyb.u0(gyb.p6, cybVar), false);
-        this.g0 = qz3Var;
+    public nz3(Context context, String str, boolean z, boolean z2, int i, f6c f6cVar) {
+        super(context);
+        this.h = -1;
+        this.w = new gm(this);
+        byte b = 1;
+        jo joVar = new jo(false, true, true);
+        this.y = joVar;
+        joVar.n(0.2f, 160L, i83.h);
+        joVar.w(cm.M(15.33f));
+        joVar.b = 5;
+        this.e = i;
+        mz3 mz3Var = new mz3(this, context, f6cVar, i, f6cVar, z2);
+        this.d = mz3Var;
+        joVar.setCallback(mz3Var);
+        mz3Var.setTextSize(1, 17.0f);
+        m7c.D(mz3Var, j6c.B6, f6cVar);
+        int i2 = j6c.A6;
+        m7c.X(mz3Var, i2, f6cVar);
+        mz3Var.setBackground(null);
+        if (z) {
+            mz3Var.setMaxLines(5);
+            mz3Var.setSingleLine(false);
+        } else {
+            mz3Var.setMaxLines(1);
+            mz3Var.setSingleLine(true);
+        }
+        mz3Var.setPadding(cm.M(21.0f), cm.M(15.0f), cm.M((i > 0 ? 42 : 0) + 21), cm.M(15.0f));
+        mz3Var.setGravity((on6.a0 ? 5 : 3) | 48);
+        mz3Var.setInputType((z ? 131072 : 0) | 573441);
+        mz3Var.setRawInputType((z ? 131072 : 0) | 573441);
+        mz3Var.setHint(str);
+        this.a = f6cVar;
+        int u0 = j6c.u0(i2, f6cVar);
+        this.b = u0;
+        mz3Var.setCursorColor(u0);
+        mz3Var.setCursorSize(cm.M(19.0f));
+        mz3Var.setCursorWidth(1.5f);
+        mz3Var.addTextChangedListener(new bj(this, i, z));
+        mz3Var.setOnFocusChangeListener(new bz3(this, b));
+        addView(mz3Var, zdf.e(-1, -1, 48));
+        c();
     }
 
-    @Override // y14
-    public final boolean h(int i) {
-        int i2;
-        int paddingTop;
-        tz3 tz3Var;
-        qz3 qz3Var = this.g0;
-        gz3 gz3Var = qz3Var.b;
-        pz3 pz3Var = qz3Var.c;
-        uz3 uz3Var = qz3Var.f;
-        int i3 = 0;
-        if (this.d) {
-            return false;
+    public final void c() {
+        int i;
+        if (this.d == null) {
+            return;
         }
-        if (uz3Var != null && (tz3Var = uz3Var.h) != null) {
-            if (tz3Var.getSelectedCategory() != null) {
-                int i4 = gz3.r3;
-                gz3Var.G1(0, 0);
-                uz3Var.h.P1(null);
+        this.x = this.e - getText().length();
+        this.y.t(((!TextUtils.isEmpty(getText()) || this.f) && (!this.n || (this.s && !this.r)) && ((i = this.h) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
+    }
+
+    public final void d(Runnable runnable) {
+        mz3 mz3Var = this.d;
+        mz3Var.setImeOptions(6);
+        mz3Var.setOnEditorActionListener(new a02(runnable, (byte) 2));
+    }
+
+    public CharSequence getText() {
+        return this.d.getText();
+    }
+
+    public TLRPC.TL_textWithEntities getTextWithEntities() {
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {getText()};
+        tL_textWithEntities.entities = l47.d0(ztc.w0).Y(charSequenceArr, true, true);
+        tL_textWithEntities.text = charSequenceArr[0].toString();
+        return tL_textWithEntities;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.H) {
+            canvas.drawLine(on6.a0 ? 0.0f : cm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (on6.a0 ? cm.M(22.0f) : 0), getMeasuredHeight() - 1, j6c.h0);
+        }
+    }
+
+    public void setDivider(boolean z) {
+        this.H = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.n = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.f = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.h = i;
+        c();
+    }
+
+    public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.c = true;
+        CharSequence h0 = ug7.h0(tL_textWithEntities, false);
+        mz3 mz3Var = this.d;
+        mz3Var.setText(h0);
+        mz3Var.setSelection(mz3Var.getText().length());
+        this.c = false;
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        mz3 mz3Var = this.d;
+        if (mz3Var != null) {
+            try {
+                int u0 = j6c.u0(j6c.A6, this.a);
+                if (u0 != this.b) {
+                    this.b = u0;
+                    mz3Var.setCursorColor(u0);
+                }
+            } catch (Exception e) {
+                pj4.g(e, true);
             }
-            uz3Var.h.N1();
-            uz3Var.b();
         }
-        if (pz3Var != null) {
-            pz3Var.D(null);
-        }
-        while (true) {
-            if (i3 >= pz3Var.E.size()) {
-                i2 = -1;
-                break;
-            }
-            i2 = pz3Var.E.keyAt(i3);
-            if (pz3Var.E.valueAt(i3) == i) {
-                break;
-            }
-            i3++;
-        }
-        if (i2 >= 0) {
-            float f = qz3Var.n;
-            if (f >= 0.0f) {
-                paddingTop = gz3Var.getPaddingTop();
-            } else {
-                f = qz3Var.b();
-                qz3Var.n = f;
-                paddingTop = gz3Var.getPaddingTop();
-            }
-            int M = ((int) (f + paddingTop)) - bm.M(102.0f);
-            int i5 = gz3.r3;
-            gz3Var.G1(i2, M);
-        }
-        return true;
+    }
+
+    public void a(boolean z) {
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(Editable editable) {
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c = true;
+        mz3 mz3Var = this.d;
+        mz3Var.setText(charSequence);
+        mz3Var.setSelection(mz3Var.getText().length());
+        this.c = false;
     }
 }

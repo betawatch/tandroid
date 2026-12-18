@@ -1,151 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class lec extends wz0 {
-    public ImageView O1;
-    public FrameLayout P1;
-    public o61 Q1;
-    public CharSequence R1;
-    public boolean S1;
-    public CharSequence T1;
-    public tw3 U1;
-    public String V1;
-    public String W1;
-    public int X1;
-    public String[] Y1;
-    public String[] Z1;
-    public vjc a2;
-    public boolean b2;
-    public int c2;
-    public int d2;
-    public int e2;
-
-    @Override // wz0
-    public final fg9 B0(gg9 gg9Var) {
-        vjc vjcVar = new vjc(gg9Var, getContext(), this.a, 0, true, new eec(this, (byte) 0), this.H0);
-        this.a2 = vjcVar;
-        vjcVar.r = false;
-        return vjcVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum lec extends lfc {
+    public lec() {
+        super("CommentEndDash", 47);
     }
 
-    @Override // wz0
-    public final CharSequence E0() {
-        return "Translate";
-    }
-
-    @Override // wz0
-    public final void G0(float f) {
-        ImageView imageView = this.O1;
-        float f2 = 1.0f - f;
-        imageView.setAlpha(f2);
-        imageView.setScaleX(bm.U1(0.6f, 1.0f, f2));
-        imageView.setScaleY(bm.U1(0.6f, 1.0f, f2));
-    }
-
-    public final void T0(v06 v06Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
-        int i = gyb.y8;
-        int i2 = gyb.z8;
-        c8 c8Var = new c8(1, this.H0, getContext(), false, false);
-        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        c8Var.setText(str);
-        c8Var.setChecked(z);
-        c8Var.d(gyb.u0(i, this.H0), gyb.u0(i2, this.H0));
-        c8Var.setSelectorColor(gyb.p1(0.12f, gyb.u0(i, this.H0)));
-        c8Var.setOnClickListener(new q(v06Var, z, runnable, (byte) 1));
-        linearLayout.addView(c8Var, l3f.o(-1, -2));
-    }
-
-    public final void U0() {
-        if (this.c2 >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
-            this.c2 = -1;
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        lcc lccVar = vccVar.n;
+        char d = qm1Var.d();
+        kec kecVar = lfc.n0;
+        if (d == 0) {
+            vccVar.m(this);
+            StringBuilder sb = lccVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            vccVar.c = kecVar;
+            return;
         }
-    }
-
-    public final void V0() {
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        byte b = 1;
-        byte b2 = 0;
-        CharSequence[] charSequenceArr = {this.R1};
-        tL_textWithEntities.entities = sy6.d0(this.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        if (this.U1 != null) {
-            this.Q1.setLoading(true);
+        if (d == '-') {
+            vccVar.c = lfc.p0;
+            return;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ki6.M0(2131748497, null));
-        spannableStringBuilder.setSpan(new th6(null, bm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
-        this.T1 = spannableStringBuilder;
-        this.S1 = true;
-        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-        tL_messages_translateText.to_lang = this.W1;
-        tL_messages_translateText.flags |= 2;
-        tL_messages_translateText.text.add(tL_textWithEntities);
-        int i = this.X1;
-        if (i != 1) {
-            tL_messages_translateText.flags |= 4;
-            tL_messages_translateText.tone = this.Y1[i];
-        }
-        this.c2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new tc(b2), new eec(this, b));
-        this.a2.O(true);
-    }
-
-    @Override // wz0, vy0
-    public final void b0() {
-        super.b0();
-        ValueAnimator valueAnimator = this.N0;
-        FrameLayout frameLayout = this.P1;
-        if (valueAnimator != null) {
-            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
+        if (d == 65535) {
+            vccVar.l(this);
+            vccVar.i();
+            vccVar.c = lfc.a;
         } else {
-            frameLayout.setTranslationY(0.0f);
-        }
-    }
-
-    @Override // vy0
-    public final void l0() {
-        FrameLayout frameLayout = this.P1;
-        try {
-            super.l0();
-            int u0 = gyb.u0(gyb.U6, this.H0);
-            if (u0 != this.e2) {
-                this.e2 = u0;
-                o0(u0);
-            }
-            if (frameLayout == null || !(frameLayout.getBackground() instanceof GradientDrawable) || u0 == this.d2) {
-                return;
-            }
-            this.d2 = u0;
-            ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{gyb.p1(0.0f, u0), u0, u0});
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        o61 o61Var = this.Q1;
-        super.show();
-        sz0 sz0Var = this.k1;
-        if (sz0Var != null) {
-            sz0Var.setTitle("Translate");
-        }
-        this.a2.O(false);
-        V0();
-        if (this.U1 != null) {
-            o61Var.setText("Use This Translation");
-            o61Var.setOnClickListener(new dec(this, (byte) 3));
+            StringBuilder sb2 = lccVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            vccVar.c = kecVar;
         }
     }
 }

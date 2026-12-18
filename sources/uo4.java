@@ -1,71 +1,69 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class uo4 extends t7a {
-    public final boolean d;
+public final class uo4 extends ImageView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public uo4(boolean z) {
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uo4(Object obj, Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // t7a
-    public final boolean a() {
-        return k() > j();
-    }
-
-    @Override // t7a
-    public final boolean b() {
-        return k() < i();
-    }
-
-    @Override // t7a
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
-        }
-        l(Math.min(i(), Math.max(j(), k() + h)));
-    }
-
-    @Override // t7a
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.onDraw(canvas);
+                vo4 vo4Var = (vo4) this.c;
+                um6 um6Var = vo4Var.s;
+                if (vo4Var.r) {
+                    int i = this.b / 2;
+                    um6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
+                    um6Var.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    @Override // t7a
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                if (accessibilityEvent.getEventType() == 32768) {
+                    ((nj5) ((mm5) this.c).d).k1.x(this.b, true);
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                break;
         }
-        if (i != s4.j.a()) {
-            return false;
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                return drawable == ((vo4) this.c).s || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
-        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-        return true;
     }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

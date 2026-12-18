@@ -1,28 +1,63 @@
 // default package
 
 import java.io.Serializable;
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class r93 extends rz2 {
-    public Serializable a;
-    public Iterator b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ wuf d;
-    public int e;
+public abstract class r93 implements Comparable, Serializable {
+    public final Comparable a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r93(wuf wufVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.d = wufVar;
+    public r93(Comparable comparable) {
+        this.a = comparable;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.P(null, null, this);
+    @Override // java.lang.Comparable
+    /* renamed from: a, reason: merged with bridge method [inline-methods] */
+    public int compareTo(r93 r93Var) {
+        if (r93Var == p93.d) {
+            return 1;
+        }
+        if (r93Var == p93.c) {
+            return -1;
+        }
+        Comparable comparable = r93Var.a;
+        int i = mi9.c;
+        int compareTo = this.a.compareTo(comparable);
+        return compareTo != 0 ? compareTo : Boolean.compare(this instanceof q93, r93Var instanceof q93);
+    }
+
+    public void b(StringBuilder sb) {
+        sb.append('(');
+        sb.append(this.a);
+    }
+
+    public void c(StringBuilder sb) {
+        sb.append(this.a);
+        sb.append(']');
+    }
+
+    public Comparable d() {
+        return this.a;
+    }
+
+    public boolean e(Comparable comparable) {
+        int i = mi9.c;
+        return this.a.compareTo(comparable) < 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof r93) {
+            try {
+                if (compareTo((r93) obj) == 0) {
+                    return true;
+                }
+            } catch (ClassCastException unused) {
+            }
+        }
+        return false;
+    }
+
+    public int hashCode() {
+        return ~this.a.hashCode();
     }
 }

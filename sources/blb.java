@@ -1,48 +1,68 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class blb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zlb b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class blb {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public TLRPC.InputFile g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public c m;
+    public py1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public ug7 r;
+    public byc s;
+    public float t;
+    public float u;
 
-    public /* synthetic */ blb(zlb zlbVar, byte b) {
-        this.a = b;
-        this.b = zlbVar;
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                pj4.g(e, true);
+            }
+        }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                pj4.g(e2, true);
+            }
+        }
+        arrayList.clear();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zlb zlbVar = this.b;
-        switch (b) {
-            case 0:
-                zlbVar.k2 = null;
-                zlbVar.r.setTranslationY(0.0f);
-                zlbVar.r.b(0.0f);
-                break;
-            case 1:
-                zlbVar.n.removeView(zlbVar.N0);
-                zlbVar.N0 = null;
-                zlbVar.o2 = null;
-                zlbVar.q2 = null;
-                zlbVar.d1.M.b(zlbVar.g0 != 1);
-                break;
-            default:
-                jlb jlbVar = zlbVar.E2;
-                if (jlbVar != null) {
-                    if (jlbVar.getParent() != null) {
-                        ((ViewGroup) zlbVar.E2.getParent()).removeView(zlbVar.E2);
-                    }
-                    zlbVar.E2 = null;
-                }
-                zlbVar.G2 = null;
-                super.onAnimationEnd(animator);
-                break;
+    public final float b() {
+        float f = this.m == null ? 0.9f : 1.0f;
+        if (this.s == null) {
+            return f * this.u;
         }
+        return cyb.A(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

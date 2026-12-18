@@ -1,45 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fnb {
-    public static final fnb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        fnb fnbVar = new fnb();
-        fnbVar.a = true;
-        fnbVar.b = true;
-        fnbVar.c = false;
-        fnbVar.d = false;
-        e = fnbVar;
-        fnbVar.a = true;
-        fnbVar.b = true;
-        fnbVar.c = false;
-        fnbVar.d = false;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class fnb implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ md6 b;
+    public final /* synthetic */ vnb c;
+
+    public fnb(vnb vnbVar, long j, md6 md6Var) {
+        this.c = vnbVar;
+        this.a = j;
+        this.b = md6Var;
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        }
-        if (!z) {
-            return str.replace('$', '.');
-        }
-        int lastIndexOf = str.lastIndexOf(46);
-        if (lastIndexOf != -1) {
-            str = str.substring(lastIndexOf + 1);
-        }
-        return str.replace('$', '.');
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        cm.f3(new zg9(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

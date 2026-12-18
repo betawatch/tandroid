@@ -1,98 +1,119 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n69 implements RequestTimeDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ioa b;
+public final class n69 extends iia {
+    public final /* synthetic */ zha[] i2;
+    public final /* synthetic */ ProfileActivity j2;
 
-    public /* synthetic */ n69(ioa ioaVar, byte b) {
-        this.a = b;
-        this.b = ioaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n69(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, f6c f6cVar, int i2, zha[] zhaVarArr) {
+        super(profileActivity2, activity, true, num, i, true, f6cVar, i2);
+        this.j2 = profileActivity;
+        this.i2 = zhaVarArr;
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(final long j) {
-        byte b = this.a;
-        final ioa ioaVar = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: o69
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        long j2 = j;
-                        ioa ioaVar2 = ioaVar;
-                        switch (b3) {
-                            case 0:
-                                ioaVar2.e = SystemClock.elapsedRealtime();
-                                ioaVar2.c = false;
-                                if (j2 == -1) {
-                                    ioaVar2.d = false;
-                                    ioaVar2.b = 0L;
-                                } else {
-                                    ioaVar2.b = j2;
-                                    ioaVar2.d = true;
-                                }
-                                uv7.e().k(uv7.G4, ioaVar2);
-                                break;
-                            default:
-                                ioaVar2.e = SystemClock.elapsedRealtime();
-                                ioaVar2.c = false;
-                                if (j2 == -1) {
-                                    ioaVar2.d = false;
-                                    ioaVar2.b = 0L;
-                                } else {
-                                    ioaVar2.b = j2;
-                                    ioaVar2.d = true;
-                                }
-                                uv7.e().k(uv7.G4, ioaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: o69
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        long j2 = j;
-                        ioa ioaVar2 = ioaVar;
-                        switch (b32) {
-                            case 0:
-                                ioaVar2.e = SystemClock.elapsedRealtime();
-                                ioaVar2.c = false;
-                                if (j2 == -1) {
-                                    ioaVar2.d = false;
-                                    ioaVar2.b = 0L;
-                                } else {
-                                    ioaVar2.b = j2;
-                                    ioaVar2.d = true;
-                                }
-                                uv7.e().k(uv7.G4, ioaVar2);
-                                break;
-                            default:
-                                ioaVar2.e = SystemClock.elapsedRealtime();
-                                ioaVar2.c = false;
-                                if (j2 == -1) {
-                                    ioaVar2.d = false;
-                                    ioaVar2.b = 0L;
-                                } else {
-                                    ioaVar2.b = j2;
-                                    ioaVar2.d = true;
-                                }
-                                uv7.e().k(uv7.G4, ioaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // iia
+    public final boolean E(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        int i;
+        if (tL_starGiftUnique == null) {
+            return true;
+        }
+        i = ((e) this.j2).currentAccount;
+        return afb.v(i, false).k(tL_starGiftUnique.id) == null || ep7.e1().getInt("statusgiftpage", 0) >= 2;
+    }
+
+    @Override // iia
+    public final long getDialogId() {
+        return this.j2.a();
+    }
+
+    @Override // iia
+    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        TLRPC.EmojiStatus emojiStatus;
+        int i;
+        int i2;
+        int i3;
+        zha[] zhaVarArr = this.i2;
+        ProfileActivity profileActivity = this.j2;
+        if (tL_starGiftUnique != null) {
+            i = ((e) profileActivity).currentAccount;
+            TL_stars.SavedStarGift k = afb.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && ep7.e1().getInt("statusgiftpage", 0) < 2) {
+                ep7.e1().edit().putInt("statusgiftpage", ep7.e1().getInt("statusgiftpage", 0) + 1).apply();
+                Context context = getContext();
+                i2 = ((e) profileActivity).currentAccount;
+                i3 = ((e) profileActivity).currentAccount;
+                pcb pcbVar = new pcb(context, i2, ztc.h(i3).e(), profileActivity.D0, null);
+                pcbVar.k2(k, null);
+                pcbVar.q2();
+                pcbVar.show();
+                zha zhaVar = zhaVarArr[0];
+                if (zhaVar != null) {
+                    profileActivity.n6 = null;
+                    zhaVar.dismiss();
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible = new TLRPC.TL_inputEmojiStatusCollectible();
+            tL_inputEmojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
+            emojiStatus = tL_inputEmojiStatusCollectible;
+            if (num != null) {
+                tL_inputEmojiStatusCollectible.flags |= 1;
+                tL_inputEmojiStatusCollectible.until = num.intValue();
+                emojiStatus = tL_inputEmojiStatusCollectible;
+            }
+        } else if (l == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            emojiStatus = tL_emojiStatus;
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+                emojiStatus = tL_emojiStatus;
+            }
+        }
+        TLRPC.EmojiStatus emojiStatus2 = emojiStatus;
+        profileActivity.I = tL_starGiftUnique != null ? Long.valueOf(tL_starGiftUnique.id) : null;
+        ep7 messagesController = profileActivity.getMessagesController();
+        TLRPC.Chat chat = profileActivity.I2;
+        messagesController.v5(chat == null ? 0L : -chat.id, emojiStatus2, tL_starGiftUnique, null);
+        pm pmVar = profileActivity.J;
+        if (pmVar != null) {
+            if (l != null) {
+                pmVar.j(l.longValue(), true);
+            } else if (profileActivity.I2 == null) {
+                pmVar.g(profileActivity.z2(), true);
+            } else {
+                pmVar.g(null, true);
+            }
+            profileActivity.J.m(tL_starGiftUnique != null, true);
+        }
+        if (l != null) {
+            zn znVar = profileActivity.h0;
+            vk9 vk9Var = new vk9();
+            long longValue = l.longValue();
+            vk9Var.g = longValue;
+            vk9Var.h = longValue;
+            znVar.a(vk9Var);
+        }
+        profileActivity.e4();
+        profileActivity.g4();
+        zha zhaVar2 = zhaVarArr[0];
+        if (zhaVar2 != null) {
+            profileActivity.n6 = null;
+            zhaVar2.dismiss();
         }
     }
 }

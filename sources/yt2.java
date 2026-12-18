@@ -1,45 +1,58 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Objects;
+import android.os.Bundle;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class yt2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yt2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fu2 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yt2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public /* synthetic */ yt2(fu2 fu2Var, byte b) {
+        this.a = b;
+        this.b = fu2Var;
     }
 
     public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+        byte b = this.a;
+        fu2 fu2Var = this.b;
+        switch (b) {
+            case 0:
+                Bundle c = ((pp) fu2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    zt2 zt2Var = fu2Var.x;
+                    HashMap hashMap = zt2Var.b;
+                    HashMap hashMap2 = zt2Var.a;
+                    Bundle bundle = zt2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        zt2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            zt2Var.b.put(str2, num2);
+                        }
+                        break;
+                    }
+                }
+                break;
+            default:
+                cx4 cx4Var = (cx4) ((dx4) fu2Var).N.a;
+                cx4Var.d.b(cx4Var, cx4Var, null);
+                break;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.b(new pe2(this, (byte) 16));
-    }
-
-    public final int hashCode() {
-        return this.c;
     }
 }

@@ -1,111 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class i6d {
-    public float f;
-    public float g;
-    public Bitmap h;
-    public boolean i;
-    public int j;
-    public Bitmap k;
-    public int l;
-    public float m;
-    public int a = uv7.d4;
-    public final RectF b = new RectF();
-    public final Matrix c = new Matrix();
-    public final Matrix d = new Matrix();
-    public float e = 1.0f;
-    public final q6d n = new q6d((byte) 1);
-    public final r6d o = new r6d();
-    public final q6d p = new q6d((byte) 0);
-    public final hza q = new hza((byte) 7);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i6d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.TL_error c;
 
-    public final Bitmap a() {
-        Bitmap bitmap = this.h;
-        float f = this.m;
-        q6d q6dVar = this.p;
-        pnc pncVar = q6dVar.a;
-        int round = Math.round(65535.0f * f);
-        if (q6dVar.c == null || pncVar.c(bitmap) || round != q6dVar.b) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            Bitmap bitmap2 = q6dVar.c;
-            if (bitmap2 == null || bitmap2.getWidth() != width || q6dVar.c.getHeight() != height) {
-                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                q6dVar.c = createBitmap;
-                createBitmap.setHasAlpha(false);
-            }
-            Utilities.applyMultiply(bitmap, q6dVar.c, f);
-            pncVar.f(bitmap);
-            q6dVar.b = round;
-        }
-        return q6dVar.c;
+    public /* synthetic */ i6d(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
     }
 
-    public final int b() {
-        int i = this.j;
-        float f = this.m;
-        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
-    }
-
-    public final Bitmap c() {
-        Bitmap bitmap = this.k;
-        hza hzaVar = this.q;
-        pnc pncVar = (pnc) hzaVar.c;
-        if (((Bitmap) hzaVar.b) == null || pncVar.c(bitmap)) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            Bitmap bitmap2 = (Bitmap) hzaVar.b;
-            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) hzaVar.b).getHeight() != height) {
-                hzaVar.b = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
-            }
-            Utilities.applyAlphaInvert(bitmap, (Bitmap) hzaVar.b, uv7.d4);
-            pncVar.f(bitmap);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$31(tL_error);
+                break;
+            case 1:
+                voIPService.lambda$startScreenCapture$62(tL_error);
+                break;
+            default:
+                voIPService.lambda$startGroupCall$25(tL_error);
+                break;
         }
-        return (Bitmap) hzaVar.b;
-    }
-
-    public final Bitmap d() {
-        Bitmap bitmap = this.h;
-        int i = this.l;
-        q6d q6dVar = this.n;
-        pnc pncVar = q6dVar.a;
-        if (q6dVar.c == null || pncVar.c(bitmap) || i != q6dVar.b) {
-            Bitmap bitmap2 = q6dVar.c;
-            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || q6dVar.c.getHeight() != bitmap.getHeight()) {
-                q6dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            }
-            Utilities.applySoftLight(bitmap, q6dVar.c, i);
-            pncVar.f(bitmap);
-            q6dVar.b = i;
-        }
-        return q6dVar.c;
-    }
-
-    public final int e() {
-        int i = this.j;
-        int i2 = this.l;
-        r6d r6dVar = this.o;
-        if (!r6dVar.f || i != r6dVar.c || i2 != r6dVar.d) {
-            if (r6dVar.a == null) {
-                Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                r6dVar.a = Bitmap.createBitmap(1, 1, config);
-                r6dVar.b = Bitmap.createBitmap(1, 1, config);
-            }
-            r6dVar.a.setPixel(0, 0, i);
-            Utilities.applySoftLight(r6dVar.a, r6dVar.b, i2);
-            r6dVar.e = r6dVar.b.getPixel(0, 0) | (-16777216);
-            r6dVar.c = i;
-            r6dVar.d = i2;
-            r6dVar.f = true;
-        }
-        return r6dVar.e;
     }
 }

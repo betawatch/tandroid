@@ -1,18 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class fg8 extends d6 {
-    public final /* synthetic */ kg8 a;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public fg8(kg8 kg8Var) {
-        this.a = kg8Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class fg8 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ hg8 b;
+
+    public fg8(hg8 hg8Var, int i) {
+        this.b = hg8Var;
+        this.a = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        hg8 hg8Var = this.b;
+        if (hg8Var.L || (length = editable.length()) < 1) {
+            return;
         }
+        int i = this.a;
+        if (length > 1) {
+            String obj = editable.toString();
+            hg8Var.L = true;
+            for (int i2 = 0; i2 < Math.min(hg8Var.S - i, length); i2++) {
+                if (i2 == 0) {
+                    editable.replace(0, length, obj.substring(i2, i2 + 1));
+                } else {
+                    hg8Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                }
+            }
+            hg8Var.L = false;
+        }
+        if (i != hg8Var.S - 1) {
+            int i3 = i + 1;
+            EditTextBoldCursor editTextBoldCursor = hg8Var.d[i3];
+            editTextBoldCursor.setSelection(editTextBoldCursor.length());
+            hg8Var.d[i3].requestFocus();
+        }
+        int i4 = hg8Var.S;
+        if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+            code = hg8Var.getCode();
+            if (code.length() == hg8Var.S) {
+                hg8Var.h(null);
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

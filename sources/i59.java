@@ -1,83 +1,36 @@
 // default package
 
-import java.io.IOException;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class i59 implements a2a {
-    public final int a;
-    public final boolean b;
-    public final /* synthetic */ k59 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i59 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ String c;
 
-    public i59(k59 k59Var, int i, boolean z) {
-        this.c = k59Var;
-        this.a = i;
-        this.b = z;
+    public /* synthetic */ i59(ProfileActivity profileActivity, String str, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = str;
     }
 
-    @Override // a2a
-    public final int a() {
-        return this.b ? 4 : 0;
-    }
-
-    @Override // a2a
-    public final void b() {
-        int i = this.a;
-        k59 k59Var = this.c;
-        k59Var.M[i].C();
-        y37 y37Var = k59Var.y;
-        int v3 = k59Var.d.v3(k59Var.W);
-        IOException iOException = (IOException) y37Var.d;
-        if (iOException != null) {
-            throw iOException;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        String str = this.c;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.v7;
+                l21.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
+                break;
+            default:
+                RectF rectF2 = ProfileActivity.v7;
+                l21.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().S2 + "/nft/" + str);
+                break;
         }
-        ih6 ih6Var = (ih6) y37Var.c;
-        if (ih6Var != null) {
-            if (v3 == Integer.MIN_VALUE) {
-                v3 = ih6Var.a;
-            }
-            IOException iOException2 = ih6Var.e;
-            if (iOException2 != null && ih6Var.f > v3) {
-                throw iOException2;
-            }
-        }
-    }
-
-    @Override // a2a
-    public final boolean j() {
-        k59 k59Var = this.c;
-        return !k59Var.F() && k59Var.M[this.a].A(k59Var.j0);
-    }
-
-    @Override // a2a
-    public final int o(long j) {
-        k59 k59Var = this.c;
-        if (k59Var.F()) {
-            return 0;
-        }
-        int i = this.a;
-        k59Var.y(i);
-        y1a y1aVar = k59Var.M[i];
-        int x = y1aVar.x(j, k59Var.j0);
-        y1aVar.L(x);
-        if (x == 0) {
-            k59Var.A(i);
-        }
-        return x;
-    }
-
-    @Override // a2a
-    public final int t(rq4 rq4Var, nc3 nc3Var, int i) {
-        k59 k59Var = this.c;
-        if (k59Var.F()) {
-            return -3;
-        }
-        int i2 = this.a;
-        k59Var.y(i2);
-        int F = k59Var.M[i2].F(rq4Var, nc3Var, i, k59Var.j0);
-        if (F == -3) {
-            k59Var.A(i2);
-        }
-        return F;
     }
 }

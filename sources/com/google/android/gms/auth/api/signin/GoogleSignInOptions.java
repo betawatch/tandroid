@@ -14,14 +14,14 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 @Deprecated
 /* loaded from: classes.dex */
-public class GoogleSignInOptions extends c4 implements xo, ReflectedParcelable {
+public class GoogleSignInOptions extends c4 implements yo, ReflectedParcelable {
     public static final Parcelable.Creator<GoogleSignInOptions> CREATOR;
-    public static final Scope E;
-    public static final Scope F;
-    public static final v07 G;
+    public static final Scope H;
+    public static final Scope I;
+    public static final n67 J;
     public static final GoogleSignInOptions w;
     public static final Scope x;
     public static final Scope y;
@@ -42,14 +42,14 @@ public class GoogleSignInOptions extends c4 implements xo, ReflectedParcelable {
         Scope scope2 = new Scope(1, "openid");
         y = scope2;
         Scope scope3 = new Scope(1, "https://www.googleapis.com/auth/games_lite");
-        E = scope3;
-        F = new Scope(1, "https://www.googleapis.com/auth/games");
+        H = scope3;
+        I = new Scope(1, "https://www.googleapis.com/auth/games");
         HashSet hashSet = new HashSet();
         HashMap hashMap = new HashMap();
         hashSet.add(scope2);
         hashSet.add(scope);
-        if (hashSet.contains(F)) {
-            Scope scope4 = E;
+        if (hashSet.contains(I)) {
+            Scope scope4 = H;
             if (hashSet.contains(scope4)) {
                 hashSet.remove(scope4);
             }
@@ -59,15 +59,15 @@ public class GoogleSignInOptions extends c4 implements xo, ReflectedParcelable {
         HashMap hashMap2 = new HashMap();
         hashSet2.add(scope3);
         hashSet2.addAll(Arrays.asList(new Scope[0]));
-        if (hashSet2.contains(F)) {
-            Scope scope5 = E;
+        if (hashSet2.contains(I)) {
+            Scope scope5 = H;
             if (hashSet2.contains(scope5)) {
                 hashSet2.remove(scope5);
             }
         }
         new GoogleSignInOptions(3, new ArrayList(hashSet2), null, false, false, false, null, null, hashMap2, null);
-        CREATOR = new vgd((byte) 8);
-        G = new v07((byte) 14);
+        CREATOR = new ird((byte) 8);
+        J = new n67((byte) 14);
     }
 
     public GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, HashMap hashMap, String str3) {
@@ -106,8 +106,8 @@ public class GoogleSignInOptions extends c4 implements xo, ReflectedParcelable {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                c75 c75Var = (c75) obj;
-                hashMap.put(Integer.valueOf(c75Var.b), c75Var);
+                qb5 qb5Var = (qb5) obj;
+                hashMap.put(Integer.valueOf(qb5Var.b), qb5Var);
             }
         }
         return hashMap;
@@ -173,21 +173,21 @@ public class GoogleSignInOptions extends c4 implements xo, ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        q9f.p(parcel, 2, new ArrayList(this.b));
-        q9f.k(parcel, 3, this.c, i);
-        q9f.q(parcel, 4, 4);
+        hkf.p(parcel, 2, new ArrayList(this.b));
+        hkf.k(parcel, 3, this.c, i);
+        hkf.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        q9f.q(parcel, 5, 4);
+        hkf.q(parcel, 5, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        q9f.q(parcel, 6, 4);
+        hkf.q(parcel, 6, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        q9f.l(parcel, 7, this.h);
-        q9f.l(parcel, 8, this.n);
-        q9f.p(parcel, 9, this.r);
-        q9f.l(parcel, 10, this.s);
-        q9f.s(parcel, r);
+        hkf.l(parcel, 7, this.h);
+        hkf.l(parcel, 8, this.n);
+        hkf.p(parcel, 9, this.r);
+        hkf.l(parcel, 10, this.s);
+        hkf.s(parcel, r);
     }
 }

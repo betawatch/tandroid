@@ -1,173 +1,525 @@
 // default package
 
+import android.R;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spannable;
 import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
 import android.text.TextUtils;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.view.accessibility.AccessibilityNodeInfo;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ds0 extends htc {
-    public final /* synthetic */ byte W;
-    public Object a0;
-    public final /* synthetic */ FrameLayout b0;
+public abstract class ds0 extends View {
+    public int H;
+    public final ImageReceiver I;
+    public boolean J;
+    public boolean K;
+    public final int L;
+    public boolean M;
+    public final w2a N;
+    public int O;
+    public StaticLayout a;
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public ni6 r;
+    public final ji6 s;
+    public bs0 w;
+    public final int x;
+    public final f6c y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ds0(FrameLayout frameLayout, Context context, cyb cybVar, Object obj, byte b) {
-        super(context, cybVar);
-        this.W = b;
-        this.b0 = frameLayout;
-        this.a0 = obj;
+    public ds0(int i, f6c f6cVar, Context context) {
+        super(context);
+        this.s = new ji6(this);
+        this.L = cm.M(4.0f);
+        this.x = i;
+        this.y = f6cVar;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.I = imageReceiver;
+        imageReceiver.N0 = true;
+        imageReceiver.E0 = true;
+        imageReceiver.v1 = (short) 300;
+        int u0 = j6c.u0(j6c.c6, f6cVar);
+        int i2 = hwa.U0;
+        this.O = i2;
+        w2a V = j6c.V(u0, i2, i2);
+        this.N = V;
+        V.setCallback(this);
     }
 
-    @Override // htc
-    public final void A(int i) {
-        byte b = this.W;
-        FrameLayout frameLayout = this.b0;
-        switch (b) {
-            case 0:
-                npa npaVar = (npa) frameLayout;
-                String currentLang = npaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.a0, currentLang)) {
-                    this.a0 = currentLang;
-                    npaVar.H.W0();
-                    break;
-                }
-                break;
-            case 1:
-                ((opa) frameLayout).o();
-                e eVar = (e) this.a0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).W();
-                    break;
-                }
-                break;
-            default:
-                rpa rpaVar = (rpa) this.a0;
-                ((spa) frameLayout).b.c0.get(i, -1);
-                rpaVar.d.T0(1.0f);
-                break;
+    public final void a() {
+        if (this.r != null) {
+            this.r = null;
         }
+        this.s.e(true);
+        invalidate();
     }
 
-    @Override // htc
-    public final void c() {
-        switch (this.W) {
-            case 1:
-                opa opaVar = (opa) this.b0;
-                gtc gtcVar = opaVar.n;
-                if (opaVar.b() && gtcVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = opaVar.L;
-                    if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ki6.M0(2131750047, null)));
-                        ip2 ip2Var = new ip2(R.drawable.poll_add_plus, 0);
-                        ip2Var.H = 0.8f;
-                        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-                        opaVar.L = spannableStringBuilder;
+    /* JADX WARN: Can't wrap try/catch for region: R(17:18|(1:128)(1:25)|(1:127)(1:28)|29|(1:126)(1:32)|33|(2:35|(3:37|(1:39)|40))(1:(2:99|(15:101|(1:103)(2:109|(16:111|(4:113|(3:115|(2:117|118)(1:120)|119)|121|122)(1:125)|123|124|105|(1:107)|108|42|43|44|(1:46)(1:95)|47|48|(9:50|(1:52)(7:76|(1:78)|79|(4:82|(2:84|85)(1:87)|86|80)|88|89|(1:91))|53|54|55|(1:57)(1:73)|58|(2:59|(1:61)(1:62))|(1:71))(2:92|(1:94))|66|(2:68|69)(1:70)))|104|105|(0)|108|42|43|44|(0)(0)|47|48|(0)(0)|66|(0)(0))))|41|42|43|44|(0)(0)|47|48|(0)(0)|66|(0)(0)) */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0180, code lost:
+    
+        r0 = r9;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:107:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0192  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x01ab  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x0292  */
+    /* JADX WARN: Removed duplicated region for block: B:70:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:92:0x027f  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x019a  */
+    /* JADX WARN: Type inference failed for: r27v3 */
+    /* JADX WARN: Type inference failed for: r27v4 */
+    /* JADX WARN: Type inference failed for: r27v5 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(boolean z, long j, String str, TLObject tLObject, TL_bots.BotInfo botInfo, String str2) {
+        float f;
+        BitmapDrawable bitmapDrawable;
+        float f2;
+        boolean z2;
+        boolean z3;
+        int min;
+        boolean z4;
+        int i;
+        boolean z5 = tLObject != null;
+        boolean isEmpty = TextUtils.isEmpty(str);
+        if ((str == null || str.length() == 0) && TextUtils.isEmpty(str2) && !z5) {
+            setVisibility(8);
+            return;
+        }
+        String str3 = str == null ? "" : str;
+        if (str3.equals(this.b) && TextUtils.equals(this.c, str2) && this.J == z5) {
+            return;
+        }
+        boolean z6 = TextUtils.isEmpty(str3) && tLObject == null && !TextUtils.isEmpty(str2) && j != 0;
+        boolean z7 = z5 || z6;
+        this.J = z7;
+        this.K = !isEmpty || z6;
+        float f3 = 4.0f;
+        ImageReceiver imageReceiver = this.I;
+        if (z6) {
+            if (!Objects.equals(this.d, "setup")) {
+                this.d = "setup";
+                imageReceiver.f0(new wm2(new cs0(getContext())));
+                int M = cm.M(hwa.U0) - cm.M(2.0f);
+                int M2 = cm.M(4.0f);
+                if (!this.K) {
+                    M2 = M;
+                }
+                imageReceiver.q0(M, M, M2, M2);
+            }
+        } else if (z7) {
+            String o = mk4.o(botInfo);
+            if (!Objects.equals(this.d, o)) {
+                this.d = o;
+                if (tLObject instanceof TLRPC.TL_photo) {
+                    TLRPC.Photo photo = (TLRPC.Photo) tLObject;
+                    imageReceiver.c0(qy5.i(kj4.x(photo.sizes, 400, false, null, false), photo), "400_400", null, "jpg", botInfo, 0);
+                } else if (tLObject instanceof TLRPC.Document) {
+                    TLRPC.Document document = (TLRPC.Document) tLObject;
+                    TLRPC.PhotoSize x = kj4.x(document.thumbs, 400, false, null, false);
+                    if (hwa.o() != 0) {
+                        ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
+                        int size = arrayList.size();
+                        f = 2.0f;
+                        BitmapDrawable bitmapDrawable2 = null;
+                        int i2 = 0;
+                        while (i2 < size) {
+                            TLRPC.PhotoSize photoSize = arrayList.get(i2);
+                            i2++;
+                            float f4 = f3;
+                            TLRPC.PhotoSize photoSize2 = photoSize;
+                            if (photoSize2 instanceof TLRPC.TL_photoStrippedSize) {
+                                bitmapDrawable2 = new BitmapDrawable(getResources(), py5.B("b", photoSize2.bytes));
+                            }
+                            f3 = f4;
+                        }
+                        bitmapDrawable = bitmapDrawable2;
+                    } else {
+                        f = 2.0f;
+                        bitmapDrawable = null;
                     }
-                    gtcVar.a(-1, spannableStringBuilder);
-                    break;
+                    f2 = f3;
+                    z2 = true;
+                    imageReceiver.X(qy5.b(document), "g", qy5.d(ug7.K0(document), document), null, qy5.c(x, document), "86_86_b", bitmapDrawable, document.size, "mp4", botInfo, 0);
+                    int M3 = cm.M(hwa.U0) - cm.M(f);
+                    int M4 = cm.M(f2);
+                    if (!this.K) {
+                        M4 = M3;
+                    }
+                    imageReceiver.q0(M3, M3, M4, M4);
+                    z3 = z2;
+                    String str4 = cm.U.matcher(str3).replaceAll("\u200c");
+                    this.b = str4;
+                    this.c = str2;
+                    setVisibility(0);
+                    if (cm.R1()) {
+                        min = cm.R0();
+                    } else {
+                        Point point = cm.q;
+                        min = Math.min(point.x, point.y);
+                    }
+                    int i3 = (int) (min * 0.7f);
+                    if (this.K) {
+                        String[] split = str3.split("\n");
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                        if (z6) {
+                            Object[] objArr = new Object[2];
+                            objArr[0] = gl3.k(this.x, j);
+                            objArr[z3] = str2;
+                            ny6.t(null, null, 2131748373, objArr, spannableStringBuilder);
+                            z4 = false;
+                        } else {
+                            String M0 = on6.M0(2131753047, null);
+                            if (z) {
+                                spannableStringBuilder.append((CharSequence) M0);
+                                spannableStringBuilder.append((CharSequence) "\n\n");
+                            }
+                            for (int i4 = 0; i4 < split.length; i4++) {
+                                spannableStringBuilder.append((CharSequence) split[i4].trim());
+                                if (i4 != split.length - 1) {
+                                    spannableStringBuilder.append((CharSequence) "\n");
+                                }
+                            }
+                            z4 = false;
+                            ug7.d(spannableStringBuilder, false);
+                            if (z) {
+                                spannableStringBuilder.setSpan(new wqc(cm.o()), 0, M0.length(), 33);
+                            }
+                        }
+                        m14.l(spannableStringBuilder, j6c.i2.getFontMetricsInt(), z4);
+                        try {
+                            StaticLayout staticLayout = new StaticLayout(spannableStringBuilder, j6c.i2, i3 - (this.J ? cm.M(5.0f) : 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                            this.a = staticLayout;
+                            int i5 = 0;
+                            this.e = 0;
+                            this.f = staticLayout.getHeight() + cm.M(22.0f);
+                            int lineCount = this.a.getLineCount();
+                            while (true) {
+                                i = this.e;
+                                if (i5 >= lineCount) {
+                                    break;
+                                }
+                                this.e = (int) Math.ceil(Math.max(i, this.a.getLineWidth(i5) + this.a.getLineLeft(i5)));
+                                i5++;
+                            }
+                            if (i > i3 || this.J) {
+                                this.e = i3;
+                            }
+                        } catch (Exception e) {
+                            pj4.g(e, z3);
+                        }
+                    } else if (this.J) {
+                        this.e = i3;
+                    }
+                    int M5 = cm.M(22.0f) + this.e;
+                    this.e = M5;
+                    if (this.J) {
+                        int i6 = this.f;
+                        int i7 = (int) (M5 * 0.5625d);
+                        this.H = i7;
+                        this.f = le9.w(f2, i7, i6);
+                        return;
+                    }
+                    return;
                 }
-                break;
+                f = 2.0f;
+                f2 = 4.0f;
+                z2 = true;
+                int M32 = cm.M(hwa.U0) - cm.M(f);
+                int M42 = cm.M(f2);
+                if (!this.K) {
+                }
+                imageReceiver.q0(M32, M32, M42, M42);
+                z3 = z2;
+                String str42 = cm.U.matcher(str3).replaceAll("\u200c");
+                this.b = str42;
+                this.c = str2;
+                setVisibility(0);
+                if (cm.R1()) {
+                }
+                int i32 = (int) (min * 0.7f);
+                if (this.K) {
+                }
+                int M52 = cm.M(22.0f) + this.e;
+                this.e = M52;
+                if (this.J) {
+                }
+            }
+        }
+        f2 = 4.0f;
+        z3 = 1;
+        String str422 = cm.U.matcher(str3).replaceAll("\u200c");
+        this.b = str422;
+        this.c = str2;
+        setVisibility(0);
+        if (cm.R1()) {
+        }
+        int i322 = (int) (min * 0.7f);
+        if (this.K) {
+        }
+        int M522 = cm.M(22.0f) + this.e;
+        this.e = M522;
+        if (this.J) {
         }
     }
 
-    @Override // htc
-    public final boolean d(MotionEvent motionEvent) {
+    public int getSideMenuWidth() {
+        return 0;
+    }
+
+    public CharSequence getText() {
+        StaticLayout staticLayout = this.a;
+        if (staticLayout == null) {
+            return null;
+        }
+        return staticLayout.getText();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.I.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.I.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
+        int width = (getWidth() - this.e) / 2;
+        int M = cm.M(2.0f) + this.H;
+        Drawable l = j6c.k3.l();
+        if (l != null) {
+            l.setBounds(width, M, this.e + width, this.f + M);
+            l.draw(canvas);
+        }
+        Point point = cm.q;
+        int i = point.x;
+        int i2 = point.y;
+        if (getParent() instanceof View) {
+            View view = (View) getParent();
+            i = view.getMeasuredWidth();
+            i2 = view.getMeasuredHeight();
+        }
+        f6c f6cVar = this.y;
+        Drawable drawable = f6cVar != null ? f6cVar.getDrawable("drawableMsgInMedia") : null;
+        if (drawable == null) {
+            drawable = j6c.P0("drawableMsgInMedia");
+        }
+        sf7 sf7Var = (sf7) drawable;
+        sf7Var.p((int) getY(), i, i2);
+        sf7Var.setBounds(width, 0, this.e + width, this.f);
+        sf7Var.draw(canvas);
+        w2a w2aVar = this.N;
+        if (w2aVar != null) {
+            int i3 = this.O;
+            int i4 = hwa.U0;
+            if (i3 != i4) {
+                this.O = i4;
+                j6c.E1(w2aVar, i4, i4);
+            }
+            w2aVar.setBounds(cm.M(2.0f) + width, cm.M(2.0f), (this.e + width) - cm.M(2.0f), this.f - cm.M(2.0f));
+            w2aVar.draw(canvas);
+        }
+        int i5 = this.L;
+        float f = width + i5;
+        float f2 = i5;
+        float f3 = this.e - (i5 << 1);
+        float f4 = this.H - i5;
+        ImageReceiver imageReceiver = this.I;
+        imageReceiver.h0(f, f2, f3, f4);
+        imageReceiver.g(canvas);
+        j6c.i2.setColor(j6c.u0(j6c.Pc, f6cVar));
+        j6c.i2.linkColor = j6c.u0(j6c.Rc, f6cVar);
+        canvas.save();
+        int M2 = cm.M(this.J ? 14.0f : 11.0f) + width;
+        this.h = M2;
+        float f5 = M2;
+        int M3 = cm.M(11.0f) + M;
+        this.n = M3;
+        canvas.translate(f5, M3);
+        if (this.s.g(canvas)) {
+            invalidate();
+        }
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            accessibilityNodeInfo.setText(staticLayout.getText());
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), cm.M(8.0f) + this.f);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:29:0x012f  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0180  */
+    /* JADX WARN: Removed duplicated region for block: B:54:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
         boolean z;
-        byte b = this.W;
-        FrameLayout frameLayout = this.b0;
-        switch (b) {
-            case 0:
-                z = ((npa) frameLayout).H.F1;
-                break;
-            case 1:
-                z = ((opa) frameLayout).h();
-                break;
-            default:
-                return super.d(motionEvent);
-        }
-        return !z;
-    }
-
-    @Override // htc
-    public final void w(boolean z) {
-        byte b = this.W;
-        FrameLayout frameLayout = this.b0;
-        switch (b) {
-            case 0:
-                npa npaVar = (npa) frameLayout;
-                String currentLang = npaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.a0, currentLang)) {
-                    this.a0 = currentLang;
-                    npaVar.H.W0();
-                    break;
-                }
-                break;
-            case 1:
-                opa opaVar = (opa) frameLayout;
-                opaVar.o();
-                e eVar = (e) this.a0;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).W();
-                    View fragmentView = eVar.getFragmentView();
-                    if (fragmentView != null) {
-                        fragmentView.invalidate();
+        w2a w2aVar;
+        bs0 bs0Var;
+        boolean z2;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        if (this.a != null) {
+            if (motionEvent.getAction() == 0 || (this.r != null && motionEvent.getAction() == 1)) {
+                if (motionEvent.getAction() == 0) {
+                    a();
+                    try {
+                        int i = (int) (y - this.n);
+                        int lineForVertical = this.a.getLineForVertical(i);
+                        float f = (int) (x - this.h);
+                        int offsetForHorizontal = this.a.getOffsetForHorizontal(lineForVertical, f);
+                        float lineLeft = this.a.getLineLeft(lineForVertical);
+                        if (lineLeft > f || lineLeft + this.a.getLineWidth(lineForVertical) < f) {
+                            a();
+                        } else {
+                            Spannable spannable = (Spannable) this.a.getText();
+                            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+                            if (clickableSpanArr.length != 0) {
+                                a();
+                                this.r = new ni6(clickableSpanArr[0], this.y, f, i, 0);
+                                try {
+                                    try {
+                                        int spanStart = spannable.getSpanStart(clickableSpanArr[0]);
+                                        ci6 b = this.r.b();
+                                        b.d(this.a, spanStart, 0.0f);
+                                        this.a.getSelectionPath(spanStart, spannable.getSpanEnd(clickableSpanArr[0]), b);
+                                    } catch (Exception e) {
+                                        pj4.g(e, true);
+                                    }
+                                    this.s.a(this.r, null);
+                                    invalidate();
+                                    z = true;
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    z2 = true;
+                                    a();
+                                    pj4.g(e, true);
+                                    z = z2;
+                                    w2aVar = this.N;
+                                    if (w2aVar != null) {
+                                    }
+                                    if (z) {
+                                    }
+                                }
+                            } else {
+                                a();
+                            }
+                        }
+                    } catch (Exception e3) {
+                        e = e3;
+                        z2 = false;
+                    }
+                } else {
+                    ni6 ni6Var = this.r;
+                    if (ni6Var != null) {
+                        try {
+                            ClickableSpan clickableSpan = (ClickableSpan) ni6Var.i;
+                            if (clickableSpan instanceof drc) {
+                                String url = ((drc) clickableSpan).getURL();
+                                if ((url.startsWith("@") || url.startsWith("#") || url.startsWith("/") || url.startsWith("$")) && (bs0Var = this.w) != null) {
+                                    ((wf1) bs0Var).i(url);
+                                }
+                            } else if (clickableSpan instanceof URLSpan) {
+                                bs0 bs0Var2 = this.w;
+                                if (bs0Var2 != null) {
+                                    ((wf1) bs0Var2).i(((URLSpan) clickableSpan).getURL());
+                                }
+                            } else if (clickableSpan != null) {
+                                clickableSpan.onClick(this);
+                            }
+                        } catch (Exception e4) {
+                            pj4.g(e4, true);
+                        }
+                        a();
+                        z = true;
                     }
                 }
-                opaVar.s();
-                break;
-            default:
-                rpa rpaVar = (rpa) this.a0;
-                rpaVar.d.T0(((spa) frameLayout).b.getAnimatingIndicatorProgress());
-                break;
-        }
-    }
-
-    @Override // htc
-    public final void y(int i) {
-        switch (this.W) {
-            case 0:
-                npa npaVar = (npa) this.b0;
-                String currentLang = npaVar.getCurrentLang();
-                if (!TextUtils.equals((String) this.a0, currentLang)) {
-                    this.a0 = currentLang;
-                    npaVar.H.W0();
-                    break;
+                w2aVar = this.N;
+                if (w2aVar != null) {
+                    if (!z && y > 0.0f && motionEvent.getAction() == 0 && isClickable()) {
+                        w2aVar.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+                        w2aVar.setHotspot(motionEvent.getX(), motionEvent.getY());
+                        invalidate();
+                    } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        w2aVar.setState(new int[0]);
+                        invalidate();
+                        if (!z && motionEvent.getAction() == 1) {
+                            performClick();
+                        }
+                    }
+                    z = true;
                 }
-                break;
+                return !z || super.onTouchEvent(motionEvent);
+            }
+            if (motionEvent.getAction() == 3) {
+                a();
+            }
+        }
+        z = false;
+        w2aVar = this.N;
+        if (w2aVar != null) {
+        }
+        if (z) {
+            return true;
         }
     }
 
-    @Override // htc
-    public final void z(int i, boolean z) {
-        switch (this.W) {
-            case 2:
-                rpa rpaVar = (rpa) this.a0;
-                int i2 = ((spa) this.b0).b.c0.get(i, -1);
-                tsa tsaVar = rpaVar.d;
-                if (i2 > 0) {
-                    tsaVar.b1(tsaVar.y1(i2).a, z);
-                    break;
-                } else {
-                    tsaVar.b1(8, z);
-                    break;
-                }
-            default:
-                super.z(i, z);
-                break;
-        }
+    public void setAnimating(boolean z) {
+        this.M = z;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ds0(npa npaVar, Context context) {
-        super(context, null);
-        this.W = (byte) 0;
-        this.b0 = npaVar;
+    public void setDelegate(bs0 bs0Var) {
+        this.w = bs0Var;
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.N || super.verifyDrawable(drawable);
     }
 }

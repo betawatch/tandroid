@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class im8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mm8 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class im8 implements r18 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ yvc b;
+    public final /* synthetic */ r18[] c;
 
-    public /* synthetic */ im8(mm8 mm8Var, byte b) {
-        this.a = b;
-        this.b = mm8Var;
+    public im8(int i, yvc yvcVar, r18[] r18VarArr) {
+        this.a = i;
+        this.b = yvcVar;
+        this.c = r18VarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mm8 mm8Var = this.b;
-        switch (b) {
-            case 0:
-                mm8Var.d();
-                break;
-            default:
-                mm8Var.f();
-                break;
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = v18.u5;
+        if (i == i3) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int[] iArr = (int[]) objArr[2];
+            if (intValue == this.a) {
+                yvc yvcVar = this.b;
+                if (yvcVar != null) {
+                    yvcVar.a(iArr);
+                }
+                v18.e().n(this.c[0], i3);
+            }
         }
     }
 }

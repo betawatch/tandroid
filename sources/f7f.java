@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class f7f {
-    public final Long a;
-    public final s8f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class f7f implements j58 {
+    public static final f7f a = new f7f();
 
-    public /* synthetic */ f7f(mo2 mo2Var) {
-        this.a = (Long) mo2Var.b;
-        this.b = (s8f) mo2Var.c;
-        this.c = (Boolean) mo2Var.d;
-        this.d = (Boolean) mo2Var.e;
-        this.e = (Boolean) mo2Var.f;
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

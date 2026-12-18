@@ -1,14 +1,61 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum xdc extends lfc {
+    public xdc() {
+        super("AttributeName", 34);
+    }
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class xdc extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.33f), View.MeasureSpec.getSize(i2)), TLObject.FLAG_30));
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        String h = qm1Var.h(lfc.K0);
+        qcc qccVar = vccVar.i;
+        String str = qccVar.g;
+        if (str != null) {
+            h = str.concat(h);
+        }
+        qccVar.g = h;
+        char d = qm1Var.d();
+        if (d == 0) {
+            vccVar.m(this);
+            vccVar.i.u((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    vccVar.c = lfc.i0;
+                    return;
+                }
+                gdc gdcVar = lfc.a;
+                if (d == 65535) {
+                    vccVar.l(this);
+                    vccVar.c = gdcVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    switch (d) {
+                        case v18.w0 /* 60 */:
+                            break;
+                        case v18.x0 /* 61 */:
+                            vccVar.c = lfc.d0;
+                            break;
+                        case v18.y0 /* 62 */:
+                            vccVar.k();
+                            vccVar.c = gdcVar;
+                            break;
+                        default:
+                            vccVar.i.u(d);
+                            break;
+                    }
+                    return;
+                }
+            }
+            vccVar.m(this);
+            vccVar.i.u(d);
+            return;
+        }
+        vccVar.c = lfc.c0;
     }
 }

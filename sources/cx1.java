@@ -1,105 +1,213 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.graphics.BlendMode;
+import android.graphics.BlendModeColorFilter;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cx1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final class cx1 extends FrameLayout implements df4, c6c {
+    public final fo0 a;
+    public final fo0 b;
+    public ImageView c;
+    public ImageView d;
+    public ql2 e;
+    public f6c f;
+    public float h;
+    public int n;
+    public hn0 r;
 
-    public /* synthetic */ cx1(cm7 cm7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = cm7Var;
-        this.b = j;
-        this.h = arrayList;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
+    public cx1(Context context) {
+        super(context);
+        i83 i83Var = i83.h;
+        this.a = new fo0(0, this, i83Var, 320L, false);
+        this.b = new fo0(1, this, i83Var, 320L, true);
+        this.h = 1.0f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
-                CharSequence charSequence = (CharSequence) obj;
-                int i = ChatActivityEnterView.U7;
-                chatActivityEnterView.g0 = null;
-                chatActivityEnterView.Q0(true);
-                az1 az1Var = chatActivityEnterView.F0;
-                if (az1Var != null) {
-                    az1Var.setText("");
-                }
-                e02 e02Var = chatActivityEnterView.O3;
-                if (e02Var != null) {
-                    e02Var.p(charSequence, this.c, this.d, this.e, this.b);
-                    break;
-                }
-                break;
-            case 1:
-                ((cm7) obj2).T0(this.d, this.e, this.b, (ArrayList) obj, this.c);
-                break;
-            default:
-                TLObject tLObject = (TLObject) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
-                int i2 = this.d;
-                if (z) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    oj7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    oj7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
-                    }
-                }
-                boolean z2 = this.c;
-                long j = this.b;
-                if (tL_starGiftUnique == null || y18.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(jk.b).b != j)) {
-                    int i3 = this.e + 1;
-                    if (i3 < y18.b.length) {
-                        bm.g3(new bx1(i2, i3, j, str, z2), r14[i3]);
-                        break;
-                    }
-                }
-                if (tL_starGiftUnique != null) {
-                    c.D(i2).B().i(tL_starGiftUnique);
-                    g7b.v(i2, false).b0(tL_starGiftUnique);
-                    km9.p0(i2, tL_starGiftUnique);
-                    break;
-                }
-                break;
+    public static cx1 c(jn0 jn0Var, ms1 ms1Var, f6c f6cVar, Context context) {
+        int i = j6c.Fl;
+        int u0 = j6c.u0(i, f6cVar);
+        cx1 cx1Var = new cx1(context);
+        cx1Var.f = f6cVar;
+        cx1Var.setBlurredBackgroundDrawable(jn0Var.c(cx1Var, ms1Var, false));
+        cx1Var.setIconColor(u0);
+        int M = cm.M(22.0f);
+        int p1 = j6c.p1(0.15f, u0);
+        int M2 = cm.M(6.0f);
+        w2a T = j6c.T(M, p1, M2, M2, M2, M2);
+        i7c K = m7c.K(0.15f, i);
+        cx1Var.setBackground(T);
+        m7c.j(cx1Var, T, null, K, f6cVar);
+        return cx1Var;
+    }
+
+    public static cx1 d(Context context, jn0 jn0Var, zm0 zm0Var, f6c f6cVar, int i, int i2) {
+        int i3 = j6c.Fl;
+        int u0 = j6c.u0(i3, f6cVar);
+        cx1 cx1Var = new cx1(context);
+        cx1Var.f = f6cVar;
+        cx1Var.setBlurredBackgroundDrawable(jn0Var.c(cx1Var, zm0Var, false));
+        cx1Var.f(i, i2);
+        cx1Var.setIconColor(u0);
+        int M = cm.M(22.0f);
+        int p1 = j6c.p1(0.15f, u0);
+        int M2 = cm.M(6.0f);
+        w2a T = j6c.T(M, p1, M2, M2, M2, M2);
+        i7c K = m7c.K(0.15f, i3);
+        cx1Var.setBackground(T);
+        m7c.j(cx1Var, T, null, K, f6cVar);
+        return cx1Var;
+    }
+
+    @Override // df4
+    public final void L(int i, float f, float f2, ef4 ef4Var) {
+        if (i == 0) {
+            a();
+            b();
+        }
+        if (i == 1) {
+            a();
+            b();
         }
     }
 
-    public /* synthetic */ cx1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
-        this.f = tLObject;
-        this.d = i;
-        this.c = z;
-        this.b = j;
-        this.e = i2;
-        this.h = str;
+    public final void a() {
+        float f = 1.0f - this.a.e;
+        float U1 = cm.U1(f / 2.0f, f, this.b.e);
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            imageView.setAlpha(U1);
+            this.c.setScaleX(cm.U1(0.4f, 1.0f, f));
+            this.c.setScaleY(cm.U1(0.4f, 1.0f, f) * this.h);
+            this.c.setVisibility(f > 0.0f ? 0 : 8);
+        }
     }
 
-    public /* synthetic */ cx1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.h = charSequence;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
-        this.b = j;
+    public final void b() {
+        float f = this.a.e;
+        float U1 = cm.U1(f / 2.0f, f, this.b.e);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setAlpha(U1);
+            this.d.setScaleX(cm.U1(0.4f, 1.0f, f));
+            this.d.setScaleY(cm.U1(0.4f, 1.0f, f));
+            int i = f > 0.0f ? 0 : 8;
+            if (this.d.getVisibility() != i) {
+                this.d.setVisibility(i);
+                this.e.c = -1L;
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        this.r.draw(canvas);
+        super.draw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.a(z, z2);
+    }
+
+    public final void f(int i, int i2) {
+        if (this.c == null) {
+            if (i == 0) {
+                return;
+            }
+            ImageView imageView = new ImageView(getContext());
+            this.c = imageView;
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            addView(this.c, zdf.e(i2, i2, 17));
+            a();
+        }
+        this.c.setImageResource(i);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.r.setBounds(0, 0, i, i2);
+    }
+
+    public void setBlurredBackgroundDrawable(hn0 hn0Var) {
+        this.r = hn0Var;
+        hn0Var.r(cm.M(6.0f));
+        this.r.s(cm.M(22.0f));
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        e(z, false);
+    }
+
+    public void setIcon(int i) {
+        f(i, 48);
+    }
+
+    public void setIconColor(int i) {
+        BlendMode blendMode;
+        ImageView imageView = this.c;
+        if (imageView == null) {
+            return;
+        }
+        this.n = i;
+        if (Build.VERSION.SDK_INT < 29) {
+            imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        bx1.j();
+        blendMode = BlendMode.SRC_IN;
+        imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
+    }
+
+    public void setIconPadding(int i) {
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            imageView.setPadding(0, i, 0, 0);
+        }
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        hn0 hn0Var = this.r;
+        if (hn0Var != null) {
+            hn0Var.updateColors();
+            invalidate();
+        }
+        int u0 = j6c.u0(j6c.Fl, this.f);
+        if (this.c != null && u0 != this.n) {
+            setIconColor(u0);
+        }
+        int M = cm.M(22.0f);
+        int p1 = j6c.p1(0.15f, u0);
+        if (getBackground() instanceof RippleDrawable) {
+            j6c.F1(getBackground(), p1, true);
+        } else {
+            int M2 = cm.M(6.0f);
+            setBackground(j6c.T(M, p1, M2, M2, M2, M2));
+        }
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // df4
+    public final void z0(float f, int i) {
     }
 }

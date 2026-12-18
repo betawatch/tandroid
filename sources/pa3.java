@@ -1,84 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class pa3 extends fqb implements jw4 {
+import org.webrtc.DataChannel;
+import org.webrtc.NativeLifecycleLock;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pa3 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ DataChannel b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pa3(Object obj, qz2 qz2Var, byte b) {
-        super(2, qz2Var);
+    public /* synthetic */ pa3(DataChannel dataChannel, byte b) {
         this.a = b;
-        this.c = obj;
+        this.b = dataChannel;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        DataChannel.State lambda$state$4;
+        String lambda$label$2;
+        Integer lambda$id$3;
+        Long lambda$bufferedAmount$5;
         byte b = this.a;
-        Object obj2 = this.c;
+        DataChannel dataChannel = this.b;
         switch (b) {
-            case 0:
-                return new pa3((jb3) obj2, qz2Var, (byte) 0);
+            case 1:
+                lambda$state$4 = dataChannel.lambda$state$4();
+                return lambda$state$4;
+            case 2:
             default:
-                return new pa3((q16) obj2, qz2Var, (byte) 1);
+                lambda$bufferedAmount$5 = dataChannel.lambda$bufferedAmount$5();
+                return lambda$bufferedAmount$5;
+            case 3:
+                lambda$label$2 = dataChannel.lambda$label$2();
+                return lambda$label$2;
+            case 4:
+                lambda$id$3 = dataChannel.lambda$id$3();
+                return lambda$id$3;
         }
     }
 
-    @Override // jw4
-    public final Object invoke(Object obj, Object obj2) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        qjc qjcVar = qjc.a;
+        DataChannel dataChannel = this.b;
         switch (b) {
             case 0:
-                return ((pa3) create((lq4) obj, (qz2) obj2)).invokeSuspend(qjcVar);
+                dataChannel.lambda$close$6();
+                break;
             default:
-                return ((pa3) create((l03) obj, (qz2) obj2)).invokeSuspend(qjcVar);
-        }
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        m03 m03Var = m03.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    e9f.b(obj);
-                    this.b = true;
-                    if (((jb3) obj2).e(this) == m03Var) {
-                        return m03Var;
-                    }
-                } else {
-                    if (!z) {
-                        vrb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    e9f.b(obj);
-                }
-                return qjc.a;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    e9f.b(obj);
-                    kq4 data = ((q16) obj2).c.a.getData();
-                    this.b = true;
-                    obj = iye.b(data, this);
-                    if (obj == m03Var) {
-                        return m03Var;
-                    }
-                } else {
-                    if (!z2) {
-                        vrb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    e9f.b(obj);
-                }
-                gq7 gq7Var = (gq7) obj;
-                return gq7Var != null ? gq7Var.a() : z54.a;
+                dataChannel.lambda$unregisterObserver$1();
+                break;
         }
     }
 }

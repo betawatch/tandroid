@@ -1,347 +1,119 @@
 // default package
 
-import java.lang.reflect.Array;
+import j$.util.Map;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
-import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class rt implements Collection, Set {
-    public int[] a;
-    public Object[] b;
-    public int c;
+public final class rt extends j3b implements Map, j$.util.Map {
+    public nt d;
+    public pt e;
+    public kt f;
 
-    public rt(int i) {
-        this.a = pt3.c;
-        this.b = pt3.e;
-        if (i > 0) {
-            this.a = new int[i];
-            this.b = new Object[i];
-        }
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        int i;
-        int a;
-        int i2 = this.c;
-        if (obj == null) {
-            a = o2e.a(this, null, 0);
-            i = 0;
-        } else {
-            int hashCode = obj.hashCode();
-            i = hashCode;
-            a = o2e.a(this, obj, hashCode);
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        nt ntVar = this.d;
+        if (ntVar != null) {
+            return ntVar;
         }
-        if (a >= 0) {
-            return false;
-        }
-        int i3 = ~a;
-        int[] iArr = this.a;
-        if (i2 >= iArr.length) {
-            int i4 = 8;
-            if (i2 >= 8) {
-                i4 = (i2 >> 1) + i2;
-            } else if (i2 < 4) {
-                i4 = 4;
-            }
-            Object[] objArr = this.b;
-            int[] iArr2 = new int[i4];
-            this.a = iArr2;
-            this.b = new Object[i4];
-            if (i2 != this.c) {
-                vg.b();
+        nt ntVar2 = new nt(this, (byte) 0);
+        this.d = ntVar2;
+        return ntVar2;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!super.containsKey(it.next())) {
                 return false;
             }
-            if (iArr2.length != 0) {
-                st.b(0, 0, iArr.length, iArr, iArr2);
-                st.d(0, objArr.length, 6, objArr, this.b);
-            }
         }
-        if (i3 < i2) {
-            int[] iArr3 = this.a;
-            int i5 = i3 + 1;
-            st.b(i5, i3, i2, iArr3, iArr3);
-            Object[] objArr2 = this.b;
-            st.c(i5, i3, i2, objArr2, objArr2);
-        }
-        int i6 = this.c;
-        if (i2 == i6) {
-            int[] iArr4 = this.a;
-            if (i3 < iArr4.length) {
-                iArr4[i3] = i;
-                this.b[i3] = obj;
-                this.c = i6 + 1;
-                return true;
-            }
-        }
-        vg.b();
-        return false;
+        return true;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        collection.getClass();
-        int size = collection.size() + this.c;
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            super.remove(it.next());
+        }
+        return i != this.c;
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        pt ptVar = this.e;
+        if (ptVar != null) {
+            return ptVar;
+        }
+        pt ptVar2 = new pt(this);
+        this.e = ptVar2;
+        return ptVar2;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
         int i = this.c;
         int[] iArr = this.a;
-        boolean z = false;
         if (iArr.length < size) {
-            Object[] objArr = this.b;
-            int[] iArr2 = new int[size];
-            this.a = iArr2;
-            this.b = new Object[size];
-            if (i > 0) {
-                st.b(0, 0, i, iArr, iArr2);
-                st.d(0, this.c, 6, objArr, this.b);
-            }
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
         }
         if (this.c != i) {
-            vg.b();
-            return false;
-        }
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            z |= add(it.next());
-        }
-        return z;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final void clear() {
-        int i = this.c;
-        if (i != 0) {
-            this.a = pt3.c;
-            this.b = pt3.e;
-            i = 0;
-            this.c = 0;
-        }
-        if (i == 0) {
+            wg.b();
             return;
         }
-        vg.b();
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return (obj == null ? o2e.a(this, null, 0) : o2e.a(this, obj, obj.hashCode())) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!contains(it.next())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof Set) || this.c != ((Set) obj).size()) {
-            return false;
-        }
-        try {
-            int i = this.c;
-            for (int i2 = 0; i2 < i; i2++) {
-                if (!((Set) obj).contains(this.b[i2])) {
-                    return false;
-                }
-            }
-            return true;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+        for (Map.Entry entry : map.entrySet()) {
+            put(entry.getKey(), entry.getValue());
         }
     }
 
-    public final void h(int i) {
-        int i2 = this.c;
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i2 <= 1) {
-            clear();
-            return;
-        }
-        int i3 = i2 - 1;
-        int[] iArr = this.a;
-        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
-            if (i < i3) {
-                int i4 = i + 1;
-                st.b(i, i4, i2, iArr, iArr);
-                Object[] objArr2 = this.b;
-                st.c(i, i4, i2, objArr2, objArr2);
-            }
-            this.b[i3] = null;
-        } else {
-            int i5 = i2 > 8 ? i2 + (i2 >> 1) : 8;
-            int[] iArr2 = new int[i5];
-            this.a = iArr2;
-            this.b = new Object[i5];
-            if (i > 0) {
-                st.b(0, 0, i, iArr, iArr2);
-                st.d(0, i, 6, objArr, this.b);
-            }
-            if (i < i3) {
-                int i6 = i + 1;
-                st.b(i, i6, i2, iArr, this.a);
-                st.c(i, i6, i2, objArr, this.b);
-            }
-        }
-        if (i2 == this.c) {
-            this.c = i3;
-        } else {
-            vg.b();
-        }
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.c;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3];
+    @Override // java.util.Map
+    public final Collection values() {
+        kt ktVar = this.f;
+        if (ktVar != null) {
+            return ktVar;
         }
-        return i2;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.c <= 0;
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new mt(this);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        int a = obj == null ? o2e.a(this, null, 0) : o2e.a(this, obj, obj.hashCode());
-        if (a < 0) {
-            return false;
-        }
-        h(a);
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        collection.getClass();
-        Iterator it = collection.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            z |= remove(it.next());
-        }
-        return z;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        boolean z;
-        collection.getClass();
-        int i = this.c - 1;
-        boolean z2 = false;
-        while (true) {
-            int i2 = -1;
-            if (-1 >= i) {
-                return z2;
-            }
-            Object obj = this.b[i];
-            Collection collection2 = collection;
-            if (collection2 instanceof Collection) {
-                z = collection2.contains(obj);
-            } else {
-                if (!(collection2 instanceof List)) {
-                    Iterator it = collection2.iterator();
-                    int i3 = 0;
-                    while (true) {
-                        if (!it.hasNext()) {
-                            break;
-                        }
-                        Object next = it.next();
-                        if (i3 < 0) {
-                            throw new ArithmeticException("Index overflow has happened.");
-                        }
-                        if (gy5.a(obj, next)) {
-                            i2 = i3;
-                            break;
-                        }
-                        i3++;
-                    }
-                } else {
-                    i2 = ((List) collection2).indexOf(obj);
-                }
-                z = i2 >= 0;
-            }
-            if (!z) {
-                h(i);
-                z2 = true;
-            }
-            i--;
-        }
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final Object[] toArray() {
-        Object[] objArr = this.b;
-        int i = this.c;
-        objArr.getClass();
-        int length = objArr.length;
-        if (i <= length) {
-            Object[] copyOfRange = Arrays.copyOfRange(objArr, 0, i);
-            copyOfRange.getClass();
-            return copyOfRange;
-        }
-        throw new IndexOutOfBoundsException("toIndex (" + i + ") is greater than size (" + length + ").");
-    }
-
-    public final String toString() {
-        if (isEmpty()) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.c * 14);
-        sb.append('{');
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            Object obj = this.b[i2];
-            if (obj != this) {
-                sb.append(obj);
-            } else {
-                sb.append("(this Set)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int i = this.c;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
-        } else if (objArr.length > i) {
-            objArr[i] = null;
-        }
-        st.c(0, 0, this.c, this.b, objArr);
-        return objArr;
+        kt ktVar2 = new kt(this);
+        this.f = ktVar2;
+        return ktVar2;
     }
 }

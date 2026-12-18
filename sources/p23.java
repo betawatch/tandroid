@@ -1,6 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.util.Log;
+import j$.util.Objects;
+import java.io.File;
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class p23 {
+public final class p23 {
+    public final qa3 a;
+    public final p97 b;
+
+    public p23(qa3 qa3Var, wk4 wk4Var) {
+        this.a = qa3Var;
+        this.b = new p97(wk4Var);
+    }
+
+    public final String a(String str) {
+        String substring;
+        p97 p97Var = this.b;
+        synchronized (p97Var) {
+            if (Objects.equals((String) p97Var.c, str)) {
+                return (String) p97Var.d;
+            }
+            wk4 wk4Var = (wk4) p97Var.b;
+            o23 o23Var = p97.n;
+            File file = new File((File) wk4Var.d, str);
+            file.mkdirs();
+            List g = wk4.g(file.listFiles(o23Var));
+            if (g.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
+            } else {
+                substring = ((File) Collections.min(g, p97.r)).getName().substring(4);
+            }
+            return substring;
+        }
+    }
+
+    public final void b(String str) {
+        p97 p97Var = this.b;
+        synchronized (p97Var) {
+            if (!Objects.equals((String) p97Var.c, str)) {
+                p97.h0((wk4) p97Var.b, str, (String) p97Var.d);
+                p97Var.c = str;
+            }
+        }
+    }
 }

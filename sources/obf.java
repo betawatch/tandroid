@@ -1,30 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public abstract class obf {
-    public static id6 a(Context context, float f, int i, boolean z, cyb cybVar) {
-        int i2 = gyb.Rc;
-        id6 id6Var = new id6(context, null);
-        id6Var.setTextSize(1, f);
-        izb.X(id6Var, i, cybVar);
-        izb.G(id6Var, i2, cybVar);
-        if (z) {
-            id6Var.setTypeface(bm.o());
+    public static final Object a(Object obj, Object obj2) {
+        if (obj == null) {
+            return obj2;
         }
-        return id6Var;
-    }
-
-    public static TextView b(Context context, float f, int i, boolean z, cyb cybVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        izb.X(textView, i, cybVar);
-        if (z) {
-            textView.setTypeface(bm.o());
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
         }
-        return textView;
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

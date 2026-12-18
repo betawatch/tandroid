@@ -1,49 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hx6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy6 b;
-    public final /* synthetic */ ArrayList c;
-
-    public /* synthetic */ hx6(sy6 sy6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        sy6 sy6Var = this.b;
-        switch (b) {
-            case 0:
-                sy6Var.getNotificationCenter().k(59, Long.valueOf(db7.B0(((db7) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
-                break;
-            default:
-                try {
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    wo6 wo6Var = new wo6();
-                    wo6 wo6Var2 = new wo6();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        try {
-                            cm7.c((TLRPC.Message) arrayList.get(i), wo6Var, wo6Var2);
-                        } catch (Exception e) {
-                            sy6Var.getMessagesStorage().p(e, true);
-                        }
-                    }
-                    sy6Var.getMessagesStorage().N0(wo6Var, wo6Var2, arrayList2, arrayList3, 0);
-                    break;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-        }
-    }
+public interface hx6 {
+    Object c(Object obj, Object obj2);
 }

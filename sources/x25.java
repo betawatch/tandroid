@@ -1,69 +1,86 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x25 implements qb4, l45, lj0 {
-    public final /* synthetic */ s35 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class x25 {
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    public /* synthetic */ x25(s35 s35Var) {
-        this.a = s35Var;
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (!matcher.find()) {
+            return false;
+        }
+        try {
+            String group = matcher.group(1);
+            String str2 = ovc.a;
+            int parseInt = Integer.parseInt(group, 16);
+            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+            if (parseInt <= 0 && parseInt2 <= 0) {
+                return false;
+            }
+            this.a = parseInt;
+            this.b = parseInt2;
+            return true;
+        } catch (NumberFormatException unused) {
+            return false;
+        }
     }
 
-    @Override // lj0
-    public final void b(qj0 qj0Var, List list) {
-        int i;
-        s35 s35Var = this.a;
-        ArrayList arrayList = s35Var.c2;
-        Iterator it = list.iterator();
-        long j = 0;
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
+    
+        if (r0.apply(r6) == false) goto L25;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(es7 es7Var) {
+        cs7 cs7Var;
+        es7Var.getClass();
+        sz5 p = uz5.p();
+        cs7[] cs7VarArr = es7Var.a;
+        int length = cs7VarArr.length;
+        int i = 0;
         while (true) {
-            i = 0;
-            if (!it.hasNext()) {
+            cs7 cs7Var2 = null;
+            if (i >= length) {
                 break;
             }
-            ux8 ux8Var = (ux8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    k25 k25Var = (k25) obj;
-                    if (k25Var.h() != null && k25Var.h().equals(ux8Var.c)) {
-                        k25Var.h = ux8Var;
-                        if (k25Var.f() > j) {
-                            j = k25Var.f();
-                        }
-                    }
+            cs7 cs7Var3 = cs7VarArr[i];
+            if (tq2.class.isAssignableFrom(cs7Var3.getClass())) {
+                cs7 cs7Var4 = (cs7) tq2.class.cast(cs7Var3);
+                if (((tq2) cs7Var4).c.equals("iTunSMPB")) {
+                    cs7Var2 = cs7Var4;
                 }
             }
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
+            if (cs7Var2 != null) {
+                p.c(cs7Var2);
+            }
             i++;
-            ((k25) obj2).g = j;
         }
-        bm.f3(new ll4(s35Var, (byte) 21));
-    }
-
-    @Override // l45
-    public final int h() {
-        return gyb.u0(gyb.V5, this.a.H0);
-    }
-
-    @Override // qb4
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        eva evaVar = this.a.r2;
-        if (evaVar != null) {
-            evaVar.setTitlesAlpha(f);
+        xu4 listIterator = p.g().listIterator(0);
+        while (listIterator.hasNext()) {
+            if (a(((tq2) listIterator.next()).d)) {
+                return;
+            }
         }
-    }
-
-    @Override // qb4
-    public final void E(float f, int i) {
+        t10 t10Var = new t10((byte) 5);
+        sz5 p2 = uz5.p();
+        for (cs7 cs7Var5 : es7Var.a) {
+            if (f36.class.isAssignableFrom(cs7Var5.getClass())) {
+                cs7Var = (cs7) f36.class.cast(cs7Var5);
+            }
+            cs7Var = null;
+            if (cs7Var != null) {
+                p2.c(cs7Var);
+            }
+        }
+        xu4 listIterator2 = p2.g().listIterator(0);
+        while (listIterator2.hasNext() && !a(((f36) listIterator2.next()).d)) {
+        }
     }
 }

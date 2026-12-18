@@ -1,18 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class wa4 {
-    public static final va4 a = new va4();
-    public static final va4 b;
+public final class wa4 extends xa4 {
+    public final ibc c;
 
-    static {
-        w59 w59Var = w59.c;
-        va4 va4Var = null;
-        try {
-            va4Var = (va4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = va4Var;
+    public wa4(long j, ibc ibcVar) {
+        super(j);
+        this.c = ibcVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
+    }
+
+    @Override // xa4
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

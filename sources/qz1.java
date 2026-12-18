@@ -1,26 +1,37 @@
 // default package
 
-import android.content.Context;
+import android.app.Dialog;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qz1 extends xr0 {
-    public final /* synthetic */ ChatActivityEnterView E;
+public final class qz1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Dialog b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qz1(ChatActivityEnterView chatActivityEnterView, Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.E = chatActivityEnterView;
+    public /* synthetic */ qz1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
+        this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = dialog;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.E;
-        if (chatActivityEnterView.W0 == null || chatActivityEnterView.d4 != 1) {
-            return;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Dialog dialog = this.b;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.t0.postDelayed(new fq1(dialog, (byte) 13), 100L);
+                break;
+            default:
+                chatActivityEnterView.t0.getViewTreeObserver().removeOnPreDrawListener(this);
+                chatActivityEnterView.t0.postDelayed(new fq1(dialog, (byte) 13), 100L);
+                break;
         }
-        chatActivityEnterView.O3.j(f);
+        return true;
     }
 }

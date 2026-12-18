@@ -1,40 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class p96 {
-    public static final /* synthetic */ int[] a;
+public final class p96 implements Comparable {
+    public static final p96 b = new p96();
+    public final int a = 131594;
 
-    static {
-        int[] iArr = new int[q96.values().length];
-        try {
-            iArr[q96.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        p96 p96Var = (p96) obj;
+        p96Var.getClass();
+        return this.a - p96Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        try {
-            iArr[q96.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[q96.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[q96.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[q96.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[q96.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[q96.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+        p96 p96Var = obj instanceof p96 ? (p96) obj : null;
+        return p96Var != null && this.a == p96Var.a;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "2.2.10";
     }
 }

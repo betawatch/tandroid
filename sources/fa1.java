@@ -1,121 +1,290 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.WallpapersListActivity;
-import org.telegram.ui.p;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fa1 implements RequestDelegate {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class fa1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ fa1(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public fa1(g62 g62Var, nn9 nn9Var) {
+        this.a = (byte) 29;
+        this.b = g62Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        TLRPC.Poll poll;
-        byte b = this.a;
-        byte b2 = 11;
-        byte b3 = 0;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                wa1 wa1Var = (wa1) obj;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
-                    TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
-                    tL_updateDeleteMessages.messages = tL_messages_affectedFoundMessages.messages;
-                    tL_updateDeleteMessages.pts = tL_messages_affectedFoundMessages.pts;
-                    tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
-                    TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
-                    tL_updates.updates.add(tL_updateDeleteMessages);
-                    wa1Var.getMessagesController().Z3(tL_updates, false);
-                    if (tL_messages_affectedFoundMessages.offset != 0) {
-                        TLRPC.TL_messages_deletePhoneCallHistory tL_messages_deletePhoneCallHistory = new TLRPC.TL_messages_deletePhoneCallHistory();
-                        tL_messages_deletePhoneCallHistory.revoke = z;
-                        wa1Var.getConnectionsManager().sendRequest(tL_messages_deletePhoneCallHistory, new fa1(b3, wa1Var, z));
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                bm.f3(new sg7(obj, (Object) tLObject, z, (byte) 10));
-                break;
-            case 2:
-                fb2 fb2Var = (fb2) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    fb2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    bm.f3(new glc(b2, fb2Var, z));
-                    break;
-                } else {
-                    bm.f3(new za2(fb2Var, (byte) 3));
-                    break;
-                }
-            case 3:
-                bm.f3(new fh(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
-                break;
-            case 4:
-                bm.f3(new sg7(obj, (Object) tLObject, z, (byte) 21));
-                break;
-            case 5:
-                bm.f3(new fh(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
-                break;
-            case 6:
-                oj7 oj7Var = (oj7) obj;
-                if (tL_error == null) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    if (z) {
-                        for (int i = 0; i < updates.updates.size(); i++) {
-                            TLRPC.Update update = updates.updates.get(i);
-                            if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                oj7Var.F0 = System.currentTimeMillis() - 4000;
-                            }
-                        }
-                    }
-                    oj7Var.Z3(updates, false);
-                    break;
-                }
-                break;
-            case 7:
-                bm.f3(new qi7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 8));
-                break;
-            case 8:
-                p pVar = (p) obj;
-                pVar.getClass();
-                bm.f3(new qi7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 10));
-                break;
-            case 9:
-                bm.f3(new xa8((pf8) obj, tL_error, tLObject, z));
-                break;
-            case 10:
-                ci8 ci8Var = (ci8) obj;
-                if (tLObject != null) {
-                    bm.f3(new ky6(ci8Var, tLObject, z, b2));
-                    break;
-                }
-                break;
-            case 11:
-                xhc xhcVar = (xhc) obj;
-                xhcVar.getClass();
-                bm.f3(new qi7((Object) xhcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
-                break;
-            case 12:
-                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 19:
+                ((e82) this.b).a.g0 = null;
                 break;
             default:
-                bm.f3(new auc((WallpapersListActivity) obj, tLObject, z, (byte) 2));
+                super.onAnimationCancel(animator);
                 break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                ((qc1) obj).x = null;
+                break;
+            case 2:
+                ud1 ud1Var = ((od1) obj).k0;
+                if (ud1Var.j0 == animator) {
+                    ud1Var.j0 = null;
+                    ud1Var.f.getEditText().setScrollY(ud1Var.f0);
+                    break;
+                }
+                break;
+            case 3:
+                ci1 ci1Var = (ci1) ((x) obj).b;
+                if (animator.equals(ci1Var.V)) {
+                    ci1Var.V = null;
+                    break;
+                }
+                break;
+            case 4:
+                ci1 ci1Var2 = (ci1) obj;
+                if (animator.equals(ci1Var2.V)) {
+                    ci1Var2.V = null;
+                    break;
+                }
+                break;
+            case 5:
+                ((zi1) obj).L.setVisibility(8);
+                break;
+            case 6:
+                ck1 ck1Var = (ck1) obj;
+                mj1 mj1Var = ck1Var.q0;
+                if (mj1Var != null) {
+                    if (mj1Var.getParent() != null) {
+                        ((ViewGroup) ck1Var.q0.getParent()).removeView(ck1Var.q0);
+                    }
+                    ck1Var.q0 = null;
+                }
+                ck1Var.s0 = null;
+                super.onAnimationEnd(animator);
+                break;
+            case 7:
+                ir1 ir1Var = (ir1) obj;
+                if (ir1Var.a) {
+                    ir1Var.d.setTranslationY(0.0f);
+                }
+                if (ir1Var.b) {
+                    ir1Var.e.setTranslationY(0.0f);
+                }
+                if (ir1Var.f) {
+                    ir1Var.h.setTranslationY(0.0f);
+                }
+                xf0 xf0Var = ir1Var.c;
+                if (xf0Var != null) {
+                    xf0Var.setTranslationY(0.0f);
+                }
+                ir1Var.n.Z2[1] = null;
+                break;
+            case 8:
+                ot1 ot1Var = (ot1) obj;
+                ot1Var.setAnimatedTop(0);
+                View view = ot1Var.y2;
+                if (view != null && view.getVisibility() == 0) {
+                    ot1Var.y2.setTranslationY(((1.0f - ot1Var.getTopViewEnterProgress()) * ot1Var.y2.getLayoutParams().height) + ot1Var.L2);
+                }
+                ot1Var.u9.S9 = null;
+                break;
+            case 9:
+                gv1 gv1Var = (gv1) ((v5) obj).c;
+                s sVar = gv1Var.c.U.t3;
+                if (sVar != null) {
+                    sVar.setIsMessageTransition(false);
+                    gv1Var.c.U.t3.v();
+                    gv1Var.c.U.t3.setVisibility(4);
+                    break;
+                }
+                break;
+            case 10:
+                gv1 gv1Var2 = (gv1) obj;
+                iv1 iv1Var = gv1Var2.c;
+                ArrayList arrayList = iv1Var.U.I6;
+                bf2 bf2Var = gv1Var2.b;
+                arrayList.remove(bf2Var);
+                View view2 = iv1Var.U.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    iv1Var.U.D0.invalidate();
+                }
+                bf2Var.setAlpha(1.0f);
+                bf2Var.getTransitionParams().y0 = false;
+                break;
+            case 11:
+                ez1 ez1Var = (ez1) obj;
+                ez1Var.setAlpha(1.0f);
+                ez1Var.setScaleX(1.0f);
+                ez1Var.setScaleY(1.0f);
+                break;
+            case 12:
+                ((c02) obj).f.f0.setVisibility(8);
+                break;
+            case 13:
+                ((j12) obj).j0 = 1.0f;
+                break;
+            case 14:
+                ((d42) ((b32) obj).d).D0.setVisibility(8);
+                break;
+            case 15:
+                ((e32) obj).d.E0.setVisibility(8);
+                break;
+            case 16:
+                ((x42) obj).W.setVisibility(8);
+                break;
+            case 17:
+                super.onAnimationEnd(animator);
+                j62 j62Var = (j62) obj;
+                j62Var.O.setVisibility(8);
+                j62Var.o();
+                j62Var.M = (byte) 0;
+                x52 x52Var = j62Var.N;
+                x52Var.setAlpha(1.0f);
+                x52Var.setScaleX(1.0f);
+                x52Var.setScaleY(1.0f);
+                x52Var.setTranslationX(0.0f);
+                x52Var.invalidate();
+                break;
+            case 18:
+                j62 j62Var2 = ((i62) obj).b0;
+                if (j62Var2.W.getTag() == null) {
+                    j62Var2.W.setVisibility(4);
+                }
+                j62Var2.a0 = null;
+                break;
+            case 19:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((e82) obj).a;
+                if (animator.equals(chatAttachAlertPhotoLayout.g0)) {
+                    chatAttachAlertPhotoLayout.r0 = true;
+                    chatAttachAlertPhotoLayout.g0 = null;
+                    break;
+                }
+                break;
+            case 20:
+                x82 x82Var = (x82) obj;
+                y82 y82Var = x82Var.T;
+                y82Var.b0 = null;
+                y82Var.c0 = false;
+                x82Var.invalidate();
+                break;
+            case 21:
+                v82 v82Var = (v82) obj;
+                v82Var.b.R = true;
+                v82Var.O.z.invalidate();
+                break;
+            case 22:
+                ta2 ta2Var = (ta2) obj;
+                if (ta2Var.f0 == animator) {
+                    ta2Var.f0 = null;
+                    ta2Var.d0 = false;
+                    ta2Var.setListTopProgress(1.0f);
+                    break;
+                }
+                break;
+            case 23:
+                ((ub2) obj).w.setVisibility(4);
+                break;
+            case 24:
+                og7 og7Var = (og7) obj;
+                og7Var.j = false;
+                og7Var.i = false;
+                break;
+            case 25:
+                jg2 jg2Var = (jg2) obj;
+                jg2Var.P = 0.0f;
+                jg2Var.O = 1.0f;
+                xs1 xs1Var = jg2Var.e0;
+                if (xs1Var != null) {
+                    xs1Var.invalidate();
+                }
+                jg2Var.X.invalidate();
+                fq1 fq1Var = jg2Var.c0;
+                if (fq1Var != null) {
+                    fq1Var.run();
+                    jg2Var.c0 = null;
+                    break;
+                }
+                break;
+            case 26:
+                gh2 gh2Var = (gh2) obj;
+                gh2Var.setVisibility(8);
+                fh2 fh2Var = gh2Var.b;
+                if (fh2Var != null) {
+                    gh2Var.removeView(fh2Var);
+                    gh2Var.b = null;
+                }
+                gh2Var.e = null;
+                break;
+            case 27:
+                yh2 yh2Var = (yh2) obj;
+                l9c l9cVar = yh2Var.J1;
+                if (l9cVar != null) {
+                    if (l9cVar.getParent() != null) {
+                        ((ViewGroup) yh2Var.J1.getParent()).removeView(yh2Var.J1);
+                    }
+                    yh2Var.J1 = null;
+                }
+                yh2Var.L1 = null;
+                super.onAnimationEnd(animator);
+                break;
+            case 28:
+                l9c l9cVar2 = (l9c) obj;
+                l9cVar2.c = null;
+                l9cVar2.a.setShader(null);
+                l9cVar2.n = null;
+                l9cVar2.r = null;
+                l9cVar2.setImageDrawable(null);
+                cm.E2(l9cVar2);
+                break;
+            case 29:
+                g62 g62Var = (g62) obj;
+                js4 js4Var = g62Var.b;
+                js4Var.setAlpha(1.0f);
+                nn9.w0(js4Var);
+                ((mj2) g62Var.d).c.removeView(js4Var);
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                pa1 pa1Var = (pa1) this.b;
+                for (int i = 0; i < pa1Var.b.getChildCount(); i++) {
+                    ma1 ma1Var = (ma1) pa1Var.b.getChildAt(i);
+                    int i2 = pa1Var.T;
+                    int i3 = pa1Var.U;
+                    int i4 = ma1.H;
+                    ma1Var.c(i2, i3);
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    public /* synthetic */ fa1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

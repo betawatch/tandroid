@@ -1,66 +1,6 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ke4 {
-    public final ge4 a;
-    public final long c;
-    public long d;
-    public long e;
-    public long f;
-    public long g;
-    public boolean h;
-    public float j;
-    public float k;
-    public float m;
-    public float n;
-    public float o;
-    public long p;
-    public final /* synthetic */ le4 q;
-    public final long b = le4.g.nextLong();
-    public final ArrayList i = new ArrayList();
-    public float l = Float.MAX_VALUE;
-
-    public ke4(le4 le4Var, ge4 ge4Var, long j) {
-        this.q = le4Var;
-        this.a = ge4Var;
-        this.p = j;
-        this.f = j;
-        this.c = j;
-        b(ge4Var, j);
-    }
-
-    public final void a(long j) {
-        long j2 = this.f;
-        if (j2 < 0 || this.h) {
-            return;
-        }
-        this.d = (j - j2) + this.d;
-        this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
-        this.f = j;
-    }
-
-    public final void b(ge4 ge4Var, long j) {
-        float f = ge4Var.g;
-        float f2 = ge4Var.f;
-        float f3 = this.m;
-        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
-            if (j - this.p >= 300) {
-                this.i.add(new float[]{this.l, f3});
-            }
-            this.l = Float.MAX_VALUE;
-            this.m = 0.0f;
-            this.p = j;
-        }
-        float f4 = this.l;
-        this.n = f2;
-        this.l = Math.min(f4, f2);
-        float f5 = this.m;
-        this.o = f;
-        this.m = Math.max(f5, f);
-        this.j = ge4Var.h;
-        this.k = ge4Var.i;
-    }
+public abstract class ke4 {
 }

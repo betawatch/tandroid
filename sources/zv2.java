@@ -1,72 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class zv2 implements a8a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final long d;
+import android.content.SharedPreferences;
+import java.util.function.IntSupplier;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class zv2 extends uv2 {
+    public final IntSupplier d;
     public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
+    public final int f;
+    public final Integer g;
+    public final int h;
+    public volatile boolean i;
+    public volatile int j;
 
-    public zv2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
+    public zv2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
+        super(str);
+        this.d = intSupplier;
         this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
+        this.f = i2;
+        this.g = num;
+        this.h = i3;
+    }
+
+    @Override // uv2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        double d;
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
         } else {
-            long j3 = j - j2;
-            this.d = j3;
-            this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
+            if (this.g == null) {
+                return false;
+            }
+            if (!(jSONValue instanceof TLRPC.TL_jsonBool)) {
+                return c(editor);
+            }
+            d = ((TLRPC.TL_jsonBool) jSONValue).value ? r0.intValue() : 0.0d;
         }
+        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
+            return false;
+        }
+        int max = Math.max(this.e, Math.min(this.f, (int) d));
+        if (max == f()) {
+            return false;
+        }
+        this.j = max;
+        this.i = true;
+        editor.putInt(e(), max);
+        return true;
     }
 
-    @Override // a8a
-    public final boolean d() {
-        return this.d != -1 || this.g;
-    }
-
-    @Override // a8a
-    public final boolean e() {
-        return this.h;
-    }
-
-    @Override // a8a
-    public z7a f(long j) {
-        long j2 = this.d;
-        long j3 = this.b;
-        if (j2 == -1 && !this.g) {
-            c8a c8aVar = new c8a(0L, j3);
-            return new z7a(c8aVar, c8aVar);
-        }
-        int i = this.e;
-        long j4 = this.c;
-        long j5 = (((i * j) / 8000000) / j4) * j4;
-        if (j2 != -1) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i;
-        c8a c8aVar2 = new c8a(max2, max);
-        if (j2 != -1 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new z7a(c8aVar2, new c8a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
+    @Override // uv2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h == 2 && this.i) {
+            int i = this.j;
+            this.i = false;
+            editor.remove(e());
+            if (i != f()) {
+                return true;
             }
         }
-        return new z7a(c8aVar2, c8aVar2);
+        return false;
     }
 
-    @Override // a8a
-    public long h() {
-        return this.f;
+    @Override // uv2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (!sharedPreferences.contains(e())) {
+                this.i = false;
+                return;
+            }
+            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
+            this.i = true;
+        } catch (ClassCastException e) {
+            pj4.g(e, true);
+            this.i = false;
+        }
+    }
+
+    public final int f() {
+        if (this.i) {
+            return this.j;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
+    }
+
+    public final String toString() {
+        return this.a + "=" + f();
     }
 }

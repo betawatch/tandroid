@@ -1,86 +1,32 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import org.json.JSONObject;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class et0 implements SensorEventListener {
-    public long a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public final /* synthetic */ ft0 e;
+public final class et0 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public et0(ft0 ft0Var) {
-        this.e = ft0Var;
+    static {
+        yqc.h(new et0());
     }
 
-    public final void a() {
-        if (this.b != null) {
-            ft0 ft0Var = this.e;
-            if (ft0Var.k != null) {
-                this.a = System.currentTimeMillis();
-                float[] fArr = this.c;
-                if (fArr == null) {
-                    fArr = new float[9];
-                    this.c = fArr;
-                }
-                float[] fArr2 = this.d;
-                if (fArr2 == null) {
-                    fArr2 = new float[4];
-                    this.d = fArr2;
-                }
-                float[] fArr3 = this.b;
-                if (fArr3.length > 4) {
-                    System.arraycopy(fArr3, 0, fArr2, 0, 4);
-                    SensorManager.getRotationMatrixFromVector(this.c, this.d);
-                } else {
-                    SensorManager.getRotationMatrixFromVector(fArr, fArr3);
-                }
-                SensorManager.getOrientation(this.c, new float[3]);
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    jSONObject.put("absolute", false);
-                    jSONObject.put("alpha", -r2[0]);
-                    jSONObject.put("beta", -r2[1]);
-                    jSONObject.put("gamma", r2[2]);
-                    ft0Var.k.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
-                } catch (Exception unused) {
-                }
-            }
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ft0 ft0Var = (ft0) view;
+        tnc tncVar = (tnc) zqcVar.H;
+        ft0Var.a.setText(tncVar.b);
+        ft0Var.b.setText(tncVar.c);
+        if (ft0Var.c != z) {
+            ft0Var.invalidate();
         }
+        ft0Var.c = z;
+        ft0Var.setWillNotDraw(!z);
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        ft0 ft0Var = this.e;
-        ct0 ct0Var = ft0Var.s;
-        if (ct0Var != null) {
-            bm.r(ct0Var);
-            ft0Var.s = null;
-        }
-        if (ft0Var.l || ft0Var.k == null) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis() - this.a;
-        long j = ft0Var.j;
-        if (currentTimeMillis < j) {
-            ct0 ct0Var2 = new ct0(this, (byte) 1);
-            ft0Var.s = ct0Var2;
-            bm.g3(ct0Var2, j - currentTimeMillis);
-        } else {
-            if (sensorEvent.sensor.getType() == 15) {
-                this.b = sensorEvent.values;
-            }
-            a();
-        }
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new ft0(context);
     }
 }

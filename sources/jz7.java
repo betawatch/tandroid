@@ -1,15 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface jz7 {
-    jz7 a(se4 se4Var, Object obj);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class jz7 extends ug6 {
+    public final /* synthetic */ int I;
+    public final /* synthetic */ kz7 J;
 
-    jz7 d(se4 se4Var, boolean z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jz7(kz7 kz7Var, int i) {
+        super(1, false);
+        this.J = kz7Var;
+        this.I = i;
+    }
 
-    jz7 e(se4 se4Var, int i);
-
-    jz7 f(se4 se4Var, double d);
-
-    jz7 g(se4 se4Var, long j);
+    @Override // ug6, nn9
+    public final boolean e() {
+        return !this.J.I3.e1(this.I) && super.e();
+    }
 }

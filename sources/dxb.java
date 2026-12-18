@@ -1,57 +1,43 @@
 // default package
 
-import android.content.ClipData;
 import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class dxb {
-    public static ry2 a(View view, ry2 ry2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + ry2Var);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class dxb extends bn9 {
+    public boolean j3;
+    public boolean k3;
+    public final /* synthetic */ gxb l3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dxb(gxb gxbVar, Context context) {
+        super(context, null);
+        this.l3 = gxbVar;
+    }
+
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        l03 previewDelegate;
+        n03 e = n03.e();
+        gxb gxbVar = this.l3;
+        dxb dxbVar = gxbVar.e;
+        previewDelegate = gxbVar.getPreviewDelegate();
+        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, dxbVar, previewDelegate, this.r2);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        boolean canScrollHorizontally = canScrollHorizontally(-1);
+        boolean canScrollHorizontally2 = canScrollHorizontally(1);
+        if (this.j3 == canScrollHorizontally && this.k3 == canScrollHorizontally2) {
+            return;
         }
-        qy2 qy2Var = ry2Var.a;
-        if (qy2Var.f() == 2) {
-            return ry2Var;
+        ylb ylbVar = this.l3.d;
+        if (ylbVar != null) {
+            ylbVar.invalidate();
         }
-        ClipData b = qy2Var.b();
-        int a = qy2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                }
-            }
-        }
-        return null;
+        this.j3 = canScrollHorizontally;
+        this.k3 = canScrollHorizontally2;
     }
 }

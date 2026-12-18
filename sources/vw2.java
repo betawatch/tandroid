@@ -1,49 +1,49 @@
 // default package
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class vw2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ContactsActivity b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ vw2(ContactsActivity contactsActivity, byte b) {
+    public /* synthetic */ vw2(int i, int i2, byte b) {
         this.a = b;
-        this.b = contactsActivity;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                contactsActivity.f0 = null;
+                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
+                break;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                break;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                v18.f(i2).k(v18.o2, Integer.valueOf(i));
                 break;
             default:
-                rb4 rb4Var = contactsActivity.a;
-                rb4Var.c(contactsActivity.r ? 0.0f : 1.0f);
-                ax2 ax2Var = contactsActivity.b;
-                float f = rb4Var.f;
-                ArrayList arrayList = ax2Var.O;
-                ax2Var.M = f;
-                byte b2 = 0;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((l96) arrayList.get(i)).setLetterProgress(f);
-                }
-                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
-                contactsActivity.d.A0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(f73.h).withEndAction(new vw2(contactsActivity, b2));
-                contactsActivity.f0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    rb4Var.e = (byte) 80;
-                    rb4Var.a(1.0f);
-                    break;
-                }
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 break;
         }
     }

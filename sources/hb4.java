@@ -1,118 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public final class hb4 {
-    public static hb4 e;
-    public boolean a = false;
-    public boolean b = true;
-    public boolean c = false;
-    public Object d;
+    public final double a;
+    public final gb4 b = new gb4(9.0d);
+    public final gb4 c = new gb4(3.0d);
+    public final gb4 d = new gb4(9.0d);
 
-    public hb4(Context context) {
-        this.d = context;
+    public hb4(double d) {
+        this.a = d;
     }
 
-    public static hb4 c() {
-        hb4 hb4Var = e;
-        if (hb4Var != null) {
-            return hb4Var;
-        }
-        hb4 hb4Var2 = new hb4();
-        e = hb4Var2;
-        return hb4Var2;
+    public final double a() {
+        gb4 gb4Var = this.c;
+        return gb4Var.c >= 0.001d ? Math.min(gb4Var.a(), this.b.a()) : this.a;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final ib4 a() {
-        boolean z;
-        nee neeVar = new nee();
-        boolean z2 = this.c;
-        neeVar.a = z2 ? 1 : 0;
-        boolean z3 = this.a;
-        neeVar.b = z3 ? 1 : 0;
-        boolean z4 = false;
-        neeVar.c = 0;
-        neeVar.d = false;
-        neeVar.e = this.b;
-        neeVar.f = -1.0f;
-        if (z2 == 2 || z3 != 2) {
-            z = true;
-        } else {
-            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
-            z = false;
+    public final double b() {
+        gb4 gb4Var = this.d;
+        if (gb4Var.c >= 0.001d) {
+            return gb4Var.a();
         }
-        if (neeVar.b == 2 && neeVar.c == 1) {
-            Log.e("FaceDetector", "Classification is not supported with contour.");
-        } else {
-            z4 = z;
-        }
-        if (z4) {
-            return new ib4(new hrd((Context) this.d, neeVar));
-        }
-        ji6.j("Invalid build options");
-        return null;
+        return 100.0d;
     }
 
-    public final d9d b(String str) {
-        d();
-        d9d d9dVar = (d9d) ((HashMap) this.d).get(str);
-        if (d9dVar == null) {
-            return null;
-        }
-        d9dVar.a = Math.max(d9dVar.a, System.currentTimeMillis());
-        e();
-        return d9dVar;
-    }
-
-    public final void d() {
-        if (this.a || this.b) {
+    public final void c(double d, long j) {
+        if (j <= 0) {
             return;
         }
-        this.b = true;
-        if (((HashMap) this.d) == null) {
-            this.d = new HashMap();
-        }
-        Utilities.e.b(new a9d(this, (byte) 1));
-    }
-
-    public final void e() {
-        byte b = 0;
-        bm.r(new a9d(this, b));
-        if (this.c) {
-            return;
-        }
-        a9d a9dVar = new a9d(this, b);
-        boolean z = o21.a;
-        bm.g3(a9dVar, 1000L);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void f(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.a = i;
-            return;
-        }
-        StringBuilder sb = new StringBuilder(34);
-        sb.append("Invalid landmark type: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void g(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.c = i;
-            return;
-        }
-        StringBuilder sb = new StringBuilder(25);
-        sb.append("Invalid mode: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

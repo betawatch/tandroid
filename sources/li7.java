@@ -1,40 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class li7 extends n81 {
-    public final /* synthetic */ oj7 e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class li7 extends j12 {
+    public final /* synthetic */ j12 C0;
+    public final /* synthetic */ boolean D0;
+    public final /* synthetic */ ui7 E0;
 
-    public li7(oj7 oj7Var) {
-        this.e = oj7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public li7(ui7 ui7Var, Context context, int i, f6c f6cVar, j12 j12Var, boolean z) {
+        super(i, f6cVar, context, false);
+        this.E0 = ui7Var;
+        this.C0 = j12Var;
+        this.D0 = z;
     }
 
-    @Override // n81
-    public final boolean b(Object obj) {
-        return true;
+    @Override // j12
+    public final boolean b() {
+        return this.C0.b();
     }
 
-    @Override // n81
-    public final void e(int i, Object obj, vmc vmcVar) {
-        this.e.getMessagesStorage().a.b(new hi7(i, (f) vmcVar, (byte) 1));
+    @Override // j12
+    public final boolean c() {
+        return this.C0.c();
     }
 
-    @Override // n81
-    public final void f(int i, Object obj, long j, m81 m81Var) {
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new ii7(m81Var, (byte) 1));
+    @Override // j12
+    public final boolean e() {
+        return (this.D0 && this.E0.x0 && this.w <= 0) ? false : true;
     }
 
-    @Override // n81
-    public final void g(int i, Object obj, Object obj2) {
-        cm7.a0(i).a.b(new f33(i, obj2, (byte) 28));
+    @Override // j12
+    public final int getFillColor() {
+        return this.C0.getFillColor();
     }
 
-    @Override // n81
-    public final void h(int i, long j) {
-        this.e.a4.edit().putLong("effects_last_" + i, j).apply();
+    @Override // j12
+    public final boolean j() {
+        return this.C0.j();
     }
 }

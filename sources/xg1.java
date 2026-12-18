@@ -1,71 +1,37 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class xg1 extends ul8 {
-    public final /* synthetic */ ih1 a;
+public final /* synthetic */ class xg1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yg1 b;
 
-    public xg1(ih1 ih1Var) {
-        this.a = ih1Var;
+    public /* synthetic */ xg1(yg1 yg1Var, byte b) {
+        this.a = b;
+        this.b = yg1Var;
     }
 
-    @Override // ul8, am8
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        lm1 lm1Var;
-        db7 messageObject;
-        yd2 yd2Var;
-        db7 messageObject2;
-        ih1 ih1Var = this.a;
-        int childCount = ih1Var.w.getChildCount();
-        int i2 = 0;
-        while (true) {
-            ImageReceiver imageReceiver = null;
-            if (i2 >= childCount) {
-                return null;
-            }
-            View childAt = ih1Var.w.getChildAt(i2);
-            if (childAt instanceof yd2) {
-                if (db7Var != null && (messageObject2 = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject2.f1() == db7Var.f1()) {
-                    imageReceiver = yd2Var.getPhotoImage();
-                }
-            } else if ((childAt instanceof lm1) && (messageObject = (lm1Var = (lm1) childAt).getMessageObject()) != null) {
-                if (db7Var != null) {
-                    if (messageObject.f1() == db7Var.f1()) {
-                        imageReceiver = lm1Var.getPhotoImage();
-                    }
-                } else if (fileLocation != null && messageObject.p0 != null) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= messageObject.p0.size()) {
-                            break;
-                        }
-                        TLRPC.FileLocation fileLocation2 = ((TLRPC.PhotoSize) messageObject.p0.get(i3)).location;
-                        if (fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.local_id == fileLocation.local_id) {
-                            imageReceiver = lm1Var.getPhotoImage();
-                            break;
-                        }
-                        i3++;
-                    }
-                }
-            }
-            if (imageReceiver != null) {
-                int[] iArr = new int[2];
-                childAt.getLocationInWindow(iArr);
-                bm8 bm8Var = new bm8();
-                bm8Var.b = iArr[0];
-                bm8Var.c = iArr[1];
-                bm8Var.d = ih1Var.w;
-                bm8Var.a = imageReceiver;
-                bm8Var.e = imageReceiver.p();
-                bm8Var.h = imageReceiver.z();
-                bm8Var.l = true;
-                return bm8Var;
-            }
-            i2++;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yg1 yg1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yg1Var.n = floatValue;
+                yg1Var.f.setTranslationX(floatValue * cm.M(16.0f));
+                yg1Var.d.setAlpha(yg1Var.n);
+                break;
+            default:
+                yg1Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = j6c.t6;
+                f6c f6cVar = yg1Var.b;
+                int f = lq2.f(yg1Var.I, j6c.u0(i, f6cVar), j6c.u0(j6c.h6, f6cVar));
+                yg1Var.e.b(f);
+                yg1Var.f.setTextColor(f);
+                break;
         }
     }
 }

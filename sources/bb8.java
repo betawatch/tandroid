@@ -1,35 +1,72 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class bb8 implements sb8 {
-    public final /* synthetic */ p a;
+public final class bb8 extends bn9 implements r18 {
+    private Path j3;
+    public lx2 k3;
 
-    public bb8(p pVar) {
-        this.a = pVar;
+    public bb8(Context context) {
+        super(context, null);
+        this.j3 = new Path();
+        setWillNotDraw(false);
+        setLayoutManager(new ug6());
+        setAdapter(new ab8());
+        setPadding(0, cm.M(8.0f), 0, cm.M(8.0f));
+        setClipToPadding(false);
     }
 
-    @Override // sb8
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
+    @Override // bn9
+    public final Integer c1(int i) {
+        return 285212671;
     }
 
-    @Override // sb8
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.I0(tL_payments_validateRequestedInfo.info);
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v18.H5) {
+            getAdapter().f();
+        }
     }
 
-    @Override // sb8
-    public final void a(TL_account.Password password) {
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        lx2 lx2Var = this.k3;
+        if (lx2Var != null) {
+            lx2Var.accept(this.j3);
+            canvas.save();
+            canvas.clipPath(this.j3);
+        }
+        super.draw(canvas);
+        if (this.k3 != null) {
+            canvas.restore();
+        }
     }
 
-    @Override // sb8
-    public final void b() {
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v18.e().b(this, v18.H5);
+    }
+
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        v18.e().n(this, v18.H5);
+    }
+
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(16.0f) + (cm.M(48.0f) * Math.min(za8.a().size(), 6)), TLObject.FLAG_30));
+    }
+
+    public void setMaskProvider(lx2 lx2Var) {
+        this.k3 = lx2Var;
+        invalidate();
     }
 }

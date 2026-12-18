@@ -1,12 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class p21 extends vd6 {
-    public char g;
+import org.telegram.messenger.beta.R;
 
-    @Override // vd6, up6
-    public final void a(n1e n1eVar) {
-        n1eVar.b(this);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class p21 extends v21 {
+    @Override // v21
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // v21
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // v21
+    public final int d() {
+        return R.raw.photo_blur;
+    }
+
+    @Override // v21
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // v21
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskBlurer";
+        }
+        if (i == 1) {
+            return "compositeWithMaskBlurer";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

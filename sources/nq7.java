@@ -1,61 +1,67 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nq7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+public final /* synthetic */ class nq7 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nq7(int i) {
-        this.a = i;
-        byte[] bArr = new byte[uv7.O1];
-        this.d = bArr;
-        bArr[2] = 1;
+    public /* synthetic */ nq7(sr7 sr7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.e = sr7Var;
+        this.b = j;
+        this.d = z;
+        this.f = inputPeer;
+        this.c = j2;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.b) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.d;
-            int length = bArr2.length;
-            int i4 = this.e + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.d = bArr2;
-            }
-            System.arraycopy(bArr, i, bArr2, this.e, i3);
-            this.e += i3;
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.PeerSettings peerSettings;
+        byte b = this.a;
+        TLObject tLObject = this.f;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                ((sr7) obj).getMessagesController().L3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
+                break;
+            default:
+                afb afbVar = (afb) obj;
+                int i = afbVar.a;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j = this.b;
+                    long j2 = this.c;
+                    if (j == 0) {
+                        TLRPC.UserFull Y1 = ep7.s1(i).Y1(j2);
+                        if (Y1 != null && (peerSettings = Y1.settings) != null) {
+                            peerSettings.flags &= -16385;
+                            peerSettings.charge_paid_message_stars = 0L;
+                        }
+                        ep7.s1(i).c4.edit().putLong(ny6.l(j2, "dialog_bar_paying_"), 0L).apply();
+                        ep7.s1(i).i3(ep7.s1(i).X1(Long.valueOf(j2)), ep7.s1(i).M0(Long.valueOf(-j2)), true);
+                        gz2.r(i).D(true);
+                        v18.f(i).k(v18.R3, Long.valueOf(j2));
+                        break;
+                    } else {
+                        afbVar.a0(-j, j2, this.d);
+                        break;
+                    }
+                }
+                break;
         }
     }
 
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
-        }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
-    }
-
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        o7f.p(!this.b);
-        boolean z = i == this.a;
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
-        }
+    public /* synthetic */ nq7(afb afbVar, TLObject tLObject, long j, long j2, boolean z) {
+        this.e = afbVar;
+        this.f = tLObject;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
     }
 }

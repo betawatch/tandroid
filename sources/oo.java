@@ -1,124 +1,389 @@
 // default package
 
-import android.os.Handler;
-import android.os.SystemClock;
-import android.view.Choreographer;
+import android.animation.Animator;
+import android.animation.AnimatorInflater;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.AnimatedVectorDrawable;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Xml;
+import java.io.IOException;
 import java.util.ArrayList;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class oo implements Choreographer.FrameCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class oo extends ht2 implements Animatable {
+    public final Context d;
+    public final lo e = new lo(this, (byte) 0);
+    public final mo c = new mo();
 
-    public /* synthetic */ oo(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public oo(Context context) {
+        this.d = context;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        boolean z;
-        float f;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                po poVar = (po) ((pv2) ((y37) this.b).b).a;
-                long uptimeMillis = SystemClock.uptimeMillis();
-                ArrayList arrayList = poVar.b;
-                long uptimeMillis2 = SystemClock.uptimeMillis();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    pza pzaVar = (pza) arrayList.get(i);
-                    if (pzaVar != null) {
-                        ova ovaVar = poVar.a;
-                        Long l = (Long) ovaVar.get(pzaVar);
-                        if (l != null) {
-                            if (l.longValue() < uptimeMillis2) {
-                                ovaVar.remove(pzaVar);
-                            }
-                        }
-                        long j2 = pzaVar.i;
-                        if (j2 == 0) {
-                            pzaVar.i = uptimeMillis;
-                            pzaVar.g(pzaVar.b);
-                        } else {
-                            long j3 = uptimeMillis - j2;
-                            pzaVar.i = uptimeMillis;
-                            float f2 = pzaVar.n;
-                            qza qzaVar = pzaVar.m;
-                            if (f2 != Float.MAX_VALUE) {
-                                double d = qzaVar.i;
-                                z = true;
-                                long j4 = j3 / 2;
-                                s1 c = qzaVar.c(pzaVar.b, pzaVar.a, j4);
-                                qza qzaVar2 = pzaVar.m;
-                                qzaVar2.i = pzaVar.n;
-                                pzaVar.n = Float.MAX_VALUE;
-                                s1 c2 = qzaVar2.c(c.a, c.b, j4);
-                                f = c2.a;
-                                pzaVar.b = f;
-                                pzaVar.a = c2.b;
-                            } else {
-                                z = true;
-                                s1 c3 = qzaVar.c(pzaVar.b, pzaVar.a, j3);
-                                f = c3.a;
-                                pzaVar.b = f;
-                                pzaVar.a = c3.b;
-                            }
-                            float max = Math.max(f, pzaVar.h);
-                            pzaVar.b = max;
-                            pzaVar.b = Math.min(max, pzaVar.g);
-                            float f3 = pzaVar.a;
-                            qza qzaVar3 = pzaVar.m;
-                            if (Math.abs(f3) >= qzaVar3.e || Math.abs(r9 - ((float) qzaVar3.i)) >= qzaVar3.d) {
-                                z2 = false;
-                            } else {
-                                pzaVar.b = (float) pzaVar.m.i;
-                                pzaVar.a = 0.0f;
-                                z2 = z;
-                            }
-                            float min = Math.min(pzaVar.b, pzaVar.g);
-                            pzaVar.b = min;
-                            float max2 = Math.max(min, pzaVar.h);
-                            pzaVar.b = max2;
-                            pzaVar.g(max2);
-                            if (z2) {
-                                pzaVar.e(false);
-                            }
-                        }
-                    }
-                }
-                if (poVar.e) {
-                    for (int size = arrayList.size() - 1; size >= 0; size--) {
-                        if (arrayList.get(size) == null) {
-                            arrayList.remove(size);
-                        }
-                    }
-                    poVar.e = false;
-                }
-                if (arrayList.size() > 0) {
-                    y37 y37Var = poVar.d;
-                    if (y37Var == null) {
-                        y37Var = new y37(poVar.c);
-                        poVar.d = y37Var;
-                    }
-                    ((Choreographer) y37Var.c).postFrameCallback((oo) y37Var.d);
-                    break;
-                }
-                break;
-            default:
-                nxb nxbVar = ((pxb) this.b).a;
-                if (nxbVar != null) {
-                    Handler handler = nxbVar.getHandler();
-                    if (handler != null && nxbVar.b.get()) {
-                        handler.sendMessage(handler.obtainMessage(0));
-                    }
-                    if (((pxb) this.b).a.T) {
-                        Choreographer.getInstance().postFrameCallback(this);
-                        break;
-                    }
-                }
-                break;
+    @Override // ht2, android.graphics.drawable.Drawable
+    public final void applyTheme(Resources.Theme theme) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.applyTheme(theme);
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean canApplyTheme() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.canApplyTheme();
+        }
+        return false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.draw(canvas);
+            return;
+        }
+        mo moVar = this.c;
+        moVar.a.draw(canvas);
+        if (moVar.b.isStarted()) {
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getAlpha() : this.c.a.getAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getChangingConfigurations() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.getChangingConfigurations();
+        }
+        int changingConfigurations = super.getChangingConfigurations();
+        this.c.getClass();
+        return changingConfigurations;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getColorFilter() : this.c.a.getColorFilter();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        if (((Drawable) this.b) == null || Build.VERSION.SDK_INT < 24) {
+            return null;
+        }
+        return new no(((Drawable) this.b).getConstantState());
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getIntrinsicHeight() : this.c.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getIntrinsicWidth() : this.c.a.getIntrinsicWidth();
+    }
+
+    @Override // ht2, android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.getOpacity() : this.c.a.getOpacity();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x012b, code lost:
+    
+        r0 = r8.b;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x012d, code lost:
+    
+        if (r0 != null) goto L64;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x012f, code lost:
+    
+        r0 = new android.animation.AnimatorSet();
+        r8.b = r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0136, code lost:
+    
+        r0.playTogether(r8.c);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x013b, code lost:
+    
+        return;
+     */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        XmlResourceParser animation;
+        Animator a;
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+            return;
+        }
+        int eventType = xmlPullParser.getEventType();
+        int i = 1;
+        int depth = xmlPullParser.getDepth() + 1;
+        while (true) {
+            mo moVar = this.c;
+            if (eventType == i || (xmlPullParser.getDepth() < depth && eventType == 3)) {
+                break;
+            }
+            if (eventType == 2) {
+                String name = xmlPullParser.getName();
+                XmlResourceParser xmlResourceParser = null;
+                if ("animated-vector".equals(name)) {
+                    TypedArray d = cof.d(resources, theme, attributeSet, lf0.f);
+                    int resourceId = d.getResourceId(0, 0);
+                    if (resourceId != 0) {
+                        axc c = axc.c(resources, resourceId, theme);
+                        c.h = false;
+                        c.setCallback(this.e);
+                        axc axcVar = moVar.a;
+                        if (axcVar != null) {
+                            axcVar.setCallback(null);
+                        }
+                        moVar.a = c;
+                    }
+                    d.recycle();
+                } else if ("target".equals(name)) {
+                    TypedArray obtainAttributes = resources.obtainAttributes(attributeSet, lf0.g);
+                    String string = obtainAttributes.getString(0);
+                    int resourceId2 = obtainAttributes.getResourceId(i, 0);
+                    if (resourceId2 != 0) {
+                        Context context = this.d;
+                        if (context == null) {
+                            obtainAttributes.recycle();
+                            wzb.b("Context can't be null when inflating animators");
+                            return;
+                        }
+                        if (Build.VERSION.SDK_INT >= 24) {
+                            a = AnimatorInflater.loadAnimator(context, resourceId2);
+                        } else {
+                            Resources resources2 = context.getResources();
+                            Resources.Theme theme2 = context.getTheme();
+                            try {
+                                try {
+                                    animation = resources2.getAnimation(resourceId2);
+                                } catch (Throwable th) {
+                                    th = th;
+                                }
+                                try {
+                                    a = ice.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    animation.close();
+                                } catch (IOException e) {
+                                    e = e;
+                                    Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
+                                    notFoundException.initCause(e);
+                                    throw notFoundException;
+                                } catch (XmlPullParserException e2) {
+                                    e = e2;
+                                    Resources.NotFoundException notFoundException2 = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(resourceId2));
+                                    notFoundException2.initCause(e);
+                                    throw notFoundException2;
+                                } catch (Throwable th2) {
+                                    th = th2;
+                                    xmlResourceParser = animation;
+                                    if (xmlResourceParser != null) {
+                                        xmlResourceParser.close();
+                                    }
+                                    throw th;
+                                }
+                            } catch (IOException e3) {
+                                e = e3;
+                            } catch (XmlPullParserException e4) {
+                                e = e4;
+                            }
+                        }
+                        a.setTarget(moVar.a.c.b.o.get(string));
+                        if (moVar.c == null) {
+                            moVar.c = new ArrayList();
+                            moVar.d = new rt(0);
+                        }
+                        moVar.c.add(a);
+                        moVar.d.put(a, string);
+                    }
+                    obtainAttributes.recycle();
+                } else {
+                    continue;
+                }
+            }
+            eventType = xmlPullParser.next();
+            i = 1;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isAutoMirrored() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.isAutoMirrored() : this.c.a.isAutoMirrored();
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final boolean isRunning() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? ((AnimatedVectorDrawable) drawable).isRunning() : this.c.b.isRunning();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.isStateful() : this.c.a.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable mutate() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.mutate();
+        }
+        return this;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+        } else {
+            this.c.a.setBounds(rect);
+        }
+    }
+
+    @Override // ht2, android.graphics.drawable.Drawable
+    public final boolean onLevelChange(int i) {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.setLevel(i) : this.c.a.setLevel(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        Drawable drawable = (Drawable) this.b;
+        return drawable != null ? drawable.setState(iArr) : this.c.a.setState(iArr);
+    }
+
+    @Override // ht2, android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        } else {
+            this.c.a.setAlpha(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAutoMirrored(boolean z) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setAutoMirrored(z);
+        } else {
+            this.c.a.setAutoMirrored(z);
+        }
+    }
+
+    @Override // ht2, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        } else {
+            this.c.a.setColorFilter(colorFilter);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTint(int i) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTint(i);
+        } else {
+            this.c.a.setTint(i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintList(ColorStateList colorStateList) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTintList(colorStateList);
+        } else {
+            this.c.a.setTintList(colorStateList);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setTintMode(PorterDuff.Mode mode) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            drawable.setTintMode(mode);
+        } else {
+            this.c.a.setTintMode(mode);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setVisible(boolean z, boolean z2) {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            return drawable.setVisible(z, z2);
+        }
+        this.c.a.setVisible(z, z2);
+        return super.setVisible(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void start() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            ((AnimatedVectorDrawable) drawable).start();
+            return;
+        }
+        mo moVar = this.c;
+        if (moVar.b.isStarted()) {
+            return;
+        }
+        moVar.b.start();
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void stop() {
+        Drawable drawable = (Drawable) this.b;
+        if (drawable != null) {
+            ((AnimatedVectorDrawable) drawable).stop();
+        } else {
+            this.c.b.end();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
+        inflate(resources, xmlPullParser, attributeSet, null);
     }
 }

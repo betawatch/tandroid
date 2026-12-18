@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class u5 extends s6 {
     public final /* synthetic */ a h;
@@ -20,12 +20,12 @@ public final class u5 extends s6 {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         a aVar = this.h;
-        Paint paint = aVar.N0;
-        Rect rect = aVar.O0;
-        if (aVar.M0 && this.a && aVar.x != 0) {
+        Paint paint = aVar.Q0;
+        Rect rect = aVar.R0;
+        if (aVar.P0 && this.a && aVar.x != 0) {
             rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
-            aVar.L0.i(canvas, 0.0f, rect, paint);
+            aVar.O0.i(canvas, 0.0f, rect, paint);
         }
         super.dispatchDraw(canvas);
     }
@@ -35,7 +35,7 @@ public final class u5 extends s6 {
         super.setAlpha(f);
         a aVar = this.h;
         aVar.invalidate();
-        Runnable runnable = aVar.e1;
+        Runnable runnable = aVar.h1;
         if (runnable != null) {
             runnable.run();
         }
@@ -45,7 +45,7 @@ public final class u5 extends s6 {
     public final void setBackgroundColor(int i) {
         a aVar = this.h;
         aVar.x = i;
-        if (aVar.M0) {
+        if (aVar.P0) {
             return;
         }
         super.setBackgroundColor(i);

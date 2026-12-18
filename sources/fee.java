@@ -1,21 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fee implements iz7 {
-    public static final fee a = new fee();
-    public static final se4 b = new se4("inferenceCommonLogEvent", o40.o(n4c.o(fod.class, new ymd(1))));
-    public static final se4 c = new se4("options", o40.o(n4c.o(fod.class, new ymd(2))));
-    public static final se4 d = new se4("identifyLanguageResult", o40.o(n4c.o(fod.class, new ymd(3))));
-    public static final se4 e = new se4("identifyPossibleLanguagesResult", o40.o(n4c.o(fod.class, new ymd(4))));
+import java.nio.ByteBuffer;
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        b4f b4fVar = (b4f) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, b4fVar.a);
-        jz7Var.a(c, b4fVar.b);
-        jz7Var.a(d, b4fVar.c);
-        jz7Var.a(e, null);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class fee {
+    public static ByteBuffer a(o58 o58Var) {
+        ByteBuffer byteBuffer = o58Var.b;
+        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 9);
+        allocate.put((byte) ((o58Var.a << 3) | 2));
+        int remaining = byteBuffer.remaining();
+        nif.f(remaining > 0);
+        int i = remaining;
+        int i2 = 0;
+        do {
+            i2++;
+            i >>= 7;
+        } while (i != 0);
+        ByteBuffer allocate2 = ByteBuffer.allocate(i2);
+        nif.q(i2 < 8);
+        for (int i3 = 0; i3 < i2; i3++) {
+            int i4 = (byte) (remaining & v18.K1);
+            remaining >>= 7;
+            if (remaining != 0) {
+                i4 |= 128;
+            }
+            allocate2.put((byte) i4);
+        }
+        allocate2.flip();
+        allocate.put(allocate2);
+        allocate.put(byteBuffer.duplicate());
+        allocate.flip();
+        return allocate;
     }
 }

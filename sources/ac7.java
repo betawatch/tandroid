@@ -1,136 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ac7 extends Drawable {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ac7 implements Runnable {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
+    public final /* synthetic */ cc7 b;
+    public final /* synthetic */ Pair c;
+    public final /* synthetic */ im6 d;
+    public final /* synthetic */ k57 e;
 
-    public ac7(byte b) {
+    public /* synthetic */ ac7(cc7 cc7Var, Pair pair, im6 im6Var, k57 k57Var, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.c = new Paint(1);
-                Paint paint = new Paint(1);
-                this.d = paint;
-                this.e = new Matrix();
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
-                break;
-        }
+        this.b = cc7Var;
+        this.c = pair;
+        this.d = im6Var;
+        this.e = k57Var;
     }
 
-    public final void b(int i, int i2) {
-        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, bm.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                gb9 gb9Var = (gb9) this.d;
-                gb9 gb9Var2 = (gb9) this.c;
-                Rect rect = bm.Q;
-                rect.set(getBounds().centerX() - bm.M(12.0f), getBounds().centerY() - bm.M(12.0f), bm.M(12.0f) + getBounds().centerX(), bm.M(12.0f) + getBounds().centerY());
-                if (((gb9) this.e).w()) {
-                    gb9 gb9Var3 = (gb9) this.e;
-                    boolean z = this.b;
-                    if (gb9Var3 != (z ? gb9Var2 : gb9Var)) {
-                        if (z) {
-                            gb9Var = gb9Var2;
-                        }
-                        this.e = gb9Var;
-                        gb9Var.I(gb9Var.e[0] - 1);
-                    }
-                }
-                ((gb9) this.e).setBounds(rect);
-                ((gb9) this.e).draw(canvas);
-                break;
-            default:
-                Paint paint = (Paint) this.d;
-                float M = bm.M(10.0f);
-                RectF rectF = bm.P;
-                rectF.set(getBounds());
-                Matrix matrix = (Matrix) this.e;
-                matrix.reset();
-                matrix.postTranslate(rectF.left, rectF.top);
-                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
-                if (this.b) {
-                    float M2 = bm.M(1.0f);
-                    paint.setStrokeWidth(M2);
-                    matrix.reset();
-                    matrix.postTranslate(rectF.left, rectF.top);
-                    float f = M2 / 2.0f;
-                    rectF.inset(f, f);
-                    canvas.drawRoundRect(rectF, M, M, paint);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return bm.M(24.0f);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return bm.M(24.0f);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
+        k57 k57Var = this.e;
+        im6 im6Var = this.d;
+        Pair pair = this.c;
+        cc7 cc7Var = this.b;
+        switch (b) {
             case 0:
-                ((gb9) this.c).setAlpha(i);
-                ((gb9) this.d).setAlpha(i);
+                cc7Var.b.i.t(((Integer) pair.first).intValue(), (sb7) pair.second, im6Var, k57Var);
+                break;
+            default:
+                cc7Var.b.i.v(((Integer) pair.first).intValue(), (sb7) pair.second, im6Var, k57Var);
                 break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((gb9) this.c).setColorFilter(colorFilter);
-                ((gb9) this.d).setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
     }
 }

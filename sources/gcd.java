@@ -1,38 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class gcd {
-    public final kbd a;
-    public final hcd[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final ncd g;
-    public final boolean h;
-    public final boolean i;
-
-    public gcd(kbd kbdVar, hcd[] hcdVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, ncd ncdVar, boolean z, boolean z2) {
-        this.g = ncdVar;
-        this.h = z;
-        this.i = z2;
-        this.a = kbdVar;
-        this.b = hcdVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
-    }
-
-    public final boolean a() {
-        if (this.a.e()) {
-            for (hcd hcdVar : this.b) {
-                if (hcdVar.a.e()) {
-                }
-            }
-            return true;
-        }
-        return false;
-    }
+public interface gcd {
+    void c(float f, float f2, int i);
 }

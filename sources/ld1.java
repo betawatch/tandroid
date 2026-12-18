@@ -1,89 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class ld1 extends Drawable {
-    public final Paint a;
-    public float b;
-    public float c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final gb9 h;
-    public final plb i;
-    public final /* synthetic */ plb j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ld1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public boolean d;
 
-    public ld1(plb plbVar, plb plbVar2) {
-        this.j = plbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = 1.0f;
-        this.i = plbVar2;
-        gb9 gb9Var = new gb9(R.raw.chat_audio_record_delete_3, bm.M(28.0f), bm.M(28.0f), false, null);
-        this.h = gb9Var;
-        gb9Var.p0 = true;
-        paint.setColor(-2406842);
-        gb9Var.a0 = true;
-        gb9Var.M(-2406842, "Cup Red");
-        gb9Var.M(-2406842, "Box");
-        gb9Var.j();
+    public ld1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        boolean z = this.g;
-        gb9 gb9Var = this.h;
-        if (z) {
-            gb9Var.setAlpha((int) (this.b * 255.0f * this.c));
+    public final void a(String str) {
+        if (this.d) {
+            return;
         }
-        int i = (int) (this.b * 255.0f * this.c);
-        Paint paint = this.a;
-        paint.setAlpha(i);
-        long currentTimeMillis = System.currentTimeMillis() - this.d;
-        if (this.e || this.g) {
-            float f = (currentTimeMillis / 600.0f) + this.b;
-            this.b = f;
-            if (f >= 1.0f) {
-                this.b = 1.0f;
-                this.e = false;
-            }
-        } else {
-            float f2 = this.b - (currentTimeMillis / 600.0f);
-            this.b = f2;
-            if (f2 <= 0.0f) {
-                this.b = 0.0f;
-                this.e = true;
-            }
-        }
-        this.d = System.currentTimeMillis();
-        gb9Var.setBounds(getBounds());
-        if (this.g) {
-            gb9Var.draw(canvas);
-        }
-        if (!this.g || !gb9Var.q()) {
-            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), bm.M(5.0f), paint);
-        }
-        this.j.invalidate();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.c = i / 255.0f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        this.d = true;
+        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

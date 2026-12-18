@@ -1,24 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class my7 extends t7a {
-    public final /* synthetic */ ry7 d;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    public my7(ry7 ry7Var) {
-        this.d = ry7Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class my7 extends d16 {
+    public static final Pattern e = Pattern.compile(" *$");
+
+    @Override // d16
+    public final bv6 b() {
+        this.d++;
+        bv6 bv6Var = (bv6) this.b.d;
+        if (bv6Var instanceof z2c) {
+            z2c z2cVar = (z2c) bv6Var;
+            if (z2cVar.g.endsWith(" ")) {
+                String str = z2cVar.g;
+                Matcher matcher = e.matcher(str);
+                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
+                if (end > 0) {
+                    z2cVar.g = xv2.n(end, 0, str);
+                }
+                return end >= 2 ? new j84((byte) 1) : new j84((byte) 2);
+            }
+        }
+        return new j84((byte) 2);
     }
 
-    @Override // t7a
-    public final void c(boolean z) {
-        this.d.a(!z);
-    }
-
-    @Override // t7a
-    public final CharSequence d() {
-        ry7 ry7Var = this.d;
-        dnc dncVar = ry7Var.v0;
-        int i = ry7Var.I;
-        return dncVar != null ? (CharSequence) dncVar.a(Integer.valueOf(i)) : ry7Var.d(i);
+    @Override // d16
+    public final char c() {
+        return '\n';
     }
 }

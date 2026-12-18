@@ -1,80 +1,77 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.ScaleGestureDetector;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z58 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class z58 extends ScaleGestureDetector.SimpleOnScaleGestureListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e68 b;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ z58(e68 e68Var, byte b) {
+    public /* synthetic */ z58(View view, byte b) {
         this.a = b;
-        this.b = e68Var;
+        this.b = view;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        wsb wsbVar;
         byte b = this.a;
-        final e68 e68Var = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 1;
-                e68Var.f.f(new Runnable() { // from class: y58
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        e68 e68Var2 = e68Var;
-                        switch (b3) {
-                            case 0:
-                                e68Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                lv8 lv8Var = e68Var2.a;
-                                if (lv8Var != null) {
-                                    lv8Var.o2();
-                                    break;
-                                }
-                                break;
-                            default:
-                                e68Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                lv8 lv8Var2 = e68Var2.a;
-                                if (lv8Var2 != null) {
-                                    lv8Var2.o2();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                b68 b68Var = (b68) view;
+                b68Var.g(b68Var.f + ((float) (Math.log(scaleGestureDetector.getScaleFactor()) / 0.6931471805599453d)), scaleGestureDetector.getFocusX(), scaleGestureDetector.getFocusY());
+                return true;
+            default:
+                ptb ptbVar = (ptb) view;
+                qtb qtbVar = ptbVar.i0;
+                if (!ptbVar.e0 || (wsbVar = qtbVar.F0) == null || qtbVar.j0 != 0 || wsbVar.s || qtbVar.E0.getFilledProgress() >= 1.0f) {
+                    return false;
+                }
+                float scaleFactor = qtbVar.X1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+                qtbVar.X1 = scaleFactor;
+                qtbVar.X1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+                qtbVar.F0.setZoom(qtbVar.X1);
+                fpd fpdVar = qtbVar.Z0;
+                if (fpdVar != null) {
+                    fpdVar.b(false, qtbVar.X1);
+                }
+                qtbVar.j0(true);
+                return true;
+        }
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 1:
+                ptb ptbVar = (ptb) this.b;
+                qtb qtbVar = ptbVar.i0;
+                if (qtbVar.F0 != null && qtbVar.j0 == 0 && !qtbVar.O0) {
+                    ptbVar.e0 = true;
+                    break;
+                }
+                break;
+        }
+        return super.onScaleBegin(scaleGestureDetector);
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 1:
+                ptb ptbVar = (ptb) this.b;
+                ptbVar.e0 = false;
+                qtb qtbVar = ptbVar.i0;
+                qtbVar.d(false);
+                qtbVar.c();
+                super.onScaleEnd(scaleGestureDetector);
                 break;
             default:
-                final byte b3 = 0;
-                e68Var.f.f(new Runnable() { // from class: y58
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        e68 e68Var2 = e68Var;
-                        switch (b32) {
-                            case 0:
-                                e68Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                lv8 lv8Var = e68Var2.a;
-                                if (lv8Var != null) {
-                                    lv8Var.o2();
-                                    break;
-                                }
-                                break;
-                            default:
-                                e68Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                lv8 lv8Var2 = e68Var2.a;
-                                if (lv8Var2 != null) {
-                                    lv8Var2.o2();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                super.onScaleEnd(scaleGestureDetector);
                 break;
         }
     }

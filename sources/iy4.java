@@ -1,27 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class iy4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ly4 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class iy4 extends RuntimeException {
+    public final ax4 a;
 
-    public /* synthetic */ iy4(ly4 ly4Var, byte b) {
-        this.a = b;
-        this.b = ly4Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ly4 ly4Var = this.b;
-        switch (b) {
-            case 0:
-                ly4Var.dismiss();
-                break;
-            default:
-                ly4Var.z0();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iy4(ax4 ax4Var, String str) {
+        super(str);
+        ax4Var.getClass();
+        this.a = ax4Var;
     }
 }

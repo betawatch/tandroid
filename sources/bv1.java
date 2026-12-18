@@ -1,35 +1,49 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bv1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yd2 b;
-    public final /* synthetic */ RectF c;
+public final class bv1 extends js8 {
+    public final /* synthetic */ ug7 a;
+    public final /* synthetic */ p07 b;
+    public final /* synthetic */ cv1 c;
 
-    public /* synthetic */ bv1(yd2 yd2Var, RectF rectF, byte b) {
-        this.a = b;
-        this.b = yd2Var;
-        this.c = rectF;
+    public bv1(cv1 cv1Var, ug7 ug7Var, p07 p07Var) {
+        this.c = cv1Var;
+        this.a = ug7Var;
+        this.b = p07Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RectF rectF = this.c;
-        yd2 yd2Var = this.b;
-        switch (b) {
-            case 0:
-                bm.g3(new bv1(yd2Var, rectF, (byte) 1), 400L);
-                break;
-            default:
-                if (yd2Var.getScrimBlockBounds() == rectF) {
-                    yd2Var.setScrimBlockBounds(null);
-                    break;
-                }
-                break;
+    @Override // js8, ps8
+    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
+        iv1 iv1Var = this.c.a;
+        ug7 ug7Var = this.a;
+        ug7Var.q = true;
+        p07 p07Var = this.b;
+        if (p07Var.h != null || p07Var.b) {
+            zw1 zw1Var = iv1Var.U;
+            av1 av1Var = new av1(ug7Var, (byte) 0);
+            aw5 parentLayout = zw1Var.getParentLayout();
+            int currentAccount = zw1Var.getCurrentAccount();
+            fz5 fz5Var = new fz5(0, true, true);
+            fz5Var.a = zw1Var;
+            fz5Var.s(p07Var);
+            fz5Var.b = new bo(currentAccount, av1Var, parentLayout, fz5Var);
+            return;
         }
+        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+        tL_photos_updateProfilePhoto.id = tL_inputPhoto;
+        TLRPC.Photo photo = ug7Var.k.action.photo;
+        tL_inputPhoto.id = photo.id;
+        tL_inputPhoto.access_hash = photo.access_hash;
+        tL_inputPhoto.file_reference = photo.file_reference;
+        iv1Var.U.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new lm(this, ug7Var, (byte) 17));
+    }
+
+    @Override // js8, ps8
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.U.mb.M(this.a, fileLocation, i, z, false);
     }
 }

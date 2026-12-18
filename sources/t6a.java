@@ -1,41 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class t6a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v6a b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ t6a(v6a v6aVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ t6a(int[] iArr, Runnable runnable, byte b) {
         this.a = b;
-        this.b = v6aVar;
-        this.c = arrayList;
+        this.b = iArr;
+        this.c = runnable;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        v6a v6aVar = this.b;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    db7 db7Var = new db7(v6aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    db7Var.C0 = true;
-                    v6aVar.getSendMessagesHelper().j0(0L, db7Var, true);
-                }
+                cm.f3(new t6a(iArr, runnable, b2));
                 break;
             default:
-                v6aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    db7 db7Var2 = (db7) v6aVar.getMessagesController().V.f(((Long) arrayList.get(i2)).longValue());
-                    if (db7Var2 != null) {
-                        db7Var2.Z = true;
-                    }
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
                 }
                 break;
         }

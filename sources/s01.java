@@ -1,181 +1,215 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.StickersActivity;
+import android.graphics.drawable.Drawable;
+import android.opengl.GLES20;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s01 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class s01 implements g1d {
+    public int a;
+    public boolean b;
+    public Object c;
+    public Object d;
 
-    public /* synthetic */ s01(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x01b5, code lost:
-    
-        if (r14.b != 0) goto L92;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v22, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v23 */
-    /* JADX WARN: Type inference failed for: r0v25 */
-    /* JADX WARN: Type inference failed for: r12v43, types: [int] */
-    /* JADX WARN: Type inference failed for: r12v54 */
-    /* JADX WARN: Type inference failed for: r12v65 */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        int a;
-        int a2;
-        byte b = this.a;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        Object obj3 = this.b;
+    public s01(byte b) {
         switch (b) {
-            case 0:
-                ArrayList arrayList = ((g11) obj3).H;
-                return Integer.compare(((d11) arrayList.get(((Integer) obj).intValue())).b, ((d11) arrayList.get(((Integer) obj2).intValue())).b);
-            case 1:
-                z02 z02Var = (z02) obj3;
-                return Integer.compare(z02Var.d((ya7) obj), z02Var.d((ya7) obj2));
-            case 2:
-                List list = (List) obj3;
-                kx4 kx4Var = (kx4) obj;
-                kx4 kx4Var2 = (kx4) obj2;
-                boolean z = ChatAttachAlertPhotoLayout.W1;
-                if (kx4Var.b == 0) {
-                    break;
-                } else if (kx4Var2.b == 0) {
-                    return 1;
-                }
-                int indexOf = list.indexOf(kx4Var);
-                int indexOf2 = list.indexOf(kx4Var2);
-                if (indexOf > indexOf2) {
-                    return 1;
-                }
-                if (indexOf >= indexOf2) {
-                    return 0;
-                }
-                return -1;
             case 3:
-                String[] strArr = (String[]) obj3;
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                jp3[] jp3VarArr = DictationAsr.a;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= strArr.length) {
-                        i2 = strArr.length;
-                    } else if (!strArr[i2].equalsIgnoreCase(str)) {
-                        i2++;
-                    }
-                }
-                while (true) {
-                    if (r3 >= strArr.length) {
-                        r3 = strArr.length;
-                    } else if (!strArr[r3].equalsIgnoreCase(str2)) {
-                        r3++;
-                    }
-                }
-                return Integer.compare(i2, r3);
-            case 4:
-                ArrayList arrayList2 = ((c34) obj3).H0.e1;
-                int indexOf3 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj);
-                int indexOf4 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj2);
-                if (indexOf3 < 0 || indexOf4 < 0) {
-                    return 0;
-                }
-                return indexOf3 - indexOf4;
-            case 5:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj3;
-                return sparseIntArray.get(((ic4) obj).e, ConnectionsManager.DEFAULT_DATACENTER_ID) - sparseIntArray.get(((ic4) obj2).e, ConnectionsManager.DEFAULT_DATACENTER_ID);
-            case 6:
-                qt6 qt6Var = (qt6) obj3;
-                a = qt6Var.a(obj2);
-                a2 = qt6Var.a(obj);
+                this.c = new Object();
+                this.d = new rt(0);
                 break;
-            case 7:
-                int[] iArr = (int[]) obj3;
-                Integer num = (Integer) obj;
-                Integer num2 = (Integer) obj2;
-                int i3 = iArr[num.intValue()] < 0 ? Integer.MAX_VALUE : iArr[num.intValue()];
-                if (iArr[num2.intValue()] >= 0) {
-                    i = iArr[num2.intValue()];
-                }
-                return i3 != i ? Integer.compare(i3, i) : Integer.compare(num.intValue(), num2.intValue());
-            case 8:
-                float[] fArr = ((n3b) obj3).r;
-                return Float.compare(fArr[((Integer) obj).intValue()], fArr[((Integer) obj2).intValue()]);
-            case 9:
-                StickersActivity stickersActivity = (StickersActivity) obj3;
-                int indexOf5 = stickersActivity.d.indexOf((TLRPC.TL_messages_stickerSet) obj);
-                int indexOf6 = stickersActivity.d.indexOf((TLRPC.TL_messages_stickerSet) obj2);
-                if (indexOf5 < 0 || indexOf6 < 0) {
-                    return 0;
-                }
-                return indexOf5 - indexOf6;
-            case 10:
-                egb egbVar = (egb) obj3;
-                int i4 = egbVar.a;
-                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) obj;
-                TL_stories.PeerStories peerStories2 = (TL_stories.PeerStories) obj2;
-                long n = si3.n(peerStories.peer);
-                long n2 = si3.n(peerStories2.peer);
-                boolean L = egbVar.L(n);
-                boolean L2 = egbVar.L(n2);
-                boolean K = egbVar.K(n);
-                boolean K2 = egbVar.K(n2);
-                boolean G = egbVar.G(n);
-                boolean G2 = egbVar.G(n2);
-                if (G != G2) {
-                    return (G2 ? 1 : 0) - (G ? 1 : 0);
-                }
-                if (L != L2) {
-                    return (L2 ? 1 : 0) - (L ? 1 : 0);
-                }
-                if (K != K2) {
-                    return (K2 ? 1 : 0) - (K ? 1 : 0);
-                }
-                boolean C = wlc.C(n);
-                boolean C2 = wlc.C(n2);
-                if (C != C2) {
-                    return (C2 ? 1 : 0) - (C ? 1 : 0);
-                }
-                TLRPC.User X1 = oj7.s1(i4).X1(Long.valueOf(n));
-                ?? r12 = X1 == null ? 0 : X1.premium;
-                TLRPC.User X12 = oj7.s1(i4).X1(Long.valueOf(n2));
-                ?? r0 = X12 == null ? 0 : X12.premium;
-                if (r12 == r0) {
-                    return (peerStories2.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) o40.h(1, peerStories2.stories)).date) - (peerStories.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) o40.h(1, peerStories.stories)).date);
-                }
-                return r0 - r12;
-            case 11:
-                jtb jtbVar = (jtb) obj3;
-                TL_iv.pageTableCell pagetablecell = (TL_iv.pageTableCell) obj;
-                TL_iv.pageTableCell pagetablecell2 = (TL_iv.pageTableCell) obj2;
-                int b2 = jtbVar.b(pagetablecell);
-                int b3 = jtbVar.b(pagetablecell2);
-                return b2 != b3 ? Integer.compare(b2, b3) : Integer.compare(jtbVar.a(pagetablecell), jtbVar.a(pagetablecell2));
             default:
-                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) obj3;
-                a = spannableStringBuilder.getSpanStart((owb) obj2);
-                a2 = spannableStringBuilder.getSpanStart((owb) obj);
+                this.c = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
+                this.d = new float[4];
                 break;
         }
-        return a - a2;
+    }
+
+    public final jpa a(lra lraVar) {
+        jpa jpaVar;
+        synchronized (this.c) {
+            int d = d();
+            jpaVar = new jpa(d, lraVar);
+            if (this.b) {
+                jpaVar.o();
+            } else {
+                ((rt) this.d).put(Integer.valueOf(d), jpaVar);
+            }
+        }
+        return jpaVar;
+    }
+
+    public final void b(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        Object obj = h1d.j0;
+        if (i == 2) {
+            Drawable[] drawableArr = PhotoViewer.i9;
+            photoViewer.m();
+            boolean z = true;
+            if (photoViewer.g2 == 1) {
+                photoViewer.k();
+                photoViewer.f8 = -1L;
+            }
+            yr8 yr8Var = photoViewer.j0;
+            if (yr8Var == null || !yr8Var.y) {
+                b0d b0dVar = photoViewer.J2;
+                if (b0dVar == null || !b0dVar.c0()) {
+                    z = false;
+                }
+            } else {
+                z = yr8Var.K;
+            }
+            this.b = z;
+            if (z) {
+                photoViewer.K2 = false;
+                photoViewer.p1();
+                photoViewer.i0.invalidate();
+            }
+        }
+    }
+
+    public final void c(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        p88 p88Var = (p88) this.c;
+        if (p88Var != null) {
+            cm.r(p88Var);
+            ((p88) this.c).run();
+        }
+        Drawable[] drawableArr = PhotoViewer.i9;
+        photoViewer.m();
+        int i2 = photoViewer.g2;
+        if (i2 == 1 && photoViewer.D2 != null) {
+            Object obj = h1d.j0;
+            if (i == 2) {
+                photoViewer.k();
+                photoViewer.f8 = photoViewer.F8;
+                if (photoViewer.g8 == this.a) {
+                    photoViewer.n();
+                    return;
+                }
+                return;
+            }
+        }
+        if (i2 == 1 || this.b) {
+            photoViewer.K2 = false;
+            photoViewer.r1();
+        }
+    }
+
+    public final int d() {
+        int i;
+        synchronized (this.c) {
+            i = this.a;
+            this.a = i + 1;
+        }
+        return i;
+    }
+
+    public final void e(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        b0d b0dVar = photoViewer.J2;
+        if (b0dVar == null) {
+            return;
+        }
+        if (b0dVar.c0()) {
+            photoViewer.K2 = false;
+            photoViewer.J2.f0();
+            photoViewer.i0.invalidate();
+        }
+        h(2);
+        f(f);
+        photoViewer.t3.h(false, 1.0f);
+        photoViewer.c8.setProgress(f);
+        photoViewer.P2();
+    }
+
+    public final void f(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        this.a = (int) (photoViewer.s8 * f);
+        if (hwa.o() != 2) {
+            if (((p88) this.c) == null) {
+                p88 p88Var = new p88(this, (byte) 26);
+                this.c = p88Var;
+                cm.g3(p88Var, 100L);
+                return;
+            }
+            return;
+        }
+        photoViewer.C1(this.a);
+        if (photoViewer.g2 == 1) {
+            long j = this.a;
+            photoViewer.h8 = j;
+            if (photoViewer.g8 != j) {
+                photoViewer.g8 = -1L;
+            }
+        }
+        this.c = null;
+    }
+
+    public final int g(float[] fArr) {
+        float[] fArr2 = (float[]) this.d;
+        ByteBuffer byteBuffer = (ByteBuffer) this.c;
+        if (this.a == 0) {
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            int i = iArr[0];
+            this.a = i;
+            GLES20.glBindTexture(3553, i);
+            GLES20.glTexParameteri(3553, 10241, 9728);
+            GLES20.glTexParameteri(3553, 10240, 9728);
+            GLES20.glTexParameteri(3553, 10242, 10497);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+        }
+        boolean z = this.b;
+        int i2 = 0;
+        while (true) {
+            if (!z) {
+                System.arraycopy(fArr, 0, fArr2, 0, 4);
+                byteBuffer.position(0);
+                for (int i3 = 0; i3 < 512; i3++) {
+                    int max = Math.max(0, Math.min(65535, Math.round(u5a.b(i3, fArr) * 2.0f * 65535.0f)));
+                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & v18.d4)).put((byte) 0).put((byte) -1);
+                }
+                byteBuffer.position(0);
+                GLES20.glBindTexture(3553, this.a);
+                GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.c);
+                this.b = true;
+            } else {
+                if (i2 >= 4) {
+                    break;
+                }
+                z = fArr2[i2] == fArr[i2];
+                i2++;
+            }
+        }
+        return this.a;
+    }
+
+    public final void h(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        if (photoViewer.g2 == 1) {
+            if (i == 0) {
+                float progress = photoViewer.c8.getProgress();
+                photoViewer.G8 = progress;
+                photoViewer.F8 = (long) (photoViewer.s8 * 1000.0f * progress);
+            } else if (photoViewer.G1 != null) {
+                if (photoViewer.c8.getLeftProgress() > photoViewer.G8 || photoViewer.c8.getRightProgress() < photoViewer.G8) {
+                    photoViewer.G1.setVideoThumbVisible(false);
+                    float f = photoViewer.s8 * 1000.0f;
+                    if (i == 1) {
+                        photoViewer.F8 = (long) (photoViewer.c8.getLeftProgress() * f);
+                    } else {
+                        photoViewer.F8 = (long) (photoViewer.c8.getRightProgress() * f);
+                    }
+                    photoViewer.f8 = -1L;
+                }
+            }
+        }
+    }
+
+    public s01(PhotoViewer photoViewer) {
+        this.d = photoViewer;
     }
 }

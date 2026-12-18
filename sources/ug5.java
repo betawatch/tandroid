@@ -1,411 +1,417 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.TextureView;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ug5 extends vwc {
-    public float h0;
-    public final /* synthetic */ ze2 i0;
-    public final /* synthetic */ zh5 j0;
-    public final /* synthetic */ TextPaint k0;
-    public final /* synthetic */ StaticLayout l0;
-    public final /* synthetic */ TextPaint m0;
-    public final /* synthetic */ String n0;
-    public final /* synthetic */ float o0;
-    public final /* synthetic */ StaticLayout p0;
-    public final /* synthetic */ xf5 q0;
-    public final /* synthetic */ String r0;
-    public final /* synthetic */ float s0;
-    public final /* synthetic */ yg5 t0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class ug5 extends tg5 {
+    public final ArrayList Q;
+    public boolean R;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ug5(yg5 yg5Var, Context context, ze2 ze2Var, zh5 zh5Var, TextPaint textPaint, StaticLayout staticLayout, TextPaint textPaint2, String str, float f, StaticLayout staticLayout2, xf5 xf5Var, String str2, float f2) {
-        super(context, false, false, true, true);
-        this.t0 = yg5Var;
-        this.i0 = ze2Var;
-        this.j0 = zh5Var;
-        this.k0 = textPaint;
-        this.l0 = staticLayout;
-        this.m0 = textPaint2;
-        this.n0 = str;
-        this.o0 = f;
-        this.p0 = staticLayout2;
-        this.q0 = xf5Var;
-        this.r0 = str2;
-        this.s0 = f2;
+    public ug5(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
     }
 
-    @Override // vwc
-    public final void a() {
-        super.a();
-        this.h0 = this.t0.w0;
+    public boolean A1(View view) {
+        return false;
     }
 
-    @Override // vwc
-    public final void b() {
+    /* JADX WARN: Code restructure failed: missing block: B:100:0x01d6, code lost:
+    
+        r15 = r15 + r1;
+        nn9.N(r8, r1, r7, r15, r2);
+        r17 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:101:0x01df, code lost:
+    
+        if (r24.f != (-1)) goto L101;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e1, code lost:
+    
+        r1 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:104:0x01eb, code lost:
+    
+        if (r13.a.j() != false) goto L106;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f3, code lost:
+    
+        if (r13.a.m() == false) goto L151;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:108:0x01f8, code lost:
+    
+        r25.d |= r8.hasFocusable();
+        r10 = r10 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x01f5, code lost:
+    
+        r25.c = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:111:0x01e3, code lost:
+    
+        r1 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:112:0x01d4, code lost:
+    
+        r1 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:115:0x01aa, code lost:
+    
+        r2 = r1 + r7;
+        r2 = r2 + r14;
+        r1 = r21.m;
+        r7 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:116:0x0204, code lost:
+    
+        r1 = r24.b;
+        r5 = r25.a;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:117:0x0209, code lost:
+    
+        if (r2 != (-1)) goto L111;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x020b, code lost:
+    
+        r1 = r1 - r5;
+        r2 = r1 - r14;
+        r2 = r1;
+        r1 = r21.m;
+        r5 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:119:0x021e, code lost:
+    
+        r7 = r1;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:120:0x0220, code lost:
+    
+        if (r1 >= r10) goto L134;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:121:0x0222, code lost:
+    
+        r8 = r21.L[r1];
+        r13 = (sg5) r8.getLayoutParams();
+        r15 = r21.q.c(r8);
+        r17 = r1;
+        r19 = r6;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:122:0x0239, code lost:
+    
+        if (r24.f != (-1)) goto L117;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:123:0x023b, code lost:
+    
+        r7 = r7 - r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:124:0x023c, code lost:
+    
+        r15 = r15 + r7;
+        nn9.N(r8, r7, r5, r15, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:125:0x0243, code lost:
+    
+        if (r24.f != 1) goto L120;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:126:0x0245, code lost:
+    
+        r7 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:128:0x024c, code lost:
+    
+        if (r13.a.j() != false) goto L124;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:130:0x0254, code lost:
+    
+        if (r13.a.m() == false) goto L153;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:132:0x0259, code lost:
+    
+        r25.d |= r8.hasFocusable();
+        r1 = r17 + 1;
+        r6 = r19;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x0256, code lost:
+    
+        r25.c = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x0217, code lost:
+    
+        r2 = r1 + r5;
+        r5 = r2;
+        r2 = r2 + r14;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x019b, code lost:
+    
+        if (r2 == 1) goto L88;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x00d8, code lost:
+    
+        r25.b = r16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:141:0x00dc, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0195, code lost:
+    
+        if (r2 != (-1)) goto L108;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x019d, code lost:
+    
+        r1 = r24.b;
+        r7 = r25.a;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x01a1, code lost:
+    
+        if (r2 != r13) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a3, code lost:
+    
+        r1 = r1 - r7;
+        r7 = r1 - r14;
+        r2 = r1;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01b6, code lost:
+    
+        r10 = r10 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x01b8, code lost:
+    
+        if (r10 < 0) goto L133;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x01ba, code lost:
+    
+        r8 = r21.L[r10];
+        r13 = (sg5) r8.getLayoutParams();
+        r15 = r21.q.c(r8);
+        r17 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x01cf, code lost:
+    
+        if (r24.f != 1) goto L97;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x01d1, code lost:
+    
+        r1 = r17 - r15;
+     */
+    @Override // tg5, ug6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void Y0(bl2 bl2Var, zn9 zn9Var, sg6 sg6Var, rg6 rg6Var) {
+        boolean z;
+        View[] viewArr;
         int i;
-        af2 af2Var;
-        invalidate();
-        yg5 yg5Var = this.t0;
-        boolean z = yg5Var.s0;
-        uwc uwcVar = this.d;
-        if (!z && uwcVar.getAlpha() != 1.0f) {
-            uwcVar.animate().setDuration(300L).alpha(1.0f);
-        }
-        TextureView textureView = this.e;
-        if (textureView != null && textureView.getAlpha() != 1.0f) {
-            textureView.animate().setDuration(300L).alpha(1.0f);
-        }
-        ImageView imageView = yg5Var.x0;
-        if (imageView != null && imageView.getParent() != null) {
-            float alpha = yg5Var.x0.getAlpha();
-            ImageView imageView2 = yg5Var.x0;
-            if (alpha == 1.0f) {
-                imageView2.animate().alpha(0.0f).setDuration(300L).setListener(new sx4((Object) this, (byte) 7)).start();
-            } else if (imageView2.getParent() != null) {
-                yg5Var.a.removeView(yg5Var.x0);
-            }
-        }
-        int i2 = uwcVar.f;
-        if (i2 == 0 || (i = uwcVar.e) == 0 || (af2Var = yg5Var.x) == null) {
-            return;
-        }
-        af2Var.a(i, i2, this.i0);
-    }
-
-    @Override // vwc, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        int f4;
-        float f5;
-        int i;
-        float f6;
-        float f7;
-        float f8;
-        yg5 yg5Var = this.t0;
-        x63 x63Var = yg5Var.u0;
-        Drawable drawable = yg5Var.v0;
-        ug5 ug5Var = yg5Var.a;
-        ImageReceiver imageReceiver = yg5Var.l0;
-        ny0 ny0Var = yg5Var.O;
-        uwc uwcVar = this.d;
-        boolean z = uwcVar.c.P;
-        TextPaint textPaint = this.k0;
-        ze2 ze2Var = this.i0;
-        zh5 zh5Var = this.j0;
-        if (!z || (!(uwcVar.getAlpha() == 1.0f || this.e.getAlpha() == 1.0f) || yg5Var.s0)) {
-            float f9 = yg5Var.k0;
-            if (f9 != 1.0f) {
-                float f10 = f9 + 0.10666667f;
-                yg5Var.k0 = f10;
-                if (f10 > 1.0f) {
-                    yg5Var.k0 = 1.0f;
-                } else {
-                    invalidate();
-                }
-            }
-            if (yg5Var.q0 != null) {
-                canvas.save();
-                float f11 = this.a0;
-                canvas.scale(f11, f11, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-                if (yg5Var.r0 == null) {
-                    Paint paint = new Paint(1);
-                    yg5Var.r0 = paint;
-                    paint.setFilterBitmap(true);
-                }
-                f = 255.0f;
-                canvas.drawBitmap(yg5Var.q0, (getMeasuredWidth() - yg5Var.q0.getWidth()) / 2.0f, (getMeasuredHeight() - yg5Var.q0.getHeight()) / 2.0f, yg5Var.r0);
-                canvas.restore();
-                f2 = 0.0f;
+        int i2;
+        boolean z2;
+        View c;
+        int i3;
+        boolean z3;
+        bl2 bl2Var2 = bl2Var;
+        zn9 zn9Var2 = zn9Var;
+        int i4 = this.q.i();
+        int i5 = 0;
+        boolean z4 = true;
+        boolean z5 = sg6Var.e == 1;
+        rg6Var.a = 0;
+        int i6 = sg6Var.d;
+        boolean z6 = this.v;
+        Rect rect = this.P;
+        ArrayList arrayList = this.Q;
+        int i7 = -1;
+        if (z6 && sg6Var.f != -1 && z1(i6) && m(sg6Var.d + 1) == null) {
+            boolean z1 = z1(sg6Var.d + 1);
+            int i8 = sg6Var.d;
+            if (z1) {
+                i3 = i8 + 3;
+                sg6Var.d = i3;
             } else {
-                f = 255.0f;
-                f2 = 0.0f;
-                imageReceiver.i0(this.P, this.O, getMeasuredWidth() - (this.P * 2.0f), getMeasuredHeight() - (this.O * 2.0f));
-                imageReceiver.setAlpha(yg5Var.k0);
-                imageReceiver.h(canvas, null);
+                i3 = i8 + 2;
+                sg6Var.d = i3;
             }
-            af2 af2Var = yg5Var.x;
-            if (af2Var == ze2Var.z) {
-                if (yg5Var.b || !zh5Var.b) {
-                    float M = bm.M(48.0f);
-                    textPaint.setAlpha(uv7.d4);
-                    canvas.save();
-                    canvas.translate((M / 2.0f) + (((getMeasuredWidth() - M) / 2.0f) - (bm.M(400.0f) / 2.0f)), ((getMeasuredHeight() / 2) - M) + M + bm.M(10.0f));
-                    this.l0.draw(canvas);
-                    canvas.restore();
+            int i9 = i3;
+            while (i9 > i6) {
+                View c2 = sg6Var.c(bl2Var2);
+                if (c2 != null) {
+                    arrayList.add(c2);
+                    if (i9 != i3) {
+                        c(c2, rect);
+                        v1(i4, c2, false);
+                        z3 = z4;
+                        int b = this.q.b(c2);
+                        sg6Var.b -= b;
+                        sg6Var.c += b;
+                        i9--;
+                        z4 = z3;
+                    }
                 }
-                if (ny0Var.getVisibility() != 4) {
-                    ny0Var.setVisibility(4);
+                z3 = z4;
+                i9--;
+                z4 = z3;
+            }
+            z = z4;
+            sg6Var.d = i3;
+        } else {
+            z = true;
+        }
+        boolean z7 = z;
+        while (z7) {
+            int i10 = this.J;
+            boolean z8 = !arrayList.isEmpty();
+            int i11 = i5;
+            while (i11 < this.J && sg6Var.b(zn9Var2) && i10 > 0) {
+                int i12 = sg6Var.d;
+                i10 -= u1(i12, bl2Var2, zn9Var2);
+                if (i10 < 0) {
+                    break;
                 }
-            } else if (af2Var.b && af2Var.a.self) {
-                if (ny0Var.getVisibility() != 0) {
-                    ny0Var.setVisibility(0);
-                    ny0Var.setScaleX(1.0f);
-                    ny0Var.setScaleY(1.0f);
-                }
-                float f12 = yg5Var.y0 ? f2 : zh5Var.c;
-                int M2 = bm.M(33.0f);
-                if (yg5Var.r || yg5Var.b) {
-                    f3 = 400.0f;
-                    f4 = (int) zu2.f(bm.M(39.0f), zh5Var.c, bm.M(10.0f), M2);
+                if (arrayList.isEmpty()) {
+                    c = sg6Var.c(bl2Var2);
                 } else {
-                    f3 = 400.0f;
-                    f4 = (int) ((Math.max(1.0f - zh5Var.c, (yg5Var.h || yg5Var.f) ? zh5Var.n : f2) * bm.M(10.0f)) + M2);
+                    c = (View) arrayList.get(i5);
+                    arrayList.remove(i5);
+                    sg6Var.d--;
                 }
-                int measuredWidth = (getMeasuredWidth() - f4) / 2;
-                boolean z2 = yg5Var.h;
-                float f13 = (z2 || yg5Var.f) ? zh5Var.n : f2;
-                if (yg5Var.b) {
-                    f5 = f12;
-                } else {
-                    f12 = yg5Var.r ? zh5Var.c : f13;
-                    f5 = (z2 || yg5Var.f) ? zh5Var.n : zh5Var.c;
+                if (c == null) {
+                    break;
                 }
-                float f14 = f12;
-                int M3 = (int) ((bm.M(17.0f) * f5) + ((((getMeasuredHeight() - f4) / 2) - bm.M(28.0f)) - (((((yg5Var.b || yg5Var.r) ? zh5Var.c : f2) * bm.M(74.0f)) + bm.M(17.0f)) * f14)));
-                int i2 = M3 + f4;
-                drawable.setBounds(measuredWidth, M3, measuredWidth + f4, i2);
-                drawable.draw(canvas);
-                float f15 = zh5Var.c;
-                if (f15 > f2 || f13 > f2) {
-                    float max = Math.max(f15, f13) * f14;
-                    TextPaint textPaint2 = this.m0;
-                    textPaint2.setAlpha((int) (max * f));
-                    if (yg5Var.r || yg5Var.b) {
-                        ny0Var.setAlpha((1.0f - f13) * max);
+                this.L[i11] = c;
+                i11++;
+                if (sg6Var.f == i7 && i10 <= 0 && z1(i12)) {
+                    z8 = z;
+                }
+                i5 = 0;
+            }
+            o1(i11, bl2Var2, zn9Var2, z5);
+            float f = 0.0f;
+            int i13 = 0;
+            for (int i14 = 0; i14 < i11; i14++) {
+                View view = this.L[i14];
+                if (sg6Var.k == null) {
+                    if (z5) {
+                        a(-1, view, false);
                     } else {
-                        ny0Var.setAlpha(0.0f);
+                        a(0, view, false);
                     }
-                    i = i2;
-                    canvas.drawText(this.n0, (f4 / 2.0f) + (measuredWidth - (this.o0 / 2.0f)), bm.M(32.0f) + i2, textPaint2);
+                    z2 = false;
+                } else if (z5) {
+                    a(-1, view, true);
+                    z2 = false;
                 } else {
-                    ny0Var.setAlpha(f2);
-                    i = i2;
+                    z2 = false;
+                    a(0, view, true);
                 }
-                ny0Var.setTranslationY(((bm.M(72.0f) + i) + yg5Var.p0) - this.O);
-                ny0Var.setTranslationX(((getMeasuredWidth() - ny0Var.getMeasuredWidth()) / 2.0f) - this.P);
-                if (zh5Var.c < 1.0f && f13 < 1.0f) {
-                    textPaint.setAlpha((int) ((1.0d - Math.max(r4, f13)) * 255.0d));
-                    canvas.save();
-                    canvas.translate((f4 / 2.0f) + (measuredWidth - (bm.M(f3) / 2.0f)), bm.M(10.0f) + i);
-                    this.p0.draw(canvas);
-                    canvas.restore();
+                c(view, rect);
+                v1(i4, view, z2);
+                int b2 = this.q.b(view);
+                if (b2 > i13) {
+                    i13 = b2;
                 }
-            } else {
-                if (ny0Var.getVisibility() != 4) {
-                    ny0Var.setVisibility(4);
+                float c3 = (this.q.c(view) * 1.0f) / ((sg5) view.getLayoutParams()).f;
+                if (c3 > f) {
+                    f = c3;
                 }
-                tf1 tf1Var = this.q0.f4;
-                Paint paint2 = tf1Var.c;
-                Matrix matrix = tf1Var.i;
-                long currentTimeMillis = System.currentTimeMillis();
-                long j = tf1Var.h;
-                if (j != 0) {
-                    long j2 = currentTimeMillis - j;
-                    if (j2 > 10) {
-                        float f16 = (j2 / 500.0f) + tf1Var.g;
-                        tf1Var.g = f16;
-                        if (f16 > 4.0f) {
-                            tf1Var.g = 0.0f;
-                            il8 il8Var = tf1Var.p;
-                            if (il8Var != null) {
-                                il8Var.run();
-                            }
+            }
+            int i15 = 0;
+            while (true) {
+                viewArr = this.L;
+                if (i15 >= i11) {
+                    break;
+                }
+                View view2 = viewArr[i15];
+                if (this.q.b(view2) != i13) {
+                    sg5 sg5Var = (sg5) view2.getLayoutParams();
+                    Rect rect2 = sg5Var.b;
+                    i = i15;
+                    i2 = i4;
+                    w1(nn9.s(false, this.K[sg5Var.f], TLObject.FLAG_30, rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) sg5Var).leftMargin + ((ViewGroup.MarginLayoutParams) sg5Var).rightMargin, ((ViewGroup.MarginLayoutParams) sg5Var).width), View.MeasureSpec.makeMeasureSpec(i13 - (((rect2.top + rect2.bottom) + ((ViewGroup.MarginLayoutParams) sg5Var).topMargin) + ((ViewGroup.MarginLayoutParams) sg5Var).bottomMargin), TLObject.FLAG_30), view2, true);
+                } else {
+                    i = i15;
+                    i2 = i4;
+                }
+                i15 = i + 1;
+                i4 = i2;
+            }
+            int i16 = i4;
+            boolean A1 = A1(viewArr[0]);
+            int i17 = sg6Var.f;
+            int i18 = A1 ? -1 : -1;
+            rg6Var.a += i13;
+            Arrays.fill(this.L, (Object) null);
+            zn9Var2 = zn9Var;
+            z = true;
+            z7 = z8;
+            i4 = i16;
+            z5 = z5;
+            i5 = 0;
+            i7 = -1;
+            bl2Var2 = bl2Var;
+        }
+    }
+
+    @Override // ug6
+    public final void d1(bl2 bl2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (!this.v) {
+                for (int i3 = 0; i3 < r; i3++) {
+                    View q = q(i3);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((on9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
                         }
-                        tf1Var.h = currentTimeMillis;
                     }
-                } else {
-                    tf1Var.h = currentTimeMillis;
+                    c1(bl2Var, 0, i3);
+                    return;
                 }
-                float f17 = tf1Var.g;
-                if (f17 <= 1.0f) {
-                    int i3 = tf1Var.f;
-                    matrix.setTranslate((((i3 + (r10 << 1)) * f17) - tf1Var.e) - yg5Var.getX(), 0.0f);
-                    tf1Var.b.setLocalMatrix(matrix);
-                    tf1Var.d.setLocalMatrix(matrix);
-                    RectF rectF = bm.P;
-                    rectF.set(ug5Var.P, ug5Var.O, ug5Var.getMeasuredWidth() - ug5Var.P, ug5Var.getMeasuredHeight() - ug5Var.O);
-                    canvas.drawRect(rectF, tf1Var.a);
-                    if (tf1Var.k) {
-                        if (tf1Var.l) {
-                            rectF.inset(paint2.getStrokeWidth() / 2.0f, paint2.getStrokeWidth() / 2.0f);
-                        }
-                        float f18 = ug5Var.b;
-                        canvas.drawRoundRect(rectF, f18, f18, paint2);
-                    }
-                }
-            }
-            invalidate();
-        } else {
-            f = 255.0f;
-        }
-        ImageView imageView = yg5Var.x0;
-        if (imageView != null && imageView.getParent() != null) {
-            yg5Var.x0.setScaleX(ug5Var.d.getScaleX());
-            yg5Var.x0.setScaleY(ug5Var.d.getScaleY());
-        }
-        super.dispatchDraw(canvas);
-        float measuredHeight = (getMeasuredHeight() - this.O) - bm.M(80.0f);
-        if (yg5Var.x != ze2Var.z) {
-            canvas.save();
-            if ((yg5Var.b || yg5Var.r) && !xf5.q5 && !xf5.r5) {
-                measuredHeight = g37.z(1.0f, zh5Var.a0, bm.M(90.0f) * zh5Var.c, measuredHeight);
-            }
-            f6 = 0.0f;
-            canvas.translate(0.0f, measuredHeight);
-            canvas.drawPaint(yg5Var.E);
-            canvas.restore();
-        } else {
-            f6 = 0.0f;
-        }
-        boolean z3 = yg5Var.s0;
-        float f19 = yg5Var.t0;
-        if (z3) {
-            f7 = 1.0f;
-            if (f19 != 1.0f) {
-                float f20 = f19 + 0.064f;
-                yg5Var.t0 = f20;
-                if (f20 > 1.0f) {
-                    yg5Var.t0 = 1.0f;
-                } else {
-                    invalidate();
-                }
-            }
-        } else {
-            if (f19 == f6) {
                 return;
             }
-            if (f19 != f6) {
-                float f21 = f19 - 0.064f;
-                yg5Var.t0 = f21;
-                if (f21 < f6) {
-                    yg5Var.t0 = f6;
-                } else {
-                    invalidate();
+            int i4 = r - 1;
+            for (int i5 = i4; i5 >= 0; i5--) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((on9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
+                    }
                 }
-            }
-            f7 = 1.0f;
-        }
-        float f22 = yg5Var.t0;
-        if (this.c0 != null) {
-            float f23 = this.h0;
-            float f24 = this.e0;
-            f8 = (yg5Var.w0 * f24) + ((f7 - f24) * f23);
-        } else {
-            f8 = yg5Var.w0;
-        }
-        float f25 = f22 * f8;
-        if (f25 > 0.0f) {
-            float M4 = bm.M(48.0f);
-            float measuredWidth2 = (getMeasuredWidth() - M4) / 2.0f;
-            float measuredHeight2 = (getMeasuredHeight() - M4) / 2.0f;
-            if (yg5Var.x == ze2Var.z) {
-                measuredHeight2 -= M4 / 2.5f;
-            }
-            RectF rectF2 = bm.P;
-            float f26 = measuredHeight2 + M4;
-            rectF2.set((int) measuredWidth2, (int) measuredHeight2, (int) (measuredWidth2 + M4), (int) f26);
-            if (f25 != 1.0f) {
-                canvas.saveLayerAlpha(rectF2, (int) (f25 * f), 31);
-            } else {
-                canvas.save();
-            }
-            x63Var.setBounds((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
-            x63Var.draw(canvas);
-            canvas.restore();
-            float f27 = f25 * zh5Var.c;
-            if (f27 <= 0.0f || yg5Var.x == ze2Var.z) {
+                c1(bl2Var, i4, i5);
                 return;
             }
-            textPaint.setAlpha((int) (f27 * f));
-            canvas.drawText(this.r0, (M4 / 2.0f) + (measuredWidth2 - (this.s0 / 2.0f)), f26 + bm.M(16.0f), textPaint);
         }
     }
 
-    @Override // vwc, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        yg5 yg5Var = this.t0;
-        if (!yg5Var.j0 || view != yg5Var.a.d) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        float f = yg5Var.e0;
-        canvas.scale(f, f, yg5Var.f0, yg5Var.g0);
-        canvas.translate(yg5Var.h0, yg5Var.i0);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+    @Override // ug6, nn9
+    public final boolean e() {
+        return this.R;
     }
 
-    @Override // vwc
-    public final void e() {
-        super.e();
-        yg5 yg5Var = this.t0;
-        ug5 ug5Var = yg5Var.a;
-        ImageView imageView = yg5Var.x0;
-        if (imageView == null || imageView.getParent() == null) {
-            return;
+    @Override // tg5
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
         }
-        yg5Var.x0.getLayoutParams().width = ug5Var.d.getMeasuredWidth();
-        yg5Var.x0.getLayoutParams().height = ug5Var.d.getMeasuredHeight();
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        yg5 yg5Var = this.t0;
-        yg5Var.Q = true;
-        yg5Var.invalidate();
-        yg5Var.Q = false;
+    @Override // tg5
+    public final void v1(int i, View view, boolean z) {
+        sg5 sg5Var = (sg5) view.getLayoutParams();
+        Rect rect = sg5Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) sg5Var).topMargin + ((ViewGroup.MarginLayoutParams) sg5Var).bottomMargin;
+        w1(nn9.s(false, this.K[sg5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) sg5Var).leftMargin + ((ViewGroup.MarginLayoutParams) sg5Var).rightMargin, ((ViewGroup.MarginLayoutParams) sg5Var).width), nn9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) sg5Var).height), view, z);
     }
 
-    @Override // vwc, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        af2 af2Var;
-        yg5 yg5Var = this.t0;
-        ug5 ug5Var = yg5Var.a;
-        boolean z2 = yg5Var.w;
-        uwc uwcVar = this.d;
-        if (z2 && yg5Var.R && uwcVar.f != 0 && uwcVar.e != 0) {
-            if (yg5Var.h) {
-                ug5Var.b0 = (byte) 1;
-            } else if (yg5Var.b) {
-                ug5Var.b0 = (byte) 1;
-            } else if (this.j0.b) {
-                ug5Var.b0 = (byte) 0;
-            } else if (yg5Var.x.b) {
-                ug5Var.b0 = (byte) 1;
-            } else {
-                ug5Var.b0 = (byte) 2;
-            }
-            yg5Var.R = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        int i6 = uwcVar.f;
-        if (i6 == 0 || (i5 = uwcVar.e) == 0 || (af2Var = yg5Var.x) == null) {
-            return;
-        }
-        af2Var.a(i5, i6, this.i0);
-    }
-
-    @Override // vwc, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        this.t0.requestLayout();
-        super.requestLayout();
-    }
+    public abstract boolean z1(int i);
 }

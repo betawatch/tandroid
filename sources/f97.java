@@ -1,47 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class f97 extends le6 implements q87 {
-    public static final Method U;
-    public bw9 T;
-
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                U = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
+public class f97 extends e97 {
+    @Override // e97
+    public final oa7 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        oa7 oa7Var = new oa7();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            ild.c("package shouldn't be null");
+            return null;
         }
+        if (TextUtils.isEmpty(packageName)) {
+            nn6.k("packageName should be nonempty");
+            return null;
+        }
+        oa7Var.a = new qa7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return oa7Var;
     }
 
-    @Override // q87
-    public final void j(n87 n87Var, r87 r87Var) {
-        bw9 bw9Var = this.T;
-        if (bw9Var != null) {
-            bw9Var.j(n87Var, r87Var);
-        }
-    }
-
-    @Override // le6
-    public final vu3 p(Context context, boolean z) {
-        e97 e97Var = new e97(context, z);
-        e97Var.setHoverListener(this);
-        return e97Var;
-    }
-
-    @Override // q87
-    public final void t(n87 n87Var, r87 r87Var) {
-        bw9 bw9Var = this.T;
-        if (bw9Var != null) {
-            bw9Var.t(n87Var, r87Var);
-        }
+    @Override // e97
+    public final void d(oa7 oa7Var) {
     }
 }

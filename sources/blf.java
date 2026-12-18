@@ -3,94 +3,194 @@
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.Xml;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class blf implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final rif e;
-    public ComponentName f;
-    public final /* synthetic */ dpf h;
-
-    public blf(dpf dpfVar, rif rifVar) {
-        this.h = dpfVar;
-        this.e = rifVar;
+public abstract class blf {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        return attributeValue == null ? xmlPullParser.getAttributeValue(null, str) : attributeValue;
     }
 
-    public final mv2 a(String str) {
+    public static rt b(File file, Context context) {
+        t1b c;
+        rt rtVar = new rt(0);
         try {
-            Intent a = wmd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(cxd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
+            FileInputStream fileInputStream = new FileInputStream(file);
             try {
-                dpf dpfVar = this.h;
-                pv2 pv2Var = dpfVar.d;
-                Context context = dpfVar.b;
-                rif rifVar = this.e;
-                boolean Y = pv2Var.Y(context, str, a, this, 4225);
-                this.c = Y;
-                if (Y) {
-                    dpfVar.c.sendMessageDelayed(dpfVar.c.obtainMessage(1, rifVar), dpfVar.f);
-                    return mv2.f;
+                if (file.exists()) {
+                    XmlPullParser newPullParser = Xml.newPullParser();
+                    newPullParser.setInput(fileInputStream, "UTF_8");
+                    while (true) {
+                        int next = newPullParser.next();
+                        if (next == 1) {
+                            break;
+                        }
+                        if (next == 2 && newPullParser.getName().equals("target") && (c = c(newPullParser, context)) != null) {
+                            rtVar.put(c.c.b, c);
+                        }
+                    }
                 }
-                this.b = (byte) 2;
-                try {
-                    dpfVar.d.X(dpfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new mv2(16, null, null);
+                fileInputStream.close();
+                return rtVar;
             } finally {
-                StrictMode.setVmPolicy(vmPolicy);
             }
-        } catch (lmd e) {
-            return e.a;
+        } catch (Exception e) {
+            file.delete();
+            Log.e("ShortcutInfoCompatSaver", "Failed to load saved values from file " + file.getAbsolutePath() + ". Old state removed, new added", e);
+            return rtVar;
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
+    public static t1b c(XmlPullParser xmlPullParser, Context context) {
+        t1b t1bVar;
+        Intent intent;
+        if (!xmlPullParser.getName().equals("target")) {
+            return null;
+        }
+        String a = a(xmlPullParser, "id");
+        String a2 = a(xmlPullParser, "short_label");
+        if (TextUtils.isEmpty(a) || TextUtils.isEmpty(a2)) {
+            return null;
+        }
+        int parseInt = Integer.parseInt(a(xmlPullParser, "rank"));
+        String a3 = a(xmlPullParser, "long_label");
+        String a4 = a(xmlPullParser, "disabled_message");
+        String a5 = a(xmlPullParser, "component");
+        ComponentName unflattenFromString = TextUtils.isEmpty(a5) ? null : ComponentName.unflattenFromString(a5);
+        String a6 = a(xmlPullParser, "icon_resource_name");
+        String a7 = a(xmlPullParser, "icon_bitmap_path");
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        while (true) {
+            int next = xmlPullParser.next();
+            if (next == 1) {
+                t1bVar = null;
+                break;
+            }
+            if (next != 2) {
+                t1bVar = null;
+                if (next == 3 && xmlPullParser.getName().equals("target")) {
+                    break;
+                }
+            } else {
+                String name = xmlPullParser.getName();
+                name.getClass();
+                if (name.equals("intent")) {
+                    String a8 = a(xmlPullParser, "action");
+                    String a9 = a(xmlPullParser, "targetPackage");
+                    String a10 = a(xmlPullParser, "targetClass");
+                    if (a8 == null) {
+                        intent = null;
+                    } else {
+                        intent = new Intent(a8);
+                        if (!TextUtils.isEmpty(a9) && !TextUtils.isEmpty(a10)) {
+                            intent.setClassName(a9, a10);
+                        }
+                    }
+                    if (intent != null) {
+                        arrayList.add(intent);
+                    }
+                } else if (name.equals("categories")) {
+                    String a11 = a(xmlPullParser, "name");
+                    if (!TextUtils.isEmpty(a11)) {
+                        hashSet.add(a11);
+                    }
+                }
+            }
+        }
+        n1b n1bVar = new n1b();
+        n1bVar.a = context;
+        n1bVar.b = a;
+        n1bVar.e = a2;
+        n1bVar.m = parseInt;
+        if (!TextUtils.isEmpty(a3)) {
+            n1bVar.f = a3;
+        }
+        if (!TextUtils.isEmpty(a4)) {
+            n1bVar.g = a4;
+        }
+        if (unflattenFromString != null) {
+            n1bVar.d = unflattenFromString;
+        }
+        if (!arrayList.isEmpty()) {
+            n1bVar.c = (Intent[]) arrayList.toArray(new Intent[0]);
+        }
+        if (!hashSet.isEmpty()) {
+            tt ttVar = new tt(0);
+            ttVar.addAll(hashSet);
+            n1bVar.j = ttVar;
+        }
+        if (TextUtils.isEmpty(n1bVar.e)) {
+            nn6.k("Shortcut must have a non-empty label");
+            return t1bVar;
+        }
+        Intent[] intentArr = n1bVar.c;
+        if (intentArr != null && intentArr.length != 0) {
+            return new t1b(n1bVar, a6, a7);
+        }
+        nn6.k("Shortcut must have an intent");
+        return t1bVar;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        dpf dpfVar = this.h;
-        synchronized (dpfVar.a) {
-            dpfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+    public static void d(XmlSerializer xmlSerializer, String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return;
         }
+        xmlSerializer.attribute(null, str, str2);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        dpf dpfVar = this.h;
-        synchronized (dpfVar.a) {
-            dpfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+    public static void e(XmlSerializer xmlSerializer, t1b t1bVar) {
+        xmlSerializer.startTag(null, "target");
+        n1b n1bVar = t1bVar.c;
+        String str = t1bVar.b;
+        String str2 = t1bVar.a;
+        d(xmlSerializer, "id", n1bVar.b);
+        d(xmlSerializer, "short_label", n1bVar.e.toString());
+        d(xmlSerializer, "rank", Integer.toString(n1bVar.m));
+        if (!TextUtils.isEmpty(n1bVar.f)) {
+            d(xmlSerializer, "long_label", n1bVar.f.toString());
         }
+        if (!TextUtils.isEmpty(n1bVar.g)) {
+            d(xmlSerializer, "disabled_message", n1bVar.g.toString());
+        }
+        ComponentName componentName = n1bVar.d;
+        if (componentName != null) {
+            d(xmlSerializer, "component", componentName.flattenToString());
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            d(xmlSerializer, "icon_resource_name", str2);
+        }
+        if (!TextUtils.isEmpty(str)) {
+            d(xmlSerializer, "icon_bitmap_path", str);
+        }
+        Intent[] intentArr = n1bVar.c;
+        for (Intent intent : (Intent[]) Arrays.copyOf(intentArr, intentArr.length)) {
+            xmlSerializer.startTag(null, "intent");
+            d(xmlSerializer, "action", intent.getAction());
+            if (intent.getComponent() != null) {
+                d(xmlSerializer, "targetPackage", intent.getComponent().getPackageName());
+                d(xmlSerializer, "targetClass", intent.getComponent().getClassName());
+            }
+            xmlSerializer.endTag(null, "intent");
+        }
+        for (String str3 : n1bVar.j) {
+            if (!TextUtils.isEmpty(str3)) {
+                xmlSerializer.startTag(null, "categories");
+                d(xmlSerializer, "name", str3);
+                xmlSerializer.endTag(null, "categories");
+            }
+        }
+        xmlSerializer.endTag(null, "target");
     }
 }

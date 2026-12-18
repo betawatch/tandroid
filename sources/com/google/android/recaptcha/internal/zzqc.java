@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 final class zzqc {
     public static final /* synthetic */ int zza = 0;
@@ -10,11 +10,11 @@ final class zzqc {
         int zzi = zzi(bArr, i, zzqbVar);
         int i2 = zzqbVar.zza;
         if (i2 < 0) {
-            bbd.j("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            hpd.l("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
             return 0;
         }
         if (i2 > bArr.length - zzi) {
-            bbd.j("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            hpd.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
             return 0;
         }
         if (i2 == 0) {
@@ -70,7 +70,7 @@ final class zzqc {
         if (zzi == i2) {
             return zzi;
         }
-        bbd.j("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+        hpd.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
         return 0;
     }
 
@@ -78,7 +78,7 @@ final class zzqc {
         int zzi = zzi(bArr, i, zzqbVar);
         int i2 = zzqbVar.zza;
         if (i2 < 0) {
-            bbd.j("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            hpd.l("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
             return 0;
         }
         if (i2 == 0) {
@@ -91,7 +91,7 @@ final class zzqc {
 
     public static int zzh(int i, byte[] bArr, int i2, int i3, zzuw zzuwVar, zzqb zzqbVar) {
         if ((i >>> 3) == 0) {
-            bbd.j("Protocol message contained an invalid tag (zero).");
+            hpd.l("Protocol message contained an invalid tag (zero).");
             return 0;
         }
         int i4 = i & 7;
@@ -108,11 +108,11 @@ final class zzqc {
             int zzi = zzi(bArr, i2, zzqbVar);
             int i5 = zzqbVar.zza;
             if (i5 < 0) {
-                bbd.j("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                hpd.l("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
                 return 0;
             }
             if (i5 > bArr.length - zzi) {
-                bbd.j("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                hpd.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
                 return 0;
             }
             if (i5 == 0) {
@@ -127,7 +127,7 @@ final class zzqc {
                 zzuwVar.zzj(i, Integer.valueOf(zzb(bArr, i2)));
                 return i2 + 4;
             }
-            bbd.j("Protocol message contained an invalid tag (zero).");
+            hpd.l("Protocol message contained an invalid tag (zero).");
             return 0;
         }
         int i6 = (i & (-8)) | 4;
@@ -152,7 +152,7 @@ final class zzqc {
         }
         zzqbVar.zze--;
         if (i2 > i3 || i8 != i6) {
-            bbd.j("Failed to parse the message.");
+            hpd.l("Failed to parse the message.");
             return 0;
         }
         zzuwVar.zzj(i, zzf);
@@ -172,7 +172,7 @@ final class zzqc {
     public static int zzj(int i, byte[] bArr, int i2, zzqb zzqbVar) {
         byte b = bArr[i2];
         int i3 = i2 + 1;
-        int i4 = i & uv7.K1;
+        int i4 = i & v18.K1;
         if (b >= 0) {
             zzqbVar.zza = i4 | (b << 7);
             return i3;
@@ -265,7 +265,7 @@ final class zzqc {
         }
         int i5 = i3;
         if (i4 < 0 || i4 > i2 - i5) {
-            bbd.j("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            hpd.l("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
             return 0;
         }
         int i6 = zzqbVar.zze + 1;
@@ -280,7 +280,7 @@ final class zzqc {
 
     public static int zzo(int i, byte[] bArr, int i2, int i3, zzqb zzqbVar) {
         if ((i >>> 3) == 0) {
-            bbd.j("Protocol message contained an invalid tag (zero).");
+            hpd.l("Protocol message contained an invalid tag (zero).");
             return 0;
         }
         int i4 = i & 7;
@@ -297,7 +297,7 @@ final class zzqc {
             if (i4 == 5) {
                 return i2 + 4;
             }
-            bbd.j("Protocol message contained an invalid tag (zero).");
+            hpd.l("Protocol message contained an invalid tag (zero).");
             return 0;
         }
         int i5 = (i & (-8)) | 4;
@@ -313,7 +313,7 @@ final class zzqc {
         if (i2 <= i3 && i6 == i5) {
             return i2;
         }
-        bbd.j("Failed to parse the message.");
+        hpd.l("Failed to parse the message.");
         return 0;
     }
 
@@ -325,6 +325,6 @@ final class zzqc {
         if (i < zzb) {
             return;
         }
-        bbd.j("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+        hpd.l("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
     }
 }

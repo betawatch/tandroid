@@ -1,23 +1,14 @@
 // default package
 
 import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface h97 {
-    boolean b(gob gobVar);
-
-    boolean c();
-
-    void e(n87 n87Var, boolean z);
-
-    boolean g(r87 r87Var);
-
-    void h(g97 g97Var);
-
-    boolean i(r87 r87Var);
-
-    void j();
-
-    void k(Context context, n87 n87Var);
+public class h97 extends f97 {
+    @Override // e97
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return bx1.f(context, str, bundle);
+    }
 }

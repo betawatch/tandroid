@@ -1,57 +1,62 @@
 // default package
 
+import android.graphics.Point;
+import android.os.SystemClock;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hf5 extends xg9 {
-    public final /* synthetic */ xf5 a;
+public final /* synthetic */ class hf5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public hf5(xf5 xf5Var) {
-        this.a = xf5Var;
+    public /* synthetic */ hf5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // xg9
-    public final void a(RecyclerView recyclerView, int i) {
-        qf9 qf9Var;
-        xf5 xf5Var = this.a;
-        gf5 gf5Var = xf5Var.F1;
-        if (i != 0) {
-            ym5 ym5Var = xf5Var.b2;
-            if (ym5Var != null) {
-                ym5Var.a();
-            }
-            ym5 ym5Var2 = xf5Var.c2;
-            if (ym5Var2 != null) {
-                ym5Var2.a();
-                return;
-            }
-            return;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((dn4) obj).run();
+                break;
+            case 1:
+                ((k96) obj).d();
+                break;
+            case 2:
+                String str = LaunchActivity.G1;
+                int measuredHeight = ((View) obj).getMeasuredHeight();
+                StringBuilder m = le9.m(measuredHeight, "height = ", " displayHeight = ");
+                Point point = cm.q;
+                y40.q(point.y, m);
+                int i = (measuredHeight - cm.n) - cm.m;
+                if (i > cm.M(100.0f) && i < point.y && cm.M(100.0f) + i > point.y) {
+                    point.y = i;
+                    if (g31.a) {
+                        y40.q(point.y, new StringBuilder("fix display size y to "));
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                f9c f9cVar = (f9c) obj;
+                f9cVar.U = SystemClock.elapsedRealtime() + 1500;
+                f9cVar.p0.invalidate();
+                break;
+            default:
+                igd igdVar = (igd) obj;
+                PopupWindow popupWindow = igdVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    igdVar.c();
+                    break;
+                }
+                break;
         }
-        float M = xf5Var.o2 - bm.M(74.0f);
-        gf5Var.getChildAt(0);
-        if (M + xf5Var.r0 >= a.getCurrentActionBarHeight() || !gf5Var.canScrollVertically(1) || (qf9Var = (qf9) gf5Var.M(0)) == null) {
-            return;
-        }
-        View view = qf9Var.a;
-        if (view.getTop() > 0) {
-            gf5Var.B0(0, view.getTop(), null);
-        }
-    }
-
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ze2 ze2Var;
-        xf5 xf5Var = this.a;
-        if (xf5Var.F1.getChildCount() <= 0 || (ze2Var = xf5Var.P2) == null) {
-            return;
-        }
-        if (!ze2Var.u && !ze2Var.t && xf5Var.N1.M0() > xf5Var.E1.G - 5) {
-            xf5Var.P2.l(false);
-        }
-        xf5Var.A1();
-        xf5Var.b.invalidate();
     }
 }

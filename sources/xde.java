@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class xde implements iz7 {
-    public static final xde a = new xde();
-
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)), 4)), 5)));
+public final class xde extends uce {
+    @Override // uce
+    public final void a(long j, Object obj) {
+        ((j0e) ((oae) vpe.l(j, obj))).a = false;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // uce
+    public final void b(x8e x8eVar, x8e x8eVar2, long j) {
+        oae oaeVar = (oae) vpe.l(j, x8eVar);
+        oae oaeVar2 = (oae) vpe.l(j, x8eVar2);
+        int size = oaeVar.size();
+        int size2 = oaeVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((j0e) oaeVar).a) {
+                oaeVar = oaeVar.h(size2 + size);
+            }
+            oaeVar.addAll(oaeVar2);
         }
-        throw null;
+        if (size > 0) {
+            oaeVar2 = oaeVar;
+        }
+        vpe.d(j, x8eVar, oaeVar2);
     }
 }

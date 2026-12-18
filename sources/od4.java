@@ -1,53 +1,57 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class od4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class od4 extends LinearLayout {
+    public final ImageView a;
+    public final mi6 b;
+    public final mi6 c;
 
-    public /* synthetic */ od4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
+    public od4(int i, f6c f6cVar, Context context) {
+        super(context);
+        setOrientation(0);
+        setPadding(cm.M(i == 1 ? 11.0f : 32.0f), 0, cm.M(i == 1 ? 11.0f : 32.0f), cm.M(i == 1 ? 8.0f : 12.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        int i2 = j6c.A6;
+        m7c.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, zdf.t(24, 24, 51, 0, 6, 16, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        mi6 mi6Var = new mi6(context, null);
+        this.b = mi6Var;
+        mi6Var.setTypeface(cm.o());
+        mi6Var.setTextSize(1, 14.0f);
+        m7c.X(mi6Var, i2, f6cVar);
+        int i3 = j6c.Rc;
+        m7c.G(mi6Var, i3, f6cVar);
+        linearLayout.addView(mi6Var, zdf.t(-1, -2, 7, 0, 0, 0, 3));
+        mi6 mi6Var2 = new mi6(context, null);
+        this.c = mi6Var2;
+        mi6Var2.setTextSize(1, 14.0f);
+        m7c.X(mi6Var2, j6c.t6, f6cVar);
+        m7c.G(mi6Var2, i3, f6cVar);
+        linearLayout.addView(mi6Var2, zdf.r(-1, -2, 7));
+        addView(linearLayout, zdf.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        int i = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                vd4 vd4Var = (vd4) obj2;
-                vd4Var.H = i;
-                vd4Var.I = 0.0f;
-                ((wy3) obj).run();
-                for (int i2 = 0; i2 < vd4Var.getChildCount(); i2++) {
-                    vd4Var.getChildAt(i2).setAlpha(0.0f);
-                    vd4Var.getChildAt(i2).setTranslationY(bm.M(6.0f));
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                vd4Var.K = ofFloat;
-                ofFloat.addUpdateListener(new nd4((Object) this, (byte) 1));
-                ofFloat.addListener(new zi2(this, (byte) 24));
-                ofFloat.setDuration(360L);
-                ofFloat.setInterpolator(f73.h);
-                ofFloat.start();
-                break;
-            default:
-                kq kqVar = (kq) obj2;
-                ((gg9) kqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
-                kqVar.c = null;
-                break;
-        }
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.a.setImageResource(i);
+        this.b.setText(charSequence);
+        this.c.setText(charSequence2);
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class p68 {
+public final class p68 implements xc1 {
+    public final vx4 a;
+    public final /* synthetic */ q68 b;
+
+    public p68(q68 q68Var, vx4 vx4Var) {
+        this.b = q68Var;
+        this.a = vx4Var;
+    }
+
+    @Override // xc1
+    public final void cancel() {
+        q68 q68Var = this.b;
+        lt ltVar = q68Var.b;
+        vx4 vx4Var = this.a;
+        ltVar.remove(vx4Var);
+        if (j36.a(q68Var.c, vx4Var)) {
+            vx4Var.a();
+            q68Var.c = null;
+        }
+        vx4Var.b.remove(this);
+        vz4 vz4Var = vx4Var.c;
+        if (vz4Var != null) {
+            vz4Var.invoke();
+        }
+        vx4Var.c = null;
+    }
 }

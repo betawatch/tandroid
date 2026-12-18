@@ -1,37 +1,84 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jr2 implements DialogInterface.OnCancelListener {
+public final /* synthetic */ class jr2 implements rvc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ nr2 b;
 
-    public /* synthetic */ jr2(int i, int i2, Object obj, byte b) {
+    public /* synthetic */ jr2(nr2 nr2Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
+        this.b = nr2Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        ArrayList<TL_communities.CommunityPeer> arrayList;
+        TLRPC.ChatPhoto chatPhoto;
         byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
+        int i = 0;
+        nr2 nr2Var = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((de[]) obj)[0] = null;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    d51.b0(nr2Var).g0(tL_error, false);
+                    break;
+                }
                 break;
             default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((vmc) obj).a(null, "CANCELLED");
+                ArrayList arrayList2 = (ArrayList) obj;
+                arrayList2.add(zqc.l(v18.V1, nr2Var.s));
+                if (dg2.y(1, nr2Var.M)) {
+                    TLRPC.Chat chat = nr2Var.M;
+                    zqc c = zqc.c(v18.W1, R.drawable.outline_profile_photo, on6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751810 : 2131751811, null));
+                    c.r = true;
+                    arrayList2.add(c);
+                    arrayList2.add(zqc.G(2, cm.M(14.0f)));
+                    arrayList2.add(zqc.u(0, on6.M0(2131751833, null)));
+                    arrayList2.add(zqc.j(7, nr2Var.r));
+                    arrayList2.add(zqc.G(1, cm.M(14.0f)));
+                }
+                if (dg2.w(2, nr2Var.M)) {
+                    arrayList2.add(zqc.u(3, on6.M0(2131751831, null)));
+                    zqc z = zqc.z(v18.f2, on6.M0(2131751802, null), on6.M0(2131751801, null));
+                    z.N(nr2Var.n);
+                    arrayList2.add(z);
+                    zqc z2 = zqc.z(v18.g2, on6.M0(2131751800, null), on6.M0(2131751799, null));
+                    z2.N(!nr2Var.n);
+                    arrayList2.add(z2);
+                    arrayList2.add(zqc.G(4, cm.M(14.0f)));
+                }
+                if (dg2.N(nr2Var.M)) {
+                    String M0 = on6.M0(2131751924, null);
+                    TLRPC.ChatFull chatFull = nr2Var.N;
+                    arrayList2.add(zqc.d(v18.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
+                    String M02 = on6.M0(2131751854, null);
+                    TLRPC.ChatFull chatFull2 = nr2Var.N;
+                    arrayList2.add(zqc.d(v18.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
+                    String M03 = on6.M0(2131751840, null);
+                    TLRPC.ChatFull chatFull3 = nr2Var.N;
+                    arrayList2.add(zqc.d(v18.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
+                }
+                arrayList2.add(zqc.G(5, cm.M(14.0f)));
+                zqc c2 = zqc.c(v18.b2, R.drawable.msg_groups_create, on6.M0(2131751877, null));
+                c2.r = true;
+                arrayList2.add(c2);
+                TLRPC.ChatFull chatFull4 = nr2Var.N;
+                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
+                    int size = arrayList.size();
+                    while (i < size) {
+                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
+                        i++;
+                        arrayList2.add(zqc.x(nr2Var.getMessagesController().b2(gl3.n(communityPeer.peer))));
+                    }
+                    break;
+                }
                 break;
         }
     }

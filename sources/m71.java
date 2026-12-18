@@ -1,39 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m71 implements a46 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p71 b;
-    public final /* synthetic */ g71 c;
+import java.io.InputStream;
+import java.util.ArrayDeque;
+import java.util.Arrays;
 
-    public /* synthetic */ m71(p71 p71Var, g71 g71Var, byte b) {
-        this.a = b;
-        this.b = p71Var;
-        this.c = g71Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class m71 {
+    public static byte[] a(ArrayDeque arrayDeque, int i) {
+        if (arrayDeque.isEmpty()) {
+            return new byte[0];
+        }
+        byte[] bArr = (byte[]) arrayDeque.remove();
+        if (bArr.length == i) {
+            return bArr;
+        }
+        int length = i - bArr.length;
+        byte[] copyOf = Arrays.copyOf(bArr, i);
+        while (length > 0) {
+            byte[] bArr2 = (byte[]) arrayDeque.remove();
+            int min = Math.min(length, bArr2.length);
+            System.arraycopy(bArr2, 0, copyOf, i - length, min);
+            length -= min;
+        }
+        return copyOf;
     }
 
-    @Override // a46
-    public final void a(int i) {
-        byte b = this.a;
-        g71 g71Var = this.c;
-        p71 p71Var = this.b;
-        switch (b) {
-            case 0:
-                g71Var.b = i;
-                p71Var.getMessagesController().k4.h(p71Var.e, p71Var.d);
-                bm.Y3(p71Var.b);
-                break;
-            default:
-                if (i == 4) {
-                    p71Var.d.remove(g71Var);
-                    p71Var.a0();
-                } else {
-                    g71Var.b = i;
-                    bm.Y3(p71Var.b);
+    public static byte[] b(InputStream inputStream) {
+        inputStream.getClass();
+        ArrayDeque arrayDeque = new ArrayDeque(20);
+        int i = 128;
+        int i2 = 0;
+        while (i2 < 2147483639) {
+            int min = Math.min(i, 2147483639 - i2);
+            byte[] bArr = new byte[min];
+            arrayDeque.add(bArr);
+            int i3 = 0;
+            while (i3 < min) {
+                int read = inputStream.read(bArr, i3, min - i3);
+                if (read == -1) {
+                    return a(arrayDeque, i2);
                 }
-                p71Var.getMessagesController().k4.h(p71Var.e, p71Var.d);
-                break;
+                i3 += read;
+                i2 += read;
+            }
+            i = bcf.e(i * (i < 4096 ? 4 : 2));
         }
+        if (inputStream.read() == -1) {
+            return a(arrayDeque, 2147483639);
+        }
+        throw new OutOfMemoryError("input is too large to fit in a byte array");
     }
 }

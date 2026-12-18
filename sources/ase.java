@@ -1,17 +1,19 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ase {
-    public static final ase d = new ase(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public ase c;
+public final class ase implements j58 {
+    public static final ase a = new ase();
 
-    public ase(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,372 +1,60 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.Window;
-import android.widget.ImageView;
-import android.widget.TextView;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fl implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fl implements dy3 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ fl(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public /* synthetic */ fl(float f, View view, Runnable runnable) {
+        this.c = runnable;
+        this.d = view;
+        this.b = f;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i = 0;
-        switch (this.a) {
+    @Override // dy3
+    public final void a(j7b j7bVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.d;
+        float f3 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                e12 e12Var = (e12) this.b;
-                Window window = (Window) this.c;
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (e12Var != null) {
-                    e12Var.b.d.invalidate();
+                Runnable runnable = (Runnable) obj2;
+                View view = (View) obj;
+                if (runnable != null) {
+                    runnable.run();
                 }
-                try {
-                    window.setNavigationBarColor(intValue);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 1:
-                mf0 mf0Var = (mf0) this.b;
-                mf0 mf0Var2 = (mf0) this.c;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mf0Var.setScaleX(floatValue);
-                mf0Var.setScaleY(floatValue);
-                float animatedFraction = valueAnimator.getAnimatedFraction();
-                if (animatedFraction > 0.25f && !mf0Var2.getImageReceiver().B()) {
-                    mf0Var.setAlpha(1.0f - ((animatedFraction - 0.25f) * 1.3333334f));
-                    break;
-                }
+                view.setTranslationX(f3);
+                view.setTag(R.id.spring_tag, null);
+                view.setTag(R.id.spring_was_translation_x_tag, null);
                 break;
-            case 2:
-                xg0 xg0Var = (xg0) this.b;
-                dm1 dm1Var = (dm1) this.c;
-                dm1Var.f = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ArrayList arrayList = xg0Var.b;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    dm1 dm1Var2 = (dm1) obj;
-                    if (dm1Var2 != dm1Var) {
-                        dm1Var2.f = (int) ((dm1Var2.g / 255.0f) * (255 - dm1Var.f));
-                    }
-                }
-                xg0Var.invalidate();
-                break;
-            case 3:
-                xg0 xg0Var2 = (xg0) this.b;
-                yl1 yl1Var = (yl1) this.c;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ArrayList arrayList2 = xg0Var2.c;
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    yl1 yl1Var2 = (yl1) obj2;
-                    if (yl1Var2 == yl1Var) {
-                        yl1Var.d = (int) (floatValue2 * 255.0f);
-                    } else {
-                        yl1Var2.d = (int) ((1.0f - floatValue2) * yl1Var2.e);
-                    }
-                }
-                xg0Var2.invalidate();
-                break;
-            case 4:
-                ((dx) this.b).accept(Float.valueOf(((i31) this.c).getTranslationY()));
-                break;
-            case 5:
-                ((p62) this.b).accept(Float.valueOf(((i31) this.c).getTranslationY()));
-                break;
-            case 6:
-                gw1 gw1Var = (gw1) this.b;
-                gw1 gw1Var2 = (gw1) this.c;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1Var2.wa = floatValue3;
-                gw1Var2.fragmentView.invalidate();
-                gw1Var2.A0.invalidate();
-                float f = 1.0f - floatValue3;
-                float M = bm.M(8.0f) * f;
-                gw1Var.p1.setTranslationY(M);
-                gw1Var.p1.getAvatarImageView().setTranslationY(-M);
-                float f2 = (-bm.M(8.0f)) * floatValue3;
-                gw1Var2.p1.setTranslationY(f2);
-                gw1Var2.p1.getAvatarImageView().setTranslationY(-f2);
-                float f3 = (floatValue3 * 0.2f) + 0.8f;
-                gw1Var.p1.getAvatarImageView().setScaleX(f3);
-                gw1Var.p1.getAvatarImageView().setScaleY(f3);
-                gw1Var.p1.getAvatarImageView().setAlpha(floatValue3);
-                float f4 = (0.2f * f) + 0.8f;
-                gw1Var2.p1.getAvatarImageView().setScaleX(f4);
-                gw1Var2.p1.getAvatarImageView().setScaleY(f4);
-                gw1Var2.p1.getAvatarImageView().setAlpha(f);
-                d12 d12Var = gw1Var2.b1;
-                if (d12Var != null) {
-                    d12Var.setAlpha(f);
-                    break;
-                }
-                break;
-            case 7:
-                b32 b32Var = (b32) this.b;
-                p22 p22Var = (p22) this.c;
-                if (b32Var.U3 == valueAnimator) {
-                    float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                    b32Var.f3.t = floatValue4;
-                    p22Var.setTranslationY(-floatValue4);
-                    k22 k22Var = b32Var.d;
-                    if (k22Var != null) {
-                        k22Var.invalidate();
+            default:
+                m25 m25Var = (m25) obj2;
+                j25 j25Var = (j25) obj;
+                l25 l25Var = m25Var.k1;
+                if (!z) {
+                    l25Var.setTranslationY(f3);
+                    l25Var.O = false;
+                    m25Var.m1 = null;
+                    m25Var.n1 = null;
+                    if (j25Var != null) {
+                        j25Var.run();
                         break;
                     }
                 }
                 break;
-            case 8:
-                y12 y12Var = (y12) this.b;
-                ((yw3) this.c).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                b32 b32Var2 = y12Var.h0;
-                b32Var2.l1();
-                p22 p22Var2 = b32Var2.H1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var2.p1;
-                if (p22Var2 == chatAttachAlertPhotoLayout) {
-                    chatAttachAlertPhotoLayout.v();
-                    break;
-                }
-                break;
-            case 9:
-                fb2 fb2Var = (fb2) this.b;
-                ArrayList arrayList3 = (ArrayList) this.c;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fb2Var.O.setAlpha(floatValue5);
-                float f5 = 1.0f - floatValue5;
-                fb2Var.O.setTranslationY(((-r5.getHeight()) / 2.0f) * f5);
-                fb2Var.O.setScaleY((floatValue5 * 0.8f) + 0.2f);
-                while (i < arrayList3.size()) {
-                    ((View) arrayList3.get(i)).setTranslationY((-fb2Var.O.getHeight()) * f5);
-                    i++;
-                }
-                break;
-            case 10:
-                km1 km1Var = (km1) this.b;
-                lm1 lm1Var = (lm1) this.c;
-                km1Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lm1Var.invalidate();
-                break;
-            case 11:
-                z73 z73Var = (z73) this.b;
-                ArrayList arrayList4 = (ArrayList) this.c;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                while (i < arrayList4.size()) {
-                    z73.g((View) arrayList4.get(i), floatValue6);
-                    i++;
-                }
-                z73Var.m.l0.invalidate();
-                break;
-            case 12:
-                ((ve3) this.b).P((hh9) this.c);
-                break;
-            case 13:
-                kj3 kj3Var = (kj3) this.b;
-                yva yvaVar = (yva) this.c;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = 1.0f - floatValue7;
-                yvaVar.setAlpha(f6);
-                yvaVar.setTranslationY((-bm.M(5.0f)) * floatValue7);
-                kj3Var.E.setAlpha(floatValue7);
-                kj3Var.E.setTranslationY(bm.M(5.0f) * f6);
-                break;
-            case 14:
-                ((pk3) this.b).M.b5((nm3) this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 15:
-                wl4 wl4Var = (wl4) this.b;
-                ((ml) this.c).b = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                while (i < ((ArrayList) wl4Var.c).size()) {
-                    if (!dp5.b) {
-                        ((View) ((ArrayList) wl4Var.c).get(i)).invalidate();
-                    }
-                    i++;
-                }
-                break;
-            case 16:
-                vd4 vd4Var = (vd4) this.b;
-                HashSet hashSet = (HashSet) this.c;
-                vd4Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ArrayList arrayList5 = vd4Var.d;
-                int size3 = arrayList5.size();
-                while (i < size3) {
-                    Object obj3 = arrayList5.get(i);
-                    i++;
-                    qd4 qd4Var = (qd4) obj3;
-                    if (!hashSet.contains(qd4Var.getTag())) {
-                        qd4Var.setAlpha(Math.min(1.0f, vd4Var.I * 1.3f));
-                    }
-                }
-                vd4Var.requestLayout();
-                break;
-            case 17:
-                vd4 vd4Var2 = (vd4) this.b;
-                a34 a34Var = (a34) this.c;
-                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vd4Var2.G = floatValue8;
-                float B = zu2.B(floatValue8, 0.35f, 0.65f, 0.0f);
-                while (i < vd4Var2.getChildCount()) {
-                    vd4Var2.getChildAt(i).setAlpha(B);
-                    i++;
-                }
-                vd4Var2.requestLayout();
-                if (vd4Var2.G * vd4Var2.F < 1.0f) {
-                    a34Var.run();
-                    break;
-                }
-                break;
-            case 18:
-                ms4 ms4Var = (ms4) this.b;
-                int[] iArr = (int[]) this.c;
-                ms4Var.getClass();
-                float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                Paint paint = new Paint(1);
-                LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, new int[]{hp2.f(floatValue9, iArr[0], ms4Var.h[0]), hp2.f(floatValue9, iArr[1], ms4Var.h[1])}, (float[]) null, Shader.TileMode.CLAMP);
-                ms4Var.b = linearGradient;
-                linearGradient.setLocalMatrix(ms4Var.c);
-                paint.setShader(ms4Var.b);
-                ms4Var.a.r.put(0, paint);
-                ms4Var.g.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[1], ms4Var.h[1]), -1));
-                ms4Var.f.setColor(hp2.f(0.1f, hp2.f(floatValue9, iArr[0], ms4Var.h[0]), -16777216));
-                ms4Var.invalidateSelf();
-                break;
-            case 19:
-                zh5 zh5Var = (zh5) this.b;
-                yg5 yg5Var = (yg5) this.c;
-                zh5Var.getClass();
-                yg5Var.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                zh5Var.invalidate();
-                break;
-            case 20:
-                MediaController mediaController = (MediaController) this.b;
-                xpc xpcVar = (xpc) this.c;
-                ConcurrentHashMap concurrentHashMap = MediaController.K1;
-                xpcVar.A0(((Float) valueAnimator.getAnimatedValue()).floatValue() * (mediaController.Y != 1 ? 1.0f : 0.2f));
-                break;
-            case 21:
-                PhotoViewer photoViewer = (PhotoViewer) this.b;
-                View view = (View) this.c;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                photoViewer.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                view.invalidateOutline();
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    imageView.invalidateOutline();
-                }
-                vl8 vl8Var = photoViewer.F2;
-                if (vl8Var != null) {
-                    vl8Var.invalidateOutline();
-                    break;
-                }
-                break;
-            case 22:
-                pm8 pm8Var = (pm8) this.b;
-                ((qm8) this.c).r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pm8Var.invalidate();
-                break;
-            case 23:
-                c98 c98Var = (c98) this.b;
-                ((Drawable) this.c).setAlpha(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                View view2 = ((hu8) c98Var.c).r2;
-                if (!(view2 instanceof yd2)) {
-                    view2.invalidate();
-                    break;
-                } else {
-                    ((yd2) view2).s2();
-                    break;
-                }
-            case 24:
-                ProfileStoriesView profileStoriesView = (ProfileStoriesView) this.b;
-                boolean[] zArr = (boolean[]) this.c;
-                int i2 = ProfileStoriesView.t0;
-                float floatValue10 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!zArr[0] && floatValue10 > 0.2f) {
-                    zArr[0] = true;
-                    if (joa.o() > 0) {
-                        bm.Z3(profileStoriesView);
-                        bm.g3(new j49(profileStoriesView, (byte) 2), 180L);
-                    }
-                }
-                profileStoriesView.a0 = Math.max(1.0f, floatValue10);
-                profileStoriesView.invalidate();
-                break;
-            case 25:
-                TextView textView = (TextView) this.b;
-                TextView textView2 = (TextView) this.c;
-                textView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                textView2.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 26:
-                xc9 xc9Var = (xc9) this.b;
-                boolean[] zArr2 = (boolean[]) this.c;
-                float floatValue11 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue11 >= 0.5f) {
-                    if (!zArr2[0]) {
-                        zArr2[0] = true;
-                        xc9Var.t0.b(xc9Var.A0, false);
-                    }
-                    float f7 = (floatValue11 - 0.5f) / 0.5f;
-                    xc9Var.setRotationY((1.0f - f7) * (-90.0f));
-                    xc9Var.B0 = (f7 * 0.3f) + 0.7f;
-                    xc9Var.invalidate();
-                    break;
-                } else {
-                    float f8 = floatValue11 / 0.5f;
-                    xc9Var.setRotationY(90.0f * f8);
-                    xc9Var.B0 = ((1.0f - f8) * 0.3f) + 0.7f;
-                    xc9Var.invalidate();
-                    break;
-                }
-            case 27:
-                kq kqVar = (kq) this.b;
-                int[] iArr2 = (int[]) this.c;
-                int intValue2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                int i3 = intValue2 - kqVar.b;
-                ((gg9) kqVar.d).scrollBy(0, i3);
-                iArr2[0] = iArr2[0] + i3;
-                kqVar.b = intValue2;
-                break;
-            case 28:
-                gf1 gf1Var = (gf1) this.b;
-                wn9 wn9Var = (wn9) this.c;
-                int intValue3 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gf1Var.a = intValue3;
-                wn9Var.b(intValue3);
-                break;
-            default:
-                bu9 bu9Var = (bu9) this.b;
-                View view3 = (View) this.c;
-                bu9Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
         }
+    }
+
+    public /* synthetic */ fl(m25 m25Var, float f, j25 j25Var) {
+        this.c = m25Var;
+        this.b = f;
+        this.d = j25Var;
     }
 }

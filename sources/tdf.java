@@ -1,19 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tdf implements iz7 {
-    public static final tdf a = new tdf();
+import org.telegram.messenger.a;
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class tdf {
+    public static void a(String str, za6 za6Var, ya6 ya6Var) {
+        b(str, za6Var, ya6Var, false);
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(String str, za6 za6Var, ya6 ya6Var, boolean z) {
+        if (z) {
+            try {
+                ts7.d(a.b);
+            } catch (IllegalStateException e) {
+                if (!z) {
+                    b(str, za6Var, ya6Var, true);
+                    return;
+                } else {
+                    ya6Var.j(e);
+                    pj4.g(e, false);
+                    return;
+                }
+            } catch (Exception e2) {
+                ya6Var.j(e2);
+                pj4.g(e2, true);
+                return;
+            } catch (Throwable th) {
+                ya6Var.j(null);
+                pj4.g(th, false);
+                return;
+            }
         }
-        throw null;
+        udf.a().c(str).addOnSuccessListener(new qa5((Object) za6Var, (byte) 20)).addOnFailureListener(new qa5((Object) ya6Var, (byte) 21));
     }
 }

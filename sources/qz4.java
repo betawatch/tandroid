@@ -1,29 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Build;
+import java.util.UUID;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class qz4 extends rz4 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qz4(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                break;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                break;
-            default:
-                break;
+public final class qz4 {
+    public static final boolean c;
+    public final UUID a;
+    public final byte[] b;
+
+    static {
+        boolean z;
+        if ("Amazon".equals(Build.MANUFACTURER)) {
+            String str = Build.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+                c = z;
+            }
         }
+        z = false;
+        c = z;
     }
 
-    public qz4(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        ji6.j("type must not be empty");
-        throw null;
+    public qz4(UUID uuid, byte[] bArr) {
+        this.a = uuid;
+        this.b = bArr;
     }
 }

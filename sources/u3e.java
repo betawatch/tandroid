@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class u3e implements iz7 {
-    public static final u3e a = new u3e();
+public abstract class u3e {
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)));
+    public static boolean a(tf3 tf3Var) {
+        jd8 jd8Var = new jd8(8);
+        int i = thd.a(tf3Var, jd8Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
+        }
+        tf3Var.l(jd8Var.a, 0, 4, false);
+        jd8Var.N(0);
+        int m = jd8Var.m();
+        if (m == 1463899717) {
+            return true;
+        }
+        v0e.d("WavHeaderReader", "Unsupported form type: " + m);
+        return false;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static thd b(int i, tf3 tf3Var, jd8 jd8Var) {
+        thd a2 = thd.a(tf3Var, jd8Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 == i) {
+                return a2;
+            }
+            wz8.q(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+            long j = a2.b;
+            long j2 = 8 + j;
+            if (j % 2 != 0) {
+                j2 = 9 + j;
+            }
+            if (j2 > 2147483647L) {
+                throw md8.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+            }
+            tf3Var.h((int) j2, false);
+            a2 = thd.a(tf3Var, jd8Var);
         }
-        throw null;
     }
 }

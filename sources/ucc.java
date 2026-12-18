@@ -1,53 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class ucc {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ucc extends c4 {
+    public static final Parcelable.Creator<ucc> CREATOR = new pzd(9);
+    public final scc a;
+    public final String b;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+    static {
+        new ucc("supported", null);
+        new ucc("not-supported", null);
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
+    public ucc(String str, String str2) {
+        mif.h(str);
+        try {
+            this.a = scc.a(str);
+            this.b = str2;
+        } catch (tcc e) {
+            throw new IllegalArgumentException(e);
         }
-        String str2 = (String) this.b.get(str);
-        return str2 == null ? str : str2;
     }
 
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ucc)) {
+            return false;
         }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
-        }
+        ucc uccVar = (ucc) obj;
+        return frf.a(this.a, uccVar.a) && frf.a(this.b, uccVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a.a);
+        hkf.l(parcel, 3, this.b);
+        hkf.s(parcel, r);
     }
 }

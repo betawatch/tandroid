@@ -1,37 +1,464 @@
 // default package
 
-import java.util.Arrays;
+import android.app.Application;
+import android.app.Notification;
+import android.app.Person;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.graphics.drawable.Icon;
+import android.icu.text.DecimalFormatSymbols;
+import android.media.AudioManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.StrictMode;
+import android.provider.Settings;
+import android.text.PrecomputedText;
+import android.view.DisplayCutout;
+import android.view.ViewConfiguration;
+import android.webkit.WebView;
+import android.widget.TextView;
+import androidx.core.graphics.drawable.IconCompat;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class hp {
-    public final int a;
-    public final ap b;
-    public final xo c;
-    public final String d;
+public abstract class hp {
+    public static boolean a;
+    public static AtomicInteger b;
+    public static boolean c;
+    public static int d;
+    public static uf1 e;
+    public static String f;
+    public static int g;
+    public static Boolean h;
 
-    public hp(ap apVar, xo xoVar, String str) {
-        this.b = apVar;
-        this.c = xoVar;
-        this.d = str;
-        this.a = Arrays.hashCode(new Object[]{apVar, xoVar, str});
+    public static void A(Notification.Action.Builder builder, int i) {
+        builder.setSemanticAction(i);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    public static void B(float f2) {
+        BasePendingResult basePendingResult;
+        tp9 e2 = e();
+        if (e2 == null) {
+            return;
         }
-        if (obj == this) {
-            return true;
+        AtomicInteger atomicInteger = b;
+        if (atomicInteger == null) {
+            atomicInteger = new AtomicInteger(0);
+            b = atomicInteger;
         }
-        if (!(obj instanceof hp)) {
-            return false;
+        atomicInteger.incrementAndGet();
+        double d2 = f2;
+        mif.e("Must be called from the main thread.");
+        if (e2.w()) {
+            z1e z1eVar = new z1e(e2, d2, (byte) 1);
+            tp9.x(z1eVar);
+            basePendingResult = z1eVar;
+        } else {
+            basePendingResult = tp9.t();
         }
-        hp hpVar = (hp) obj;
-        return l6f.a(this.b, hpVar.b) && l6f.a(this.c, hpVar.c) && l6f.a(this.d, hpVar.d);
+        basePendingResult.b(new sf1((byte) 4));
     }
 
-    public final int hashCode() {
-        return this.a;
+    public static void C(float f2) {
+        BasePendingResult basePendingResult;
+        tp9 e2 = e();
+        if (e2 == null) {
+            return;
+        }
+        AtomicInteger atomicInteger = b;
+        byte b2 = 0;
+        if (atomicInteger == null) {
+            atomicInteger = new AtomicInteger(0);
+            b = atomicInteger;
+        }
+        atomicInteger.incrementAndGet();
+        double d2 = f2;
+        mif.e("Must be called from the main thread.");
+        if (e2.w()) {
+            z1e z1eVar = new z1e(e2, d2, b2);
+            tp9.x(z1eVar);
+            basePendingResult = z1eVar;
+        } else {
+            basePendingResult = tp9.t();
+        }
+        basePendingResult.b(new sf1((byte) 2));
+    }
+
+    public static boolean D(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.shouldShowMenuShortcutsWhenKeyboardPresent();
+    }
+
+    public static void E() {
+        AtomicInteger atomicInteger;
+        gc7 e2;
+        boolean z = a;
+        if (!z) {
+            PhotoViewer.q0().s2();
+            return;
+        }
+        if (z) {
+            MediaController x = MediaController.x();
+            if (x.y0 != null) {
+                x.K1 = true;
+                if (w() && ((atomicInteger = b) == null || atomicInteger.get() <= 0)) {
+                    tp9 e3 = e();
+                    long a2 = e3 == null ? -1L : e3.a();
+                    long z2 = x.z(x.y0);
+                    if (z2 >= 0 && a2 >= 0 && Math.abs(z2 - a2) > 1000) {
+                        x.g0(x.y0, a2);
+                    }
+                    tp9 e4 = e();
+                    boolean m = e4 == null ? false : !a ? !e4.l() : e4.m();
+                    ug7 ug7Var = x.y0;
+                    if (m) {
+                        x.Q(ug7Var);
+                    } else {
+                        x.P(ug7Var, true);
+                    }
+                    tp9 e5 = e();
+                    float f2 = 1.0f;
+                    if (e5 != null && (e2 = e5.e()) != null) {
+                        f2 = (float) e2.d;
+                    }
+                    x.k0(true, f2);
+                }
+                x.l0();
+                x.K1 = false;
+            }
+        }
+    }
+
+    public static void F(long j) {
+        if (j >= 0) {
+            tp9 e2 = e();
+            long a2 = e2 == null ? -1L : e2.a();
+            if (a2 == -1 || Math.abs(a2 - j) > 1500) {
+                x(j);
+            }
+        }
+    }
+
+    public static Person G(km8 km8Var) {
+        Person.Builder name = new Person.Builder().setName(km8Var.a);
+        IconCompat iconCompat = km8Var.b;
+        return name.setIcon(iconCompat != null ? kbf.a(iconCompat, null) : null).setUri(km8Var.c).setKey(km8Var.d).setBot(km8Var.e).setImportant(km8Var.f).build();
+    }
+
+    public static boolean H() {
+        Boolean bool = h;
+        if (bool == null) {
+            if (Build.VERSION.SDK_INT >= 28) {
+                bool = Boolean.valueOf(Process.isIsolated());
+            } else {
+                try {
+                    Object invoke = Process.class.getDeclaredMethod("isIsolated", null).invoke(null, null);
+                    Object[] objArr = new Object[0];
+                    if (invoke == null) {
+                        throw new pt2(xwf.a("expected a non-null reference", objArr));
+                    }
+                    bool = (Boolean) invoke;
+                } catch (ReflectiveOperationException unused) {
+                    bool = Boolean.FALSE;
+                }
+            }
+            h = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static void a(Notification.Builder builder, Person person) {
+        builder.addPerson(person);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void b(int i) {
+        nf1 c2;
+        a = i;
+        if (c) {
+            return;
+        }
+        try {
+            if (f() == null || (c2 = nf1.c(f())) == null) {
+                return;
+            }
+            c2.b().a(new q06(i));
+            c = true;
+        } catch (Exception e2) {
+            pj4.g(e2, true);
+        }
+    }
+
+    public static Handler c(Looper looper) {
+        return Handler.createAsync(looper);
+    }
+
+    public static void d(boolean z) {
+        Context f2;
+        AudioManager audioManager;
+        uf1 uf1Var = e;
+        if ((uf1Var != null) != z) {
+            if (!z) {
+                if (uf1Var == null || (f2 = f()) == null) {
+                    return;
+                }
+                f2.getContentResolver().unregisterContentObserver(e);
+                e = null;
+                AudioManager audioManager2 = (AudioManager) f2.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
+                if (audioManager2 != null) {
+                    audioManager2.setStreamVolume(3, d, 0);
+                    E();
+                    return;
+                }
+                return;
+            }
+            Context f3 = f();
+            if (f3 == null || (audioManager = (AudioManager) f3.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND)) == null) {
+                return;
+            }
+            d = audioManager.getStreamVolume(3);
+            ContentResolver contentResolver = f3.getContentResolver();
+            Uri uri = Settings.System.CONTENT_URI;
+            uf1 uf1Var2 = new uf1(new Handler(), (byte) 0);
+            e = uf1Var2;
+            contentResolver.registerContentObserver(uri, true, uf1Var2);
+            C(g());
+            audioManager.adjustStreamVolume(3, 0, 1);
+        }
+    }
+
+    public static tp9 e() {
+        rf1 c2;
+        if (f() != null) {
+            try {
+                nf1 c3 = nf1.c(f());
+                if (c3 != null && (c2 = c3.b().c()) != null && c2.b()) {
+                    mif.e("Must be called from the main thread.");
+                    return c2.j;
+                }
+            } catch (Exception e2) {
+                pj4.g(e2, true);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public static Context f() {
+        LaunchActivity launchActivity = LaunchActivity.L1;
+        return launchActivity == null ? a.b : launchActivity;
+    }
+
+    public static float g() {
+        AudioManager audioManager;
+        Context f2 = f();
+        if (f2 == null || (audioManager = (AudioManager) f2.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND)) == null) {
+            return 0.0f;
+        }
+        int streamVolume = audioManager.getStreamVolume(3);
+        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
+        int streamMinVolume = Build.VERSION.SDK_INT >= 28 ? audioManager.getStreamMinVolume(3) : 0;
+        return Utilities.l((streamVolume - streamMinVolume) / (streamMaxVolume - streamMinVolume));
+    }
+
+    public static String[] h(DecimalFormatSymbols decimalFormatSymbols) {
+        return decimalFormatSymbols.getDigitStrings();
+    }
+
+    public static Executor i(Context context) {
+        return context.getMainExecutor();
+    }
+
+    public static String j() {
+        BufferedReader bufferedReader;
+        String str = f;
+        if (str != null) {
+            return str;
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            String processName = Application.getProcessName();
+            f = processName;
+            return processName;
+        }
+        int i = g;
+        if (i == 0) {
+            i = Process.myPid();
+            g = i;
+        }
+        String str2 = null;
+        str2 = null;
+        str2 = null;
+        BufferedReader bufferedReader2 = null;
+        if (i > 0) {
+            try {
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 14);
+                sb.append("/proc/");
+                sb.append(i);
+                sb.append("/cmdline");
+                String sb2 = sb.toString();
+                StrictMode.ThreadPolicy allowThreadDiskReads = StrictMode.allowThreadDiskReads();
+                try {
+                    bufferedReader = new BufferedReader(new FileReader(sb2));
+                    try {
+                        String readLine = bufferedReader.readLine();
+                        mif.h(readLine);
+                        str2 = readLine.trim();
+                    } catch (IOException unused) {
+                    } catch (Throwable th) {
+                        th = th;
+                        bufferedReader2 = bufferedReader;
+                        ibf.a(bufferedReader2);
+                        throw th;
+                    }
+                } finally {
+                    StrictMode.setThreadPolicy(allowThreadDiskReads);
+                }
+            } catch (IOException unused2) {
+                bufferedReader = null;
+            } catch (Throwable th2) {
+                th = th2;
+            }
+            ibf.a(bufferedReader);
+        }
+        f = str2;
+        return str2;
+    }
+
+    public static int k(Object obj) {
+        return ((Icon) obj).getResId();
+    }
+
+    public static String l(Object obj) {
+        return ((Icon) obj).getResPackage();
+    }
+
+    public static int m(DisplayCutout displayCutout) {
+        return displayCutout.getSafeInsetBottom();
+    }
+
+    public static int n(DisplayCutout displayCutout) {
+        return displayCutout.getSafeInsetLeft();
+    }
+
+    public static int o(DisplayCutout displayCutout) {
+        return displayCutout.getSafeInsetRight();
+    }
+
+    public static int p(DisplayCutout displayCutout) {
+        return displayCutout.getSafeInsetTop();
+    }
+
+    public static int q(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledHoverSlop();
+    }
+
+    public static PrecomputedText.Params r(tr trVar) {
+        return trVar.getTextMetricsParams();
+    }
+
+    public static int s(Object obj) {
+        return ((Icon) obj).getType();
+    }
+
+    public static Uri t(Object obj) {
+        return ((Icon) obj).getUri();
+    }
+
+    public static final long u(PackageInfo packageInfo) {
+        return packageInfo.getLongVersionCode();
+    }
+
+    public static ClassLoader v() {
+        return WebView.getWebViewClassLoader();
+    }
+
+    public static boolean w() {
+        rf1 c2;
+        if (f() != null) {
+            try {
+                nf1 c3 = nf1.c(f());
+                if (c3 != null && (c2 = c3.b().c()) != null) {
+                    if (!c2.c()) {
+                        if (c2.b()) {
+                        }
+                    }
+                    return true;
+                }
+            } catch (Exception e2) {
+                pj4.g(e2, true);
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public static void x(long j) {
+        tp9 e2 = e();
+        if (e2 == null) {
+            return;
+        }
+        AtomicInteger atomicInteger = b;
+        if (atomicInteger == null) {
+            atomicInteger = new AtomicInteger(0);
+            b = atomicInteger;
+        }
+        atomicInteger.incrementAndGet();
+        e2.q(new q87(j)).b(new sf1((byte) 3));
+    }
+
+    public static void y(TextView textView, int i) {
+        textView.setFirstBaselineToTopHeight(i);
+    }
+
+    public static void z(boolean z) {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        tp9 e2 = e();
+        if (e2 == null || z == e2.m()) {
+            return;
+        }
+        AtomicInteger atomicInteger = b;
+        byte b2 = 0;
+        if (atomicInteger == null) {
+            atomicInteger = new AtomicInteger(0);
+            b = atomicInteger;
+        }
+        atomicInteger.incrementAndGet();
+        if (z) {
+            mif.e("Must be called from the main thread.");
+            if (e2.w()) {
+                hwd hwdVar = new hwd(e2, (byte) 6);
+                tp9.x(hwdVar);
+                basePendingResult2 = hwdVar;
+            } else {
+                basePendingResult2 = tp9.t();
+            }
+            basePendingResult2.b(new sf1(b2));
+            return;
+        }
+        mif.e("Must be called from the main thread.");
+        if (e2.w()) {
+            hwd hwdVar2 = new hwd(e2, (byte) 5);
+            tp9.x(hwdVar2);
+            basePendingResult = hwdVar2;
+        } else {
+            basePendingResult = tp9.t();
+        }
+        basePendingResult.b(new sf1((byte) 1));
     }
 }

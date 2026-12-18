@@ -1,107 +1,115 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class yn9 implements twb {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class yn9 {
+    public int a = -1;
+    public RecyclerView b;
+    public nn9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final xn9 g;
+    public boolean h;
 
-    public yn9(StaticLayout staticLayout, Rect rect) {
-        this.b = staticLayout;
-        this.c = rect;
+    public yn9() {
+        xn9 xn9Var = new xn9();
+        xn9Var.d = -1;
+        xn9Var.f = false;
+        xn9Var.g = 0;
+        xn9Var.a = 0;
+        xn9Var.b = 0;
+        xn9Var.c = TLObject.FLAG_31;
+        xn9Var.e = null;
+        this.g = xn9Var;
     }
 
-    @Override // twb
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return (StaticLayout) obj;
-            default:
-                lcd lcdVar = (lcd) obj;
-                mcd mcdVar = lcdVar.h;
-                if (mcdVar != null) {
-                    return mcdVar;
-                }
-                mcd mcdVar2 = new mcd(lcdVar);
-                lcdVar.h = mcdVar2;
-                return mcdVar2;
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
+    }
+
+    public PointF a(int i) {
+        nn9 nn9Var = this.c;
+        if (nn9Var instanceof ug6) {
+            return ((ug6) nn9Var).D0(i);
         }
-    }
-
-    @Override // twb
-    public final Rect c() {
-        switch (this.a) {
-            case 0:
-                return (Rect) this.c;
-            default:
-                return null;
-        }
-    }
-
-    @Override // twb
-    public final CharSequence getPrefix() {
-        byte b = this.a;
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + ug6.class.getCanonicalName());
         return null;
     }
 
-    @Override // twb
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((mv9) this.c).X;
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
+        }
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.A0((int) Math.signum(f), (int) Math.signum(a.y), null);
+            }
+        }
+        this.d = false;
+        View view = this.f;
+        xn9 xn9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.V(view) == this.a) {
+                View view2 = this.f;
+                zn9 zn9Var = recyclerView.y0;
+                g(view2, xn9Var);
+                xn9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            zn9 zn9Var2 = recyclerView.y0;
+            d(i, i2, xn9Var);
+            boolean z = xn9Var.d >= 0;
+            xn9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.v0.a();
+            }
         }
     }
 
-    @Override // twb
-    public final CharSequence getText() {
-        switch (this.a) {
-            case 0:
-                StaticLayout staticLayout = (StaticLayout) this.b;
-                if (staticLayout != null) {
-                    return staticLayout.getText();
-                }
-                return null;
-            default:
-                Layout a = a();
-                if (a != null) {
-                    return a.getText();
-                }
-                return null;
+    public abstract void d(int i, int i2, xn9 xn9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, xn9 xn9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.y0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            nn9 nn9Var = this.c;
+            if (nn9Var.e == this) {
+                nn9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
         }
     }
 
-    @Override // twb
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                mv9 mv9Var = (mv9) this.c;
-                return (mv9Var.V - mv9Var.m0) + ((lcd) this.b).b;
-        }
-    }
-
-    @Override // twb
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((mv9) this.c).W + ((lcd) this.b).c;
-        }
-    }
-
-    public yn9(mv9 mv9Var, lcd lcdVar) {
-        this.c = mv9Var;
-        this.b = lcdVar;
+    public void e() {
     }
 }

@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kpb {
-    public final xub a;
-    public final xub b;
+import java.util.ArrayList;
 
-    public kpb(xub xubVar, xub xubVar2) {
-        this.a = xubVar;
-        this.b = xubVar2;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public interface kpb {
+    void m(ArrayList arrayList);
+
+    void p(long j, long j2, boolean z);
+
+    void r();
 }

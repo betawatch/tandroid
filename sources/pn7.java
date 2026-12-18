@@ -1,27 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class pn7 extends c4 {
-    public static final Parcelable.Creator<pn7> CREATOR = new vgd((byte) 5);
-    public final int a;
-    public final boolean b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pn7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ ee c;
 
-    public pn7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public /* synthetic */ pn7(Activity activity, ee eeVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = eeVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ee eeVar = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    try {
+                        eeVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                    }
+                }
+                break;
+            default:
+                try {
+                    if (!activity.isFinishing()) {
+                        eeVar.dismiss();
+                        break;
+                    }
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                    return;
+                }
+                break;
+        }
     }
 }

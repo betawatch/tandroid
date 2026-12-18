@@ -1,48 +1,78 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hk2 {
-    public final ccf a;
+public final class hk2 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public hk2(ccf ccfVar) {
-        n7f.h(ccfVar);
-        this.a = ccfVar;
+    public hk2(bi9 bi9Var) {
+        this.a = (byte) 0;
+        this.b = bi9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hk2)) {
-            return false;
-        }
-        try {
-            ccf ccfVar = this.a;
-            ccf ccfVar2 = ((hk2) obj).a;
-            i2f i2fVar = (i2f) ccfVar;
-            Parcel R = i2fVar.R();
-            nwd.c(R, ccfVar2);
-            Parcel Q = i2fVar.Q(R, 17);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            bbd.g(e);
-            return false;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        switch (this.a) {
+            case 0:
+                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
+                bi9 bi9Var = (bi9) this.b;
+                int i7 = (int) f;
+                bi9Var.setBounds(i7, i6 - cm.M(12.0f), cm.M(24.0f) + i7, cm.M(12.0f) + i6);
+                bi9Var.setAlpha(paint.getAlpha());
+                bi9Var.draw(canvas);
+                break;
         }
     }
 
-    public final int hashCode() {
-        try {
-            i2f i2fVar = (i2f) this.a;
-            Parcel Q = i2fVar.Q(i2fVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            bbd.g(e);
-            return 0;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (fontMetricsInt != null) {
+                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
+                    int i3 = fontMetricsInt2.ascent;
+                    int i4 = (fontMetricsInt2.descent + i3) / 2;
+                    int z = y40.z(12.0f, i4, i3);
+                    fontMetricsInt.top = z;
+                    fontMetricsInt.ascent = z;
+                    int c = ny6.c(12.0f, i4, fontMetricsInt2.descent);
+                    fontMetricsInt.bottom = c;
+                    fontMetricsInt.descent = c;
+                }
+                return cm.M(32.0f);
+            case 1:
+                return ((of7) obj).y;
+            case 2:
+                return (int) ((zu7) obj).h2;
+            case 3:
+                return ((j14) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
+            default:
+                return (int) ((tuc) obj).m2;
         }
+    }
+
+    public /* synthetic */ hk2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

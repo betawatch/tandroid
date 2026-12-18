@@ -1,33 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ru4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ su4 b;
+/* loaded from: classes.dex */
+public final class ru4 extends w03 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ lu4 c;
+    public ou4 d;
 
-    public /* synthetic */ ru4(su4 su4Var, byte b) {
-        this.a = b;
-        this.b = su4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ru4(lu4 lu4Var, v03 v03Var) {
+        super(v03Var);
+        this.c = lu4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        su4 su4Var = this.b;
-        switch (b) {
-            case 0:
-                uv7.f(su4Var.r.a).j(su4Var.f);
-                su4Var.requestLayout();
-                break;
-            default:
-                su4Var.d = null;
-                su4Var.a = null;
-                su4Var.b = false;
-                break;
-        }
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.d(null, this);
     }
 }

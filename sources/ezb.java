@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ezb {
-    public final int a;
-    public final int b;
-    public final byte c;
-    public final float d;
+import android.os.Message;
+import java.util.ArrayList;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ezb(int i, int i2, float f, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ezb {
+    public Message a;
+
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = fzb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
+        }
+    }
+
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

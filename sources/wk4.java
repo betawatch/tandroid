@@ -1,144 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.opengl.Matrix;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class wk4 extends bg9 {
-    public final Context r;
-    public final vk4 s = new vk4(this);
-    public final /* synthetic */ zk4 w;
-
-    public wk4(zk4 zk4Var, Context context) {
-        this.w = zk4Var;
-        this.r = context;
-    }
-
-    @Override // of9
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override // of9
-    public final void G(gg9 gg9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override // bg9
-    public final int M(int i) {
-        zk4 zk4Var = this.w;
-        ArrayList arrayList = zk4Var.n;
-        if (i < arrayList.size()) {
-            return ((ArrayList) zk4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
-        }
-        return 1;
-    }
-
-    @Override // bg9
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override // bg9
-    public final int P(int i, int i2) {
-        if (i < this.w.n.size()) {
-            return (i == 0 || i2 != 0) ? 1 : 0;
-        }
-        return 2;
-    }
-
-    @Override // bg9
-    public final int R() {
-        zk4 zk4Var = this.w;
-        ArrayList arrayList = zk4Var.n;
-        int i = 0;
-        if (zk4Var.f.isEmpty() || (arrayList.isEmpty() && zk4Var.N)) {
-            return 0;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !zk4Var.O) {
-            i = 1;
-        }
-        return size + i;
-    }
-
-    @Override // bg9
-    public final View T(int i, View view) {
-        ArrayList arrayList = this.w.n;
-        if (view == null) {
-            view = new yb5(this.r, null);
-            view.setBackgroundColor(gyb.v0(null, gyb.Y6, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            ((yb5) view).setText(ki6.e0(((db7) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override // bg9
-    public final boolean V(int i, int i2, hh9 hh9Var) {
-        return true;
-    }
-
-    @Override // bg9
-    public final void W(int i, int i2, hh9 hh9Var) {
-        zk4 zk4Var = this.w;
-        ArrayList arrayList = zk4Var.n;
-        int i3 = hh9Var.f;
-        View view = hh9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) zk4Var.r.get((String) arrayList.get(i));
-            int i4 = hh9Var.f;
-            boolean z = false;
-            if (i4 == 0) {
-                ((yb5) view).setText(ki6.e0(((db7) arrayList2.get(0)).k.date, false));
-                return;
-            }
-            if (i4 == 1) {
-                if (i != 0) {
-                    i2--;
-                }
-                ooa ooaVar = (ooa) view;
-                db7 db7Var = (db7) arrayList2.get(i2);
-                boolean z2 = ooaVar.getMessage() != null && ooaVar.getMessage().f1() == db7Var.f1();
-                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && zk4Var.N)) {
-                    z = true;
-                }
-                ooaVar.E = z;
-                ooaVar.e();
-                ooaVar.c0 = db7Var;
-                ooaVar.requestLayout();
-                ooaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, ooaVar, db7Var, z2, (byte) 4));
-            }
-        }
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class wk4 implements tc9 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        yb5 yb5Var;
-        Context context = this.r;
-        if (i == 0) {
-            yb5Var = new yb5(context, null);
-        } else if (i != 1) {
-            ro4 ro4Var = new ro4(context, null);
-            ro4Var.setViewType(5);
-            ro4Var.setIsSingleCell(true);
-            yb5Var = ro4Var;
-        } else {
-            ooa ooaVar = new ooa(1, null, context);
-            ooaVar.setDelegate(this.s);
-            yb5Var = ooaVar;
+    /* JADX WARN: Type inference failed for: r2v3, types: [java.util.Map] */
+    public wk4(Set set, rt rtVar, String str, String str2, h2b h2bVar) {
+        Set unmodifiableSet = set == null ? Collections.EMPTY_SET : DesugarCollections.unmodifiableSet(set);
+        this.b = unmodifiableSet;
+        rt rtVar2 = rtVar == null ? Collections.EMPTY_MAP : rtVar;
+        this.d = rtVar2;
+        this.a = str;
+        this.e = str2;
+        this.f = h2bVar == null ? h2b.a : h2bVar;
+        HashSet hashSet = new HashSet(unmodifiableSet);
+        Iterator it = rtVar2.values().iterator();
+        if (it.hasNext()) {
+            throw ny6.j(it);
         }
-        return g37.h(yb5Var, yb5Var, -1, -2);
+        this.c = DesugarCollections.unmodifiableSet(hashSet);
+    }
+
+    public static synchronized void c(File file) {
+        synchronized (wk4.class) {
+            if (file.exists()) {
+                if (file.isDirectory()) {
+                    return;
+                }
+                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", str, null);
+                }
+                file.delete();
+            }
+            if (!file.mkdirs()) {
+                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
+            }
+        }
+    }
+
+    public static boolean f(File file) {
+        File[] listFiles = file.listFiles();
+        if (listFiles != null) {
+            for (File file2 : listFiles) {
+                f(file2);
+            }
+        }
+        return file.delete();
+    }
+
+    public static List g(Object[] objArr) {
+        return objArr == null ? Collections.EMPTY_LIST : Arrays.asList(objArr);
+    }
+
+    public final void a(String str) {
+        File file = new File((File) this.b, str);
+        if (file.exists() && f(file)) {
+            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", str2, null);
+            }
+        }
+    }
+
+    public final File b(String str, String str2) {
+        File file = new File((File) this.d, str);
+        file.mkdirs();
+        return new File(file, str2);
+    }
+
+    public final void d(int i, int i2, float f, float f2, boolean z, float[] fArr) {
+        float f3;
+        float f4;
+        float[] fArr2 = (float[]) this.d;
+        float[] fArr3 = (float[]) this.c;
+        float[] fArr4 = (float[]) this.b;
+        float[] fArr5 = (float[]) this.a;
+        float f5 = (i - i2) / 0.3902439f;
+        if (f5 <= 0.0f || f5 > i) {
+            f5 = i;
+        }
+        Matrix.perspectiveM(fArr5, 0, (float) Math.toDegrees(Math.atan(0.09100712590841677d * (i2 / Math.max(1.0f, f5 / 1.64f))) * 2.0d), i / Math.max(1, i2), 0.1f, 20.0f);
+        Matrix.setLookAtM(fArr4, 0, 0.0f, 0.0f, 6.7f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(fArr3, 0);
+        Matrix.rotateM(fArr3, 0, -f, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, -f2, 0.0f, 1.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.translateM(fArr3, 0, -0.02f, 0.0f, 0.0f);
+        Matrix.scaleM(fArr3, 0, 0.965f, 0.965f, 0.965f);
+        Matrix.multiplyMM(fArr2, 0, fArr4, 0, fArr3, 0);
+        Matrix.multiplyMM((float[]) this.e, 0, fArr5, 0, fArr2, 0);
+        if (z) {
+            f3 = 0.0125f;
+            f4 = 1.0f;
+        } else {
+            f3 = -0.0125f;
+            f4 = -1.0f;
+        }
+        float f6 = -f4;
+        e(f3, 0.618561f, f4, i, i2, fArr, 0);
+        e(f3, 0.618561f, f6, i, i2, fArr, 2);
+        e(f3, -0.593561f, f6, i, i2, fArr, 4);
+        e(f3, -0.593561f, f4, i, i2, fArr, 6);
+    }
+
+    public final float e(float f, float f2, float f3, int i, int i2, float[] fArr, int i3) {
+        float[] fArr2 = (float[]) this.f;
+        fArr2[0] = f;
+        fArr2[1] = f2;
+        fArr2[2] = f3;
+        fArr2[3] = 1.0f;
+        float[] fArr3 = (float[]) this.h;
+        Matrix.multiplyMV(fArr3, 0, (float[]) this.e, 0, fArr2, 0);
+        float f4 = 1.0f / fArr3[3];
+        fArr[i3] = y40.y(fArr3[0], f4, 0.5f, 0.5f) * i;
+        fArr[i3 + 1] = fr1.f(fArr3[1], f4, 0.5f, 0.5f) * i2;
+        return fArr3[2] * f4;
+    }
+
+    @Override // uc9
+    public final Object get() {
+        return new e1b((gsa) ((tc9) this.a).get(), (era) ((tc9) this.b).get(), (dra) ((tc9) this.c).get(), (lac) ((tc9) this.d).get(), (pb3) ((tc9) this.e).get(), (b49) ((tc9) this.f).get(), (i13) ((x16) this.h).a);
+    }
+
+    public wk4() {
+        this.a = new float[16];
+        this.b = new float[16];
+        this.c = new float[16];
+        this.d = new float[16];
+        this.e = new float[16];
+        this.f = new float[4];
+        this.h = new float[4];
     }
 }

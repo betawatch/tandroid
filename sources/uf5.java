@@ -1,86 +1,55 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class uf5 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class uf5 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final long e;
+    public final boolean f;
 
-    public uf5(View view) {
-        this.e = view;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof yva) {
-            M = bm.M(1.0f) + centerY;
-            centerX -= bm.M(3.0f);
-        } else {
-            M = bm.M(2.0f) + centerY;
+    public uf5(JSONObject jSONObject) {
+        String string = jSONObject.getString("address");
+        this.a = string;
+        if (string.contains(":") || !WalletEngine2.isValidAddress(string)) {
+            nn6.k("Expected a friendly destination address");
+            throw null;
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
-        }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (j / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
-            }
-        } else if (z) {
-            float f2 = this.c - (j / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
+        this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
+        Object obj = jSONObject.get("amount");
+        if (obj instanceof String) {
+            String str = (String) obj;
+            if (str.matches("[0-9]+")) {
+                long parseLong = Long.parseLong(str);
+                this.e = parseLong;
+                if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
+                    nn6.k("Extra currencies are not supported");
+                    throw null;
+                }
+                if (parseLong < 0) {
+                    nn6.k("Transfer amount must not be negative");
+                    throw null;
+                }
+                String string2 = jSONObject.has("payload") ? jSONObject.getString("payload") : null;
+                this.b = string2;
+                String string3 = jSONObject.has("stateInit") ? jSONObject.getString("stateInit") : null;
+                this.c = string3;
+                if ((string2 == null || WalletEngine2.isValidCellBoc(string2)) && (string3 == null || WalletEngine2.isValidCellBoc(string3))) {
+                    this.d = WalletEngine2.textCommentFromBody(string2);
+                    return;
+                } else {
+                    nn6.k("Invalid transaction cell");
+                    throw null;
+                }
             }
         }
-        view.invalidate();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        nn6.k("Invalid transfer amount");
+        throw null;
     }
 }

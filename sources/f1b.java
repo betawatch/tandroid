@@ -1,70 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.location.Address;
+import android.location.Geocoder;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f1b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v4b b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ FrameLayout b;
+    public final /* synthetic */ double c;
+    public final /* synthetic */ double d;
 
-    public /* synthetic */ f1b(v4b v4bVar, long j, byte b) {
+    public /* synthetic */ f1b(FrameLayout frameLayout, double d, double d2, byte b) {
         this.a = b;
-        this.b = v4bVar;
-        this.c = j;
+        this.b = frameLayout;
+        this.c = d;
+        this.d = d2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        v4b v4bVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                v4bVar.V1(j);
+                g1b g1bVar = (g1b) this.b;
+                double d = this.c;
+                double d2 = this.d;
+                try {
+                    List<Address> fromLocation = new Geocoder(a.b, on6.D0().y).getFromLocation(d, d2, 1);
+                    if (fromLocation.isEmpty()) {
+                        String c = jp6.c(d2, d);
+                        g1bVar.O = c;
+                        if (c == null) {
+                            g1bVar.O = "";
+                        } else {
+                            g1bVar.O = "🌊 " + ((Object) g1bVar.O);
+                        }
+                    } else {
+                        Address address = fromLocation.get(0);
+                        StringBuilder sb = new StringBuilder();
+                        HashSet hashSet = new HashSet();
+                        hashSet.add(address.getSubAdminArea());
+                        hashSet.add(address.getAdminArea());
+                        hashSet.add(address.getLocality());
+                        hashSet.add(address.getCountryName());
+                        Iterator it = hashSet.iterator();
+                        while (it.hasNext()) {
+                            String str = (String) it.next();
+                            if (!TextUtils.isEmpty(str)) {
+                                if (sb.length() > 0) {
+                                    sb.append(", ");
+                                }
+                                sb.append(str);
+                            }
+                        }
+                        g1bVar.O = sb.toString();
+                        String b = jp6.b(address.getCountryCode());
+                        if (b != null && m14.g(b) != null) {
+                            g1bVar.O = b + " " + ((Object) g1bVar.O);
+                        }
+                    }
+                } catch (Exception unused) {
+                }
+                cm.f3(new f1b(g1bVar, d, d2, (byte) 1));
                 break;
             case 1:
-                v4bVar.V1(j);
-                break;
-            case 2:
-                d1b d1bVar = v4bVar.s3;
-                v4bVar.w2(1, true, null);
-                if (j > 0) {
-                    bm.r(d1bVar);
-                    bm.f3(d1bVar);
-                    break;
-                }
-                break;
-            case 3:
-                v4bVar.V1(j);
-                break;
-            case 4:
-                v4bVar.V1(j);
-                break;
-            case 5:
-                v4bVar.R1(j);
-                break;
-            case 6:
-                b9b b9bVar = new b9b(v4bVar.getContext(), v4bVar.H0, this.c, 10, null, new dra(v4bVar, new boolean[]{false}, (byte) 16), 0L);
-                b9bVar.setOnDismissListener(new l2b(v4bVar, (byte) 0));
-                b9bVar.show();
-                break;
-            case 7:
-                v4bVar.V1(j);
-                break;
-            case 8:
-                v4bVar.R1(j);
-                break;
-            case 9:
-                v4bVar.V1(j);
-                break;
-            case 10:
-                v4bVar.R1(j);
-                break;
-            case 11:
-                v4bVar.V1(j);
+                g1b g1bVar2 = (g1b) this.b;
+                double d3 = this.c;
+                double d4 = this.d;
+                g1bVar2.L = d3;
+                g1bVar2.M = d4;
+                g1bVar2.K = false;
+                CharSequence charSequence = g1bVar2.O;
+                t3b t3bVar = g1bVar2.d;
+                CharSequence m = m14.m(charSequence, t3bVar.getPaint().getFontMetricsInt(), false, null, 0);
+                g1bVar2.O = m;
+                t3bVar.l(m, false);
                 break;
             default:
-                v4bVar.R1(j);
+                ((k72) this.b).v0(this.c, this.d);
                 break;
         }
     }

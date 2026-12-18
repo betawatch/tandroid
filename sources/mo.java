@@ -1,51 +1,30 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class mo extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
-
-    public mo(Drawable.ConstantState constantState) {
-        this.a = constantState;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
-    }
+    public axc a;
+    public AnimatorSet b;
+    public ArrayList c;
+    public rt d;
 
     @Override // android.graphics.drawable.Drawable.ConstantState
     public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+        return 0;
     }
 
     @Override // android.graphics.drawable.Drawable.ConstantState
     public final Drawable newDrawable() {
-        no noVar = new no(null);
-        Drawable newDrawable = this.a.newDrawable();
-        noVar.b = newDrawable;
-        newDrawable.setCallback(noVar.e);
-        return noVar;
+        throw new IllegalStateException("No constant state support for SDK < 24.");
     }
 
     @Override // android.graphics.drawable.Drawable.ConstantState
     public final Drawable newDrawable(Resources resources) {
-        no noVar = new no(null);
-        Drawable newDrawable = this.a.newDrawable(resources);
-        noVar.b = newDrawable;
-        newDrawable.setCallback(noVar.e);
-        return noVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        no noVar = new no(null);
-        Drawable newDrawable = this.a.newDrawable(resources, theme);
-        noVar.b = newDrawable;
-        newDrawable.setCallback(noVar.e);
-        return noVar;
+        throw new IllegalStateException("No constant state support for SDK < 24.");
     }
 }

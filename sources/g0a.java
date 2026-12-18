@@ -1,48 +1,47 @@
 // default package
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class g0a implements VideoSink {
-    public volatile hn8 a;
-    public volatile uwc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final du9 f = new du9(this, 9);
-    public final /* synthetic */ j0a h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class g0a extends yz9 {
+    public final Paint c0;
 
-    public g0a(j0a j0aVar) {
-        this.h = j0aVar;
+    public g0a(d1a d1aVar, Rect rect, int i) {
+        super(d1aVar, rect, i);
+        this.c0 = new Paint(1);
     }
 
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    @Override // yz9
+    public final int J() {
+        Rect rect = this.b;
+        return cm.M(12.0f) + rect.top + rect.bottom;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = elapsedRealtime - this.e > 5000;
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            bm.f3(this.f);
-        }
-        hn8 hn8Var = this.a;
-        uwc uwcVar = this.b;
-        if (hn8Var != null) {
-            hn8Var.onFrame(videoFrame);
-        }
-        if (uwcVar != null) {
-            uwcVar.onFrame(videoFrame);
-        }
+    @Override // yz9
+    public final int L() {
+        return cm.M(32.0f);
+    }
+
+    @Override // yz9
+    public final void X(Canvas canvas) {
+        d1a d1aVar = this.a;
+        int i = d1aVar.C;
+        int i2 = d1aVar.S;
+        int i3 = i + i2 + d1aVar.T;
+        Rect rect = this.b;
+        int i4 = rect.left;
+        int i5 = ((i3 - i4) - rect.right) / 2;
+        float f = (((r1 - i5) / 2.0f) - i2) + i4;
+        float M = (cm.M(12.0f) - cm.M(1.0f)) / 2.0f;
+        int u0 = j6c.u0(d1aVar.D() ? j6c.fl : j6c.el, d1aVar.D);
+        Paint paint = this.c0;
+        paint.setColor(u0);
+        RectF rectF = cm.P;
+        rectF.set(f, M, i5 + f, cm.M(1.0f) + M);
+        canvas.drawRoundRect(rectF, cm.M(0.5f), cm.M(0.5f), paint);
     }
 }

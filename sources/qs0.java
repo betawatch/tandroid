@@ -1,32 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class qs0 extends jic {
-    public static final /* synthetic */ int b = 0;
+public final class qs0 implements LocationListener {
+    public final /* synthetic */ LocationManager a;
+    public final /* synthetic */ LocationListener[] b;
+    public final /* synthetic */ yvc c;
+    public final /* synthetic */ ss0 d;
 
-    static {
-        jic.h(new qs0());
+    public qs0(ss0 ss0Var, LocationManager locationManager, LocationListener[] locationListenerArr, yvc yvcVar) {
+        this.d = ss0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = yvcVar;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        rs0 rs0Var = (rs0) view;
-        dfc dfcVar = (dfc) kicVar.H;
-        rs0Var.a.setText(dfcVar.b);
-        rs0Var.b.setText(dfcVar.c);
-        if (rs0Var.c != z) {
-            rs0Var.invalidate();
-        }
-        rs0Var.c = z;
-        rs0Var.setWillNotDraw(!z);
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new rs0(context);
+    @Override // android.location.LocationListener
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(ss0.g(location));
     }
 }

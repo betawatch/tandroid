@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class dae implements iz7 {
-    public static final dae a = new dae();
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        n4c.y(n4c.n(dnd.class, new amd(1)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class dae extends kw5 {
+    public final /* synthetic */ Boolean b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    public dae(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // kw5
+    public final void T(Status status) {
+        amf.a(status, this.b, this.c);
     }
 }

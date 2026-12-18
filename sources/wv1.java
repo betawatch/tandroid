@@ -1,47 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wv1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class wv1 implements lr7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xv1 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ wv1(xv1 xv1Var, byte b) {
+    public /* synthetic */ wv1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = xv1Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // lr7
+    public final void a(int i) {
         byte b = this.a;
-        xv1 xv1Var = this.b;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                xv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = xv1Var.b.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                xv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view2 = xv1Var.b.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
+                TLRPC.Document document = (TLRPC.Document) obj;
+                zw1 zw1Var = ((jw1) obj2).a;
+                if (i > 0 && zw1Var.getParentActivity() != null && zw1Var.fragmentView != null) {
+                    d51.b0(zw1Var).m(ug7.O3(document) ? c51.K : c51.M, i, 0, 0, zw1Var.Ka).j();
                     break;
                 }
                 break;
             default:
-                xv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view3 = xv1Var.b.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
+                ((int[]) obj2)[0] = i;
+                ((of2) obj).run();
                 break;
         }
     }

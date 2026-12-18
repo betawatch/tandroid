@@ -1,78 +1,244 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jt8 extends jo {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ lt8 w;
+public final class jt8 extends a41 {
+    public final LinearLayout a;
+    public final TextView b;
+    public final ei9 c;
+    public final RectF d;
+    private final Path e;
+    public final ym0 f;
+    public ValueAnimator h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public boolean x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jt8(lt8 lt8Var, Context context, byte b) {
-        super(context, true, true, true);
-        this.s = b;
-        this.w = lt8Var;
+    public jt8(Context context, f6c f6cVar, Drawable drawable, SpannableStringBuilder spannableStringBuilder) {
+        super(context, f6cVar);
+        this.d = new RectF();
+        this.e = new Path();
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.s = 1.0f;
+        this.w = 1.0f;
+        setPadding(cm.M(4.0f), cm.M(4.0f), cm.M(4.0f), cm.M(4.0f));
+        setBackground(TLObject.FLAG_31, 24);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setGravity(16);
+        linearLayout.setPadding(cm.M(16.0f), 0, cm.M(16.0f), 0);
+        ei9 ei9Var = new ei9(context);
+        this.c = ei9Var;
+        ei9Var.setImageDrawable(drawable);
+        ei9Var.setColorFilter(-1);
+        linearLayout.addView(ei9Var, zdf.o(24, 24));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 15.0f);
+        textView.setGravity(16);
+        textView.setMaxLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setText(spannableStringBuilder);
+        linearLayout.addView(textView, zdf.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, zdf.e(-1, 48, 17));
+        this.f = new ym0(new td8(this, (byte) 9));
     }
 
-    @Override // jo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        lt8 lt8Var = this.w;
-        switch (b) {
-            case 0:
-                if (lt8Var.P > 0.0f) {
-                    if (lt8Var.O == null) {
-                        lt8Var.O = new nk2(lt8Var.f.getTextColor());
-                    }
-                    int M = (int) ((1.0f - lt8Var.P) * bm.M(24.0f));
-                    lt8Var.O.setBounds(0, M, getWidth(), getHeight() + M);
-                    lt8Var.O.setAlpha((int) (lt8Var.P * 255.0f));
-                    lt8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f = lt8Var.P;
-                if (f < 1.0f) {
-                    if (f == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (lt8Var.P * bm.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (lt8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (lt8Var.P > 0.0f) {
-                    if (lt8Var.O == null) {
-                        lt8Var.O = new nk2(lt8Var.f.getTextColor());
-                    }
-                    int M2 = (int) ((1.0f - lt8Var.P) * bm.M(24.0f));
-                    lt8Var.O.setBounds(0, M2, getWidth(), getHeight() + M2);
-                    lt8Var.O.setAlpha((int) (lt8Var.P * 255.0f));
-                    lt8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f2 = lt8Var.P;
-                if (f2 < 1.0f) {
-                    if (f2 == 0.0f) {
-                        super.onDraw(canvas);
-                        break;
-                    } else {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (lt8Var.P * bm.M(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (lt8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        break;
-                    }
-                }
-                break;
+    public static float h(float f) {
+        return Math.max(0.0f, Math.min(1.0f, f));
+    }
+
+    @Override // a41
+    public final z31 createTransition() {
+        return new it8(this, (byte) 0);
+    }
+
+    @Override // a41, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = (getWidth() - cm.M(8.0f)) * this.n;
+        float M = cm.M(48.0f) * this.r;
+        RectF rectF = this.d;
+        rectF.set((getWidth() - width) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + width) / 2.0f, (getHeight() + M) / 2.0f);
+        this.background.setBounds(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
+        this.background.setAlpha(Math.round(this.w * 255.0f));
+        this.background.draw(canvas);
+        this.background.setAlpha(v18.d4);
+        if (this.s > 0.0f) {
+            canvas.save();
+            this.e.rewind();
+            float f = M / 2.0f;
+            this.e.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.e);
+            float f2 = this.s;
+            ym0 ym0Var = this.f;
+            if (f2 < 1.0f && ym0Var.c == null) {
+                ym0Var.b(getWidth(), getHeight(), 2.0f, cm.M(3.0f));
+            }
+            ym0Var.setBounds(0, 0, getWidth(), getHeight());
+            ym0Var.i = Math.round(this.s * 255.0f);
+            ym0Var.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    public final void g(final boolean z, Runnable runnable, Runnable runnable2, final lx2 lx2Var) {
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.transitionRunningEnter = false;
+        }
+        this.f.a();
+        a41.IN_OUT_OFFSET_Y.b(this, 0.0f);
+        runnable.run();
+        final boolean z2 = z && this.x;
+        byte b = 2;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, z2 ? 220.0f : z ? 320.0f : 180.0f);
+        this.h = ofFloat;
+        ofFloat.setDuration(z2 ? 220L : z ? 320L : 180L);
+        this.h.setInterpolator(null);
+        this.h.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ht8
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                jt8.this.i(z2, lx2Var, z, valueAnimator2);
+            }
+        });
+        this.h.addListener(new sf8(this, runnable2, b));
+        if (z2) {
+            this.w = 1.0f;
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            setAlpha(0.0f);
+            setScaleX(0.92f);
+            setScaleY(0.92f);
+            if (Build.VERSION.SDK_INT >= 31) {
+                setRenderEffect(null);
+            }
+        } else if (z) {
+            this.w = 0.0f;
+            this.s = 0.0f;
+            this.r = 0.0f;
+            this.n = 0.0f;
+        } else {
+            setAlpha(1.0f);
+            setScaleX(1.0f);
+            setScaleY(1.0f);
+        }
+        this.h.start();
+    }
+
+    @Override // a41
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public final /* synthetic */ void i(boolean z, lx2 lx2Var, boolean z2, ValueAnimator valueAnimator) {
+        RenderEffect renderEffect;
+        Shader.TileMode tileMode;
+        Float valueOf = Float.valueOf(0.0f);
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        if (z) {
+            float pow = 1.0f - ((float) Math.pow(1.0f - h(floatValue / 220.0f), 3.0d));
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            this.w = 1.0f;
+            setAlpha(pow);
+            float f = (pow * 0.08f) + 0.92f;
+            setScaleX(f);
+            setScaleY(f);
+            lx2Var.accept(valueOf);
+            invalidate();
+            return;
+        }
+        if (z2) {
+            if (floatValue <= 200.0f) {
+                float h = 1.0f - h(floatValue / 200.0f);
+                this.n = (1.0f - (h * h)) * 1.027027f;
+            } else {
+                float h2 = 1.0f - h((floatValue - 200.0f) / 120.0f);
+                this.n = y40.y(h2, 0.027027028f, h2, 1.0f);
+            }
+            this.r = floatValue < 160.0f ? 1.0f - ((float) Math.pow(1.0f - (floatValue / 160.0f), 3.0d)) : (((float) Math.sin(h((floatValue - 160.0f) / 160.0f) * 3.141592653589793d)) / 48.0f) + 1.0f;
+            this.s = h((floatValue - 130.0f) / 70.0f);
+            this.w = h(floatValue / 160.0f);
+        } else {
+            this.s = 1.0f - h(floatValue / 60.0f);
+            float h3 = h(floatValue / 150.0f);
+            this.n = 1.0f - (((float) Math.pow(h3, 0.7d)) * 0.8783784f);
+            this.r = fr1.f(h3, 0.625f, h3, 1.0f);
+            this.w = (1.0f - h((floatValue - 150.0f) / 30.0f)) * (1.0f - (h3 * 0.15f));
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            float h4 = z2 ? (1.0f - h(floatValue / 160.0f)) * cm.M(6.0f) : (h(floatValue / 180.0f) + 1.0f) * cm.M(3.0f);
+            if (h4 > 0.01f) {
+                tileMode = Shader.TileMode.DECAL;
+                renderEffect = RenderEffect.createBlurEffect(h4, h4, tileMode);
+            } else {
+                renderEffect = null;
+            }
+            setRenderEffect(renderEffect);
+        }
+        lx2Var.accept(valueOf);
+        invalidate();
+    }
+
+    public final /* synthetic */ void j(Canvas canvas, int i) {
+        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i);
+        drawChild(canvas, this.a, getDrawingTime());
+        canvas.restoreToCount(saveLayerAlpha);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.h = null;
+        }
+        this.f.a();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(cm.M(304.0f), Math.max(0, View.MeasureSpec.getSize(i) - cm.M(24.0f)));
+        if (this.x) {
+            TextView textView = this.b;
+            int ceil = (int) Math.ceil(Layout.getDesiredWidth(textView.getText(), textView.getPaint()));
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            LinearLayout linearLayout = this.a;
+            min = Math.min(min, cm.M(24.0f) + linearLayout.getPaddingRight() + linearLayout.getPaddingLeft() + paddingRight + ((LinearLayout.LayoutParams) textView.getLayoutParams()).leftMargin + ceil);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // a41
+    public final void onShow() {
+        super.onShow();
+        this.c.d();
     }
 }

@@ -1,198 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Collections;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uz implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class uz implements Iterable, Cloneable {
+    public static final String[] d = new String[0];
+    public int a = 0;
+    public String[] b;
+    public String[] c;
 
-    public /* synthetic */ uz(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public uz() {
+        String[] strArr = d;
+        this.b = strArr;
+        this.c = strArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        byte b2 = 3;
-        int i2 = -1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                e00 e00Var = (e00) obj;
-                e00Var.Y1.setTranslationX(e00Var.X1.getAnimatedWidth() + bm.M(28.0f));
-                break;
-            case 1:
-                ((w00) obj).onBackPressed();
-                break;
-            case 2:
-                wl4 wl4Var = (wl4) obj;
-                ((Context) wl4Var.b).unregisterReceiver((z00) wl4Var.c);
-                break;
-            case 3:
-                z00 z00Var = (z00) obj;
-                if (z00Var.c.a) {
-                    z00Var.a.a.v1(3, false);
-                    break;
-                }
-                break;
-            case 4:
-                ((e10) obj).o();
-                break;
-            case 5:
-                ((o30) obj).n.n1.setVisibility(8);
-                break;
-            case 6:
-                xe6 xe6Var = (xe6) obj;
-                xe6Var.getClass();
-                if (Thread.currentThread() == xe6Var.a) {
-                    xe6Var.e(-1, new g10(b2));
-                    break;
-                }
-                break;
-            case 7:
-                ((i80) ((j80) obj).d).w();
-                break;
-            case 8:
-                md0 md0Var = (md0) obj;
-                if (!md0Var.x) {
-                    md0Var.x = true;
-                    m3a.d(new c(md0Var, (byte) 13));
-                    break;
-                }
-                break;
-            case 9:
-                me0 me0Var = (me0) obj;
-                me0Var.b.h3.O(true);
-                me0Var.a0(true);
-                break;
-            case 10:
-                rf0 rf0Var = (rf0) obj;
-                new c9b(rf0Var.getContext(), rf0Var.b).show();
-                break;
-            case 11:
-                try {
-                    ((Bitmap) obj).recycle();
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 12:
-                gm0 gm0Var = (gm0) obj;
-                gm0Var.o = true;
-                gm0Var.d.invalidate();
-                break;
-            case 13:
-                fm0 fm0Var = (fm0) obj;
-                if (!fm0Var.a) {
-                    gm0 gm0Var2 = fm0Var.d;
-                    Bitmap[] bitmapArr = gm0Var2.g;
-                    Canvas[] canvasArr = gm0Var2.h;
-                    gm0Var2.g = gm0Var2.f;
-                    gm0Var2.h = gm0Var2.i;
-                    gm0Var2.f = bitmapArr;
-                    gm0Var2.i = canvasArr;
-                    gm0Var2.k = false;
-                    n91 n91Var = gm0Var2.d;
-                    if (n91Var != null) {
-                        n91Var.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 14:
-                cn0 cn0Var = ((hn0) obj).t;
-                if (cn0Var != null) {
-                    cn0Var.d();
-                    break;
-                }
-                break;
-            case 15:
-                cn0 cn0Var2 = (cn0) obj;
-                cn0Var2.o = (Bitmap) cn0Var2.n.c;
-                cn0Var2.d();
-                break;
-            case 16:
-                mn0 mn0Var = (mn0) obj;
-                int i3 = 0;
-                while (true) {
-                    if (i3 < mn0Var.a.getChildCount()) {
-                        View childAt = mn0Var.a.getChildAt(i3);
-                        mn0Var.a.getClass();
-                        i2 = RecyclerView.T(childAt);
-                        if (i2 < 0) {
-                            i3++;
-                        } else {
-                            i = childAt.getTop();
-                        }
-                    } else {
-                        i = 0;
-                    }
-                }
-                mn0Var.a.h3.O(true);
-                za zaVar = mn0Var.a;
-                if (i2 < 0) {
-                    zaVar.g3.g1(0, 0);
-                    break;
-                } else {
-                    zaVar.g3.g1(i2, i);
-                    break;
-                }
-            case 17:
-                gb gbVar = ((mn0) ((ln0) obj).c).f;
-                if (gbVar != null) {
-                    gbVar.d();
-                    break;
-                }
-                break;
-            case 18:
-                ((cp0) obj).a(null);
-                break;
-            case 19:
-                ((fp0) obj).a(null);
-                break;
-            case 20:
-                ((o85) obj).a(Collections.EMPTY_LIST);
-                break;
-            case 21:
-                ((rq0) obj).invalidateSelf();
-                break;
-            case 22:
-                ((sq0) obj).invalidateSelf();
-                break;
-            case 23:
-                ((uq0) obj).d();
-                break;
-            case 24:
-                hr0 hr0Var = (hr0) obj;
-                bm.r(hr0Var.b0);
-                hr0Var.N = false;
-                hr0Var.invalidate();
-                break;
-            case 25:
-                ((gr0) obj).invalidateSelf();
-                break;
-            case 26:
-                ps0 ps0Var = (ps0) obj;
-                npa npaVar = ps0Var.a0;
-                rfb rfbVar = ps0Var.a;
-                npaVar.a(rfbVar == null ? "" : rfbVar.E);
-                break;
-            case 27:
-                ((at0) obj).f();
-                break;
-            case 28:
-            default:
-                ((bt0) obj).c();
-                break;
+    public final Object clone() {
+        try {
+            uz uzVar = (uz) super.clone();
+            uzVar.a = this.a;
+            String[] strArr = this.b;
+            int i = this.a;
+            String[] strArr2 = new String[i];
+            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
+            this.b = strArr2;
+            String[] strArr3 = this.c;
+            int i2 = this.a;
+            String[] strArr4 = new String[i2];
+            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+            this.c = strArr4;
+            return uzVar;
+        } catch (CloneNotSupportedException e) {
+            nhc.n(e);
+            return null;
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || uz.class != obj.getClass()) {
+            return false;
+        }
+        uz uzVar = (uz) obj;
+        if (this.a == uzVar.a && Arrays.equals(this.b, uzVar.b)) {
+            return Arrays.equals(this.c, uzVar.c);
+        }
+        return false;
+    }
+
+    public final int f(String str) {
+        if (str == null) {
+            nn6.k("Object must not be null");
+            return 0;
+        }
+        for (int i = 0; i < this.a; i++) {
+            if (str.equals(this.b[i])) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new v2(this);
     }
 }

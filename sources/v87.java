@@ -1,343 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.ActionProvider;
-import android.view.CollapsibleActionView;
-import android.view.ContextMenu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-import android.view.View;
-import java.lang.reflect.Method;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class v87 extends yp implements MenuItem {
-    public final bqb c;
-    public Method d;
+public final class v87 {
+    public final oa7 a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final u87 e;
+    public final Bundle f;
 
-    public v87(Context context, bqb bqbVar) {
-        super(context);
-        if (bqbVar != null) {
-            this.c = bqbVar;
-        } else {
-            ji6.j("Wrapped Object can not be null.");
-            throw null;
+    public v87(oa7 oa7Var, int i, int i2, boolean z, u87 u87Var, Bundle bundle) {
+        this.a = oa7Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = u87Var;
+        this.f = bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof v87)) {
+            return false;
         }
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean collapseActionView() {
-        return this.c.collapseActionView();
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean expandActionView() {
-        return this.c.expandActionView();
-    }
-
-    @Override // android.view.MenuItem
-    public final ActionProvider getActionProvider() {
-        s87 b = this.c.b();
-        if (b instanceof s87) {
-            return b.a;
+        if (this == obj) {
+            return true;
         }
-        return null;
+        v87 v87Var = (v87) obj;
+        u87 u87Var = v87Var.e;
+        u87 u87Var2 = this.e;
+        return (u87Var2 == null && u87Var == null) ? this.a.equals(v87Var.a) : Objects.equals(u87Var2, u87Var);
     }
 
-    @Override // android.view.MenuItem
-    public final View getActionView() {
-        View actionView = this.c.getActionView();
-        return actionView instanceof t87 ? (View) ((t87) actionView).a : actionView;
+    public final int hashCode() {
+        return Objects.hash(this.e, this.a);
     }
 
-    @Override // android.view.MenuItem
-    public final int getAlphabeticModifiers() {
-        return this.c.getAlphabeticModifiers();
-    }
-
-    @Override // android.view.MenuItem
-    public final char getAlphabeticShortcut() {
-        return this.c.getAlphabeticShortcut();
-    }
-
-    @Override // android.view.MenuItem
-    public final CharSequence getContentDescription() {
-        return this.c.getContentDescription();
-    }
-
-    @Override // android.view.MenuItem
-    public final int getGroupId() {
-        return this.c.getGroupId();
-    }
-
-    @Override // android.view.MenuItem
-    public final Drawable getIcon() {
-        return this.c.getIcon();
-    }
-
-    @Override // android.view.MenuItem
-    public final ColorStateList getIconTintList() {
-        return this.c.getIconTintList();
-    }
-
-    @Override // android.view.MenuItem
-    public final PorterDuff.Mode getIconTintMode() {
-        return this.c.getIconTintMode();
-    }
-
-    @Override // android.view.MenuItem
-    public final Intent getIntent() {
-        return this.c.getIntent();
-    }
-
-    @Override // android.view.MenuItem
-    public final int getItemId() {
-        return this.c.getItemId();
-    }
-
-    @Override // android.view.MenuItem
-    public final ContextMenu.ContextMenuInfo getMenuInfo() {
-        return this.c.getMenuInfo();
-    }
-
-    @Override // android.view.MenuItem
-    public final int getNumericModifiers() {
-        return this.c.getNumericModifiers();
-    }
-
-    @Override // android.view.MenuItem
-    public final char getNumericShortcut() {
-        return this.c.getNumericShortcut();
-    }
-
-    @Override // android.view.MenuItem
-    public final int getOrder() {
-        return this.c.getOrder();
-    }
-
-    @Override // android.view.MenuItem
-    public final SubMenu getSubMenu() {
-        return this.c.getSubMenu();
-    }
-
-    @Override // android.view.MenuItem
-    public final CharSequence getTitle() {
-        return this.c.getTitle();
-    }
-
-    @Override // android.view.MenuItem
-    public final CharSequence getTitleCondensed() {
-        return this.c.getTitleCondensed();
-    }
-
-    @Override // android.view.MenuItem
-    public final CharSequence getTooltipText() {
-        return this.c.getTooltipText();
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean hasSubMenu() {
-        return this.c.hasSubMenu();
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isActionViewExpanded() {
-        return this.c.isActionViewExpanded();
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isCheckable() {
-        return this.c.isCheckable();
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isChecked() {
-        return this.c.isChecked();
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isEnabled() {
-        return this.c.isEnabled();
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isVisible() {
-        return this.c.isVisible();
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setActionProvider(ActionProvider actionProvider) {
-        s87 s87Var = new s87(this, actionProvider);
-        if (actionProvider == null) {
-            s87Var = null;
-        }
-        this.c.a(s87Var);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setActionView(int i) {
-        bqb bqbVar = this.c;
-        bqbVar.setActionView(i);
-        View actionView = bqbVar.getActionView();
-        if (actionView instanceof CollapsibleActionView) {
-            bqbVar.setActionView(new t87(actionView));
-        }
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setAlphabeticShortcut(char c) {
-        this.c.setAlphabeticShortcut(c);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setCheckable(boolean z) {
-        this.c.setCheckable(z);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setChecked(boolean z) {
-        this.c.setChecked(z);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setContentDescription(CharSequence charSequence) {
-        this.c.setContentDescription(charSequence);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setEnabled(boolean z) {
-        this.c.setEnabled(z);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIcon(Drawable drawable) {
-        this.c.setIcon(drawable);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIconTintList(ColorStateList colorStateList) {
-        this.c.setIconTintList(colorStateList);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
-        this.c.setIconTintMode(mode);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIntent(Intent intent) {
-        this.c.setIntent(intent);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setNumericShortcut(char c) {
-        this.c.setNumericShortcut(c);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.c.setOnActionExpandListener(onActionExpandListener != null ? new u87(this, onActionExpandListener) : null);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c.setOnMenuItemClickListener(onMenuItemClickListener != null ? new ypb(this, onMenuItemClickListener) : null);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setShortcut(char c, char c2) {
-        this.c.setShortcut(c, c2);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final void setShowAsAction(int i) {
-        this.c.setShowAsAction(i);
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setShowAsActionFlags(int i) {
-        this.c.setShowAsActionFlags(i);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTitle(CharSequence charSequence) {
-        this.c.setTitle(charSequence);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTitleCondensed(CharSequence charSequence) {
-        this.c.setTitleCondensed(charSequence);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTooltipText(CharSequence charSequence) {
-        this.c.setTooltipText(charSequence);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setVisible(boolean z) {
-        return this.c.setVisible(z);
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setAlphabeticShortcut(char c, int i) {
-        this.c.setAlphabeticShortcut(c, i);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIcon(int i) {
-        this.c.setIcon(i);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setNumericShortcut(char c, int i) {
-        this.c.setNumericShortcut(c, i);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
-        this.c.setShortcut(c, c2, i, i2);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTitle(int i) {
-        this.c.setTitle(i);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setActionView(View view) {
-        if (view instanceof CollapsibleActionView) {
-            view = new t87(view);
-        }
-        this.c.setActionView(view);
-        return this;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
+        oa7 oa7Var = this.a;
+        sb.append(oa7Var.a.a);
+        sb.append(", uid=");
+        return cyb.h(sb, oa7Var.a.c, "}");
     }
 }

@@ -9,7 +9,7 @@ import java.util.logging.Level;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class q6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,33 +38,33 @@ public final class q6 implements Runnable {
                 }
                 break;
             case 1:
-                cd2 cd2Var = (cd2) this.d;
+                fe2 fe2Var = (fe2) this.d;
                 ArrayList arrayList = (ArrayList) this.c;
                 int size = arrayList.size();
                 while (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    ue3 ue3Var = (ue3) obj;
-                    cd2Var.S(ue3Var.a, ue3Var, this.b);
+                    og3 og3Var = (og3) obj;
+                    fe2Var.S(og3Var.a, og3Var, this.b);
                 }
                 arrayList.clear();
-                cd2Var.u.remove(arrayList);
+                fe2Var.u.remove(arrayList);
                 break;
             default:
                 try {
-                    ((er7) this.d).a.bind(new InetSocketAddress(61578));
+                    ((hx7) this.d).a.bind(new InetSocketAddress(61578));
                     this.b = true;
                     do {
                         try {
-                            Socket accept = ((er7) this.d).a.accept();
+                            Socket accept = ((hx7) this.d).a.accept();
                             accept.setSoTimeout(5000);
                             InputStream inputStream = accept.getInputStream();
-                            er7 er7Var = (er7) this.d;
-                            er7Var.c.u(new wq7(er7Var, inputStream, accept));
+                            hx7 hx7Var = (hx7) this.d;
+                            hx7Var.c.E(new ax7(hx7Var, inputStream, accept));
                         } catch (IOException e) {
-                            er7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
+                            hx7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
                         }
-                    } while (!((er7) this.d).a.isClosed());
+                    } while (!((hx7) this.d).a.isClosed());
                 } catch (IOException e2) {
                     this.c = e2;
                     return;
@@ -72,9 +72,9 @@ public final class q6 implements Runnable {
         }
     }
 
-    public q6(er7 er7Var) {
+    public q6(hx7 hx7Var) {
         this.a = (byte) 2;
-        this.d = er7Var;
+        this.d = hx7Var;
         this.b = false;
     }
 }

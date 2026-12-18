@@ -1,22 +1,39 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class u35 extends FrameLayout {
-    public View a;
-    public TextView b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class u35 {
+    public final List a;
+    public final boolean b;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public u35(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (list.isEmpty()) {
+            nn6.k("credentialOptions should not be empty");
+            throw null;
+        }
+        if (list.size() > 1) {
+            List list2 = list;
+            int i = 0;
+            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                Iterator it = list2.iterator();
+                while (it.hasNext()) {
+                    if ((((h63) it.next()) instanceof w35) && (i = i + 1) < 0) {
+                        throw new ArithmeticException("Count overflow has happened.");
+                    }
+                }
+            }
+            if (i > 0 && i != this.a.size()) {
+                nn6.k("Digital Credential Option cannot be used with other credential option.");
+                throw null;
+            }
+            for (h63 h63Var : this.a) {
+            }
+        }
     }
 }

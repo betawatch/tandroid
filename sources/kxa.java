@@ -1,60 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class kxa extends rb6 {
-    public final f73 r;
-    public int s;
-    public float t;
+public final /* synthetic */ class kxa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ee[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public kxa(Context context) {
-        super(context);
-        this.r = f73.f;
-        this.t = 1.0f;
+    public /* synthetic */ kxa(ee[] eeVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = eeVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // rb6, dh9
-    public final void g(View view, ch9 ch9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            ch9Var.b(-j, -k, m, this.r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        ee[] eeVarArr = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                ee eeVar = eeVarArr[0];
+                if (eeVar != null) {
+                    eeVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: owa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    eeVarArr[0].show();
+                    break;
+                }
+                break;
+            default:
+                ee eeVar2 = eeVarArr[0];
+                if (eeVar2 != null) {
+                    final byte b3 = 1;
+                    eeVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: owa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    eeVarArr[0].show();
+                    break;
+                }
+                break;
         }
-        bm.g3(new jxa(this, (byte) 0), Math.max(0, m));
-    }
-
-    @Override // rb6
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override // rb6
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override // rb6
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), uv7.f2) * this.t);
-    }
-
-    @Override // rb6
-    public final void q(ch9 ch9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            ch9Var.d = this.a;
-            h();
-            return;
-        }
-        dh9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        ch9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
     }
 }

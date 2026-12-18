@@ -1,40 +1,87 @@
 // default package
 
-import android.view.View;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LanguageSelectActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class le implements View.OnClickListener {
+public final /* synthetic */ class le implements wd, ke8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dj2 b;
+    public final /* synthetic */ LaunchActivity b;
 
-    public /* synthetic */ le(dj2 dj2Var, byte b) {
+    public /* synthetic */ le(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = dj2Var;
+        this.b = launchActivity;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // ke8
+    public final void b(me8 me8Var) {
+        String str = LaunchActivity.G1;
+        hwa.B = false;
+        LaunchActivity launchActivity = this.b;
+        Intent intent = launchActivity.N0;
+        if (intent != null) {
+            launchActivity.V(intent, launchActivity.O0, launchActivity.P0, true, null, false, true);
+            launchActivity.N0 = null;
+        }
+        launchActivity.s0.getView().setVisibility(0);
+        launchActivity.s0.V(true, true);
+        ActionBarLayout actionBarLayout = launchActivity.s0;
+        e lastFragment = actionBarLayout.getLastFragment();
+        if (lastFragment != null) {
+            lastFragment.setTitleOverlayText(actionBarLayout.Q0, actionBarLayout.R0, actionBarLayout.S0);
+        }
+        if (cm.R1()) {
+            ActionBarLayout actionBarLayout2 = launchActivity.t0;
+            if (actionBarLayout2 != null) {
+                actionBarLayout2.V(true, true);
+                if (launchActivity.t0.getView().getVisibility() == 4) {
+                    launchActivity.t0.getView().setVisibility(0);
+                }
+            }
+            ActionBarLayout actionBarLayout3 = launchActivity.u0;
+            if (actionBarLayout3 != null) {
+                actionBarLayout3.V(true, true);
+                launchActivity.u0.getView().setVisibility(0);
+            }
+        }
+        v18.e().k(v18.q0, me8Var);
+        try {
+            t38.n(ztc.w0).Y();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // wd
+    public final void p(ee eeVar, int i) {
         byte b = this.a;
-        dj2 dj2Var = this.b;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                dj2Var.c(!dj2Var.b(), true);
-                break;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    launchActivity.startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
             case 1:
-                dj2Var.c(!dj2Var.b(), true);
+                launchActivity.t0(new LanguageSelectActivity());
                 break;
             case 2:
-                dj2Var.c(!dj2Var.b(), true);
-                break;
-            case 3:
-                dj2Var.c(!dj2Var.b(), true);
-                break;
-            case 4:
-                dj2Var.c(!dj2Var.b(), true);
+                launchActivity.t0(new c91());
                 break;
             default:
-                dj2Var.c(!dj2Var.b(), true);
+                String str = LaunchActivity.G1;
+                ep7.s1(launchActivity.S).K3(2);
                 break;
         }
     }

@@ -1,15 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class y77 {
-    public final TLRPC.Document a;
-    public final Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class y77 extends z77 {
+    public final Object a = new Object();
+    public Executor b;
+    public ah3 c;
+    public d77 d;
+    public ArrayList e;
 
-    public y77(Object obj, TLRPC.Document document) {
-        this.a = document;
-        this.b = obj;
+    public String j() {
+        return null;
     }
+
+    public String k() {
+        return null;
+    }
+
+    public final void l(d77 d77Var, ArrayList arrayList) {
+        if (d77Var == null) {
+            ild.c("groupRoute must not be null");
+            return;
+        }
+        synchronized (this.a) {
+            Executor executor = this.b;
+            if (executor != null) {
+                executor.execute(new w77(this, this.c, d77Var, arrayList, (byte) 1));
+            } else {
+                this.d = d77Var;
+                this.e = new ArrayList(arrayList);
+            }
+        }
+    }
+
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

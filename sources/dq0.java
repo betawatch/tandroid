@@ -2,352 +2,246 @@
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Build;
-import android.security.keystore.KeyGenParameterSpec;
-import android.text.TextUtils;
-import android.util.Pair;
-import java.nio.charset.StandardCharsets;
-import java.security.KeyStore;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
-import javax.crypto.spec.IvParameterSpec;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import j$.util.Objects;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class dq0 {
-    public static final WeakHashMap k = new WeakHashMap();
-    public static KeyStore l;
-    public final Context a;
-    public final int b;
-    public final long c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public String g;
-    public String h;
-    public bw9 i;
-    public xg2 j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class dq0 extends oa {
+    public final /* synthetic */ kq0 d;
 
-    public dq0(Context context, int i, long j) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        f();
+    public dq0(kq0 kq0Var) {
+        this.d = kq0Var;
     }
 
-    public static void a() {
-        Context context = a.b;
-        if (context == null) {
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return ((jq0) this.d.g0.get(co9Var.b())).b;
+    }
+
+    @Override // gn9
+    public final int b() {
+        return this.d.g0.size();
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        return ((jq0) this.d.g0.get(i)).a;
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        kq0 kq0Var;
+        int i2;
+        int i3 = co9Var.f;
+        if (i3 == 4 || i3 == 14 || i3 == 15) {
             return;
         }
-        for (int i = 0; i < 4; i++) {
-            context.getSharedPreferences("2botbiometry_" + i, 0).edit().clear().apply();
-        }
-        k.clear();
-    }
-
-    public static dq0 b(Context context, int i, long j) {
-        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
-        WeakHashMap weakHashMap = k;
-        dq0 dq0Var = (dq0) weakHashMap.get(pair);
-        if (dq0Var != null) {
-            return dq0Var;
-        }
-        dq0 dq0Var2 = new dq0(context, i, j);
-        weakHashMap.put(pair, dq0Var2);
-        return dq0Var2;
-    }
-
-    public static void c(Activity activity, int i, cnc cncVar) {
-        int i2 = 0;
-        SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
-        ArrayList arrayList = new ArrayList();
-        Iterator<Map.Entry<String, ?>> it = sharedPreferences.getAll().entrySet().iterator();
-        while (it.hasNext()) {
-            String key = it.next().getKey();
-            if (key.endsWith("_requested")) {
-                try {
-                    arrayList.add(Long.valueOf(Long.parseLong(key.substring(0, key.length() - 10))));
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                }
-            }
-        }
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Long l2 = (Long) obj;
-            dq0 b = b(activity, i, l2.longValue());
-            if (b.e && b.f) {
-                hashMap.put(l2, Boolean.valueOf(!b.d));
-            }
-        }
-        if (arrayList.isEmpty()) {
-            cncVar.a(new ArrayList());
-        } else {
-            cm7.a0(i).a.b(new pv6(i, arrayList, hashMap, cncVar));
-        }
-    }
-
-    public final SecretKey d() {
-        if (l == null) {
-            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-            l = keyStore;
-            keyStore.load(null);
-        }
-        KeyStore keyStore2 = l;
-        StringBuilder sb = new StringBuilder("9bot_");
-        long j = this.c;
-        sb.append(j);
-        if (keyStore2.containsAlias(sb.toString())) {
-            return (SecretKey) l.getKey("9bot_" + j, null);
-        }
-        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(g37.n(j, "9bot_"), 3);
-        builder.setBlockModes("CBC");
-        builder.setEncryptionPaddings("PKCS7Padding");
-        builder.setUserAuthenticationRequired(true);
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            builder.setUserAuthenticationParameters(60, 2);
-        }
-        if (i >= 24) {
-            builder.setInvalidatedByBiometricEnrollment(true);
-        }
-        KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-        keyGenerator.init(builder.build());
-        return keyGenerator.generateKey();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0033  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x002a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final JSONObject e() {
-        String str;
-        String string;
-        JSONObject jSONObject = new JSONObject();
-        Context context = this.a;
-        try {
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        if (new pk0(new ok0(context, (byte) 0)).a(15) == 0) {
-            str = "unknown";
-            if (str == null) {
-                jSONObject.put("available", true);
-                jSONObject.put(TeXSymbolParser.TYPE_ATTR, str);
-            } else {
-                jSONObject.put("available", false);
-            }
-            jSONObject.put("access_requested", this.f);
-            jSONObject.put("access_granted", (this.e || this.d) ? false : true);
-            jSONObject.put("token_saved", !TextUtils.isEmpty(this.g));
-            SharedPreferences sharedPreferences = context.getSharedPreferences("2botbiometry_" + this.b, 0);
-            StringBuilder sb = new StringBuilder("device_id");
-            long j = this.c;
-            sb.append(j);
-            string = sharedPreferences.getString(sb.toString(), null);
-            if (string == null) {
-                byte[] bArr = new byte[32];
-                new SecureRandom().nextBytes(bArr);
-                SharedPreferences.Editor edit = sharedPreferences.edit();
-                String n = g37.n(j, "device_id");
-                string = Utilities.f(bArr);
-                edit.putString(n, string).apply();
-            }
-            jSONObject.put("device_id", string);
-            return jSONObject;
-        }
-        str = null;
-        if (str == null) {
-        }
-        jSONObject.put("access_requested", this.f);
-        jSONObject.put("access_granted", (this.e || this.d) ? false : true);
-        jSONObject.put("token_saved", !TextUtils.isEmpty(this.g));
-        SharedPreferences sharedPreferences2 = context.getSharedPreferences("2botbiometry_" + this.b, 0);
-        StringBuilder sb2 = new StringBuilder("device_id");
-        long j2 = this.c;
-        sb2.append(j2);
-        string = sharedPreferences2.getString(sb2.toString(), null);
-        if (string == null) {
-        }
-        jSONObject.put("device_id", string);
-        return jSONObject;
-    }
-
-    public final void f() {
-        SharedPreferences o = ds1.o(new StringBuilder("2botbiometry_"), this.b, this.a, 0);
-        long j = this.c;
-        this.g = o.getString(String.valueOf(j), null);
-        this.h = o.getString(String.valueOf(j) + "_iv", null);
-        boolean z = true;
-        boolean z2 = this.g != null;
-        this.e = z2;
-        if (!z2) {
-            if (!o.getBoolean(j + "_requested", false)) {
-                z = false;
-            }
-        }
-        this.f = z;
-        this.d = o.getBoolean(j + "_disabled", false);
-    }
-
-    public final rk0 g(boolean z) {
-        try {
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-            SecretKey d = d();
-            if (z) {
-                cipher.init(2, d, new IvParameterSpec(Utilities.v(this.h)));
-            } else {
-                cipher.init(1, d);
-            }
-            return new rk0(cipher);
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
-        }
-    }
-
-    public final void h(String str, boolean z, String str2, xmc xmcVar) {
-        int i;
-        this.j = null;
-        try {
-            if (this.i == null) {
-                this.i = new bw9(LaunchActivity.I1, td.g(this.a), new bq0(this, (byte) 0));
-            }
-            rk0 g = g(z);
-            TLRPC.User X1 = oj7.s1(this.b).X1(Long.valueOf(this.c));
-            sk0 sk0Var = new sk0();
-            sk0Var.a = wlc.r(X1);
-            sk0Var.c = ki6.M0(2131753742, null);
-            sk0Var.d = (byte) 15;
-            if (!TextUtils.isEmpty(str)) {
-                sk0Var.b = str;
-            }
-            sk0 a = sk0Var.a();
-            if (g != null) {
-                Cipher cipher = g.b;
-                if (!z && Build.VERSION.SDK_INT >= 30) {
-                    try {
-                        if (TextUtils.isEmpty(str2)) {
-                            this.g = null;
-                        } else {
-                            this.g = Utilities.f(cipher.doFinal(str2.getBytes(StandardCharsets.UTF_8)));
-                            this.h = Utilities.f(cipher.getIV());
-                        }
-                        i();
-                        xmcVar.a(Boolean.TRUE, null, null);
-                        return;
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                        g = g(z);
-                    }
-                }
-            }
-            this.j = new xg2((Object) xmcVar, (Object) ((g == null || Build.VERSION.SDK_INT >= 30) ? null : g), (byte) 3);
-            if (g == null || (i = Build.VERSION.SDK_INT) >= 30) {
-                this.i.x(a, null);
+        if (i3 == 1 || i3 == 12 || i3 == 16) {
+            ym1 ym1Var = (ym1) co9Var.a;
+            ym1Var.setTitle(((jq0) this.d.g0.get(i)).c);
+            ym1Var.c(false);
+            if (co9Var.f == 12) {
+                ym1Var.setPadding(cm.M(3.0f), ym1Var.getPaddingTop(), ym1Var.getPaddingRight(), ym1Var.getPaddingBottom());
                 return;
             }
-            bw9 bw9Var = this.i;
-            bw9Var.getClass();
-            int a2 = p3e.a(a, g);
-            if ((a2 & uv7.d4) == 255) {
-                ji6.j("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
-            } else if (i >= 30 || !p3e.b(a2)) {
-                bw9Var.x(a, g);
-            } else {
-                ji6.j("Crypto-based authentication is not supported for device credential prior to API 30.");
-            }
-        } catch (Exception e2) {
-            cg4.g(e2, true);
-            xmcVar.a(Boolean.FALSE, null, null);
+            return;
         }
-    }
-
-    public final void i() {
-        SharedPreferences.Editor edit = this.a.getSharedPreferences("2botbiometry_" + this.b, 0).edit();
-        boolean z = this.f;
-        long j = this.c;
-        if (z) {
-            edit.putBoolean(j + "_requested", true);
-        } else {
-            edit.remove(j + "_requested");
-        }
-        if (this.e) {
-            String valueOf = String.valueOf(j);
-            String str = this.g;
-            if (str == null) {
-                str = "";
-            }
-            edit.putString(valueOf, str);
-            String str2 = String.valueOf(j) + "_iv";
-            String str3 = this.h;
-            edit.putString(str2, str3 != null ? str3 : "");
-        } else {
-            edit.remove(String.valueOf(j));
-            edit.remove(String.valueOf(j) + "_iv");
-        }
-        if (this.d) {
-            edit.putBoolean(j + "_disabled", true);
-        } else {
-            edit.remove(j + "_disabled");
-        }
-        edit.apply();
-    }
-
-    public final void j(String str, final String str2, final rd rdVar) {
-        h(str, false, str2, new xmc() { // from class: aq0
-            @Override // xmc
-            public final void a(Object obj, Object obj2, Object obj3) {
-                String str3 = str2;
-                Boolean bool = (Boolean) obj;
-                qk0 qk0Var = (qk0) obj2;
-                rk0 rk0Var = (rk0) obj3;
-                dq0 dq0Var = dq0.this;
-                dq0Var.getClass();
-                if (qk0Var != null) {
-                    try {
-                        if (TextUtils.isEmpty(str3)) {
-                            dq0Var.g = null;
-                            dq0Var.h = null;
-                        } else {
-                            if (Build.VERSION.SDK_INT >= 30) {
-                                rk0Var = dq0Var.g(false);
-                            }
-                            if (rk0Var == null) {
-                                throw new RuntimeException("No cryptoObject found");
-                            }
-                            Cipher cipher = rk0Var.b;
-                            dq0Var.g = Utilities.f(cipher.doFinal(str3.getBytes(StandardCharsets.UTF_8)));
-                            dq0Var.h = Utilities.f(cipher.getIV());
-                        }
-                        dq0Var.i();
-                    } catch (Exception e) {
-                        cg4.g(e, true);
-                        bool = Boolean.FALSE;
-                    }
+        if (i3 == 0) {
+            ijb ijbVar = (ijb) co9Var.a;
+            ijbVar.a(Integer.toString(this.d.X.level), 0, null, on6.M0(2131753146, null));
+            kq0 kq0Var2 = this.d;
+            TL_stats.TL_statsPercentValue tL_statsPercentValue = kq0Var2.X.premium_audience;
+            if (tL_statsPercentValue != null) {
+                double d = tL_statsPercentValue.total;
+                if (d != 0.0d) {
+                    ijbVar.a("≈" + ((int) this.d.X.premium_audience.part), 1, String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%"), on6.M0(dg2.V(this.d.m0) ? 2131746537 : 2131746647, null));
+                    ijbVar.a(String.valueOf(this.d.X.boosts), 2, null, on6.M0(2131753149, null));
+                    TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.d.X;
+                    ijbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, on6.M0(2131753144, null));
+                    ijbVar.setPadding(cm.M(23.0f), ijbVar.getPaddingTop(), cm.M(23.0f), ijbVar.getPaddingBottom());
+                    return;
                 }
-                rdVar.a(bool);
             }
-        });
+            ijbVar.a("~0", 1, "0%", on6.M0(dg2.V(kq0Var2.m0) ? 2131746537 : 2131746647, null));
+            ijbVar.a(String.valueOf(this.d.X.boosts), 2, null, on6.M0(2131753149, null));
+            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.d.X;
+            ijbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, on6.M0(2131753144, null));
+            ijbVar.setPadding(cm.M(23.0f), ijbVar.getPaddingTop(), cm.M(23.0f), ijbVar.getPaddingBottom());
+            return;
+        }
+        if (i3 == 5) {
+            TL_stories.Boost boost = ((jq0) this.d.g0.get(i)).d;
+            TLRPC.User X1 = ep7.s1(this.d.W).X1(Long.valueOf(boost.user_id));
+            v75 v75Var = (v75) co9Var.a;
+            int i4 = boost.multiplier;
+            long j = boost.expires;
+            v75Var.d(X1, gz2.p(X1), i4 > 1 ? on6.a0("BoostsExpireOn", null, 2131753148, on6.r(j, false)) : on6.a0("BoostExpireOn", null, 2131753648, on6.r(j, false)), !((jq0) this.d.g0.get(i)).f);
+            v75Var.setStatus(boost);
+            v75Var.setAvatarPadding(5);
+            return;
+        }
+        if (i3 == 6) {
+            r3c r3cVar = (r3c) co9Var.a;
+            r3cVar.setText(((jq0) this.d.g0.get(i)).c);
+            r3cVar.setTextColor(j6c.p1(0.875f, -1));
+            return;
+        }
+        if (i3 == 9) {
+            lv6 lv6Var = (lv6) co9Var.a;
+            kq0 kq0Var3 = this.d;
+            if (kq0Var3.h0 == 0) {
+                lv6Var.b(R.drawable.arrow_more, 5, on6.G(kq0Var3.d0, "BoostingShowMoreBoosts", new Object[0]), false);
+                return;
+            } else {
+                lv6Var.b(R.drawable.arrow_more, 5, on6.G(kq0Var3.f0, "BoostingShowMoreGifts", new Object[0]), false);
+                return;
+            }
+        }
+        if (i3 == 3) {
+            ((gh6) co9Var.a).setLink(((jq0) this.d.g0.get(i)).c);
+            return;
+        }
+        if (i3 == 11) {
+            TL_stories.PrepaidGiveaway prepaidGiveaway = ((jq0) this.d.g0.get(i)).e;
+            y75 y75Var = (y75) co9Var.a;
+            if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
+                y75Var.d(prepaidGiveaway, on6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), on6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", on6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !r12.f);
+            } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
+                TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
+                y75Var.d(prepaidGiveaway, on6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), on6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !r12.f);
+            }
+            y75Var.setImage(prepaidGiveaway);
+            y75Var.setAvatarPadding(5);
+            return;
+        }
+        if (i3 == 13) {
+            if (this.d.Z.getTag() == null || ((Integer) this.d.Z.getTag()).intValue() != Objects.hash(Integer.valueOf(this.d.s0), Integer.valueOf(this.d.r0))) {
+                kq0 kq0Var4 = this.d;
+                kq0Var4.Z.setTag(Integer.valueOf(Objects.hash(Integer.valueOf(kq0Var4.s0), Integer.valueOf(this.d.r0))));
+                this.d.Z.g();
+                kq0 kq0Var5 = this.d;
+                kq0Var5.Z.a(0, on6.G(kq0Var5.s0, "BoostingBoostsCount", new Object[0]), null);
+                if (ep7.s1(this.d.W).q4.Y1.f && (i2 = (kq0Var = this.d).r0) > 0 && i2 != kq0Var.s0) {
+                    kq0Var.Z.a(1, on6.G(i2, "BoostingGiftsCount", new Object[0]), null);
+                }
+                kq0 kq0Var6 = this.d;
+                kq0Var6.Z.setInitialTabId(kq0Var6.h0);
+                this.d.Z.c();
+            }
+        }
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        ViewGroup ijbVar;
+        View view;
+        f6c f6cVar;
+        f6c f6cVar2;
+        f6c f6cVar3 = null;
+        byte b = 0;
+        kq0 kq0Var = this.d;
+        switch (i) {
+            case 0:
+                ijbVar = new ijb(kq0Var.getParentActivity(), 2);
+                view = ijbVar;
+                return ny6.g(view, view, -1, -2);
+            case 1:
+            case 16:
+                ym1 ym1Var = new ym1(kq0Var.getParentActivity(), null);
+                ym1Var.setPadding(ym1Var.getPaddingLeft(), cm.M(16.0f), ym1Var.getRight(), cm.M(16.0f));
+                view = ym1Var;
+                return ny6.g(view, view, -1, -2);
+            case 2:
+                view = new aua(viewGroup.getContext(), 0, 0);
+                return ny6.g(view, view, -1, -2);
+            case 3:
+                gh6 gh6Var = new gh6(kq0Var.getParentActivity(), kq0Var, null, false, false);
+                gh6Var.d.setVisibility(8);
+                gh6Var.a.setGravity(17);
+                gh6Var.h.setVisibility(8);
+                gh6Var.w.setVisibility(8);
+                gh6Var.setPadding(cm.M(11.0f), 0, cm.M(11.0f), cm.M(24.0f));
+                view = gh6Var;
+                return ny6.g(view, view, -1, -2);
+            case 4:
+            default:
+                hpd.a();
+                return null;
+            case 5:
+                view = new v75(kq0Var.getParentActivity());
+                return ny6.g(view, view, -1, -2);
+            case 6:
+                Context context = viewGroup.getContext();
+                f6cVar = ((e) kq0Var).resourceProvider;
+                view = new r3c(20, f6cVar, context);
+                return ny6.g(view, view, -1, -2);
+            case 7:
+                view = new qr4(kq0Var.getParentActivity(), 8, (byte) 0);
+                return ny6.g(view, view, -1, -2);
+            case 8:
+                ijbVar = new b6(kq0Var.getParentActivity(), (byte) 2);
+                TextView textView = new TextView(kq0Var.getParentActivity());
+                nk4.u(14.0f, dg2.V(kq0Var.m0) ? 2131747844 : 2131747845, 1, textView, null);
+                m7c.X(textView, j6c.s6, null);
+                textView.setGravity(17);
+                ijbVar.addView(textView, zdf.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
+                view = ijbVar;
+                return ny6.g(view, view, -1, -2);
+            case 9:
+                cq0 cq0Var = new cq0(kq0Var.getParentActivity(), f6cVar3, b);
+                cq0Var.a(j6c.p6, j6c.o6);
+                view = cq0Var;
+                return ny6.g(view, view, -1, -2);
+            case 10:
+                b3c b3cVar = new b3c(kq0Var.getParentActivity());
+                b3cVar.o(R.drawable.msg_gift_premium, on6.a0(null, null, 2131753499, new Object[0]), false);
+                b3cVar.s = 64;
+                int i2 = j6c.k6;
+                b3cVar.g(i2, i2);
+                view = b3cVar;
+                return ny6.g(view, view, -1, -2);
+            case 11:
+                view = new y75(kq0Var.getParentActivity());
+                return ny6.g(view, view, -1, -2);
+            case 12:
+                ym1 ym1Var2 = new ym1(kq0Var.getParentActivity(), null);
+                ym1Var2.setPadding(ym1Var2.getPaddingLeft(), cm.M(16.0f), ym1Var2.getRight(), cm.M(8.0f));
+                view = ym1Var2;
+                return ny6.g(view, view, -1, -2);
+            case 13:
+                Activity parentActivity = kq0Var.getParentActivity();
+                f6cVar2 = ((e) kq0Var).resourceProvider;
+                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(parentActivity, f6cVar2);
+                kq0Var.Z = scrollSlidingTextTabStrip;
+                int i3 = j6c.oi;
+                int i4 = j6c.ni;
+                scrollSlidingTextTabStrip.P = i3;
+                scrollSlidingTextTabStrip.Q = i4;
+                scrollSlidingTextTabStrip.updateColors();
+                kq0Var.Z.setCompactPills(true);
+                gfa gfaVar = new gfa(this, kq0Var.getParentActivity());
+                kq0Var.Z.setDelegate(new sud((Object) this, (byte) 11));
+                gfaVar.addView(kq0Var.Z, zdf.c(48.0f, -2));
+                view = gfaVar;
+                return ny6.g(view, view, -1, -2);
+            case 14:
+                view = kq0Var.v0(kq0Var.getParentActivity());
+                return ny6.g(view, view, -1, -2);
+            case 15:
+                wb wbVar = new wb((byte) 1, kq0Var.getParentActivity(), this);
+                wbVar.setTag(-33024);
+                view = wbVar;
+                return ny6.g(view, view, -1, -2);
+        }
     }
 }

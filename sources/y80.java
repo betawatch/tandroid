@@ -1,26 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class y80 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class y80 implements j58 {
+    public static final y80 a = new y80();
+    public static final fi4 b = new fi4("storageMetrics", y40.o(y40.n(nc9.class, new yy(1))));
 
-    public final float a(long j) {
-        if (j < this.d) {
-            return 0.0f;
-        }
-        long j2 = this.f;
-        if (j2 < 0 || j < j2) {
-            return pe6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
-        }
-        float f = this.g;
-        return (pe6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        ((k58) obj2).a(b, ((ma5) obj).a);
     }
 }

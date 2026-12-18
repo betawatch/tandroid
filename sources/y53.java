@@ -1,20 +1,32 @@
 // default package
 
-import android.os.CancellationSignal;
-import android.util.Log;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class y53 {
-    public static boolean a(CancellationSignal cancellationSignal) {
-        if (cancellationSignal == null) {
-            Log.i("PlayServicesImpl", "No cancellationSignal found");
-            return false;
+public final class y53 implements uc9 {
+    public final /* synthetic */ byte a;
+    public final v9 b;
+
+    public /* synthetic */ y53(v9 v9Var, byte b) {
+        this.a = b;
+        this.b = v9Var;
+    }
+
+    @Override // uc9
+    public final Object get() {
+        byte b = this.a;
+        v9 v9Var = this.b;
+        switch (b) {
+            case 0:
+                return new p97((Context) v9Var.a, new r9d(), new ipf((byte) 29), false, (byte) 29);
+            default:
+                String packageName = ((Context) v9Var.a).getPackageName();
+                if (packageName != null) {
+                    return packageName;
+                }
+                ild.c("Cannot return null from a non-@Nullable @Provides method");
+                return null;
         }
-        if (!cancellationSignal.isCanceled()) {
-            return false;
-        }
-        Log.i("PlayServicesImpl", "the flow has been canceled");
-        return true;
     }
 }

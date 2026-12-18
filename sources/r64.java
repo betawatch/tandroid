@@ -1,125 +1,203 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Point;
+import android.os.SystemClock;
 import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class r64 extends View {
-    public zv9 a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final RectF e;
-    public final Drawable f;
-    public final String h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
+public class r64 extends nba {
+    public float A0;
+    public boolean B0;
+    public float C0;
+    public float D0;
+    public boolean E0;
+    public boolean F0;
+    public VelocityTracker G0;
+    public final /* synthetic */ i84 H0;
+    public final int y0;
+    public boolean z0;
 
-    public r64(Activity activity) {
-        super(activity);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new RectF();
-        this.n = -761748;
-        this.r = bm.M(26.0f);
-        this.s = uv7.d4;
-        this.w = 0;
-        Drawable mutate = getContext().getDrawable(R.drawable.calls_decline).mutate();
-        this.f = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        paint.setTextSize(bm.M(18.0f));
-        paint.setTypeface(bm.o());
-        Paint.Align align = Paint.Align.CENTER;
-        paint.setTextAlign(align);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        paint2.setTextSize(bm.M(18.0f));
-        paint2.setTypeface(bm.o());
-        paint2.setTextAlign(align);
-        paint2.setColor(-16777216);
-        setLayerType(2, null);
-        setClickable(true);
-        this.h = ki6.M0(2131752000, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r64(i84 i84Var, Context context, f6c f6cVar) {
+        super(f6cVar, context, i84Var.l2);
+        this.H0 = i84Var;
+        this.B0 = true;
+        this.y0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // nba, android.widget.HorizontalScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.s != null) {
+            return super.onInterceptTouchEvent(motionEvent);
         }
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        zv9 zv9Var = this.a;
-        if (zv9Var != null) {
-            zv9Var.setState(getDrawableState());
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
-    }
-
-    @Override // android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        zv9 zv9Var = this.a;
-        if (zv9Var != null) {
-            zv9Var.jumpToCurrentState();
+        if (motionEvent.getAction() == 0) {
+            this.F0 = false;
+            this.E0 = false;
+            this.C0 = motionEvent.getRawX();
+            this.D0 = motionEvent.getRawY();
+        } else if (!this.E0 && !this.F0) {
+            i84 i84Var = this.H0;
+            if (i84Var.S0 != null && Math.abs(motionEvent.getRawY() - this.D0) >= this.y0) {
+                this.E0 = true;
+                this.D0 = motionEvent.getRawY();
+                ((lwc) i84Var.S0).d();
+                if (this.z0) {
+                    i84Var.h.i();
+                    this.z0 = false;
+                }
+                return true;
+            }
         }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        int i = this.n;
-        Paint paint = this.b;
-        paint.setColor(i);
-        float width2 = getWidth();
-        float height2 = getHeight();
-        RectF rectF = this.e;
-        rectF.set(0.0f, 0.0f, width2, height2);
-        float f = this.r;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        Drawable drawable = this.f;
-        drawable.setBounds((int) (width - (drawable.getIntrinsicWidth() / 2.0f)), (int) (height - (drawable.getIntrinsicHeight() / 2)), (int) ((drawable.getIntrinsicWidth() / 2) + width), (int) ((drawable.getIntrinsicHeight() / 2) + height));
-        drawable.setAlpha(this.s);
-        drawable.draw(canvas);
-        int i2 = this.w;
-        Paint paint2 = this.c;
-        paint2.setAlpha(i2);
-        int i3 = (this.w / uv7.d4) * 38;
-        Paint paint3 = this.d;
-        paint3.setAlpha(i3);
-        String str = this.h;
-        canvas.drawText(str, width, bm.M(6.0f) + height, paint2);
-        canvas.drawText(str, width, height + bm.M(6.0f), paint3);
-        if (this.a == null) {
-            zv9 V = gyb.V(gyb.v0(null, gyb.c6, false), 8, 8);
-            this.a = V;
-            V.setCallback(this);
+    @Override // nba, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        i84 i84Var = this.H0;
+        rz3 rz3Var = i84Var.i2;
+        y54 y54Var = i84Var.h;
+        if (this.s != null) {
+            return super.onTouchEvent(motionEvent);
         }
-        this.a.setBounds(0, 0, getWidth(), getHeight());
-        this.a.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.a == drawable || super.verifyDrawable(drawable);
+        if (this.B0) {
+            this.B0 = false;
+            this.A0 = motionEvent.getX();
+        }
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            i84Var.a2 = motionEvent.getRawX();
+        }
+        if (motionEvent.getAction() == 0) {
+            this.F0 = false;
+            this.E0 = false;
+            this.C0 = motionEvent.getRawX();
+            this.D0 = motionEvent.getRawY();
+        } else if (!this.E0 && !this.F0 && i84Var.S0 != null) {
+            float abs = Math.abs(motionEvent.getRawX() - this.C0);
+            float f = this.y0;
+            if (abs >= f && canScrollHorizontally((int) (this.C0 - motionEvent.getRawX()))) {
+                this.F0 = true;
+                cm.r(rz3Var);
+                i84Var.b2 = true;
+                i84Var.Y();
+            } else if (Math.abs(motionEvent.getRawY() - this.D0) >= f) {
+                this.E0 = true;
+                this.D0 = motionEvent.getRawY();
+                ((lwc) i84Var.S0).d();
+                if (this.z0) {
+                    y54Var.i();
+                    this.z0 = false;
+                }
+            }
+        }
+        if (i84Var.b2 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
+            cm.g3(rz3Var, 1500L);
+        }
+        if (!this.E0) {
+            float translationX = getTranslationX();
+            if (getScrollX() == 0 && translationX == 0.0f) {
+                if (this.z0 || this.A0 - motionEvent.getX() >= 0.0f) {
+                    if (this.z0 && this.A0 - motionEvent.getX() > 0.0f && y54Var.i0) {
+                        y54Var.i();
+                        this.z0 = false;
+                    }
+                } else if (!y54Var.Q) {
+                    y54Var.i0 = true;
+                    y54Var.setScrollState(1);
+                    y54Var.V = 0.0f;
+                    y54Var.a0 = 0.0f;
+                    VelocityTracker velocityTracker = y54Var.d0;
+                    if (velocityTracker == null) {
+                        y54Var.d0 = VelocityTracker.obtain();
+                    } else {
+                        velocityTracker.clear();
+                    }
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 0, 0.0f, 0.0f, 0);
+                    y54Var.d0.addMovement(obtain);
+                    obtain.recycle();
+                    this.z0 = true;
+                    getTranslationX();
+                }
+            }
+            if (this.z0) {
+                motionEvent.getX();
+            }
+            this.A0 = motionEvent.getX();
+            if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.B0 = true;
+                this.F0 = false;
+                this.E0 = false;
+                if (this.z0) {
+                    y54Var.i();
+                    this.z0 = false;
+                }
+            }
+            return this.z0 || super.onTouchEvent(motionEvent);
+        }
+        VelocityTracker velocityTracker2 = this.G0;
+        if (velocityTracker2 == null) {
+            velocityTracker2 = VelocityTracker.obtain();
+            this.G0 = velocityTracker2;
+        }
+        velocityTracker2.addMovement(motionEvent);
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            this.G0.computeCurrentVelocity(1000);
+            float yVelocity = this.G0.getYVelocity();
+            this.G0.recycle();
+            this.G0 = null;
+            int action = motionEvent.getAction();
+            q64 q64Var = i84Var.S0;
+            if (action == 1) {
+                lwc lwcVar = (lwc) q64Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) lwcVar.c;
+                if (lwcVar.a()) {
+                    chatActivityEnterView.w4 = false;
+                    if ((!lwcVar.a || yVelocity < cm.M(200.0f)) && (lwcVar.a || yVelocity > cm.M(-200.0f))) {
+                        boolean z = lwcVar.a;
+                        float f2 = chatActivityEnterView.u4;
+                        if (!z ? f2 < 0.4f : f2 > 0.6f) {
+                            chatActivityEnterView.c2(z, true, true, true);
+                        }
+                    }
+                    chatActivityEnterView.c2(!lwcVar.a, true, true, true);
+                }
+            } else {
+                lwc lwcVar2 = (lwc) q64Var;
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) lwcVar2.c;
+                if (chatActivityEnterView2.p4) {
+                    chatActivityEnterView2.w4 = false;
+                    chatActivityEnterView2.c2(lwcVar2.a, true, false, true);
+                }
+            }
+            this.B0 = true;
+            this.F0 = false;
+            this.E0 = false;
+        } else {
+            q64 q64Var2 = i84Var.S0;
+            int round = Math.round(motionEvent.getRawY() - this.D0);
+            lwc lwcVar3 = (lwc) q64Var2;
+            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) lwcVar3.c;
+            if (lwcVar3.a()) {
+                Point point = cm.q;
+                int max = Math.max(Math.min(round + lwcVar3.b, 0), -(chatActivityEnterView3.v4 - (point.x > point.y ? chatActivityEnterView3.q3 : chatActivityEnterView3.p3)));
+                if (chatActivityEnterView3.U8 == null) {
+                    float f3 = max;
+                    chatActivityEnterView3.Y0.setTranslationY(f3);
+                    chatActivityEnterView3.setTranslationY(f3);
+                }
+                chatActivityEnterView3.u4 = max / (-(chatActivityEnterView3.v4 - r4));
+                chatActivityEnterView3.e2.invalidate();
+            }
+        }
+        cancelLongPress();
+        return true;
     }
 }

@@ -1,68 +1,41 @@
 // default package
 
-import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class n17 {
-    public final Bundle a;
-    public j27 b;
+public final /* synthetic */ class n17 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l47 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    public n17(j27 j27Var, boolean z) {
-        if (j27Var == null) {
-            ji6.j("selector must not be null");
-            throw null;
+    public /* synthetic */ n17(l47 l47Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = l47Var;
+        this.c = document;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        l47 l47Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    l47Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
+            default:
+                try {
+                    l47Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                    return;
+                }
         }
-        Bundle bundle = new Bundle();
-        this.a = bundle;
-        this.b = j27Var;
-        bundle.putBundle("selector", j27Var.a);
-        bundle.putBoolean("activeScan", z);
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            j27 b = j27.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = j27.c;
-            }
-        }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof n17) {
-            n17 n17Var = (n17) obj;
-            a();
-            j27 j27Var = this.b;
-            n17Var.a();
-            if (j27Var.equals(n17Var.b) && b() == n17Var.b()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ (b() ? 1 : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        this.b.a();
-        sb.append(!r2.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
     }
 }

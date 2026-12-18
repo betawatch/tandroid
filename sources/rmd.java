@@ -1,51 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class rmd extends xmd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ xmd w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class rmd {
+    public final rld a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rmd(xmd xmdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = xmdVar;
-        this.r = i;
-        this.s = i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        lkf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // efd
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override // efd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // efd
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // xmd, java.util.List
-    /* renamed from: z */
-    public final xmd subList(int i, int i2) {
-        lkf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public rmd(rld rldVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = rldVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

@@ -1,61 +1,43 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wl0 implements oyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yl0 b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class wl0 {
-    public static long u = 1;
-    public final long a;
-    public TL_iv.PageBlock b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public x67 g;
-    public ArrayList h;
-    public boolean i;
-    public final ArrayList j;
-    public final ArrayList k;
-    public int l;
-    public int m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public long t;
-
-    public wl0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
-        this.j = new ArrayList();
-        this.k = new ArrayList();
-        this.b = pageBlock;
-        this.c = i;
-        this.d = i2;
-        this.a = j;
+    public /* synthetic */ wl0(yl0 yl0Var, byte b) {
+        this.a = b;
+        this.b = yl0Var;
     }
 
-    public final boolean a() {
-        return this.c > 0 && this.e;
-    }
-
-    public final boolean b() {
-        return this.c > 0;
-    }
-
-    public final boolean c() {
-        return this.d > 0;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public wl0(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, r4);
-        long j = u;
-        u = 1 + j;
+    @Override // oyc
+    public final void run() {
+        byte b = this.a;
+        yl0 yl0Var = this.b;
+        switch (b) {
+            case 0:
+                if (!yl0Var.d.isEmpty()) {
+                    yl0Var.s = true;
+                    break;
+                } else {
+                    lh3 lh3Var = yl0Var.h;
+                    lh3Var.getClass();
+                    lh3Var.b();
+                    nd3.c();
+                    break;
+                }
+            case 1:
+                yl0Var.r++;
+                yl0Var.u();
+                break;
+            default:
+                l85 l85Var = yl0Var.n;
+                if (l85Var != null) {
+                    l85Var.a();
+                }
+                yl0Var.d.clear();
+                break;
+        }
     }
 }

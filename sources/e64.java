@@ -1,78 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class e64 extends akc {
-    public final /* synthetic */ byte o3;
+public final class e64 extends bpc {
+    public final /* synthetic */ i84 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e64(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar, int i3, int i4) {
-        super(context, i, i2, z, vmcVar, ancVar, bncVar, cybVar, i3, i4);
-        this.o3 = (byte) 4;
+    public e64(i84 i84Var) {
+        this.b = i84Var;
     }
 
-    @Override // gg9
-    public final boolean B1(View view) {
-        switch (this.o3) {
-            case 4:
-                if (view instanceof vcc) {
-                    vcc vccVar = (vcc) view;
-                    if (vccVar.K > 0.0f || vccVar.N.d()) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.B1(view);
+    @Override // bpc
+    public final boolean a() {
+        return this.b.x1.b();
+    }
+
+    @Override // bpc
+    public final String[] b() {
+        return this.b.a1;
+    }
+
+    @Override // bpc
+    public final boolean c() {
+        return this.b.x1.d();
+    }
+
+    @Override // bpc
+    public final boolean d(uoc uocVar, MotionEvent motionEvent) {
+        n03 e = n03.e();
+        i84 i84Var = this.b;
+        i84Var.getMeasuredHeight();
+        return e.h(motionEvent, uocVar, i84Var.j2, i84Var.d2);
+    }
+
+    @Override // bpc
+    public final boolean e(uoc uocVar, fj9 fj9Var, MotionEvent motionEvent) {
+        n03 e = n03.e();
+        i84 i84Var = this.b;
+        i84Var.getMeasuredHeight();
+        return e.i(motionEvent, uocVar, fj9Var, i84Var.j2, i84Var.d2);
+    }
+
+    @Override // bpc
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.x1.x(null, document, null, obj, null, z, i);
+    }
+
+    @Override // bpc
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        i84 i84Var = this.b;
+        i84Var.x1.q(stickerSetCovered);
+        if (z) {
+            i84Var.X(true);
         }
     }
 
-    @Override // gg9
-    public final Integer c1(int i) {
-        switch (this.o3) {
-            case 0:
-                kic G = this.h3.G(i);
-                if (G != null && G.d == 2) {
-                    break;
-                } else {
-                    break;
-                }
-                break;
-        }
-        return super.c1(i);
+    @Override // bpc
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        this.b.x1.i(stickerSetCovered);
     }
 
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.o3) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e64(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar, byte b) {
-        super(context, i, i2, z, vmcVar, ancVar, bncVar, cybVar);
-        this.o3 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e64(e eVar, vmc vmcVar, anc ancVar, bnc bncVar) {
-        super(eVar, vmcVar, ancVar, bncVar);
-        this.o3 = (byte) 0;
+    @Override // bpc
+    public final void i(String[] strArr) {
+        this.b.a1 = strArr;
     }
 }

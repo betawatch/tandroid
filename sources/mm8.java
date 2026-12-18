@@ -1,236 +1,201 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class mm8 implements npc {
+    public final x04 a;
+    public final eg1 b = new eg1(10, new byte[10]);
+    public byte c = 0;
+    public int d;
+    public pbc e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class mm8 extends FrameLayout {
-    public TLRPC.WebPage E;
-    public float F;
-    public boolean G;
-    public boolean H;
-    public int I;
-    public int J;
-    public float K;
-    public boolean L;
-    public il8 M;
-    public int a;
-    public PhotoViewer b;
-    public LinearLayout c;
-    public TextView d;
-    public TextView e;
-    public gy3 f;
-    public wb h;
-    public RadialProgressView n;
-    public c8 r;
-    public String s;
-    public ArrayList w;
-    public String x;
-    public boolean y;
-
-    public final void a(boolean z) {
-        il8 il8Var = this.M;
-        boolean z2 = this.H;
-        if (z) {
-            if (z2) {
-                return;
-            }
-            bm.r(il8Var);
-        } else if (z2) {
-            bm.g3(il8Var, 500L);
-        }
+    public mm8(x04 x04Var) {
+        this.a = x04Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0047 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0040  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b(int i) {
-        float f;
+    @Override // npc
+    public final void a(int i, jd8 jd8Var) {
         int i2;
-        ArrayList arrayList = this.w;
-        int videoDuration = getVideoDuration() / 1000;
-        if (videoDuration > 100) {
-            if (videoDuration <= 250) {
-                i2 = ((int) (i / 2.0f)) / 25;
-            } else if (videoDuration <= 500) {
-                i2 = ((int) (i / 4.0f)) / 25;
-            } else if (videoDuration <= 1000) {
-                i2 = ((int) (i / 5.0f)) / 25;
+        byte b;
+        long j;
+        this.e.getClass();
+        int i3 = i & 1;
+        int i4 = -1;
+        byte b2 = 2;
+        int i5 = 0;
+        byte b3 = 3;
+        x04 x04Var = this.a;
+        if (i3 != 0) {
+            byte b4 = this.c;
+            if (b4 != 0 && b4 != 1) {
+                if (b4 == 2) {
+                    v0e.g("PesReader", "Unexpected start indicator reading extended header");
+                } else {
+                    if (b4 != 3) {
+                        wzb.a();
+                        return;
+                    }
+                    if (this.j != -1) {
+                        v0e.g("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                    }
+                    x04Var.e();
+                }
+            }
+            if (jd8Var.c == 0) {
+                x04Var.f();
+            }
+            this.c = (byte) 1;
+            this.d = 0;
+        }
+        int i6 = i;
+        while (jd8Var.a() > 0) {
+            byte b5 = this.c;
+            if (b5 != 0) {
+                eg1 eg1Var = this.b;
+                if (b5 == 1) {
+                    b = b3;
+                    if (b(jd8Var, eg1Var.b, 9)) {
+                        this.c = e() ? (byte) 2 : (byte) 0;
+                        i2 = 0;
+                        this.d = 0;
+                    } else {
+                        i2 = 0;
+                    }
+                } else if (b5 == b2) {
+                    if (b(jd8Var, eg1Var.b, Math.min(10, this.i)) && b(jd8Var, null, this.i)) {
+                        eg1Var.l(i5);
+                        if (this.f) {
+                            eg1Var.n(4);
+                            eg1Var.n(1);
+                            eg1Var.n(1);
+                            long f = (eg1Var.f(b3) << 30) | (eg1Var.f(15) << 15) | eg1Var.f(15);
+                            eg1Var.n(1);
+                            if (!this.h && this.g) {
+                                eg1Var.n(4);
+                                eg1Var.n(1);
+                                eg1Var.n(1);
+                                eg1Var.n(1);
+                                this.e.b((eg1Var.f(b3) << 30) | (eg1Var.f(15) << 15) | eg1Var.f(15));
+                                this.h = true;
+                            }
+                            j = this.e.b(f);
+                        } else {
+                            j = -9223372036854775807L;
+                        }
+                        i6 |= this.k ? 4 : 0;
+                        x04Var.g(i6, j);
+                        this.c = (byte) 3;
+                        this.d = 0;
+                        b3 = 3;
+                        i4 = -1;
+                        b2 = 2;
+                        i5 = 0;
+                    } else {
+                        b = b3;
+                        i2 = i5;
+                    }
+                } else {
+                    if (b5 != b3) {
+                        wzb.a();
+                        return;
+                    }
+                    int a = jd8Var.a();
+                    int i7 = this.j;
+                    int i8 = i7 == i4 ? i5 : a - i7;
+                    if (i8 > 0) {
+                        a -= i8;
+                        jd8Var.M(jd8Var.b + a);
+                    }
+                    x04Var.b(jd8Var);
+                    int i9 = this.j;
+                    if (i9 != i4) {
+                        int i10 = i9 - a;
+                        this.j = i10;
+                        if (i10 == 0) {
+                            x04Var.e();
+                            this.c = (byte) 1;
+                            this.d = i5;
+                        }
+                    }
+                    i2 = i5;
+                    b = b3;
+                }
             } else {
-                f = i / 10.0f;
+                i2 = i5;
+                b = b3;
+                jd8Var.O(jd8Var.a());
             }
-            if (i2 >= arrayList.size()) {
-                return (String) arrayList.get(i2);
-            }
-            return null;
-        }
-        f = i;
-        i2 = (int) (f / 25.0f);
-        if (i2 >= arrayList.size()) {
+            b3 = b;
+            i5 = i2;
+            i4 = -1;
+            b2 = 2;
         }
     }
 
-    public final boolean c() {
-        return this.y && "inapp".equals(oj7.s1(this.a).n4.R0.f);
-    }
-
-    public final boolean d() {
-        if (this.n.getVisibility() != 0) {
-            jn8 a = bf3.c().a();
-            if (a != null) {
-                a.b();
-                bm.g3(new im8(this, (byte) 0), 300L);
-                return true;
-            }
-            this.h.setVisibility(0);
-            PhotoViewer photoViewer = this.b;
-            if (photoViewer.E != null && photoViewer.g0 != null) {
-                photoViewer.W();
-                photoViewer.W8.i(photoViewer.E, null, true);
-                return true;
-            }
+    public final boolean b(jd8 jd8Var, byte[] bArr, int i) {
+        int min = Math.min(jd8Var.a(), i - this.d);
+        if (min <= 0) {
+            return true;
         }
-        return false;
+        if (bArr == null) {
+            jd8Var.O(min);
+        } else {
+            jd8Var.k(this.d, min, bArr);
+        }
+        int i2 = this.d + min;
+        this.d = i2;
+        return i2 == i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.L) {
+    @Override // npc
+    public final void c(pbc pbcVar, re4 re4Var, mpc mpcVar) {
+        this.e = pbcVar;
+        this.a.h(re4Var, mpcVar);
+    }
+
+    @Override // npc
+    public final void d() {
+        this.c = (byte) 0;
+        this.d = 0;
+        this.h = false;
+        this.a.d();
+    }
+
+    public final boolean e() {
+        eg1 eg1Var = this.b;
+        eg1Var.l(0);
+        int f = eg1Var.f(24);
+        if (f != 1) {
+            wz8.q(f, "Unexpected start code prefix: ", "PesReader");
+            this.j = -1;
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e() {
-        if (this.H && this.y) {
-            h("pauseVideo();");
-            this.H = false;
-            a(true);
+        eg1Var.n(8);
+        int f2 = eg1Var.f(16);
+        eg1Var.n(5);
+        this.k = eg1Var.e();
+        eg1Var.n(2);
+        this.f = eg1Var.e();
+        this.g = eg1Var.e();
+        eg1Var.n(6);
+        int f3 = eg1Var.f(8);
+        this.i = f3;
+        if (f2 == 0) {
+            this.j = -1;
+            return true;
         }
-    }
-
-    public final void f() {
-        if (this.H || !this.y) {
-            return;
+        int i = (f2 - 3) - f3;
+        this.j = i;
+        if (i < 0) {
+            v0e.g("PesReader", "Found negative packet payload size: " + this.j);
+            this.j = -1;
         }
-        h("playVideo();");
-        this.H = true;
-        a(false);
-    }
-
-    public final void g(String str) {
-        int videoDuration = getVideoDuration() / 1000;
-        ArrayList arrayList = this.w;
-        arrayList.clear();
-        if (videoDuration > 15) {
-            String[] split = str.split("\\|");
-            String l = o40.l(new StringBuilder(), split[0].split("\\$")[0], "2/");
-            String str2 = split[0].split("\\$N")[1];
-            String str3 = split.length == 3 ? split[2].split("M#")[1] : split.length == 2 ? split[1].split("t#")[1] : split[3].split("M#")[1];
-            int ceil = (int) (videoDuration <= 100 ? Math.ceil(videoDuration / 25.0f) : videoDuration <= 250 ? Math.ceil((videoDuration / 2.0f) / 25.0f) : videoDuration <= 500 ? Math.ceil((videoDuration / 4.0f) / 25.0f) : videoDuration <= 1000 ? Math.ceil((videoDuration / 5.0f) / 25.0f) : Math.ceil((videoDuration / 10.0f) / 25.0f));
-            for (int i = 0; i < ceil; i++) {
-                Locale locale = Locale.ROOT;
-                arrayList.add(l + "M" + i + str2 + "&sigh=" + str3);
-            }
-        }
-    }
-
-    public float getBufferedPosition() {
-        return this.K;
-    }
-
-    public int getCurrentPosition() {
-        return this.J;
-    }
-
-    public int getEmbedHeight() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_height;
-        }
-        return 0;
-    }
-
-    public int getEmbedWidth() {
-        TLRPC.WebPage webPage = this.E;
-        if (webPage != null) {
-            return webPage.embed_width;
-        }
-        return 0;
-    }
-
-    public int getVideoDuration() {
-        return this.I;
-    }
-
-    public WebView getWebView() {
-        return this.f;
-    }
-
-    public final void h(String str) {
-        this.f.evaluateJavascript(str, null);
-    }
-
-    public final void i(long j) {
-        boolean z = this.H;
-        this.J = (int) j;
-        if (z) {
-            e();
-            bm.g3(new hu((Object) this, j, (byte) 25), 100L);
-        } else {
-            h("seekTo(" + Math.round(j / 1000.0f) + ", true);");
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        gy3 gy3Var = this.f;
-        if (gy3Var.getParent() == this) {
-            TLRPC.WebPage webPage = this.E;
-            int i3 = webPage.embed_width;
-            if (i3 == 0) {
-                i3 = 100;
-            }
-            int i4 = webPage.embed_height;
-            int i5 = i4 != 0 ? i4 : 100;
-            int size = View.MeasureSpec.getSize(i);
-            int size2 = View.MeasureSpec.getSize(i2);
-            float f = i3;
-            float f2 = i5;
-            float min = Math.min(size / f, size2 / f2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) gy3Var.getLayoutParams();
-            int i6 = (int) (f * min);
-            layoutParams.width = i6;
-            int i7 = (int) (f2 * min);
-            layoutParams.height = i7;
-            layoutParams.topMargin = (size2 - i7) / 2;
-            layoutParams.leftMargin = (size - i6) / 2;
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setPlaybackSpeed(float f) {
-        this.F = f;
-        if (this.n.getVisibility() == 0) {
-            this.G = true;
-        } else if (this.y) {
-            h("setPlaybackSpeed(" + f + ");");
-        }
-    }
-
-    public void setTouchDisabled(boolean z) {
-        this.L = z;
+        return true;
     }
 }

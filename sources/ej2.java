@@ -1,78 +1,21 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ej2 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class ej2 extends x75 {
+    public final /* synthetic */ mj2 l1;
 
-    public ej2(gb9 gb9Var) {
-        this.a = (byte) 0;
-        this.b = gb9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ej2(mj2 mj2Var, Activity activity, mj2 mj2Var2) {
+        super(activity, mj2Var2);
+        this.l1 = mj2Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                gb9 gb9Var = (gb9) this.b;
-                int i7 = (int) f;
-                gb9Var.setBounds(i7, i6 - bm.M(12.0f), bm.M(24.0f) + i7, bm.M(12.0f) + i6);
-                gb9Var.setAlpha(paint.getAlpha());
-                gb9Var.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.ascent;
-                    int i4 = (fontMetricsInt2.descent + i3) / 2;
-                    int z = o40.z(12.0f, i4, i3);
-                    fontMetricsInt.top = z;
-                    fontMetricsInt.ascent = z;
-                    int e = g37.e(12.0f, i4, fontMetricsInt2.descent);
-                    fontMetricsInt.bottom = e;
-                    fontMetricsInt.descent = e;
-                }
-                return bm.M(32.0f);
-            case 1:
-                return ((y97) obj).y;
-            case 2:
-                return (int) ((ep7) obj).e2;
-            case 3:
-                return ((oy3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
-            default:
-                return (int) ((dmc) obj).j2;
-        }
-    }
-
-    public /* synthetic */ ej2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // x75
+    public final void y0() {
+        mj2 mj2Var = this.l1;
+        mj2Var.getMessagesController().Q(mj2Var.getParentActivity(), mj2Var.n, mj2Var, new wf1(this, (byte) 25));
     }
 }

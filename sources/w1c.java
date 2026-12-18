@@ -1,40 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class w1c implements lm7 {
-    public final long a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-    public w1c(long j) {
-        this.a = j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class w1c extends ReplacementSpan {
+    public float a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Paint d;
+
+    public w1c(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
-    @Override // lm7
-    public final is4 a() {
-        return null;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        float M = cm.M(19.0f);
+        paint.setColor(this.c);
+        float f3 = M / 2.0f;
+        canvas.drawRoundRect(f, f2 - f3, f + this.a + cm.M(11.33f), f2 + f3, f3, f3, this.d);
+        canvas.drawText(this.b, cm.O(5.66f) + f, i5 - cm.M(6.0f), paint);
     }
 
-    @Override // lm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && w1c.class == obj.getClass() && this.a == ((w1c) obj).a;
-    }
-
-    public final int hashCode() {
-        return h4f.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override // lm7
-    public final void b(tz6 tz6Var) {
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = cm.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

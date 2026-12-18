@@ -1,25 +1,13 @@
 // default package
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class gaf {
-    public static int a(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
+public abstract class gaf {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    public static int b(int i, int i2, int i3, int i4) {
-        return fze.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return buf.o(i) + i2 + i3;
+    public static int b(Object obj) {
+        return a(obj == null ? 0 : obj.hashCode());
     }
 }

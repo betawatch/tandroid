@@ -1,20 +1,7 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class v56 {
-    public static final v56 a = new v56();
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof v56) && l6f.a(null, null) && l6f.a(null, null);
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, null});
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public interface v56 {
+    void d(t56 t56Var);
 }

@@ -1,35 +1,13 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class g80 implements j58 {
+    public static final g80 a = new g80();
+    public static final fi4 b = fi4.c("content");
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g80 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ds8 b;
-
-    public /* synthetic */ g80(ds8 ds8Var, byte b) {
-        this.a = b;
-        this.b = ds8Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ds8 ds8Var = this.b;
-        switch (b) {
-            case 0:
-                ds8Var.b(true);
-                break;
-            case 1:
-                ds8Var.b(true);
-                break;
-            case 2:
-                ds8Var.b(true);
-                break;
-            default:
-                ds8Var.b(true);
-                break;
-        }
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        ((k58) obj2).a(b, ((ab0) ((p33) obj)).a);
     }
 }

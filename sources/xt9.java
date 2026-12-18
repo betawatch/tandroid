@@ -1,191 +1,163 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
+import android.util.Base64;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpParameters;
+import org.webrtc.RtpReceiver;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class xt9 extends bt9 {
-    public final fu9 Z;
-    public final fu9 a0;
-    public final fu9[] b0;
-    public final boolean c0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xt9 implements Vector.TLDeserializer, NativeInstance.AudioLevelsCallback, se4, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, n8a, kx2, wd, j7c, k7c {
+    public final /* synthetic */ byte a;
 
-    public xt9(gu9 gu9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
-        super(gu9Var, rect, i);
-        this.c0 = alignment == Layout.Alignment.ALIGN_CENTER;
-        fu9 fu9Var = new fu9(gu9Var, spannableStringBuilder, this.c, alignment);
-        this.Z = fu9Var;
-        fu9 fu9Var2 = !TextUtils.isEmpty(spannableStringBuilder2) ? new fu9(gu9Var, spannableStringBuilder2, this.c, alignment) : null;
-        this.a0 = fu9Var2;
-        this.b0 = fu9Var2 == null ? new fu9[]{fu9Var} : new fu9[]{fu9Var, fu9Var2};
+    public /* synthetic */ xt9(byte b) {
+        this.a = b;
     }
 
-    @Override // bt9
-    public final int J() {
-        Rect rect = this.b;
-        int j0 = j0() + this.Z.b.getHeight() + rect.top;
-        fu9 fu9Var = this.a0;
-        return j0 + (fu9Var != null ? fu9Var.b.getHeight() : 0) + rect.bottom;
+    public static /* synthetic */ void b(Object obj, Object obj2, String str) {
+        throw new pt2(str + obj + obj2);
     }
 
-    @Override // bt9
-    public final int K() {
-        fu9 fu9Var = this.a0;
-        if (fu9Var == null) {
-            fu9Var = this.Z;
-        }
-        Rect rect = this.b;
-        return fu9Var.q() + rect.left + rect.right;
+    public static /* synthetic */ void c(String str, Object obj, Throwable th) {
+        throw new RuntimeException(str + obj, th);
     }
 
-    @Override // bt9
-    public final int L() {
-        Rect rect = this.b;
-        int i = rect.left;
-        int r = this.Z.r();
-        fu9 fu9Var = this.a0;
-        return Math.max(r, fu9Var != null ? fu9Var.r() : 0) + i + rect.right;
+    @Override // kx2
+    public final void accept(Object obj) {
+        ((k9a) obj).b.release();
     }
 
-    @Override // bt9
-    public final twb[] M() {
-        return this.b0;
-    }
-
-    @Override // bt9
-    public final void U() {
-        this.Z.k(this.Y);
-        fu9 fu9Var = this.a0;
-        if (fu9Var != null) {
-            fu9Var.k(this.Y);
-        }
-    }
-
-    @Override // bt9
-    public final void W() {
-        this.Z.h(this.Y);
-        fu9 fu9Var = this.a0;
-        if (fu9Var != null) {
-            fu9Var.h(this.Y);
-        }
-    }
-
-    @Override // bt9
-    public final void X(Canvas canvas) {
-        canvas.save();
-        fu9 fu9Var = this.Z;
-        canvas.translate(k0(fu9Var), 0.0f);
-        fu9Var.d(canvas, fu9Var.T);
-        canvas.restore();
-        fu9 fu9Var2 = this.a0;
-        if (fu9Var2 != null) {
-            canvas.save();
-            canvas.translate(k0(fu9Var2), j0() + fu9Var.b.getHeight());
-            fu9Var2.d(canvas, fu9Var2.T);
-            canvas.restore();
-        }
-    }
-
-    @Override // bt9
-    public final boolean Z(MotionEvent motionEvent) {
-        int i;
-        fu9 fu9Var = this.Z;
-        int height = fu9Var.b.getHeight();
-        float y = motionEvent.getY();
-        int i2 = 0;
-        if (y < 0.0f || y >= height) {
-            fu9Var = this.a0;
-            if (fu9Var == null || y < j0() + height) {
-                return false;
+    @Override // n8a
+    public final Object apply(Object obj) {
+        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
+        try {
+            ArrayList arrayList = new ArrayList();
+            while (rawQuery.moveToNext()) {
+                p97 a = nc0.a();
+                a.p0(rawQuery.getString(1));
+                a.d = j29.b(rawQuery.getInt(2));
+                String string = rawQuery.getString(3);
+                a.c = string == null ? null : Base64.decode(string, 0);
+                arrayList.add(a.n());
             }
-            int k0 = k0(fu9Var);
-            i2 = j0() + height;
-            i = k0;
-        } else {
-            i = k0(fu9Var);
-        }
-        motionEvent.offsetLocation(-i, -i2);
-        boolean t = fu9Var.t(motionEvent);
-        motionEvent.offsetLocation(i, i2);
-        return t;
-    }
-
-    @Override // bt9, hp7
-    public final Layout a() {
-        return this.Z.b;
-    }
-
-    @Override // bt9
-    public final void a0(int i, int i2, int i3) {
-        fu9 fu9Var = this.Z;
-        fu9Var.c = (k0(fu9Var) + i) - fu9Var.f;
-        fu9Var.d = i2;
-        fu9Var.e = i3;
-        fu9 fu9Var2 = this.a0;
-        if (fu9Var2 != null) {
-            fu9Var2.c = (k0(fu9Var2) + i) - fu9Var2.f;
-            fu9Var2.d = j0() + fu9Var.b.getHeight() + i2;
-            fu9Var2.e = i3;
+            return arrayList;
+        } finally {
+            rawQuery.close();
         }
     }
 
-    public final int j0() {
-        if (this.a0 != null) {
-            return bm.M(2.0f);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtpParameters lambda$getParameters$0;
+        String lambda$id$1;
+        String lambda$id$6;
+        RtpParameters lambda$getParameters$5;
+        List lambda$getStreams$3;
+        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
+        String lambda$getMid$1;
+        Boolean lambda$isStopped$2;
+        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
+        MediaStreamTrack.MediaType lambda$getMediaType$0;
+        switch (this.a) {
+            case 10:
+                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
+                return lambda$getParameters$0;
+            case 11:
+                lambda$id$1 = RtpReceiver.lambda$id$1(j);
+                return lambda$id$1;
+            case 12:
+                lambda$id$6 = RtpSender.lambda$id$6(j);
+                return lambda$id$6;
+            case 13:
+                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
+                return lambda$getParameters$5;
+            case 14:
+                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
+                return lambda$getStreams$3;
+            case 15:
+                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
+                return lambda$getCurrentDirection$4;
+            case 16:
+            case 19:
+            default:
+                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
+                return lambda$getMediaType$0;
+            case 17:
+                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
+                return lambda$getMid$1;
+            case 18:
+                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
+                return lambda$isStopped$2;
+            case 20:
+                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
+                return lambda$getDirection$3;
         }
-        return 0;
     }
 
-    public final int k0(fu9 fu9Var) {
-        int M;
-        int r;
-        Rect rect = this.b;
-        boolean z = this.c0;
-        gu9 gu9Var = this.a;
-        if (z) {
-            M = (((gu9Var.C + gu9Var.T) - gu9Var.S) - fu9Var.r()) / 2;
-            r = rect.left;
-        } else {
-            if (!gu9Var.H()) {
-                return 0;
-            }
-            M = (((gu9Var.C + gu9Var.T) - bm.M(14.0f)) - rect.right) - rect.left;
-            r = fu9Var.r();
-        }
-        return M - r;
+    @Override // k7c
+    public final void d(int i, View view) {
+        int i2 = aea.x;
+        ((aea) view).setTextColor(i);
     }
 
-    @Override // bt9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        bt9.n(spannableStringBuilder, null, this.b0);
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
     }
 
-    @Override // bt9
-    public final boolean v(CharacterStyle characterStyle, int i, ts9 ts9Var) {
-        boolean o = this.Z.o(characterStyle, ts9Var);
-        Rect rect = this.b;
-        if (o) {
-            ts9Var.e = (k0(r0) + rect.left) - r0.f;
-            ts9Var.f = i + rect.top;
-            return true;
-        }
-        fu9 fu9Var = this.a0;
-        if (fu9Var == null || !fu9Var.o(characterStyle, ts9Var)) {
-            return false;
-        }
-        ts9Var.e = (k0(fu9Var) + rect.left) - fu9Var.f;
-        ts9Var.f = j0() + r0.b.getHeight() + i + rect.top;
-        return true;
+    @Override // se4
+    public final pe4[] e(Uri uri, Map map) {
+        return new pe4[]{new yg3()};
     }
 
-    @Override // bt9
-    public final boolean w() {
-        return this.c0;
+    @Override // j7c
+    public final int f(View view) {
+        return ((aea) view).w;
+    }
+
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        switch (this.a) {
+            case 26:
+                eeVar.dismiss();
+                break;
+            default:
+                eeVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        switch (this.a) {
+            case 16:
+                RtpTransceiver.lambda$stop$6(j);
+                break;
+            case 19:
+                RtpTransceiver.lambda$stopInternal$8(j);
+                break;
+            default:
+                RtpTransceiver.lambda$stopStandard$9(j);
+                break;
+        }
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
     }
 }

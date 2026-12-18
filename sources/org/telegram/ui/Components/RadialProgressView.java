@@ -10,19 +10,19 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements zxb {
-    public float E;
-    public float F;
-    public int G;
+public class RadialProgressView extends View implements c6c {
     public float H;
-    public boolean I;
-    public float J;
-    public boolean K;
-    public final cyb L;
-    public int M;
-    public int N;
+    public float I;
+    public int J;
+    public float K;
+    public boolean L;
+    public float M;
+    public boolean N;
+    public final f6c O;
+    public int P;
+    public int Q;
     public long a;
     public float b;
     public float c;
@@ -37,24 +37,24 @@ public class RadialProgressView extends View implements zxb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, cyb cybVar) {
+    public RadialProgressView(Context context, f6c f6cVar) {
         super(context);
         this.f = new RectF();
-        this.K = true;
-        int i = gyb.b6;
-        this.M = i;
-        this.L = cybVar;
-        this.y = bm.M(40.0f);
-        this.r = gyb.u0(i, cybVar);
+        this.N = true;
+        int i = j6c.b6;
+        this.P = i;
+        this.O = f6cVar;
+        this.y = cm.M(40.0f);
+        this.r = j6c.u0(i, f6cVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
         this.x = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeWidth(cm.M(3.0f));
         paint.setColor(this.r);
-        this.N = this.r;
+        this.Q = this.r;
     }
 
     public final void a(Canvas canvas, float f, float f2) {
@@ -74,33 +74,33 @@ public class RadialProgressView extends View implements zxb {
         b(j);
     }
 
-    @Override // zxb
+    @Override // c6c
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.M));
+        hashSet.add(Integer.valueOf(this.P));
     }
 
     public final void b(long j) {
         this.b = (((360 * j) / 2000.0f) + this.b) - (((int) (r1 / 360.0f)) * 360);
-        boolean z = this.I;
-        float f = this.J;
+        boolean z = this.L;
+        float f = this.M;
         if (z) {
             if (f != 1.0f) {
                 f += 0.07272727f;
-                this.J = f;
+                this.M = f;
                 if (f > 1.0f) {
-                    this.J = 1.0f;
+                    this.M = 1.0f;
                     f = 1.0f;
                 }
             }
         } else if (f != 0.0f) {
             f -= 0.04f;
-            this.J = f;
+            this.M = f;
             if (f < 0.0f) {
-                this.J = 0.0f;
+                this.M = 0.0f;
                 f = 0.0f;
             }
         }
-        if (this.K) {
+        if (this.N) {
             DecelerateInterpolator decelerateInterpolator = this.s;
             AccelerateInterpolator accelerateInterpolator = this.w;
             if (f == 0.0f) {
@@ -130,14 +130,14 @@ public class RadialProgressView extends View implements zxb {
                 float f4 = this.c;
                 float f5 = this.e / 500.0f;
                 if (z3) {
-                    float interpolation = (this.J * 360.0f) + (accelerateInterpolator.getInterpolation(f5) * 266.0f) + 4.0f;
+                    float interpolation = (this.M * 360.0f) + (accelerateInterpolator.getInterpolation(f5) * 266.0f) + 4.0f;
                     this.c = interpolation;
                     float f6 = f4 - interpolation;
                     if (f6 > 0.0f) {
                         this.b = f6 + this.b;
                     }
                 } else {
-                    float interpolation2 = (4.0f - ((1.0f - decelerateInterpolator.getInterpolation(f5)) * 270.0f)) - (this.J * 364.0f);
+                    float interpolation2 = (4.0f - ((1.0f - decelerateInterpolator.getInterpolation(f5)) * 270.0f)) - (this.M * 364.0f);
                     this.c = interpolation2;
                     float f7 = f4 - interpolation2;
                     if (f7 > 0.0f) {
@@ -146,22 +146,22 @@ public class RadialProgressView extends View implements zxb {
                 }
             }
         } else {
-            float f8 = this.E;
-            float f9 = this.F;
+            float f8 = this.H;
+            float f9 = this.I;
             float f10 = f8 - f9;
             if (f10 > 0.0f) {
-                int i = (int) (this.G + j);
-                this.G = i;
+                int i = (int) (this.J + j);
+                this.J = i;
                 float f11 = i;
                 if (f11 >= 200.0f) {
-                    this.F = f8;
-                    this.H = f8;
-                    this.G = 0;
+                    this.I = f8;
+                    this.K = f8;
+                    this.J = 0;
                 } else {
-                    this.H = (bm.F.getInterpolation(f11 / 200.0f) * f10) + f9;
+                    this.K = (cm.F.getInterpolation(f11 / 200.0f) * f10) + f9;
                 }
             }
-            this.c = Math.max(4.0f, this.H * 360.0f);
+            this.c = Math.max(4.0f, this.K * 360.0f);
         }
         invalidate();
     }
@@ -199,19 +199,19 @@ public class RadialProgressView extends View implements zxb {
     }
 
     public void setNoProgress(boolean z) {
-        this.K = z;
+        this.N = z;
     }
 
     public void setProgress(float f) {
-        this.E = f;
-        float f2 = this.H;
+        this.H = f;
+        float f2 = this.K;
         if (f2 > f) {
-            this.H = f;
+            this.K = f;
         } else {
             f = f2;
         }
-        this.F = f;
-        this.G = 0;
+        this.I = f;
+        this.J = 0;
     }
 
     public void setProgressColor(int i) {
@@ -220,9 +220,9 @@ public class RadialProgressView extends View implements zxb {
     }
 
     public void setProgressColorKey(int i) {
-        this.M = i;
-        setProgressColor(gyb.u0(i, this.L));
-        this.N = this.r;
+        this.P = i;
+        setProgressColor(j6c.u0(i, this.O));
+        this.Q = this.r;
     }
 
     public void setSize(int i) {
@@ -231,25 +231,25 @@ public class RadialProgressView extends View implements zxb {
     }
 
     public void setStrokeWidth(float f) {
-        this.x.setStrokeWidth(bm.M(f));
+        this.x.setStrokeWidth(cm.M(f));
     }
 
     public void setUseSelfAlpha(boolean z) {
         this.h = z;
     }
 
-    @Override // zxb
+    @Override // c6c
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
-                if (this.r == this.N) {
-                    int u0 = gyb.u0(this.M, this.L);
-                    this.N = u0;
+                if (this.r == this.Q) {
+                    int u0 = j6c.u0(this.P, this.O);
+                    this.Q = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
                         setProgressColor(u0);
-                        this.N = u0;
+                        this.Q = u0;
                         if (this.h) {
                             paint.setAlpha(alpha);
                         }
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements zxb {
                     }
                 }
             } catch (Exception e) {
-                cg4.g(e, true);
+                pj4.g(e, true);
             }
         }
     }

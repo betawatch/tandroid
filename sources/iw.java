@@ -1,209 +1,147 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Intro;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class iw implements psc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class iw extends View implements j4c, cx {
+    public final bu5 a;
+    public final dy b;
+    public ax c;
+    public final int d;
+    public int e;
+    public TL_iv.pageBlockRelatedArticles f;
 
-    public /* synthetic */ iw(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public iw(Activity activity, bu5 bu5Var, dy dyVar) {
+        super(activity);
+        this.d = cm.M(18.0f);
+        this.a = bu5Var;
+        this.b = dyVar;
     }
 
-    @Override // psc
-    public final void a(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                mw mwVar = (mw) obj;
-                mwVar.x = i;
-                mwVar.d.invalidate();
-                break;
-            case 1:
-                ((ly5) obj).I = i;
-                break;
-            case 2:
-                n38 n38Var = (n38) obj;
-                LinearLayout linearLayout = n38Var.d;
-                psc pscVar = n38Var.c;
-                if (pscVar != null) {
-                    pscVar.a(i);
-                }
-                int i2 = 0;
-                while (i2 < linearLayout.getChildCount()) {
-                    linearLayout.getChildAt(i2).setSelected(i2 == i);
-                    i2++;
-                }
-                break;
-            case 3:
-            case 4:
-                break;
-            default:
-                ((a1c) obj).c0.invalidate();
-                break;
+    @Override // cx
+    public int getBoundLeft() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
+        }
+        return wz8.h(this.a, 18.0f, axVar.m() + axVar.s);
+    }
+
+    @Override // cx
+    public int getBoundRight() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
+        }
+        return wz8.D(this.a, 18.0f, axVar.n() + axVar.s);
+    }
+
+    @Override // cx
+    public int getLastLineBoundRight() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
+        }
+        return wz8.D(this.a, 18.0f, axVar.o() + axVar.s);
+    }
+
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return wz8.a(this);
+    }
+
+    @Override // j4c
+    public final void j(ArrayList arrayList) {
+        ax axVar = this.c;
+        if (axVar != null) {
+            arrayList.add(axVar);
         }
     }
 
-    @Override // psc
-    public final void b(float f, int i, int i2) {
-        float f2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                mw mwVar = (mw) obj;
-                float measuredWidth = mwVar.b.getMeasuredWidth();
-                if (measuredWidth != 0.0f) {
-                    mwVar.w = o40.c(mwVar.x, measuredWidth, (i * measuredWidth) + i2, measuredWidth);
-                    mwVar.d.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                ly5 ly5Var = (ly5) obj;
-                hy0 hy0Var = ly5Var.e;
-                hy0Var.b = f;
-                hy0Var.c = i;
-                hy0Var.invalidate();
-                float measuredWidth2 = ly5Var.d.getMeasuredWidth();
-                if (measuredWidth2 != 0.0f) {
-                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (ly5Var.I * measuredWidth2)) / measuredWidth2);
-                    break;
-                }
-                break;
-            case 2:
-                n38 n38Var = (n38) obj;
-                n38Var.h = i;
-                n38Var.n = f;
-                if (n38Var.d.getChildAt(i) != null) {
-                    n38Var.d(i, (int) (r0.getChildAt(i).getWidth() * f));
-                    n38Var.invalidate();
-                    psc pscVar = n38Var.c;
-                    if (pscVar != null) {
-                        pscVar.b(f, i, i2);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                e29 e29Var = (e29) obj;
-                if (!e29Var.a && Math.abs(i - e29Var.x) == 1) {
-                    int i3 = e29Var.x;
-                    if (i > i3) {
-                        e29Var.i(0, 1, 1);
-                    } else if (i < i3) {
-                        e29Var.i(1, 0, 0);
-                        e29Var.i(2, 0, -1);
-                    }
-                }
-                int i4 = e29Var.x;
-                int i5 = e29Var.y;
-                e29Var.x = i;
-                e29Var.y = i2;
-                if (i4 != i || i5 != i2) {
-                    e29Var.I = true;
-                    e29Var.postInvalidateOnAnimation();
-                    break;
-                }
-                break;
-            case 4:
-                hda hdaVar = (hda) obj;
-                if (hdaVar.x) {
-                    bda bdaVar = hdaVar.h;
-                    bdaVar.d.abortAnimation();
-                    if (Math.abs(f) <= 1.0f) {
-                        ValueAnimator valueAnimator = bdaVar.N;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                            bdaVar.N = null;
-                        }
-                        float f3 = (bdaVar.s / 2.0f) + ((-bdaVar.getMeasuredWidth()) / 2.0f) + ((r4 + bdaVar.n) * i);
-                        if (f > 0.0f) {
-                            f2 = (bdaVar.s / 2.0f) + ((-bdaVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (r4 + bdaVar.n));
-                        } else {
-                            f2 = (bdaVar.s / 2.0f) + ((-bdaVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (r4 + bdaVar.n));
-                            f = -f;
-                        }
-                        if (f == 0.0f) {
-                            bdaVar.e = f3;
-                        } else {
-                            bdaVar.e = bm.U1(f3, f2, f);
-                        }
-                        bdaVar.M = false;
-                        bdaVar.invalidate();
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.k(this);
         }
     }
 
-    @Override // psc
-    public final void c(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                ly5 ly5Var = (ly5) obj;
-                if (i != 1) {
-                    if (i == 0 || i == 2) {
-                        if (ly5Var.L) {
-                            ly5Var.L = false;
-                        }
-                        if (ly5Var.x != ly5Var.d.getCurrentItem()) {
-                            ly5Var.x = ly5Var.d.getCurrentItem();
-                            break;
-                        }
-                    }
-                } else {
-                    ly5Var.L = true;
-                    ly5Var.d.getCurrentItem();
-                    ly5Var.d.getMeasuredWidth();
-                    break;
-                }
-                break;
-            case 2:
-                n38 n38Var = (n38) obj;
-                if (i == 0) {
-                    n38Var.d(n38Var.e.getCurrentItem(), 0);
-                }
-                psc pscVar = n38Var.c;
-                if (pscVar != null) {
-                    pscVar.c(i);
-                    break;
-                }
-                break;
-            case 4:
-                hda hdaVar = (hda) obj;
-                if (i == 1) {
-                    hdaVar.x = true;
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.h(this);
         }
     }
 
-    private final void d(int i) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.f == null || this.c == null) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(this.d, this.e);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
     }
 
-    private final void e(int i) {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        ax axVar = this.c;
+        if (axVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, axVar)));
     }
 
-    private final void f(int i) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        iw iwVar;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
+        if (pageblockrelatedarticles != null) {
+            iwVar = this;
+            ax n = o.n(this.a, iwVar, null, pageblockrelatedarticles.title, size - cm.M(52.0f), 0, this.f, Layout.Alignment.ALIGN_NORMAL, 1, this.b);
+            iwVar.c = n;
+            if (n != null) {
+                iwVar.e = ((cm.M(32.0f) - iwVar.c.d.getHeight()) / 2) + cm.M(6.0f);
+            }
+        } else {
+            iwVar = this;
+        }
+        if (iwVar.c == null) {
+            iwVar.setMeasuredDimension(size, 1);
+            return;
+        }
+        iwVar.setMeasuredDimension(size, cm.M(38.0f));
+        ax axVar = iwVar.c;
+        axVar.s = iwVar.d;
+        axVar.w = iwVar.e;
     }
 
-    private final void h(int i) {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    private final void i(int i) {
-    }
-
-    private final void g(float f, int i, int i2) {
+    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
+        this.f = pageblockrelatedarticles;
+        requestLayout();
     }
 }

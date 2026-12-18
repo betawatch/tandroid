@@ -1,105 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class df5 implements yvc {
+    public final /* synthetic */ sf5 a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ f71 c;
+    public final /* synthetic */ f71 d;
+    public final /* synthetic */ wf5 e;
+    public final /* synthetic */ mx7 f;
+    public final /* synthetic */ boolean[] g;
+    public final /* synthetic */ f6c h;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class df5 implements ld9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final /* synthetic */ xf5 c;
-
-    public df5(xf5 xf5Var) {
-        this.c = xf5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public /* synthetic */ df5(sf5 sf5Var, boolean[] zArr, f71 f71Var, f71 f71Var2, wf5 wf5Var, mx7 mx7Var, boolean[] zArr2, f6c f6cVar) {
+        this.a = sf5Var;
+        this.b = zArr;
+        this.c = f71Var;
+        this.d = f71Var2;
+        this.e = wf5Var;
+        this.f = mx7Var;
+        this.g = zArr2;
+        this.h = f6cVar;
     }
 
-    @Override // ld9
-    public final void m(View view, ae9 ae9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = ae9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = ae9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        xf5 xf5Var = this.c;
-        xf5Var.o1(tL_textWithEntities);
-        de5 de5Var = xf5Var.w1;
-        if (de5Var.o()) {
-            de5Var.k();
-        } else {
-            de5Var.l();
-        }
-        z73 reactionsWindow = xf5Var.z1.getReactionsWindow();
-        if (reactionsWindow == null || reactionsWindow.r) {
+    @Override // yvc
+    public final void a(Object obj) {
+        Boolean bool = (Boolean) obj;
+        sf5 sf5Var = this.a;
+        if (sf5Var.m || sf5Var.n) {
             return;
         }
-        xf5Var.z1.getReactionsWindow().e();
-        xf5Var.z1.k();
-    }
-
-    @Override // ld9
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // ld9
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // ld9
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        Paint paint = this.b;
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
+        boolean booleanValue = bool.booleanValue();
+        boolean[] zArr = this.b;
+        if (booleanValue || zArr[0]) {
+            f71 f71Var = this.c;
+            f71Var.setEnabled(false);
+            f71 f71Var2 = this.d;
+            f71Var2.setEnabled(false);
+            (bool.booleanValue() ? f71Var2 : f71Var).setLoading(true);
+            this.e.e(sf5Var, bool.booleanValue(), new if5(f71Var, f71Var2, this.f, this.g, this.h, sf5Var, zArr));
         }
-        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
-            return;
-        }
-        xf5 xf5Var = this.c;
-        if (xf5Var.C4 != null) {
-            canvas.save();
-            if (f > 0.0f) {
-                this.a.rewind();
-                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                this.a.close();
-                canvas.clipPath(this.a);
-            } else {
-                canvas.clipRect(rectF);
-            }
-            canvas.translate(-xf5Var.z1.getX(), -xf5Var.z1.getY());
-            float f4 = xf5Var.D4;
-            canvas.scale(f4, f4);
-            canvas.drawRenderNode(xf5Var.C4);
-            canvas.restore();
-        }
-    }
-
-    @Override // ld9
-    public final boolean y() {
-        return true;
-    }
-
-    @Override // ld9
-    public final void u() {
     }
 }

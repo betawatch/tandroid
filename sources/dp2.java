@@ -1,108 +1,109 @@
 // default package
 
-import android.text.Editable;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.view.View;
+import android.widget.TextView;
 import j$.util.Objects;
-import java.util.regex.Pattern;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class dp2 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public Object c;
-    public final /* synthetic */ ViewGroup d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class dp2 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public dp2(ep2 ep2Var) {
-        this.a = (byte) 0;
-        this.d = ep2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    static {
+        yqc.h(new dp2());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        int i;
-        byte b = this.a;
-        ViewGroup viewGroup = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ep2 ep2Var = (ep2) viewGroup;
-                fp2 fp2Var = ep2Var.f;
-                EditTextBoldCursor editTextBoldCursor = ep2Var.d;
-                if (!ep2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
-                    String obj2 = editable.toString();
-                    if (obj2.length() > 8) {
-                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
-                        editTextBoldCursor.setSelection(8);
-                        break;
-                    } else if (((Pattern) obj).matcher(editable).find()) {
-                        int length = obj2.length();
-                        if (length != 3) {
-                            if (length == 6) {
-                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
-                            } else if (length != 8) {
-                                i = fp2Var.l1;
-                            } else {
-                                parseLong = Long.parseLong(obj2, 16);
-                            }
-                            if (i == fp2Var.l1) {
-                                fp2Var.z0(i, 5);
-                                break;
-                            }
-                        } else {
-                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
-                        }
-                        i = (int) parseLong;
-                        if (i == fp2Var.l1) {
-                        }
-                    }
-                }
-                break;
-            default:
-                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
-                ((ww6) this.c).run();
-                ((ol3) viewGroup).scrollTo(0, 0);
-                break;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ep2 ep2Var = (ep2) view;
+        boolean z2 = false;
+        ep2Var.setGrid(zqcVar.v == 1);
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) zqcVar.H;
+        TextView textView = ep2Var.d;
+        TextView textView2 = ep2Var.c;
+        xf0 xf0Var = ep2Var.b;
+        qy5 qy5Var = null;
+        if (TextUtils.isEmpty(nftitem.name)) {
+            textView2.setText(on6.M0(2131742692, null));
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
+            int indexOf = nftitem.name.indexOf(35);
+            if (indexOf >= 0) {
+                spannableStringBuilder.setSpan(new cp2(), indexOf, spannableStringBuilder.length(), 33);
+            }
+            textView2.setText(spannableStringBuilder);
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                this.c = charSequence.toString();
-                break;
+        String b2 = ep2.b(nftitem, "Model");
+        String b3 = ep2.b(nftitem, "Backdrop");
+        if (TextUtils.isEmpty(b2) || TextUtils.isEmpty(b3)) {
+            textView.setText(nftitem.description);
+        } else {
+            textView.setText(on6.V(null, null, 2131742690, b2, b3));
         }
+        qy5 c = ep2.c(nftitem, !ep2Var.f);
+        int u0 = j6c.u0(j6c.s6, ep2Var.a);
+        Drawable mutate = ep2Var.getContext().getResources().getDrawable(R.drawable.wallet_nft_placeholder).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+        ShapeDrawable Y = j6c.Y(cm.M(ep2Var.f ? 11.0f : 8.0f), j6c.p1(0.1f, u0));
+        pq2 pq2Var = new pq2(Y, mutate);
+        ep2Var.h = mutate;
+        ep2Var.n = Y;
+        ep2Var.r = u0;
+        if (c == null) {
+            xf0Var.setImageDrawable(pq2Var);
+        } else if (ep2Var.f) {
+            if (nftitem.image_small != null && nftitem.image != null) {
+                qy5Var = ep2.c(nftitem, true);
+            }
+            xf0Var.a.Y(c, "160_160", qy5Var, "100_100", pq2Var, 0L, null, nftitem, 0);
+            xf0Var.f();
+        } else {
+            xf0Var.m(c, "46_46", pq2Var, nftitem);
+        }
+        if (z && !ep2Var.f) {
+            z2 = true;
+        }
+        ep2Var.e = z2;
+        ep2Var.updateColors();
+        ep2Var.invalidate();
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // yqc
+    public final boolean c(zqc zqcVar, zqc zqcVar2) {
+        if (!e(zqcVar, zqcVar2)) {
+            return false;
+        }
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) zqcVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) zqcVar2.H;
+        if (nftitem != nftitem2) {
+            return nftitem != null && nftitem2 != null && Objects.equals(nftitem.name, nftitem2.name) && Objects.equals(nftitem.image, nftitem2.image) && Objects.equals(nftitem.image_small, nftitem2.image_small) && Objects.equals(nftitem.description, nftitem2.description) && Objects.equals(nftitem.attributes, nftitem2.attributes) && Objects.equals(nftitem.extra, nftitem2.extra);
+        }
+        return true;
     }
 
-    public dp2(ImageView imageView, ww6 ww6Var, ol3 ol3Var) {
-        this.a = (byte) 1;
-        this.b = imageView;
-        this.c = ww6Var;
-        this.d = ol3Var;
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new ep2(context, f6cVar);
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // yqc
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) zqcVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) zqcVar2.H;
+        return (nftitem == null || nftitem2 == null) ? nftitem == nftitem2 : TextUtils.equals(nftitem.address, nftitem2.address);
     }
 
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // yqc
+    public final boolean f() {
+        return true;
     }
 }

@@ -1,51 +1,29 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gza implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iza b;
-    public final /* synthetic */ int c;
+public abstract class gza extends bn9 implements bob {
+    public int j3;
+    public int k3;
+    public int l3;
+    public int m3;
+    public boolean n3;
 
-    public /* synthetic */ gza(iza izaVar, int i, byte b) {
-        this.a = b;
-        this.b = izaVar;
-        this.c = i;
+    @Override // bob
+    public final void b(int[] iArr) {
+        if (this.n3) {
+            iArr[0] = getPaddingTop() - cm.M(2.0f);
+            iArr[1] = getMeasuredHeight() - getPaddingBottom();
+        } else {
+            iArr[0] = (getPaddingTop() - cm.M(2.0f)) - this.l3;
+            iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.m3;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        iza izaVar = this.b;
-        switch (b) {
-            case 0:
-                int i2 = izaVar.k;
-                hza[] hzaVarArr = izaVar.c;
-                if (hzaVarArr[i] == null) {
-                    hzaVarArr[i] = new hza(i2);
-                }
-                Bitmap bitmap = izaVar.e;
-                if (bitmap == null) {
-                    izaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
-                    izaVar.f = new Canvas(izaVar.e);
-                } else {
-                    bitmap.eraseColor(0);
-                }
-                izaVar.a(izaVar.f);
-                Utilities.copyBitmaps(izaVar.e, (Bitmap) hzaVarArr[i].b);
-                bm.f3(new gza(izaVar, i, (byte) 1));
-                break;
-            default:
-                izaVar.d = i;
-                izaVar.g.setShader((BitmapShader) izaVar.c[i].c);
-                izaVar.j = false;
-                break;
-        }
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.j3 = i2;
+        this.k3 = i4;
+        super.setPadding(i, i2, i3, i4);
     }
 }

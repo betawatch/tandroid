@@ -1,60 +1,23 @@
 // default package
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class q07 extends MediaRouter2$RouteCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s07 b;
+public final class q07 {
+    public final String a;
+    public final hp4 b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
 
-    public /* synthetic */ q07(s07 s07Var, byte b) {
-        this.a = b;
-        this.b = s07Var;
-    }
-
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesAdded(list);
-                break;
-        }
-    }
-
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesChanged(list);
-                break;
-        }
-    }
-
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesRemoved(list);
-                break;
-        }
-    }
-
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesUpdated(list);
-                break;
-        }
+    public q07(String str, long j, long j2, long j3, hp4 hp4Var) {
+        this.b = hp4Var;
+        this.a = str;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

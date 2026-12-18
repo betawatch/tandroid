@@ -1,61 +1,36 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jl implements PixelCopy.OnPixelCopyFinishedListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jl implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ jl(Object obj, Object obj2, byte b) {
+    public /* synthetic */ jl(View view, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = view;
     }
 
-    @Override // android.view.PixelCopy.OnPixelCopyFinishedListener
-    public final void onPixelCopyFinished(int i) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
             case 0:
-                boolean[] zArr = (boolean[]) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                zArr[0] = i == 0;
-                countDownLatch.countDown();
+                view.setTranslationX((float) (Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d * 4.0d) * (1.0f - r8) * r8 * 4.0f * cm.M(4.0f)));
                 break;
             case 1:
-                zs0 zs0Var = (zs0) this.b;
-                Bitmap bitmap = (Bitmap) this.c;
-                zs0Var.getClass();
-                if (i == 0) {
-                    float f = 0.0f;
-                    for (int i2 = 0; i2 < 16; i2++) {
-                        for (int i3 = 0; i3 < 4; i3++) {
-                            f += bm.B(bitmap.getPixel(i2, i3));
-                        }
-                    }
-                    float f2 = f / 64.0f;
-                    bitmap.recycle();
-                    if (Math.abs(f2 - zs0Var.r) >= 0.02f) {
-                        zs0Var.r = f2;
-                        zs0Var.checkSystemBarColors();
-                        break;
-                    }
-                }
+                float f = ChatActivityEnterView.j9;
+                view.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                fr6 fr6Var = (fr6) this.b;
-                Bitmap bitmap2 = (Bitmap) this.c;
-                fr6Var.h = false;
-                if (!fr6Var.i && i == 0) {
-                    fr6Var.f = fr6Var.e;
-                    fr6Var.e = bitmap2;
-                    fr6Var.a.run();
-                    break;
-                }
+                float sin = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
+                view.setScaleX(sin);
+                view.setScaleY(sin);
                 break;
         }
     }

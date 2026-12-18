@@ -1,18 +1,39 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.content.ComponentName;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public interface g87 {
-    void F(TLRPC.TL_document tL_document, String str, Object obj);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class g87 {
+    public final a87 a;
+    public final ArrayList b = new ArrayList();
+    public final boolean c;
+    public final hn4 d;
+    public zv4 e;
 
-    void J(int i, int i2, CharSequence charSequence, boolean z);
+    public g87(a87 a87Var, boolean z) {
+        this.a = a87Var;
+        this.d = (hn4) a87Var.d;
+        this.c = z;
+    }
 
-    void L(String str);
+    public final h87 a(String str) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            h87 h87Var = (h87) obj;
+            if (h87Var.b.equals(str)) {
+                return h87Var;
+            }
+        }
+        return null;
+    }
 
-    void f(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
-
-    Paint.FontMetricsInt x();
+    public final String toString() {
+        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    }
 }

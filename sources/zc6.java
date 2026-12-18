@@ -1,65 +1,66 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class zc6 extends TLObject {
-    public static final /* synthetic */ int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.WebPage d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
+public final /* synthetic */ class zc6 implements mr7 {
+    public final /* synthetic */ LaunchActivity a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ bp3 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ Uri f;
+    public final /* synthetic */ ee h;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.e = (readInt32 & 8) != 0;
-        this.f = (readInt32 & 16) != 0;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+    public /* synthetic */ zc6(LaunchActivity launchActivity, int i, bp3 bp3Var, boolean z, ArrayList arrayList, Uri uri, ee eeVar) {
+        this.a = launchActivity;
+        this.b = i;
+        this.c = bp3Var;
+        this.d = z;
+        this.e = arrayList;
+        this.f = uri;
+        this.h = eeVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625858389);
-        TLRPC.WebPage webPage = this.d;
-        int i = this.a;
-        this.a = webPage != null ? i | 1 : i & (-2);
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i2 = this.a;
-        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.e ? i3 | 8 : i3 & (-9);
-        this.a = i4;
-        int i5 = this.f ? i4 | 16 : i4 & (-17);
-        this.a = i5;
-        outputSerializedData.writeInt32(i5);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
+    @Override // mr7
+    public final void run(long j) {
+        ee eeVar = this.h;
+        String str = LaunchActivity.G1;
+        LaunchActivity launchActivity = this.a;
+        if (j != 0) {
+            Bundle m = xv2.m("scrollToTopOnResume", true);
+            if (!cm.R1()) {
+                v18.f(this.b).k(v18.s, new Object[0]);
+            }
+            if (gl3.D(j)) {
+                m.putLong("user_id", j);
+            } else {
+                m.putLong("chat_id", -j);
+            }
+            zw1 zw1Var = new zw1(m);
+            zw1Var.U9 = true;
+            aw5 N = launchActivity.N();
+            bp3 bp3Var = this.c;
+            ((ActionBarLayout) N).T(zw1Var, bp3Var != null || this.d, bp3Var == null);
+        } else {
+            ArrayList arrayList = this.e;
+            launchActivity.a0 = arrayList;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                launchActivity.a0 = arrayList;
+            }
+            arrayList.add(0, this.f);
+            launchActivity.j0(true);
         }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
-        }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+        try {
+            eeVar.dismiss();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
     }
 }

@@ -1,53 +1,48 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class qs2 {
-    public final String a;
-    public final Set b;
-    public final Set c;
-    public final byte d;
-    public final boolean e;
-    public final et2 f;
-    public final Set g;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qs2 implements mr7, jr7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ r18 d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qs2(String str, Set set, Set set2, int i, int i2, et2 et2Var, Set set3) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
-        this.f = et2Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
+    public /* synthetic */ qs2(ee eeVar, e eVar, int i, long j, boolean z) {
+        this.d = eeVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
-    public static ps2 a(p99 p99Var) {
-        return new ps2(p99Var, new p99[0]);
+    @Override // jr7
+    public final void m(boolean z) {
+        bp3 bp3Var = (bp3) this.d;
+        TLRPC.Chat chat = (TLRPC.Chat) this.e;
+        bp3Var.h4(this.a, this.b, chat, this.c, z);
     }
 
-    public static ps2 b(Class cls) {
-        return new ps2(cls, new Class[0]);
-    }
-
-    public static qs2 c(Object obj, Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        HashSet hashSet2 = new HashSet();
-        HashSet hashSet3 = new HashSet();
-        hashSet.add(p99.a(cls));
-        for (Class cls2 : clsArr) {
-            p7f.a(cls2, "Null interface");
-            hashSet.add(p99.a(cls2));
+    @Override // mr7
+    public final void run(long j) {
+        ee eeVar = (ee) this.d;
+        e eVar = (e) this.e;
+        eeVar.dismiss();
+        if (j == 0) {
+            return;
         }
-        return new qs2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new os2(obj, (byte) 0), hashSet3);
+        ep7.s1(this.a).Z2(-j, this.b, false, this.c, new zz((Object) eVar, j, (byte) 1));
     }
 
-    public final String toString() {
-        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
+    public /* synthetic */ qs2(bp3 bp3Var, int i, TLRPC.Chat chat, long j, boolean z) {
+        this.d = bp3Var;
+        this.a = i;
+        this.e = chat;
+        this.b = j;
+        this.c = z;
     }
 }

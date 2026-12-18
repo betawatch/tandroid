@@ -1,45 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y76 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class y76 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d86 b;
+    public final /* synthetic */ TLRPC.TL_chatInviteJoinResultWebView c;
     public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ y76(int i, long j, cnc cncVar, boolean z) {
-        this.b = z;
-        this.c = i;
+    public /* synthetic */ y76(d86 d86Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
+        this.a = b;
+        this.b = d86Var;
+        this.c = tL_chatInviteJoinResultWebView;
         this.d = j;
-        this.e = cncVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.e;
+        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
+        d86 d86Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.D1;
-                bm.f3(new hq3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                ep7.s1(d86Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
+                as0.b(d86Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
                 break;
             default:
-                bm.f3(new hq3(tL_error, this.b, this.c, this.d, (cnc) obj));
+                ep7.s1(d86Var.a).k4(tL_chatInviteJoinResultWebView.users, false);
+                as0.b(d86Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
                 break;
         }
-    }
-
-    public /* synthetic */ y76(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
     }
 }

@@ -1,312 +1,316 @@
 // default package
 
-import android.os.AsyncTask;
-import android.util.Pair;
-import java.io.File;
-import java.io.Serializable;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class sf4 extends FrameLayout implements c6c {
+    public int H;
+    public int I;
+    public CharSequence J;
+    public int K;
+    public float L;
+    public final f6c M;
+    public boolean N;
+    public int O;
+    public int P;
+    public final boolean a;
+    public final TextView b;
+    public final TextView c;
+    public final ub9 d;
+    public final TextView e;
+    public TLRPC.StickerSetCovered f;
+    public AnimatorSet h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public final int x;
+    public final Paint y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sf4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    public sf4(int i, f6c f6cVar, Context context, boolean z, boolean z2) {
+        super(context);
+        this.x = ztc.w0;
+        this.y = new Paint(1);
+        this.a = z2;
+        this.M = f6cVar;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        nk4.w(textView, j6c.Ef, f6cVar, 1, 17.0f);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setSingleLine(true);
+        addView(textView, z ? zdf.i(-2.0f, -2.0f, 8388659, i, 8.0f, 40.0f, 0.0f) : zdf.d(-2, -2.0f, 51, i, 8.0f, 40.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        m7c.X(textView2, j6c.If, f6cVar);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setEllipsize(truncateAt);
+        textView2.setSingleLine(true);
+        addView(textView2, z ? zdf.i(-2.0f, -2.0f, 8388659, i, 30.0f, 100.0f, 0.0f) : zdf.d(-2, -2.0f, 51, i, 30.0f, 100.0f, 0.0f));
+        if (z2) {
+            ub9 ub9Var = new ub9(context);
+            this.d = ub9Var;
+            m7c.X(ub9Var, j6c.Bi, f6cVar);
+            ub9Var.setText(on6.M0(2131754479, null));
+            addView(ub9Var, z ? zdf.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : zdf.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
+            TextView textView3 = new TextView(context);
+            this.e = textView3;
+            textView3.setGravity(17);
+            nk4.w(textView3, j6c.Ai, f6cVar, 1, 14.0f);
+            textView3.setText(on6.M0(2131744379, null));
+            addView(textView3, z ? zdf.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f) : zdf.d(-2, 28.0f, 53, 0.0f, 16.0f, 14.0f, 0.0f));
+        }
+        setWillNotDraw(false);
+        updateColors();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        int Q;
-        it5 it5Var;
-        vt5 vt5Var;
-        TLRPC.Document document;
-        n7a n7aVar;
-        p8d p8dVar;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        String str;
-        String str2;
-        TLRPC.PhotoSize photoSize;
-        byte b = this.a;
-        int i = 5;
-        byte b2 = 1;
-        byte b3 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                xf4 xf4Var = (xf4) obj2;
-                String str3 = (String) obj;
-                hf4 hf4Var = (hf4) xf4Var.w.get(str3);
-                if (hf4Var != null && hf4Var.W0 != (Q = xf4Var.Q(b3))) {
-                    hf4Var.W0 = Q;
-                    zf4 zf4Var = hf4Var.e1;
-                    ((ArrayList) zf4Var.d).remove(hf4Var);
-                    zf4Var.a(hf4Var);
-                    zf4Var.b(false);
-                    StringBuilder p = ft8.p("update priority ", str3, " position in queue ");
-                    p.append(((ArrayList) hf4Var.e1.d).indexOf(hf4Var));
-                    p.append(" account=");
-                    o40.q(xf4Var.currentAccount, p);
-                    break;
-                }
-                break;
-            case 1:
-                ((u39) ((sh3) obj2).c).i(b3, (Serializable) obj);
-                break;
-            case 2:
-                mu3 mu3Var = (mu3) obj2;
-                ((nu3) obj).n(mu3Var.a, mu3Var.b, b3);
-                break;
-            case 3:
-                ut5 ut5Var = (ut5) obj2;
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                int i2 = 0;
-                while (i2 < 3) {
-                    int A = imageReceiver.A(i2 == 0 ? 1 : i2 == 1 ? 0 : 3);
-                    if (A != 0 && (it5Var = (it5) ut5Var.k.get(A)) != null && (vt5Var = it5Var.i) != null) {
-                        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated2 = vt5Var.f;
-                        if (tL_fileLocationToBeDeprecated2 != null) {
-                            str = it5Var.g;
-                            document = null;
-                            n7aVar = null;
-                            p8dVar = null;
-                            tL_fileLocationToBeDeprecated = tL_fileLocationToBeDeprecated2;
-                        } else {
-                            TLRPC.Document document2 = vt5Var.i;
-                            if (document2 != null) {
-                                n7aVar = null;
-                                p8dVar = null;
-                                tL_fileLocationToBeDeprecated = null;
-                                str = 0;
-                                document = document2;
-                            } else {
-                                n7a n7aVar2 = vt5Var.h;
-                                if (n7aVar2 != null) {
-                                    document = null;
-                                    p8dVar = null;
-                                    tL_fileLocationToBeDeprecated = null;
-                                    str = 0;
-                                    n7aVar = n7aVar2;
-                                } else {
-                                    p8d p8dVar2 = vt5Var.v;
-                                    if (p8dVar2 != null) {
-                                        p8dVar = p8dVar2;
-                                        document = null;
-                                        n7aVar = null;
-                                        tL_fileLocationToBeDeprecated = null;
-                                    } else {
-                                        document = null;
-                                        n7aVar = null;
-                                        p8dVar = null;
-                                        tL_fileLocationToBeDeprecated = null;
-                                    }
-                                    str = tL_fileLocationToBeDeprecated;
-                                }
-                            }
-                        }
-                        xf4.H(it5Var.o).i(this.b, document, n7aVar, p8dVar, tL_fileLocationToBeDeprecated, str);
-                    }
-                    i2++;
-                }
-                break;
-            case 4:
-                ut5 ut5Var2 = (ut5) obj2;
-                lt5 lt5Var = (lt5) obj;
-                LinkedList linkedList = ut5Var2.B;
-                HashMap hashMap = ut5Var2.C;
-                if (lt5Var != null) {
-                    File file = lt5Var.b;
-                    ut5Var2.E--;
-                    int i3 = lt5Var.h;
-                    String str4 = lt5Var.a;
-                    if (b3 == 1) {
-                        if (lt5Var.f) {
-                            lt5 lt5Var2 = new lt5(ut5Var2, lt5Var.a, file, lt5Var.c, lt5Var.h);
-                            ut5Var2 = ut5Var2;
-                            uj5 uj5Var = new uj5(ut5Var2, lt5Var2, (byte) 9);
-                            ut5Var2.D.put(str4, uj5Var);
-                            bm.g3(uj5Var, 1000L);
-                        } else {
-                            hashMap.remove(str4);
-                            uv7.f(i3).k(uv7.U1, str4, 0);
-                        }
-                    } else if (b3 == 2) {
-                        hashMap.remove(str4);
-                        File file2 = new File(xf4.A(4), Utilities.a(str4) + "." + lt5Var.c);
-                        uv7.f(i3).k(uv7.T1, str4, file.renameTo(file2) ? file2.toString() : file.toString());
-                    }
-                }
-                while (ut5Var2.E < 2 && !linkedList.isEmpty()) {
-                    ((lt5) linkedList.poll()).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
-                    ut5Var2.E++;
-                }
-            case 5:
-                ek6 ek6Var = (ek6) obj2;
-                dk6 dk6Var = (dk6) obj;
-                try {
-                    if (b3 == 2) {
-                        ek6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE 1").stepThis().dispose();
-                    } else if (b3 == 1) {
-                        if (dk6Var != null) {
-                            ek6Var.getMessagesStorage().b.executeFast("DELETE FROM sharing_locations WHERE uid = " + dk6Var.a).stepThis().dispose();
-                        }
-                    } else if (dk6Var != null) {
-                        SQLitePreparedStatement executeFast = ek6Var.getMessagesStorage().b.executeFast("REPLACE INTO sharing_locations VALUES(?, ?, ?, ?, ?, ?)");
-                        executeFast.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(dk6Var.h.k.getObjectSize());
-                        dk6Var.h.k.serializeToStream(nativeByteBuffer);
-                        executeFast.bindLong(1, dk6Var.a);
-                        executeFast.bindInteger(2, dk6Var.b);
-                        executeFast.bindInteger(3, dk6Var.c);
-                        executeFast.bindInteger(4, dk6Var.d);
-                        executeFast.bindByteBuffer(5, nativeByteBuffer);
-                        executeFast.bindInteger(6, dk6Var.f);
-                        executeFast.step();
-                        executeFast.dispose();
-                        nativeByteBuffer.reuse();
-                    }
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 6:
-                sy6 sy6Var = (sy6) obj2;
-                TLRPC.Document document3 = (TLRPC.Document) obj;
-                if (b3 == 0) {
-                    i = 3;
-                } else if (b3 == 1) {
-                    i = 4;
-                } else if (b3 == 5) {
-                    i = 7;
-                }
-                try {
-                    sy6Var.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document3.id + "' AND type = " + i).stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-            case 7:
-                sy6 sy6Var2 = (sy6) obj2;
-                TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) obj;
-                try {
-                    sy6Var2.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = " + ((int) b3)).stepThis().dispose();
-                    SQLitePreparedStatement executeFast2 = sy6Var2.getMessagesStorage().b.executeFast("INSERT INTO emoji_statuses VALUES(?, ?)");
-                    executeFast2.requery();
-                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_emojiStatuses.getObjectSize());
-                    tL_emojiStatuses.serializeToStream(nativeByteBuffer2);
-                    executeFast2.bindByteBuffer(1, nativeByteBuffer2);
-                    executeFast2.bindInteger(2, b3);
-                    executeFast2.step();
-                    nativeByteBuffer2.reuse();
-                    executeFast2.dispose();
-                } catch (Exception e3) {
-                    cg4.g(e3, true);
-                }
-                sy6Var2.I0[b3] = false;
-                break;
-            case 8:
-                sy6 sy6Var3 = (sy6) obj2;
-                TLRPC.StickerSet stickerSet = (TLRPC.StickerSet) obj;
-                sy6Var3.U.l(stickerSet.id);
-                sy6Var3.d1(this.b, false, true, false, new qx6(sy6Var3, stickerSet, b2));
-                break;
-            case 9:
-                Pair pair = (Pair) obj;
-                ((m67) obj2).b.i.n(((Integer) pair.first).intValue(), (c67) pair.second, b3);
-                break;
-            case 10:
-                oj7 oj7Var = (oj7) obj2;
-                zq2 zq2Var = (zq2) obj;
-                if (zq2Var != null) {
-                    zq2Var.a(Integer.valueOf(b3), null);
-                }
-                oj7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
-                break;
-            case 11:
-                cm7 cm7Var = (cm7) obj2;
-                cm7Var.i1((TLRPC.messages_Dialogs) obj, b3);
-                try {
-                    cm7Var.a.b(new ak7(cm7Var, (byte) 26));
-                    break;
-                } catch (Exception e4) {
-                    cm7Var.p(e4, true);
-                    return;
-                }
-            case 12:
-                ArrayList arrayList = (ArrayList) obj;
-                lt3 downloadController = ((cm7) obj2).getDownloadController();
-                HashMap hashMap2 = downloadController.f;
-                if (!arrayList.isEmpty()) {
-                    ArrayList arrayList2 = b3 == 1 ? downloadController.b : b3 == 2 ? downloadController.c : b3 == 4 ? downloadController.e : downloadController.d;
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        mt3 mt3Var = (mt3) arrayList.get(i4);
-                        TLObject tLObject = mt3Var.a;
-                        if (tLObject instanceof TLRPC.Document) {
-                            str2 = xf4.s(null, (TLRPC.Document) tLObject);
-                            photoSize = null;
-                        } else if (tLObject instanceof TLRPC.Photo) {
-                            TLRPC.PhotoSize x = xf4.x(((TLRPC.Photo) tLObject).sizes, bm.a1(false), false, null, false);
-                            photoSize = x;
-                            str2 = xf4.s(null, x);
-                        } else {
-                            str2 = null;
-                            photoSize = null;
-                        }
-                        if (str2 != null && !hashMap2.containsKey(str2)) {
-                            TLObject tLObject2 = mt3Var.a;
-                            if (photoSize != null) {
-                                downloadController.getFileLoader().X(vt5.i(photoSize, (TLRPC.Photo) tLObject2), mt3Var.f, null, 0, mt3Var.d ? 2 : mt3Var.e ? 1 : 0);
-                            } else if (tLObject2 instanceof TLRPC.Document) {
-                                downloadController.getFileLoader().Z((TLRPC.Document) tLObject2, mt3Var.f, 0, mt3Var.d ? 2 : 0);
-                            }
-                            arrayList2.add(mt3Var);
-                            hashMap2.put(str2, mt3Var);
-                            downloadController.h.put(new Pair(Long.valueOf(mt3Var.c), Integer.valueOf(mt3Var.b)), mt3Var);
-                        }
-                    }
-                    break;
-                }
-                break;
-            case 13:
-                ((u98) obj2).y1((n7a) obj, b3);
-                break;
-            default:
-                wl0 wl0Var = (wl0) obj;
-                jv9 jv9Var = ((ev9) obj2).a;
-                if (jv9Var.E != null) {
-                    jv9.c(wl0Var.b, "");
-                    ((wq9) jv9Var.E).c(wl0Var, b3);
-                    break;
-                }
-                break;
+    public static void a(ArrayList arrayList, n7c n7cVar) {
+        arrayList.add(new o7c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, n7cVar, j6c.wi));
+        arrayList.add(new o7c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, n7cVar, j6c.xi));
+        arrayList.add(new o7c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, n7cVar, j6c.zi));
+        arrayList.add(new o7c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, n7cVar, j6c.k6));
+        arrayList.add(new o7c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, n7cVar, j6c.If));
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.X6));
+        hashSet.add(Integer.valueOf(j6c.Ci));
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.a) {
+            this.d.a(z, z2);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sf4(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    public final void c(TLRPC.StickerSetCovered stickerSetCovered, boolean z, boolean z2, int i, int i2, boolean z3) {
+        AnimatorSet animatorSet = this.h;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.h = null;
+        }
+        if (this.f != stickerSetCovered) {
+            this.L = z ? 1.0f : 0.0f;
+            invalidate();
+        }
+        this.f = stickerSetCovered;
+        this.H = i;
+        this.I = i2;
+        TextView textView = this.b;
+        if (i2 == 0) {
+            textView.setText(stickerSetCovered.set.title);
+        } else if (i2 != 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.f.set.title);
+            try {
+                bw4 bw4Var = new bw4(j6c.k6, this.M);
+                int i3 = this.H;
+                spannableStringBuilder.setSpan(bw4Var, i3, this.I + i3, 33);
+            } catch (Exception unused) {
+            }
+            textView.setText(spannableStringBuilder);
+        }
+        TLRPC.StickerSet stickerSet = stickerSetCovered.set;
+        boolean z4 = stickerSet.emojis;
+        int i4 = stickerSet.count;
+        TextView textView2 = this.c;
+        if (z4) {
+            textView2.setText(on6.G(i4, "EmojiCount", new Object[0]));
+        } else {
+            textView2.setText(on6.G(i4, "Stickers", new Object[0]));
+        }
+        this.w = z;
+        if (this.a) {
+            boolean z5 = this.s;
+            ub9 ub9Var = this.d;
+            if (!z5) {
+                ub9Var.setVisibility(8);
+                return;
+            }
+            ub9Var.setVisibility(0);
+            boolean z6 = z3 || l47.d0(this.x).D0(stickerSetCovered.set.id, true);
+            this.r = z6;
+            TextView textView3 = this.e;
+            if (!z2) {
+                if (z6) {
+                    textView3.setVisibility(0);
+                    textView3.setAlpha(1.0f);
+                    textView3.setScaleX(1.0f);
+                    textView3.setScaleY(1.0f);
+                    ub9Var.setVisibility(4);
+                    ub9Var.setAlpha(0.0f);
+                    ub9Var.setScaleX(0.0f);
+                    ub9Var.setScaleY(0.0f);
+                    return;
+                }
+                ub9Var.setVisibility(0);
+                ub9Var.setAlpha(1.0f);
+                ub9Var.setScaleX(1.0f);
+                ub9Var.setScaleY(1.0f);
+                textView3.setVisibility(4);
+                textView3.setAlpha(0.0f);
+                textView3.setScaleX(0.0f);
+                textView3.setScaleY(0.0f);
+                return;
+            }
+            if (z6) {
+                textView3.setVisibility(0);
+            } else {
+                ub9Var.setVisibility(0);
+            }
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.h = animatorSet2;
+            animatorSet2.setDuration(250L);
+            AnimatorSet animatorSet3 = this.h;
+            float[] fArr = {this.r ? 1.0f : 0.0f};
+            Property property = View.ALPHA;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property, fArr);
+            float[] fArr2 = {this.r ? 1.0f : 0.0f};
+            Property property2 = View.SCALE_X;
+            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property2, fArr2);
+            float[] fArr3 = {this.r ? 1.0f : 0.0f};
+            Property property3 = View.SCALE_Y;
+            animatorSet3.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property3, fArr3), ObjectAnimator.ofFloat(ub9Var, (Property<ub9, Float>) property, this.r ? 0.0f : 1.0f), ObjectAnimator.ofFloat(ub9Var, (Property<ub9, Float>) property2, this.r ? 0.0f : 1.0f), ObjectAnimator.ofFloat(ub9Var, (Property<ub9, Float>) property3, this.r ? 0.0f : 1.0f));
+            this.h.addListener(new qf4(this));
+            this.h.setInterpolator(new OvershootInterpolator(1.02f));
+            this.h.start();
+        }
+    }
+
+    public final void d(int i, CharSequence charSequence) {
+        this.J = charSequence;
+        this.K = i;
+        f6c f6cVar = this.M;
+        if (charSequence != null) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.J);
+            try {
+                spannableStringBuilder.setSpan(new rf4(j6c.k6, f6cVar), 0, this.K, 33);
+                spannableStringBuilder.setSpan(new rf4(j6c.If, f6cVar), this.K, this.J.length(), 33);
+            } catch (Exception unused) {
+            }
+            this.c.setText(spannableStringBuilder);
+        }
+    }
+
+    public TLRPC.StickerSetCovered getStickerSet() {
+        return this.f;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.w;
+        float f = this.L;
+        f6c f6cVar = this.M;
+        if (!z) {
+            if (f != 0.0f) {
+                if (f != 0.0f) {
+                    float f2 = f - 0.16f;
+                    this.L = f2;
+                    if (f2 < 0.0f) {
+                        this.L = 0.0f;
+                    } else {
+                        invalidate();
+                    }
+                }
+            }
+            if (this.n) {
+                return;
+            }
+            canvas.drawLine(0.0f, 0.0f, getWidth(), 0.0f, j6c.T0(f6cVar));
+            return;
+        }
+        if (f != 1.0f) {
+            float f3 = f + 0.16f;
+            this.L = f3;
+            if (f3 > 1.0f) {
+                this.L = 1.0f;
+            } else {
+                invalidate();
+            }
+        }
+        int u0 = j6c.u0(j6c.Ci, f6cVar);
+        Paint paint = this.y;
+        paint.setColor(u0);
+        canvas.drawCircle(cm.M(12.0f) + this.b.getRight(), cm.M(20.0f), cm.M(4.0f) * this.L, paint);
+        if (this.n) {
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(60.0f), TLObject.FLAG_30));
+        if (this.a) {
+            int measuredWidth = this.d.getMeasuredWidth();
+            TextView textView = this.e;
+            int measuredWidth2 = textView.getMeasuredWidth();
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+            if (measuredWidth2 < measuredWidth) {
+                layoutParams.rightMargin = wz8.g(measuredWidth, measuredWidth2, 2, cm.M(14.0f));
+            } else {
+                layoutParams.rightMargin = cm.M(14.0f);
+            }
+            measureChildWithMargins(this.b, i, measuredWidth, i2, 0);
+        }
+    }
+
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        if (this.a) {
+            this.s = true;
+            this.d.setOnClickListener(onClickListener);
+            this.e.setOnClickListener(onClickListener);
+        }
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.n = z;
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        ub9 ub9Var;
+        if (this.a && (ub9Var = this.d) != null) {
+            int i = j6c.wi;
+            f6c f6cVar = this.M;
+            ub9Var.setProgressColor(j6c.u0(i, f6cVar));
+            int u0 = j6c.u0(j6c.xi, f6cVar);
+            int u02 = j6c.u0(j6c.zi, f6cVar);
+            if (!this.N || this.O != u0 || this.P != u02) {
+                this.N = true;
+                this.O = u0;
+                this.P = u02;
+                ub9Var.setBackground(b6c.e(u0, 14.0f));
+            }
+            ub9Var.invalidate();
+        }
+        TextView textView = this.b;
+        if (textView != null) {
+            textView.invalidate();
+        }
+        TextView textView2 = this.c;
+        if (textView2 != null) {
+            textView2.invalidate();
+        }
     }
 }

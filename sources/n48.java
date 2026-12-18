@@ -1,37 +1,24 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class n48 extends fg9 {
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return true;
+public final class n48 extends kfa {
+    public final /* synthetic */ s48 d;
+
+    public n48(s48 s48Var) {
+        this.d = s48Var;
     }
 
-    @Override // lg9
-    public final int b() {
-        return m48.a().size();
+    @Override // kfa
+    public final void c(boolean z) {
+        this.d.a(!z);
     }
 
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        b48 b48Var = (b48) hh9Var.a;
-        m48 m48Var = (m48) m48.a().get(i);
-        b48Var.getClass();
-        b48Var.setTypeface(m48Var.b());
-        String str = m48Var.c;
-        if (str == null) {
-            str = ki6.N0(m48Var.b);
-        }
-        b48Var.setText(str);
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        b48 b48Var = new b48(viewGroup.getContext());
-        b48Var.setLayoutParams(new tg9(-1, -2));
-        return new qf9(b48Var);
+    @Override // kfa
+    public final CharSequence d() {
+        s48 s48Var = this.d;
+        zvc zvcVar = s48Var.y0;
+        int i = s48Var.L;
+        return zvcVar != null ? (CharSequence) zvcVar.a(Integer.valueOf(i)) : s48Var.d(i);
     }
 }

@@ -1,53 +1,43 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class o92 implements x42 {
-    public final /* synthetic */ b32 a;
-    public final /* synthetic */ q92 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class o92 extends vg6 {
+    public final /* synthetic */ f52 r;
 
-    public o92(q92 q92Var, b32 b32Var) {
-        this.b = q92Var;
-        this.a = b32Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o92(f52 f52Var, Context context) {
+        super(context);
+        this.r = f52Var;
     }
 
-    @Override // x42
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.d.k1.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    @Override // vg6
+    public final int k(int i, View view) {
+        int i2;
+        y92 y92Var = (y92) this.r.V;
+        if (y92Var.k1) {
+            i = -1;
         }
-    }
-
-    @Override // x42
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        mr9 mr9Var = this.b.K;
-        if (!arrayList.isEmpty()) {
-            mr9Var.e2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            db7 db7Var = (db7) arrayList3.get(0);
-            mr9Var.getClass();
-            if (db7Var != null && db7Var.F0() != null) {
-                TLRPC.Document F0 = db7Var.F0();
-                TLRPC.Message message = db7Var.k;
-                mr9Var.f2(F0, message != null ? message.attachPath : null);
-            }
+        int k = super.k(i, view);
+        if (y92Var.k1) {
+            k += cm.M(160.0f);
         }
-        this.a.W(true);
+        if (!y92Var.k1) {
+            k = le9.g(7.0f, y92Var.g1 - y92Var.d.W.c, k);
+        }
+        if (y92Var.k1 && k == 0 && (i2 = y92Var.l1) >= 0) {
+            y92Var.y0(i2);
+            y92Var.l1 = -1;
+        }
+        y92Var.k1 = false;
+        return k;
     }
 
-    @Override // x42
-    public final void T() {
-    }
-
-    @Override // x42
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+    @Override // vg6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

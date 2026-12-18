@@ -1,24 +1,30 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bw2 implements iha {
-    public final AtomicReference a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class bw2 extends rv2 {
+    public long d;
+    public long e;
+    public long f;
 
-    public bw2(oha ohaVar) {
-        this.a = new AtomicReference(ohaVar);
+    public final cw2 u(fw2 fw2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        cw2 cw2Var = new cw2(s(), new LongSupplier() { // from class: aw2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(fw2Var, cw2Var);
+        return cw2Var;
     }
 
-    @Override // iha
-    public final Iterator iterator() {
-        iha ihaVar = (iha) this.a.getAndSet(null);
-        if (ihaVar != null) {
-            return ihaVar.iterator();
-        }
-        vrb.b("This sequence can be consumed only once.");
-        return null;
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

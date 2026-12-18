@@ -1,44 +1,84 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConnectionsManager b;
-    public final /* synthetic */ int c;
+public abstract class rv2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
 
-    public /* synthetic */ rv2(ConnectionsManager connectionsManager, int i, byte b) {
-        this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
-            case 0:
-                connectionsManager.lambda$failNotRunningRequest$1(i);
-                break;
-            case 1:
-                connectionsManager.lambda$cancelRequestsForGuid$11(i);
-                break;
-            case 2:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 3:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 4:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            default:
-                connectionsManager.cancelRequest(i, true);
-                break;
+    public final void o(String str) {
+        this.b = str;
+    }
+
+    public abstract void p(int i);
+
+    public final void q(fw2 fw2Var, uv2 uv2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            uv2Var.b = (String) this.c;
         }
+        HashMap hashMap = fw2Var.a;
+        String str2 = uv2Var.a;
+        if (hashMap.containsKey(str2)) {
+            wzb.b(y40.i("Config key registered twice: ", str2));
+        } else if (fw2Var.b.add(uv2Var.e())) {
+            hashMap.put(str2, uv2Var);
+        } else {
+            wd5.q(uv2Var.e(), "Config storage key used twice: ");
+        }
+    }
+
+    public final void r(boolean z, Number number) {
+        if (z) {
+            return;
+        }
+        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
+    }
+
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
+        }
+        wzb.b("Config key without a name");
+        return null;
+    }
+
+    public final void t(String str) {
+        this.c = str;
     }
 }

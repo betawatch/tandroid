@@ -1,98 +1,28 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nu0 implements RequestDelegate {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nu0 implements rvc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tu0 b;
+    public final /* synthetic */ xu0 b;
 
-    public /* synthetic */ nu0(tu0 tu0Var, byte b) {
+    public /* synthetic */ nu0(xu0 xu0Var, byte b) {
         this.a = b;
-        this.b = tu0Var;
+        this.b = xu0Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final tu0 tu0Var = this.b;
-        switch (b) {
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                final byte b2 = 1;
-                bm.f3(new Runnable() { // from class: lu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        tu0 tu0Var2 = tu0Var;
-                        switch (b3) {
-                            case 0:
-                                tu0Var2.j = new ArrayList();
-                                tu0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        tu0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    oj7.s1(tu0Var2.a).k4(tu0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = tu0Var2.a;
-                                tu0Var2.l = new ArrayList();
-                                tu0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    oj7.s1(i2).d4(messages_chats.chats, false);
-                                    tu0Var2.l.addAll(messages_chats.chats);
-                                }
-                                uv7.f(i2).k(uv7.Q3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
+                this.b.w0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
                 break;
             default:
-                final byte b3 = 0;
-                bm.f3(new Runnable() { // from class: lu0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        tu0 tu0Var2 = tu0Var;
-                        switch (b32) {
-                            case 0:
-                                tu0Var2.j = new ArrayList();
-                                tu0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        tu0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    oj7.s1(tu0Var2.a).k4(tu0Var2.j, false);
-                                    break;
-                                }
-                                break;
-                            default:
-                                int i2 = tu0Var2.a;
-                                tu0Var2.l = new ArrayList();
-                                tu0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    oj7.s1(i2).d4(messages_chats.chats, false);
-                                    tu0Var2.l.addAll(messages_chats.chats);
-                                }
-                                uv7.f(i2).k(uv7.Q3, new Object[0]);
-                                break;
-                        }
-                    }
-                });
+                this.b.v0((ArrayList) obj);
                 break;
         }
     }

@@ -3,16 +3,16 @@
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mvd extends ysd {
-    public final transient cnd h;
+public final class mvd extends j7g {
+    public final transient mxd h;
     public final transient Object[] n;
     public final transient boolean r;
 
-    public mvd(cnd cndVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = cndVar;
+    public mvd(mxd mxdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = mxdVar;
         this.n = objArr;
         this.r = true;
     }
@@ -30,24 +30,14 @@ public final class mvd extends ysd {
         return false;
     }
 
-    @Override // vod
-    public final int h(Object[] objArr) {
-        lsd lsdVar = this.f;
-        if (lsdVar == null) {
-            lsdVar = new ivd(this);
-            this.f = lsdVar;
-        }
-        return lsdVar.h(objArr);
+    @Override // dzd
+    public final int f(Object[] objArr) {
+        return l().f(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        lsd lsdVar = this.f;
-        if (lsdVar == null) {
-            lsdVar = new ivd(this);
-            this.f = lsdVar;
-        }
-        return lsdVar.listIterator(0);
+    public final /* synthetic */ Iterator iterator() {
+        return l().listIterator(0);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set

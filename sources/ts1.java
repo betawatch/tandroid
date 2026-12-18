@@ -1,34 +1,34 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ts1 extends ag2 {
-    public final /* synthetic */ gw1 f;
+public final class ts1 implements q7, jv1 {
+    public final /* synthetic */ zw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ts1(gw1 gw1Var, Context context) {
-        super(context);
-        this.f = gw1Var;
+    public /* synthetic */ ts1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
-    @Override // ag2
-    public final void a(boolean z) {
-        gw1 gw1Var = this.f;
-        gw1Var.E5();
-        gw1Var.C5();
-        gw1Var.F5();
-        gw1Var.G5();
-        nt1 nt1Var = gw1Var.Yb;
-        if (nt1Var != null) {
-            nt1Var.setTranslationY(gw1Var.V9 + getCurrentHeight());
-        }
-        if (!z) {
-            gw1Var.K7();
-        } else {
-            gw1Var.fa = true;
-            gw1Var.Qc();
-        }
+    @Override // q7
+    public final void U() {
+        cba.d(new tn1(this.a, (byte) 0));
+    }
+
+    @Override // jv1
+    public final void u(String str) {
+        this.a.wa(str, false);
+    }
+
+    @Override // jv1
+    public final void z(int i) {
+        this.a.l(i, 0, true, 0, true, 0);
+    }
+
+    @Override // q7
+    public final void w() {
+    }
+
+    @Override // jv1
+    public final void q(boolean z, boolean z2) {
     }
 }

@@ -1,90 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jg0 extends x43 {
-    public final hrd b;
+public final class jg0 extends c4 {
+    public static final Parcelable.Creator<jg0> CREATOR = new roe((byte) 1);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public ig0 f;
+    public ig0 h;
 
-    public jg0(hrd hrdVar) {
-        super((byte) 2);
-        this.b = hrdVar;
-    }
-
-    @Override // x43
-    public final void d() {
-        super.d();
-        this.b.l();
-    }
-
-    public final SparseArray h(lp3 lp3Var) {
-        ig0[] ig0VarArr;
-        if (lp3Var == null) {
-            ji6.j("No frame supplied.");
-            return null;
-        }
-        psf b = psf.b(lp3Var);
-        Bitmap bitmap = (Bitmap) lp3Var.d;
-        hrd hrdVar = this.b;
-        if (bitmap != null) {
-            if (hrdVar.k()) {
-                try {
-                    kz7 kz7Var = new kz7(bitmap);
-                    tkf tkfVar = (tkf) hrdVar.m();
-                    n7f.h(tkfVar);
-                    Parcel a = tkfVar.a();
-                    int i = z2e.a;
-                    a.writeStrongBinder(kz7Var);
-                    z2e.a(a, b);
-                    Parcel S = tkfVar.S(a, 2);
-                    ig0[] ig0VarArr2 = (ig0[]) S.createTypedArray(ig0.CREATOR);
-                    S.recycle();
-                    ig0VarArr = ig0VarArr2;
-                } catch (RemoteException e) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e);
-                    ig0VarArr = new ig0[0];
-                }
-            } else {
-                ig0VarArr = new ig0[0];
-            }
-            if (ig0VarArr == null) {
-                ji6.j("Internal barcode detector error; check logcat output.");
-                return null;
-            }
-        } else {
-            ByteBuffer u = lp3Var.u();
-            n7f.h(u);
-            if (hrdVar.k()) {
-                try {
-                    kz7 kz7Var2 = new kz7(u);
-                    tkf tkfVar2 = (tkf) hrdVar.m();
-                    n7f.h(tkfVar2);
-                    Parcel a2 = tkfVar2.a();
-                    int i2 = z2e.a;
-                    a2.writeStrongBinder(kz7Var2);
-                    z2e.a(a2, b);
-                    Parcel S2 = tkfVar2.S(a2, 1);
-                    ig0[] ig0VarArr3 = (ig0[]) S2.createTypedArray(ig0.CREATOR);
-                    S2.recycle();
-                    ig0VarArr = ig0VarArr3;
-                } catch (RemoteException e2) {
-                    Log.e("BarcodeNativeHandle", "Error calling native barcode detector", e2);
-                    ig0VarArr = new ig0[0];
-                }
-            } else {
-                ig0VarArr = new ig0[0];
-            }
-        }
-        SparseArray sparseArray = new SparseArray(ig0VarArr.length);
-        for (ig0 ig0Var : ig0VarArr) {
-            sparseArray.append(ig0Var.b.hashCode(), ig0Var);
-        }
-        return sparseArray;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a);
+        hkf.l(parcel, 3, this.b);
+        hkf.l(parcel, 4, this.c);
+        hkf.l(parcel, 5, this.d);
+        hkf.l(parcel, 6, this.e);
+        hkf.k(parcel, 7, this.f, i);
+        hkf.k(parcel, 8, this.h, i);
+        hkf.s(parcel, r);
     }
 }

@@ -1,84 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class uu9 extends jic {
-    public static final /* synthetic */ int b = 0;
+public abstract class uu9 extends FrameLayout {
+    public mm0 a;
+    public final xf1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    static {
-        jic.h(new uu9());
+    public uu9(Context context) {
+        super(context);
+        xf1 xf1Var = new xf1();
+        xf1Var.b = Long.MIN_VALUE;
+        xf1Var.a = -1;
+        this.b = xf1Var;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        wu9 wu9Var = (wu9) view;
-        wl0 wl0Var = (wl0) kicVar.H;
-        uq9 uq9Var = (uq9) kicVar.I;
-        yu9 yu9Var = wu9Var.w;
-        boolean z2 = true;
-        boolean z3 = wu9Var.a != wl0Var;
-        wu9Var.a = wl0Var;
-        wu9Var.F = uq9Var;
-        wu9Var.E = ki6.a0;
-        wu9Var.c(wl0Var);
-        TL_iv.PageBlock pageBlock = wl0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockTable) {
-            jtb jtbVar = new jtb((TL_iv.pageBlockTable) pageBlock);
-            wu9Var.G = jtbVar;
-            yu9Var.setModel(jtbVar);
-            LinkedHashSet linkedHashSet = wu9Var.I;
-            Objects.requireNonNull(linkedHashSet);
-            yu9Var.setSelectionProvider(new wn9(linkedHashSet, (byte) 9));
-            wu9Var.A();
-            bp9 bp9Var = wu9Var.r;
-            wl0 wl0Var2 = wu9Var.a;
-            if (wl0Var2 != null) {
-                TL_iv.PageBlock pageBlock2 = wl0Var2.b;
-                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                    TL_iv.RichText richText = pageblocktable.title;
-                    if (richText == null) {
-                        richText = new TL_iv.textEmpty();
-                        pageblocktable.title = richText;
-                    }
-                    String l = lv9.l(richText);
-                    SpannableStringBuilder r = lv9.r(pageblocktable.title, null, true);
-                    wl0 wl0Var3 = wu9Var.a;
-                    if (!wl0Var3.s) {
-                        wl0Var3.s = true;
-                        if (r.length() != 0 && (lv9.q(0, r.length(), r) & 1) == 0) {
-                            z2 = false;
-                        }
-                        wl0Var3.r = z2;
-                    }
-                    bp9Var.setAutoBold(wu9Var.a.r);
-                    if (z3 || !String.valueOf(bp9Var.getText()).equals(l)) {
-                        bp9Var.setTextSilently(ry3.m(r, bp9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                        bp9Var.f();
-                    }
-                }
+    public final void c(mm0 mm0Var) {
+        this.b.a(mm0Var, new dp9((Object) this, (byte) 2));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int i2;
+        int d = xjf.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        mm0 mm0Var = this.a;
+        if (mm0Var == null || !mm0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = mm0Var.l <= 0 ? 0 : cm.M(((r3 - 1) << 4) + 10);
+        }
+        mm0 mm0Var2 = this.a;
+        if (mm0Var2 == null || !mm0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (mm0Var2.m > 0) {
+                i3 = cm.M(((r4 - 1) << 4) + 10);
             }
-            wu9Var.updateColors();
-            wu9Var.x.requestLayout();
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (on6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
         }
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        wu9 wu9Var = new wu9(context, cybVar);
-        wu9Var.setBackground(new tp9(gyb.u0(gyb.X5, cybVar)));
-        return wu9Var;
-    }
-
-    @Override // jic
-    public final boolean f() {
-        return false;
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (on6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

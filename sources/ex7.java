@@ -1,21 +1,31 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
+import java.io.FilterOutputStream;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ex7 extends Switch {
-    public final /* synthetic */ fx7 b0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ex7(fx7 fx7Var, Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.b0 = fx7Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ex7 extends FilterOutputStream {
+    public final void a() {
+        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
     }
 
-    @Override // org.telegram.ui.Components.Switch
-    public final int a(int i) {
-        return this.b0.a(i);
+    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return;
+        }
+        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
+        ((FilterOutputStream) this).out.write(bArr, i, i2);
+        ((FilterOutputStream) this).out.write("\r\n".getBytes());
+    }
+
+    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    public final void write(byte[] bArr) {
+        write(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    public final void write(int i) {
+        write(new byte[]{(byte) i}, 0, 1);
     }
 }

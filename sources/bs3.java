@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class bs3 {
-    public static final mf3 a = mf3.d;
+public final class bs3 {
+    public final String a;
+    public final int[] b;
+    public final int c;
 
-    static {
-        int i = yic.c;
+    public bs3(int i, String str, int[] iArr) {
+        this.a = str;
+        this.b = iArr;
+        this.c = i;
     }
 }

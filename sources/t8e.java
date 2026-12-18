@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class t8e implements iz7 {
-    public static final t8e a = new t8e();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class t8e extends c4 {
+    public static final Parcelable.Creator<t8e> CREATOR = new k6e((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public t8e(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        hkf.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

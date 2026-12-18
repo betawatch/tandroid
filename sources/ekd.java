@@ -1,1388 +1,609 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
-import android.os.Handler;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.util.Base64;
-import android.util.Log;
-import android.view.TextureView;
-import android.view.View;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.IOException;
+import java.net.Socket;
+import java.security.MessageDigest;
 import java.util.ArrayList;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.locks.ReentrantLock;
-import org.json.JSONException;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import java.util.Iterator;
+import java.util.List;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ekd implements yb1, oe6, ky2, xm8, lz7, b4a, v22, omb, xd1, sd2, bk, lx3, pr2, a53, v63, d50, r4a, gn8 {
-    public static ekd b;
-    public static final zy4 c;
-    public static final nuf d;
-    public final Object a;
+public final class ekd {
+    public final m5b a;
+    public final mg9 b;
+    public final zpa c;
+    public final pp4 d;
+    public final rt8 e;
+    public final rt8 f;
+    public su6 h;
+    public jkd i;
+    public bl9 j;
+    public bpd k;
+    public ArrayList l;
+    public boolean m;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public ikd s;
+    public ikd t;
+    public cm8 u;
+    public final Object g = new Object();
+    public final Object n = new Object();
 
-    static {
-        byte b2 = 1;
-        c = new zy4(b2);
-        d = new nuf(b2);
+    public ekd(boolean z, String str, String str2, String str3, m5b m5bVar) {
+        this.a = m5bVar;
+        mg9 mg9Var = new mg9((byte) 6);
+        mg9Var.c = 1;
+        mg9Var.b = 1;
+        this.b = mg9Var;
+        this.c = new zpa(str, str2, str3, z);
+        pp4 pp4Var = new pp4();
+        pp4Var.c = new ArrayList();
+        pp4Var.a = true;
+        pp4Var.b = this;
+        this.d = pp4Var;
+        byte b = 16;
+        this.e = new rt8(this, "PingSender", new jsf(b));
+        this.f = new rt8(this, "PongSender", new jsf(b));
     }
 
-    public ekd(byte b2) {
-        xvf xvfVar;
-        pa7 pa7Var;
-        switch (b2) {
-            case 2:
+    public final void a() {
+        synchronized (this.n) {
+            if (this.m) {
+                return;
+            }
+            this.m = true;
+            ArrayList arrayList = (ArrayList) this.d.r();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                oe5 oe5Var = (oe5) obj;
                 try {
-                    xvfVar = (xvf) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-                } catch (Exception unused) {
-                    xvfVar = d;
+                    try {
+                        cm.f3(new zj7((Object) oe5Var, r11.b, oe5Var.a, oe5Var.b, (byte) 5));
+                    } catch (Throwable unused) {
+                        oe5Var.getClass();
+                    }
+                } catch (Throwable unused2) {
                 }
-                uvf uvfVar = new uvf(nuf.b, xvfVar);
-                Charset charset = yuf.a;
-                this.a = uvfVar;
-                break;
-            case 7:
-                this.a = new AtomicInteger(0);
-                break;
-            case 27:
-                this.a = new ConcurrentHashMap(16);
-                break;
-            default:
-                w59 w59Var = w59.c;
+            }
+        }
+    }
+
+    public final void b() {
+        synchronized (this.b) {
+            mg9 mg9Var = this.b;
+            if (mg9Var.b != 1) {
+                throw new fkd(1, "The current state of the WebSocket is not CREATED.");
+            }
+            mg9Var.b = 2;
+        }
+        this.d.e();
+        try {
+            m5b m5bVar = this.a;
+            try {
+                m5bVar.a();
+                h(m5bVar.g);
+                ArrayList arrayList = this.l;
+                cm8 cm8Var = null;
+                if (arrayList != null) {
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (true) {
+                        if (i >= size) {
+                            break;
+                        }
+                        Object obj = arrayList.get(i);
+                        i++;
+                        gkd gkdVar = (gkd) obj;
+                        if (gkdVar instanceof cm8) {
+                            cm8Var = (cm8) gkdVar;
+                            break;
+                        }
+                    }
+                }
+                this.u = cm8Var;
+                this.b.b = 3;
+                this.d.e();
+                i();
+            } catch (fkd e) {
+                Socket socket = m5bVar.g;
+                if (socket != null) {
+                    try {
+                        socket.close();
+                    } catch (IOException unused) {
+                    }
+                }
+                throw e;
+            }
+        } catch (fkd e2) {
+            Socket socket2 = this.a.g;
+            if (socket2 != null) {
                 try {
-                    pa7Var = (pa7) Class.forName("androidx.datastore.preferences.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-                } catch (Exception unused2) {
-                    pa7Var = c;
+                    socket2.close();
+                } catch (Throwable unused2) {
                 }
-                pa7[] pa7VarArr = {zy4.b, pa7Var};
-                zq6 zq6Var = new zq6();
-                zq6Var.a = pa7VarArr;
-                Charset charset2 = by5.a;
-                this.a = zq6Var;
-                break;
-        }
-    }
-
-    public static ekd J2(int i) {
-        Point point = bm.q;
-        int i2 = (int) (point.x * 0.5f);
-        int i3 = (int) (point.y * 0.5f);
-        if (i2 == i3) {
-            return new ekd(i2, i3, new int[0]);
-        }
-        if (i == 3) {
-            return new ekd(i2, i3, i3, i2);
-        }
-        return (i == 1) == (i2 < i3) ? new ekd(i2, i3, new int[0]) : new ekd(i3, i2, new int[0]);
-    }
-
-    public static synchronized ekd P2(Context context) {
-        ekd R2;
-        synchronized (ekd.class) {
-            R2 = R2(context.getApplicationContext());
-        }
-        return R2;
-    }
-
-    public static synchronized ekd R2(Context context) {
-        ekd ekdVar;
-        synchronized (ekd.class) {
-            ekdVar = b;
-            if (ekdVar == null) {
-                ekdVar = new ekd(context, (byte) 0);
-                b = ekdVar;
             }
-        }
-        return ekdVar;
-    }
-
-    @Override // v22
-    public final void A(p1 p1Var) {
-        int i;
-        i = ((e) ((p51) this.a)).currentAccount;
-        uv7.f(i).d(p1Var);
-    }
-
-    @Override // sd2
-    public final /* synthetic */ boolean A1(db7 db7Var) {
-        return ds1.a(db7Var);
-    }
-
-    @Override // lz7
-    public final void A2(Object obj) {
-        CharSequence charSequence = (CharSequence) obj;
-        lk0 lk0Var = (lk0) this.a;
-        if (charSequence != null) {
-            if (lk0Var.S()) {
-                lk0Var.X(charSequence);
-            }
-            wk0 wk0Var = lk0Var.m0;
-            fq7 fq7Var = wk0Var.q;
-            if (fq7Var == null) {
-                fq7Var = new fq7();
-                wk0Var.q = fq7Var;
-            }
-            wk0.f(fq7Var, null);
+            this.b.b = 5;
+            this.d.e();
+            throw e2;
         }
     }
 
-    @Override // sd2
-    public final boolean B1(yd2 yd2Var, int i) {
-        return false;
-    }
-
-    @Override // sd2
-    public final kwb B2() {
-        return null;
-    }
-
-    @Override // d50
-    public final void C(cm5 cm5Var) {
-        vj2 vj2Var = ((FfmpegAudioRenderer) this.a).K;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new v40(vj2Var, cm5Var, (byte) 0));
-        }
-    }
-
-    @Override // gn8
-    public final boolean C2() {
-        return false;
-    }
-
-    @Override // gn8
-    public final View E0() {
-        return ((ky3) this.a).J1;
-    }
-
-    @Override // gn8
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean F0(yd2 yd2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // d50
-    public final void F1() {
-        ((FfmpegAudioRenderer) this.a).b0 = true;
-    }
-
-    public final void F2(float f, float f2, int i, int i2) {
-        int i3;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a;
-        n72 n72Var = chatAttachAlertPhotoLayout.S;
-        n72Var.b();
-        int i4 = chatAttachAlertPhotoLayout.X0;
-        boolean z = n72Var.f;
-        chatAttachAlertPhotoLayout.X0 = i;
-        n72Var.b();
-        boolean z2 = n72Var.f;
-        x22 x22Var = chatAttachAlertPhotoLayout.Y0;
-        x22Var.b(chatAttachAlertPhotoLayout.j1, bm.M(2.0f), i, chatAttachAlertPhotoLayout.u0(i));
-        chatAttachAlertPhotoLayout.W0 = x22Var.c;
-        js0 js0Var = chatAttachAlertPhotoLayout.R;
-        js0Var.x1(i);
-        int i5 = x22Var.d;
-        int i6 = x22Var.e;
-        x20 x20Var = chatAttachAlertPhotoLayout.Q;
-        if (x20Var.getPaddingLeft() != i5 || x20Var.getPaddingRight() != i6) {
-            x20Var.setPadding(i5, x20Var.getPaddingTop(), i6, x20Var.getPaddingBottom());
-        }
-        if (i4 != i) {
-            if (z) {
-                if (z2) {
-                    n72Var.j(i4, i);
-                } else {
-                    n72Var.s(i4);
+    public final void c() {
+        synchronized (this.b) {
+            int F = wz8.F(this.b.b);
+            byte b = 1;
+            int i = 4;
+            if (F != 0) {
+                if (F != 2) {
+                    return;
                 }
-            } else if (z2) {
-                n72Var.i(i);
+                mg9 mg9Var = this.b;
+                mg9Var.b = 4;
+                if (mg9Var.c == 1) {
+                    mg9Var.c = 3;
+                }
+                g(ikd.a(1000, null));
+                this.d.e();
+                j();
+                return;
+            }
+            mw2 mw2Var = new mw2("FinishThread", this, i, b);
+            pp4 pp4Var = mw2Var.a.d;
+            if (pp4Var != null) {
+                ArrayList arrayList = (ArrayList) pp4Var.r();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    oe5 oe5Var = (oe5) obj;
+                    try {
+                        try {
+                            oe5Var.getClass();
+                        } catch (Throwable unused) {
+                            oe5Var.getClass();
+                        }
+                    } catch (Throwable unused2) {
+                    }
+                }
+            }
+            mw2Var.start();
+        }
+    }
+
+    public final void d() {
+        this.e.g();
+        this.f.g();
+        Socket socket = this.a.g;
+        if (socket != null) {
+            try {
+                socket.close();
+            } catch (Throwable unused) {
             }
         }
-        int z0 = chatAttachAlertPhotoLayout.z0(i, chatAttachAlertPhotoLayout.W0, chatAttachAlertPhotoLayout.k1);
-        if (z0 != chatAttachAlertPhotoLayout.V) {
-            chatAttachAlertPhotoLayout.V = z0;
-            n72Var.g(n72Var.b() - 1);
+        synchronized (this.b) {
+            this.b.b = 5;
         }
-        boolean z3 = n72Var.e;
-        if (i2 >= 0) {
-            i3 = (z3 ? 1 : 0) + (chatAttachAlertPhotoLayout.H1 ? 1 : 0) + i2;
-        } else if (i2 <= -3) {
-            i3 = (z3 ? 1 : 0) + ((-3) - i2);
-        } else {
-            f2 = f - chatAttachAlertPhotoLayout.a1.c.i;
-            i3 = 0;
-        }
-        if (i3 > 0 && z2 && i3 >= i) {
-            i3++;
-        }
-        js0Var.g1(i3, Math.round(f2) - x20Var.getPaddingTop());
-    }
-
-    @Override // sd2
-    public final boolean G(yd2 yd2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    public final boolean G2() {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a;
-        x20 x20Var = chatAttachAlertPhotoLayout.Q;
-        if (!chatAttachAlertPhotoLayout.H0 || chatAttachAlertPhotoLayout.n1 || chatAttachAlertPhotoLayout.r1 == null || chatAttachAlertPhotoLayout.j1 <= 0 || chatAttachAlertPhotoLayout.n0 || chatAttachAlertPhotoLayout.p0 || chatAttachAlertPhotoLayout.c0) {
-            return false;
-        }
-        b32 b32Var = chatAttachAlertPhotoLayout.d;
-        return (b32Var.N || b32Var.H1 != chatAttachAlertPhotoLayout || b32Var.I1 != null || x20Var.getTranslationY() != 0.0f || x20Var.getFastScroll().n || x20Var.getFastScroll().m0 || PhotoViewer.r0().V0()) ? false : true;
-    }
-
-    @Override // bk
-    public final void H(int i, int i2, boolean z) {
-        ((jx1) this.a).a(Boolean.valueOf(z), Integer.valueOf(i), Integer.valueOf(i2));
-    }
-
-    @Override // sd2
-    public final boolean H0(yd2 yd2Var) {
-        return false;
-    }
-
-    public final void H2(kc5 kc5Var) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a;
-        x22 x22Var = chatAttachAlertPhotoLayout.b1;
-        n72 n72Var = chatAttachAlertPhotoLayout.S;
-        n72Var.b();
-        boolean z = n72Var.e;
-        boolean z2 = false;
-        int M = (z && chatAttachAlertPhotoLayout.m1) ? bm.M(56.0f) : 0;
-        boolean z3 = chatAttachAlertPhotoLayout.H1;
-        int max = Math.max(0, n72Var.s - n72Var.r);
-        if (z && !chatAttachAlertPhotoLayout.m1) {
-            z2 = true;
-        }
-        int paddingBottom = chatAttachAlertPhotoLayout.Q.getPaddingBottom();
-        kc5Var.f = z2;
-        kc5Var.g = z3;
-        kc5Var.h = max;
-        kc5Var.i = M;
-        kc5Var.j = paddingBottom;
-        for (int i = 2; i <= 6; i++) {
-            x22Var.b(chatAttachAlertPhotoLayout.j1, bm.M(2.0f), i, chatAttachAlertPhotoLayout.u0(i));
-            int i2 = x22Var.c;
-            int i3 = x22Var.b;
-            int i4 = x22Var.d;
-            int i5 = x22Var.a;
-            int l = ds1.l(i5, 1, i3, i2 * i5);
-            int z0 = chatAttachAlertPhotoLayout.z0(i, i2, chatAttachAlertPhotoLayout.k1);
-            kc5Var.a[i] = i2;
-            kc5Var.b[i] = i3;
-            kc5Var.c[i] = i4;
-            kc5Var.d[i] = l;
-            kc5Var.e[i] = z0;
-        }
-    }
-
-    @Override // yb1
-    public final void I(String str) {
-        x8 x8Var = (x8) this.a;
-        x8Var.finishFragment(false);
-        v64 v64Var = x8Var.y;
-        LaunchActivity launchActivity = (LaunchActivity) v64Var.b;
-        x8 x8Var2 = (x8) v64Var.c;
-        String str2 = LaunchActivity.D1;
-        de deVar = new de(3, null, launchActivity);
-        deVar.j0 = false;
-        deVar.show();
-        byte[] decode = Base64.decode(str.substring(17), 8);
-        TLRPC.TL_auth_acceptLoginToken tL_auth_acceptLoginToken = new TLRPC.TL_auth_acceptLoginToken();
-        tL_auth_acceptLoginToken.token = decode;
-        ConnectionsManager.getInstance(launchActivity.P).sendRequest(tL_auth_acceptLoginToken, new oz3(deVar, x8Var2, (byte) 13));
-    }
-
-    @Override // sd2
-    public final int I0() {
-        return 0;
-    }
-
-    public final int I2(boolean z) {
-        b32 b32Var = (b32) this.a;
-        int i = b32Var.o() ? b32Var.C3 : b32Var.B3;
-        if (i <= 0) {
-            i = oj7.d1().getInt(b32Var.o() ? "kbd_height_land3" : "kbd_height", bm.M(200.0f));
-        }
-        int i2 = i + b32Var.T.e;
-        if (z) {
-            i2 += bm.M(200.0f);
-        }
-        int i3 = b32Var.h0;
-        if (i3 <= 0) {
-            return i2;
-        }
-        mx3 j0 = b32Var.j0();
-        return Math.max(bm.M(100.0f), Math.min(i2, ((i3 - b32Var.T.c) - b32Var.N0()) - (j0 != null ? j0.getMeasuredHeight() : 0)));
-    }
-
-    @Override // gn8
-    public final boolean J0() {
-        return false;
-    }
-
-    @Override // sd2
-    public final void J1(yd2 yd2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        v11.u(yd2Var.getContext(), str);
-    }
-
-    public final void K2(ud1 ud1Var, Thread thread, Throwable th) {
-        o13 o13Var = (o13) this.a;
-        synchronized (o13Var) {
-            String str = "Handling uncaught exception \"" + th + "\" from thread " + thread.getName();
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str, null);
-            }
-            fqe.a();
+        this.d.e();
+        pp4 pp4Var = this.d;
+        ikd ikdVar = this.s;
+        ikd ikdVar2 = this.t;
+        int i = 0;
+        boolean z = this.b.c == 2;
+        ArrayList arrayList = (ArrayList) pp4Var.r();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            oe5 oe5Var = (oe5) obj;
             try {
                 try {
-                    hnc.a(((y23) o13Var.e.b).b(new m13(o13Var, System.currentTimeMillis(), th, thread, ud1Var)));
-                } catch (TimeoutException unused) {
-                    Log.e("FirebaseCrashlytics", "Cannot send reports. Timed out while fetching settings.", null);
+                    oe5Var.a((ekd) pp4Var.b, ikdVar, ikdVar2, z);
+                } catch (Throwable unused2) {
                 }
-            } catch (Exception e) {
-                Log.e("FirebaseCrashlytics", "Error handling uncaught exception", e);
+            } catch (Throwable unused3) {
+                oe5Var.getClass();
             }
         }
     }
 
-    @Override // d50
-    public final void L() {
-        ((FfmpegAudioRenderer) this.a).h0 = true;
-    }
-
-    @Override // gn8
-    public final int L0() {
-        return 0;
-    }
-
-    public final void L2(int i, boolean z) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a;
-        b32 b32Var = chatAttachAlertPhotoLayout.d;
-        n72 n72Var = chatAttachAlertPhotoLayout.S;
-        x20 x20Var = chatAttachAlertPhotoLayout.Q;
+    public final void e() {
+        boolean z;
+        synchronized (this.g) {
+            this.o = true;
+            z = this.p;
+        }
+        a();
         if (z) {
-            int i2 = i - chatAttachAlertPhotoLayout.Z0;
-            SharedPreferences.Editor edit = oj7.e1().edit();
-            if (i2 == 0) {
-                edit.remove("attachGridColumnsChange");
-            } else {
-                edit.putInt("attachGridColumnsChange", i2);
-            }
-            edit.apply();
-        }
-        int childCount = x20Var.getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = x20Var.getChildAt(i3);
-            if ((childAt instanceof wg8) && (childAt.getTag() instanceof Integer)) {
-                n72Var.L((wg8) childAt, ((Integer) childAt.getTag()).intValue());
-            }
-        }
-        if (n72Var.b() > 30 && b32Var.S0) {
-            chatAttachAlertPhotoLayout.g0(1.0f);
-        }
-        chatAttachAlertPhotoLayout.X0();
-        chatAttachAlertPhotoLayout.m0();
-        b32Var.q1(chatAttachAlertPhotoLayout, 0);
-        chatAttachAlertPhotoLayout.i0();
-        x20Var.invalidate();
-        chatAttachAlertPhotoLayout.o();
-        chatAttachAlertPhotoLayout.U0();
-    }
-
-    @Override // a53
-    public final void M(Object obj) {
-        o33 o33Var = (o33) obj;
-        o33Var.getClass();
-        jc1 jc1Var = (jc1) this.a;
-        if (jc1Var.r() instanceof cv7) {
-            jc1Var.resumeWith(new dn9(o33Var));
+            f();
         }
     }
 
-    @Override // sd2
-    public final boolean M1() {
-        return false;
-    }
-
-    public final void M2() {
-        ((vy0) this.a).n0 = false;
-    }
-
-    @Override // sd2
-    public final boolean N0(long j) {
-        return false;
-    }
-
-    public final void N2(rm1 rm1Var) {
-        ((vy0) this.a).G0 = rm1Var;
-    }
-
-    @Override // v63
-    public final void O0() {
-        ((l63) this.a).e.invalidate();
-    }
-
-    @Override // gn8
-    public final void O1() {
-        ((ky3) this.a).A0();
-    }
-
-    public final void O2() {
-        ((vy0) this.a).show();
-    }
-
-    @Override // sd2
-    public final boolean P() {
-        return false;
-    }
-
-    public final synchronized void Q2() {
-        bfb bfbVar = (bfb) this.a;
-        ReentrantLock reentrantLock = bfbVar.a;
-        reentrantLock.lock();
-        try {
-            bfbVar.b.edit().clear().apply();
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // sd2
-    public final boolean R() {
-        return false;
-    }
-
-    @Override // gn8
-    public final int R1() {
-        return ((ky3) this.a).L1;
-    }
-
-    @Override // gn8
-    public final boolean S() {
-        ky3 ky3Var = (ky3) this.a;
-        return (ky3Var.J1 == ky3Var.h1 && ky3Var.t1 && "inapp".equals(oj7.s1(ky3Var.a).n4.R0.f)) ? false : true;
-    }
-
-    @Override // r4a
-    public final wo6 S0() {
-        return null;
-    }
-
-    @Override // sd2
-    public final boolean S1(bn bnVar) {
-        return false;
-    }
-
-    @Override // gn8
-    public final boolean T(boolean z, float f, d8a d8aVar) {
-        return false;
-    }
-
-    @Override // r4a
-    public final boolean T1(int i) {
-        return i == ((f6a) this.a).e0;
-    }
-
-    @Override // gn8
-    public final boolean U() {
-        return false;
-    }
-
-    @Override // gn8
-    public final int U0() {
-        return ((ky3) this.a).K1;
-    }
-
-    @Override // v22
-    public final boolean U1() {
-        return false;
-    }
-
-    @Override // v22
-    public final boolean V() {
-        return false;
-    }
-
-    @Override // sd2
-    public final int W() {
-        return 0;
-    }
-
-    @Override // sd2
-    public final boolean X0(yd2 yd2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override // sd2
-    public final int Y(yd2 yd2Var) {
-        return 0;
-    }
-
-    @Override // pr2
-    public final void Y0() {
-        tq2 tq2Var = (tq2) this.a;
-        on0 on0Var = tq2Var.a;
-        qr2 qr2Var = tq2Var.w;
-        on0Var.a(qr2Var.n && qr2Var.l == 0, true);
-        tq2Var.d.h3.O(true);
-    }
-
-    @Override // sd2
-    public final an8 Y1() {
-        return null;
-    }
-
-    @Override // gn8
-    public final float Z1() {
-        return 0.0f;
-    }
-
-    @Override // sd2
-    public final qw1 a0() {
-        return null;
-    }
-
-    @Override // sd2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean b2(long j) {
-        return false;
-    }
-
-    @Override // b4a
-    public final void c(int i, boolean z) {
-        up0 up0Var = ((np0) this.a).d;
-        up0Var.e0 = i;
-        up0Var.K0(true);
-    }
-
-    @Override // yb1
-    public final String c1() {
-        return null;
-    }
-
-    @Override // pr2
-    public final void close() {
-        ((tq2) this.a).finishFragment();
-    }
-
-    @Override // gn8
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override // d50
-    public final void e(int i) {
-        vj2 vj2Var = ((FfmpegAudioRenderer) this.a).K;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new be((Object) vj2Var, i, (byte) 5));
-        }
-    }
-
-    @Override // sd2
-    public final String e1(yd2 yd2Var) {
-        return null;
-    }
-
-    @Override // oe6
-    public final void e2(int i, int i2) {
-        ((lg9) this.a).n(i, i2, null);
-    }
-
-    @Override // gn8
     public final void f() {
-        o9d o9dVar = ((ky3) this.a).i1;
-        if (o9dVar == null || !o9dVar.x) {
-            return;
+        rt8 rt8Var = this.e;
+        synchronized (rt8Var) {
         }
-        o9dVar.a.f0();
-        o9dVar.n();
-        o9dVar.g0.d(true, true);
+        rt8Var.e();
+        this.f.f();
     }
 
-    @Override // sd2
-    public final boolean f0() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean f2(db7 db7Var) {
-        return true;
-    }
-
-    @Override // sd2
-    public final CharacterStyle g0(yd2 yd2Var) {
-        return null;
-    }
-
-    @Override // gn8
-    public final boolean g1() {
-        return false;
-    }
-
-    @Override // gn8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // xm8
-    public final void h(db7 db7Var) {
-        m mVar = ((o) this.a).v0[0];
-        if (mVar != null) {
-            mVar.b.O0(true);
+    public final void finalize() {
+        boolean z;
+        synchronized (this.b) {
+            z = this.b.b == 1;
         }
-    }
-
-    @Override // yb1
-    public final boolean h0(String str, rb1 rb1Var) {
-        return false;
-    }
-
-    @Override // d50
-    public final void h1() {
-        ((FfmpegAudioRenderer) this.a).u();
-    }
-
-    @Override // pr2
-    public final void i0(long j) {
-        ((tq2) this.a).presentFragment(gw1.da(j));
-    }
-
-    @Override // d50
-    public final void j(boolean z) {
-        vj2 vj2Var = ((FfmpegAudioRenderer) this.a).K;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new glc((byte) 3, vj2Var, z));
+        if (z) {
+            d();
         }
-    }
-
-    @Override // omb
-    public final void j0(long j, int i, qe8 qe8Var) {
-        y91 y91Var = (y91) this.a;
-        if (y91Var.b == null) {
-            qe8Var.run();
-        }
-        y91Var.b.post(qe8Var);
-    }
-
-    @Override // sd2
-    public final boolean j1(yd2 yd2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean j2(yd2 yd2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // gn8
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean k0() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean k2(yd2 yd2Var) {
-        return false;
-    }
-
-    @Override // oe6
-    public final void l1(int i, int i2) {
-        ((lg9) this.a).q(i, i2);
-    }
-
-    @Override // r4a
-    public final void l2(ArrayList arrayList) {
-        f6a f6aVar = (f6a) this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            f6aVar.K.add(((q4a) arrayList.get(i)).a);
-        }
-        xl3 xl3Var = f6aVar.V;
-        if (xl3Var != null) {
-            xl3Var.d(f6aVar.E0 > 0, false);
-        }
-        f6aVar.f();
-    }
-
-    @Override // sd2
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // xm8
-    public final TextureView m0() {
-        return null;
-    }
-
-    @Override // gn8
-    public final ap8 m1() {
-        return null;
-    }
-
-    @Override // gn8
-    public final long n() {
-        return 0L;
-    }
-
-    @Override // b4a
-    public final boolean o2(int i, View view) {
-        return false;
-    }
-
-    @Override // a53
-    public final void onResult(Object obj) {
-        w33 w33Var = (w33) obj;
-        w33Var.getClass();
-        jc1 jc1Var = (jc1) this.a;
-        if (jc1Var.r() instanceof cv7) {
-            jc1Var.resumeWith(w33Var);
-        }
-    }
-
-    @Override // d50
-    public final void p(long j) {
-        FfmpegAudioRenderer ffmpegAudioRenderer = (FfmpegAudioRenderer) this.a;
-        ffmpegAudioRenderer.i0 = true;
-        vj2 vj2Var = ffmpegAudioRenderer.K;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new hu((Object) vj2Var, j, (byte) 2));
-        }
-    }
-
-    @Override // gn8
-    public final void p0(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // sd2
-    public final void q() {
-        a.t();
-        boolean z = o21.a;
-        a.q();
-        v11.u(((fh1) this.a).n.getParentActivity(), o21.g);
-    }
-
-    @Override // oe6
-    public final void q0(int i, int i2) {
-        ((lg9) this.a).p(i, i2);
-    }
-
-    @Override // gn8
-    public final View r0(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // gn8
-    public final boolean r1() {
-        return false;
-    }
-
-    @Override // r4a
-    public final void s(int i) {
-        f6a f6aVar = (f6a) this.a;
-        f6aVar.E0--;
-        f6aVar.f0 = i;
-        if (f6aVar.g0 != i) {
-            f6aVar.s.clear();
-        }
-        if (f6aVar.h0 != i) {
-            f6aVar.J.clear();
-        }
-        f6aVar.O = true;
-        xl3 xl3Var = f6aVar.V;
-        if (xl3Var != null) {
-            xl3Var.d(f6aVar.E0 > 0, true);
-        }
-        f6aVar.f();
-        xl3 xl3Var2 = f6aVar.V;
-        if (xl3Var2 != null) {
-            xl3Var2.c();
-        }
-    }
-
-    @Override // sd2
-    public final boolean u0(yd2 yd2Var, boolean z) {
-        return false;
-    }
-
-    @Override // r4a
-    public final wo6 u1() {
-        return null;
-    }
-
-    @Override // gn8
-    public final int v() {
-        return 0;
-    }
-
-    @Override // d50
-    public final void v0(cm5 cm5Var) {
-        vj2 vj2Var = ((FfmpegAudioRenderer) this.a).K;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new v40(vj2Var, cm5Var, (byte) 1));
-        }
-    }
-
-    @Override // gn8
-    public final void v1() {
-        ky3 ky3Var = (ky3) this.a;
-        ky3Var.I1 = null;
-        ky3Var.z0();
-    }
-
-    @Override // gn8
-    public final boolean v2() {
-        return true;
-    }
-
-    @Override // omb
-    public final boolean w(long j, int i, int i2, int i3, pmb pmbVar) {
-        y91 y91Var = (y91) this.a;
-        if (y91Var.b != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= y91Var.b.getChildCount()) {
-                    break;
-                }
-                View childAt = y91Var.b.getChildAt(i4);
-                if (childAt instanceof v91) {
-                    v91 v91Var = (v91) childAt;
-                    if (v91Var.n != null) {
-                        for (int i5 = 0; i5 < v91Var.n.size(); i5++) {
-                            ArrayList arrayList = ((w91) v91Var.n.valueAt(i5)).b;
-                            if (arrayList != null && arrayList.contains(Integer.valueOf(i2))) {
-                                int keyAt = v91Var.n.keyAt(i5);
-                                y91Var.i0 = keyAt;
-                                ImageReceiver imageReceiver = (ImageReceiver) v91Var.r.get(keyAt);
-                                if (imageReceiver != null) {
-                                    pmbVar.c = imageReceiver;
-                                    mh0 mh0Var = y91Var.j0;
-                                    if (mh0Var == null) {
-                                        mh0Var = new mh0(this, (byte) 25);
-                                        y91Var.j0 = mh0Var;
-                                    }
-                                    pmbVar.e = mh0Var;
-                                    pmbVar.a = v91Var;
-                                    pmbVar.g = y91Var.fragmentView;
-                                    pmbVar.h = bm.M(36.0f);
-                                    pmbVar.i = y91Var.fragmentView.getBottom();
-                                    pmbVar.b = null;
-                                    return true;
-                                }
-                            }
-                        }
-                    } else {
-                        continue;
-                    }
-                }
-                i4++;
-            }
-        }
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean w2(int i) {
-        return false;
-    }
-
-    @Override // sd2
-    public final String x(long j) {
-        return null;
-    }
-
-    @Override // d50
-    public final void x1(Exception exc) {
-        nqd.d("DecoderAudioRenderer", "Audio sink error", exc);
-        vj2 vj2Var = ((FfmpegAudioRenderer) this.a).K;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new s40(vj2Var, exc, (byte) 1));
-        }
-    }
-
-    @Override // d50
-    public final void x2(long j, int i, long j2) {
-        vj2 vj2Var = ((FfmpegAudioRenderer) this.a).K;
-        Handler handler = (Handler) vj2Var.b;
-        if (handler != null) {
-            handler.post(new u40((Object) vj2Var, i, j, j2, (byte) 0));
-        }
-    }
-
-    @Override // sd2
-    public final boolean y2(yd2 yd2Var, db7 db7Var) {
-        return false;
-    }
-
-    @Override // oe6
-    public final void z(int i, int i2) {
-        ((lg9) this.a).j(i, i2);
-    }
-
-    @Override // sd2
-    public final boolean z0(yd2 yd2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean z1() {
-        return false;
-    }
-
-    @Override // v22
-    public final void B0() {
-    }
-
-    @Override // sd2
-    public final void D0() {
-    }
-
-    @Override // v22
-    public final void M0() {
-    }
-
-    @Override // d50
-    public final void O() {
-    }
-
-    @Override // gn8
-    public final void P0() {
-    }
-
-    @Override // sd2
-    public final void Q1() {
-    }
-
-    @Override // b4a
-    public final void d() {
-    }
-
-    @Override // sd2
-    public final void k1() {
-    }
-
-    @Override // gn8
-    public final void l() {
-    }
-
-    @Override // d50
-    public final void n2() {
-    }
-
-    @Override // yb1
-    public final void onDismiss() {
-    }
-
-    @Override // v63
-    public final void r2() {
-    }
-
-    @Override // sd2
-    public final void s2() {
-    }
-
-    @Override // sd2
-    public final void u() {
-    }
-
-    @Override // sd2
-    public final void z2() {
-    }
-
-    @Override // gn8
-    public final void A0(View view) {
-    }
-
-    @Override // gn8
-    public final void D2(int i) {
-    }
-
-    @Override // sd2
-    public final void E(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void E1(ab7 ab7Var) {
-    }
-
-    @Override // sd2
-    public final void E2(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void K(yd2 yd2Var) {
-    }
-
-    @Override // gn8
-    public final void K0(kn8 kn8Var) {
-    }
-
-    @Override // gn8
-    public final void K1(View view) {
-    }
-
-    @Override // sd2
-    public final void L1(yd2 yd2Var) {
-    }
-
-    @Override // yb1
-    public final void P1(uo7 uo7Var) {
-    }
-
-    @Override // sd2
-    public final void R0(yd2 yd2Var) {
-    }
-
-    @Override // v22
-    public final void T0(Object obj) {
-    }
-
-    @Override // gn8
-    public final void W0(float f) {
-    }
-
-    @Override // sd2
-    public final void W1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void X(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void X1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void Z(yd2 yd2Var) {
-    }
-
-    @Override // b4a
-    public final void a(float f) {
-    }
-
-    @Override // sd2
-    public final void a1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void b0(db7 db7Var) {
-    }
-
-    @Override // sd2
-    public final void d2(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void e0(int i) {
-    }
-
-    @Override // sd2
-    public final void f1(yd2 yd2Var) {
-    }
-
-    @Override // gn8
-    public final void g(long j) {
-    }
-
-    @Override // v63
-    public final void g2(boolean z) {
-    }
-
-    @Override // omb
-    public final void i(boolean z) {
-    }
-
-    @Override // v22
-    public final void i1(TLRPC.User user) {
-    }
-
-    @Override // sd2
-    public final void l0(db7 db7Var) {
-    }
-
-    @Override // sd2
-    public final void n0(String str) {
-    }
-
-    @Override // sd2
-    public final void n1(yd2 yd2Var) {
-    }
-
-    @Override // gn8
-    public final void o(View view) {
-    }
-
-    @Override // sd2
-    public final void p1(yd2 yd2Var) {
-    }
-
-    @Override // v63
-    public final void q1(boolean z) {
-    }
-
-    @Override // sd2
-    public final void r(yd2 yd2Var) {
-    }
-
-    @Override // gn8
-    public final void s0(View view) {
-    }
-
-    @Override // sd2
-    public final void s1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void t0(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void t2(yd2 yd2Var) {
-    }
-
-    @Override // xm8
-    public final void w0(db7 db7Var) {
-    }
-
-    @Override // sd2
-    public final void y1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void D1(yd2 yd2Var, boolean z) {
-    }
-
-    @Override // sd2
-    public final void G0(yd2 yd2Var, long j) {
-    }
-
-    @Override // sd2
-    public final void G1(yd2 yd2Var, int i) {
-    }
-
-    @Override // sd2
-    public final void N1(yd2 yd2Var, rr0 rr0Var) {
-    }
-
-    @Override // sd2
-    public final void Q0(yd2 yd2Var, boolean z) {
-    }
-
-    @Override // sd2
-    public final void Z0(yd2 yd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // sd2
-    public final void a2(String str, String str2) {
-    }
-
-    @Override // sd2
-    public final void c0(yd2 yd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // sd2
-    public final void c2(yd2 yd2Var, kc8 kc8Var) {
-    }
-
-    @Override // sd2
-    public final void i2(yd2 yd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // gn8
-    public final void m2(int i, ArrayList arrayList) {
-    }
-
-    @Override // sd2
-    public final void o0(yd2 yd2Var, int i) {
-    }
-
-    @Override // sd2
-    public final void x0(yd2 yd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // gn8
-    public final void y(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-    }
-
-    @Override // sd2
-    public final void B(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void H1(yd2 yd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // sd2
-    public final void J(yd2 yd2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // sd2
-    public final void Q(yd2 yd2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // sd2
-    public final void V1(yd2 yd2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // sd2
-    public final void b1(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // gn8
-    public final void p2(Canvas canvas, int i, int i2) {
-    }
-
-    @Override // sd2
-    public final void q2(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void u2(yd2 yd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // sd2
-    public final void w1(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void y0(yd2 yd2Var, int i, int i2) {
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ekd(Context context, byte b2) {
-        this(context, (cyb) null);
-        String e;
-        switch (b2) {
-            case 12:
-                break;
-            default:
-                bfb a = bfb.a(context);
-                this.a = a;
-                a.b();
-                String e2 = a.e("defaultGoogleSignInAccount");
-                if (!TextUtils.isEmpty(e2) && (e = a.e(bfb.f("googleSignInOptions", e2))) != null) {
-                    try {
-                        GoogleSignInOptions.b(e);
-                        break;
-                    } catch (JSONException unused) {
+        super.finalize();
+    }
+
+    public final void g(ikd ikdVar) {
+        if (ikdVar != null) {
+            synchronized (this.b) {
+                int i = this.b.b;
+                if (i == 3 || i == 4) {
+                    bpd bpdVar = this.k;
+                    if (bpdVar == null) {
                         return;
                     }
+                    bpdVar.e(ikdVar);
                 }
-                break;
+            }
         }
     }
 
-    public ekd(int i, int i2, int... iArr) {
-        xx5[] xx5VarArr = new xx5[(iArr.length / 2) + 1];
-        this.a = xx5VarArr;
-        xx5 xx5Var = new xx5(i, i2);
-        int i3 = 0;
-        xx5VarArr[0] = xx5Var;
-        while (i3 < iArr.length / 2) {
-            int i4 = i3 + 1;
-            int i5 = i3 << 1;
-            ((xx5[]) this.a)[i4] = new xx5(iArr[i5], iArr[i5 + 1]);
-            i3 = i4;
+    /* JADX WARN: Removed duplicated region for block: B:184:0x02f3  */
+    /* JADX WARN: Removed duplicated region for block: B:196:0x0315  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final TreeMap h(Socket socket) {
+        int i;
+        gkd gkdVar;
+        gkd gkdVar2;
+        String str;
+        try {
+            byte b = 1;
+            su6 su6Var = new su6(new BufferedInputStream(socket.getInputStream()), b);
+            try {
+                jkd jkdVar = new jkd(new BufferedOutputStream(socket.getOutputStream()));
+                byte[] bArr = new byte[16];
+                rs7.a.nextBytes(bArr);
+                String a = e51.a(bArr);
+                zpa zpaVar = this.c;
+                zpaVar.e = a;
+                String m = ny6.m("GET ", (String) zpaVar.d, " HTTP/1.1");
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(new String[]{"Host", (String) zpaVar.c});
+                arrayList.add(zpa.h);
+                arrayList.add(zpa.n);
+                arrayList.add(zpa.r);
+                arrayList.add(new String[]{"Sec-WebSocket-Key", (String) zpaVar.e});
+                String str2 = (String) zpaVar.b;
+                if (str2 != null && str2.length() != 0) {
+                    arrayList.add(new String[]{"Authorization", "Basic " + e51.a(rs7.a(str2))});
+                }
+                StringBuilder l = y40.l(m, "\r\n");
+                int size = arrayList.size();
+                int i2 = 0;
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    String[] strArr = (String[]) obj;
+                    l.append(strArr[0]);
+                    l.append(": ");
+                    l.append(strArr[1]);
+                    l.append("\r\n");
+                }
+                l.append("\r\n");
+                String sb = l.toString();
+                ArrayList arrayList2 = (ArrayList) this.d.r();
+                int size2 = arrayList2.size();
+                int i4 = 0;
+                while (i4 < size2) {
+                    Object obj2 = arrayList2.get(i4);
+                    i4++;
+                    oe5 oe5Var = (oe5) obj2;
+                    try {
+                        try {
+                            oe5Var.getClass();
+                        } catch (Throwable unused) {
+                            oe5Var.getClass();
+                        }
+                    } catch (Throwable unused2) {
+                    }
+                }
+                try {
+                    jkdVar.write(rs7.a(sb));
+                    jkdVar.flush();
+                    ah3 ah3Var = new ah3(this);
+                    try {
+                        String b2 = rs7.b(su6Var);
+                        if (b2 == null || b2.length() == 0) {
+                            throw new fkd(6, "The status line of the opening handshake response is empty.");
+                        }
+                        try {
+                            tt5 tt5Var = new tt5(b2, (byte) 2);
+                            TreeMap treeMap = new TreeMap(String.CASE_INSENSITIVE_ORDER);
+                            StringBuilder sb2 = null;
+                            while (true) {
+                                try {
+                                    String b3 = rs7.b(su6Var);
+                                    if (b3 == null || b3.length() == 0) {
+                                        break;
+                                    }
+                                    char charAt = b3.charAt(0);
+                                    if (charAt != ' ' && charAt != '\t') {
+                                        if (sb2 != null) {
+                                            ah3.I0(sb2.toString(), treeMap);
+                                        }
+                                        sb2 = new StringBuilder(b3);
+                                    } else if (sb2 != null) {
+                                        sb2.append(b3.replaceAll("^[ \t]+", " "));
+                                    }
+                                } catch (IOException e) {
+                                    throw new fkd(9, "An error occurred while HTTP header section was being read: " + e.getMessage(), e);
+                                }
+                            }
+                            if (sb2 != null) {
+                                ah3.I0(sb2.toString(), treeMap);
+                            }
+                            if (tt5Var.b != 101) {
+                                try {
+                                    i = Integer.parseInt((String) ((List) treeMap.get("Content-Length")).get(0));
+                                } catch (Exception unused3) {
+                                    i = -1;
+                                }
+                                if (i > 0) {
+                                    try {
+                                        su6Var.b(i, new byte[i]);
+                                    } catch (Throwable unused4) {
+                                    }
+                                }
+                                throw new u88(8, "The status code of the opening handshake response is not '101 Switching Protocols'. The status line is: " + tt5Var, tt5Var);
+                            }
+                            List list = (List) treeMap.get("Upgrade");
+                            if (list == null || list.size() == 0) {
+                                throw new u88(10, "The opening handshake response does not contain 'Upgrade' header.", tt5Var);
+                            }
+                            Iterator it = list.iterator();
+                            while (it.hasNext()) {
+                                String[] split = ((String) it.next()).split("\\s*,\\s*");
+                                int length = split.length;
+                                int i5 = 0;
+                                while (i5 < length) {
+                                    if ("websocket".equalsIgnoreCase(split[i5])) {
+                                        List list2 = (List) treeMap.get("Connection");
+                                        if (list2 == null || list2.size() == 0) {
+                                            throw new u88(12, "The opening handshake response does not contain 'Connection' header.", tt5Var);
+                                        }
+                                        Iterator it2 = list2.iterator();
+                                        while (it2.hasNext()) {
+                                            String[] split2 = ((String) it2.next()).split("\\s*,\\s*");
+                                            int length2 = split2.length;
+                                            int i6 = 0;
+                                            while (i6 < length2) {
+                                                if ("Upgrade".equalsIgnoreCase(split2[i6])) {
+                                                    List list3 = (List) treeMap.get("Sec-WebSocket-Accept");
+                                                    if (list3 == null) {
+                                                        throw new u88(14, "The opening handshake response does not contain 'Sec-WebSocket-Accept' header.", tt5Var);
+                                                    }
+                                                    try {
+                                                        if (!e51.a(MessageDigest.getInstance("SHA-1").digest(rs7.a(nk4.q(a, "258EAFA5-E914-47DA-95CA-C5AB0DC85B11")))).equals((String) list3.get(0))) {
+                                                            throw new u88(15, "The value of 'Sec-WebSocket-Accept' header is different from the expected one.", tt5Var);
+                                                        }
+                                                    } catch (Exception unused5) {
+                                                    }
+                                                    List list4 = (List) treeMap.get("Sec-WebSocket-Extensions");
+                                                    if (list4 != null && list4.size() != 0) {
+                                                        ArrayList arrayList3 = new ArrayList();
+                                                        Iterator it3 = list4.iterator();
+                                                        while (it3.hasNext()) {
+                                                            String[] split3 = ((String) it3.next()).split("\\s*,\\s*");
+                                                            if (split3.length > 0) {
+                                                                String str3 = split3[0];
+                                                                if (str3 != null) {
+                                                                    String[] split4 = str3.trim().split("\\s*;\\s*");
+                                                                    if (split4.length != 0) {
+                                                                        String str4 = split4[0];
+                                                                        if (mnf.a(str4)) {
+                                                                            if ("permessage-deflate".equals(str4)) {
+                                                                                cm8 cm8Var = new cm8(str4);
+                                                                                cm8Var.c = 32768;
+                                                                                gkdVar2 = cm8Var;
+                                                                            } else {
+                                                                                gkdVar2 = new gkd(str4);
+                                                                            }
+                                                                            int i7 = b;
+                                                                            while (i7 < split4.length) {
+                                                                                String[] split5 = split4[i7].split("\\s*=\\s*", 2);
+                                                                                if (split5.length != 0 && split5[0].length() != 0) {
+                                                                                    String str5 = split5[0];
+                                                                                    if (mnf.a(str5)) {
+                                                                                        if (split5.length != 2 || (str = split5[b]) == null) {
+                                                                                            str = null;
+                                                                                        } else {
+                                                                                            int length3 = str.length();
+                                                                                            if (length3 >= 2 && str.charAt(0) == '\"') {
+                                                                                                int i8 = length3 - 1;
+                                                                                                if (str.charAt(i8) == '\"') {
+                                                                                                    str = str.substring(b, i8);
+                                                                                                    if (str.indexOf(92) >= 0) {
+                                                                                                        int length4 = str.length();
+                                                                                                        StringBuilder sb3 = new StringBuilder();
+                                                                                                        boolean z = false;
+                                                                                                        for (int i9 = 0; i9 < length4; i9++) {
+                                                                                                            char charAt2 = str.charAt(i9);
+                                                                                                            if (charAt2 != '\\' || z) {
+                                                                                                                sb3.append(charAt2);
+                                                                                                                z = false;
+                                                                                                            } else {
+                                                                                                                z = true;
+                                                                                                            }
+                                                                                                        }
+                                                                                                        str = sb3.toString();
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                        if (str == null || mnf.a(str)) {
+                                                                                            if (!mnf.a(str5)) {
+                                                                                                nn6.k("'key' is not a valid token.");
+                                                                                                return null;
+                                                                                            }
+                                                                                            if (str != null && !mnf.a(str)) {
+                                                                                                nn6.k("'value' is not a valid token.");
+                                                                                                return null;
+                                                                                            }
+                                                                                            gkdVar2.b.put(str5, str);
+                                                                                        }
+                                                                                    } else {
+                                                                                        continue;
+                                                                                    }
+                                                                                }
+                                                                                i7++;
+                                                                                b = 1;
+                                                                            }
+                                                                            gkdVar = gkdVar2;
+                                                                            if (gkdVar != null) {
+                                                                                throw new u88(16, y40.i("The value in 'Sec-WebSocket-Extensions' failed to be parsed: ", str3), tt5Var);
+                                                                            }
+                                                                            String str6 = gkdVar.a;
+                                                                            zpa zpaVar2 = ((ekd) ah3Var.a).c;
+                                                                            if (str6 == null) {
+                                                                                zpaVar2.getClass();
+                                                                            }
+                                                                            throw new u88(17, y40.i("The extension contained in the Sec-WebSocket-Extensions header is not supported: ", str6), tt5Var);
+                                                                        }
+                                                                    }
+                                                                }
+                                                                gkdVar = null;
+                                                                if (gkdVar != null) {
+                                                                }
+                                                            }
+                                                        }
+                                                        int size3 = arrayList3.size();
+                                                        gkd gkdVar3 = null;
+                                                        while (i2 < size3) {
+                                                            Object obj3 = arrayList3.get(i2);
+                                                            i2++;
+                                                            gkd gkdVar4 = (gkd) obj3;
+                                                            if (gkdVar4 instanceof cm8) {
+                                                                if (gkdVar3 != null) {
+                                                                    throw new u88(18, y40.j("'", gkdVar3.a, "' extension and '", gkdVar4.a, "' extension conflict with each other."), tt5Var);
+                                                                }
+                                                                gkdVar3 = gkdVar4;
+                                                            }
+                                                        }
+                                                        ((ekd) ah3Var.a).l = arrayList3;
+                                                    }
+                                                    ah3Var.V0(tt5Var, treeMap);
+                                                    this.h = su6Var;
+                                                    this.i = jkdVar;
+                                                    return treeMap;
+                                                }
+                                                i6++;
+                                                b = 1;
+                                            }
+                                        }
+                                        throw new u88(13, "'Upgrade' was not found in 'Connection' header.", tt5Var);
+                                    }
+                                    i5++;
+                                    b = 1;
+                                }
+                            }
+                            throw new u88(11, "'websocket' was not found in 'Upgrade' header.", tt5Var);
+                        } catch (Exception unused6) {
+                            throw new fkd(7, "The status line of the opening handshake response is badly formatted. The status line is: ".concat(b2));
+                        }
+                    } catch (IOException e2) {
+                        throw new fkd(5, "Failed to read an opening handshake response from the server: " + e2.getMessage(), e2);
+                    }
+                } catch (IOException e3) {
+                    throw new fkd(4, "Failed to send an opening handshake request to the server: " + e3.getMessage(), e3);
+                }
+            } catch (IOException e4) {
+                throw new fkd(3, "Failed to get the output stream from the raw socket: " + e4.getMessage(), e4);
+            }
+        } catch (IOException e5) {
+            throw new fkd(2, "Failed to get the input stream of the raw socket: " + e5.getMessage(), e5);
         }
     }
 
-    public /* synthetic */ ekd(Object obj) {
-        this.a = obj;
+    public final void i() {
+        bl9 bl9Var = new bl9(this);
+        bpd bpdVar = new bpd(this);
+        synchronized (this.g) {
+            this.j = bl9Var;
+            this.k = bpdVar;
+        }
+        pp4 pp4Var = bl9Var.a.d;
+        int i = 0;
+        if (pp4Var != null) {
+            ArrayList arrayList = (ArrayList) pp4Var.r();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                oe5 oe5Var = (oe5) obj;
+                try {
+                    try {
+                        oe5Var.getClass();
+                    } catch (Throwable unused) {
+                        oe5Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
+            }
+        }
+        pp4 pp4Var2 = bpdVar.a.d;
+        if (pp4Var2 != null) {
+            ArrayList arrayList2 = (ArrayList) pp4Var2.r();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                oe5 oe5Var2 = (oe5) obj2;
+                try {
+                    try {
+                        oe5Var2.getClass();
+                    } catch (Throwable unused3) {
+                        oe5Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
+        bl9Var.start();
+        bpdVar.start();
     }
 
-    public ekd(Context context, cyb cybVar) {
-        vy0 vy0Var = new vy0(1, cybVar, context, false);
-        this.a = vy0Var;
-        vy0Var.G();
-    }
-
-    @Override // sd2
-    public final void C0(yd2 yd2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // sd2
-    public final void D(yd2 yd2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // sd2
-    public final void d0(yd2 yd2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void t(yd2 yd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // sd2
-    public final void N(yd2 yd2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // sd2
-    public final void o1(yd2 yd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void t1(yd2 yd2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // sd2
-    public final void h2(yd2 yd2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // v22
-    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-    }
-
-    @Override // sd2
-    public final void I1(db7 db7Var, String str, String str2, String str3, String str4, int i, int i2) {
-    }
-
-    @Override // v22
-    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+    public final void j() {
+        bl9 bl9Var;
+        bpd bpdVar;
+        synchronized (this.g) {
+            bl9Var = this.j;
+            bpdVar = this.k;
+            this.j = null;
+            this.k = null;
+        }
+        if (bl9Var != null) {
+            bl9Var.h();
+        }
+        if (bpdVar != null) {
+            bpdVar.f();
+        }
     }
 }

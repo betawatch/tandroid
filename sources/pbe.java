@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class pbe implements iz7 {
-    public static final pbe a = new pbe();
-
-    static {
-        n4c.y(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, n4c.r(n4c.n(dnd.class, new amd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class pbe {
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            nn6.h(i3, xv2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
+            }
+            nn6.k(y40.h(i, i2, "fromIndex: ", " > toIndex: "));
         }
-        throw null;
     }
 }

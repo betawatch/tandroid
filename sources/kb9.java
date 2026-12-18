@@ -1,32 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public enum kb9 implements ek {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(-257),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(-258),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(-259),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(-262),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(-37),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(-38),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(-39),
-    b(-65535);
-
+public final class kb9 {
     public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    kb9(int i) {
+    public kb9(int i, int i2, long j, long j2) {
         this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // ek
-    public final int a() {
-        return this.a;
+    public static kb9 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            kb9 kb9Var = new kb9(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return kb9Var;
+        } finally {
+        }
+    }
+
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof kb9)) {
+            kb9 kb9Var = (kb9) obj;
+            if (this.b == kb9Var.b && this.c == kb9Var.c && this.a == kb9Var.a && this.d == kb9Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

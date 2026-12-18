@@ -1,52 +1,84 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.PointF;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class i9c extends xg9 {
-    public int a;
-    public int b;
-    public final /* synthetic */ dac c;
+public final class i9c {
+    public final RenderNode[] a = new RenderNode[8];
+    public final RectF[] b = new RectF[8];
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public boolean g;
+    public final /* synthetic */ j9c h;
 
-    public i9c(dac dacVar) {
-        this.c = dacVar;
+    public i9c(j9c j9cVar) {
+        this.h = j9cVar;
+        for (int i = 0; i < 8; i++) {
+            this.a[i] = bx1.r();
+            this.b[i] = new RectF();
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // xg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        dac dacVar = this.c;
-        int K0 = dacVar.G.K0();
-        if (K0 != -1) {
-            hh9 M = recyclerView.M(K0);
-            int top = M != null ? M.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        dacVar.I0(z || !dacVar.L, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
-                }
+    public final void a(bf2 bf2Var) {
+        int width = bf2Var.getWidth();
+        int height = bf2Var.getHeight();
+        this.c = bf2Var.getLeft();
+        this.d = bf2Var.getTop();
+        this.g = !hwa.C0 || bf2Var.getMessageObject().T3();
+        for (int i = 0; i < 8; i++) {
+            RenderNode renderNode = this.a[i];
+            renderNode.setPosition(0, 0, width, height);
+            RecordingCanvas beginRecording = renderNode.beginRecording(width, height);
+            bf2Var.P6 = this.h.a[i];
+            if (i == 0 || i == 7) {
+                bf2Var.L0(beginRecording, true, false);
             } else {
-                z = K0 > i3;
+                try {
+                    bf2Var.draw(beginRecording);
+                } catch (Throwable th) {
+                    bf2Var.P6 = v18.d4;
+                    renderNode.endRecording();
+                    throw th;
+                }
             }
-            z2 = true;
-            if (z2) {
+            bf2Var.P6 = v18.d4;
+            renderNode.endRecording();
+            RectF rectF = this.b[i];
+            switch (i) {
+                case 0:
+                    if (bf2Var.O1(false) != null) {
+                        rectF.set(bf2Var.O1(false).getBounds());
+                        break;
+                    } else {
+                        rectF.setEmpty();
+                        break;
+                    }
+                case 1:
+                    rectF.set((RectF) bf2Var.Q6.a);
+                    break;
+                case 2:
+                    rectF.set((RectF) bf2Var.Q6.b);
+                    break;
+                case 3:
+                    rectF.set((RectF) bf2Var.Q6.c);
+                    break;
+                case 4:
+                    rectF.set((RectF) bf2Var.Q6.d);
+                    break;
+                case 5:
+                    this.e = Float.isNaN(((PointF) bf2Var.Q6.f).x) ? bf2Var.r0 : ((PointF) bf2Var.Q6.f).x;
+                    this.f = Float.isNaN(((PointF) bf2Var.Q6.f).y) ? bf2Var.x0 : ((PointF) bf2Var.Q6.f).y;
+                    break;
+                case 6:
+                    rectF.set((RectF) bf2Var.Q6.e);
+                    break;
             }
-            this.a = K0;
-            this.b = top;
         }
     }
 }

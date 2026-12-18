@@ -1,61 +1,104 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.List;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class and extends c4 {
-    public static final Parcelable.Creator<and> CREATOR = new qkd((byte) 19);
-    public final kqe a;
-    public final kqe b;
-    public final kqe c;
-    public final int d;
+public class and {
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public cod a;
+    public final FrameLayout b;
+    public int c;
+    public final oo9 d = new oo9(0, false);
 
-    public and(kqe kqeVar, kqe kqeVar2, kqe kqeVar3, int i) {
-        this.a = kqeVar;
-        this.b = kqeVar2;
-        this.c = kqeVar3;
-        this.d = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof and)) {
-            return false;
+    public and(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = c2d.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            lnd.g(frameLayout, this);
+            return;
         }
-        and andVar = (and) obj;
-        return l6f.a(this.a, andVar.a) && l6f.a(this.b, andVar.b) && l6f.a(this.c, andVar.c) && this.d == andVar.d;
+        PathInterpolator pathInterpolator = jnd.e;
+        View.OnApplyWindowInsetsListener indVar = new ind(frameLayout, this);
+        frameLayout.setTag(R.id.tag_window_insets_animation_callback, indVar);
+        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(indVar);
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    public static cod a(cod codVar, View view, View view2) {
+        if (view == null || view2 == null || codVar == null) {
+            return null;
+        }
+        RectF rectF = e;
+        if (!s3d.c(view, view2, rectF)) {
+            return null;
+        }
+        Rect rect = f;
+        rectF.round(rect);
+        int i = rect.left;
+        int i2 = rect.top;
+        int width = view2.getWidth() - rect.right;
+        int height = view2.getHeight() - rect.bottom;
+        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+            return codVar;
+        }
+        return codVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
     }
 
-    public final String toString() {
-        kqe kqeVar = this.a;
-        String b = w3e.b(kqeVar == null ? null : kqeVar.p());
-        kqe kqeVar2 = this.b;
-        String b2 = w3e.b(kqeVar2 == null ? null : kqeVar2.p());
-        kqe kqeVar3 = this.c;
-        String b3 = w3e.b(kqeVar3 != null ? kqeVar3.p() : null);
-        StringBuilder l = n4c.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return ss9.k(l, this.d, "}");
+    public void b(nnd nndVar) {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.c = i2;
+            if (i2 == 0) {
+                Iterator it = this.d.iterator();
+                while (it.hasNext()) {
+                    ((zmd) it.next()).V();
+                }
+            }
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        kqe kqeVar = this.a;
-        q9f.c(parcel, 1, kqeVar == null ? null : kqeVar.p());
-        kqe kqeVar2 = this.b;
-        q9f.c(parcel, 2, kqeVar2 == null ? null : kqeVar2.p());
-        kqe kqeVar3 = this.c;
-        q9f.c(parcel, 3, kqeVar3 != null ? kqeVar3.p() : null);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        q9f.s(parcel, r);
+    public final void d(cod codVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((nnd) it.next()).a.c();
+        }
+        if (dfe.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                zmd zmdVar = (zmd) it2.next();
+                cod a = a(codVar, zmdVar.X(), this.b);
+                if (a != null) {
+                    zmdVar.q(a);
+                }
+            }
+        }
+    }
+
+    public hsa e(nnd nndVar, hsa hsaVar) {
+        if (this.c == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((zmd) it.next()).y();
+            }
+        }
+        this.c++;
+        return hsaVar;
+    }
+
+    public void c(nnd nndVar) {
     }
 }

@@ -1,98 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Map;
 
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class h9e extends c4 {
-    public static final Parcelable.Creator<h9e> CREATOR = new lee((byte) 2);
-    public final zqf a;
-    public byte[] b;
-    public final int[] c;
-    public final String[] d;
-    public final int[] e;
-    public final byte[][] f;
-    public final fa4[] h;
-    public final boolean n;
-    public final nse r;
+public final class h9e extends o8e {
+    public final /* synthetic */ p9e s;
 
-    public h9e(zqf zqfVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, fa4[] fa4VarArr) {
-        this.a = zqfVar;
-        this.b = bArr;
-        this.c = iArr;
-        this.d = strArr;
-        this.r = null;
-        this.e = iArr2;
-        this.f = bArr2;
-        this.h = fa4VarArr;
-        this.n = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h9e(p9e p9eVar) {
+        super((byte) 4);
+        this.s = p9eVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof h9e) {
-            h9e h9eVar = (h9e) obj;
-            if (l6f.a(this.a, h9eVar.a) && Arrays.equals(this.b, h9eVar.b) && Arrays.equals(this.c, h9eVar.c) && Arrays.equals(this.d, h9eVar.d) && l6f.a(this.r, h9eVar.r) && l6f.a(null, null) && l6f.a(null, null) && Arrays.equals(this.e, h9eVar.e) && Arrays.deepEquals(this.f, h9eVar.f) && Arrays.equals(this.h, h9eVar.h) && this.n == h9eVar.n) {
-                return true;
-            }
-        }
-        return false;
+    @Override // o8e
+    public final z7e B() {
+        return new b9e(this);
     }
 
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Map.Entry)) {
+            return false;
+        }
+        Map.Entry entry = (Map.Entry) obj;
+        Object obj2 = this.s.get(entry.getKey());
+        return obj2 != null && obj2.equals(entry.getValue());
+    }
+
+    @Override // o8e, java.util.Collection, java.util.Set
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.r, null, null, this.e, this.f, this.h, Boolean.valueOf(this.n)});
+        return wrf.a(this.s.entrySet());
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LogEventParcelable[");
-        sb.append(this.a);
-        sb.append(", LogEventBytes: ");
-        byte[] bArr = this.b;
-        sb.append(bArr == null ? null : new String(bArr));
-        sb.append(", TestCodes: ");
-        sb.append(Arrays.toString(this.c));
-        sb.append(", MendelPackages: ");
-        sb.append(Arrays.toString(this.d));
-        sb.append(", LogEvent: ");
-        sb.append(this.r);
-        sb.append(", ExtensionProducer: null, VeProducer: null, ExperimentIDs: ");
-        sb.append(Arrays.toString(this.e));
-        sb.append(", ExperimentTokens: ");
-        sb.append(Arrays.toString(this.f));
-        sb.append(", ExperimentTokensParcelables: ");
-        sb.append(Arrays.toString(this.h));
-        sb.append(", AddPhenotypeExperimentTokens: ");
-        sb.append(this.n);
-        sb.append("]");
-        return sb.toString();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return A().listIterator(0);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 2, this.a, i);
-        q9f.c(parcel, 3, this.b);
-        q9f.g(parcel, 4, this.c);
-        q9f.m(parcel, 5, this.d);
-        q9f.g(parcel, 6, this.e);
-        q9f.d(parcel, 7, this.f);
-        q9f.q(parcel, 8, 4);
-        parcel.writeInt(this.n ? 1 : 0);
-        q9f.o(parcel, 9, this.h, i);
-        q9f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.d.size();
     }
 
-    public h9e(zqf zqfVar, nse nseVar) {
-        this.a = zqfVar;
-        this.r = nseVar;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
-        this.h = null;
-        this.n = true;
+    @Override // qpd
+    public final xsc u() {
+        return A().listIterator(0);
     }
 }

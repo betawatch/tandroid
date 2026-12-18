@@ -1,33 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class pbd {
-    public final ArrayList a = new ArrayList();
+public final /* synthetic */ class pbd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qbd b;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
+    public /* synthetic */ pbd(qbd qbdVar, byte b) {
+        this.a = b;
+        this.b = qbdVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qbd qbdVar = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new pbd(qbdVar, (byte) 1));
                 break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
-                }
-                this.a.remove(i3);
-            }
+            default:
+                qbdVar.a();
+                break;
         }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
     }
 }

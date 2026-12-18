@@ -1,42 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class by4 extends mf0 {
-    public final /* synthetic */ byte H;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class by4 implements ay4 {
+    public final int a;
+    public final /* synthetic */ dy4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ by4(Context context, byte b) {
-        super(context);
-        this.H = b;
+    public by4(dy4 dy4Var, int i) {
+        this.b = dy4Var;
+        this.a = i;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.H) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    @Override // ay4
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        dy4 dy4Var = this.b;
+        ax4 ax4Var = dy4Var.z;
+        int i = this.a;
+        if (ax4Var == null || i >= 0 || !ax4Var.l().T(-1, 0)) {
+            return dy4Var.U(arrayList, arrayList2, i, 1);
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.H) {
-            case 1:
-                super.setAlpha(f);
-                setVisibility(f > 0.0f ? 0 : 4);
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
+        return false;
     }
 }

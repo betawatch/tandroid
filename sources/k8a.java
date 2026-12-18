@@ -1,34 +1,26 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class k8a extends j8a {
-    public final ArrayList j;
+public final class k8a extends w03 {
+    public zpa a;
+    public lw7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ zpa d;
+    public int e;
 
-    public k8a(sb9 sb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(sb9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k8a(zpa zpaVar, w03 w03Var) {
+        super(w03Var);
+        this.d = zpaVar;
     }
 
-    @Override // o8a
-    public final o8a a() {
-        return new k8a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // j8a
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // j8a
-    public final sb9 i(wk9 wk9Var, long j) {
-        return (sb9) this.j.get((int) (j - this.d));
-    }
-
-    @Override // j8a
-    public final boolean j() {
-        return true;
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.a0(this);
     }
 }

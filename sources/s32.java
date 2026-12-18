@@ -1,56 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s32 implements qv3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+import android.content.Context;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ s32(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class s32 extends u32 {
+    public TLRPC.User b;
+    public TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ d42 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s32(d42 d42Var, Context context) {
+        super(context);
+        this.d = d42Var;
+        setWillNotDraw(false);
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        f6c f6cVar = d42Var.a;
+        fa5 fa5Var = new fa5(context);
+        fa5Var.d = f6cVar;
+        fa5Var.a0 = true;
+        TextView textView = fa5Var.a;
+        textView.setTextSize(1, 11.0f);
+        textView.setPadding(cm.M(8.0f), 0, cm.M(8.0f), 0);
+        fa5Var.b.setVisibility(8);
+        fa5Var.b(false);
+        xf0 xf0Var = new xf0(context);
+        fa5Var.c = xf0Var;
+        fa5Var.addView(xf0Var, zdf.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        fa5Var.x = j6c.u0(j6c.Ll, f6cVar);
+        fa5Var.s = j6c.u0(j6c.Jl, f6cVar);
+        fa5Var.w = j6c.u0(j6c.Kl, f6cVar);
+        fa5Var.a();
+        this.a = fa5Var;
+        fa5Var.getBackupImageView().a.k1 = new dz1((byte) 2);
+        addView(this.a, zdf.c(-1.0f, -1));
     }
 
-    @Override // qv3
-    public final void a(pza pzaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        float f3 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                v32 v32Var = (v32) obj;
-                v32Var.w = null;
-                if (!z) {
-                    v32Var.f = f3;
-                    v32Var.c();
-                    break;
-                } else {
-                    v32Var.h = f3;
-                    break;
-                }
-            case 1:
-                e0a e0aVar = (e0a) obj;
-                f0a f0aVar = e0aVar.P;
-                if (f0aVar.l0 == pzaVar) {
-                    f0aVar.l0 = null;
-                    if (!z) {
-                        e0aVar.k(f3);
-                        break;
-                    }
-                }
-                break;
-            default:
-                zlb zlbVar = (zlb) obj;
-                if (!z) {
-                    zlbVar.N0.setTranslationY(f3);
-                    zlbVar.N0.L = false;
-                    zlbVar.p2 = null;
-                    zlbVar.q2 = null;
-                    break;
-                }
-                break;
+    public final void a(boolean z) {
+        boolean z2 = this.c != null && (-this.b.id) == this.d.i2;
+        this.a.f(z2, z);
+        bi9 x = this.a.getBackupImageView().getImageReceiver().x();
+        if (!z) {
+            if (x != null) {
+                x.stop();
+                x.P(false, 0.0f);
+                return;
+            }
+            return;
         }
+        if (!z2 || x == null) {
+            return;
+        }
+        x.G(0);
+        x.L(-1);
+        x.P(false, 0.0f);
+        x.start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
     }
 }

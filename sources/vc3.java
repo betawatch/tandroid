@@ -1,120 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vc3 implements ue6 {
-    public final /* synthetic */ byte a;
+import android.content.Context;
 
-    @Override // ue6
-    public final void invoke(Object obj) {
-        pk pkVar = (pk) obj;
-        switch (this.a) {
-            case 0:
-                pkVar.getClass();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vc3 extends c81 {
+    public final /* synthetic */ wc3 i0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vc3(wc3 wc3Var, Context context, int i, int[] iArr, int[] iArr2) {
+        super(context, i, iArr, 1, iArr2);
+        this.i0 = wc3Var;
+    }
+
+    @Override // c81
+    public final int b() {
+        return v18.s3;
+    }
+
+    @Override // c81
+    public final void c(int i, boolean z) {
+        int i2;
+        yc3 yc3Var = (yc3) this.i0.e;
+        if (!z) {
+            yc3Var.t1();
+            return;
+        }
+        if (i < 0 || i >= yc3Var.s3.length) {
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            xc3[] xc3VarArr = yc3Var.s3;
+            i2 = -1;
+            if (i3 >= xc3VarArr.length) {
+                i3 = -1;
                 break;
-            case 1:
-                pkVar.getClass();
+            } else if (xc3VarArr[i3].d == i) {
                 break;
-            case 2:
-                pkVar.getClass();
+            } else {
+                i3++;
+            }
+        }
+        int i4 = 0;
+        while (true) {
+            if (i4 < yc3Var.o3.size()) {
+                tc3 tc3Var = (tc3) yc3Var.o3.get(i4);
+                if (tc3Var != null && tc3Var.a == 2 && tc3Var.h == i3) {
+                    i2 = i4;
+                    break;
+                }
+                i4++;
+            } else {
                 break;
-            case 3:
-                pkVar.getClass();
-                break;
-            case 4:
-                pkVar.getClass();
-                break;
-            case 5:
-                pkVar.getClass();
-                break;
-            case 6:
-                pkVar.getClass();
-                break;
-            case 7:
-                pkVar.getClass();
-                break;
-            case 8:
-                pkVar.getClass();
-                break;
-            case 9:
-                pkVar.getClass();
-                break;
-            case 10:
-                pkVar.getClass();
-                break;
-            case 11:
-                pkVar.getClass();
-                break;
-            case 12:
-                pkVar.getClass();
-                break;
-            case 13:
-                pkVar.getClass();
-                break;
-            case 14:
-                pkVar.getClass();
-                break;
-            case 15:
-                pkVar.getClass();
-                break;
-            case 16:
-                pkVar.getClass();
-                break;
-            case 17:
-                pkVar.getClass();
-                break;
-            case 18:
-                pkVar.getClass();
-                break;
-            case 19:
-                pkVar.getClass();
-                break;
-            case 20:
-                pkVar.getClass();
-                break;
-            case 21:
-                pkVar.getClass();
-                break;
-            case 22:
-                pkVar.getClass();
-                break;
-            case 23:
-                pkVar.getClass();
-                break;
-            case 24:
-                pkVar.getClass();
-                break;
-            case 25:
-                pkVar.getClass();
-                break;
-            case 26:
-                pkVar.getClass();
-                break;
-            case 27:
-                pkVar.getClass();
-                break;
-            case 28:
-                pkVar.getClass();
-                break;
-            default:
-                pkVar.getClass();
-                break;
+            }
+        }
+        if (i2 >= 0) {
+            yc3Var.k1(new ue(i2, (byte) 2), 0, true);
+        } else {
+            yc3Var.t1();
         }
     }
 
-    public /* synthetic */ vc3(ok okVar, int i, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ vc3(ok okVar, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ vc3(ok okVar, Object obj, Object obj2, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ vc3(ok okVar, String str, long j, long j2) {
-        this.a = (byte) 6;
+    @Override // c81
+    public final int d() {
+        return 10;
     }
 }

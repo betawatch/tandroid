@@ -1,22 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class dp6 extends c4 {
-    public static final Parcelable.Creator<dp6> CREATOR = new lxe((byte) 10);
-    public String a;
-    public ep6 b;
-    public a2c c;
+public final /* synthetic */ class dp6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp6 b;
+    public final /* synthetic */ Integer c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.k(parcel, 3, this.b, i);
-        q9f.k(parcel, 5, this.c, i);
-        q9f.s(parcel, r);
+    public /* synthetic */ dp6(jp6 jp6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = jp6Var;
+        this.c = num;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Integer num = this.c;
+        jp6 jp6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!jp6Var.b.isEmpty()) {
+                    cm.f3(new dp6(jp6Var, num, b2));
+                    break;
+                }
+                break;
+            default:
+                jp6Var.getNotificationCenter().k(79, num);
+                break;
+        }
     }
 }

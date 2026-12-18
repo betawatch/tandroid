@@ -1,38 +1,159 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class g58 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ md9 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class g58 {
+    public transient Object[] a;
+    public transient int[] b;
+    public transient int c;
+    public transient int[] d;
+    public transient long[] e;
+    public transient float f;
+    public transient int g;
 
-    public /* synthetic */ g58(md9 md9Var, byte b) {
-        this.a = b;
-        this.b = md9Var;
+    public final void a(int i) {
+        if (i > this.e.length) {
+            f(i);
+        }
+        if (i >= this.g) {
+            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
+        }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        md9 md9Var = this.b;
-        switch (b) {
-            case 0:
-                bm.E2(md9Var);
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                md9Var.M0.e();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                md9Var.R = null;
-                md9Var.o0 = 0.0f;
-                md9Var.m0 = null;
-                md9Var.invalidate();
-                break;
+    public final int b(Object obj) {
+        int c = c(obj);
+        if (c == -1) {
+            return 0;
         }
+        return this.b[c];
+    }
+
+    public final int c(Object obj) {
+        int b = gaf.b(obj);
+        int i = this.d[(r1.length - 1) & b];
+        while (i != -1) {
+            long j = this.e[i];
+            if (((int) (j >>> 32)) == b && chf.a(obj, this.a[i])) {
+                return i;
+            }
+            i = (int) j;
+        }
+        return -1;
+    }
+
+    public final void d(int i) {
+        nif.e("Initial capacity must be non-negative", i >= 0);
+        int max = Math.max(i, 2);
+        int highestOneBit = Integer.highestOneBit(max);
+        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
+            highestOneBit = TLObject.FLAG_30;
+        }
+        int[] iArr = new int[highestOneBit];
+        Arrays.fill(iArr, -1);
+        this.d = iArr;
+        this.f = 1.0f;
+        this.a = new Object[i];
+        this.b = new int[i];
+        long[] jArr = new long[i];
+        Arrays.fill(jArr, -1L);
+        this.e = jArr;
+        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
+    }
+
+    public final void e(int i, Object obj) {
+        long j;
+        if (i <= 0) {
+            nn6.k(le9.l(i, "count must be positive but was: "));
+            return;
+        }
+        long[] jArr = this.e;
+        Object[] objArr = this.a;
+        int[] iArr = this.b;
+        int b = gaf.b(obj);
+        int[] iArr2 = this.d;
+        int length = (iArr2.length - 1) & b;
+        int i2 = this.c;
+        int i3 = iArr2[length];
+        if (i3 == -1) {
+            iArr2[length] = i2;
+            j = 4294967295L;
+        } else {
+            while (true) {
+                long j2 = jArr[i3];
+                j = 4294967295L;
+                if (((int) (j2 >>> 32)) == b && chf.a(obj, objArr[i3])) {
+                    int i4 = iArr[i3];
+                    iArr[i3] = i;
+                    return;
+                } else {
+                    int i5 = (int) j2;
+                    if (i5 == -1) {
+                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
+                        break;
+                    }
+                    i3 = i5;
+                }
+            }
+        }
+        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i2 == Integer.MAX_VALUE) {
+            wzb.b("Cannot contain more than Integer.MAX_VALUE elements!");
+            return;
+        }
+        int i7 = i2 + 1;
+        int length2 = this.e.length;
+        if (i7 > length2) {
+            int max = Math.max(1, length2 >>> 1) + length2;
+            if (max >= 0) {
+                i6 = max;
+            }
+            if (i6 != length2) {
+                f(i6);
+            }
+        }
+        this.e[i2] = (b << 32) | j;
+        this.a[i2] = obj;
+        this.b[i2] = i;
+        this.c = i7;
+        if (i2 >= this.g) {
+            g(this.d.length << 1);
+        }
+    }
+
+    public final void f(int i) {
+        this.a = Arrays.copyOf(this.a, i);
+        this.b = Arrays.copyOf(this.b, i);
+        long[] jArr = this.e;
+        int length = jArr.length;
+        long[] copyOf = Arrays.copyOf(jArr, i);
+        if (i > length) {
+            Arrays.fill(copyOf, length, i, -1L);
+        }
+        this.e = copyOf;
+    }
+
+    public final void g(int i) {
+        if (this.d.length >= 1073741824) {
+            this.g = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            return;
+        }
+        int i2 = ((int) (i * this.f)) + 1;
+        int[] iArr = new int[i];
+        Arrays.fill(iArr, -1);
+        long[] jArr = this.e;
+        int i3 = i - 1;
+        for (int i4 = 0; i4 < this.c; i4++) {
+            int i5 = (int) (jArr[i4] >>> 32);
+            int i6 = i5 & i3;
+            int i7 = iArr[i6];
+            iArr[i6] = i4;
+            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
+        }
+        this.g = i2;
+        this.d = iArr;
     }
 }

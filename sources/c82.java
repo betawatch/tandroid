@@ -1,193 +1,156 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
+import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class c82 implements q44 {
-    public final /* synthetic */ v82 a;
+public final class c82 extends x4f {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public c82(v82 v82Var) {
-        this.a = v82Var;
+    public c82(Object[] objArr, Object[] objArr2) {
+        this.a = (byte) 0;
+        this.b = objArr;
+        this.c = objArr2;
     }
 
-    @Override // q44
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // q44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // q44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // q44
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // q44
-    public final int f() {
-        return 0;
-    }
-
-    @Override // q44
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // q44
-    public final void j(int i) {
-        boolean z = i != 0;
-        v82 v82Var = this.a;
-        v82Var.t1 = z;
-        v82Var.d.y2.requestLayout();
-    }
-
-    @Override // q44
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // q44
-    public final boolean l() {
-        EditTextBoldCursor editField;
-        wq8 wq8Var = this.a.s1;
-        if (wq8Var == null || (editField = wq8Var.getEditField()) == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // q44
-    public final void m(String str) {
-        EditTextBoldCursor editField;
-        wq8 wq8Var = this.a.s1;
-        if (wq8Var == null || (editField = wq8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = ry3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    @Override // x4f
+    public final boolean a(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                Object obj3 = ((Object[]) obj)[i];
+                Object obj4 = ((Object[]) obj2)[i2];
+                return obj3 == obj4 || ((obj3 instanceof Integer) && obj3.equals(obj4));
+            case 1:
+                return ((kp3) ((mp3) obj2).R.get(i)).a == ((kp3) ((ArrayList) obj).get(i2)).a;
+            case 2:
+            case 3:
+            case 4:
+                return true;
+            case 5:
+                return b(i, i2);
+            case 6:
+                return true;
+            default:
+                return false;
         }
     }
 
-    @Override // q44
-    public final void n() {
-        v82 v82Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, v82Var.c, v82Var.getContext());
-        String M0 = ki6.M0(2131752027, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = ki6.M0(2131752028, null);
-        alertDialog$Builder.j(ki6.M0(2131752058, null), new ff1(this, (byte) 18));
-        alertDialog$Builder.g(ki6.M0(2131752564, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // q44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // q44
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        EditTextBoldCursor editField;
-        wq8 wq8Var = this.a.s1;
-        if (wq8Var == null || (editField = wq8Var.getEditField()) == null) {
-            return;
+    @Override // x4f
+    public final boolean b(int i, int i2) {
+        TLRPC.TL_contact tL_contact;
+        String str;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Object obj3 = ((Object[]) obj2)[i];
+                Object obj4 = ((Object[]) obj)[i2];
+                if ((obj3 instanceof q15) && (obj4 instanceof q15)) {
+                    return ((q15) obj3).d((q15) obj4);
+                }
+                if (obj3 != obj4) {
+                    return (obj3 instanceof Integer) && obj3.equals(obj4);
+                }
+                return true;
+            case 1:
+                kp3 kp3Var = (kp3) ((mp3) obj).R.get(i);
+                kp3 kp3Var2 = (kp3) ((ArrayList) obj2).get(i2);
+                TLRPC.Dialog dialog = kp3Var.c;
+                int i3 = kp3Var.a;
+                int i4 = kp3Var2.a;
+                TLRPC.Dialog dialog2 = kp3Var2.c;
+                if (i3 == i4) {
+                    if (i3 == 0) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && kp3Var.h == kp3Var2.h && kp3Var.f == kp3Var2.f && kp3Var.g == kp3Var2.g) {
+                            return true;
+                        }
+                    } else if (i3 == 14) {
+                        if (dialog != null && dialog2 != null && dialog.id == dialog2.id && dialog.isFolder == dialog2.isFolder) {
+                            return true;
+                        }
+                    } else if (i3 == 4) {
+                        TLRPC.RecentMeUrl recentMeUrl = kp3Var.d;
+                        if (recentMeUrl != null && kp3Var2.d != null && (str = recentMeUrl.url) != null && str.equals(str)) {
+                            return true;
+                        }
+                    } else if (i3 == 6) {
+                        TLRPC.TL_contact tL_contact2 = kp3Var.e;
+                        if (tL_contact2 != null && (tL_contact = kp3Var2.e) != null && tL_contact2.user_id == tL_contact.user_id) {
+                            return true;
+                        }
+                    } else if (i3 == 5) {
+                        if (kp3Var.j == kp3Var2.j) {
+                            return true;
+                        }
+                    } else if (i3 != 10) {
+                        return true;
+                    }
+                }
+                return false;
+            case 2:
+                return ((Integer) ((ArrayList) obj2).get(i)).equals(((t64) obj).n.get(i2));
+            case 3:
+                return ((Long) ((ArrayList) obj2).get(i)).longValue() == ((y45) ((c55) obj).m1.get(i2)).a;
+            case 4:
+                ym5 ym5Var = (ym5) obj;
+                ArrayList arrayList = (ArrayList) obj2;
+                if (i >= arrayList.size() || i2 >= ym5Var.e.size()) {
+                    return false;
+                }
+                return ((cg2) arrayList.get(i)).equals(ym5Var.e.get(i2));
+            case 5:
+                return Objects.equals(((ArrayList) obj2).get(i), ((wm9) obj).n.get(i2));
+            case 6:
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((iia) obj).z0.get(i2));
+            default:
+                return ((bjc) ((ArrayList) obj2).get(i)).a() == ((bjc) ((ajc) obj).c.get(i2)).a();
         }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
+    }
+
+    @Override // x4f
+    public final int c() {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return ((Object[]) obj).length;
+            case 1:
+                return ((ArrayList) this.b).size();
+            case 2:
+                return ((t64) obj).n.size();
+            case 3:
+                return ((c55) obj).m1.size();
+            case 4:
+                return ((ym5) obj).e.size();
+            case 5:
+                return ((wm9) obj).n.size();
+            case 6:
+                return ((iia) obj).z0.size();
+            default:
+                return ((ajc) obj).c.size();
         }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            bn bnVar = document != null ? new bn(document, editField.getPaint().getFontMetricsInt()) : new bn(j, editField.getPaint().getFontMetricsInt());
-            bnVar.cacheType = 3;
-            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            cg4.g(e, true);
+    }
+
+    @Override // x4f
+    public final int d() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
         }
+        return ((ArrayList) obj).size();
     }
 
-    @Override // q44
-    public final boolean z() {
-        return this.a.t1;
-    }
-
-    @Override // q44
-    public final void g(ogc ogcVar) {
-    }
-
-    @Override // q44
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // q44
-    public final void p() {
-    }
-
-    @Override // q44
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // q44
-    public final void r(int i) {
-    }
-
-    @Override // q44
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // q44
-    public final void t() {
-    }
-
-    @Override // q44
-    public final void v() {
-    }
-
-    @Override // q44
-    public final void y(long j) {
-    }
-
-    @Override // q44
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // q44
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // q44
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // q44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, za7 za7Var, boolean z, int i) {
+    public /* synthetic */ c82(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

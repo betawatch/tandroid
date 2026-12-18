@@ -1,189 +1,167 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hf7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ TLRPC.TL_messages_peerDialogs f;
-    public final /* synthetic */ wo6 h;
-    public final /* synthetic */ TLRPC.TL_messages_dialogs n;
+public final class hf7 implements o9a {
+    public final ac9 a;
+    public final ac9 b;
+    public final bb4 c = new bb4((byte) 6, false);
+    public final xd3 d = new xd3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    public /* synthetic */ hf7(oj7 oj7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, wo6 wo6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = z;
-        this.f = tL_messages_peerDialogs;
-        this.h = wo6Var;
-        this.n = tL_messages_dialogs;
+    public hf7(ac9 ac9Var, ac9 ac9Var2, ew4 ew4Var) {
+        this.a = ac9Var;
+        this.b = ac9Var2;
+        int i = ew4Var.v;
+        this.f = i != -1 ? i + 2 : 18;
+        this.n = -9223372036854775807L;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x0162  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
+    @Override // o9a
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override // o9a
+    public final int b(bb4 bb4Var, xd3 xd3Var, int i) {
+        byte[] bArr;
         boolean z;
-        int i;
         int i2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
         int i3;
-        switch (this.a) {
-            case 0:
-                bm.f3(new hf7(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1));
-                break;
-            default:
-                oj7 oj7Var = this.b;
-                ArrayList arrayList3 = oj7Var.y;
-                wo6 wo6Var = oj7Var.T;
-                SparseIntArray sparseIntArray = oj7Var.j2;
-                int i4 = this.c;
-                sparseIntArray.delete(i4);
-                ArrayList arrayList4 = this.d;
-                oj7Var.n(arrayList4);
-                ArrayList W0 = oj7Var.W0(i4);
-                int i5 = 0;
-                int i6 = 0;
-                boolean z2 = false;
-                int i7 = this.e;
-                while (i5 < W0.size()) {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) W0.get(i5);
-                    if (!(dialog instanceof TLRPC.TL_dialogFolder)) {
-                        if (si3.B(dialog.id)) {
-                            if (i7 < arrayList4.size()) {
-                                arrayList4.add(i7, dialog);
-                            } else {
-                                arrayList4.add(dialog);
-                            }
-                            i7++;
-                        } else if (dialog.pinned) {
-                            i6 = Math.max(dialog.pinnedNum, i6);
-                            dialog.pinned = false;
-                            dialog.pinnedNum = 0;
-                            i7++;
-                            z2 = true;
-                        } else if (dialog.id != oj7Var.u2) {
-                            ArrayList arrayList5 = new ArrayList();
-                            if (arrayList4.isEmpty()) {
-                                TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = this.f;
-                                oj7Var.k4(tL_messages_peerDialogs.users, false);
-                                oj7Var.d4(tL_messages_peerDialogs.chats, false);
-                                ArrayList arrayList6 = new ArrayList();
-                                ArrayList arrayList7 = new ArrayList();
-                                int size = arrayList4.size();
-                                int i8 = 0;
-                                z = false;
-                                ArrayList arrayList8 = arrayList4;
-                                while (i8 < size) {
-                                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList8.get(i8);
-                                    dialog2.pinnedNum = (size - i8) + i6;
-                                    ArrayList arrayList9 = arrayList7;
-                                    arrayList5.add(Long.valueOf(dialog2.id));
-                                    TLRPC.Dialog dialog3 = (TLRPC.Dialog) wo6Var.f(dialog2.id);
-                                    if (dialog3 != null) {
-                                        dialog3.pinned = true;
-                                        dialog3.pinnedNum = dialog2.pinnedNum;
-                                        arrayList6.add(Long.valueOf(dialog2.id));
-                                        arrayList7 = arrayList9;
-                                        arrayList7.add(Integer.valueOf(dialog2.pinnedNum));
-                                        arrayList = arrayList8;
-                                        i = size;
-                                        i2 = i8;
-                                    } else {
-                                        i = size;
-                                        arrayList7 = arrayList9;
-                                        i2 = i8;
-                                        wo6Var.k(dialog2.id, dialog2);
-                                        ArrayList arrayList10 = (ArrayList) this.h.f(dialog2.id);
-                                        oj7Var.U.k(dialog2.id, arrayList10);
-                                        if (arrayList10 != null) {
-                                            int i9 = 0;
-                                            arrayList8 = arrayList8;
-                                            while (i9 < arrayList10.size()) {
-                                                db7 db7Var = (db7) arrayList10.get(i9);
-                                                if (db7Var != null) {
-                                                    i3 = i9;
-                                                    if (db7Var.k.peer_id.channel_id == 0) {
-                                                        oj7Var.X.put(db7Var.f1(), db7Var);
-                                                        oj7Var.O = Math.min(oj7Var.O, db7Var.k.date);
-                                                        long j = db7Var.k.random_id;
-                                                        if (j != 0) {
-                                                            arrayList2 = arrayList8;
-                                                            oj7Var.V.k(j, db7Var);
-                                                        }
-                                                    }
-                                                    arrayList2 = arrayList8;
-                                                } else {
-                                                    arrayList2 = arrayList8;
-                                                    i3 = i9;
-                                                }
-                                                i9 = i3 + 1;
-                                                arrayList8 = arrayList2;
-                                            }
-                                        }
-                                        arrayList = arrayList8;
-                                        oj7Var.l4.d(dialog2.id);
-                                        z = true;
-                                    }
-                                    i8 = i2 + 1;
-                                    size = i;
-                                    arrayList8 = arrayList;
-                                    z2 = true;
-                                }
-                                cm7 messagesStorage = oj7Var.getMessagesStorage();
-                                messagesStorage.a.b(new kk7(messagesStorage, arrayList6, arrayList7, (byte) 1));
-                            } else {
-                                z = false;
-                            }
-                            if (z2) {
-                                if (z) {
-                                    arrayList3.clear();
-                                    int m = wo6Var.m();
-                                    for (int i10 = 0; i10 < m; i10++) {
-                                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) wo6Var.n(i10);
-                                        if (oj7Var.w0.h(dialog4.id) < 0) {
-                                            arrayList3.add(dialog4);
-                                        }
-                                    }
-                                }
-                                oj7Var.i5(null);
-                                oj7Var.getNotificationCenter().k(3, new Object[0]);
-                            }
-                            cm7 messagesStorage2 = oj7Var.getMessagesStorage();
-                            messagesStorage2.a.b(new nk7(messagesStorage2, arrayList5, i4));
-                            oj7Var.getMessagesStorage().h1(this.n, 1);
-                            oj7Var.getUserConfig().x(i4, true);
-                            oj7Var.getUserConfig().u(false);
+        int b = this.a.b(bb4Var, xd3Var, i);
+        if (b == -4 && !xd3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = xd3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        xd3 xd3Var2 = this.d;
+                        xd3Var2.clear();
+                        ac9 ac9Var = this.b;
+                        bb4 bb4Var2 = this.c;
+                        int b2 = ac9Var.b(bb4Var2, xd3Var2, 0);
+                        if (b2 == -3) {
                             break;
                         }
+                        if (b2 != -5) {
+                            if (xd3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = xd3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = xd3Var2.c;
+                            if (this.r || byteBuffer == null) {
+                                z = z2;
+                            } else {
+                                xd3Var2.e();
+                                ew4 ew4Var = (ew4) bb4Var2.c;
+                                if (ew4Var != null) {
+                                    List list = ew4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (ew4Var != null) {
+                                    List list2 = ew4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
                     }
-                    i5++;
-                    i7 = i7;
                 }
-                ArrayList arrayList52 = new ArrayList();
-                if (arrayList4.isEmpty()) {
+                long j4 = xd3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size < 0) {
+                        bArr = null;
+                        break;
+                    }
+                    if (longSparseArray.keyAt(size) <= j4) {
+                        bArr = (byte[]) longSparseArray.valueAt(size);
+                        break;
+                    }
+                    size--;
                 }
-                if (z2) {
+                if (bArr != null) {
+                    this.h = bArr;
                 }
-                cm7 messagesStorage22 = oj7Var.getMessagesStorage();
-                messagesStorage22.a.b(new nk7(messagesStorage22, arrayList52, i4));
-                oj7Var.getMessagesStorage().h1(this.n, 1);
-                oj7Var.getUserConfig().x(i4, true);
-                oj7Var.getUserConfig().u(false);
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = xd3Var.f;
+                    if (byteBuffer2 == null || byteBuffer2.capacity() < length) {
+                        xd3Var.f = ByteBuffer.allocate(length);
+                    } else {
+                        xd3Var.f.clear();
+                    }
+                    xd3Var.f.put(bArr5);
+                    xd3Var.addFlag(TLObject.FLAG_28);
+                    return b;
+                }
+            }
         }
+        return b;
+    }
+
+    @Override // o9a
+    public final void g() {
+        this.a.g();
+        if (this.r) {
+            return;
+        }
+        this.b.g();
+    }
+
+    @Override // o9a
+    public final boolean k() {
+        return this.a.k();
+    }
+
+    @Override // o9a
+    public final int p(long j) {
+        return this.a.p(j);
     }
 }

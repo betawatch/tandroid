@@ -1,33 +1,73 @@
 // default package
 
-import android.view.View;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class t17 implements View.OnClickListener {
+public final /* synthetic */ class t17 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d27 b;
+    public final /* synthetic */ l47 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ t17(d27 d27Var, byte b) {
+    public /* synthetic */ t17(l47 l47Var, String str, boolean z, byte b) {
         this.a = b;
-        this.b = d27Var;
+        this.b = l47Var;
+        this.c = str;
+        this.d = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        d27 d27Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
+        SQLiteCursor queryFinalized;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                d27Var.dismiss();
-                break;
+                this.b.e1(this.c, this.d, false);
+                return;
             default:
-                if (d27Var.r.g()) {
-                    d27Var.f.getClass();
-                    r27.j(2);
+                l47 l47Var = this.b;
+                String str = this.c;
+                SQLiteCursor sQLiteCursor = null;
+                r5 = null;
+                r5 = null;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
+                try {
+                    queryFinalized = l47Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
+                } catch (Throwable th) {
+                    th = th;
+                    tL_messages_stickerSet = null;
                 }
-                d27Var.dismiss();
-                break;
+                try {
+                    if (queryFinalized.next()) {
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                        if (byteBufferValue != null) {
+                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            byteBufferValue.reuse();
+                        }
+                        i = queryFinalized.intValue(1);
+                    }
+                    queryFinalized.dispose();
+                } catch (Throwable th2) {
+                    th = th2;
+                    tL_messages_stickerSet = tL_messages_stickerSet2;
+                    sQLiteCursor = queryFinalized;
+                    try {
+                        pj4.g(th, true);
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        tL_messages_stickerSet2 = tL_messages_stickerSet;
+                        l47Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                        return;
+                    } finally {
+                    }
+                }
+                l47Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                return;
         }
     }
 }

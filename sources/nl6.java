@@ -1,0 +1,71 @@
+// default package
+
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class nl6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
+
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            ml6 ml6Var = (ml6) obj;
+            if (ml6Var.g > 0) {
+                i = Math.min(i, ml6Var.d);
+                i2 = Math.max(i2, ir5.b(this.a, (int) ml6Var.g, 0) + ml6Var.d);
+            }
+        }
+        Typeface typeface = cm.a;
+        return (currentTime - i2) / (i - i2);
+    }
+
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ml6 ml6Var = (ml6) obj;
+            long j = ml6Var.g;
+            if (j > 0 && currentTime - ml6Var.d <= ir5.b(this.a, (int) j, 0)) {
+                i += (int) ml6Var.g;
+            }
+        }
+        this.d = Math.max(this.d, i);
+        return i;
+    }
+
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ml6 ml6Var = (ml6) obj;
+            if (ml6Var.g > 0) {
+                currentTime = Math.min(currentTime, ml6Var.d);
+            }
+        }
+        this.c = currentTime;
+    }
+}

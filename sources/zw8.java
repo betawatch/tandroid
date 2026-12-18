@@ -1,45 +1,49 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class zw8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dx8 b;
+public abstract class zw8 extends Drawable {
+    public final w2a a;
+    public int b;
+    public int c = v18.d4;
 
-    public /* synthetic */ zw8(dx8 dx8Var, byte b) {
-        this.a = b;
-        this.b = dx8Var;
+    public zw8(f6c f6cVar) {
+        int u0 = j6c.u0(j6c.c6, f6cVar);
+        this.b = u0;
+        this.a = j6c.V(u0, 0, 0);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dx8 dx8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (dx8Var.getParent() != null) {
-                    ((ViewGroup) dx8Var.getParent()).removeView(dx8Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (dx8Var.getParent() != null) {
-                    ((ViewGroup) dx8Var.getParent()).removeView(dx8Var);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                if (dx8Var.getParent() != null) {
-                    ((ViewGroup) dx8Var.getParent()).removeView(dx8Var);
-                    break;
-                }
-                break;
+    public abstract void a(int i);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

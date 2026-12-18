@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements aa3 {
-    private final aa3 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements gb3 {
+    private final gb3 baseDataSourceFactory;
     private final Context context;
-    private final fdc listener;
+    private final olc listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, fdc fdcVar, aa3 aa3Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, olc olcVar, gb3 gb3Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = fdcVar;
-        this.baseDataSourceFactory = aa3Var;
+        this.listener = olcVar;
+        this.baseDataSourceFactory = gb3Var;
     }
 
-    @Override // aa3
+    @Override // gb3
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements aa3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, fdc fdcVar) {
-        this(context, fdcVar, r0);
-        wl4 wl4Var = new wl4((byte) 5);
-        wl4Var.d = str;
-        wl4Var.c = fdcVar;
-        wl4Var.a = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, olc olcVar) {
+        this(context, olcVar, r0);
+        pp4 pp4Var = new pp4((byte) 5);
+        pp4Var.d = str;
+        pp4Var.c = olcVar;
+        pp4Var.a = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (fdc) null);
+        this(context, str, (olc) null);
     }
 }

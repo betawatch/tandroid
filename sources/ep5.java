@@ -1,51 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public abstract class ep5 extends FrameLayout {
-    public static final HashSet b = new HashSet();
-    public static boolean c = false;
-    public final boolean a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ep5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    public ep5(Context context) {
-        super(context);
-        this.a = joa.o() == 2;
+    public final xa0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new xa0(this.a, this.b, str, this.c);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        wzb.b(xv2.o("Missing required properties:", sb));
+        return null;
     }
 
-    public final void a(boolean z) {
-        c = false;
-        if (z) {
-            setLayerType(0, null);
-        }
-        HashSet hashSet = b;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        hashSet.clear();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
+    public final void b(int i, int i2, byte[] bArr) {
+        if (this.c) {
+            int i3 = i2 - i;
+            byte[] bArr2 = (byte[]) this.e;
+            int length = bArr2.length;
+            int i4 = this.a + i3;
+            byte[] bArr3 = bArr2;
+            if (length < i4) {
+                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+                this.e = copyOf;
+                bArr3 = copyOf;
+            }
+            System.arraycopy(bArr, i, bArr3, this.a, i3);
+            this.a += i3;
         }
     }
 }

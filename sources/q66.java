@@ -1,118 +1,25 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q66 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ TLRPC.TL_error f;
-    public final /* synthetic */ d86 h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class q66 extends d16 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
-    public /* synthetic */ q66(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, d86 d86Var) {
-        this.b = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.f = tL_error;
-        this.h = d86Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        m41 b0;
-        int i;
-        int i2;
-        byte b = this.a;
-        d86 d86Var = this.h;
-        TLRPC.TL_error tL_error = this.f;
-        String str = this.e;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                String str2 = LaunchActivity.D1;
-                if (tL_error != null) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                            b0 = m41.b0(S);
-                            i = R.raw.fire_on;
-                            i2 = 2131743438;
-                        } else {
-                            b0 = m41.b0(S);
-                            i = R.raw.error;
-                            i2 = 2131743439;
-                        }
-                        zu2.u(null, i2, b0, i, 36);
-                    }
-                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    LaunchActivity launchActivity = this.b;
-                    oj7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
-                    oj7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
-                    e S2 = LaunchActivity.S();
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        v4b v4bVar = new v4b(launchActivity, this.d, 0L, null, null);
-                        v4bVar.i2(str, (TL_stars.TL_starGiftUnique) starGift, null);
-                        if (S2 == null) {
-                            v4bVar.show();
-                        } else if (S2.getLastStoryViewer() == null || !S2.getLastStoryViewer().K0) {
-                            S2.showDialog(v4bVar);
-                        } else {
-                            S2.getLastStoryViewer().t(v4bVar);
-                        }
-                    }
-                }
-                try {
-                    d86Var.run();
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-                break;
-            default:
-                String str3 = LaunchActivity.D1;
-                boolean z = tLObject instanceof TLRPC.User;
-                LaunchActivity launchActivity2 = this.b;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) tLObject;
-                    oj7.s1(this.d).j4(user, false, false);
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", user.id);
-                    launchActivity2.t0(new gw1(bundle));
-                } else {
-                    StringBuilder p = ft8.p("cant import contact token. token=", str, " err=");
-                    p.append(tL_error == null ? null : tL_error.text);
-                    cg4.d(p.toString());
-                    n4c.x(null, 2131747780, m41.b0((e) o40.h(1, launchActivity2.e0)), null);
-                }
-                try {
-                    d86Var.run();
-                    break;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                }
+    @Override // d16
+    public final bv6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
+        r66 r66Var = new r66();
+        r66Var.g = xv2.n(2, 2, a);
+        return r66Var;
     }
 
-    public /* synthetic */ q66(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, d86 d86Var) {
-        this.b = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.h = d86Var;
+    @Override // d16
+    public final char c() {
+        return '$';
     }
 }

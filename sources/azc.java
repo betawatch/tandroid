@@ -1,172 +1,126 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class azc implements lm7 {
-    public final String a;
-    public final String b;
+public final class azc {
+    public final yk2 a;
+    public final uyc b;
+    public final vyc g;
+    public final pr4 h;
+    public long m;
+    public final o01 c = new o01();
+    public final jr d = new jr();
+    public final jr e = new jr();
+    public final o15 f = new o15(16);
+    public long i = -9223372036854775807L;
+    public b1d l = b1d.d;
+    public long j = -9223372036854775807L;
+    public long k = -9223372036854775807L;
 
-    public azc(String str, String str2) {
-        this.a = t2e.d(str);
-        this.b = str2;
+    public azc(yk2 yk2Var, uyc uycVar, vyc vycVar, pr4 pr4Var) {
+        this.a = yk2Var;
+        this.b = uycVar;
+        this.g = vycVar;
+        this.h = pr4Var;
     }
 
-    @Override // lm7
-    public final is4 a() {
-        return null;
-    }
-
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // lm7
-    public final void b(tz6 tz6Var) {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1935137620:
-                if (str.equals("TOTALTRACKS")) {
-                    c = 0;
-                    break;
+    public final void a(long j, long j2) {
+        final yk2 yk2Var = this.a;
+        zi3 zi3Var = (zi3) yk2Var.c;
+        while (true) {
+            o15 o15Var = this.f;
+            if (o15Var.c == 0) {
+                return;
+            }
+            long f = o15Var.f();
+            Long l = (Long) this.e.n(f);
+            uyc uycVar = this.b;
+            if (l != null && l.longValue() != this.m) {
+                this.m = l.longValue();
+                uycVar.e(2);
+            }
+            pr4 pr4Var = this.h;
+            pr4Var.b(1000 * f);
+            long j3 = this.m;
+            long a = pr4Var.a();
+            long j4 = pr4Var.h;
+            uyc uycVar2 = this.b;
+            o01 o01Var = this.c;
+            int a2 = uycVar2.a(f, j, j2, j3, false, false, a, j4, o01Var);
+            if (a2 != 5 && a2 != 4) {
+                this.g.a(f, o01Var.a);
+            }
+            if (a2 == 0 || a2 == 1) {
+                this.j = f;
+                final byte b = 0;
+                boolean z = a2 == 0;
+                long k = o15Var.k();
+                b1d b1dVar = (b1d) this.d.n(k);
+                if (b1dVar != null && !b1dVar.equals(b1d.d) && !b1dVar.equals(this.l)) {
+                    this.l = b1dVar;
+                    dw4 dw4Var = new dw4();
+                    dw4Var.z = b1dVar.a;
+                    dw4Var.A = b1dVar.b;
+                    dw4Var.s = ns7.n("video/raw");
+                    yk2Var.b = new ew4(dw4Var);
+                    zi3Var.j.execute(new xy2(yk2Var, b1dVar, (byte) 29));
                 }
-                break;
-            case -215998278:
-                if (str.equals("TOTALDISCS")) {
-                    c = 1;
-                    break;
+                long nanoTime = z ? System.nanoTime() : o01Var.b;
+                r12 = uycVar.e == 3 ? (byte) 0 : (byte) 1;
+                uycVar.e = 3;
+                uycVar.k.getClass();
+                uycVar.g = ovc.X(SystemClock.elapsedRealtime());
+                if (r12 != 0 && zi3Var.f != null) {
+                    zi3Var.j.execute(new Runnable() { // from class: yi3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b2 = b;
+                            yk2 yk2Var2 = yk2Var;
+                            switch (b2) {
+                                case 0:
+                                    ((zi3) yk2Var2.c).i.onFirstFrameRendered();
+                                    break;
+                                default:
+                                    ((zi3) yk2Var2.c).i.c0();
+                                    break;
+                            }
+                        }
+                    });
                 }
-                break;
-            case -113312716:
-                if (str.equals("TRACKNUMBER")) {
-                    c = 2;
-                    break;
+                ew4 ew4Var = (ew4) yk2Var.b;
+                zi3Var.k.a(k, nanoTime, ew4Var == null ? new ew4(new dw4()) : ew4Var, null);
+                ((y0d) zi3Var.d.remove()).a(nanoTime);
+            } else if (a2 == 2 || a2 == 3) {
+                this.j = f;
+                o15Var.k();
+                zi3Var.j.execute(new Runnable() { // from class: yi3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = r2;
+                        yk2 yk2Var2 = yk2Var;
+                        switch (b2) {
+                            case 0:
+                                ((zi3) yk2Var2.c).i.onFirstFrameRendered();
+                                break;
+                            default:
+                                ((zi3) yk2Var2.c).i.c0();
+                                break;
+                        }
+                    }
+                });
+                ((y0d) zi3Var.d.remove()).b();
+            } else {
+                if (a2 != 4) {
+                    if (a2 == 5) {
+                        return;
+                    }
+                    wzb.b(String.valueOf(a2));
+                    return;
                 }
-                break;
-            case 62359119:
-                if (str.equals("ALBUM")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 67703139:
-                if (str.equals("GENRE")) {
-                    c = 4;
-                    break;
-                }
-                break;
-            case 79833656:
-                if (str.equals("TITLE")) {
-                    c = 5;
-                    break;
-                }
-                break;
-            case 428414940:
-                if (str.equals("DESCRIPTION")) {
-                    c = 6;
-                    break;
-                }
-                break;
-            case 905239725:
-                if (str.equals("DISCSUBTITLE")) {
-                    c = 7;
-                    break;
-                }
-                break;
-            case 993300766:
-                if (str.equals("DISCNUMBER")) {
-                    c = '\b';
-                    break;
-                }
-                break;
-            case 1746739798:
-                if (str.equals("ALBUMARTIST")) {
-                    c = '\t';
-                    break;
-                }
-                break;
-            case 1939198791:
-                if (str.equals("ARTIST")) {
-                    c = '\n';
-                    break;
-                }
-                break;
-        }
-        String str2 = this.b;
-        switch (c) {
-            case 0:
-                Integer f = j1f.f(str2);
-                if (f != null) {
-                    tz6Var.p = f;
-                    break;
-                }
-                break;
-            case 1:
-                Integer f2 = j1f.f(str2);
-                if (f2 != null) {
-                    tz6Var.E = f2;
-                    break;
-                }
-                break;
-            case 2:
-                Integer f3 = j1f.f(str2);
-                if (f3 != null) {
-                    tz6Var.o = f3;
-                    break;
-                }
-                break;
-            case 3:
-                tz6Var.c = str2;
-                break;
-            case 4:
-                tz6Var.F = str2;
-                break;
-            case 5:
-                tz6Var.a = str2;
-                break;
-            case 6:
-                tz6Var.g = str2;
-                break;
-            case 7:
-                tz6Var.C = str2;
-                break;
-            case '\b':
-                Integer f4 = j1f.f(str2);
-                if (f4 != null) {
-                    tz6Var.D = f4;
-                    break;
-                }
-                break;
-            case '\t':
-                tz6Var.d = str2;
-                break;
-            case '\n':
-                tz6Var.b = str2;
-                break;
-        }
-    }
-
-    @Override // lm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && azc.class == obj.getClass()) {
-            azc azcVar = (azc) obj;
-            if (this.a.equals(azcVar.a) && this.b.equals(azcVar.b)) {
-                return true;
+                this.j = f;
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + zu2.h(527, 31, this.a);
-    }
-
-    public final String toString() {
-        return "VC: " + this.a + "=" + this.b;
     }
 }

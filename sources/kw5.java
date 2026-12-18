@@ -1,32 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kw5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nw5 b;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-    public /* synthetic */ kw5(nw5 nw5Var, byte b) {
-        this.a = b;
-        this.b = nw5Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class kw5 extends jpd {
+    public kw5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nw5 nw5Var = this.b;
-        switch (b) {
-            case 0:
-                e21 e21Var = nw5Var.A;
-                if (e21Var != null) {
-                    nw5Var.a.g(e21Var);
-                    nw5Var.A = null;
-                    break;
-                }
-                break;
-            default:
-                nw5Var.a(null, true, null);
-                break;
+    public abstract void T(Status status);
+
+    @Override // jpd
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            return false;
         }
+        Status status = (Status) lsd.a(parcel, Status.CREATOR);
+        lsd.d(parcel);
+        T(status);
+        return true;
     }
 }

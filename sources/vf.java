@@ -1,91 +1,45 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vf implements TextView.OnEditorActionListener {
+public final /* synthetic */ class vf implements wd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ de[] c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ EditTextBoldCursor e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ e c;
 
-    public /* synthetic */ vf(EditTextBoldCursor editTextBoldCursor, int i, Object obj, de[] deVarArr, View view, byte b) {
+    public /* synthetic */ vf(byte b, String str, e eVar) {
         this.a = b;
-        this.e = editTextBoldCursor;
-        this.b = i;
-        this.f = obj;
-        this.c = deVarArr;
-        this.d = view;
+        this.b = str;
+        this.c = eVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // wd
+    public final void p(ee eeVar, int i) {
         byte b = this.a;
-        View view = this.d;
-        de[] deVarArr = this.c;
-        Object obj = this.f;
-        int i2 = this.b;
-        EditTextBoldCursor editTextBoldCursor = this.e;
+        e eVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                ck ckVar = (ck) editTextBoldCursor;
-                am7 am7Var = (am7) obj;
-                if (i == 6) {
-                    String obj2 = ckVar.getText().toString();
-                    if (obj2.length() > i2) {
-                        bm.C3(ckVar);
-                    } else {
-                        am7Var.a(obj2);
-                        de deVar = deVarArr[0];
-                        if (deVar != null) {
-                            deVar.dismiss();
-                        }
-                        if (view != null) {
-                            view.requestFocus();
-                        }
-                    }
+                try {
+                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
+                    intent.putExtra("sms_body", gz2.r(eVar.getCurrentAccount()).s(1));
+                    eVar.getParentActivity().startActivityForResult(intent, 500);
                     break;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
                 }
-                break;
             default:
-                t51 t51Var = (t51) editTextBoldCursor;
-                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
-                if (i == 6) {
-                    String obj3 = t51Var.getText().toString();
-                    if (obj3.length() > 32) {
-                        bm.C3(t51Var);
-                    } else {
-                        a61 d = a61.d(i2);
-                        TL_account.TL_businessChatLink c = d.c(tL_businessChatLink.link);
-                        if (c != null) {
-                            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-                            tL_inputBusinessChatLink.message = c.message;
-                            tL_inputBusinessChatLink.entities = c.entities;
-                            tL_inputBusinessChatLink.title = obj3;
-                            d.b(c, tL_inputBusinessChatLink, null);
-                        }
-                        de deVar2 = deVarArr[0];
-                        if (deVar2 != null) {
-                            deVar2.dismiss();
-                        }
-                        if (deVarArr[0] == w51.e) {
-                            w51.e = null;
-                        }
-                        if (view != null) {
-                            view.requestFocus();
-                        }
-                    }
+                try {
+                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     break;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
                 }
-                break;
         }
-        return false;
     }
 }

@@ -1,69 +1,35 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class zjb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ bca c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class zjb {
+    public final String a;
+    public final yz5 b;
+    public final yz5 c;
+    public final yz5 d;
 
-    public /* synthetic */ zjb(bca bcaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = bcaVar;
-        this.b = arrayList;
+    public zjb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = yz5.b(hashMap);
+        this.c = yz5.b(hashMap2);
+        this.d = yz5.b(hashMap3);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        bca bcaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    bcaVar.removeView((View) arrayList.get(i));
-                }
-                bcaVar.getClass();
-                akb akbVar = (akb) bcaVar.n;
-                bcaVar.h.clear();
-                bcaVar.b = null;
-                bcaVar.c = false;
-                akbVar.b.setAllowDrawCursor(true);
-                ojb ojbVar = akbVar.h;
-                if (ojbVar != null) {
-                    ojbVar.run();
-                }
-                if (akbVar.M) {
-                    akbVar.fullScroll(uv7.N1);
-                    akbVar.M = false;
-                    break;
-                }
-                break;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    bcaVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = bcaVar.h;
-                akb akbVar2 = (akb) bcaVar.n;
-                arrayList2.clear();
-                bcaVar.b = null;
-                bcaVar.c = false;
-                akbVar2.b.setAllowDrawCursor(true);
-                ojb ojbVar2 = akbVar2.h;
-                if (ojbVar2 != null) {
-                    ojbVar2.run();
-                }
-                if (akbVar2.M) {
-                    akbVar2.fullScroll(uv7.N1);
-                    akbVar2.M = false;
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof zjb)) {
+            return false;
+        }
+        zjb zjbVar = (zjb) obj;
+        return Objects.equals(this.a, zjbVar.a) && this.b.equals(zjbVar.b) && this.c.equals(zjbVar.c) && this.d.equals(zjbVar.d);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

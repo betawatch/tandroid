@@ -1,34 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e67 implements ew2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kq b;
-    public final /* synthetic */ eh6 c;
-    public final /* synthetic */ rz6 d;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
 
-    public /* synthetic */ e67(kq kqVar, eh6 eh6Var, rz6 rz6Var, byte b) {
-        this.a = b;
-        this.b = kqVar;
-        this.c = eh6Var;
-        this.d = rz6Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class e67 extends MediaRouter2$ControllerCallback {
+    public final /* synthetic */ j67 a;
+
+    public e67(j67 j67Var) {
+        this.a = j67Var;
     }
 
-    @Override // ew2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        rz6 rz6Var = this.d;
-        eh6 eh6Var = this.c;
-        kq kqVar = this.b;
-        g67 g67Var = (g67) obj;
-        switch (b) {
-            case 0:
-                g67Var.u(kqVar.b, (c67) kqVar.c, eh6Var, rz6Var);
-                break;
-            default:
-                g67Var.s(kqVar.b, (c67) kqVar.c, eh6Var, rz6Var);
-                break;
-        }
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

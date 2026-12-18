@@ -1,83 +1,19 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class n92 extends pg3 {
+    public final /* synthetic */ y92 F;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class n92 implements v22 {
-    public final /* synthetic */ b32 a;
-    public final /* synthetic */ q92 b;
-
-    public n92(q92 q92Var, b32 b32Var) {
-        this.b = q92Var;
-        this.a = b32Var;
+    public n92(y92 y92Var) {
+        this.F = y92Var;
     }
 
-    @Override // v22
-    public final void A(p1 p1Var) {
-        uv7.f(this.b.J).d(p1Var);
-    }
-
-    @Override // v22
-    public final void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        mr9 mr9Var = this.b.K;
-        b32 b32Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            wl0 wl0Var = mr9Var.k4;
-            mr9Var.k4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (!(obj instanceof wu6)) {
-                    i4++;
-                } else if (wl0Var != null) {
-                    mr9Var.W1(wl0Var, (wu6) obj);
-                } else {
-                    mr9Var.h2((wu6) obj);
-                }
-            }
+    @Override // pg3
+    public final void P(co9 co9Var) {
+        if (co9Var.b() == 0) {
+            y92 y92Var = this.F;
+            y92Var.d.q1(y92Var, 0);
         }
-        mr9Var.k4 = null;
-        b32Var.W(true);
-    }
-
-    @Override // v22
-    public final boolean U1() {
-        return false;
-    }
-
-    @Override // v22
-    public final boolean V() {
-        return false;
-    }
-
-    @Override // v22
-    public final void B0() {
-    }
-
-    @Override // v22
-    public final void M0() {
-    }
-
-    @Override // v22
-    public final void T0(Object obj) {
-    }
-
-    @Override // v22
-    public final void i1(TLRPC.User user) {
-    }
-
-    @Override // v22
-    public final void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

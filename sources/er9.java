@@ -1,11 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class er9 implements bo9 {
-    public final /* synthetic */ mr9 a;
+import android.app.Activity;
 
-    public er9(mr9 mr9Var) {
-        this.a = mr9Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class er9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zw1 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ f6c d;
+    public final /* synthetic */ ug7 e;
+
+    public /* synthetic */ er9(zw1 zw1Var, Activity activity, f6c f6cVar, ug7 ug7Var, byte b) {
+        this.a = b;
+        this.b = zw1Var;
+        this.c = activity;
+        this.d = f6cVar;
+        this.e = ug7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ug7 ug7Var = this.e;
+        f6c f6cVar = this.d;
+        Activity activity = this.c;
+        zw1 zw1Var = this.b;
+        byte b2 = 2;
+        switch (b) {
+            case 0:
+                d51.b0(zw1Var).c(cm.Q2(on6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 3), f6cVar)).j();
+                zw1Var.eb(ug7Var);
+                zw1Var.gb(ug7Var);
+                break;
+            case 1:
+                d51.b0(zw1Var).c(cm.Q2(on6.M0(2131754480, null), -1, 2, new p9(activity, b2), f6cVar)).j();
+                zw1Var.eb(ug7Var);
+                zw1Var.gb(ug7Var);
+                break;
+            default:
+                d51.b0(zw1Var).c(cm.Q2(on6.M0(2131754480, null), -1, 2, new p9(activity, (byte) 4), f6cVar)).j();
+                zw1Var.eb(ug7Var);
+                zw1Var.gb(ug7Var);
+                break;
+        }
     }
 }

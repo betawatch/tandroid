@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -21,17 +21,17 @@ public final /* synthetic */ class s5 implements View.OnClickListener {
         a aVar = this.b;
         switch (b) {
             case 0:
-                if (!aVar.o0 && (runnable = aVar.k0) != null) {
+                if (!aVar.r0 && (runnable = aVar.n0) != null) {
                     runnable.run();
                     break;
                 }
                 break;
             default:
-                if (!aVar.K && aVar.o0) {
+                if (!aVar.N && aVar.r0) {
                     aVar.r(true);
                     break;
                 } else {
-                    d6 d6Var = aVar.v0;
+                    d6 d6Var = aVar.y0;
                     if (d6Var != null) {
                         d6Var.b(-1);
                         break;

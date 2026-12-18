@@ -1,83 +1,1466 @@
 // default package
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
+import android.content.Context;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import java.lang.reflect.Array;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.web.a;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class s8d implements ValueCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class s8d implements pt3 {
+    public static boolean v0;
+    public static final HashMap w0 = new HashMap();
+    public volatile char H;
+    public volatile byte I;
+    public volatile boolean J;
+    public qt3 K;
+    public di2 L;
+    public final k8d M;
+    public String N;
+    public final n8d O;
+    public String[] P;
+    public boolean Q;
+    public j8d R;
+    public long U;
+    public long V;
+    public final Context a;
+    public boolean a0;
+    public final c b;
+    public qt3 b0;
+    public es3 d;
+    public final n8d d0;
+    public l2c e;
+    public n7 e0;
+    public qt3 f;
+    public int f0;
+    public int g0;
+    public v8d h;
+    public float h0;
+    public int j0;
+    public String m0;
+    public int n0;
+    public String o0;
+    public boolean p0;
+    public boolean q0;
+    public long r;
+    public final k8d r0;
+    public long s;
+    public final n8d s0;
+    public String t0;
+    public final k8d u0;
+    public volatile long w;
+    public volatile long x;
+    public volatile int y;
+    public byte c = 0;
+    public String n = "";
+    public final ArrayList S = new ArrayList();
+    public final ArrayList T = new ArrayList();
+    public float W = 0.0f;
+    public float X = 1.0f;
+    public float Y = 0.0f;
+    public float Z = 1.0f;
+    public final float[] c0 = new float[3];
+    public String i0 = "";
+    public final int[] k0 = new int[2];
+    public final int[] l0 = new int[2];
 
-    public /* synthetic */ s8d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public s8d(Context context, c cVar) {
+        byte b = 0;
+        this.M = new k8d(this, b);
+        this.O = new n8d(this, b);
+        byte b2 = 1;
+        this.d0 = new n8d(this, b2);
+        byte b3 = 2;
+        this.r0 = new k8d(this, b2);
+        this.s0 = new n8d(this, b3);
+        this.u0 = new k8d(this, b3);
+        this.a = context;
+        this.b = cVar;
     }
 
-    @Override // android.webkit.ValueCallback
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                y8d y8dVar = (y8d) this.b;
-                uw0 uw0Var = (uw0) this.c;
-                File file = (File) this.d;
-                uw0Var.saveWebArchive(file.getAbsolutePath(), false, new s8d(y8dVar, uw0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                y8d y8dVar2 = (y8d) this.b;
-                uw0 uw0Var2 = (uw0) this.c;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                uw0Var2.evaluateJavascript(bm.y2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new dw0());
-                try {
-                    cia ciaVar = new cia(file2);
-                    y8dVar2.b = ciaVar;
-                    if (!((ArrayList) ciaVar.c).isEmpty()) {
-                        aVar.a(((kp6) ((ArrayList) y8dVar2.b.c).get(0)).a());
-                        return;
+    public static String A(String str) {
+        StringBuilder sb = new StringBuilder(str.length());
+        int i = 0;
+        while (i < str.length()) {
+            int codePointAt = str.codePointAt(i);
+            if (Character.isLetterOrDigit(codePointAt)) {
+                sb.appendCodePoint(Character.toLowerCase(codePointAt));
+            }
+            i += Character.charCount(codePointAt);
+        }
+        return sb.length() == 0 ? str : sb.toString();
+    }
+
+    public static ArrayList z(String[] strArr, boolean z, yvc yvcVar) {
+        yvc yvcVar2;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(null);
+        int i = 0;
+        while (i < strArr.length) {
+            String str = strArr[i];
+            int i2 = i + 1;
+            yr3 Z = DictationAsr.Z(str);
+            String[] d = Z != null ? Z.d(str) : new String[0];
+            if (d.length < 2) {
+                arrayList.add(null);
+                yvcVar2 = yvcVar;
+            } else {
+                String A0 = DictationAsr.A0(Z, str);
+                ArrayList arrayList2 = new ArrayList();
+                int i3 = -1;
+                for (int i4 = 0; i4 < d.length; i4++) {
+                    arrayList2.add(ns3.R(d[i4]));
+                    if (!z && DictationAsr.G(str) && d[i4].equals(A0)) {
+                        i3 = i4;
                     }
-                } catch (Exception e) {
-                    cg4.g(e, true);
                 }
-                aVar.a(null);
+                yvcVar2 = yvcVar;
+                arrayList.add(new o8d(ns3.S(A0), arrayList2, i3, new ps2(str, d, yvcVar2, i2, (byte) 8)));
+            }
+            yvcVar = yvcVar2;
+            i = i2;
+        }
+        return arrayList;
+    }
+
+    public final ArrayList a() {
+        ArrayList arrayList = this.S;
+        int size = arrayList.size();
+        ArrayList arrayList2 = this.T;
+        ArrayList arrayList3 = new ArrayList(arrayList2.size() + size);
+        arrayList3.addAll(arrayList);
+        arrayList3.addAll(arrayList2);
+        return arrayList3;
+    }
+
+    public final void b() {
+        String v02 = DictationAsr.v0();
+        if (v02 != null) {
+            String L = ns3.L(v02);
+            v8d v8dVar = this.h;
+            if (v8dVar != null) {
+                v8dVar.setLanguage(L);
+            }
+            j8d j8dVar = this.R;
+            if (j8dVar == null || !this.Q) {
                 return;
-            default:
-                w9d w9dVar = (w9d) this.b;
-                f0d f0dVar = (f0d) this.c;
-                WebView webView = (WebView) this.d;
-                s16 s16Var = (s16) this.e;
-                String str = (String) obj;
-                bm.r(f0dVar);
-                synchronized (w9dVar.a) {
-                    if (w9dVar.u || w9dVar.o != webView || w9dVar.p != s16Var || w9dVar.r) {
+            }
+            this.t0 = L;
+            j8dVar.setLanguage(L);
+        }
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.S;
+        ArrayList arrayList2 = this.T;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+    }
+
+    public final boolean[] d(ArrayList arrayList, float f, float f2) {
+        boolean[] zArr = new boolean[arrayList.size()];
+        if (this.c == 4) {
+            long j = this.V;
+            if (j > 0 && (f > 0.001f || f2 < 0.999f)) {
+                float f3 = j;
+                long j2 = (long) (f * f3);
+                long j3 = (long) (f2 * f3);
+                int i = 0;
+                long j4 = 0;
+                while (i < arrayList.size()) {
+                    long j5 = ((r8d) arrayList.get(i)).b;
+                    long max = ((((r8d) arrayList.get(i)).c >= 0 ? ((r8d) arrayList.get(i)).c : Math.max(j4, j5 - 900)) + j5) / 2;
+                    zArr[i] = max < j2 || max > j3;
+                    i++;
+                    j4 = j5;
+                }
+            }
+        }
+        return zArr;
+    }
+
+    @Override // pt3
+    public final void e(String str, String str2) {
+        if (this.c == 2) {
+            if (!str.isEmpty()) {
+                this.n = str;
+            }
+            StringBuilder p = wz8.p("VoiceLive: recogniser ended error=", str2, " chars=");
+            p.append(this.n.length());
+            p.append(" (the voice recording goes on)");
+            pj4.b(p.toString());
+            this.f = null;
+            if (bpf.a == this) {
+                bpf.a = null;
+            }
+            this.d = null;
+            this.e = null;
+            boolean isEmpty = TextUtils.isEmpty(this.n.trim());
+            v8d v8dVar = this.h;
+            if (isEmpty) {
+                if (v8dVar != null) {
+                    v8dVar.m();
+                }
+            } else if (v8dVar != null) {
+                v8dVar.setText(this.n);
+                this.h.setListening(false);
+            }
+        }
+    }
+
+    @Override // pt3
+    public final void g(float f) {
+        if (this.c == 2) {
+            if (this.Q) {
+                j8d j8dVar = this.R;
+                if (j8dVar != null) {
+                    j8dVar.setLevel(f);
+                    return;
+                }
+                return;
+            }
+            v8d v8dVar = this.h;
+            if (v8dVar != null) {
+                v8dVar.setLevel(f);
+            }
+        }
+    }
+
+    public final void h(boolean z) {
+        cm.r(this.M);
+        di2 di2Var = this.L;
+        qt3 qt3Var = this.K;
+        this.L = null;
+        this.K = null;
+        if (di2Var == null) {
+            return;
+        }
+        if (z && qt3Var != null) {
+            pj4.b("VoiceLive: field: the last words didn't come in time, sent with what was heard");
+            qt3Var.c();
+        }
+        c();
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.S;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            r8d r8dVar = (r8d) obj;
+            if (sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(r8dVar.a);
+        }
+        di2Var.a(o(0L, -1L, sb.toString()));
+    }
+
+    @Override // pt3
+    public final void i(String str) {
+        m(-1, str);
+    }
+
+    public final void j(String str, boolean z) {
+        v8d v8dVar;
+        j8d j8dVar;
+        j8d j8dVar2;
+        byte b = this.c;
+        if (b == 0 && this.h == null && this.R == null) {
+            return;
+        }
+        boolean z2 = this.Q && b == 4 && this.b.c() && ("chat paused".equals(str) || "destroy".equals(str));
+        if (this.Q && this.c != 0 && !z2) {
+            w0.remove(t());
+        }
+        if (this.c != 0) {
+            StringBuilder p = wz8.p("VoiceLive: dispose (", str, ") state=");
+            byte b2 = this.c;
+            p.append(b2 == 2 ? "live" : b2 == 3 ? "review" : b2 == 4 ? "paused" : "buffering");
+            p.append(" chars=");
+            p.append(this.n.length());
+            p.append(" chunks=");
+            y40.q(this.y, p);
+        }
+        this.c = (byte) 0;
+        this.N = null;
+        cm.r(this.d0);
+        qt3 qt3Var = this.b0;
+        if (qt3Var != null) {
+            qt3Var.c();
+            this.b0 = null;
+        }
+        k(true);
+        if (z2) {
+            if (this.b0 == null) {
+                c();
+            }
+            p8d p8dVar = new p8d();
+            ArrayList arrayList = p8dVar.a;
+            ArrayList arrayList2 = this.S;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                r8d r8dVar = (r8d) obj;
+                r8d r8dVar2 = new r8d(r8dVar.a, r8dVar.b);
+                r8dVar2.c = r8dVar.c;
+                arrayList.add(r8dVar2);
+            }
+            ArrayList arrayList3 = this.T;
+            int size2 = arrayList3.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList3.get(i2);
+                i2++;
+                r8d r8dVar3 = (r8d) obj2;
+                r8d r8dVar4 = new r8d(r8dVar3.a, r8dVar3.b);
+                r8dVar4.c = r8dVar3.c;
+                arrayList.add(r8dVar4);
+            }
+            p8dVar.b = this.V;
+            p8dVar.c = this.W;
+            p8dVar.d = this.X;
+            p8dVar.e = this.m0;
+            p8dVar.g = this.n0;
+            p8dVar.f = this.o0;
+            p8dVar.h = this.p0;
+            p8dVar.i = this.t0;
+            w0.put(t(), p8dVar);
+            StringBuilder sb = new StringBuilder("VoiceLive: field: kept for the chat (");
+            sb.append(arrayList.size());
+            sb.append(" words");
+            sb.append(this.m0 != null ? ", styled / edited" : "");
+            sb.append(")");
+            pj4.b(sb.toString());
+        }
+        this.m0 = null;
+        this.o0 = null;
+        this.q0 = false;
+        if (!z || (j8dVar2 = this.R) == null || !j8dVar2.T) {
+            this.b.g(Float.NaN, 0.0f);
+        }
+        if (z && (j8dVar = this.R) != null && j8dVar.T) {
+            j8dVar.T = false;
+            j8dVar.h0 = -1;
+            j8dVar.invalidate();
+        }
+        cm.r(this.O);
+        DictationAsr.i0(this.u0);
+        cm.r(this.s0);
+        cm.r(this.r0);
+        if (bpf.a == this) {
+            bpf.a = null;
+        }
+        qt3 qt3Var2 = this.f;
+        if (qt3Var2 != null) {
+            qt3Var2.c();
+            this.f = null;
+        }
+        es3 es3Var = this.d;
+        if (es3Var != null) {
+            es3Var.d();
+            this.d = null;
+        }
+        this.e = null;
+        if (!z || (v8dVar = this.h) == null) {
+            return;
+        }
+        v8dVar.m();
+    }
+
+    public final void k(boolean z) {
+        n7 n7Var = this.e0;
+        if (n7Var == null) {
+            return;
+        }
+        this.e0 = null;
+        String obj = n7Var.getText() == null ? this.n : n7Var.getText().toString();
+        this.n = obj;
+        this.m0 = obj.trim();
+        this.n0 = a().size();
+        if (z && this.R != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.n);
+            this.R.E(arrayList, null, false);
+        }
+        if (n7Var.hasFocus()) {
+            cm.w1(n7Var);
+        }
+        cm.E2(n7Var);
+    }
+
+    public final void l(Object obj) {
+        if (obj == null || this.q0 || this.R == null) {
+            return;
+        }
+        if (this.e0 != null) {
+            k(false);
+        }
+        String str = this.o0;
+        if (str == null) {
+            str = this.n.trim();
+            this.o0 = str;
+            this.p0 = this.m0 != null;
+        }
+        if (str.isEmpty()) {
+            return;
+        }
+        this.q0 = true;
+        this.R.setBusy(true);
+        StringBuilder sb = new StringBuilder("VoiceLive: field: style ");
+        c cVar = this.b;
+        cVar.getClass();
+        sb.append(obj instanceof jr3 ? ((jr3) obj).a() : null);
+        sb.append(" in place on ");
+        sb.append(str.length());
+        sb.append(" chars");
+        pj4.b(sb.toString());
+        cVar.f(obj, str, new y44(this, SystemClock.uptimeMillis(), (byte) 3));
+    }
+
+    @Override // pt3
+    public final void m(int i, String str) {
+        if (this.c == 2) {
+            if (str == null) {
+                str = "";
+            }
+            this.n = str;
+            v8d v8dVar = this.h;
+            if (v8dVar != null) {
+                v8dVar.t(i, str);
+            }
+        }
+    }
+
+    @Override // pt3
+    public final void n(String str) {
+        String L = str == null ? null : ns3.L(str);
+        v8d v8dVar = this.h;
+        if (v8dVar != null && this.c == 2) {
+            v8dVar.setLanguage(L);
+        }
+        j8d j8dVar = this.R;
+        if (j8dVar != null && this.Q && this.c == 2) {
+            this.t0 = L;
+            j8dVar.setLanguage(L);
+        }
+    }
+
+    public final q8d o(long j, long j2, String str) {
+        String trim = str == null ? "" : str.trim();
+        int[] iArr = null;
+        if (trim.isEmpty() || trim.length() > 8192) {
+            return null;
+        }
+        try {
+            iArr = w(Math.max(0L, j), j2, trim);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+        StringBuilder sb = new StringBuilder("VoiceLive: field: the voice goes with its text (");
+        sb.append(trim.length());
+        sb.append(" chars, ");
+        sb.append(iArr == null ? 0 : iArr.length / 2);
+        sb.append(" timestamps)");
+        pj4.b(sb.toString());
+        return new q8d(trim, iArr);
+    }
+
+    public final void p(int i, ByteBuffer byteBuffer) {
+        es3 es3Var = this.d;
+        l2c l2cVar = this.e;
+        if (es3Var == null || l2cVar == null) {
+            return;
+        }
+        this.H = (char) 48000;
+        this.I = (byte) 2;
+        this.y++;
+        this.w += i;
+        int c = l2cVar.c(i, byteBuffer);
+        if (l2cVar.b <= 0) {
+            if (this.J) {
+                return;
+            }
+            this.J = true;
+            pj4.l("VoiceLive: recorder rate 48000 Hz isn't a multiple of 16 kHz: no transcript");
+            return;
+        }
+        if (c > 0) {
+            this.x += c;
+            byte[] bArr = (byte[]) l2cVar.g;
+            if (c > 0) {
+                synchronized (es3Var.a) {
+                    if (es3Var.d) {
                         return;
                     }
-                    if (!"true".equals(str)) {
-                        cg4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                        w9dVar.q();
+                    es3Var.a(c, bArr);
+                    int i2 = c / 2;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        int i4 = i3 << 1;
+                        double d = (short) ((bArr[i4] & 255) | (bArr[i4 + 1] << 8));
+                        es3Var.h = (d * d) + es3Var.h;
+                    }
+                    int i5 = es3Var.i + i2;
+                    es3Var.i = i5;
+                    if (i5 >= 1600) {
+                        double sqrt = Math.sqrt(es3Var.h / Math.max(1, i5));
+                        es3Var.h = 0.0d;
+                        es3Var.i = 0;
+                        lt3 lt3Var = es3Var.g;
+                        if (lt3Var != null) {
+                            lt3Var.a((float) Math.max(0.0d, Math.min(1.0d, ((Math.log10(Math.max(1.0d, sqrt)) * 20.0d) - 42.0d) / 30.0d)));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public final void q(qt3 qt3Var, String str, int i) {
+        if (qt3Var != null && qt3Var == this.K) {
+            y(qt3Var, str);
+            return;
+        }
+        if (qt3Var == this.f || qt3Var == this.b0) {
+            if (!this.Q) {
+                m(i, str);
+                return;
+            }
+            byte b = this.c;
+            if (b == 2 || b == 4) {
+                y(qt3Var, str);
+                r();
+            }
+        }
+    }
+
+    public final void r() {
+        String str;
+        int i;
+        ArrayList a = a();
+        n7 n7Var = this.e0;
+        int i2 = 0;
+        if (n7Var != null) {
+            Editable text = n7Var.getText();
+            if (text != null) {
+                int i3 = this.g0;
+                if (i3 < 0 || this.i0.length() + i3 != text.length() || !text.toString().substring(this.g0).equals(this.i0)) {
+                    this.f0 = Math.min(this.j0, a.size());
+                    this.g0 = text.length();
+                    this.i0 = "";
+                }
+                if (this.f0 > a.size()) {
+                    this.f0 = a.size();
+                }
+                this.j0 = a.size();
+                StringBuilder sb = new StringBuilder();
+                for (int i4 = this.f0; i4 < a.size(); i4++) {
+                    if (sb.length() > 0) {
+                        sb.append(' ');
+                    }
+                    sb.append(((r8d) a.get(i4)).a);
+                }
+                if (sb.length() == 0 && this.i0.isEmpty()) {
+                    return;
+                }
+                if (sb.length() > 0 && (i = this.g0) > 0 && !Character.isWhitespace(text.charAt(i - 1))) {
+                    i2 = 1;
+                }
+                if (sb.length() != 0) {
+                    str = (i2 != 0 ? " " : "") + ((Object) sb);
+                }
+                if (str.equals(this.i0)) {
+                    return;
+                }
+                text.replace(this.g0, text.length(), str);
+                this.i0 = str;
+                return;
+            }
+            return;
+        }
+        if (this.m0 != null) {
+            if (this.n0 > a.size()) {
+                this.n0 = a.size();
+            }
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.m0);
+            StringBuilder sb2 = new StringBuilder(this.m0);
+            for (int i5 = this.n0; i5 < a.size(); i5++) {
+                arrayList.add(((r8d) a.get(i5)).a);
+                sb2.append(' ');
+                sb2.append(((r8d) a.get(i5)).a);
+            }
+            this.n = sb2.toString();
+            j8d j8dVar = this.R;
+            if (j8dVar != null) {
+                j8dVar.E(arrayList, null, false);
+                return;
+            }
+            return;
+        }
+        boolean[] d = d(a, this.W, this.X);
+        boolean[] d2 = this.a0 ? d(a, this.Y, this.Z) : null;
+        StringBuilder sb3 = new StringBuilder();
+        ArrayList arrayList2 = new ArrayList(a.size());
+        boolean[] zArr = new boolean[a.size()];
+        int i6 = 0;
+        while (i2 < a.size()) {
+            if (d2 == null || !d2[i2] || !d[i2]) {
+                arrayList2.add(((r8d) a.get(i2)).a);
+                int i7 = i6 + 1;
+                zArr[i6] = d[i2];
+                if (!d[i2]) {
+                    if (sb3.length() > 0) {
+                        sb3.append(' ');
+                    }
+                    sb3.append(((r8d) a.get(i2)).a);
+                }
+                i6 = i7;
+            }
+            i2++;
+        }
+        this.n = sb3.toString();
+        j8d j8dVar2 = this.R;
+        if (j8dVar2 != null) {
+            j8dVar2.E(arrayList2, Arrays.copyOf(zArr, i6), this.a0);
+        }
+    }
+
+    public final void s() {
+        c cVar = this.b;
+        l4b l4bVar = cVar.a.e2;
+        if (l4bVar == null) {
+            return;
+        }
+        if (this.R == null) {
+            this.R = new j8d(this.a, cVar.a.N4, new zpa(this, l4bVar));
+        }
+        View a = cVar.a();
+        if (this.R.getParent() != l4bVar) {
+            cm.E2(this.R);
+            int indexOfChild = (a == null || a.getParent() != l4bVar) ? -1 : l4bVar.indexOfChild(a);
+            j8d j8dVar = this.R;
+            if (indexOfChild >= 0) {
+                l4bVar.addView(j8dVar, indexOfChild, zdf.c(-1.0f, -1));
+            } else {
+                l4bVar.addView(j8dVar, zdf.c(-1.0f, -1));
+            }
+        }
+        this.R.L();
+        this.R.setPaused(false);
+        this.R.setListening(true);
+        r();
+        this.R.G();
+        pj4.b("VoiceLive: field shown");
+    }
+
+    public final String t() {
+        StringBuilder sb = new StringBuilder();
+        c cVar = this.b;
+        sb.append(cVar.a.U);
+        sb.append(":");
+        sb.append(cVar.a.I3);
+        return sb.toString();
+    }
+
+    public final void u() {
+        String[] strArr = DictationAsr.O() ? ns3.O0 : null;
+        this.P = strArr;
+        v8d v8dVar = this.h;
+        if (v8dVar != null) {
+            v8dVar.setDetected(strArr);
+        }
+        j8d j8dVar = this.R;
+        if (j8dVar != null) {
+            j8dVar.setDetected(this.P);
+        }
+        iga igaVar = new iga(this);
+        ChatActivityEnterView chatActivityEnterView = this.b.a;
+        qt3 qt3Var = new qt3(this.a, chatActivityEnterView.U, chatActivityEnterView.I3, false, igaVar);
+        igaVar.b = qt3Var;
+        this.f = qt3Var;
+        qt3Var.B = this.d;
+        qt3Var.o();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void v() {
+        float f;
+        byte b;
+        String str;
+        long j;
+        long j2;
+        byte b2 = this.c;
+        if (b2 != 3) {
+            boolean z = true;
+            if (b2 == 0 && ep7.e1().getBoolean("design_voice_live_field", true) && !this.b.d() && this.b.c()) {
+                f = 0.999f;
+                p8d p8dVar = (p8d) w0.get(t());
+                if (p8dVar != null) {
+                    n8d n8dVar = this.s0;
+                    n8d n8dVar2 = this.d0;
+                    float[] fArr = this.c0;
+                    this.Q = true;
+                    ArrayList arrayList = this.S;
+                    arrayList.clear();
+                    ArrayList arrayList2 = p8dVar.a;
+                    int size = arrayList2.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList2.get(i);
+                        i++;
+                        boolean z2 = z;
+                        r8d r8dVar = (r8d) obj;
+                        r8d r8dVar2 = new r8d(r8dVar.a, r8dVar.b);
+                        r8dVar2.c = r8dVar.c;
+                        arrayList.add(r8dVar2);
+                        z = z2;
+                    }
+                    boolean z3 = z;
+                    long j3 = 0;
+                    this.T.clear();
+                    this.V = p8dVar.b;
+                    this.m0 = p8dVar.e;
+                    this.n0 = Math.min(p8dVar.g, arrayList.size());
+                    this.o0 = p8dVar.f;
+                    this.p0 = p8dVar.h;
+                    this.t0 = p8dVar.i;
+                    this.c = (byte) 4;
+                    this.W = 0.0f;
+                    this.X = 1.0f;
+                    this.a0 = false;
+                    Object[] objArr = (p8dVar.c > 0.001f || p8dVar.d < 0.999f) ? z3 ? 1 : 0 : false;
+                    Object[] objArr2 = (!this.b.b(fArr) || (fArr[0] <= 0.001f && fArr[z3 ? 1 : 0] >= 0.999f)) ? false : z3 ? 1 : 0;
+                    if (objArr == true && objArr2 != true && this.V > 0) {
+                        float f2 = p8dVar.c;
+                        this.W = f2;
+                        float f3 = p8dVar.d;
+                        this.X = f3;
+                        boolean[] d = d(arrayList, f2, f3);
+                        float f4 = this.W;
+                        float f5 = this.V;
+                        long j4 = (long) (f4 * f5);
+                        long j5 = (long) (this.X * f5);
+                        ArrayList arrayList3 = new ArrayList();
+                        int i2 = 0;
+                        while (i2 < arrayList.size()) {
+                            if (d[i2]) {
+                                j2 = j5;
+                            } else {
+                                r8d r8dVar3 = (r8d) arrayList.get(i2);
+                                j2 = j5;
+                                long j6 = j3;
+                                r8dVar3.b = Math.max(j6, r8dVar3.b - j4);
+                                long j7 = r8dVar3.c;
+                                if (j7 >= j6) {
+                                    r8dVar3.c = Math.max(j6, j7 - j4);
+                                }
+                                arrayList3.add(r8dVar3);
+                            }
+                            i2++;
+                            j5 = j2;
+                            j3 = 0;
+                        }
+                        arrayList.clear();
+                        arrayList.addAll(arrayList3);
+                        this.V = Math.max(0L, j5 - j4);
+                        this.W = 0.0f;
+                        this.X = 1.0f;
+                    } else if (objArr2 != false) {
+                        this.W = fArr[0];
+                        this.X = fArr[z3 ? 1 : 0];
+                    }
+                    pj4.b("VoiceLive: field: back with the chat (" + arrayList.size() + " words, " + this.V + " ms)");
+                    s();
+                    j8d j8dVar = this.R;
+                    if (j8dVar != null) {
+                        j8dVar.setListening(false);
+                        this.R.setPaused(z3);
+                        this.R.setRevertShown(this.o0 != null);
+                        j8d j8dVar2 = this.R;
+                        zpa zpaVar = j8dVar2.a;
+                        j8dVar2.G();
+                        j8dVar2.b0 = 1.0f;
+                        boolean z4 = j8dVar2.V;
+                        j8dVar2.c0 = z4 ? 1.0f : 0.0f;
+                        j8dVar2.W0 = (z4 && zpaVar.l()) ? 1.0f : 0.0f;
+                        zpaVar.getClass();
+                        j8dVar2.X0 = ep7.e1().getBoolean("voice_field_save_text", true) ? 1.0f : 0.0f;
+                        j8dVar2.d0 = 0.0f;
+                        j8dVar2.H0 = -1.0f;
+                        j8dVar2.invalidate();
+                        this.R.setLanguage(this.t0);
+                        b();
+                    }
+                    r();
+                    cm.r(n8dVar2);
+                    cm.g3(n8dVar2, 50L);
+                    cm.r(n8dVar);
+                    cm.g3(n8dVar, 250L);
+                    return;
+                }
+            } else {
+                f = 0.999f;
+            }
+            byte b3 = this.c;
+            c cVar = this.b;
+            byte b4 = 2;
+            if (b3 == 4) {
+                if (!cVar.d()) {
+                    if (this.b.c()) {
                         return;
+                    }
+                    j("draft gone", true);
+                    return;
+                }
+                cm.r(this.d0);
+                qt3 qt3Var = this.b0;
+                if (qt3Var != null) {
+                    this.b0 = null;
+                    qt3Var.c();
+                    c();
+                }
+                c();
+                float f6 = this.W;
+                long j8 = this.V;
+                float f7 = j8;
+                long j9 = (long) (f6 * f7);
+                float f8 = this.X;
+                long j10 = (long) (f7 * f8);
+                if (j8 <= 0 || (f6 <= 0.001f && f8 >= f)) {
+                    this.U = j8;
+                    pj4.b("VoiceLive: field: resumed at " + this.U + " ms");
+                } else {
+                    boolean[] d2 = d(this.S, f6, f8);
+                    ArrayList arrayList4 = new ArrayList();
+                    int i3 = 0;
+                    while (i3 < this.S.size()) {
+                        if (d2[i3]) {
+                            j = j10;
+                        } else {
+                            r8d r8dVar4 = (r8d) this.S.get(i3);
+                            j = j10;
+                            r8dVar4.b = Math.max(0L, r8dVar4.b - j9);
+                            long j11 = r8dVar4.c;
+                            if (j11 >= 0) {
+                                r8dVar4.c = Math.max(0L, j11 - j9);
+                            }
+                            arrayList4.add(r8dVar4);
+                        }
+                        i3++;
+                        j10 = j;
+                    }
+                    long j12 = j10;
+                    this.S.clear();
+                    this.S.addAll(arrayList4);
+                    this.U = Math.max(0L, j12 - j9);
+                    StringBuilder o = wz8.o(j9, "VoiceLive: field: resumed after a trim ", "..");
+                    o.append(j12);
+                    o.append(" ms, ");
+                    o.append(this.S.size());
+                    o.append(" words kept");
+                    pj4.b(o.toString());
+                }
+                this.W = 0.0f;
+                this.X = 1.0f;
+                this.a0 = false;
+                if (this.m0 != null) {
+                    this.n0 = this.S.size();
+                }
+                if (this.e0 != null) {
+                    int size2 = this.S.size();
+                    this.j0 = size2;
+                    this.f0 = size2;
+                    this.g0 = this.e0.length();
+                    this.i0 = "";
+                }
+                this.d = new es3();
+                this.e = new l2c((byte) 1);
+                bpf.a = this;
+                this.c = (byte) 2;
+                u();
+                j8d j8dVar3 = this.R;
+                if (j8dVar3 != null) {
+                    j8dVar3.setPaused(false);
+                    this.R.setListening(true);
+                }
+                b();
+                DictationAsr.i0(this.u0);
+                DictationAsr.j(this.u0);
+                x();
+                r();
+                cm.r(this.s0);
+                cm.g3(this.s0, 250L);
+                return;
+            }
+            ChatActivityEnterView chatActivityEnterView = cVar.a;
+            if (!zof.a()) {
+                if (this.c != 0) {
+                    j("unavailable", true);
+                    return;
+                }
+                return;
+            }
+            if (!this.b.d()) {
+                if (this.Q && this.c == 2) {
+                    c cVar2 = this.b;
+                    cVar2.getClass();
+                    if ((MediaController.x().J() || cVar2.a.T3 != null) && this.b.c()) {
+                        n8d n8dVar3 = this.d0;
+                        this.c = (byte) 4;
+                        cm.r(this.r0);
+                        this.V = this.U + (this.d != null ? r2.c() / 32 : 0L);
+                        if (bpf.a == this) {
+                            bpf.a = null;
+                        }
+                        qt3 qt3Var2 = this.f;
+                        if (qt3Var2 != null) {
+                            this.b0 = qt3Var2;
+                            this.f = null;
+                            es3 es3Var = this.d;
+                            if (es3Var != null) {
+                                es3Var.d();
+                            }
+                            this.b0.p();
+                        } else {
+                            c();
+                        }
+                        this.d = null;
+                        this.e = null;
+                        this.W = 0.0f;
+                        this.X = 1.0f;
+                        this.a0 = false;
+                        pj4.b("VoiceLive: field: paused at " + this.V + " ms, " + (this.T.size() + this.S.size()) + " words");
+                        j8d j8dVar4 = this.R;
+                        if (j8dVar4 != null) {
+                            j8dVar4.setListening(false);
+                            this.R.setPaused(true);
+                        }
+                        r();
+                        cm.r(n8dVar3);
+                        cm.g3(n8dVar3, 50L);
+                        return;
+                    }
+                }
+                if (this.c != 0) {
+                    j("not recording", true);
+                    return;
+                }
+                return;
+            }
+            byte b5 = 1;
+            if (this.c == 0) {
+                if (v0) {
+                    b = 2;
+                } else {
+                    v0 = true;
+                    StringBuilder sb = new StringBuilder("VoiceLive: resampler self-test (expect 1000Hz≈0dB, 12000Hz<-50dB): ");
+                    StringBuilder sb2 = new StringBuilder();
+                    int[] iArr = {1000, 12000};
+                    int i4 = 0;
+                    while (i4 < b4) {
+                        int i5 = iArr[i4];
+                        l2c l2cVar = new l2c((byte) 1);
+                        ByteBuffer allocate = ByteBuffer.allocate(19200);
+                        int i6 = 0;
+                        while (i6 < 9600) {
+                            byte b6 = b4;
+                            short sin = (short) (Math.sin(((i5 * 6.283185307179586d) * i6) / 48000.0d) * 16000.0d);
+                            int i7 = i6 << 1;
+                            allocate.put(i7, (byte) sin);
+                            allocate.put(i7 + 1, (byte) (sin >> 8));
+                            i6++;
+                            b4 = b6;
+                        }
+                        byte b7 = b4;
+                        int c = l2cVar.c(19200, allocate);
+                        byte[] bArr = (byte[]) l2cVar.g;
+                        double d3 = 0.0d;
+                        int i8 = 0;
+                        for (int i9 = v18.d3; i9 < c / 2; i9++) {
+                            int i10 = i9 << 1;
+                            double d4 = (short) ((bArr[i10] & 255) | (bArr[i10 + 1] << 8));
+                            d3 += d4 * d4;
+                            i8++;
+                        }
+                        double log10 = Math.log10(Math.max(1.0E-9d, Math.sqrt(d3 / Math.max(1, i8)) / 11313.708498984759d)) * 20.0d;
+                        sb2.append(i5);
+                        sb2.append("Hz=");
+                        sb2.append(String.format(Locale.US, "%.1f", Double.valueOf(log10)));
+                        sb2.append("dB ");
+                        i4++;
+                        b4 = b7;
+                    }
+                    b = b4;
+                    sb.append(sb2.toString().trim());
+                    pj4.b(sb.toString());
+                }
+                this.d = new es3();
+                this.e = new l2c((byte) 1);
+                this.x = 0L;
+                this.w = 0L;
+                this.y = 0;
+                this.H = (char) 0;
+                this.I = (byte) 0;
+                this.J = false;
+                this.n = "";
+                if (this.L != null) {
+                    h(true);
+                }
+                this.Q = ep7.e1().getBoolean("design_voice_live_field", true);
+                this.S.clear();
+                this.T.clear();
+                this.U = 0L;
+                this.W = 0.0f;
+                this.X = 1.0f;
+                this.a0 = false;
+                this.r = SystemClock.elapsedRealtime();
+                b5 = 1;
+                this.c = (byte) 1;
+                bpf.a = this;
+                cm.r(this.s0);
+                cm.g3(this.s0, 250L);
+                pj4.b("VoiceLive: buffering: recorder tap on");
+            } else {
+                b = 2;
+            }
+            if (this.c == b5 && this.b.a.Y0()) {
+                this.c = b;
+                this.t0 = null;
+                this.s = SystemClock.elapsedRealtime();
+                StringBuilder sb3 = new StringBuilder("VoiceLive: locked → live: buffered ");
+                sb3.append((this.d.c() * 1000) / 32000);
+                sb3.append(" ms, chunks=");
+                sb3.append(this.y);
+                sb3.append(" rate=");
+                sb3.append((int) this.H);
+                sb3.append(" source=");
+                sb3.append(this.I == 2 ? "AudioRecorderV2" : "none");
+                sb3.append(" (");
+                sb3.append(this.s - this.r);
+                sb3.append(" ms since start)");
+                pj4.b(sb3.toString());
+                u();
+                if (this.Q) {
+                    s();
+                } else {
+                    c cVar3 = this.b;
+                    l4b l4bVar = cVar3.a.e2;
+                    if (l4bVar != null) {
+                        if (this.h == null) {
+                            this.h = new v8d(this.a, cVar3.a.N4, this);
+                        }
+                        View a = cVar3.a();
+                        int indexOfChild = (a == null || a.getParent() != l4bVar) ? -1 : l4bVar.indexOfChild(a);
+                        if (this.h.getParent() != l4bVar || (indexOfChild >= 0 && l4bVar.indexOfChild(this.h) != indexOfChild - 1)) {
+                            cm.E2(this.h);
+                            int indexOfChild2 = (a == null || a.getParent() != l4bVar) ? -1 : l4bVar.indexOfChild(a);
+                            v8d v8dVar = this.h;
+                            if (indexOfChild2 >= 0) {
+                                l4bVar.addView(v8dVar, indexOfChild2, zdf.e(-1, -1, 80));
+                            } else {
+                                l4bVar.addView(v8dVar, zdf.e(-1, -1, 80));
+                                pj4.l("VoiceLive: composer isn't a direct child of the root: overlay on top");
+                            }
+                        }
+                        v8d v8dVar2 = this.h;
+                        ChatActivityEnterView chatActivityEnterView2 = cVar3.a;
+                        int i11 = j6c.Je;
+                        float f9 = ChatActivityEnterView.j9;
+                        v8dVar2.setAccent(chatActivityEnterView2.L0(i11) | (-16777216));
+                        v8d v8dVar3 = this.h;
+                        TextPaint textPaint = v8dVar3.d;
+                        TextPaint textPaint2 = v8dVar3.c;
+                        int i12 = j6c.X5;
+                        f6c f6cVar = v8dVar3.b;
+                        v8dVar3.m0 = cm.B(j6c.u0(i12, f6cVar)) < 0.5f;
+                        int u0 = j6c.u0(j6c.A6, f6cVar) | (-16777216);
+                        v8dVar3.n0 = u0;
+                        textPaint2.setColor(u0);
+                        int i13 = v8dVar3.n0;
+                        v8d.e2 = i13;
+                        boolean z5 = v8dVar3.m0;
+                        int i14 = v8dVar3.o0;
+                        v8d.d2 = z5 ? lq2.f(0.12f, i14, -1) : lq2.f(0.32f, i14, i13);
+                        v8d.f2 = cm.M(7.0f);
+                        textPaint.setColor(j6c.p1(v8dVar3.m0 ? 0.42f : 0.36f, v8dVar3.n0));
+                        v8dVar3.p0 = Build.VERSION.SDK_INT >= 31 && hwa.o() != 0;
+                        v8dVar3.r = 0;
+                        v8dVar3.s.setColor(v8dVar3.m0 ? 0 : 335544320);
+                        v8dVar3.q0 = "";
+                        v8dVar3.E1 = -1;
+                        v8dVar3.r0 = null;
+                        v8dVar3.u0.clear();
+                        v8dVar3.a1 = true;
+                        v8dVar3.J0 = 0.0f;
+                        v8dVar3.I0 = 0.0f;
+                        v8dVar3.K0 = 0.0f;
+                        v8dVar3.L0 = 0.0f;
+                        v8dVar3.N0 = -1.0f;
+                        v8dVar3.M0 = -1.0f;
+                        v8dVar3.P0 = -1.0f;
+                        v8dVar3.R0 = false;
+                        v8dVar3.setStyleIcon(null);
+                        v8dVar3.S0 = false;
+                        v8dVar3.V0 = false;
+                        v8dVar3.D1 = null;
+                        v8dVar3.V1 = false;
+                        v8dVar3.F1 = false;
+                        v8dVar3.J1 = null;
+                        v8dVar3.K1.clear();
+                        textPaint2.setShader(null);
+                        v8dVar3.Y0 = 0L;
+                        v8dVar3.Z0 = 0.0f;
+                        v8dVar3.G0 = true;
+                        v8dVar3.d1 = 0.0f;
+                        v8dVar3.e1 = 0.0f;
+                        v8dVar3.f1 = true;
+                        v8dVar3.g1 = 1.0f;
+                        v8dVar3.h1 = 0.0f;
+                        v8dVar3.r1 = -1;
+                        Arrays.fill(v8dVar3.s1, 0.0f);
+                        v8dVar3.T = null;
+                        v8dVar3.U = 0.0f;
+                        v8dVar3.V = 0.0f;
+                        v8dVar3.e0 = false;
+                        v8dVar3.W.setEmpty();
+                        v8dVar3.Q = null;
+                        ty tyVar = v8dVar3.R;
+                        if (tyVar == null) {
+                            tyVar = new ty(v8dVar3, textPaint.getTextSize());
+                            v8dVar3.R = tyVar;
+                        }
+                        tyVar.i(v8dVar3.O, false);
+                        v8dVar3.v0 = true;
+                        v8dVar3.x0 = SystemClock.uptimeMillis();
+                        v8dVar3.z0 = 0L;
+                        v8dVar3.l0 = 0L;
+                        v8dVar3.setVisibility(0);
+                        v8dVar3.invalidate();
+                        pj4.b("VoiceLive: overlay shown at index " + l4bVar.indexOfChild(this.h) + "/" + l4bVar.getChildCount());
+                    }
+                }
+                v8d v8dVar4 = this.h;
+                if (v8dVar4 != null) {
+                    v8dVar4.setDetected(this.P);
+                }
+                j8d j8dVar5 = this.R;
+                if (j8dVar5 != null) {
+                    j8dVar5.setDetected(this.P);
+                }
+                j8d j8dVar6 = this.R;
+                if (j8dVar6 != null && this.Q && (str = this.t0) != null) {
+                    j8dVar6.setLanguage(str);
+                }
+                b();
+                DictationAsr.i0(this.u0);
+                DictationAsr.j(this.u0);
+                x();
+                cm.g3(this.r0, 1500L);
+            }
+        }
+    }
+
+    public final int[] w(long j, long j2, String str) {
+        ArrayList a = a();
+        boolean[] d = d(a, this.W, this.X);
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        long j3 = 0;
+        for (int i = 0; i < a.size(); i++) {
+            r8d r8dVar = (r8d) a.get(i);
+            long j4 = r8dVar.c;
+            if (j4 < 0) {
+                j4 = Math.max(j3, r8dVar.b - 900);
+            }
+            j3 = r8dVar.b;
+            if (!d[i]) {
+                arrayList.add(A(r8dVar.a));
+                arrayList2.add(Long.valueOf(j4));
+            }
+        }
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        int i2 = 0;
+        while (i2 < str.length()) {
+            while (i2 < str.length() && Character.isWhitespace(str.charAt(i2))) {
+                i2++;
+            }
+            int i3 = i2;
+            while (i3 < str.length() && !Character.isWhitespace(str.charAt(i3))) {
+                i3++;
+            }
+            if (i3 > i2) {
+                arrayList3.add(A(str.substring(i2, i3)));
+                arrayList4.add(Integer.valueOf(i2));
+            }
+            i2 = i3;
+        }
+        int size = arrayList3.size();
+        int size2 = arrayList.size();
+        if (size == 0 || size2 == 0 || size * size2 > 4000000) {
+            return null;
+        }
+        int[] iArr = new int[size];
+        Arrays.fill(iArr, -1);
+        char c = 2;
+        short[][] sArr = (short[][]) Array.newInstance((Class<?>) Short.TYPE, size + 1, size2 + 1);
+        for (int i4 = size - 1; i4 >= 0; i4--) {
+            int i5 = size2 - 1;
+            while (i5 >= 0) {
+                char c2 = c;
+                sArr[i4][i5] = (short) (((String) arrayList3.get(i4)).equals(arrayList.get(i5)) ? sArr[i4 + 1][i5 + 1] + 1 : Math.max((int) sArr[i4 + 1][i5], (int) sArr[i4][i5 + 1]));
+                i5--;
+                c = c2;
+            }
+        }
+        int i6 = 0;
+        int i7 = 0;
+        while (i6 < size && i7 < size2) {
+            if (((String) arrayList3.get(i6)).equals(arrayList.get(i7))) {
+                iArr[i6] = i7;
+                i6++;
+                i7++;
+            } else {
+                int i8 = i6 + 1;
+                int i9 = i7 + 1;
+                if (sArr[i8][i7] >= sArr[i6][i9]) {
+                    i6 = i8;
+                } else {
+                    i7 = i9;
+                }
+            }
+        }
+        ArrayList arrayList5 = new ArrayList();
+        long j5 = -1;
+        for (int i10 = 0; i10 < size; i10++) {
+            int i11 = iArr[i10];
+            if (i11 >= 0) {
+                long longValue = ((Long) arrayList2.get(i11)).longValue() - j;
+                if (j2 > j) {
+                    longValue = Math.min(longValue, j2 - j);
+                }
+                long max = Math.max(0L, longValue);
+                if (max >= j5) {
+                    arrayList5.add((Integer) arrayList4.get(i10));
+                    arrayList5.add(Integer.valueOf((int) max));
+                    j5 = max;
+                }
+            }
+        }
+        if (arrayList5.isEmpty()) {
+            return null;
+        }
+        int size3 = arrayList5.size() / 2;
+        int i12 = (size3 + 2047) / 2048;
+        int[] iArr2 = new int[(((size3 + i12) - 1) / i12) << 1];
+        int i13 = 0;
+        for (int i14 = 0; i14 < size3; i14 += i12) {
+            int i15 = i13 + 1;
+            int i16 = i14 << 1;
+            iArr2[i13] = ((Integer) arrayList5.get(i16)).intValue();
+            i13 += 2;
+            iArr2[i15] = ((Integer) arrayList5.get(i16 + 1)).intValue();
+        }
+        return iArr2;
+    }
+
+    public final void x() {
+        String a0 = DictationAsr.X(new long[2]) ? on6.a0(null, null, 2131744850, Long.valueOf(Math.round(r1[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(r1[1] / 1048576.0d)))) : null;
+        v8d v8dVar = this.h;
+        if (v8dVar != null) {
+            v8dVar.setPlaceholder(a0);
+        }
+        j8d j8dVar = this.R;
+        if (j8dVar == null || !this.Q) {
+            return;
+        }
+        j8dVar.setPlaceholder(a0);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x005a  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x008e A[LOOP:1: B:23:0x0086->B:25:0x008e, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x009b  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x00fe  */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x0068  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void y(qt3 qt3Var, String str) {
+        int i;
+        int min;
+        long j;
+        long max;
+        int length;
+        int i2;
+        int[] iArr;
+        long j2;
+        long j3;
+        int i3;
+        long j4;
+        int i4;
+        String[] split = str == null ? new String[0] : str.trim().split("\\s+");
+        int i5 = 0;
+        for (String str2 : split) {
+            if (!str2.isEmpty()) {
+                i5++;
+            }
+        }
+        cs3 cs3Var = qt3Var.o;
+        int i6 = cs3Var != null ? cs3Var.q : -1;
+        if (i6 < 0) {
+            es3 es3Var = this.d;
+            if (es3Var == null) {
+                i = 0;
+                long max2 = Math.max(0L, i - 350) + this.U;
+                min = Math.min(this.T.size(), i5);
+                int i7 = 1;
+                if (min <= 0) {
+                    max = ((r8d) this.T.get(min - 1)).b;
+                    j = 0;
+                } else {
+                    boolean isEmpty = this.S.isEmpty();
+                    long j5 = this.U;
+                    if (isEmpty) {
+                        j = 0;
+                        max = j5;
                     } else {
-                        if (!w9dVar.j(webView)) {
-                            w9dVar.h();
+                        j = 0;
+                        max = Math.max(j5, ((r8d) y40.g(1, this.S)).b);
+                    }
+                }
+                int i8 = i5 - min;
+                while (this.T.size() > i5) {
+                    nk4.v(1, this.T);
+                }
+                length = split.length;
+                i2 = 0;
+                int i9 = 0;
+                int i10 = 0;
+                while (i2 < length) {
+                    String str3 = split[i2];
+                    if (str3.isEmpty()) {
+                        j4 = max2;
+                        j3 = j;
+                        i3 = i10;
+                        i4 = length;
+                    } else {
+                        j3 = j;
+                        if (i9 < min) {
+                            ((r8d) this.T.get(i9)).a = str3;
+                            j4 = max2;
+                            i3 = i10;
+                            i4 = length;
+                        } else {
+                            i3 = i10 + 1;
+                            j4 = max2;
+                            i4 = length;
+                            this.T.add(new r8d(str3, Math.max(max, (((Math.max(max2, max) - max) * i3) / Math.max(i7, i8)) + max)));
+                        }
+                        i9++;
+                    }
+                    i2++;
+                    length = i4;
+                    max2 = j4;
+                    i7 = 1;
+                    i10 = i3;
+                    j = j3;
+                }
+                long j6 = j;
+                cs3 cs3Var2 = qt3Var.o;
+                iArr = cs3Var2 == null ? cs3Var2.g : null;
+                if (iArr != null || iArr.length < 4 || str == null) {
+                    return;
+                }
+                int length2 = split.length;
+                int i11 = 0;
+                int i12 = 0;
+                int i13 = 0;
+                int i14 = 0;
+                while (i11 < length2) {
+                    String str4 = split[i11];
+                    if (str4.isEmpty()) {
+                        j2 = j6;
+                    } else {
+                        int indexOf = str.indexOf(str4, i12);
+                        if (indexOf < 0) {
                             return;
                         }
-                        w9dVar.s = false;
-                        w9dVar.r = true;
-                        cg4.b("WEB proxy: Base64 bridge ready");
-                        w9dVar.n(16, 0, new byte[]{1});
-                        return;
+                        int length3 = str4.length() + indexOf;
+                        long j7 = -1;
+                        long j8 = -1;
+                        while (true) {
+                            int i15 = i14 + 3;
+                            if (i15 >= iArr.length || iArr[i14 + 1] > length3) {
+                                break;
+                            }
+                            if (iArr[i14] >= indexOf) {
+                                if (j8 < j6) {
+                                    j8 = iArr[i14 + 2];
+                                }
+                                j7 = iArr[i15];
+                            }
+                            i14 += 4;
+                        }
+                        if (j7 < j6 || i13 >= this.T.size()) {
+                            j2 = j6;
+                        } else {
+                            r8d r8dVar = (r8d) this.T.get(i13);
+                            long j9 = this.U;
+                            r8dVar.b = j7 + j9;
+                            j2 = j6;
+                            r8dVar.c = Math.max(j2, j8) + j9;
+                        }
+                        i13++;
+                        i12 = length3;
                     }
+                    i11++;
+                    j6 = j2;
                 }
+                return;
+            }
+            i6 = es3Var.c();
         }
+        i = i6 / 32;
+        long max22 = Math.max(0L, i - 350) + this.U;
+        min = Math.min(this.T.size(), i5);
+        int i72 = 1;
+        if (min <= 0) {
+        }
+        int i82 = i5 - min;
+        while (this.T.size() > i5) {
+        }
+        length = split.length;
+        i2 = 0;
+        int i92 = 0;
+        int i102 = 0;
+        while (i2 < length) {
+        }
+        long j62 = j;
+        cs3 cs3Var22 = qt3Var.o;
+        if (cs3Var22 == null) {
+        }
+        if (iArr != null) {
+        }
+    }
+
+    @Override // pt3
+    public final void f(String[] strArr, float[] fArr, int i) {
     }
 }

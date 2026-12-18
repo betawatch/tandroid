@@ -1,35 +1,62 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class uic implements Executor {
-    public static final uic a;
-    public static final Handler b;
-    public static final /* synthetic */ uic[] c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uic implements tvc {
+    public final /* synthetic */ fjc a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Boolean d;
 
-    static {
-        uic uicVar = new uic("INSTANCE", 0);
-        a = uicVar;
-        c = new uic[]{uicVar};
-        b = new Handler(Looper.getMainLooper());
+    public /* synthetic */ uic(fjc fjcVar, String str, long j, Boolean bool) {
+        this.a = fjcVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
-    public static uic valueOf(String str) {
-        return (uic) Enum.valueOf(uic.class, str);
-    }
-
-    public static uic[] values() {
-        return (uic[]) c.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    @Override // tvc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        jhc jhcVar = (jhc) obj2;
+        fjc fjcVar = this.a;
+        ArrayList arrayList2 = fjcVar.Q;
+        fjcVar.R = 0;
+        if (this.b.equals(fjcVar.P)) {
+            if (this.c == fjcVar.b0) {
+                if (Objects.equals(this.d, fjcVar.c0)) {
+                    int size = arrayList.size();
+                    boolean z = false;
+                    int i = 0;
+                    while (i < size) {
+                        Object obj4 = arrayList.get(i);
+                        i++;
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj4;
+                        int size2 = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= size2) {
+                                arrayList2.add(tL_forumTopic);
+                                z = true;
+                                break;
+                            } else {
+                                Object obj5 = arrayList2.get(i2);
+                                i2++;
+                                if (((TLRPC.TL_forumTopic) obj5).id == tL_forumTopic.id) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    fjcVar.T = jhcVar;
+                    fjcVar.U = jhcVar == null || !z;
+                    fjcVar.n();
+                }
+            }
+        }
     }
 }

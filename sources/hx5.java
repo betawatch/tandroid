@@ -1,61 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class hx5 {
+    public static final nz8 c = new nz8("|S||P|");
+    public static final nz8 d = new nz8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final v66 a;
+    public final String b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class hx5 extends lx5 {
-    public ImageReceiver a;
-    public float b;
-    public final /* synthetic */ r c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hx5(r rVar, Context context) {
-        super(context);
-        this.c = rVar;
-        setWillNotDraw(false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        r rVar = this.c;
-        FrameLayout frameLayout = rVar.y;
-        lx9 lx9Var = rVar.x;
-        gx5 gx5Var = rVar.E;
-        super.dispatchDraw(canvas);
-        if (this.a == null) {
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
+    
+        if (r1.isEmpty() != false) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public hx5(aq4 aq4Var) {
+        aq4Var.a();
+        this.a = new v66(aq4Var.a, "com.google.android.gms.appid");
+        aq4Var.a();
+        pq4 pq4Var = aq4Var.c;
+        String str = pq4Var.e;
+        if (str == null) {
+            aq4Var.a();
+            str = pq4Var.b;
+            if (str.startsWith("1:") || str.startsWith("2:")) {
+                String[] split = str.split(":");
+                if (split.length == 4) {
+                    str = split[1];
+                }
+                str = null;
+            }
         }
-        float f = this.b;
-        if (f < 1.0f) {
-            this.b = Math.min(1.0f, f + 0.064f);
-            invalidate();
-        }
-        canvas.save();
-        canvas.translate(gx5Var.getLeft() + frameLayout.getLeft() + lx9Var.getLeft(), gx5Var.getTop() + frameLayout.getTop() + lx9Var.getTop());
-        if (this.a.N0 != gx5Var.getWidth()) {
-            float width = gx5Var.getWidth() / this.a.N0;
-            canvas.scale(width, width);
-        }
-        ImageReceiver imageReceiver = this.a;
-        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
-        float alpha = this.a.getAlpha();
-        this.a.setAlpha(this.b);
-        this.a.h(canvas, null);
-        this.a.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    @Override // lx5
-    public final void setImageReceiver(ImageReceiver imageReceiver) {
-        if (this.a == null) {
-            this.b = 0.0f;
-        }
-        this.a = imageReceiver;
-        invalidate();
+        this.b = str;
     }
 }

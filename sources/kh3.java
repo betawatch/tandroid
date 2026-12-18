@@ -1,15 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.graphics.Matrix;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface kh3 {
-    void a(yub yubVar, yub yubVar2, int i);
+public final /* synthetic */ class kh3 implements gy6 {
+    @Override // gy6
+    public final Matrix a() {
+        Matrix matrix = new Matrix();
+        matrix.setScale(1.0f, -1.0f);
+        return matrix;
+    }
 
-    char b();
+    @Override // gy6
+    public final /* synthetic */ float[] b(long j) {
+        return nk4.a(this, j);
+    }
 
-    int c();
+    @Override // gy6
+    public final int c() {
+        return 9729;
+    }
 
-    int d(jh3 jh3Var, jh3 jh3Var2);
+    @Override // d85
+    public final boolean d(int i, int i2) {
+        return false;
+    }
 
-    char e();
+    @Override // gy6
+    public final h4b e(int i, int i2) {
+        return new h4b(i, i2);
+    }
+
+    @Override // d85
+    public final /* synthetic */ k85 f(Context context, boolean z) {
+        return nk4.c(this, context, z);
+    }
+
+    @Override // p04
+    public final long g(long j) {
+        return j;
+    }
 }

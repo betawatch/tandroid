@@ -1,44 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sv0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zw0 b;
-    public final /* synthetic */ String c;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    public /* synthetic */ sv0(zw0 zw0Var, String str, byte b) {
-        this.a = b;
-        this.b = zw0Var;
-        this.c = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        zw0 zw0Var = this.b;
-        switch (b) {
-            case 0:
-                uw0 uw0Var = zw0Var.a;
-                if (uw0Var != null) {
-                    uw0Var.c(str);
-                    break;
-                }
-                break;
-            default:
-                zw0Var.O = false;
-                zw0Var.Q = 0L;
-                zw0Var.U = false;
-                zw0Var.b = str;
-                zw0Var.a();
-                uw0 uw0Var2 = zw0Var.a;
-                if (uw0Var2 != null) {
-                    uw0Var2.onResume();
-                    zw0Var.a.loadUrl(str);
-                    break;
-                }
-                break;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class sv0 {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void a(Activity activity, int i, long j, long j2, TL_bots.BotVerifierSettings botVerifierSettings, nv0 nv0Var) {
+        String str;
+        TLRPC.Chat chat;
+        if (j2 >= 0) {
+            TLRPC.User X1 = ep7.s1(i).X1(Long.valueOf(j2));
+            str = muc.l(X1);
+            chat = X1;
+        } else {
+            TLRPC.Chat M0 = ep7.s1(i).M0(Long.valueOf(-j2));
+            if (M0 == null) {
+                str = "";
+                chat = M0;
+            } else {
+                str = M0.title;
+                chat = M0;
+            }
         }
+        FrameLayout frameLayout = new FrameLayout(activity);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        int M = cm.M(28.0f);
+        int M2 = cm.M(28.0f);
+        int i2 = j6c.Li;
+        ShapeDrawable Z = j6c.Z(M, M2, j6c.v0(null, i2, false));
+        i7c M3 = m7c.M(i2);
+        frameLayout2.setBackground(Z);
+        m7c.j(frameLayout2, Z, M3, null, null);
+        xf0 xf0Var = new xf0(activity);
+        xf0Var.setRoundRadius(cm.M(28.0f));
+        ld0 ld0Var = new ld0((f6c) null);
+        ld0Var.k(chat);
+        xf0Var.g(chat, ld0Var);
+        frameLayout2.addView(xf0Var, zdf.e(28, 28, 51));
+        xf0 xf0Var2 = new xf0(activity);
+        xf0Var2.setEmojiColorFilter(new PorterDuffColorFilter(j6c.v0(null, j6c.t9, false), PorterDuff.Mode.SRC_IN));
+        xf0Var2.setAnimatedEmojiDrawable(rm.m(i, botVerifierSettings.icon, null, 3));
+        frameLayout2.addView(xf0Var2, zdf.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
+        t3b t3bVar = new t3b(activity);
+        m7c.W(t3bVar, j6c.d5, null);
+        t3bVar.setTextSize(13);
+        t3bVar.setEllipsizeByGradient(true);
+        t3bVar.l(str, false);
+        t3bVar.setWidthWrapContent(true);
+        frameLayout2.addView(t3bVar, zdf.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout.addView(frameLayout2, zdf.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
+        boolean[] zArr = new boolean[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+        String M02 = on6.M0(2131752972, null);
+        ee eeVar = alertDialog$Builder.a;
+        eeVar.V = M02;
+        eeVar.X = on6.M0(j2 >= 0 ? 2131752973 : 2131752974, null);
+        alertDialog$Builder.n(frameLayout);
+        alertDialog$Builder.g(on6.M0(2131752564, null), null);
+        alertDialog$Builder.j(on6.M0(2131745927, null), new qv0(zArr, i, j, j2, nv0Var));
+        alertDialog$Builder.c(-1);
+        alertDialog$Builder.o();
     }
 }

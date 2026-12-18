@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class x11 extends e21 {
-    @Override // e21
-    public final int b() {
-        return -30208;
+import j$.util.function.BiFunction$-CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x11 implements BiFunction {
+    public final /* synthetic */ byte a;
+
+    public final /* synthetic */ BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$-CC.$default$andThen(this, function);
     }
 
-    @Override // e21
-    public final float c() {
-        return 0.25f;
-    }
-
-    @Override // e21
-    public final float i() {
-        return 0.25f;
+    @Override // java.util.function.BiFunction
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+        }
     }
 }

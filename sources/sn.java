@@ -1,56 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class sn extends to4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class sn extends Paint {
+    public final f6c a;
+    public final gm b;
 
-    public /* synthetic */ sn(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // to4
-    public final float a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).X1;
-                if (intValue < arrayList.size()) {
-                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
-                }
-                return 0.0f;
-            default:
-                return ((vo4) obj2).a;
-        }
-    }
-
-    @Override // to4
-    public final void b(Object obj, float f) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
-                ArrayList arrayList = animatedPhoneNumberEditText.X1;
-                if (intValue < arrayList.size()) {
-                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
-                    animatedPhoneNumberEditText.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((vo4) obj2).a = f;
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sn(View view, f6c f6cVar) {
+        super(3);
+        i83 i83Var = i83.h;
+        this.a = f6cVar;
+        this.b = new gm(view, 320L, i83Var);
     }
 }

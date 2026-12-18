@@ -1,224 +1,90 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.method.LinkMovementMethod;
-import android.text.style.AbsoluteSizeSpan;
-import android.util.Property;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public class qvb extends FrameLayout implements zxb {
-    public final gg1 a;
-    public final fd6 b;
-    public int c;
-    public Integer d;
-    public int e;
-    public int f;
-    public int h;
-    public boolean n;
-    public CharSequence r;
-    public final cyb s;
-    public int w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qvb extends SSLSocketFactory {
+    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
+    public final boolean b;
+    public final boolean c;
 
-    public qvb(int i, cyb cybVar, Context context) {
-        super(context);
-        this.c = gyb.D6;
-        this.e = 10;
-        this.f = 17;
-        this.s = cybVar;
-        fd6 fd6Var = new fd6(this);
-        this.b = fd6Var;
-        gg1 gg1Var = new gg1(this, context, fd6Var, cybVar);
-        this.a = gg1Var;
-        gg1Var.setTextSize(1, 14.0f);
-        gg1Var.setGravity(ki6.a0 ? 5 : 3);
-        gg1Var.setPadding(0, bm.M(10.0f), 0, bm.M(17.0f));
-        gg1Var.setMovementMethod(LinkMovementMethod.getInstance());
-        int i2 = gyb.v6;
-        izb.X(gg1Var, i2, cybVar);
-        int u0 = gyb.u0(i2, cybVar);
-        this.w = u0;
-        gg1Var.setEmojiColor(u0);
-        izb.G(gg1Var, this.c, cybVar);
-        gg1Var.setImportantForAccessibility(2);
-        float f = i;
-        addView(gg1Var, l3f.d(-1, -2.0f, (ki6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        this.n = ki6.a0;
-        setWillNotDraw(false);
-    }
-
-    public final void c(ArrayList arrayList, boolean z) {
-        gg1 gg1Var = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(gg1Var, (Property<gg1, Float>) View.ALPHA, z ? 1.0f : 0.5f));
-        } else {
-            gg1Var.setAlpha(z ? 1.0f : 0.5f);
-        }
-    }
-
-    public int getFixedSize() {
-        return this.h;
-    }
-
-    public CharSequence getText() {
-        return this.a.getText();
-    }
-
-    public id6 getTextView() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        fd6 fd6Var = this.b;
-        if (fd6Var != null) {
-            canvas.save();
-            gg1 gg1Var = this.a;
-            canvas.translate(gg1Var.getLeft(), gg1Var.getTop());
-            if (fd6Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(TextView.class.getName());
-        accessibilityNodeInfo.setText(this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        int i3 = this.h;
-        if (i3 == -1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), TLObject.FLAG_30);
-        } else if (i3 != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.h), TLObject.FLAG_30));
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
-        }
-    }
-
-    public void setBottomPadding(int i) {
-        this.f = i;
-    }
-
-    public void setFixedSize(int i) {
-        this.h = i;
-    }
-
-    public void setLinkTextColorKey(int i) {
-        this.c = i;
-    }
-
-    public void setLinkTextRippleColor(Integer num) {
-        this.d = num;
-    }
-
-    public void setText(CharSequence charSequence) {
-        if (TextUtils.equals(charSequence, this.r)) {
-            return;
-        }
-        this.r = charSequence;
-        gg1 gg1Var = this.a;
-        if (charSequence == null) {
-            gg1Var.setPadding(0, bm.M(2.0f), 0, 0);
-        } else {
-            gg1Var.setPadding(0, bm.M(this.e), 0, bm.M(this.f));
-        }
-        SpannableString spannableString = null;
-        if (charSequence != null) {
-            int length = charSequence.length();
-            for (int i = 0; i < length - 1; i++) {
-                if (charSequence.charAt(i) == '\n') {
-                    int i2 = i + 1;
-                    if (charSequence.charAt(i2) == '\n') {
-                        if (spannableString == null) {
-                            spannableString = new SpannableString(charSequence);
-                        }
-                        spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
-                    }
-                }
-            }
-        }
-        if (spannableString != null) {
-            charSequence = spannableString;
-        }
-        gg1Var.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        gg1 gg1Var = this.a;
-        ColorStateList linkTextColors = gg1Var.getLinkTextColors();
-        hzb hzbVar = izb.a;
-        gg1Var.setTag(R.id.theme_bind, null);
-        izb.G(gg1Var, this.c, this.s);
-        if (linkTextColors != null) {
-            gg1Var.setLinkTextColor(linkTextColors);
-        }
-        gg1Var.setTextColor(i);
-    }
-
-    public void setTextColorByKey(int i) {
-        cyb cybVar = this.s;
-        gg1 gg1Var = this.a;
-        izb.X(gg1Var, i, cybVar);
-        gg1Var.setTag(Integer.valueOf(i));
-    }
-
-    public void setTextGravity(int i) {
-        this.a.setGravity(i);
-    }
-
-    public void setTopPadding(int i) {
-        this.e = i;
-    }
-
-    public void updateColors() {
+    public qvb() {
+        String[] strArr;
         try {
-            int u0 = gyb.u0(gyb.v6, this.s);
-            gg1 gg1Var = this.a;
-            if (gg1Var == null || u0 == this.w) {
-                return;
-            }
-            this.w = u0;
-            gg1Var.setEmojiColor(u0);
-        } catch (Exception e) {
-            cg4.g(e, true);
+            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
+        } catch (NoSuchAlgorithmException unused) {
+            strArr = new String[0];
         }
+        boolean z = false;
+        boolean z2 = false;
+        for (String str : strArr) {
+            if (str.equals("TLSv1.1")) {
+                z = true;
+            } else if (str.equals("TLSv1.2")) {
+                z2 = true;
+            }
+        }
+        this.b = z;
+        this.c = z2;
     }
 
-    public void a() {
+    public final Socket a(Socket socket) {
+        if (!(socket instanceof SSLSocket)) {
+            return socket;
+        }
+        SSLSocket sSLSocket = (SSLSocket) socket;
+        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
+        if (this.b) {
+            hashSet.add("TLSv1.1");
+        }
+        if (this.c) {
+            hashSet.add("TLSv1.2");
+        }
+        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
+        return sSLSocket;
     }
 
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // javax.net.ssl.SSLSocketFactory
+    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
+        return a(this.a.createSocket(socket, str, i, z));
     }
 
-    public void b() {
+    @Override // javax.net.ssl.SSLSocketFactory
+    public final String[] getDefaultCipherSuites() {
+        return this.a.getDefaultCipherSuites();
     }
 
-    public qvb(Context context, cyb cybVar) {
-        this(24, cybVar, context);
+    @Override // javax.net.ssl.SSLSocketFactory
+    public final String[] getSupportedCipherSuites() {
+        return this.a.getSupportedCipherSuites();
     }
 
-    public qvb(Context context) {
-        this(24, null, context);
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(String str, int i) {
+        return a(this.a.createSocket(str, i));
+    }
+
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
+        return a(this.a.createSocket(str, i, inetAddress, i2));
+    }
+
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(InetAddress inetAddress, int i) {
+        return a(this.a.createSocket(inetAddress, i));
+    }
+
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
+        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
     }
 }

@@ -1,44 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hq2 extends FrameLayout implements zxb {
-    public final mf0 a;
+public final class hq2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public Object c;
+    public final /* synthetic */ ViewGroup d;
 
-    public hq2(Context context) {
-        super(context);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, l3f.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public hq2(iq2 iq2Var) {
+        this.a = (byte) 0;
+        this.d = iq2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = gyb.P0;
-        mf0 mf0Var = this.a;
-        bu3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        int i;
+        byte b = this.a;
+        ViewGroup viewGroup = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                iq2 iq2Var = (iq2) viewGroup;
+                jq2 jq2Var = iq2Var.f;
+                EditTextBoldCursor editTextBoldCursor = iq2Var.d;
+                if (!iq2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
+                    String obj2 = editable.toString();
+                    if (obj2.length() > 8) {
+                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
+                        editTextBoldCursor.setSelection(8);
+                        break;
+                    } else if (((Pattern) obj).matcher(editable).find()) {
+                        int length = obj2.length();
+                        if (length != 3) {
+                            if (length == 6) {
+                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
+                            } else if (length != 8) {
+                                i = jq2Var.o1;
+                            } else {
+                                parseLong = Long.parseLong(obj2, 16);
+                            }
+                            if (i == jq2Var.o1) {
+                                jq2Var.y0(i, 5);
+                                break;
+                            }
+                        } else {
+                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
+                        }
+                        i = (int) parseLong;
+                        if (i == jq2Var.o1) {
+                        }
+                    }
+                }
+                break;
+            default:
+                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
+                ((o27) this.c).run();
+                ((bo3) viewGroup).scrollTo(0, 0);
+                break;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(136.0f), TLObject.FLAG_30));
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                break;
+        }
     }
 
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // zxb
-    public final void updateColors() {
+    public hq2(ImageView imageView, o27 o27Var, bo3 bo3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = o27Var;
+        this.d = bo3Var;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

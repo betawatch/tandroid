@@ -1,88 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ic0 implements vd, to2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xc0 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ic0 {
+    public final jc0 a;
+    public final lc0 b;
+    public final kc0 c;
 
-    public /* synthetic */ ic0(xc0 xc0Var, byte b) {
-        this.a = b;
-        this.b = xc0Var;
+    public ic0(jc0 jc0Var, lc0 lc0Var, kc0 kc0Var) {
+        this.a = jc0Var;
+        this.b = lc0Var;
+        this.c = kc0Var;
     }
 
-    @Override // to2
-    public final void c(int i, int i2, boolean z) {
-        xc0 xc0Var = this.b;
-        if (i2 == 0) {
-            sc0 sc0Var = xc0Var.e0;
-            int i3 = sc0Var.c;
-            if (i3 != i && (i3 == 0 || i == 0)) {
-                sc0 a = sc0Var.a();
-                xc0Var.e0 = a;
-                xc0Var.a.b(a, true);
-                xc0Var.u0();
-            }
-            xc0Var.e0.c = i;
-        } else if (i2 == 1) {
-            sc0 sc0Var2 = xc0Var.e0;
-            int i4 = sc0Var2.d;
-            if (i4 != i && (i4 == 0 || i == 0)) {
-                sc0 a2 = sc0Var2.a();
-                xc0Var.e0 = a2;
-                xc0Var.a.b(a2, true);
-                xc0Var.u0();
-            }
-            xc0Var.e0.d = i;
-        } else if (i2 == 2) {
-            sc0 sc0Var3 = xc0Var.e0;
-            int i5 = sc0Var3.e;
-            if (i5 != i && (i5 == 0 || i == 0)) {
-                sc0 a3 = sc0Var3.a();
-                xc0Var.e0 = a3;
-                xc0Var.a.b(a3, true);
-                xc0Var.u0();
-            }
-            xc0Var.e0.e = i;
-        } else if (i2 == 3) {
-            sc0 sc0Var4 = xc0Var.e0;
-            int i6 = sc0Var4.f;
-            if (i6 != i && (i6 == 0 || i == 0)) {
-                sc0 a4 = sc0Var4.a();
-                xc0Var.e0 = a4;
-                xc0Var.a.b(a4, true);
-                xc0Var.u0();
-            }
-            xc0Var.e0.f = i;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        uv7.e().k(uv7.w4, new Object[0]);
-        xc0Var.a.invalidate();
-    }
-
-    @Override // to2
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        xc0 xc0Var = this.b;
-        switch (b) {
-            case 0:
-                xc0Var.finishFragment();
-                break;
-            default:
-                xc0Var.finishFragment();
-                break;
+        if (!(obj instanceof ic0)) {
+            return false;
         }
+        ic0 ic0Var = (ic0) obj;
+        return this.a.equals(ic0Var.a) && this.b.equals(ic0Var.b) && this.c.equals(ic0Var.c);
     }
 
-    @Override // to2
-    public final void a(boolean z) {
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
-    @Override // to2
-    public final void b() {
+    public final String toString() {
+        return "StaticSessionData{appData=" + this.a + ", osData=" + this.b + ", deviceData=" + this.c + "}";
     }
 }

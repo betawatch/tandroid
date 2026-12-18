@@ -1,108 +1,39 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class fh0 {
-    public static final dh0 d;
-    public final ch0 a;
-    public final Character b;
-    public volatile fh0 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class fh0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ih0 b;
 
-    static {
-        new eh0("base64()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/");
-        new eh0("base64Url()", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
-        new fh0("base32()", "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567");
-        new fh0("base32Hex()", "0123456789ABCDEFGHIJKLMNOPQRSTUV");
-        d = new dh0(new ch0("base16()", new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'}));
+    public /* synthetic */ fh0(ih0 ih0Var, byte b) {
+        this.a = b;
+        this.b = ih0Var;
     }
 
-    public fh0(ch0 ch0Var, Character ch) {
-        boolean z;
-        ch0Var.getClass();
-        this.a = ch0Var;
-        if (ch != null) {
-            char charValue = ch.charValue();
-            byte[] bArr = ch0Var.g;
-            if (charValue < bArr.length && bArr[charValue] != -1) {
-                z = false;
-                o7f.h(z, "Padding character %s was already in alphabet", ch);
-                this.b = ch;
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ih0 ih0Var = this.b;
+        switch (b) {
+            case 0:
+                ih0Var.n0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ih0Var.L = true;
+                ih0Var.invalidate();
+                break;
+            case 1:
+                ih0Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ih0Var.L = true;
+                ih0Var.invalidate();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ih0Var.z0 = floatValue;
+                ih0Var.x0.setAlpha(floatValue);
+                ih0Var.invalidate();
+                break;
         }
-        z = true;
-        o7f.h(z, "Padding character %s was already in alphabet", ch);
-        this.b = ch;
-    }
-
-    public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
-        o7f.n(i, i + i2, bArr.length);
-        ch0 ch0Var = this.a;
-        int i3 = ch0Var.f;
-        int i4 = ch0Var.d;
-        int i5 = 0;
-        o7f.f(i2 <= i3);
-        long j = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            j = (j | (bArr[i + i6] & 255)) << 8;
-        }
-        int i7 = ((i2 + 1) << 3) - i4;
-        while (i5 < (i2 << 3)) {
-            sb.append(ch0Var.b[((int) (j >>> (i7 - i5))) & ch0Var.c]);
-            i5 += i4;
-        }
-        Character ch = this.b;
-        if (ch != null) {
-            while (i5 < (ch0Var.f << 3)) {
-                sb.append(ch.charValue());
-                i5 += i4;
-            }
-        }
-    }
-
-    public void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        o7f.n(0, i, bArr.length);
-        while (i2 < i) {
-            ch0 ch0Var = this.a;
-            a(i2, Math.min(ch0Var.f, i - i2), sb, bArr);
-            i2 += ch0Var.f;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof fh0) {
-            fh0 fh0Var = (fh0) obj;
-            if (this.a.equals(fh0Var.a) && Objects.equals(this.b, fh0Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() ^ Objects.hashCode(this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("BaseEncoding.");
-        ch0 ch0Var = this.a;
-        sb.append(ch0Var);
-        if (8 % ch0Var.d != 0) {
-            Character ch = this.b;
-            if (ch == null) {
-                sb.append(".omitPadding()");
-            } else {
-                sb.append(".withPadChar('");
-                sb.append(ch);
-                sb.append("')");
-            }
-        }
-        return sb.toString();
-    }
-
-    public fh0(String str, String str2) {
-        this(new ch0(str, str2.toCharArray()), (Character) '=');
     }
 }

@@ -1,23 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class us1 implements Runnable {
-    public final /* synthetic */ gw1 a;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
 
-    public us1(gw1 gw1Var) {
-        this.a = gw1Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class us1 implements tf2 {
+    public final /* synthetic */ zw1 a;
+
+    public us1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        gw1 gw1Var = this.a;
-        db7 db7Var = gw1Var.v5;
-        if (db7Var == null || gw1Var.n9 == null) {
+    @Override // tf2
+    public final void B(int i) {
+        zw1 zw1Var = this.a;
+        if (i != 0) {
+            zw1Var.getNotificationsController().H(zw1Var.o6, i, zw1Var.c());
+            if (d51.a(zw1Var)) {
+                d51.z(zw1Var, 5, i, zw1Var.getResourceProvider()).j();
+                return;
+            }
             return;
         }
-        int max = Math.max(0, db7Var.k.ttl_period - (gw1Var.getConnectionsManager().getCurrentTime() - gw1Var.v5.k.date));
-        gw1Var.n9.setSubtext(ki6.a0(null, null, 2131753839, max < 86400 ? bm.h0(max, false, true) : ki6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
-        bm.g3(gw1Var.o9, 1000L);
+        if (zw1Var.getMessagesController().p2(zw1Var.o6, zw1Var.c(), null)) {
+            zw1Var.Nc(true);
+        }
+        if (d51.a(zw1Var)) {
+            d51.z(zw1Var, 4, i, zw1Var.getResourceProvider()).j();
+        }
+    }
+
+    @Override // tf2
+    public final void dismiss() {
+        this.a.m0.U(null, null);
+    }
+
+    @Override // tf2
+    public final void q() {
+        zw1 zw1Var = this.a;
+        zw1Var.Nc(true);
+        d51.A(zw1Var, zw1Var.getMessagesController().p2(zw1Var.o6, zw1Var.c(), null), zw1Var.Ka).j();
+    }
+
+    @Override // tf2
+    public final void s() {
+        zw1 zw1Var = this.a;
+        if (zw1Var.o6 == 0 || zw1Var.j4 == 3) {
+            return;
+        }
+        if (zw1Var.f != null) {
+            zw1Var.getMessagesController().j4(zw1Var.f, true, false);
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", zw1Var.o6);
+        if (zw1Var.c() != 0) {
+            bundle.putLong("topic_id", zw1Var.c());
+        }
+        zw1Var.presentFragment(new za9(bundle, zw1Var.Ka));
+    }
+
+    @Override // tf2
+    public final void w() {
+        int i;
+        zw1 zw1Var = this.a;
+        i = ((e) zw1Var).currentAccount;
+        SharedPreferences sharedPreferences = ep7.s1(i).c4;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + t38.p(zw1Var.o6, zw1Var.c(), false), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + t38.p(zw1Var.o6, zw1Var.c(), false), z2).apply();
+        if (d51.a(zw1Var)) {
+            d51.S(z ? 1 : 0, zw1Var.getResourceProvider(), zw1Var).j();
+        }
+        zw1Var.Gd(false);
+    }
+
+    @Override // tf2
+    public final void a() {
     }
 }

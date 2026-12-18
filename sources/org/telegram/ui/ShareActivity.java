@@ -13,17 +13,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public wna a;
+    public tva a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        bm.v(this, getResources().getConfiguration());
-        bm.u3(getWindow());
+        cm.v(this, getResources().getConfiguration());
+        cm.u3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        db7 db7Var = new db7(ilc.t0, TLdeserialize, false, true);
-        db7Var.k.with_my_score = true;
+        ug7 ug7Var = new ug7(ztc.w0, TLdeserialize, false, true);
+        ug7Var.k.with_my_score = true;
         try {
-            wna B0 = wna.B0(this, db7Var, null, false, string2);
+            tva B0 = tva.B0(this, ug7Var, null, false, string2);
             this.a = B0;
             B0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new bj8(this, (byte) 8));
+            this.a.setOnDismissListener(new rp8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            cg4.g(e, true);
+            pj4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            wna wnaVar = this.a;
-            if (wnaVar == null || !wnaVar.isShowing()) {
+            tva tvaVar = this.a;
+            if (tvaVar == null || !tvaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            cg4.g(e, true);
+            pj4.g(e, true);
         }
     }
 }

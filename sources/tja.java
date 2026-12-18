@@ -1,38 +1,48 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tja {
-    public static final String b;
-    public static final String c;
-    public final uja a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class tja extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ uja c;
 
-    static {
-        oz6.a("media3.session");
-        String str = smc.a;
-        b = "0";
-        c = "1";
+    public /* synthetic */ tja(uja ujaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = ujaVar;
+        this.b = arrayList;
     }
 
-    public tja(int i, String str, z57 z57Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new uja(i, str, z57Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof tja) {
-            return this.a.equals(((tja) obj).a);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        uja ujaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ujaVar.removeView((View) arrayList.get(i));
+                }
+                ujaVar.getClass();
+                ujaVar.h.clear();
+                ujaVar.b = null;
+                ujaVar.c = false;
+                ((vja) ujaVar.n).b.setAllowDrawCursor(true);
+                break;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ujaVar.removeView((View) arrayList.get(i2));
+                }
+                ujaVar.h.clear();
+                ujaVar.b = null;
+                ujaVar.c = false;
+                ((vja) ujaVar.n).b.setAllowDrawCursor(true);
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
     }
 }

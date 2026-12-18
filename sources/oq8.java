@@ -1,55 +1,26 @@
 // default package
 
 import android.content.Context;
-import android.view.ActionMode;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class oq8 extends wq8 {
-    public final /* synthetic */ rq8 G;
+public final class oq8 extends lmb {
+    public final /* synthetic */ pq8 p2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oq8(rq8 rq8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = rq8Var;
+    public oq8(pq8 pq8Var, Context context, Object obj, TLObject tLObject, f6c f6cVar) {
+        super(context, obj, tLObject, f6cVar);
+        this.p2 = pq8Var;
     }
 
-    @Override // wq8
-    public final void j(boolean z) {
-        this.G.d.p0(this, z);
-    }
-
-    @Override // wq8
-    public final void k(wq8 wq8Var) {
-        this.G.d.q0(wq8Var);
-    }
-
-    @Override // wq8
-    public final boolean m(ArrayList arrayList) {
-        tq8 tq8Var = this.G.d;
-        if (arrayList.isEmpty()) {
-            return false;
+    @Override // lmb, jz0, android.app.Dialog, android.content.DialogInterface, uh0
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.p2.b;
+        if (photoViewer.X3 == this) {
+            photoViewer.X3 = null;
         }
-        a00 a00Var = this.d;
-        a00Var.getText().replace(a00Var.getSelectionStart(), a00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < tq8Var.n) {
-            for (int length = tq8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = tq8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            tq8Var.w[i] = (CharSequence) arrayList.remove(0);
-            tq8Var.E++;
-            i++;
-        }
-        tq8Var.w0();
-        tq8Var.h0 = (tq8Var.o0 + i) - 1;
-        tq8Var.b.f();
-        return true;
-    }
-
-    @Override // wq8
-    public final void h(a00 a00Var, ActionMode actionMode) {
     }
 }

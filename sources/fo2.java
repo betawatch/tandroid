@@ -1,24 +1,20 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class fo2 {
-    public static List a(Object obj) {
-        List singletonList = Collections.singletonList(obj);
-        singletonList.getClass();
-        return singletonList;
+public final class fo2 {
+    public static final fo2 d = new fo2(0, 0 == true ? 1 : 0, 0 == true ? 1 : 0);
+    public final int a;
+    public final int b;
+    public final boolean c;
+
+    public /* synthetic */ fo2(int i, int i2, boolean z) {
+        this.c = z;
+        this.a = i;
+        this.b = i2;
     }
 
-    public static List b(Object... objArr) {
-        if (objArr.length <= 0) {
-            return y54.a;
-        }
-        List asList = Arrays.asList(objArr);
-        asList.getClass();
-        return asList;
+    public static fo2 a(int i) {
+        return new fo2(i, -1, false);
     }
 }

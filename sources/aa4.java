@@ -1,15 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class aa4 {
-    public final l2c a;
-    public final int b;
-    public final long c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public interface aa4 {
+    void A(ca4 ca4Var);
 
-    public aa4(l2c l2cVar, int i, long j) {
-        this.a = l2cVar;
-        this.b = i;
-        this.c = j;
-    }
+    void B(boolean z);
+
+    void C();
+
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(ca4 ca4Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(ca4 ca4Var);
+
+    void x();
 }

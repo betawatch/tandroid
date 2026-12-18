@@ -1,11 +1,18 @@
 // default package
 
-import android.content.DialogInterface;
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i1c implements DialogInterface.OnCancelListener {
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-    }
+public interface i1c {
+    b1c c(TL_iv.pageTableCell pagetablecell, int i);
+
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void k(b1c b1cVar, int i);
 }

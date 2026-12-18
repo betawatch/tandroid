@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mme implements iz7 {
+public final class mme implements j58 {
     public static final mme a = new mme();
-    public static final se4 b = new se4("durationMs", o40.o(n4c.q(g0e.class, new yyd(1))));
-    public static final se4 c = new se4("errorCode", o40.o(n4c.q(g0e.class, new yyd(2))));
-    public static final se4 d = new se4("isColdCall", o40.o(n4c.q(g0e.class, new yyd(3))));
-    public static final se4 e = new se4("autoManageModelOnBackground", o40.o(n4c.q(g0e.class, new yyd(4))));
-    public static final se4 f = new se4("autoManageModelOnLowMemory", o40.o(n4c.q(g0e.class, new yyd(5))));
-    public static final se4 g = new se4("isNnApiEnabled", o40.o(n4c.q(g0e.class, new yyd(6))));
-    public static final se4 h = new se4("eventsCount", o40.o(n4c.q(g0e.class, new yyd(7))));
-    public static final se4 i = new se4("otherErrors", o40.o(n4c.q(g0e.class, new yyd(8))));
-    public static final se4 j = new se4("remoteConfigValueForAcceleration", o40.o(n4c.q(g0e.class, new yyd(9))));
-    public static final se4 k = new se4("isAccelerated", o40.o(n4c.q(g0e.class, new yyd(10))));
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        f7f f7fVar = (f7f) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, f7fVar.a);
-        jz7Var.a(c, f7fVar.b);
-        jz7Var.a(d, f7fVar.c);
-        jz7Var.a(e, f7fVar.d);
-        jz7Var.a(f, f7fVar.e);
-        jz7Var.a(g, null);
-        jz7Var.a(h, null);
-        jz7Var.a(i, null);
-        jz7Var.a(j, null);
-        jz7Var.a(k, null);
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

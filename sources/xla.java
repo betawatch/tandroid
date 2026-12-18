@@ -1,247 +1,315 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class xla extends Drawable implements jz, qv7 {
-    public final Paint a;
-    public final Paint b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public int e;
-    public final qm[] f;
-    public final xub h;
-    public final RectF n;
-    public final boolean r;
-    public final gn s;
-    public boolean w;
-    public boolean x;
-    public jb9 y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xla extends FrameLayout implements c6c {
+    public final zi7 H;
+    public final hn I;
+    public final hn J;
+    public final hn K;
+    public final jo L;
+    public final w2a a;
+    public final int b;
+    public int c;
+    public final int d;
+    public final t3b e;
+    public final t3b f;
+    public final ImageView h;
+    public long n;
+    public final RectF r;
+    public final boolean s;
+    public final boolean w;
+    public final f6c x;
+    public boolean y;
 
-    public xla(TLRPC.User user, TLRPC.Document document) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.d = imageReceiver2;
-        this.e = 1;
-        this.f = new qm[2];
-        this.n = new RectF();
-        this.s = new gn(new wla(this, (byte) 1), 320L, f73.h, 0);
-        this.r = true;
-        int i = gyb.X5;
-        paint.setColor(gyb.v0(null, i, false));
-        paint2.setColor(gyb.v0(null, i, false));
-        paint2.setShadowLayer(bm.M(2.33f), 0.0f, bm.M(2.0f), gyb.p1(0.18f, -16777216));
-        ad0 ad0Var = new ad0((cyb) null);
-        ad0Var.q(user);
-        imageReceiver.U(user, ad0Var, null);
-        imageReceiver.q0(bm.M(16.0f));
-        imageReceiver2.Z(vt5.b(document), "120_120", vt5.c(xf4.x(document.thumbs, uv7.E1, false, null, false), document), "120_120", ls3.d(document.thumbs, gyb.U6, 0.35f, false), 0L, null, null, 0);
-        this.h = new xub(wlc.r(user), 14.0f, null);
-    }
-
-    @Override // jz
-    public final void a(jb9 jb9Var) {
-        this.y = jb9Var;
-        this.d.p0(jb9Var);
-        this.c.p0(jb9Var);
-    }
-
-    @Override // jz
-    public final void b(ImageReceiver imageReceiver) {
-        this.x = false;
-        this.c.K();
-        this.d.K();
-        uv7.f(ilc.t0).n(this, uv7.E1);
-        qm[] qmVarArr = this.f;
-        qm qmVar = qmVarArr[0];
-        if (qmVar != null) {
-            qmVar.o(this.y);
-        }
-        qm qmVar2 = qmVarArr[1];
-        if (qmVar2 != null) {
-            qmVar2.o(this.y);
-        }
-    }
-
-    @Override // jz
-    public final void c(ImageReceiver imageReceiver) {
-        this.x = true;
-        this.c.I();
-        this.d.I();
-        uv7.f(ilc.t0).b(this, uv7.E1);
-        qm[] qmVarArr = this.f;
-        qm qmVar = qmVarArr[0];
-        if (qmVar != null) {
-            qmVar.b(this.y);
-        }
-        qm qmVar2 = qmVarArr[1];
-        if (qmVar2 != null) {
-            qmVar2.b(this.y);
-        }
-    }
-
-    public final void d() {
-        qm qmVar;
-        TLRPC.TL_messages_stickerSet n0 = sy6.d0(ilc.t0).n0(new TLRPC.TL_inputStickerSetEmojiDefaultStatuses(), false);
-        if (n0 == null || n0.documents.isEmpty()) {
-            this.w = true;
-            return;
-        }
-        TLRPC.Document document = n0.documents.get((int) Math.floor(Math.random() * n0.documents.size()));
-        int i = 1 - this.e;
-        this.e = i;
-        qm[] qmVarArr = this.f;
-        qm qmVar2 = qmVarArr[i];
-        if (qmVar2 != null) {
-            qmVar2.o(this.y);
-        }
-        qmVarArr[this.e] = qm.l(ilc.t0, 9, document);
-        qmVarArr[this.e].setColorFilter(new PorterDuffColorFilter(gyb.v0(null, gyb.xi, false), PorterDuff.Mode.SRC_IN));
-        if (this.x && (qmVar = qmVarArr[this.e]) != null) {
-            qmVar.b(this.y);
-        }
-        bm.g3(new wla(this, (byte) 0), 2500L);
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.D0 && this.w && this.x) {
-            this.w = false;
-            d();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        qm qmVar;
-        qm qmVar2;
-        Rect bounds = getBounds();
-        int v0 = gyb.v0(null, gyb.X5, false);
-        Paint paint = this.a;
-        if (paint.getColor() != v0) {
-            paint.setColor(v0);
-        }
-        Paint paint2 = this.b;
-        if (paint2.getColor() != v0) {
-            paint2.setColor(v0);
-        }
-        boolean z = this.r;
-        float M = bm.M((z ? 48 : 28) + 38 + 6.66f) + this.h.c;
-        float f5 = M / 2.0f;
-        float M2 = bm.M(32.0f) / 2.0f;
-        RectF rectF = this.n;
-        rectF.set(bounds.centerX() - f5, bounds.centerY() - M2, bounds.centerX() + f5, bounds.centerY() + M2);
-        canvas.drawRoundRect(rectF, M2, M2, paint);
-        float f6 = rectF.left;
-        float f7 = rectF.top;
-        float M3 = bm.M(32.0f);
-        float M4 = bm.M(32.0f);
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.i0(f6, f7, M3, M4);
-        imageReceiver.h(canvas, null);
-        this.h.c(bm.M(36.0f) + rectF.left, rectF.centerY(), 1.0f, gyb.v0(null, gyb.A6, false), canvas);
-        if (z) {
-            float M5 = rectF.right - bm.M(22.66f);
-            canvas.drawCircle(M5, rectF.centerY(), bm.M(24.0f), paint2);
-            float centerY = rectF.centerY() - bm.M(16.0f);
-            float M6 = bm.M(32.0f);
-            float M7 = bm.M(32.0f);
-            ImageReceiver imageReceiver2 = this.d;
-            imageReceiver2.i0(M5 - bm.M(16.0f), centerY, M6, M7);
-            imageReceiver2.h(canvas, null);
-            return;
-        }
-        float e = this.s.e(false, this.e);
-        canvas.save();
-        canvas.translate((int) (rectF.right - bm.M(30.66f)), (int) (rectF.centerY() - bm.M(12.0f)));
-        qm[] qmVarArr = this.f;
-        if (e >= 1.0f || (qmVar2 = qmVarArr[0]) == null) {
-            f = 24.0f;
-            f2 = 1.0f;
-            f3 = 12.0f;
-            f4 = 255.0f;
+    /* JADX WARN: Removed duplicated region for block: B:45:0x015d  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0185  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x0193  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x01cc  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x018d  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x0175  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0165  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public xla(f6c f6cVar, Context context, boolean z, boolean z2) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        this.b = -1;
+        this.d = ztc.w0;
+        zi7 zi7Var = new zi7(this, (byte) 27);
+        this.H = zi7Var;
+        i83 i83Var = i83.h;
+        this.I = new hn(350L, this, i83Var);
+        this.J = new hn(350L, this, i83Var);
+        this.K = new hn(350L, this, i83Var);
+        jo joVar = new jo(false, true, false);
+        this.L = joVar;
+        joVar.n(0.3f, 320L, i83Var);
+        joVar.w(cm.M(12.0f));
+        joVar.x(Typeface.DEFAULT_BOLD);
+        joVar.b = 17;
+        joVar.setCallback(this);
+        this.x = f6cVar;
+        this.s = z;
+        this.w = z2;
+        ImageView imageView = new ImageView(context);
+        this.h = imageView;
+        boolean z3 = on6.a0;
+        addView(imageView, zdf.d(46, 46.0f, (z3 ? 5 : 3) | 16, z3 ? 0.0f : 13.0f, 0.0f, z3 ? 13.0f : 0.0f, 0.0f));
+        t3b t3bVar = new t3b(context);
+        this.f = t3bVar;
+        t3bVar.setTextSize(16);
+        t3bVar.setGravity(on6.a0 ? 5 : 3);
+        t3bVar.setTypeface(cm.o());
+        boolean z4 = on6.a0;
+        addView(t3bVar, zdf.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 16.0f : 73.0f, 9.33f, z4 ? 73.0f : 16.0f, 0.0f));
+        t3b t3bVar2 = new t3b(context);
+        this.e = t3bVar2;
+        t3bVar2.setTextSize(14);
+        m7c.W(t3bVar2, j6c.u6, f6cVar);
+        t3bVar2.setGravity(on6.a0 ? 5 : 3);
+        boolean z5 = on6.a0;
+        addView(t3bVar2, zdf.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 16.0f : 73.0f, 33.0f, z5 ? 73.0f : 16.0f, 0.0f));
+        t3bVar.setTag(Integer.valueOf(z ? z2 ? j6c.k7 : j6c.aj : j6c.Xi));
+        m7c.W(t3bVar, z ? z2 ? j6c.k7 : j6c.aj : j6c.Xi, f6cVar);
+        if (!z) {
+            i = j6c.Vi;
+            i2 = j6c.Wi;
         } else {
-            canvas.save();
-            f = 24.0f;
-            canvas.translate(0.0f, (this.e == 0 ? -1 : 1) * bm.M(9.0f) * e);
-            float f8 = 1.0f - e;
-            f2 = 1.0f;
-            float f9 = (f8 * 0.4f) + 0.6f;
-            f3 = 12.0f;
-            f4 = 255.0f;
-            canvas.scale(f9, f9, bm.M(12.0f), bm.M(12.0f));
-            qmVar2.setBounds(0, 0, bm.M(24.0f), bm.M(24.0f));
-            qmVar2.setAlpha((int) (f8 * 255.0f));
-            qmVar2.draw(canvas);
-            canvas.restore();
+            if (z2) {
+                i3 = j6c.fk;
+                imageView.setTag(Integer.valueOf(i3));
+                w2a f0 = j6c.f0(cm.M(46.0f), j6c.u0(!z ? z2 ? j6c.fk : j6c.Yi : j6c.Vi, f6cVar), j6c.u0(!z ? z2 ? j6c.fk : j6c.Yi : j6c.Vi, f6cVar));
+                this.a = f0;
+                this.c = 0;
+                this.b = !z ? z2 ? j6c.fk : j6c.Yi : j6c.Vi;
+                if (z) {
+                    Drawable mutate = getResources().getDrawable(R.drawable.pin).mutate();
+                    m7c.x(this, mutate, j6c.Wi, f6cVar, PorterDuff.Mode.MULTIPLY);
+                    pq2 pq2Var = new pq2(f0, mutate);
+                    int M = cm.M(46.0f);
+                    int M2 = cm.M(46.0f);
+                    pq2Var.h = M;
+                    pq2Var.n = M2;
+                    int M3 = cm.M(24.0f);
+                    int M4 = cm.M(24.0f);
+                    pq2Var.e = M3;
+                    pq2Var.f = M4;
+                    imageView.setBackgroundDrawable(pq2Var);
+                } else {
+                    this.r = new RectF();
+                    yva yvaVar = new yva(getContext(), z2 ? 5 : 4);
+                    m7c.x(this, yvaVar, j6c.Zi, f6cVar, PorterDuff.Mode.MULTIPLY);
+                    pq2 pq2Var2 = new pq2(f0, yvaVar);
+                    int M5 = cm.M(46.0f);
+                    int M6 = cm.M(46.0f);
+                    pq2Var2.h = M5;
+                    pq2Var2.n = M6;
+                    imageView.setBackgroundDrawable(pq2Var2);
+                    if (!z2) {
+                        cm.r(zi7Var);
+                        cm.g3(zi7Var, 1000L);
+                    }
+                }
+                setWillNotDraw(false);
+            }
+            i = j6c.Yi;
+            i2 = j6c.Zi;
         }
-        if (e > 0.0f && (qmVar = qmVarArr[1]) != null) {
-            canvas.save();
-            canvas.translate(0.0f, (f2 - e) * bm.M(9.0f) * (this.e != 1 ? 1 : -1));
-            float f10 = (0.4f * e) + 0.6f;
-            canvas.scale(f10, f10, bm.M(f3), bm.M(f3));
-            qmVar.setBounds(0, 0, bm.M(f), bm.M(f));
-            qmVar.setAlpha((int) (e * f4));
-            qmVar.draw(canvas);
-            canvas.restore();
+        i3 = i + i2;
+        imageView.setTag(Integer.valueOf(i3));
+        w2a f02 = j6c.f0(cm.M(46.0f), j6c.u0(!z ? z2 ? j6c.fk : j6c.Yi : j6c.Vi, f6cVar), j6c.u0(!z ? z2 ? j6c.fk : j6c.Yi : j6c.Vi, f6cVar));
+        this.a = f02;
+        this.c = 0;
+        this.b = !z ? z2 ? j6c.fk : j6c.Yi : j6c.Vi;
+        if (z) {
         }
+        setWillNotDraw(false);
+    }
+
+    private ImageView getImageView() {
+        return this.h;
+    }
+
+    public final void a() {
+        ip6 h = jp6.f(this.d).h(this.n);
+        if (h == null) {
+            b(on6.M0(2131745216, null), on6.M0(2131745211, null));
+            return;
+        }
+        if (!this.w) {
+            b(on6.M0(2131744992, null), on6.M0(2131744991, null));
+            return;
+        }
+        String M0 = on6.M0(2131744362, null);
+        int i = h.h.k.edit_date;
+        b(M0, on6.D(i != 0 ? i : r0.date));
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        int i = this.b;
+        if (i >= 0) {
+            hashSet.add(Integer.valueOf(i));
+        }
+    }
+
+    public final void b(String str, String str2) {
+        this.f.l(str, false);
+        this.e.l(str2, false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.r != null) {
+            zi7 zi7Var = this.H;
+            cm.r(zi7Var);
+            cm.g3(zi7Var, 1000L);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cm.r(this.H);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e;
+        int i;
+        Paint T0;
+        boolean z = this.y;
+        f6c f6cVar = this.x;
+        if (!z || (T0 = j6c.T0(f6cVar)) == null) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.drawRect(on6.a0 ? 0.0f : cm.M(73.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (on6.a0 ? cm.M(73.0f) : 0), getMeasuredHeight(), T0);
+        }
+        if (this.w) {
+            return;
+        }
+        int i2 = this.d;
+        ip6 h = jp6.f(i2).h(this.n);
+        hn hnVar = this.I;
+        float f = hnVar.c;
+        int currentTime = ConnectionsManager.getInstance(i2).getCurrentTime();
+        hn hnVar2 = this.J;
+        if (h == null || (i = h.c) < currentTime || h.d == Integer.MAX_VALUE) {
+            hnVar2.getClass();
+            e = hnVar2.e(false, 0.0f);
+        } else {
+            f = Math.abs(i - currentTime) / h.d;
+            e = hnVar2.d(true);
+        }
+        float f2 = e;
+        float f3 = f;
+        if (f2 <= 0.0f) {
+            return;
+        }
+        boolean z2 = on6.a0;
+        RectF rectF = this.r;
+        if (z2) {
+            rectF.set(cm.M(13.0f), (getMeasuredHeight() / 2.0f) - cm.M(15.0f), cm.M(43.0f), (getMeasuredHeight() / 2.0f) + cm.M(15.0f));
+        } else {
+            rectF.set(getMeasuredWidth() - cm.M(43.0f), (getMeasuredHeight() / 2.0f) - cm.M(15.0f), getMeasuredWidth() - cm.M(13.0f), (getMeasuredHeight() / 2.0f) + cm.M(15.0f));
+        }
+        canvas2.save();
+        float U1 = cm.U1(0.6f, 1.0f, f2);
+        canvas2.scale(U1, U1, rectF.centerX(), rectF.centerY());
+        int u0 = j6c.u0(j6c.bj, f6cVar);
+        j6c.f2.setColor(u0);
+        int alpha = j6c.f2.getAlpha();
+        float f4 = alpha;
+        j6c.f2.setAlpha((int) (0.2f * f4 * f2));
+        canvas2.drawArc(this.r, -90.0f, 360.0f, false, j6c.f2);
+        j6c.f2.setAlpha((int) (f4 * f2));
+        canvas.drawArc(this.r, -90.0f, hnVar.e(false, f3) * (-360.0f), false, j6c.f2);
+        j6c.f2.setAlpha(alpha);
+        jo joVar = this.L;
+        if (h != null) {
+            joVar.t(on6.C(Math.abs(h.c - currentTime)), true, true);
+        }
+        int length = joVar.i.length();
+        float e2 = this.K.e(false, length > 4 ? 0.75f : length > 3 ? 0.85f : 1.0f);
+        canvas.scale(e2, e2, rectF.centerX(), rectF.centerY());
+        joVar.u(u0);
+        joVar.C = (int) (f2 * 255.0f);
+        joVar.setBounds((int) rectF.left, (int) (rectF.centerY() - cm.M(13.0f)), (int) rectF.right, (int) (rectF.centerY() + cm.M(12.0f)));
+        joVar.draw(canvas);
         canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(60.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public void setDialogId(long j) {
+        this.n = j;
+        if (this.s) {
+            a();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setHasLocation(boolean z) {
+        if (jp6.f(this.d).h(this.n) == null) {
+            this.f.setAlpha(z ? 1.0f : 0.5f);
+            this.e.setAlpha(z ? 1.0f : 0.5f);
+            this.h.setAlpha(z ? 1.0f : 0.5f);
+        }
+        if (this.s) {
+            a();
+        }
     }
 
-    public xla(TLRPC.User user) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.c = imageReceiver;
-        this.d = new ImageReceiver(null);
-        this.e = 1;
-        this.f = new qm[2];
-        this.n = new RectF();
-        this.s = new gn(new wla(this, (byte) 1), 320L, f73.h, 0);
-        this.r = false;
-        int i = gyb.X5;
-        paint.setColor(gyb.v0(null, i, false));
-        paint2.setColor(gyb.v0(null, i, false));
-        paint2.setShadowLayer(bm.M(2.33f), 0.0f, bm.M(2.0f), gyb.p1(0.18f, -16777216));
-        ad0 ad0Var = new ad0((cyb) null);
-        ad0Var.q(user);
-        imageReceiver.U(user, ad0Var, null);
-        imageReceiver.q0(bm.M(16.0f));
-        d();
-        this.h = new xub(wlc.r(user), 14.0f, null);
+    @Override // c6c
+    public final void updateColors() {
+        int u0;
+        w2a w2aVar = this.a;
+        if (w2aVar != null) {
+            try {
+                int i = this.b;
+                if (i < 0 || (u0 = j6c.u0(i, this.x)) == this.c) {
+                    return;
+                }
+                this.c = u0;
+                j6c.F1(w2aVar, u0, false);
+                j6c.F1(w2aVar, u0, true);
+                ImageView imageView = this.h;
+                if (imageView != null) {
+                    imageView.invalidate();
+                }
+            } catch (Exception e) {
+                pj4.g(e, true);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.L || super.verifyDrawable(drawable);
     }
 }

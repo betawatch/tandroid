@@ -1,51 +1,47 @@
 // default package
 
-import android.media.Rating;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class yb9 {
-    public static float a(Rating rating) {
-        return rating.getPercentRating();
+public final class yb9 extends sw4 {
+    public final m9a b;
+    public final eu3 c;
+    public final AtomicBoolean d;
+
+    public yb9(m9a m9aVar) {
+        super(m9aVar);
+        this.b = m9aVar;
+        this.c = new eu3();
+        this.d = new AtomicBoolean(false);
     }
 
-    public static int b(Rating rating) {
-        return rating.getRatingStyle();
+    @Override // sw4, rkc
+    public final void a(long j, int i, int i2, int i3, qkc qkcVar) {
+        h().a(j, i, i2, i3, qkcVar);
     }
 
-    public static float c(Rating rating) {
-        return rating.getStarRating();
+    @Override // sw4, rkc
+    public final void b(jd8 jd8Var, int i, int i2) {
+        h().b(jd8Var, i, i2);
     }
 
-    public static boolean d(Rating rating) {
-        return rating.hasHeart();
+    @Override // sw4, rkc
+    public final int c(ab3 ab3Var, int i, boolean z) {
+        return h().c(ab3Var, i, z);
     }
 
-    public static boolean e(Rating rating) {
-        return rating.isRated();
+    @Override // sw4, rkc
+    public final void e(int i, jd8 jd8Var) {
+        h().e(i, jd8Var);
     }
 
-    public static boolean f(Rating rating) {
-        return rating.isThumbUp();
+    @Override // sw4, rkc
+    public final int f(ab3 ab3Var, int i, boolean z) {
+        return h().f(ab3Var, i, z);
     }
 
-    public static Rating g(boolean z) {
-        return Rating.newHeartRating(z);
-    }
-
-    public static Rating h(float f) {
-        return Rating.newPercentageRating(f);
-    }
-
-    public static Rating i(int i, float f) {
-        return Rating.newStarRating(i, f);
-    }
-
-    public static Rating j(boolean z) {
-        return Rating.newThumbRating(z);
-    }
-
-    public static Rating k(int i) {
-        return Rating.newUnratedRating(i);
+    public final rkc h() {
+        return this.d.get() ? this.c : this.b;
     }
 }

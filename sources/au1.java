@@ -1,18 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class au1 extends ul8 {
-    public final /* synthetic */ gw1 a;
+public final class au1 extends fnc {
+    public final /* synthetic */ zw1 H;
 
-    public au1(gw1 gw1Var) {
-        this.a = gw1Var;
-    }
-
-    @Override // ul8, am8
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.b7(db7Var, fileLocation, i, z, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public au1(zw1 zw1Var, Activity activity, zw1 zw1Var2, f6c f6cVar) {
+        super(zw1Var2, f6cVar, activity);
+        this.H = zw1Var;
     }
 }

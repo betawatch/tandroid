@@ -1,66 +1,26 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class z99 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ s52 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ fa9 c;
-    public final /* synthetic */ TextView d;
-    public final /* synthetic */ tv0 e;
-    public final /* synthetic */ cnc f;
-    public final /* synthetic */ de[] g;
-    public final /* synthetic */ View h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class z99 extends pcb {
+    public final /* synthetic */ byte D3;
+    public final /* synthetic */ aa9 E3;
 
-    public z99(s52 s52Var, int i, fa9 fa9Var, TextView textView, tv0 tv0Var, cnc cncVar, de[] deVarArr, View view) {
-        this.a = s52Var;
-        this.b = i;
-        this.c = fa9Var;
-        this.d = textView;
-        this.e = tv0Var;
-        this.f = cncVar;
-        this.g = deVarArr;
-        this.h = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z99(aa9 aa9Var, Context context, int i, long j, f6c f6cVar, byte b) {
+        super(context, i, j, f6cVar, null);
+        this.D3 = b;
+        this.E3 = aa9Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // pcb, jz0, uh0
+    public final d51 j() {
+        byte b = this.D3;
+        aa9 aa9Var = this.E3;
+        switch (b) {
         }
-        s52 s52Var = this.a;
-        String obj = s52Var.getText().toString();
-        if (obj.length() <= 0 || obj.length() > 32) {
-            bm.C3(s52Var);
-            return true;
-        }
-        ga9 f = ga9.f(this.b);
-        fa9 fa9Var = this.c;
-        int i2 = fa9Var == null ? -1 : fa9Var.a;
-        fa9 d = f.d(obj);
-        if (d != null && d.a != i2) {
-            bm.C3(s52Var);
-            this.d.setText(ki6.M0(2131752637, null));
-            this.e.a(Boolean.TRUE);
-            return true;
-        }
-        this.f.a(obj);
-        de[] deVarArr = this.g;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
-        }
-        if (deVarArr[0] == ca9.f) {
-            ca9.f = null;
-        }
-        View view = this.h;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+        return d51.b0(aa9Var.a.a);
     }
 }

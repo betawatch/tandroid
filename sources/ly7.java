@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ly7 implements w36 {
-    public final w36 a;
-    public final sha b;
+public abstract class ly7 {
+    public static final ky7 a;
+    public static final ky7 b;
 
-    public ly7(w36 w36Var) {
-        w36Var.getClass();
-        this.a = w36Var;
-        this.b = new sha(w36Var.d());
-    }
-
-    @Override // w36
-    public final void b(k40 k40Var, Object obj) {
-        if (obj != null) {
-            k40Var.j(this.a, obj);
-        } else {
-            k40Var.g();
+    static {
+        oc9 oc9Var = oc9.c;
+        ky7 ky7Var = null;
+        try {
+            ky7Var = (ky7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-    }
-
-    @Override // w36
-    public final Object c(cwf cwfVar) {
-        if (cwfVar.i()) {
-            return cwfVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override // w36
-    public final rha d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && ly7.class == obj.getClass() && gy5.a(this.a, ((ly7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        a = ky7Var;
+        b = new ky7();
     }
 }

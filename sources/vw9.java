@@ -1,30 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vw9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yw9 b;
+public final class vw9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final nc7 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public /* synthetic */ vw9(yw9 yw9Var, byte b) {
-        this.a = b;
-        this.b = yw9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yw9 yw9Var = this.b;
-        switch (b) {
-            case 0:
-                if (yw9Var.W != 0) {
-                    yw9Var.V = true;
-                    break;
-                }
-                break;
-            default:
-                yw9Var.c();
-                break;
-        }
+    public vw9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, nc7 nc7Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = nc7Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

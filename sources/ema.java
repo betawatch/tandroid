@@ -1,47 +1,32 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ema {
-    public final d21 a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public boolean l;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ema implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ noa b;
+    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
 
-    public ema(d21 d21Var) {
-        this.a = d21Var;
+    public /* synthetic */ ema(noa noaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+        this.a = b;
+        this.b = noaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
-    public final void a(RectF rectF) {
-        d21 d21Var = this.a;
-        if (d21Var.n() == 4) {
-            float f = this.b;
-            float f2 = this.k;
-            float f3 = this.c;
-            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
-            rectF.union(this.d, this.e);
-            rectF.union(this.i, this.j);
-        } else {
-            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
-            float f4 = this.b;
-            float f5 = max * 1.42f;
-            float f6 = this.c;
-            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
-            if (d21Var.n() == 3) {
-                rectF.union(this.i, this.j);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        noa noaVar = this.b;
+        switch (b) {
+            case 0:
+                noaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
+            default:
+                noaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
         }
-        float f7 = (-this.f) - 3.0f;
-        rectF.inset(f7, f7);
     }
 }

@@ -1,290 +1,87 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.opengl.GLES30;
+import java.util.ArrayDeque;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class hi3 {
-    public long a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
-    public int f;
-    public Integer g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public float l;
-    public boolean m;
-    public int n;
-    public boolean o = false;
-    public long p;
-    public final /* synthetic */ ki3 q;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hi3 implements oyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public hi3(ki3 ki3Var) {
-        this.q = ki3Var;
+    public /* synthetic */ hi3(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x010c, code lost:
-    
-        if (oj7.s1(r2).j4.e(-r1.H0) != false) goto L58;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x014b, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r5.message) != false) goto L71;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x0242  */
-    /* JADX WARN: Removed duplicated region for block: B:106:0x020c  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x023a  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x023d  */
-    /* JADX WARN: Removed duplicated region for block: B:123:0x0187  */
-    /* JADX WARN: Removed duplicated region for block: B:130:0x014f  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00e8  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0113  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0184  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x019d  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x01b9  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x01ff  */
-    /* JADX WARN: Type inference failed for: r5v11, types: [int] */
-    /* JADX WARN: Type inference failed for: r5v12 */
-    /* JADX WARN: Type inference failed for: r5v18 */
-    /* JADX WARN: Type inference failed for: r5v19 */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    /* JADX WARN: Type inference failed for: r5v7, types: [int] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a() {
-        Integer num;
-        int i;
-        long j;
-        boolean z;
-        boolean z2;
-        TLRPC.DraftMessage T;
-        ?? r5;
-        boolean z3;
-        boolean B;
-        boolean z4;
-        int topicId;
-        int topicId2;
-        int topicId3;
-        int topicId4;
-        ki3 ki3Var = this.q;
-        int i2 = ki3Var.F0;
-        TLRPC.Dialog dialog = (TLRPC.Dialog) oj7.s1(i2).T.f(ki3Var.H0);
-        if (dialog == null) {
-            if (ki3Var.j1 == 3) {
-                long j2 = this.a;
-                long j3 = ki3Var.H0;
-                if (j2 != j3) {
-                    this.a = j3;
-                    return true;
+    @Override // oyc
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                mi3 mi3Var = (mi3) this.c;
+                long j = this.b;
+                synchronized (mi3Var) {
+                    while (mi3Var.h.d() < mi3Var.h.c && mi3Var.i.f() <= j) {
+                        i5c i5cVar = mi3Var.h;
+                        ArrayDeque arrayDeque = i5cVar.b;
+                        nif.q(!arrayDeque.isEmpty());
+                        i5cVar.a.add((l85) arrayDeque.remove());
+                        mi3Var.i.k();
+                        long k = mi3Var.j.k();
+                        if (k != -1) {
+                            GLES30.glDeleteSync(k);
+                        }
+                        c0e.d();
+                    }
+                    mi3Var.c();
                 }
-            }
-            return false;
-        }
-        db7 db7Var = ki3Var.f1;
-        int hashCode = db7Var == null ? 0 : ki3Var.f1.hashCode() + db7Var.f1();
-        long j4 = dialog.read_inbox_max_id + (dialog.read_outbox_max_id << 8) + ((dialog.unread_count + (dialog.unread_mark ? -1 : 0)) << 16) + (dialog.unread_reactions_count > 0 ? 262144 : 0) + (dialog.unread_mentions_count > 0 ? TLObject.FLAG_19 : 0) + (dialog.unread_poll_votes_count > 0 ? TLObject.FLAG_21 : 0);
-        if (ki3Var.X()) {
-            oj7.s1(i2).j4.h(-ki3Var.H0);
-            int[] iArr = d9c.w;
-            if (iArr[2] > 0) {
-                j4 |= 1048576;
-            }
-            if (iArr[4] > 0) {
-                j4 |= 4194304;
-            }
-        }
-        if (!ki3Var.X() && (ki3Var.N0 || ki3Var.P)) {
-            oj7 s1 = oj7.s1(i2);
-            long j5 = ki3Var.H0;
-            topicId3 = ki3Var.getTopicId();
-            if (!TextUtils.isEmpty(s1.C1(j5, topicId3, true))) {
-                oj7 s12 = oj7.s1(i2);
-                long j6 = ki3Var.H0;
-                topicId4 = ki3Var.getTopicId();
-                num = s12.D1(j6, topicId4);
-                int measuredWidth = ki3Var.getMeasuredWidth() + (ki3Var.getMeasuredHeight() << 16);
-                if (ki3Var.X()) {
-                    ArrayList l = oj7.s1(i2).j4.l(-ki3Var.H0);
-                    i = l == null ? -1 : l.size();
-                    if (i == -1) {
+                return;
+            case 1:
+                wi3 wi3Var = (wi3) this.c;
+                long j2 = this.b;
+                mp4 mp4Var = wi3Var.k;
+                e85 e85Var = wi3Var.c;
+                ConcurrentLinkedQueue concurrentLinkedQueue = mp4Var.k;
+                mp4Var.h.h();
+                if (mp4Var.o == null) {
+                    nif.q(!mp4Var.p);
+                    if (concurrentLinkedQueue.isEmpty()) {
+                        return;
                     }
-                    if (!ki3Var.P) {
-                        j = j4;
-                        z = false;
-                        if (ki3Var.N0) {
-                            z2 = sy6.d0(i2).U(ki3Var.H0, 0L) != null;
-                            T = !z2 ? sy6.d0(i2).T(ki3Var.H0, 0L) : null;
-                            if (T == null) {
-                            }
-                            TLRPC.Chat chat = ki3Var.g2;
-                            if (chat == null) {
-                            }
-                            B = oj7.s1(i2).l4.B(ki3Var.H0);
-                            if (this.h != measuredWidth) {
-                            }
-                            if (this.a != ki3Var.H0) {
-                            }
-                            if (num != null) {
-                            }
-                            this.a = ki3Var.H0;
-                            this.b = hashCode;
-                            this.d = dialog.isFolder;
-                            this.e = j;
-                            this.g = num;
-                            this.h = measuredWidth;
-                            this.f = r5;
-                            this.i = i;
-                            this.j = ki3Var.A3;
-                            this.k = z3;
-                            this.c = B;
-                            return true;
-                        }
-                        z2 = false;
-                        T = null;
-                        if (T == null) {
-                        }
-                        TLRPC.Chat chat2 = ki3Var.g2;
-                        if (chat2 == null) {
-                        }
-                        B = oj7.s1(i2).l4.B(ki3Var.H0);
-                        if (this.h != measuredWidth) {
-                        }
-                        if (this.a != ki3Var.H0) {
-                        }
-                        if (num != null) {
-                        }
-                        this.a = ki3Var.H0;
-                        this.b = hashCode;
-                        this.d = dialog.isFolder;
-                        this.e = j;
-                        this.g = num;
-                        this.h = measuredWidth;
-                        this.f = r5;
-                        this.i = i;
-                        this.j = ki3Var.A3;
-                        this.k = z3;
-                        this.c = B;
-                        return true;
+                    pac pacVar = (pac) concurrentLinkedQueue.remove();
+                    mp4Var.i(e85Var, pacVar.a, pacVar.b, j2);
+                    if (concurrentLinkedQueue.isEmpty() && mp4Var.t) {
+                        pp2 pp2Var = mp4Var.w;
+                        pp2Var.getClass();
+                        pp2Var.z();
+                        mp4Var.t = false;
+                        return;
                     }
-                    sy6 d0 = sy6.d0(i2);
-                    long j7 = ki3Var.H0;
-                    topicId = ki3Var.getTopicId();
-                    z = false;
-                    z2 = d0.U(j7, (long) topicId) != null;
-                    if (z2) {
-                        j = j4;
-                        T = null;
-                    } else {
-                        sy6 d02 = sy6.d0(i2);
-                        long j8 = ki3Var.H0;
-                        topicId2 = ki3Var.getTopicId();
-                        j = j4;
-                        T = d02.T(j8, topicId2);
-                    }
-                    if (T != null) {
-                    }
-                    if (T == null) {
-                        r5 = z;
-                    } else {
-                        int hashCode2 = T.message.hashCode();
-                        TLRPC.InputReplyTo inputReplyTo = T.reply_to;
-                        r5 = (inputReplyTo != null ? inputReplyTo.reply_to_msg_id << 16 : z) + hashCode2;
-                    }
-                    TLRPC.Chat chat22 = ki3Var.g2;
-                    z3 = (chat22 == null && chat22.call_active && chat22.call_not_empty) ? true : z;
-                    B = oj7.s1(i2).l4.B(ki3Var.H0);
-                    if (this.h != measuredWidth && this.b == hashCode && this.c == B && this.a == ki3Var.H0 && this.d == dialog.isFolder && this.e == j && Objects.equals(this.g, num) && this.i == i && r5 == this.f && this.j == ki3Var.A3 && this.k == z3 && ki3Var.k2 == z2) {
-                        return z;
-                    }
-                    if (this.a != ki3Var.H0) {
-                        this.l = num == null ? 0.0f : 1.0f;
-                        this.o = z;
-                    } else if (!Objects.equals(this.g, num) || this.o) {
-                        if (this.o) {
-                            if (this.b != hashCode) {
-                                z4 = false;
-                                this.o = false;
-                                if (this.b == hashCode) {
-                                    this.m = z4;
-                                } else {
-                                    this.m = true;
-                                }
-                            }
-                        } else if (num == null) {
-                            this.o = true;
-                            this.p = System.currentTimeMillis();
-                        }
-                        z4 = false;
-                        if (this.b == hashCode) {
-                        }
-                    }
-                    if (num != null) {
-                        this.n = num.intValue();
-                    }
-                    this.a = ki3Var.H0;
-                    this.b = hashCode;
-                    this.d = dialog.isFolder;
-                    this.e = j;
-                    this.g = num;
-                    this.h = measuredWidth;
-                    this.f = r5;
-                    this.i = i;
-                    this.j = ki3Var.A3;
-                    this.k = z3;
-                    this.c = B;
-                    return true;
+                    return;
                 }
-                i = 0;
-                if (!ki3Var.P) {
+                return;
+            default:
+                mp4 mp4Var2 = (mp4) this.c;
+                long j3 = this.b;
+                o15 o15Var = mp4Var2.m;
+                i5c i5cVar2 = mp4Var2.l;
+                nif.q(mp4Var2.o != null);
+                while (i5cVar2.d() < i5cVar2.c && o15Var.f() <= j3) {
+                    ArrayDeque arrayDeque2 = i5cVar2.b;
+                    nif.q(!arrayDeque2.isEmpty());
+                    i5cVar2.a.add((l85) arrayDeque2.remove());
+                    o15Var.k();
+                    long k2 = mp4Var2.n.k();
+                    if (k2 != -1) {
+                        GLES30.glDeleteSync(k2);
+                    }
+                    c0e.d();
+                    mp4Var2.u.G();
                 }
-            }
+                return;
         }
-        num = null;
-        int measuredWidth2 = ki3Var.getMeasuredWidth() + (ki3Var.getMeasuredHeight() << 16);
-        if (ki3Var.X()) {
-        }
-        i = 0;
-        if (!ki3Var.P) {
-        }
-    }
-
-    public final void b() {
-        boolean z = this.o;
-        ki3 ki3Var = this.q;
-        if (z) {
-            if (System.currentTimeMillis() - this.p > 100) {
-                this.o = false;
-            }
-            ki3Var.invalidate();
-            return;
-        }
-        Integer num = this.g;
-        if (num != null && ki3Var.f3 != null) {
-            float f = this.l;
-            if (f != 1.0f) {
-                this.l = f + 0.08f;
-                ki3Var.invalidate();
-                this.l = Utilities.i(this.l, 1.0f, 0.0f);
-            }
-        }
-        if (num == null) {
-            float f2 = this.l;
-            if (f2 != 0.0f) {
-                this.l = f2 - 0.08f;
-                ki3Var.invalidate();
-            }
-        }
-        this.l = Utilities.i(this.l, 1.0f, 0.0f);
     }
 }

@@ -1,31 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zf3 extends fg3 implements Comparable {
-    public final int e;
-    public final int f;
+public final class zf3 implements w3d {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public zf3(int i, dcc dccVar, int i2, cg3 cg3Var, int i3) {
-        super(i, dccVar, i2);
-        int i4;
-        this.e = g37.c(i3, cg3Var.B0) ? 1 : 0;
-        is4 is4Var = this.d;
-        int i5 = is4Var.A;
-        int i6 = -1;
-        if (i5 != -1 && (i4 = is4Var.B) != -1) {
-            i6 = i5 * i4;
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= 7) {
+                i2 = -1;
+                break;
+            } else if (d[i2] == i) {
+                break;
+            } else {
+                i2++;
+            }
         }
-        this.f = i6;
+        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // fg3
-    public final int a() {
-        return this.e;
+    @Override // w3d
+    public final void a() {
+        this.a = true;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((zf3) obj).f);
+    @Override // w3d
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override // w3d
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final ew4 e(ew4 ew4Var) {
+        if (!this.a || !((jsf) this.c).s(ew4Var)) {
+            return ew4Var;
+        }
+        dw4 a = ew4Var.a();
+        String str = ew4Var.l;
+        a.s = ns7.n("application/x-media3-cues");
+        a.T = ((jsf) this.c).b1(ew4Var);
+        StringBuilder sb = new StringBuilder();
+        sb.append(ew4Var.t);
+        sb.append(str != null ? " ".concat(str) : "");
+        a.k = sb.toString();
+        a.x = Long.MAX_VALUE;
+        return new ew4(a);
     }
 }

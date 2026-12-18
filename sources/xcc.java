@@ -1,36 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xcc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ db7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+import java.util.Locale;
 
-    public /* synthetic */ xcc(db7 db7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = db7Var;
-        this.c = j;
-        this.d = str;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum xcc extends lfc {
+    public xcc() {
+        super("RcdataLessthanSign", 10);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        db7 db7Var = this.b;
-        switch (b) {
-            case 0:
-                uv7 f = uv7.f(db7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(uv7.C1, db7Var, valueOf, str, bool, bool);
-                break;
-            default:
-                edc.h(db7Var, j, str);
-                break;
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.m('/')) {
+            vccVar.e();
+            vccVar.a(lfc.w);
+            return;
         }
+        if (qm1Var.o() && vccVar.o != null) {
+            String str = "</" + vccVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (qm1Var.p(lowerCase) <= -1 && qm1Var.p(upperCase) <= -1) {
+                qcc d = vccVar.d(false);
+                String str2 = vccVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                vccVar.i = d;
+                vccVar.k();
+                qm1Var.q();
+                vccVar.c = lfc.a;
+                return;
+            }
+        }
+        vccVar.h("<");
+        vccVar.c = lfc.c;
     }
 }

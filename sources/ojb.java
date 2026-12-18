@@ -1,55 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ojb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xjb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
 
-    public /* synthetic */ ojb(xjb xjbVar, byte b) {
-        this.a = b;
-        this.b = xjbVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ojb extends xf0 {
+    public final /* synthetic */ f6c K;
+    public final /* synthetic */ qjb L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ojb(qjb qjbVar, Context context, f6c f6cVar) {
+        super(context);
+        this.L = qjbVar;
+        this.K = f6cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xjb xjbVar = this.b;
-        switch (b) {
-            case 0:
-                xjbVar.V = false;
-                break;
-            case 1:
-                dkb dkbVar = xjbVar.a0;
-                e41.h(dkbVar.c);
-                super/*vy0*/.dismiss();
-                break;
-            case 2:
-                xjbVar.w.setLoading(false);
-                dkb dkbVar2 = xjbVar.a0;
-                dkbVar2.A0();
-                dkbVar2.h1.E(0);
-                break;
-            case 3:
-                dkb dkbVar3 = xjbVar.a0;
-                dkbVar3.C1 = 6;
-                dkbVar3.h1.E(1);
-                break;
-            case 4:
-                xjbVar.n.g(2);
-                xjbVar.f.forceLayout();
-                xjbVar.k();
-                break;
-            default:
-                int i = xjbVar.a;
-                dkb dkbVar4 = xjbVar.a0;
-                if (i != 0) {
-                    dkbVar4.onBackPressed();
-                    break;
-                } else {
-                    dkbVar4.dismiss();
-                    break;
-                }
+    @Override // xf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        qjb qjbVar = this.L;
+        job jobVar = qjbVar.r;
+        ljb ljbVar = qjbVar.w;
+        if (ljbVar == null || !(ljbVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            super.onDraw(canvas);
+            return;
         }
+        float M = cm.M(1.0f);
+        jobVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
+        jobVar.a = false;
+        jobVar.b = false;
+        jobVar.v = true;
+        jobVar.o = false;
+        jobVar.z = 1;
+        jobVar.J = this.K;
+        mob.h(0L, canvas, this.a, jobVar);
     }
 }

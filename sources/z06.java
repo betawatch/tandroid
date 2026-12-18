@@ -1,55 +1,12 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
+import android.content.Context;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class z06 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final /* synthetic */ b16 b;
+public interface z06 {
+    List a();
 
-    public z06(b16 b16Var) {
-        this.b = b16Var;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        hh9 V;
-        if (this.a) {
-            b16 b16Var = this.b;
-            View m = b16Var.m(motionEvent);
-            y06 y06Var = b16Var.y;
-            if (m == null || (V = b16Var.I.V(m)) == null) {
-                return;
-            }
-            RecyclerView recyclerView = b16Var.I;
-            int f = y06Var.f(recyclerView, V);
-            WeakHashMap weakHashMap = vrc.a;
-            if ((y06Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                int pointerId = motionEvent.getPointerId(0);
-                int i = b16Var.x;
-                if (pointerId == i) {
-                    int findPointerIndex = motionEvent.findPointerIndex(i);
-                    float x = motionEvent.getX(findPointerIndex);
-                    float y = motionEvent.getY(findPointerIndex);
-                    b16Var.d = x;
-                    b16Var.e = y;
-                    b16Var.r = 0.0f;
-                    b16Var.n = 0.0f;
-                    if (y06Var.l()) {
-                        b16Var.q(V, 2);
-                    }
-                }
-            }
-        }
-    }
+    Object b(Context context);
 }

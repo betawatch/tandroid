@@ -1,196 +1,145 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.SpannedString;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class h73 {
-    public static final String A;
-    public static final String B;
-    public static final String C;
-    public static final String D;
-    public static final String E;
-    public static final String F;
-    public static final String G;
-    public static final String H;
-    public static final String I;
-    public static final String J;
-    public static final String K;
-    public static final String L;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public static final String z;
-    public final CharSequence a;
-    public final Layout.Alignment b;
-    public final Layout.Alignment c;
-    public final Bitmap d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final float h;
-    public final int i;
-    public final float j;
-    public final float k;
-    public final boolean l;
-    public final int m;
-    public final int n;
-    public final float o;
-    public final int p;
-    public final float q;
-    public final int r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class h73 implements q73 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    static {
-        new h73("", null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-        String str = smc.a;
-        s = "0";
-        t = "h";
-        u = "1";
-        v = "2";
-        w = "3";
-        x = "i";
-        y = "4";
-        z = "5";
-        A = "6";
-        B = "7";
-        C = "8";
-        D = "9";
-        E = "a";
-        F = "b";
-        G = "c";
-        H = "d";
-        I = "e";
-        J = "f";
-        K = "g";
-        L = "j";
+    public /* synthetic */ h73(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public h73(CharSequence charSequence, Layout.Alignment alignment, Layout.Alignment alignment2, Bitmap bitmap, float f, int i, int i2, float f2, int i3, int i4, float f3, float f4, float f5, boolean z2, int i5, int i6, float f6, int i7) {
-        if (charSequence == null) {
-            bitmap.getClass();
-        } else {
-            o7f.f(bitmap == null);
+    @Override // q73
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                j73 j73Var = (j73) frameLayout;
+                j73Var.d.invalidate();
+                return j73Var.f.j();
+            case 1:
+                o73 o73Var = (o73) frameLayout;
+                o73Var.e.invalidate();
+                return o73Var.h.j();
+            default:
+                sn8 sn8Var = ((tn8) frameLayout).a;
+                if (sn8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((dq8) sn8Var).a;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return photoViewer.I();
         }
-        if (charSequence instanceof Spanned) {
-            this.a = SpannedString.valueOf(charSequence);
-        } else if (charSequence != null) {
-            this.a = charSequence.toString();
-        } else {
-            this.a = null;
-        }
-        this.b = alignment;
-        this.c = alignment2;
-        this.d = bitmap;
-        this.e = f;
-        this.f = i;
-        this.g = i2;
-        this.h = f2;
-        this.i = i3;
-        this.j = f4;
-        this.k = f5;
-        this.l = z2;
-        this.m = i5;
-        this.n = i4;
-        this.o = f3;
-        this.p = i6;
-        this.q = f6;
-        this.r = i7;
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        CharSequence charSequence = this.a;
-        if (charSequence != null) {
-            bundle.putCharSequence(s, charSequence);
-            if (charSequence instanceof Spanned) {
-                Spanned spanned = (Spanned) charSequence;
-                String str = j83.a;
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (v0a v0aVar : (v0a[]) spanned.getSpans(0, spanned.length(), v0a.class)) {
-                    v0aVar.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString(v0a.c, v0aVar.a);
-                    bundle2.putInt(v0a.d, v0aVar.b);
-                    arrayList.add(j83.a(spanned, v0aVar, 1, bundle2));
-                }
-                for (ovb ovbVar : (ovb[]) spanned.getSpans(0, spanned.length(), ovb.class)) {
-                    ovbVar.getClass();
-                    Bundle bundle3 = new Bundle();
-                    bundle3.putInt(ovb.d, ovbVar.a);
-                    bundle3.putInt(ovb.e, ovbVar.b);
-                    bundle3.putInt(ovb.f, ovbVar.c);
-                    arrayList.add(j83.a(spanned, ovbVar, 2, bundle3));
-                }
-                for (mo5 mo5Var : (mo5[]) spanned.getSpans(0, spanned.length(), mo5.class)) {
-                    arrayList.add(j83.a(spanned, mo5Var, 3, null));
-                }
-                for (ryc rycVar : (ryc[]) spanned.getSpans(0, spanned.length(), ryc.class)) {
-                    rycVar.getClass();
-                    Bundle bundle4 = new Bundle();
-                    bundle4.putString(ryc.b, rycVar.a);
-                    arrayList.add(j83.a(spanned, rycVar, 4, bundle4));
-                }
-                if (!arrayList.isEmpty()) {
-                    bundle.putParcelableArrayList(t, arrayList);
-                }
-            }
+    @Override // q73
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((j73) frameLayout).f.o();
+                break;
+            case 1:
+                ((o73) frameLayout).h.o();
+                break;
+            default:
+                ((tn8) frameLayout).b.o();
+                break;
         }
-        bundle.putSerializable(u, this.b);
-        bundle.putSerializable(v, this.c);
-        bundle.putFloat(y, this.e);
-        bundle.putInt(z, this.f);
-        bundle.putInt(A, this.g);
-        bundle.putFloat(B, this.h);
-        bundle.putInt(C, this.i);
-        bundle.putInt(D, this.n);
-        bundle.putFloat(E, this.o);
-        bundle.putFloat(F, this.j);
-        bundle.putFloat(G, this.k);
-        bundle.putBoolean(I, this.l);
-        bundle.putInt(H, this.m);
-        bundle.putInt(J, this.p);
-        bundle.putFloat(K, this.q);
-        bundle.putInt(L, this.r);
-        return bundle;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // q73
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((j73) frameLayout).f.a.g(1, true);
+                break;
+            case 1:
+                ((o73) frameLayout).h.a.g(1, true);
+                break;
+            default:
+                ((tn8) frameLayout).b.a.g(1, true);
+                break;
         }
-        if (obj == null || h73.class != obj.getClass()) {
-            return false;
-        }
-        h73 h73Var = (h73) obj;
-        if (!TextUtils.equals(this.a, h73Var.a) || this.b != h73Var.b || this.c != h73Var.c) {
-            return false;
-        }
-        Bitmap bitmap = h73Var.d;
-        Bitmap bitmap2 = this.d;
-        if (bitmap2 == null) {
-            if (bitmap != null) {
-                return false;
-            }
-        } else if (bitmap == null || !bitmap2.sameAs(bitmap)) {
-            return false;
-        }
-        return this.e == h73Var.e && this.f == h73Var.f && this.g == h73Var.g && this.h == h73Var.h && this.i == h73Var.i && this.j == h73Var.j && this.k == h73Var.k && this.l == h73Var.l && this.m == h73Var.m && this.n == h73Var.n && this.o == h73Var.o && this.p == h73Var.p && this.q == h73Var.q && this.r == h73Var.r;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d, Float.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.g), Float.valueOf(this.h), Integer.valueOf(this.i), Float.valueOf(this.j), Float.valueOf(this.k), Boolean.valueOf(this.l), Integer.valueOf(this.m), Integer.valueOf(this.n), Float.valueOf(this.o), Integer.valueOf(this.p), Float.valueOf(this.q), Integer.valueOf(this.r));
+    @Override // q73
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                j73 j73Var = (j73) frameLayout;
+                g73 g73Var = j73Var.f;
+                boolean m = g73Var.m(-90.0f);
+                g73Var.i();
+                j73Var.d.invalidate();
+                return m;
+            case 1:
+                o73 o73Var = (o73) frameLayout;
+                g73 g73Var2 = o73Var.h;
+                boolean m2 = g73Var2.m(-90.0f);
+                g73Var2.i();
+                o73Var.e.invalidate();
+                return m2;
+            default:
+                sn8 sn8Var = ((tn8) frameLayout).a;
+                if (sn8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((dq8) sn8Var).a;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return photoViewer.J(-90.0f, false, null);
+        }
+    }
+
+    @Override // q73
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((j73) frameLayout).f.k();
+                break;
+            case 1:
+                ((o73) frameLayout).h.k();
+                break;
+            default:
+                ((tn8) frameLayout).b.k();
+                break;
+        }
+    }
+
+    @Override // q73
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((j73) frameLayout).f.setRotation(f);
+                break;
+            case 1:
+                ((o73) frameLayout).h.setRotation(f);
+                break;
+            default:
+                tn8 tn8Var = (tn8) frameLayout;
+                tn8Var.b.setRotation(f);
+                sn8 sn8Var = tn8Var.a;
+                if (sn8Var != null) {
+                    ((dq8) sn8Var).b(false);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,97 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class z8b extends FrameLayout {
-    public final cyb a;
-    public final Drawable b;
-    public final Drawable c;
-    public final TextView d;
-    public final jo e;
-    public SpannableString f;
-    public boolean h;
-    public int n;
-    public final gn r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z8b implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pcb b;
 
-    public z8b(Context context, cyb cybVar) {
-        super(context);
-        this.r = new gn(this, 0L, 500L, f73.h);
-        this.a = cybVar;
-        Drawable e = o40.e(context, R.drawable.star_small_outline);
-        this.b = e;
-        izb.x(this, e, gyb.b5, cybVar, PorterDuff.Mode.SRC_IN);
-        this.c = o40.e(context, R.drawable.star_small_inner);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.d = textView;
-        ft8.w(textView, 1, 15.0f);
-        izb.X(textView, gyb.A6, cybVar);
-        addView(textView, l3f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.e = joVar;
-        joVar.setTextSize(bm.M(15.0f));
-        izb.U(joVar, gyb.t6, cybVar);
-        joVar.setGravity(ki6.a0 ? 3 : 5);
-        addView(joVar, l3f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+    public /* synthetic */ z8b(pcb pcbVar, byte b) {
+        this.a = b;
+        this.b = pcbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.r.e(false, this.n);
-        float f = ki6.a0 ? -1.0f : 1.0f;
-        float M = bm.M(24.0f);
-        float M2 = bm.M(24.0f);
-        float M3 = bm.M(2.5f);
-        float width = ki6.a0 ? (getWidth() - bm.M(19.0f)) - M : bm.M(19.0f);
-        int ceil = (int) Math.ceil(e);
-        while (true) {
-            ceil--;
-            if (ceil < 0) {
+    @Override // yvc
+    public final void a(Object obj) {
+        TLRPC.Message message;
+        byte b = this.a;
+        pcb pcbVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).booleanValue();
+                pcbVar.dismiss();
                 break;
-            }
-            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * f) + width;
-            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
-            int i2 = (int) f2;
-            int i3 = (int) measuredHeight;
-            int i4 = (int) (f2 + M);
-            int i5 = (int) (measuredHeight + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
+            case 1:
+                if (((Boolean) obj).booleanValue()) {
+                    pcbVar.P0 = true;
+                }
+                pcbVar.dismiss();
+                break;
+            case 2:
+                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
+                if (stargiftupgradepreview != null) {
+                    pcbVar.q3 = stargiftupgradepreview.sample_attributes;
+                    pcbVar.r3 = stargiftupgradepreview.prices;
+                    pcbVar.s3 = stargiftupgradepreview.next_prices;
+                    pcbVar.c2();
+                    break;
+                } else {
+                    pcbVar.getClass();
+                    break;
+                }
+            default:
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                pcbVar.K2 = false;
+                pcbVar.L2 = true;
+                if (savedStarGift != null) {
+                    pcbVar.o3 = Boolean.valueOf(savedStarGift.unsaved);
+                    ug7 ug7Var = pcbVar.E2;
+                    if (ug7Var != null && (message = ug7Var.k) != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                            boolean z = tL_messageActionStarGiftUnique.saved;
+                            boolean z2 = !savedStarGift.unsaved;
+                            if (z != z2) {
+                                tL_messageActionStarGiftUnique.saved = z2;
+                            }
+                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                            boolean z3 = tL_messageActionStarGift.saved;
+                            boolean z4 = !savedStarGift.unsaved;
+                            if (z3 != z4) {
+                                tL_messageActionStarGift.saved = z4;
+                            }
+                        }
+                        pcbVar.i2(ug7Var, null);
+                        break;
+                    }
+                }
+                break;
         }
-        if (this.h) {
-            cyb cybVar = this.a;
-            Paint c = cybVar != null ? cybVar.c("paintDivider") : null;
-            if (c == null) {
-                c = gyb.h0;
-            }
-            canvas.drawRect(ki6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight(), c);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
     }
 }

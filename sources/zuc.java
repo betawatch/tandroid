@@ -1,56 +1,60 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class zuc extends View {
-    public final Paint a;
-    public final rd0 b;
-    public xub c;
+public final class zuc extends msc {
+    public final yuc e;
 
-    public zuc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-14538189);
-        rd0 rd0Var = new rd0(this, false);
-        this.b = rd0Var;
-        rd0Var.p = bm.M(100.0f);
-        rd0Var.o = bm.M(30.0f);
-        rd0Var.x = false;
-        rd0Var.s = bm.M(24.0f);
-        rd0Var.h(bm.M(18.0f));
-        rd0Var.t = 0.58f;
+    public zuc(yuc yucVar) {
+        this.e = yucVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            return;
-        }
-        float M = bm.M(4.0f);
-        rd0 rd0Var = this.b;
-        float c = rd0Var.c() + M + bm.M(7.0f) + this.c.c + bm.M(13.0f);
-        float M2 = bm.M(30.0f);
-        RectF rectF = bm.P;
-        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
-        float f = M2 / 2.0f;
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        canvas.save();
-        canvas.translate(rectF.left + bm.M(4.0f), 0.0f);
-        rd0Var.g(canvas);
-        canvas.translate(rd0Var.A + bm.M(7.0f), 0.0f);
-        this.c.c(0.0f, f, 1.0f, -1, canvas);
-        canvas.restore();
+    @Override // msc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.fragmentView = super.createView(context);
+        this.a.y1();
+        this.a.setSectionsDrawBackground(true);
+        this.a.i(new bt1((byte) 17));
+        return this.fragmentView;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(30.0f));
+    @Override // msc
+    public final void g0(ArrayList arrayList, ksc kscVar) {
+        bvc.d(this.e, arrayList);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final bn9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // msc
+    public final CharSequence h0() {
+        return on6.M0(2131750466, null);
+    }
+
+    @Override // msc
+    public final void i0(zqc zqcVar, View view) {
+        bvc.b(this.e, zqcVar);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // msc
+    public final boolean j0(zqc zqcVar, View view) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

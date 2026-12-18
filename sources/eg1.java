@@ -1,245 +1,244 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class eg1 {
+    public final /* synthetic */ byte a;
+    public byte[] b;
+    public int c;
+    public int d;
+    public int e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class eg1 extends FrameLayout implements zxb {
-    public final gn E;
-    public float F;
-    public ValueAnimator G;
-    public boolean H;
-    public boolean I;
-    public final gn J;
-    public boolean a;
-    public final cyb b;
-    public final yva c;
-    public final ImageView d;
-    public final nk2 e;
-    public final jo f;
-    public final Drawable[] h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public TLRPC.TL_username w;
-    public boolean x;
-    public long y;
-
-    public eg1(Context context, cyb cybVar) {
-        super(context);
-        this.a = false;
-        this.E = new gn(300L, this, f73.f);
-        this.J = new gn(400L, this, f73.h);
-        this.b = cybVar;
-        izb.h(gyb.X5, cybVar, this);
-        yva yvaVar = new yva(getContext());
-        this.c = yvaVar;
-        yvaVar.setTextSize(16);
-        izb.W(yvaVar, gyb.A6, cybVar);
-        yvaVar.setEllipsizeByGradient(true);
-        addView(yvaVar, l3f.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
-        ImageView imageView = new ImageView(getContext());
-        this.d = imageView;
-        nk2 nk2Var = new nk2(bm.M(7.0f), bm.M(1.35f), gyb.u0(gyb.h6, cybVar));
-        this.e = nk2Var;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageDrawable(nk2Var);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(0);
-        nk2Var.setBounds(0, 0, bm.M(14.0f), bm.M(14.0f));
-        addView(imageView, l3f.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
-        jo joVar = new jo(getContext(), false, true, true);
-        this.f = joVar;
-        joVar.setTextColor(gyb.u0(gyb.t6, cybVar));
-        joVar.b(0.4f, 120L, f73.g);
-        joVar.setTextSize(bm.M(13.0f));
-        addView(joVar, l3f.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
-        Drawable[] drawableArr = {context.getDrawable(R.drawable.msg_link_1).mutate(), context.getDrawable(R.drawable.msg_link_2).mutate()};
-        this.h = drawableArr;
-        Drawable drawable = drawableArr[0];
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        drawable.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        drawableArr[1].setColorFilter(new PorterDuffColorFilter(-1, mode));
-        ig1.I.setColor(gyb.u0(gyb.xi, cybVar));
-        ig1.J.setColor(gyb.u0(gyb.P8, cybVar));
+    public eg1(int i, int i2) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = new byte[(i2 << 1) - 1];
+        this.e = 0;
     }
 
-    public final void a(TLRPC.TL_username tL_username, boolean z, boolean z2, long j) {
-        this.w = tL_username;
-        this.x = z;
-        this.y = j;
-        invalidate();
-        if (this.w == null) {
-            this.H = false;
-            this.I = false;
+    public final void a() {
+        int i;
+        int i2 = this.c;
+        nif.q(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
+    }
+
+    public final int b() {
+        return ((this.e - this.c) << 3) - this.d;
+    }
+
+    public final void c() {
+        if (this.d == 0) {
             return;
         }
-        this.H = tL_username.active;
-        byte b = 1;
-        this.I = j == 0 && tL_username.editable;
-        b(tL_username.username);
-        boolean z3 = this.a;
-        boolean z4 = this.I;
-        jo joVar = this.f;
-        if (z3) {
-            joVar.c(ki6.M0(z4 ? 2131743204 : this.H ? 2131743205 : 2131743203, null), z2, !this.H);
-        } else {
-            joVar.c(ki6.M0(z4 ? 2131743208 : this.H ? 2131743209 : 2131743207, null), z2, !this.H);
+        this.d = 0;
+        this.c++;
+        a();
+    }
+
+    public final int d() {
+        nif.q(this.d == 0);
+        return this.c;
+    }
+
+    public final boolean e() {
+        switch (this.a) {
+            case 1:
+                boolean z = (this.b[this.c] & (128 >> this.d)) != 0;
+                m();
+                return z;
+            default:
+                boolean z2 = (((this.b[this.d] & 255) >> this.e) & 1) == 1;
+                n(1);
+                return z2;
         }
-        boolean z5 = this.H || this.I;
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
+    }
+
+    public final int f(int i) {
+        switch (this.a) {
+            case 1:
+                if (i == 0) {
+                    return 0;
+                }
+                this.d += i;
+                int i2 = 0;
+                while (true) {
+                    int i3 = this.d;
+                    if (i3 <= 8) {
+                        byte[] bArr = this.b;
+                        int i4 = this.c;
+                        int i5 = (i2 | ((bArr[i4] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
+                        if (i3 == 8) {
+                            this.d = 0;
+                            this.c = i4 + 1;
+                        }
+                        a();
+                        return i5;
+                    }
+                    int i6 = i3 - 8;
+                    this.d = i6;
+                    byte[] bArr2 = this.b;
+                    int i7 = this.c;
+                    this.c = i7 + 1;
+                    i2 |= (bArr2[i7] & 255) << i6;
+                }
+            default:
+                int i8 = this.d;
+                int min = Math.min(i, 8 - this.e);
+                byte[] bArr3 = this.b;
+                int i9 = i8 + 1;
+                int i10 = ((bArr3[i8] & 255) >> this.e) & (v18.d4 >> (8 - min));
+                while (min < i) {
+                    i10 |= (bArr3[i9] & 255) << min;
+                    min += 8;
+                    i9++;
+                }
+                int i11 = i10 & ((-1) >>> (32 - i));
+                n(i);
+                return i11;
         }
-        if (z2) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, z5 ? 1.0f : 0.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new dg1(this, b));
-            this.G.setDuration(120L);
-            this.G.setInterpolator(f73.g);
-            this.G.start();
+    }
+
+    public final void g(int i, byte[] bArr) {
+        int i2 = i >> 3;
+        for (int i3 = 0; i3 < i2; i3++) {
+            byte[] bArr2 = this.b;
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            byte b = bArr2[i4];
+            int i6 = this.d;
+            byte b2 = (byte) (b << i6);
+            bArr[i3] = b2;
+            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
+        }
+        int i7 = i & 7;
+        if (i7 == 0) {
             return;
         }
-        this.F = z5 ? 1.0f : 0.0f;
-        int i = gyb.t6;
-        cyb cybVar = this.b;
-        int f = hp2.f(this.F, gyb.u0(i, cybVar), gyb.u0(gyb.h6, cybVar));
-        this.e.b(f);
-        joVar.setTextColor(f);
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.xi));
-        hashSet.add(Integer.valueOf(gyb.P8));
-        hashSet.add(Integer.valueOf(gyb.t6));
-        hashSet.add(Integer.valueOf(gyb.h6));
-    }
-
-    public final void b(String str) {
-        if (this.I) {
-            str = getUsernameEditable();
+        byte b3 = (byte) (bArr[i2] & (v18.d4 >> i7));
+        bArr[i2] = b3;
+        int i8 = this.d;
+        if (i8 + i7 > 8) {
+            byte[] bArr3 = this.b;
+            int i9 = this.c;
+            this.c = i9 + 1;
+            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
+            i8 -= 8;
+            this.d = i8;
         }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        yva yvaVar = this.c;
-        if (!isEmpty) {
-            yvaVar.l("@" + str, false);
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
-            SpannableString spannableString = new SpannableString(ki6.M0(2131743206, null));
-            spannableString.setSpan(new fs4(gyb.B6, this.b), 0, spannableString.length(), 33);
-            spannableStringBuilder.append((CharSequence) spannableString);
-            yvaVar.l(spannableStringBuilder, false);
+        int i10 = i8 + i7;
+        this.d = i10;
+        byte[] bArr4 = this.b;
+        int i11 = this.c;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
+        if (i10 == 8) {
+            this.d = 0;
+            this.c = i11 + 1;
         }
+        a();
     }
 
-    public String getUsernameEditable() {
-        return null;
+    public final long h(int i) {
+        if (i <= 32) {
+            int f = f(i);
+            String str = ovc.a;
+            return f & 4294967295L;
+        }
+        int f2 = f(i - 32);
+        int f3 = f(32);
+        String str2 = ovc.a;
+        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        super.onDraw(canvas);
-        float e = this.J.e(false, this.H ? 1.0f : 0.0f);
-        Drawable[] drawableArr = this.h;
-        if (e < 1.0f) {
-            f2 = 0.0f;
-            canvas.drawCircle(bm.M(35.0f), bm.M(29.0f), bm.M(16.0f), ig1.J);
-            drawableArr[1].setAlpha((int) ((1.0f - e) * 255.0f));
-            f = 255.0f;
-            drawableArr[1].setBounds(ds1.A(2, bm.M(35.0f), drawableArr[1]), ds1.z(2, bm.M(29.0f), drawableArr[1]), ds1.x(2, bm.M(35.0f), drawableArr[1]), ds1.m(2, bm.M(29.0f), drawableArr[1]));
-            drawableArr[1].draw(canvas);
-        } else {
-            f = 255.0f;
-            f2 = 0.0f;
-        }
-        if (e > f2) {
-            Paint paint = ig1.I;
-            int i = (int) (e * f);
-            paint.setAlpha(i);
-            canvas.drawCircle(bm.M(35.0f), bm.M(29.0f), bm.M(16.0f) * e, paint);
-            drawableArr[0].setAlpha(i);
-            drawableArr[0].setBounds(ds1.A(2, bm.M(35.0f), drawableArr[0]), ds1.z(2, bm.M(29.0f), drawableArr[0]), ds1.x(2, bm.M(35.0f), drawableArr[0]), ds1.m(2, bm.M(29.0f), drawableArr[0]));
-            drawableArr[0].draw(canvas);
-        }
-        float e2 = this.E.e(false, this.x ? 1.0f : f2);
-        if (e2 > f2) {
-            int alpha = gyb.h0.getAlpha();
-            gyb.h0.setAlpha((int) (alpha * e2));
-            canvas.drawRect(bm.M(70.0f), getHeight() - 1, getWidth(), getHeight(), gyb.h0);
-            gyb.h0.setAlpha(alpha);
-        }
-        Paint paint2 = ig1.K;
-        paint2.setColor(gyb.v0(null, gyb.Di, false));
-        paint2.setAlpha((int) (paint2.getAlpha() * e));
-        RectF rectF = bm.P;
-        rectF.set(getWidth() - bm.M(37.0f), bm.M(25.0f), getWidth() - bm.M(21.0f), bm.M(27.0f));
-        canvas.drawRoundRect(rectF, bm.M(0.3f), bm.M(0.3f), paint2);
-        rectF.set(getWidth() - bm.M(37.0f), bm.M(31.0f), getWidth() - bm.M(21.0f), bm.M(33.0f));
-        canvas.drawRoundRect(rectF, bm.M(0.3f), bm.M(0.3f), paint2);
+    public final void i(int i, byte[] bArr) {
+        nif.q(this.d == 0);
+        System.arraycopy(this.b, this.c, bArr, 0, i);
+        this.c += i;
+        a();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), TLObject.FLAG_30));
+    public final void j(int i, byte[] bArr) {
+        this.b = bArr;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
     }
 
-    public void setLoading(boolean z) {
-        if (this.r != z) {
-            this.r = z;
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            byte b = 0;
-            this.d.setVisibility(0);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new dg1(this, b));
-            this.s.addListener(new a8((byte) 12, this, z));
-            this.s.setInterpolator(f73.g);
-            this.s.setDuration(200L);
-            this.s.start();
+    public final void k(jd8 jd8Var) {
+        j(jd8Var.c, jd8Var.a);
+        l(jd8Var.b << 3);
+    }
+
+    public final void l(int i) {
+        int i2 = i / 8;
+        this.c = i2;
+        this.d = i - (i2 << 3);
+        a();
+    }
+
+    public final void m() {
+        int i = this.d + 1;
+        this.d = i;
+        if (i == 8) {
+            this.d = 0;
+            this.c++;
+        }
+        a();
+    }
+
+    public final void n(int i) {
+        int i2;
+        switch (this.a) {
+            case 1:
+                int i3 = i / 8;
+                int i4 = this.c + i3;
+                this.c = i4;
+                int i5 = (i - (i3 << 3)) + this.d;
+                this.d = i5;
+                if (i5 > 7) {
+                    this.c = i4 + 1;
+                    this.d = i5 - 8;
+                }
+                a();
+                break;
+            default:
+                int i6 = i / 8;
+                int i7 = this.d + i6;
+                this.d = i7;
+                int i8 = (i - (i6 << 3)) + this.e;
+                this.e = i8;
+                if (i8 > 7) {
+                    i7++;
+                    this.d = i7;
+                    i8 -= 8;
+                    this.e = i8;
+                }
+                nif.q(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                break;
         }
     }
 
-    @Override // zxb
-    public final void updateColors() {
-        nk2 nk2Var;
-        jo joVar;
-        cyb cybVar = this.b;
-        try {
-            ig1.I.setColor(gyb.u0(gyb.xi, cybVar));
-            ig1.J.setColor(gyb.u0(gyb.P8, cybVar));
-            ValueAnimator valueAnimator = this.G;
-            if ((valueAnimator == null || !valueAnimator.isRunning()) && (nk2Var = this.e) != null && (joVar = this.f) != null) {
-                int f = hp2.f(this.F, gyb.u0(gyb.t6, cybVar), gyb.u0(gyb.h6, cybVar));
-                nk2Var.b(f);
-                joVar.setTextColor(f);
-            }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    public final void o(int i) {
+        nif.q(this.d == 0);
+        this.c += i;
+        a();
+    }
+
+    public eg1(byte[] bArr) {
+        this.a = (byte) 2;
+        this.b = bArr;
+        this.c = bArr.length;
+    }
+
+    public eg1(int i, byte[] bArr) {
+        this.a = (byte) 1;
+        this.b = bArr;
+        this.e = i;
+    }
+
+    public eg1() {
+        this.a = (byte) 1;
+        this.b = ovc.b;
     }
 }

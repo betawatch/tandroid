@@ -1,27 +1,25 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ula extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final Context getContext() {
-        return bm.X(LaunchActivity.I1);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ula extends FrameLayout {
+    public final /* synthetic */ float a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ula(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e, kx5
-    public final Activity getParentActivity() {
-        Activity X = bm.X(a.b);
-        return X == null ? LaunchActivity.I1 : X;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

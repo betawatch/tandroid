@@ -1,31 +1,54 @@
 // default package
 
+import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class az0 extends FrameLayout implements nz0 {
-    public final nz0 a;
+public final class az0 extends hz0 {
+    public final /* synthetic */ jz0 L;
 
-    public az0(nz0 nz0Var) {
-        super(nz0Var.getContext());
-        this.a = nz0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public az0(jz0 jz0Var, Context context) {
+        super(jz0Var, context);
+        this.L = jz0Var;
     }
 
-    @Override // nz0
-    public RectF getRect() {
-        return this.a.getRect();
+    @Override // hz0, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.L.R(canvas);
     }
 
-    @Override // nz0
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
+    @Override // hz0, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return true;
+        }
     }
 
-    @Override // nz0
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new f00((byte) 3));
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        jz0 jz0Var = this.L;
+        jz0Var.f = null;
+        jz0Var.c.requestApplyInsets();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
     }
 }

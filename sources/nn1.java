@@ -1,124 +1,89 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nn1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ db7 c;
+    public final /* synthetic */ zw1 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ nn1(gw1 gw1Var, db7 db7Var, byte b) {
-        this.a = b;
-        this.b = gw1Var;
-        this.c = db7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nn1(zw1 zw1Var, int i) {
+        this.a = (byte) 4;
+        this.b = zw1Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        TLRPC.WebPage webPage;
-        int i;
-        boolean z;
+        bf2 bf2Var;
+        ug7 messageObject;
         byte b = this.a;
-        gw1 gw1Var = this.b;
-        byte b2 = 0;
-        db7 db7Var = this.c;
+        boolean z = this.c;
+        zw1 zw1Var = this.b;
         switch (b) {
             case 0:
-                db7 db7Var2 = this.c;
-                TLRPC.MessageMedia messageMedia = db7Var2.k.media;
-                if (messageMedia != null && (webPage = messageMedia.webpage) != null && webPage.cached_page != null) {
-                    z02 z02Var = gw1Var.c4;
-                    if (z02Var != null) {
-                        String str = webPage.url;
-                        me4 me4Var = z02Var.n;
-                        long uptimeMillis = SystemClock.uptimeMillis();
-                        if (str == null || !str.equals(me4Var.a) || uptimeMillis - me4Var.b >= 1000) {
-                            me4Var.a = str;
-                            me4Var.b = uptimeMillis;
-                            z02Var.a(db7Var2, "open_iv", null, null, false);
+                zw1Var.e = zw1Var.getMessagesController().M0(Long.valueOf(zw1Var.e.id));
+                if (zw1Var.c8()) {
+                    TLRPC.Chat chat = zw1Var.e;
+                    if (chat.in_news || !dg2.r0(chat)) {
+                        zw1Var.Bb = false;
+                        if (z && !zw1Var.e.in_news) {
+                            zw1Var.V4(true, false, true);
+                            break;
+                        } else {
+                            zw1Var.fc(zw1Var.e.in_news ? 2131752490 : 2131752492);
+                            if (z && zw1Var.e.in_news) {
+                                ko1 ko1Var = zw1Var.Gb;
+                                if (zw1Var.c8() && !zw1Var.isFinishing()) {
+                                    zw1Var.Cb = true;
+                                    cm.r(ko1Var);
+                                    cm.g3(ko1Var, 3000L);
+                                }
+                            }
                         }
                     }
-                    LaunchActivity launchActivity = LaunchActivity.I1;
-                    if (launchActivity == null || launchActivity.O() == null || LaunchActivity.I1.O().k(db7Var2) == null) {
-                        gw1Var.createArticleViewer(false).L(db7Var2, null, null, null);
-                        break;
-                    }
                 }
+                zw1Var.Vc(zw1Var.Cb);
                 break;
             case 1:
-                gw1 gw1Var2 = this.b;
-                gw1Var2.getClass();
-                gw1Var2.qb(db7Var.f1(), 0, true, 0, true, 0, null, null, new oo1(gw1Var2, b2));
-                if (gw1Var2.z6.isEmpty()) {
-                    gw1Var2.mc(false);
-                    break;
-                }
+                zw1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
                 break;
             case 2:
-                gw1Var.getMessagesController().M3(gw1Var.e, gw1Var.f, db7Var.f1(), true, false, false);
-                gw1Var.P3 = null;
+                zw1Var.getNotificationsController().G(zw1Var.o6, 0L, !z);
+                zw1Var.Vc(false);
+                zw1Var.fc(z ? 2131752304 : 2131752382);
                 break;
             case 3:
-                if (!db7.N4(db7Var.k)) {
-                    MediaController.y().Q(db7Var);
-                    break;
-                } else {
-                    gw1Var.ta(null, db7Var);
-                    break;
-                }
+                zw1Var.getMessagesController().b(!z ? 1 : 0, 0, zw1Var.o6);
+                zw1Var.fc(z ? 2131752234 : 2131752427);
+                break;
             case 4:
-                int O1 = db7Var.O1();
-                TLRPC.Message message = db7Var.k;
-                int i2 = message.id;
-                long B0 = db7.B0(message);
-                gw1 gw1Var3 = this.b;
-                gw1Var3.qb(O1, i2, true, B0 == gw1Var3.d7 ? 1 : 0, false, 0, null, ((TLRPC.TL_messageActionPollAppendAnswer) db7Var.k.action).answer.option, null);
-                break;
-            case 5:
-                int O12 = db7Var.O1();
-                TLRPC.Message message2 = db7Var.k;
-                int i3 = message2.id;
-                long B02 = db7.B0(message2);
-                gw1 gw1Var4 = this.b;
-                gw1Var4.qb(O12, i3, true, B02 == gw1Var4.d7 ? 1 : 0, false, 0, null, null, null);
-                break;
-            case 6:
-                int O13 = db7Var.O1();
-                TLRPC.Message message3 = db7Var.k;
-                int i4 = message3.id;
-                long B03 = db7.B0(message3);
-                gw1 gw1Var5 = this.b;
-                gw1Var5.k(O13, i4, true, B03 != gw1Var5.d7 ? 0 : 1, false, 0);
-                break;
-            case 7:
-                TLRPC.Message message4 = db7Var.k;
-                int i5 = message4.ttl;
-                if (i5 != Integer.MAX_VALUE) {
-                    i = i5;
-                    z = true;
-                } else {
-                    i = 0;
-                    z = false;
+                xs1 xs1Var = zw1Var.D0;
+                if (xs1Var != null) {
+                    int childCount = xs1Var.getChildCount();
+                    for (int i = 0; i < childCount; i++) {
+                        View childAt = zw1Var.D0.getChildAt(i);
+                        if ((childAt instanceof bf2) && (messageObject = (bf2Var = (bf2) childAt).getMessageObject()) != null && messageObject.T(zw1Var.Y3)) {
+                            bf2Var.Q3(z ? 1 : 0, true, true);
+                        }
+                    }
                 }
-                message4.destroyTime = gw1Var.getConnectionsManager().getCurrentTime() + i;
-                db7Var.k.destroyTimeMillis = gw1Var.getConnectionsManager().getCurrentTimeMillis() + (i * 1000);
-                if (gw1Var.h == null) {
-                    gw1Var.getMessagesController().y3(gw1Var.l6, db7Var.f1(), null, i, 0L, z);
-                    break;
-                } else {
-                    gw1Var.getMessagesController().x3(gw1Var.l6, i, db7Var.k.random_id);
-                    break;
-                }
+                zw1Var.Y3 = null;
+                break;
             default:
-                m41.b0(gw1Var).c(ki6.M0(2131754481, null)).j();
-                gw1Var.Xa(db7Var);
-                gw1Var.Za(db7Var);
+                zw1Var.od(0, z);
                 break;
         }
+    }
+
+    public /* synthetic */ nn1(zw1 zw1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = zw1Var;
+        this.c = z;
     }
 }

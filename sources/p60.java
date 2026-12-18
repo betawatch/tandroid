@@ -1,38 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class p60 implements iz7 {
-    public static final p60 a = new p60();
-    public static final se4 b = se4.c("sdkVersion");
-    public static final se4 c = se4.c("model");
-    public static final se4 d = se4.c("hardware");
-    public static final se4 e = se4.c("device");
-    public static final se4 f = se4.c("product");
-    public static final se4 g = se4.c("osBuild");
-    public static final se4 h = se4.c("manufacturer");
-    public static final se4 i = se4.c("fingerprint");
-    public static final se4 j = se4.c("locale");
-    public static final se4 k = se4.c("country");
-    public static final se4 l = se4.c("mccMnc");
-    public static final se4 m = se4.c("applicationBuild");
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        wk wkVar = (wk) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, ((f90) wkVar).a);
-        f90 f90Var = (f90) wkVar;
-        jz7Var.a(c, f90Var.b);
-        jz7Var.a(d, f90Var.c);
-        jz7Var.a(e, f90Var.d);
-        jz7Var.a(f, f90Var.e);
-        jz7Var.a(g, f90Var.f);
-        jz7Var.a(h, f90Var.g);
-        jz7Var.a(i, f90Var.h);
-        jz7Var.a(j, f90Var.i);
-        jz7Var.a(k, f90Var.j);
-        jz7Var.a(l, f90Var.k);
-        jz7Var.a(m, f90Var.l);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class p60 {
+    public BiometricPrompt$AuthenticationCallback a;
+    public sud b;
+    public final fl0 c;
+
+    public p60(fl0 fl0Var) {
+        this.c = fl0Var;
     }
 }

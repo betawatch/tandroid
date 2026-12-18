@@ -3,25 +3,21 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class e8e extends c4 {
-    public static final Parcelable.Creator<e8e> CREATOR = new m5e((byte) 10);
+    public static final Parcelable.Creator<e8e> CREATOR = new k6e((byte) 10);
     public final int a;
-    public final boolean b;
 
-    public e8e(int i, boolean z) {
+    public e8e(int i) {
         this.a = i;
-        this.b = z;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        q9f.s(parcel, r);
+        hkf.s(parcel, r);
     }
 }

@@ -1,77 +1,76 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Pair;
-import org.telegram.tgnet.ResultCallback;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d24 implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+public final class d24 extends zd4 {
+    public final g4b X;
+    public final /* synthetic */ e24 Y;
 
-    public /* synthetic */ d24(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d24(e24 e24Var) {
+        super(100, true);
+        this.Y = e24Var;
+        this.X = new g4b();
+        this.O = new ws0(this, (byte) 4);
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        int i;
-        long j;
-        byte b = this.a;
-        long j2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ResultCallback resultCallback = (ResultCallback) obj2;
-                b6d b6dVar = (b6d) obj;
-                if (resultCallback != null) {
-                    resultCallback.onComplete(new Pair(Long.valueOf(j2), b6dVar));
-                    break;
+    @Override // zd4
+    public final g4b B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize x;
+        int i2;
+        int i3;
+        g4b g4bVar = this.X;
+        g4bVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
                 }
-                break;
-            case 1:
-                tcb tcbVar = (tcb) obj2;
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null) {
-                    uv7.f(ilc.t0).d(new kw6((Object) tcbVar, (Object) tL_messages_emojiGroups, this.b, (byte) 29));
-                    break;
-                }
-                break;
-            case 2:
-                xjb xjbVar = (xjb) obj2;
-                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
-                de deVar = xjbVar.H;
-                if (deVar != null) {
-                    deVar.b(350L);
-                    xjbVar.H = null;
-                }
-                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
-                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
-                    while (i < tL_channels_channelParticipants.participants.size()) {
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                        TLRPC.Peer peer = channelParticipant.peer;
-                        if (peer != null) {
-                            j = si3.n(peer);
-                            i = j < 0 ? i + 1 : 0;
-                        } else {
-                            j = channelParticipant.user_id;
-                        }
-                        tL_chatParticipant.user_id = j;
-                        tL_chatParticipants.participants.add(tL_chatParticipant);
-                    }
-                    xjbVar.e(j2, tL_chatParticipants);
-                    break;
-                }
-                break;
-            default:
-                bm.g3(new kwc((jyc) obj2, (String) obj, (byte) 1), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
-                break;
+            }
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                g4bVar.c = true;
+                return g4bVar;
+            }
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
         }
+        g4bVar.b = 100.0f;
+        g4bVar.a = 100.0f;
+        g4bVar.c = false;
+        if (document != null && (x = kj4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            g4bVar.a = i2;
+            g4bVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    g4bVar.a = documentAttribute.w;
+                    g4bVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return g4bVar;
+    }
+
+    @Override // nn9
+    public final int z() {
+        return A();
     }
 }

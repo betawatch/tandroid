@@ -1,64 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class u3c extends yd2 {
-    private final Path je;
-    public final Paint ke;
-    public final /* synthetic */ int le;
-    public final /* synthetic */ int me;
-    public final /* synthetic */ int ne;
-    public final /* synthetic */ w3c oe;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class u3c extends c4 {
+    public static final Parcelable.Creator<u3c> CREATOR = new s7f((byte) 16);
+    public String a;
+    public String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u3c(w3c w3cVar, Context context, int i, cyb cybVar, int i2, int i3, int i4) {
-        super(context, i, false, null, cybVar);
-        this.oe = w3cVar;
-        this.le = i2;
-        this.me = i3;
-        this.ne = i4;
-        this.je = new Path();
-        this.ke = new Paint(1);
-    }
-
-    @Override // yd2
-    public final void i1(Canvas canvas) {
-        this.V4 = 0;
-        this.W4 = this.T4.size() - 1;
-        super.i1(canvas);
-    }
-
-    @Override // yd2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int e2 = e2(this.le);
-        float W1 = W1(e2);
-        float V1 = V1(e2);
-        RectF rectF = bm.P;
-        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
-        this.je.rewind();
-        this.je.addRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), Path.Direction.CW);
-        Paint paint = this.ke;
-        paint.setColor(0);
-        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), gyb.p1(this.oe.y * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
-        canvas.clipPath(this.je);
-        c1(canvas);
-        canvas.restore();
-    }
-
-    @Override // yd2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.me, this.ne);
-    }
-
-    @Override // yd2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 2, this.a);
+        hkf.l(parcel, 3, this.b);
+        hkf.s(parcel, r);
     }
 }

@@ -1,18 +1,34 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class n26 extends xg9 {
-    public final /* synthetic */ q26 a;
+public interface n26 {
+    boolean B();
 
-    public n26(q26 q26Var) {
-        this.a = q26Var;
-    }
+    boolean C(int[] iArr);
 
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.C0();
-    }
+    void K(p07 p07Var, byc bycVar, boolean z, int i, boolean z2, long j);
+
+    boolean O();
+
+    boolean T(int[] iArr);
+
+    void Z(ArrayList arrayList);
+
+    float g();
+
+    int getClassGuid();
+
+    View getFragmentView();
+
+    Activity getParentActivity();
+
+    void u(Bitmap bitmap);
+
+    boolean z();
 }

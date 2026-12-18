@@ -1,73 +1,93 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.widget.OverScroller;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class s56 extends FrameLayout {
-    public final RadioButton a;
-    public final TextView b;
-    public final TextView c;
-    public boolean d;
-    public hi6 e;
-    public final byte f;
+public final class s56 implements View.OnTouchListener {
+    public boolean a;
+    public boolean b;
+    public float c;
+    public float d;
+    public VelocityTracker e;
+    public final /* synthetic */ OverScroller f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ Runnable[] n;
+    public final /* synthetic */ View.OnTouchListener r;
+    public final /* synthetic */ y56 s;
 
-    public s56(Context context) {
-        super(context);
-        this.f = (byte) 62;
-        if (gyb.h0 == null) {
-            gyb.N(context);
+    public s56(y56 y56Var, OverScroller overScroller, int i, Runnable[] runnableArr, View.OnTouchListener onTouchListener) {
+        this.s = y56Var;
+        this.f = overScroller;
+        this.h = i;
+        this.n = runnableArr;
+        this.r = onTouchListener;
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        y56 y56Var = this.s;
+        u56 u56Var = y56Var.E;
+        int actionMasked = motionEvent.getActionMasked();
+        OverScroller overScroller = this.f;
+        if (actionMasked == 0) {
+            boolean z = (u56Var == null || ((motionEvent.getX() > 0.0f ? 1 : (motionEvent.getX() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getX() > ((float) view.getWidth()) ? 1 : (motionEvent.getX() == ((float) view.getWidth()) ? 0 : -1)) < 0 && (motionEvent.getY() > 0.0f ? 1 : (motionEvent.getY() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getY() > ((float) view.getHeight()) ? 1 : (motionEvent.getY() == ((float) view.getHeight()) ? 0 : -1)) < 0)) ? false : true;
+            this.a = z;
+            if (z) {
+                overScroller.forceFinished(true);
+                this.b = false;
+                float rawY = motionEvent.getRawY();
+                this.d = rawY;
+                this.c = rawY;
+                VelocityTracker velocityTracker2 = this.e;
+                if (velocityTracker2 != null) {
+                    velocityTracker2.recycle();
+                }
+                VelocityTracker obtain = VelocityTracker.obtain();
+                this.e = obtain;
+                obtain.addMovement(motionEvent);
+                return true;
+            }
+        } else if (this.a) {
+            VelocityTracker velocityTracker3 = this.e;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+            }
+            float rawY2 = motionEvent.getRawY();
+            if (actionMasked == 2) {
+                if (!this.b && Math.abs(rawY2 - this.c) > this.h) {
+                    this.b = true;
+                    this.d = rawY2;
+                }
+                if (this.b && u56Var != null) {
+                    y56Var.e0 = Math.max(0.0f, Math.min(y56Var.d0, (y56Var.e0 + this.d) - rawY2));
+                    this.d = rawY2;
+                    u56Var.invalidate();
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                this.a = false;
+                boolean z2 = this.b;
+                if (z2 && (velocityTracker = this.e) != null && u56Var != null) {
+                    velocityTracker.computeCurrentVelocity(1000);
+                    overScroller.fling(0, (int) y56Var.e0, 0, (int) (-this.e.getYVelocity()), 0, 0, 0, (int) y56Var.d0);
+                    u56Var.postOnAnimation(this.n[0]);
+                } else if (actionMasked == 1 && !z2) {
+                    y56Var.v();
+                }
+                VelocityTracker velocityTracker4 = this.e;
+                if (velocityTracker4 != null) {
+                    velocityTracker4.recycle();
+                    this.e = null;
+                    return true;
+                }
+            }
         }
-        setWillNotDraw(false);
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(bm.M(20.0f));
-        izb.O(radioButton, gyb.x5, gyb.y5, null);
-        boolean z = ki6.a0;
-        addView(radioButton, l3f.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        izb.X(textView, gyb.d5, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((ki6.a0 ? 5 : 3) | 16);
-        boolean z2 = ki6.a0;
-        addView(textView, l3f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        izb.X(textView2, gyb.l5, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((ki6.a0 ? 5 : 3) | 16);
-        boolean z3 = ki6.a0;
-        addView(textView2, l3f.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
-    }
-
-    public hi6 getCurrentLocale() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            boolean z = ki6.a0;
-            byte b = this.f;
-            canvas.drawLine(z ? 0.0f : bm.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? bm.M(b - 3) : 0), getMeasuredHeight() - 1, gyb.h0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+        View.OnTouchListener onTouchListener = this.r;
+        return onTouchListener != null && onTouchListener.onTouch(view, motionEvent);
     }
 }

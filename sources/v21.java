@@ -1,85 +1,64 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import j$.util.Objects;
+import java.util.Arrays;
+import java.util.List;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class v21 implements View.OnLayoutChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ e41 b;
+public abstract class v21 {
+    public static final List a = Arrays.asList(new t21(), new o21(), new q21(), new s21(), new p21(), new r21());
 
-    public v21(e41 e41Var, boolean z) {
-        this.b = e41Var;
-        this.a = z;
+    public float a() {
+        return 0.85f;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        a31 a31Var;
-        e41 e41Var = this.b;
-        i31 i31Var = e41Var.e;
-        i31Var.removeOnLayoutChangeListener(this);
-        if (e41Var.m) {
-            i31Var.onShow();
-            e eVar = e41Var.g;
-            boolean z = this.a;
-            if (z && (eVar instanceof usc)) {
-                eVar = ((usc) eVar).d0();
-            }
-            FrameLayout frameLayout = e41Var.h;
-            if (eVar == null || (a31Var = eVar.getBulletinDelegate()) == null) {
-                if (frameLayout != null) {
-                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
-                    if (tag instanceof a31) {
-                        a31Var = (a31) tag;
-                    }
-                }
-                a31Var = null;
-            }
-            e41Var.q = a31Var;
-            byte b = 1;
-            if (a31Var == null && eVar != null) {
-                a31Var = new ih0(eVar, b);
-                e41Var.q = a31Var;
-            }
-            pza pzaVar = e41Var.d;
-            if (pzaVar == null || !pzaVar.f) {
-                e41Var.p = a31Var != null ? a31Var.e(e41Var.a) : 0;
-            }
-            a31 a31Var2 = e41Var.q;
-            if (a31Var2 != null) {
-                a31Var2.g(e41Var);
-            }
-            if (eVar != null) {
-                eVar.setupBulletinGlass(e41Var);
-            }
-            if (oj7.e1().getBoolean("view_animations", true) && !e41Var.t) {
-                if (i31Var != null && e41Var.r == null) {
-                    e41Var.r = i31Var.createTransition();
-                }
-                i31Var.transitionRunningEnter = true;
-                i31Var.delegate = e41Var.q;
-                i31Var.invalidate();
-                h31 h31Var = e41Var.r;
-                Objects.requireNonNull(i31Var);
-                h31Var.l(i31Var, new s21(i31Var, (byte) 1), new ct0(this, (byte) 12), new p62((byte) 2, this, z));
-                return;
-            }
-            a31 a31Var3 = e41Var.q;
-            i31Var.delegate = a31Var3;
-            if (a31Var3 != null && !z) {
-                a31Var3.b(i31Var.getHeight());
-            }
-            e41Var.l();
-            i31Var.onEnterTransitionStart();
-            i31Var.onEnterTransitionEnd();
-            if (e41Var.v) {
-                e41Var.i(true);
-            }
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return R.raw.photo_arrow;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i == 0) {
+            return "blitWithMask";
         }
+        if (i == 1) {
+            return "compositeWithMask";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return R.drawable.paint_radial_brush;
     }
 }

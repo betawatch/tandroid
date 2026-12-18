@@ -1,45 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class oh6 extends asc {
-    public static final cm5 d = new cm5(21);
-    public final dya b = new dya();
-    public boolean c = false;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.EditText;
 
-    @Override // asc
-    public final void b() {
-        dya dyaVar = this.b;
-        int i = dyaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            nh6 nh6Var = (nh6) dyaVar.b[i2];
-            rjd rjdVar = nh6Var.l;
-            rjdVar.b();
-            rjdVar.c = true;
-            w41 w41Var = nh6Var.n;
-            if (w41Var != null) {
-                nh6Var.h(w41Var);
-            }
-            nh6 nh6Var2 = rjdVar.a;
-            if (nh6Var2 == null) {
-                vrb.b("No listener register");
-                return;
-            }
-            if (nh6Var2 != nh6Var) {
-                ji6.j("Attempting to unregister the wrong listener");
-                return;
-            }
-            rjdVar.a = null;
-            rjdVar.d = true;
-            rjdVar.b = false;
-            rjdVar.c = false;
-            rjdVar.e = false;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class oh6 extends EditText {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ oh6(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                break;
+            default:
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                break;
         }
-        int i3 = dyaVar.c;
-        Object[] objArr = dyaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
-        }
-        dyaVar.c = 0;
+        return super.onTouchEvent(motionEvent);
     }
 }

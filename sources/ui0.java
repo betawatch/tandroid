@@ -1,197 +1,105 @@
 // default package
 
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.res.Configuration;
-import android.icu.text.DecimalFormatSymbols;
-import android.icu.text.RelativeDateTimeFormatter;
-import android.os.LocaleList;
-import android.os.UserManager;
-import android.os.storage.StorageManager;
-import android.os.storage.StorageVolume;
-import android.view.PointerIcon;
-import android.view.View;
-import j$.util.stream.IntStream;
-import java.io.File;
-import java.util.Locale;
-import org.telegram.messenger.a;
+import java.io.Closeable;
+import java.nio.channels.WritableByteChannel;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class ui0 {
-    public static boolean a(NotificationManager notificationManager) {
-        return notificationManager.areNotificationsEnabled();
+public abstract class ui0 implements mz2, Iterator, Closeable {
+    public static final ti0 c = new ti0("eof ");
+    public n01 a;
+    public ArrayList b;
+
+    static {
+        iq6.a(ui0.class);
     }
 
-    public static IntStream b(CharSequence charSequence) {
-        IntStream convert;
-        convert = IntStream.VivifiedWrapper.convert(charSequence.chars());
-        return convert;
+    public final void a(n01 n01Var) {
+        if (n01Var != null) {
+            this.b = new ArrayList(this.b);
+            n01Var.setParent(this);
+            this.b.add(n01Var);
+        }
     }
 
-    public static IntStream c(CharSequence charSequence) {
-        IntStream convert;
-        convert = IntStream.VivifiedWrapper.convert(charSequence.codePoints());
-        return convert;
+    public final long b() {
+        long j = 0;
+        for (int i = 0; i < this.b.size(); i++) {
+            j += ((n01) this.b.get(i)).getSize();
+        }
+        return j;
     }
 
-    public static Context d(Context context) {
-        return context.createDeviceProtectedStorageContext();
+    public final void c(WritableByteChannel writableByteChannel) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((n01) obj).getBox(writableByteChannel);
+        }
     }
 
-    public static LocaleList e(Locale... localeArr) {
-        return new LocaleList(localeArr);
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw null;
     }
 
-    public static String f(File file) {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        n01 n01Var = this.a;
+        ti0 ti0Var = c;
+        if (n01Var == ti0Var) {
+            return false;
+        }
+        if (n01Var != null) {
+            return true;
+        }
         try {
-            StorageManager storageManager = (StorageManager) a.b.getSystemService("storage");
-            StorageVolume storageVolume = storageManager != null ? storageManager.getStorageVolume(file) : null;
-            if (storageVolume != null) {
-                return storageVolume.getDescription(a.b);
+            if (n01Var == null || n01Var == ti0Var) {
+                this.a = ti0Var;
+                throw new NoSuchElementException();
             }
-            return null;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return null;
+            this.a = n01Var;
+            return true;
+        } catch (NoSuchElementException unused) {
+            this.a = ti0Var;
+            return false;
         }
     }
 
-    public static String g(long j, Locale locale) {
-        RelativeDateTimeFormatter.RelativeUnit relativeUnit;
-        RelativeDateTimeFormatter relativeDateTimeFormatter = RelativeDateTimeFormatter.getInstance(locale);
-        boolean z = j > 0;
-        long max = Math.max(1L, Math.round(Math.abs(j) / 1000.0d));
-        if (max < 60) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.SECONDS;
-        } else if (max < 3600) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MINUTES;
-            max = Math.round(max / 60.0d);
-        } else if (max < 86400) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.HOURS;
-            max = Math.round(max / 3600.0d);
-        } else if (max < 2592000) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.DAYS;
-            max = Math.round(max / 86400.0d);
-        } else if (max < 31536000) {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.MONTHS;
-            max = Math.round(max / 2592000.0d);
-        } else {
-            relativeUnit = RelativeDateTimeFormatter.RelativeUnit.YEARS;
-            max = Math.round(max / 3.1536E7d);
+    @Override // java.util.Iterator
+    public final Object next() {
+        n01 n01Var = this.a;
+        ti0 ti0Var = c;
+        if (n01Var != null && n01Var != ti0Var) {
+            this.a = null;
+            return n01Var;
         }
-        return relativeDateTimeFormatter.format(max, z ? RelativeDateTimeFormatter.Direction.NEXT : RelativeDateTimeFormatter.Direction.LAST, relativeUnit);
+        this.a = ti0Var;
+        wd5.o();
+        return null;
     }
 
-    public static File h(Context context) {
-        return context.createDeviceProtectedStorageContext().getCodeCacheDir();
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 
-    public static DecimalFormatSymbols i(Locale locale) {
-        return DecimalFormatSymbols.getInstance(locale);
-    }
-
-    public static LocaleList j(Configuration configuration) {
-        return configuration.getLocales();
-    }
-
-    public static boolean k(Context context) {
-        return ((UserManager) context.getSystemService(UserManager.class)).isUserUnlocked();
-    }
-
-    public static void l(View view, String str) {
-        int i;
-        str.getClass();
-        i = 0;
-        switch (str) {
-            case "col-resize":
-            case "ew-resize":
-            case "e-resize":
-            case "w-resize":
-                i = 1014;
-                break;
-            case "se-resize":
-            case "nw-resize":
-            case "nwse-resize":
-                i = 1017;
-                break;
-            case "n-resize":
-            case "s-resize":
-            case "row-resize":
-            case "ns-resize":
-                i = 1015;
-                break;
-            case "vertical-text":
-                i = 1009;
-                break;
-            case "progress":
-            case "wait":
-                i = 1004;
-                break;
-            case "ne-resize":
-            case "sw-resize":
-            case "nesw-resize":
-                i = 1016;
-                break;
-            case "pointer":
-                i = 1002;
-                break;
-            case "zoom-in":
-                i = 1018;
-                break;
-            case "cell":
-                i = 1006;
-                break;
-            case "copy":
-                i = 1011;
-                break;
-            case "grab":
-                i = 1020;
-                break;
-            case "help":
-                i = 1003;
-                break;
-            case "move":
-            case "all-scroll":
-                i = 1013;
-                break;
-            case "none":
-                break;
-            case "text":
-                i = 1008;
-                break;
-            case "grabbing":
-                i = 1021;
-                break;
-            case "alias":
-                i = 1010;
-                break;
-            case "not-allowed":
-            case "no-drop":
-                i = 1012;
-                break;
-            case "zoom-out":
-                i = 1019;
-                break;
-            case "context-menu":
-                i = 1001;
-                break;
-            case "crosshair":
-                i = 1007;
-                break;
-            default:
-                view.setPointerIcon(null);
-                return;
+    public String toString() {
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[");
+        for (int i = 0; i < this.b.size(); i++) {
+            if (i > 0) {
+                sb.append(";");
+            }
+            sb.append(((n01) this.b.get(i)).toString());
         }
-        view.setPointerIcon(PointerIcon.getSystemIcon(view.getContext(), i));
-    }
-
-    public static void m(Notification.Action.Builder builder, boolean z) {
-        builder.setAllowGeneratedReplies(z);
-    }
-
-    public static void n(Notification.Builder builder) {
-        builder.setRemoteInputHistory(null);
+        sb.append("]");
+        return sb.toString();
     }
 }

@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class wnf {
+public final class wnf implements j58 {
+    public static final wnf a = new wnf();
+    public static final fi4 b = new fi4("width", y40.o(cyb.n(i8e.class, new d6e(1))));
+    public static final fi4 c = new fi4("height", y40.o(cyb.n(i8e.class, new d6e(2))));
+    public static final fi4 d = new fi4("startX", y40.o(cyb.n(i8e.class, new d6e(3))));
+    public static final fi4 e = new fi4("startY", y40.o(cyb.n(i8e.class, new d6e(4))));
+
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        l2g l2gVar = (l2g) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, l2gVar.a);
+        k58Var.a(c, l2gVar.b);
+        k58Var.a(d, l2gVar.c);
+        k58Var.a(e, l2gVar.d);
+    }
 }

@@ -1,50 +1,47 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class b5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r5a b;
+    public final /* synthetic */ n5a c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class b5a {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public b5a(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public /* synthetic */ b5a(r5a r5aVar, n5a n5aVar, Exception exc) {
+        this.a = (byte) 2;
+        this.b = r5aVar;
+        this.c = n5aVar;
     }
 
-    public static b5a a() {
-        ArrayList b = b();
-        return b.isEmpty() ? new b5a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (b5a) b.get(Utilities.j(joa.l0, b.size() - 1, 0));
-    }
-
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(ki6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                r5a r5aVar = this.b;
+                n5a n5aVar = this.c;
+                ((o2c) r5aVar.e).c(n5aVar.a);
+                return;
+            case 1:
+                r5a r5aVar2 = this.b;
+                n5a n5aVar2 = this.c;
+                ((o2c) r5aVar2.e).c(n5aVar2.a);
+                return;
+            default:
+                r5a r5aVar3 = this.b;
+                n5a n5aVar3 = this.c;
+                o5a o5aVar = r5aVar3.e;
+                long j = n5aVar3.a;
+                o2c o2cVar = (o2c) o5aVar;
+                synchronized (o2cVar) {
+                    o2cVar.c(j);
                 }
-                String c2 = c(ki6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(ki6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(ki6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new b5a(c, c2, c3));
-                i++;
-            }
+                return;
         }
-        return d;
     }
 
-    public static String c(String str) {
-        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
-            return null;
-        }
-        return str;
+    public /* synthetic */ b5a(r5a r5aVar, n5a n5aVar, int i, byte b) {
+        this.a = b;
+        this.b = r5aVar;
+        this.c = n5aVar;
     }
 }

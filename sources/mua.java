@@ -1,61 +1,35 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class mua extends c4 {
-    public static final Parcelable.Creator<mua> CREATOR = new vgd((byte) 24);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final String n;
-    public final b79 r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mua implements ey3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ r18 c;
+    public final /* synthetic */ View d;
 
-    public mua(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, b79 b79Var) {
-        n7f.h(str);
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = uri;
-        this.f = str5;
-        this.h = str6;
-        this.n = str7;
-        this.r = b79Var;
+    public /* synthetic */ mua(r18 r18Var, View view, int[] iArr, byte b) {
+        this.a = b;
+        this.c = r18Var;
+        this.d = view;
+        this.b = iArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mua)) {
-            return false;
+    @Override // ey3
+    public final void a(j7b j7bVar, float f, float f2) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        View view = this.d;
+        r18 r18Var = this.c;
+        switch (b) {
+            case 0:
+                ((tva) r18Var).F0((xva) view, iArr, f / 1000.0f);
+                break;
+            default:
+                ((bva) r18Var).d.F0(view, iArr, f / 1000.0f);
+                break;
         }
-        mua muaVar = (mua) obj;
-        return l6f.a(this.a, muaVar.a) && l6f.a(this.b, muaVar.b) && l6f.a(this.c, muaVar.c) && l6f.a(this.d, muaVar.d) && l6f.a(this.e, muaVar.e) && l6f.a(this.f, muaVar.f) && l6f.a(this.h, muaVar.h) && l6f.a(this.n, muaVar.n) && l6f.a(this.r, muaVar.r);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 1, this.a);
-        q9f.l(parcel, 2, this.b);
-        q9f.l(parcel, 3, this.c);
-        q9f.l(parcel, 4, this.d);
-        q9f.k(parcel, 5, this.e, i);
-        q9f.l(parcel, 6, this.f);
-        q9f.l(parcel, 7, this.h);
-        q9f.l(parcel, 8, this.n);
-        q9f.k(parcel, 9, this.r, i);
-        q9f.s(parcel, r);
     }
 }

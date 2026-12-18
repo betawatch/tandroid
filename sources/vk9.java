@@ -1,65 +1,135 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.text.TextUtils;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public final class vk9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final sfc h;
-    public final rq4 i;
-    public int j;
-    public long k;
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public long g;
+    public long h;
 
-    public vk9(sfc sfcVar, qka qkaVar, rq4 rq4Var) {
-        double d = qkaVar.d;
-        double d2 = qkaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = qkaVar.f * 1000;
-        this.h = sfcVar;
-        this.i = rq4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    public static vk9 b(String str) {
+        if (str == null) {
+            str = "";
+        }
+        vk9 vk9Var = new vk9();
+        if (!str.startsWith("animated_")) {
+            vk9Var.f = str;
+            vk9Var.h = str.hashCode();
+            return vk9Var;
+        }
+        try {
+            long parseLong = Long.parseLong(str.substring(9));
+            vk9Var.g = parseLong;
+            vk9Var.h = parseLong;
+            return vk9Var;
+        } catch (Exception unused) {
+            vk9Var.f = str;
+            vk9Var.h = str.hashCode();
+            return vk9Var;
+        }
     }
 
-    public final int a() {
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
-        }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
-        if (this.j != min) {
-            this.j = min;
-            this.k = System.currentTimeMillis();
-        }
-        return min;
+    public static vk9 c(TLRPC.TL_availableReaction tL_availableReaction) {
+        vk9 vk9Var = new vk9();
+        vk9Var.f = tL_availableReaction.reaction;
+        vk9Var.h = r3.hashCode();
+        return vk9Var;
     }
 
-    public final void b(m90 m90Var, TaskCompletionSource taskCompletionSource) {
-        String str = "Sending report through Google DataTransport: " + m90Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
+    public static vk9 d(TLRPC.Reaction reaction) {
+        vk9 vk9Var = new vk9();
+        if (reaction instanceof TLRPC.TL_reactionPaid) {
+            vk9Var.a = true;
+            return vk9Var;
         }
-        this.h.a(new ya0(null, m90Var.a, pv8.c, null), new ug((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) m90Var, (byte) 6));
+        if (reaction instanceof TLRPC.TL_reactionEmoji) {
+            vk9Var.f = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
+            vk9Var.h = r3.hashCode();
+            return vk9Var;
+        }
+        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+            long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
+            vk9Var.g = j;
+            vk9Var.h = j;
+        }
+        return vk9Var;
+    }
+
+    public static vk9 e(TLRPC.TL_availableEffect tL_availableEffect) {
+        vk9 vk9Var = new vk9();
+        vk9Var.b = true;
+        long j = tL_availableEffect.id;
+        vk9Var.c = j;
+        vk9Var.e = tL_availableEffect.effect_animation_id == 0;
+        vk9Var.g = tL_availableEffect.effect_sticker_id;
+        vk9Var.h = j;
+        vk9Var.d = tL_availableEffect.premium_required;
+        vk9Var.f = tL_availableEffect.emoticon;
+        return vk9Var;
+    }
+
+    public final vk9 a() {
+        String V;
+        long j = this.g;
+        return (j == 0 || (V = ug7.V(rm.e(ztc.w0, j), null, null)) == null) ? this : b(V);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && vk9.class == obj.getClass()) {
+            vk9 vk9Var = (vk9) obj;
+            if (this.g == vk9Var.g && Objects.equals(this.f, vk9Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean f(TLRPC.Reaction reaction) {
+        return reaction instanceof TLRPC.TL_reactionEmoji ? TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f) : (reaction instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == this.g;
+    }
+
+    public final TLRPC.Reaction g() {
+        if (this.a) {
+            return new TLRPC.TL_reactionPaid();
+        }
+        if (this.f != null) {
+            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
+            tL_reactionEmoji.emoticon = this.f;
+            return tL_reactionEmoji;
+        }
+        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
+        tL_reactionCustomEmoji.document_id = this.g;
+        return tL_reactionCustomEmoji;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.f, Long.valueOf(this.g));
+    }
+
+    public final String toString() {
+        TLRPC.Document e;
+        if (!TextUtils.isEmpty(this.f)) {
+            return this.f;
+        }
+        long j = this.g;
+        if (j != 0 && (e = rm.e(ztc.w0, j)) != null) {
+            return ug7.V(e, null, null);
+        }
+        StringBuilder sb = new StringBuilder("VisibleReaction{");
+        sb.append(this.g);
+        sb.append(", ");
+        return y40.k(sb, this.f, "}");
     }
 }

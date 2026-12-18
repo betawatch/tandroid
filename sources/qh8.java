@@ -1,80 +1,83 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qh8 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ cn0 b;
-    public final /* synthetic */ uh8 c;
+public final class qh8 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ int[] d;
 
-    public qh8(uh8 uh8Var, boolean z, cn0 cn0Var) {
-        this.c = uh8Var;
-        this.a = z;
-        this.b = cn0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qh8(Context context, int i, int[] iArr, int[] iArr2) {
+        super(context);
+        this.b = i;
+        this.c = iArr;
+        this.d = iArr2;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        uh8 uh8Var = this.c;
-        TextureView textureView = uh8Var.j0;
-        if (uh8Var.m0 != null || surfaceTexture == null) {
-            return;
-        }
-        sj4 sj4Var = new sj4(surfaceTexture, uh8Var.D0, uh8Var.I0, uh8Var.x0, this.a, this.b, i, i2);
-        uh8Var.m0 = sj4Var;
-        if (!this.a) {
-            sj4Var.f(uh8Var.K0, uh8Var.L0);
-            sj4 sj4Var2 = uh8Var.m0;
-            Matrix transform = textureView.getTransform(null);
-            int width = textureView.getWidth();
-            int height = textureView.getHeight();
-            hn0 hn0Var = sj4Var2.J;
-            if (hn0Var != null) {
-                Matrix matrix = hn0Var.v;
-                transform.invert(matrix);
-                float f = width;
-                float f2 = height;
-                matrix.preScale(f, f2);
-                matrix.postScale(1.0f / f, 1.0f / f2);
-                hn0Var.c(matrix);
-                sj4Var2.b(false, false, false);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = true;
+        int M = cm.M(9.0f);
+        int i3 = this.b;
+        int i4 = i3 - 1;
+        int i5 = M * i4;
+        int[] iArr = this.c;
+        int i6 = (iArr[0] * i3) + i5;
+        float f = 1.0f;
+        if (i6 <= size) {
+            setWeightSum(1.0f);
+            int childCount = getChildCount();
+            for (int i7 = 0; i7 < childCount; i7++) {
+                getChildAt(i7).getLayoutParams().width = 0;
+                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+            }
+        } else if (this.d[0] + i5 <= size) {
+            setWeightSum(1.0f);
+            int i8 = size - i5;
+            int childCount2 = getChildCount();
+            for (int i9 = 0; i9 < childCount2; i9++) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
+                layoutParams.width = 0;
+                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
+                layoutParams.weight = intValue;
+                f -= intValue;
+            }
+            float f2 = f / i4;
+            if (f2 > 0.0f) {
+                int childCount3 = getChildCount();
+                for (int i10 = 0; i10 < childCount3; i10++) {
+                    View childAt = getChildAt(i10);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
+                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
+                        layoutParams2.weight += f2;
+                    }
+                }
+            }
+        } else {
+            setWeightSum(0.0f);
+            int childCount4 = getChildCount();
+            for (int i11 = 0; i11 < childCount4; i11++) {
+                getChildAt(i11).getLayoutParams().width = -2;
+                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
             }
         }
-        uh8Var.m0.c(uh8Var);
-        sj4 sj4Var3 = uh8Var.m0;
-        sj4Var3.getClass();
-        sj4Var3.postRunnable(new oj4(sj4Var3, i, i2, (byte) 1));
-        uh8Var.m0.b(true, true, false);
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        uh8 uh8Var = this.c;
-        sj4 sj4Var = uh8Var.m0;
-        if (sj4Var == null) {
-            return true;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
         }
-        sj4Var.postRunnable(new qj4(sj4Var, (byte) 0));
-        uh8Var.m0 = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        uh8 uh8Var = this.c;
-        sj4 sj4Var = uh8Var.m0;
-        if (sj4Var != null) {
-            sj4Var.postRunnable(new oj4(sj4Var, i, i2, (byte) 1));
-            uh8Var.m0.b(false, true, false);
-            uh8Var.m0.postRunnable(new j28(this, (byte) 20));
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        super.requestLayout();
     }
 }

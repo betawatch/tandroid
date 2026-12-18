@@ -1,142 +1,92 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
+import android.content.Context;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class jud extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final class jud extends oa5 {
+    public final GoogleSignInOptions F;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract avd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
-            }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
+    public jud(Context context, Looper looper, wk4 wk4Var, GoogleSignInOptions googleSignInOptions, wa5 wa5Var, xa5 xa5Var) {
+        super(91, wk4Var, wa5Var, xa5Var, context, looper);
+        pb5 pb5Var;
+        Set<Scope> set = (Set) wk4Var.c;
+        if (googleSignInOptions != null) {
+            pb5Var = new pb5();
+            pb5Var.a = new HashSet();
+            pb5Var.h = new HashMap();
+            pb5Var.a = new HashSet(googleSignInOptions.b);
+            pb5Var.b = googleSignInOptions.e;
+            pb5Var.c = googleSignInOptions.f;
+            pb5Var.d = googleSignInOptions.d;
+            pb5Var.e = googleSignInOptions.h;
+            pb5Var.f = googleSignInOptions.c;
+            pb5Var.g = googleSignInOptions.n;
+            pb5Var.h = GoogleSignInOptions.c(googleSignInOptions.r);
+            pb5Var.i = googleSignInOptions.s;
+        } else {
+            pb5Var = new pb5();
+            pb5Var.a = new HashSet();
+            pb5Var.h = new HashMap();
         }
-        h(objArr);
-        return objArr;
+        pb5Var.i = cud.a();
+        if (!set.isEmpty()) {
+            for (Scope scope : set) {
+                HashSet hashSet = pb5Var.a;
+                hashSet.add(scope);
+                hashSet.addAll(Arrays.asList(new Scope[0]));
+            }
+        }
+        HashSet hashSet2 = pb5Var.a;
+        if (hashSet2.contains(GoogleSignInOptions.I)) {
+            Scope scope2 = GoogleSignInOptions.H;
+            if (hashSet2.contains(scope2)) {
+                hashSet2.remove(scope2);
+            }
+        }
+        if (pb5Var.d && (pb5Var.f == null || !hashSet2.isEmpty())) {
+            hashSet2.add(GoogleSignInOptions.y);
+        }
+        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), pb5Var.f, pb5Var.d, pb5Var.b, pb5Var.c, pb5Var.e, pb5Var.g, pb5Var.h, pb5Var.i);
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
+    @Override // di0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
+        return queryLocalInterface instanceof tud ? (tud) queryLocalInterface : new tud(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
+    @Override // di0
+    public final int i() {
+        return 12451000;
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
+    @Override // di0
+    public final String l() {
+        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
+    @Override // di0
+    public final Intent m() {
+        return rud.a(this.h, this.F);
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    @Override // di0
+    public final String n() {
+        return "com.google.android.gms.auth.api.signin.service.START";
     }
 }

@@ -1,34 +1,37 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class i55 {
-    public j55 b;
-    public long c;
-    public final Matrix a = new Matrix();
-    public int d = -1;
-    public int e = -1;
-    public float f = -1.0f;
-    public float g = -1.0f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class i55 extends LinearLayout implements c6c {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ m55 b;
 
-    public final Matrix a(j55 j55Var, Bitmap bitmap, float f, float f2) {
-        long e = j55Var.e();
-        j55 j55Var2 = this.b;
-        Matrix matrix = this.a;
-        if (j55Var2 == j55Var && this.c == e && this.d == bitmap.getWidth() && this.e == bitmap.getHeight() && this.f == f && this.g == f2) {
-            return matrix;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i55(m55 m55Var, Context context, int i) {
+        super(context);
+        this.b = m55Var;
+        this.a = i;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() != 0 || x9f.a(this, motionEvent, this.a)) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        this.b = j55Var;
-        this.c = e;
-        this.d = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        this.e = height;
-        this.f = f;
-        this.g = f2;
-        j55Var.m(this.d, height, f, f2, matrix);
-        return matrix;
+        return false;
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        this.b.a();
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

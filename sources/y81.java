@@ -1,13 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public interface y81 {
-    void c(f81 f81Var, o81 o81Var, boolean z);
+public final class y81 extends na {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
 
-    void clear();
+    public y81(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
+    }
 
-    void dismiss();
+    public static y81 b(int i, long j, String str, int i2) {
+        y81 y81Var = new y81(11);
+        y81Var.f = i;
+        y81Var.d = str;
+        y81Var.g = j;
+        y81Var.h = i2;
+        y81Var.j = false;
+        return y81Var;
+    }
 
-    void w();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj == null || y81.class != obj.getClass()) {
+                return false;
+            }
+            y81 y81Var = (y81) obj;
+            int i = this.a;
+            if (i != y81Var.a) {
+                return false;
+            }
+            if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                if (i == 3) {
+                    return Objects.equals(this.d, y81Var.d);
+                }
+                if (i == 1) {
+                    return Objects.equals(this.e, y81Var.e);
+                }
+                if (i == 11) {
+                    if (this.f != y81Var.f || this.g != y81Var.g) {
+                        return false;
+                    }
+                } else if (i != 7 || this.c != y81Var.c) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    public y81(int i, int i2) {
+        super(7, true);
+        this.c = i;
+    }
+
+    public y81(int i) {
+        super(i, true);
+        this.c = -1;
+    }
 }

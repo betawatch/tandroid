@@ -1,33 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lxb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nxb b;
-    public final /* synthetic */ mxb c;
+import android.R;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-    public /* synthetic */ lxb(nxb nxbVar, mxb mxbVar, byte b) {
-        this.a = b;
-        this.b = nxbVar;
-        this.c = mxbVar;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class lxb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mxb mxbVar = this.c;
-        nxb nxbVar = this.b;
-        switch (b) {
-            case 0:
-                nxbVar.a(mxbVar);
-                break;
-            case 1:
-                nxbVar.a(mxbVar);
-                break;
-            default:
-                nxbVar.a(mxbVar);
-                break;
-        }
+    public lxb(View view) {
+        this.a = (TextView) view.findViewById(R.id.text1);
+        this.b = (TextView) view.findViewById(R.id.text2);
+        this.c = (ImageView) view.findViewById(R.id.icon1);
+        this.d = (ImageView) view.findViewById(R.id.icon2);
+        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
     }
 }

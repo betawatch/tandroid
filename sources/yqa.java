@@ -1,26 +1,63 @@
 // default package
 
-import android.content.Context;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class yqa extends nsa {
-    public final /* synthetic */ tsa h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class yqa {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yqa(tsa tsaVar, Context context) {
-        super(tsaVar, context);
-        this.h = tsaVar;
+    static {
+        String str = ovc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // lg9
-    public final void f() {
-        super.f();
-        tsa tsaVar = this.h;
-        nra R = tsaVar.R(0);
-        if (R == null || R.n.getVisibility() != 0) {
-            return;
+    public yqa(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
         }
-        tsaVar.L.f();
+        nif.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yqa)) {
+            return false;
+        }
+        yqa yqaVar = (yqa) obj;
+        return this.a == yqaVar.a && Objects.equals(this.b, yqaVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public yqa(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

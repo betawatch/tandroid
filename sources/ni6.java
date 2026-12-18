@@ -1,137 +1,187 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.style.CharacterStyle;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ni6 implements oi6 {
-    public static final Locale[] c = new Locale[0];
-    public final Locale[] a;
-    public final String b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ni6 {
+    public static final ArrayList s = new ArrayList();
+    public int a;
+    public int b;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !fk6.e(360928);
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-        mi6 mi6Var = mi6.b;
-        String[] split = "en-Latn".split("-", -1);
-        if (split.length > 2) {
-            new Locale(split[0], split[1], split[2]);
-            return;
+    public ni6(CharacterStyle characterStyle, f6c f6cVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(j6c.u0(j6c.we, f6cVar));
+        this.j = f;
+        this.k = f2;
+        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean a(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f;
+        boolean z4 = this.r;
+        int M = z4 ? 0 : cm.M(4.0f);
+        boolean z5 = this.a != M;
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
         }
-        if (split.length > 1) {
-            new Locale(split[0], split[1]);
-        } else if (split.length == 1) {
-            new Locale(split[0]);
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
+        }
+        if (z5) {
+            this.a = M;
+            Paint paint3 = this.c;
+            if (M <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
+            } else {
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
+            }
+        }
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect != null || this.h <= 0) {
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
         } else {
-            ji6.j("Can not parse language tag: [en-Latn]");
+            ci6 ci6Var = (ci6) arrayList.get(0);
+            RectF rectF = cm.P;
+            ci6Var.computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                ci6 ci6Var2 = (ci6) arrayList.get(i);
+                RectF rectF2 = cm.P;
+                ci6Var2.computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
         }
+        if (z2) {
+            for (int i2 = z; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
+            }
+            return z;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.o;
+        if (j < 0) {
+            this.o = elapsedRealtime;
+            j = elapsedRealtime;
+        }
+        float interpolation = i83.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
+        float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
+        this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
+        this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * cm.M(5.0f));
+        for (int i3 = z; i3 < this.h; i3++) {
+            ((ci6) arrayList.get(i3)).a();
+            canvas.drawPath((Path) arrayList.get(i3), this.c);
+        }
+        this.d.setAlpha((int) (this.f * 0.8f * min));
+        this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * cm.M(5.0f));
+        if (interpolation < 1.0f) {
+            float f4 = interpolation * this.n;
+            canvas.save();
+            this.l.reset();
+            this.l.addCircle(f, f2, f4, Path.Direction.CW);
+            canvas.clipPath(this.l);
+            for (int i4 = z; i4 < this.h; i4++) {
+                canvas.drawPath((Path) arrayList.get(i4), this.d);
+            }
+            canvas.restore();
+        } else {
+            for (int i5 = z; i5 < this.h; i5++) {
+                canvas.drawPath((Path) arrayList.get(i5), this.d);
+            }
+        }
+        return (interpolation < 1.0f || this.p >= 0) ? z3 : z;
     }
 
-    public ni6(Locale... localeArr) {
-        if (localeArr.length == 0) {
-            this.a = c;
-            this.b = "";
+    public final ci6 b() {
+        ArrayList arrayList = s;
+        ci6 ci6Var = !arrayList.isEmpty() ? (ci6) arrayList.remove(0) : new ci6(true);
+        ci6Var.c = !this.r;
+        ci6Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(ci6Var);
+        this.h = arrayList2.size();
+        return ci6Var;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
             return;
         }
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < localeArr.length; i++) {
-            Locale locale = localeArr[i];
-            if (locale == null) {
-                bbd.f(jo4.n(i, "list[", "] is null"));
-                throw null;
-            }
-            if (!hashSet.contains(locale)) {
-                Locale locale2 = (Locale) locale.clone();
-                arrayList.add(locale2);
-                sb.append(locale2.getLanguage());
-                String country = locale2.getCountry();
-                if (country != null && !country.isEmpty()) {
-                    sb.append('-');
-                    sb.append(locale2.getCountry());
-                }
-                if (i < localeArr.length - 1) {
-                    sb.append(',');
-                }
-                hashSet.add(locale2);
-            }
-        }
-        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
-        this.b = sb.toString();
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
     }
 
-    @Override // oi6
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // oi6
-    public final Object b() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
         }
-        if (!(obj instanceof ni6)) {
-            return false;
-        }
-        Locale[] localeArr = ((ni6) obj).a;
-        Locale[] localeArr2 = this.a;
-        if (localeArr2.length != localeArr.length) {
-            return false;
-        }
-        for (int i = 0; i < localeArr2.length; i++) {
-            if (!localeArr2[i].equals(localeArr[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // oi6
-    public final Locale get(int i) {
-        if (i < 0) {
-            return null;
-        }
-        Locale[] localeArr = this.a;
-        if (i < localeArr.length) {
-            return localeArr[i];
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (Locale locale : this.a) {
-            i = (i * 31) + locale.hashCode();
-        }
-        return i;
-    }
-
-    @Override // oi6
-    public final int size() {
-        return this.a.length;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int i = 0;
-        while (true) {
-            Locale[] localeArr = this.a;
-            if (i >= localeArr.length) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(localeArr[i]);
-            if (i < localeArr.length - 1) {
-                sb.append(',');
-            }
-            i++;
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
         }
     }
 }

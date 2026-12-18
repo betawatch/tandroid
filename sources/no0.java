@@ -1,26 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class no0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cp0 b;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    public /* synthetic */ no0(cp0 cp0Var, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class no0 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ k21 c;
+
+    public /* synthetic */ no0(AtomicBoolean atomicBoolean, k21 k21Var, byte b) {
         this.a = b;
-        this.b = cp0Var;
+        this.b = atomicBoolean;
+        this.c = k21Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yvc
+    public final void a(Object obj) {
         byte b = this.a;
-        cp0 cp0Var = this.b;
+        k21 k21Var = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                cp0Var.a(null);
+                if (!atomicBoolean.get()) {
+                    k21Var.b();
+                    break;
+                }
                 break;
             default:
-                bm.f3(new no0(cp0Var, (byte) 0));
+                if (!atomicBoolean.get() && k21Var != null) {
+                    k21Var.b();
+                    break;
+                }
                 break;
         }
     }

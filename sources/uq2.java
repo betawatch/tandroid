@@ -1,25 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class uq2 extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class uq2 {
+    public static final Map a;
 
     static {
-        jic.h(new uq2());
-    }
-
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        long j = kicVar.C;
-        ((vq2) view).a((int) j, (int) (j >>> 32), kicVar.k, kicVar.m, kicVar.o, kicVar.r);
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new vq2(cybVar, context, false);
+        Map map;
+        try {
+            Field declaredField = ht5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
+        }
+        a = map;
     }
 }

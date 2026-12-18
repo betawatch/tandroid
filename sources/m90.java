@@ -1,40 +1,19 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class m90 {
-    public final l90 a;
-    public final String b;
-    public final File c;
+public final class m90 implements j58 {
+    public static final m90 a = new m90();
+    public static final fi4 b = fi4.c("performance");
+    public static final fi4 c = fi4.c("crashlytics");
+    public static final fi4 d = fi4.c("sessionSamplingRate");
 
-    public m90(l90 l90Var, String str, File file) {
-        this.a = l90Var;
-        if (str == null) {
-            bbd.f("Null sessionId");
-            throw null;
-        }
-        this.b = str;
-        this.c = file;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof m90)) {
-            return false;
-        }
-        m90 m90Var = (m90) obj;
-        return this.a.equals(m90Var.a) && this.b.equals(m90Var.b) && this.c.equals(m90Var.c);
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        ua3 ua3Var = (ua3) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, ua3Var.a);
+        k58Var.a(c, ua3Var.b);
+        k58Var.f(d, ua3Var.c);
     }
 }

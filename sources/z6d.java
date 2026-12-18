@@ -1,26 +1,41 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.File;
-import org.telegram.ui.WallpapersListActivity;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class z6d implements v6d {
-    public final /* synthetic */ WallpapersListActivity a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z6d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
 
-    public z6d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public /* synthetic */ z6d(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    @Override // v6d
-    public final void b(File file, Bitmap bitmap, boolean z) {
-        a1c a1cVar = new a1c(new e7d(file, file, ""), bitmap, false);
-        a1cVar.i1(0L);
-        this.a.presentFragment(a1cVar, z);
-    }
-
-    @Override // v6d
-    public final void a() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.destroyConverting();
+                break;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                break;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                break;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                break;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
+                break;
+            default:
+                voIPService.lambda$onConnectionStateChanged$115();
+                break;
+        }
     }
 }

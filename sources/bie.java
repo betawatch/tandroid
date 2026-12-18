@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bie implements iz7 {
-    public static final bie a = new bie();
+import android.view.View;
 
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class bie {
+    public static ug7 a(View view) {
+        if (view instanceof bf2) {
+            return ((bf2) view).getMessageObject();
+        }
+        if (view instanceof hn1) {
+            return ((hn1) view).getMessageObject();
+        }
+        return null;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static ug7 b(View view) {
+        if (view instanceof bf2) {
+            return ((bf2) view).getPrimaryMessageObject();
         }
-        throw null;
+        if (view instanceof hn1) {
+            return ((hn1) view).getMessageObject();
+        }
+        return null;
+    }
+
+    public static boolean c(View view) {
+        return (view instanceof bf2) || (view instanceof hn1);
+    }
+
+    public static boolean d(View view) {
+        return view instanceof bf2 ? ((bf2) view).getCurrentMessagesGroup() == null : view instanceof hn1;
+    }
+
+    public static void e(View view, boolean z) {
+        if (view instanceof bf2) {
+            ((bf2) view).setShowTopic(z);
+        } else if (view instanceof hn1) {
+            ((hn1) view).setShowTopic(z);
+        }
     }
 }

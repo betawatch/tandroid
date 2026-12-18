@@ -1,29 +1,48 @@
 // default package
 
-import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mkd implements nsd, uv3, et2, tuf {
-    @Override // et2
-    public final Object H(mo2 mo2Var) {
-        return new zi9(mo2Var.e(yle.class));
+public abstract class mkd {
+    public static final boolean a;
+    public static final WeakHashMap b;
+
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override // uv3
-    public final int a(Context context, String str, boolean z) {
-        return wv3.d(context, str, z);
+    public static void a(WebView webView, String str, Set set, lkd lkdVar) {
+        if (!pkd.c.b()) {
+            nhc.i("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
+        }
+        rkd c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new l01(new pf9((Object) lkdVar, (byte) 21)));
     }
 
-    @Override // uv3
-    public final int b(Context context, String str) {
-        return wv3.a(context, str);
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
     }
 
-    @Override // nsd
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public static rkd c(WebView webView) {
+        if (!pkd.e.b() || !a) {
+            return new rkd(qkd.a.createWebView(webView));
+        }
+        WeakHashMap weakHashMap = b;
+        rkd rkdVar = (rkd) weakHashMap.get(webView);
+        if (rkdVar != null) {
+            return rkdVar;
+        }
+        rkd rkdVar2 = new rkd(qkd.a.createWebView(webView));
+        weakHashMap.put(webView, rkdVar2);
+        return rkdVar2;
     }
 }

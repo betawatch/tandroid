@@ -1,51 +1,55 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class fa7 extends View {
-    public final ArrayList a;
-    public final int b;
-    public final ViewGroup c;
-    public final da7 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fa7 implements ma7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ na7 b;
+    public final /* synthetic */ Object c;
 
-    public fa7(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.a = new ArrayList();
-        this.d = new da7(this, (byte) 0);
-        this.c = viewGroup;
-        this.b = i;
+    public /* synthetic */ fa7(na7 na7Var, Object obj, byte b) {
+        this.a = b;
+        this.b = na7Var;
+        this.c = obj;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        da7 da7Var = this.d;
-        int i = this.b;
-        if (isEmpty && getVisibility() != 8) {
-            uv7.f(i).e.remove(da7Var);
-            uv7.f(i).d(da7Var);
-        } else {
-            if (arrayList.isEmpty() || getVisibility() == 0) {
-                return;
-            }
-            uv7.f(i).e.remove(da7Var);
-            setVisibility(0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((ea7) arrayList.get(i)).a(canvas);
+    @Override // ma7
+    public final void a(v87 v87Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        na7 na7Var = this.b;
+        switch (b) {
+            case 0:
+                w97 w97Var = na7Var.j;
+                w97Var.t();
+                ((rq2) obj).e(w97Var.t);
+                break;
+            default:
+                String str = ((o47) obj).a;
+                if (TextUtils.isEmpty(str)) {
+                    v0e.g("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
+                    break;
+                } else {
+                    w97 w97Var2 = na7Var.j;
+                    w97Var2.t();
+                    cw8 cw8Var = w97Var2.t;
+                    if (cw8Var.m0(17)) {
+                        uac y0 = cw8Var.y0();
+                        tac tacVar = new tac();
+                        for (int i = 0; i < y0.o(); i++) {
+                            if (TextUtils.equals(y0.m(i, tacVar, 0L).b.a, str)) {
+                                cw8Var.O(i);
+                                break;
+                            }
+                        }
+                        break;
+                    } else {
+                        v0e.g("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
+                        break;
+                    }
+                }
         }
     }
 }

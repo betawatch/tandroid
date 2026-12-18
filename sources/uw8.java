@@ -1,47 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class uw8 extends uya {
-    public final /* synthetic */ byte a;
-    public final long b;
-    public final long c;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-    public uw8(long j, long j2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = j;
-                this.c = j2;
-                break;
-            default:
-                this.b = j2;
-                this.c = j;
-                break;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class uw8 extends nw8 {
+    public final TLRPC.MessageMedia b;
+
+    public uw8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.p0(cm.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
         }
+        int min = Math.min(2, (int) Math.ceil(cm.p));
+        int i = vid.i;
+        imageReceiver.Z(qy5.p(vid.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
-    public static long d(long j, v68 v68Var) {
-        long A = v68Var.A();
-        if ((128 & A) != 0) {
-            return ((((A & 1) << 32) | v68Var.C()) + j) & 8589934591L;
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override // uya
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
-                sb.append(this.b);
-                sb.append(", identifier= ");
-                return g37.p(sb, this.c, " }");
-            default:
-                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
-                sb2.append(this.b);
-                sb2.append(", playbackPositionUs= ");
-                return g37.p(sb2, this.c, " }");
-        }
+    @Override // nw8
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

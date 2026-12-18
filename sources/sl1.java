@@ -1,43 +1,41 @@
 // default package
 
-import java.util.Iterator;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class sl1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class sl1 extends v61 {
+    public final /* synthetic */ byte k;
+    public final /* synthetic */ Object l;
 
-    public sl1(char c, char c2) {
-        this.a = c2;
-        boolean z = gy5.b(c, c2) <= 0;
-        this.b = z;
-        this.c = z ? c : c2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sl1(f89 f89Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = f89Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.c;
-        if (i != this.a) {
-            this.c = i + 1;
-        } else {
-            if (!this.b) {
-                j95.p();
-                return null;
-            }
-            this.b = false;
+    @Override // v61
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((bf2) obj).t2();
+                break;
+            case 1:
+                ((bf2) obj).t2();
+                break;
+            default:
+                ((f89) obj).invalidateSelf();
+                break;
         }
-        return Character.valueOf((char) i);
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sl1(bf2 bf2Var, bf2 bf2Var2, byte b) {
+        super(bf2Var);
+        this.k = b;
+        this.l = bf2Var2;
     }
 }

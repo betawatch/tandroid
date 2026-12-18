@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface eb4 {
-    public static final cif v = new cif((byte) 19);
+public final class eb4 {
+    public final ab4[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-    void C();
+    public eb4(String str, String str2, long[] jArr, ab4[] ab4VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = ab4VarArr;
+    }
 
-    hcc m0(int i, int i2);
-
-    void w0(a8a a8aVar);
+    public final String a() {
+        return this.c + "/" + this.d;
+    }
 }

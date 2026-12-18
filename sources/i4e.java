@@ -1,14 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class i4e {
-    public void b() {
+public final class i4e extends b1e {
+    public final transient o4e h;
+    public final transient l4e n;
+
+    public i4e(o4e o4eVar, l4e l4eVar) {
+        super((byte) 0);
+        this.h = o4eVar;
+        this.n = l4eVar;
     }
 
-    public void c(qk0 qk0Var) {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    public void a(int i, CharSequence charSequence) {
+    @Override // dzd
+    public final int f(Object[] objArr) {
+        return this.n.f(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

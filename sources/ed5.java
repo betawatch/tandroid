@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ed5 extends ve3 {
-    public final /* synthetic */ xf5 F;
+import org.telegram.ui.PasscodeActivity;
 
-    public ed5(xf5 xf5Var) {
-        this.F = xf5Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class ed5 extends PasscodeActivity {
+    public final /* synthetic */ boolean[] a0;
+    public final /* synthetic */ yvc b0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ed5(boolean[] zArr, yvc yvcVar) {
+        super(3);
+        this.a0 = zArr;
+        this.b0 = yvcVar;
     }
 
-    @Override // ve3
-    public final void P(hh9 hh9Var) {
-        xf5 xf5Var = this.F;
-        xf5Var.F1.invalidate();
-        xf5Var.P3.invalidate();
-        xf5Var.b.invalidate();
-        xf5Var.A1();
+    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.a0[0]) {
+            return;
+        }
+        this.b0.a("PASSCODE_FAILED");
     }
 }

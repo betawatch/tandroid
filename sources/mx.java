@@ -1,43 +1,71 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mx implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ px b;
+public final class mx {
+    public TextPaint a;
+    public final SparseArray b = new SparseArray();
+    public final SparseArray c = new SparseArray();
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public final SparseArray g = new SparseArray();
+    public final SparseArray h = new SparseArray();
+    public final SparseArray i = new SparseArray();
+    public final SparseArray j = new SparseArray();
+    public final SparseArray k = new SparseArray();
+    public final SparseArray l = new SparseArray();
+    public final SparseArray m = new SparseArray();
+    public final SparseArray n = new SparseArray();
+    public final SparseArray o = new SparseArray();
+    public final SparseArray p = new SparseArray();
+    public final SparseArray q = new SparseArray();
+    public final SparseArray r = new SparseArray();
+    public final SparseArray s = new SparseArray();
+    public final SparseArray t = new SparseArray();
+    public final SparseArray u = new SparseArray();
+    public final SparseArray v = new SparseArray();
+    public final SparseArray w = new SparseArray();
+    public final SparseArray x = new SparseArray();
+    public final SparseArray y = new SparseArray();
+    public final SparseArray z = new SparseArray();
+    public final SparseArray A = new SparseArray();
 
-    public /* synthetic */ mx(px pxVar, byte b) {
-        this.a = b;
-        this.b = pxVar;
+    public static void a(bu5 bu5Var, SparseArray sparseArray) {
+        for (int i = 0; i < sparseArray.size(); i++) {
+            int keyAt = sparseArray.keyAt(i);
+            TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
+            if (textPaint != null) {
+                if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
+                    textPaint.setColor(j6c.v0(null, j6c.A6, false));
+                } else {
+                    textPaint.setColor(j6c.v0(null, j6c.D6, false));
+                }
+            }
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        px pxVar = this.b;
-        switch (b) {
-            case 0:
-                pxVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pxVar.c.invalidate();
-                pxVar.u();
-                pxVar.r();
-                break;
-            case 1:
-                pxVar.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pxVar.A();
-                pxVar.u();
-                pxVar.r();
-                break;
-            default:
-                pxVar.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!pxVar.n) {
-                    pxVar.A();
-                }
-                pxVar.u();
-                pxVar.r();
-                break;
+    public static void b(int i, TextPaint textPaint, Typeface typeface, Typeface typeface2, Typeface typeface3, Typeface typeface4) {
+        if ((i & 1) != 0) {
+            if ((i & 2) != 0) {
+                textPaint.setTypeface(typeface2);
+                return;
+            } else {
+                textPaint.setTypeface(typeface3);
+                return;
+            }
+        }
+        if ((i & 2) != 0) {
+            textPaint.setTypeface(typeface4);
+        } else {
+            if ((i & 4) != 0) {
+                return;
+            }
+            textPaint.setTypeface(typeface);
         }
     }
 }

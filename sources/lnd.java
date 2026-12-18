@@ -1,117 +1,47 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class lnd extends yed {
-    public final cod Z(ze1 ze1Var, mr5 mr5Var, old oldVar) {
-        cod rndVar;
-        Parcel R = R();
-        ewd.c(R, ze1Var);
-        ewd.d(R, mr5Var);
-        ewd.d(R, oldVar);
-        Parcel T = T(R, 3);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = wnd.b;
-        if (readStrongBinder == null) {
-            rndVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastSession");
-            rndVar = queryLocalInterface instanceof cod ? (cod) queryLocalInterface : new rnd(readStrongBinder, "com.google.android.gms.cast.framework.ICastSession", (byte) 3);
-        }
-        T.recycle();
-        return rndVar;
+public final class lnd extends mnd {
+    public final WindowInsetsAnimation e;
+
+    public lnd(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public final lpd a0(kz7 kz7Var, mr5 mr5Var, mr5 mr5Var2) {
-        lpd apdVar;
-        Parcel R = R();
-        ewd.d(R, kz7Var);
-        ewd.d(R, mr5Var);
-        ewd.d(R, mr5Var2);
-        Parcel T = T(R, 5);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = cpd.b;
-        if (readStrongBinder == null) {
-            apdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IReconnectionService");
-            apdVar = queryLocalInterface instanceof lpd ? (lpd) queryLocalInterface : new apd(readStrongBinder, "com.google.android.gms.cast.framework.IReconnectionService", (byte) 3);
-        }
-        T.recycle();
-        return apdVar;
+    public static u16 e(WindowInsetsAnimation.Bounds bounds) {
+        return u16.c(bounds.getUpperBound());
     }
 
-    public final eqd b0(String str, String str2, old oldVar) {
-        eqd rpdVar;
-        Parcel R = R();
-        R.writeString(str);
-        R.writeString(str2);
-        ewd.d(R, oldVar);
-        Parcel T = T(R, 2);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = aqd.b;
-        if (readStrongBinder == null) {
-            rpdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ISession");
-            rpdVar = queryLocalInterface instanceof eqd ? (eqd) queryLocalInterface : new rpd(readStrongBinder, "com.google.android.gms.cast.framework.ISession", (byte) 3);
-        }
-        T.recycle();
-        return rpdVar;
+    public static u16 f(WindowInsetsAnimation.Bounds bounds) {
+        return u16.c(bounds.getLowerBound());
     }
 
-    public final rxe c0(kz7 kz7Var, old oldVar, int i, int i2) {
-        rxe xleVar;
-        Parcel R = R();
-        ewd.d(R, kz7Var);
-        ewd.d(R, oldVar);
-        R.writeInt(i);
-        R.writeInt(i2);
-        R.writeInt(0);
-        R.writeLong(2097152L);
-        R.writeInt(5);
-        R.writeInt(uv7.D5);
-        R.writeInt(10000);
-        Parcel T = T(R, 6);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i3 = dse.b;
-        if (readStrongBinder == null) {
-            xleVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
-            xleVar = queryLocalInterface instanceof rxe ? (rxe) queryLocalInterface : new xle(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
-        }
-        T.recycle();
-        return xleVar;
+    public static void g(FrameLayout frameLayout, and andVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new knd(andVar));
     }
 
-    public final rxe d0(kz7 kz7Var, kz7 kz7Var2, old oldVar, int i, int i2) {
-        rxe xleVar;
-        Parcel R = R();
-        ewd.d(R, kz7Var);
-        ewd.d(R, kz7Var2);
-        ewd.d(R, oldVar);
-        R.writeInt(i);
-        R.writeInt(i2);
-        R.writeInt(0);
-        R.writeLong(2097152L);
-        R.writeInt(5);
-        R.writeInt(uv7.D5);
-        R.writeInt(10000);
-        Parcel T = T(R, 7);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i3 = dse.b;
-        if (readStrongBinder == null) {
-            xleVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
-            xleVar = queryLocalInterface instanceof rxe ? (rxe) queryLocalInterface : new xle(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
-        }
-        T.recycle();
-        return xleVar;
+    @Override // mnd
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override // mnd
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // mnd
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // mnd
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

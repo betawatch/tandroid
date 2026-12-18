@@ -1,24 +1,61 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class pfb implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ cnc b;
-    public final /* synthetic */ egb c;
+public final /* synthetic */ class pfb implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ rvc c;
+    public final /* synthetic */ f71 d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ jz0[] f;
 
-    public pfb(egb egbVar, long j, cnc cncVar) {
-        this.c = egbVar;
-        this.a = j;
-        this.b = cncVar;
+    public /* synthetic */ pfb(boolean[] zArr, rvc rvcVar, f71 f71Var, EditTextBoldCursor editTextBoldCursor, jz0[] jz0VarArr) {
+        this.b = zArr;
+        this.c = rvcVar;
+        this.d = f71Var;
+        this.e = editTextBoldCursor;
+        this.f = jz0VarArr;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new ea9((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        jz0[] jz0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        f71 f71Var = this.d;
+        rvc rvcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    f71Var.setLoading(true);
+                    rvcVar.a(Long.valueOf(TextUtils.isEmpty(obj) ? 0L : Long.parseLong(obj)), new rfb(editTextBoldCursor, jz0VarArr, (byte) 2));
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    f71Var.setLoading(true);
+                    rvcVar.a(0L, new eza(zArr, editTextBoldCursor, jz0VarArr, (byte) 15));
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ pfb(boolean[] zArr, rvc rvcVar, EditTextBoldCursor editTextBoldCursor, f71 f71Var, jz0[] jz0VarArr) {
+        this.b = zArr;
+        this.c = rvcVar;
+        this.e = editTextBoldCursor;
+        this.d = f71Var;
+        this.f = jz0VarArr;
     }
 }

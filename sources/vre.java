@@ -1,44 +1,54 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class vre extends th0 {
-    public final h9e q;
+public final class vre extends odf {
+    private static final vre zzf;
+    private static volatile dmf zzg;
+    private int zzc;
+    private int zzd;
+    private int zze;
 
-    public vre(h9e h9eVar, rhd rhdVar) {
-        super(ll2.j, rhdVar);
-        this.q = h9eVar;
+    static {
+        vre vreVar = new vre();
+        zzf = vreVar;
+        odf.g(vre.class, vreVar);
     }
 
-    @Override // th0
-    public final void n(b65 b65Var) {
-        h9e h9eVar = this.q;
-        t2f t2fVar = (t2f) b65Var;
-        oxe oxeVar = new oxe(this);
-        try {
-            nse nseVar = h9eVar.r;
-            int c = nseVar.c();
-            byte[] bArr = new byte[c];
-            gke.b(nseVar, bArr, c);
-            h9eVar.b = bArr;
-            dlf dlfVar = (dlf) t2fVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = fwd.a;
-            obtain.writeStrongBinder(oxeVar);
-            obtain.writeInt(1);
-            h9eVar.writeToParcel(obtain, 0);
-            try {
-                dlfVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
+    /* JADX WARN: Type inference failed for: r2v12, types: [dmf, java.lang.Object] */
+    @Override // odf
+    public final Object d(int i) {
+        dmf dmfVar;
+        switch (mse.a[i - 1]) {
+            case 1:
+                return new vre();
+            case 2:
+                return new are(zzf);
+            case 3:
+                return new smf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                dmf dmfVar2 = zzg;
+                if (dmfVar2 != null) {
+                    return dmfVar2;
+                }
+                synchronized (vre.class) {
+                    dmf dmfVar3 = zzg;
+                    dmfVar = dmfVar3;
+                    if (dmfVar3 == null) {
+                        ?? jdfVar = new jdf();
+                        zzg = jdfVar;
+                        dmfVar = jdfVar;
+                    }
+                }
+                return dmfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                hpd.a();
+            case 7:
+                return null;
         }
     }
 }

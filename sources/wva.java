@@ -1,63 +1,110 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class wva extends qg9 {
-    public boolean m;
-    public boolean n;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class wva extends Drawable {
+    public final Paint a;
+    public final bi9 b;
+    public final Drawable c;
+    public final f6c d;
+    public int e;
+    public int f;
+    public int g;
 
-    public wva() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
-    }
-
-    @Override // qg9
-    public boolean a(hh9 hh9Var, r99 r99Var, r99 r99Var2) {
-        int i;
-        int i2;
-        if (r99Var != null && ((i = r99Var.b) != (i2 = r99Var2.b) || r99Var.c != r99Var2.c || this.n)) {
-            return r(hh9Var, r99Var, i, r99Var.c, i2, r99Var2.c);
+    public wva(Context context, View view, boolean z, int i, f6c f6cVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = v18.d4;
+        this.d = f6cVar;
+        this.e = j6c.u0(j6c.Qk, f6cVar);
+        this.f = j6c.u0(j6c.Rk, f6cVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, cm.M(56.0f), cm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (!z) {
+            this.b = null;
+            Drawable e = y40.e(context, i);
+            this.c = e;
+            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            return;
         }
-        p(hh9Var);
-        return true;
+        bi9 bi9Var = new bi9(R.raw.story_repost, cm.M(42.0f), cm.M(42.0f), true, null);
+        this.b = bi9Var;
+        bi9Var.N(view);
+        cm.g3(new j45(bi9Var, (byte) 8), 450L);
+        this.c = null;
     }
 
-    public abstract void p(hh9 hh9Var);
-
-    public abstract boolean q(hh9 hh9Var, hh9 hh9Var2, r99 r99Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(hh9 hh9Var, r99 r99Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(hh9 hh9Var, r99 r99Var);
-
-    public boolean t(hh9 hh9Var) {
-        return !this.m || hh9Var.h();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        f6c f6cVar = this.d;
+        try {
+            int u0 = j6c.u0(j6c.Qk, f6cVar);
+            int u02 = j6c.u0(j6c.Rk, f6cVar);
+            if (u0 != this.e || u02 != this.f) {
+                this.e = u0;
+                this.f = u02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, cm.M(56.0f), cm.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+            }
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = cm.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        int M = cm.M(drawable != null ? 20.0f : 15.0f);
+        Rect rect = cm.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
+        }
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
+        }
     }
 
-    public final void u(hh9 hh9Var) {
-        w(hh9Var);
-        d(hh9Var);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cm.M(56.0f);
     }
 
-    public final void v(hh9 hh9Var) {
-        x(hh9Var);
-        d(hh9Var);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cm.M(56.0f);
     }
 
-    public abstract void y();
-
-    public void w(hh9 hh9Var) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public void x(hh9 hh9Var) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

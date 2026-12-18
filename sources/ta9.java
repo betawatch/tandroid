@@ -1,84 +1,373 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ta9 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public boolean e;
-    public final gn f;
+public class ta9 extends View {
+    public final v61 H;
+    public int I;
+    public boolean J;
+    public float K;
+    public int L;
+    public boolean M;
+    public RadialGradient N;
+    public float O;
+    public final Paint P;
+    public final Matrix Q;
+    public hn0 R;
+    public float S;
+    public float T;
+    public final PorterDuffColorFilter a;
+    public final PorterDuffColorFilter b;
+    public y2c c;
+    public y2c d;
+    public ta9 e;
+    public ta9 f;
+    public final Paint h;
+    public final Paint n;
+    private final Path r;
+    public final Drawable s;
+    public final RectF w;
+    public final Paint x;
+    private final Path y;
 
-    public ta9(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
+    public ta9(Context context) {
+        super(context);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.a = new PorterDuffColorFilter(-1, mode);
+        this.b = new PorterDuffColorFilter(-16777216, mode);
+        this.h = new Paint();
+        Paint paint = new Paint();
+        this.n = paint;
         Path path = new Path();
-        this.c = path;
-        this.d = uv7.d4;
-        this.a = view;
+        this.r = path;
+        this.w = new RectF();
+        this.x = new Paint(1);
+        this.y = new Path();
+        this.H = new v61(this);
+        this.I = -1;
+        this.P = new Paint(1);
+        this.Q = new Matrix();
+        this.s = y40.e(context, R.drawable.files_music);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(1.0f));
-        this.f = new gn(view, 0L, 350L, f73.h);
-        float O = bm.O(4.66f);
-        float O2 = bm.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
+        path.moveTo(0.0f, -cm.O(3.33f));
+        path.lineTo(cm.O(3.16f), 0.0f);
+        path.lineTo(0.0f, cm.O(3.33f));
+        setColor(null);
+        e("Author", " - Title");
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float d = this.f.d(this.e);
-        float O = bm.O(2.51f);
+    public final void a() {
+        boolean z = this.K < 0.8f && cm.B(this.L) > 0.72f;
+        this.I = z ? -16777216 : -1;
+        this.s.setColorFilter(z ? this.b : this.a);
+        this.h.setColor(this.I);
+        this.n.setColor(j6c.p1(0.85f, this.I));
+        invalidate();
+    }
+
+    public void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        int M = cm.M(13.0f);
+        int i = (int) height;
+        int i2 = M / 2;
+        int i3 = i - i2;
+        int i4 = i + i2;
+        Drawable drawable = this.s;
+        drawable.setBounds(0, i3, M, i4);
+        drawable.draw(canvas);
+        canvas.translate(cm.M(16.6f), 0.0f);
+        this.c.c(0.0f, height, f, this.I, canvas);
+        canvas.translate(this.c.j(), 0.0f);
+        this.d.c(0.0f, height, f * 0.85f, this.I, canvas);
+        canvas.translate(this.d.j(), 0.0f);
+        float O = cm.O(1.16f);
+        Paint paint = this.n;
+        paint.setStrokeWidth(O);
+        canvas.translate(cm.O(4.8f), height);
+        canvas.drawPath(this.r, paint);
+    }
+
+    public float c(float f) {
+        float max = Math.max(0.0f, ((f - cm.M(16.0f)) - cm.M(16.6f)) - cm.M(8.0f));
+        y2c y2cVar = this.c;
+        y2cVar.p = max / 2.0f;
+        this.d.p = Math.max(0.0f, max - y2cVar.j());
+        return this.d.j() + this.c.j() + cm.M(16.6f) + cm.M(8.0f);
+    }
+
+    public final void d(int i, boolean z) {
+        ta9 ta9Var = this.e;
+        if (ta9Var != null) {
+            ta9Var.d(i, z);
+        }
+        if (this.L == i && this.M == z) {
+            return;
+        }
+        this.L = i;
+        this.M = z;
+        this.N = null;
+        this.x.setColor(i);
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (Utilities.l(this.T / cm.M(21.0f)) <= 0.0f) {
+            return false;
+        }
+        int action = motionEvent.getAction();
+        RectF rectF = this.w;
+        v61 v61Var = this.H;
+        if (action == 0) {
+            v61Var.c(rectF.contains(motionEvent.getX(), motionEvent.getY()));
+        } else if (motionEvent.getAction() == 2 && v61Var.i) {
+            if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                v61Var.c(false);
+            }
+        } else if (motionEvent.getAction() == 3) {
+            v61Var.c(false);
+        } else if (motionEvent.getAction() == 1) {
+            if (v61Var.i) {
+                performClick();
+            }
+            v61Var.c(false);
+        }
+        return v61Var.i;
+    }
+
+    public final void e(String str, String str2) {
+        this.c = new y2c(str, 11.0f, cm.o());
+        this.d = new y2c(str2, 11.0f, null);
+        setContentDescription(on6.M0(2131754794, null) + " " + ((Object) str) + " — " + ((Object) str2));
+    }
+
+    public final void f(float f, float f2) {
+        ta9 ta9Var = this.e;
+        if (ta9Var != null) {
+            ta9Var.f(f, f2);
+        }
+        this.T = f2;
+        setTranslationY(f - cm.M(12.0f));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float c;
+        float width;
+        if (this.c == null || this.d == null) {
+            return;
+        }
+        float l = Utilities.l(this.T / cm.M(21.0f));
+        float a = this.H.a(0.02f);
+        if (l <= 0.0f) {
+            hn0 hn0Var = this.R;
+            if (hn0Var != null) {
+                hn0Var.setAlpha(0);
+                return;
+            }
+            return;
+        }
+        int width2 = getWidth() - (cm.M(12.0f) << 1);
+        ta9 ta9Var = this.e;
+        if (ta9Var == null) {
+            ta9Var = this.f;
+        }
+        if (ta9Var == null || ta9Var.getVisibility() != 0) {
+            c = c(width2) + cm.M(16.0f);
+            width = (getWidth() - c) / 2.0f;
+        } else {
+            ta9 ta9Var2 = this.f;
+            if (ta9Var2 == null) {
+                ta9Var2 = this;
+            }
+            ta9 ta9Var3 = this.e;
+            if (ta9Var3 == null) {
+                ta9Var3 = this;
+            }
+            float f = width2;
+            c = ta9Var3.c(f / 2.0f) + cm.M(16.0f);
+            float c2 = ta9Var2.c(Math.max(0.0f, (f - c) - cm.M(6.0f))) + cm.M(16.0f);
+            width = (((getWidth() - c2) - cm.M(6.0f)) - c) / 2.0f;
+            if (this.f != null) {
+                width += c2 + cm.M(6.0f);
+            } else {
+                c = c2;
+            }
+        }
+        RectF rectF = this.w;
+        rectF.set(width, cm.M(10.0f), c + width, (cm.M(17.0f) * l) + cm.M(10.0f));
         canvas.save();
-        canvas.translate(centerX, centerY);
+        canvas.scale(a, a, rectF.centerX(), getHeight() / 2.0f);
+        if (this.R != null) {
+            float height = rectF.height() / 2.0f;
+            if (this.S != height) {
+                this.S = height;
+                this.R.s(height);
+            }
+            this.R.setBounds((int) rectF.left, (int) rectF.top, (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
+            this.R.setAlpha((int) (255.0f * l));
+            this.R.draw(canvas);
+        } else {
+            float f2 = this.M ? 0.1f : 1.0f;
+            Paint paint = this.x;
+            paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            int alpha = paint.getAlpha();
+            paint.setAlpha((int) (alpha * l * f2));
+            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
+            paint.setAlpha(alpha);
+            if (this.M && this.L != 0) {
+                RadialGradient radialGradient = this.N;
+                Paint paint2 = this.P;
+                if (radialGradient == null || this.O != rectF.width()) {
+                    this.O = rectF.width();
+                    RadialGradient radialGradient2 = new RadialGradient(rectF.width() / 2.0f, cm.M(17.0f) / 2.0f, rectF.width() * 0.65f, j6c.p1(0.8f, this.L), this.L, Shader.TileMode.CLAMP);
+                    this.N = radialGradient2;
+                    paint2.setShader(radialGradient2);
+                }
+                float f3 = rectF.left;
+                float f4 = rectF.top;
+                Matrix matrix = this.Q;
+                matrix.setTranslate(f3, f4);
+                this.N.setLocalMatrix(matrix);
+                paint2.setAlpha((int) (255.0f * l));
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+            }
+        }
+        this.y.rewind();
+        this.y.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
         canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
-        canvas.drawPath(this.c, paint);
+        canvas.clipPath(this.y);
+        canvas.translate(rectF.left + cm.M(8.0f), 0.0f);
+        b(canvas, l);
         canvas.restore();
         canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(37.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        ta9 ta9Var = this.e;
+        if (ta9Var != null) {
+            ta9Var.setAlpha(f);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setColor(uo7 uo7Var) {
+        this.J = uo7Var != null;
+        ta9 ta9Var = this.e;
+        if (ta9Var != null) {
+            ta9Var.setColor(uo7Var);
+        }
+        invalidate();
+    }
+
+    public void setGlassFactory(jn0 jn0Var) {
+        ta9 ta9Var = this.e;
+        if (ta9Var != null) {
+            ta9Var.setGlassFactory(jn0Var);
+        }
+        this.R = jn0Var != null ? jn0Var.c(this, q89.r, false) : null;
+        this.S = 0.0f;
+        invalidate();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0054, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r0) != false) goto L27;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setMusicDocument(TLRPC.Document document) {
+        String str;
+        String str2;
+        int i = 0;
+        if (document != null) {
+            for (int i2 = 0; i2 < document.attributes.size(); i2++) {
+                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i2);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeAudio) && !documentAttribute.voice) {
+                    str = documentAttribute.performer;
+                    break;
+                }
+            }
+        }
+        str = null;
+        if (document != null) {
+            while (true) {
+                if (i < document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = document.attributes.get(i);
+                    if (documentAttribute2 instanceof TLRPC.TL_documentAttributeAudio) {
+                        str2 = documentAttribute2.title;
+                        if (str2 == null || str2.length() == 0) {
+                            str2 = kj4.C(document);
+                        }
+                    } else {
+                        i++;
+                    }
+                } else {
+                    str2 = kj4.C(document);
+                }
+            }
+        }
+        str2 = null;
+        if (TextUtils.isEmpty(str)) {
+            if (TextUtils.isEmpty(str2)) {
+                str = on6.M0(2131753886, null);
+                str2 = " - ".concat(on6.M0(2131753885, null));
+            } else {
+                str = "";
+            }
+        } else if (TextUtils.isEmpty(str2)) {
+            str2 = "";
+        } else {
+            str2 = " - " + ((Object) str2);
+        }
+        e(str, str2);
+    }
+
+    public void setParentExpanded(float f) {
+        ta9 ta9Var = this.e;
+        if (ta9Var != null) {
+            ta9Var.setParentExpanded(f);
+        }
+        if (this.K != f) {
+            this.K = f;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setTrailingView(ta9 ta9Var) {
+        this.e = ta9Var;
+        ta9Var.f = this;
+        invalidate();
+        ta9Var.invalidate();
     }
 }

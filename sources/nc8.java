@@ -1,35 +1,81 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class nc8 extends xg9 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ tc8 b;
+public final /* synthetic */ class nc8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sc8 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nc8(tc8 tc8Var, int i) {
-        this.b = tc8Var;
-        this.a = i;
+    public /* synthetic */ nc8(sc8 sc8Var, byte b) {
+        this.a = b;
+        this.b = sc8Var;
     }
 
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        tc8 tc8Var = this.b;
-        tc8Var.h();
-        if (tc8Var.L != null) {
-            if (tc8Var.K == null || !tc8Var.b()) {
-                return;
-            }
-            tc8Var.K.q(false);
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+        byte b = this.a;
+        final sc8 sc8Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 1;
+                sc8Var.f.f(new Runnable() { // from class: mc8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        sc8 sc8Var2 = sc8Var;
+                        switch (b3) {
+                            case 0:
+                                sc8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                it8 it8Var = sc8Var2.a;
+                                if (it8Var != null) {
+                                    it8Var.B1();
+                                    break;
+                                }
+                                break;
+                            default:
+                                sc8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                it8 it8Var2 = sc8Var2.a;
+                                if (it8Var2 != null) {
+                                    it8Var2.B1();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                sc8Var.f.f(new Runnable() { // from class: mc8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        sc8 sc8Var2 = sc8Var;
+                        switch (b32) {
+                            case 0:
+                                sc8Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                it8 it8Var = sc8Var2.a;
+                                if (it8Var != null) {
+                                    it8Var.B1();
+                                    break;
+                                }
+                                break;
+                            default:
+                                sc8Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                it8 it8Var2 = sc8Var2.a;
+                                if (it8Var2 != null) {
+                                    it8Var2.B1();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        ad8 ad8Var = tc8Var.q0;
-        x6b x6bVar = this.a ? ad8Var.c : ad8Var.b;
-        if (x6bVar == null || !tc8Var.b()) {
-            return;
-        }
-        x6bVar.a();
     }
 }

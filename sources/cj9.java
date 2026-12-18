@@ -1,213 +1,140 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cj9 implements jla {
-    public static final int g;
-    public static final wh9 h;
-    public final d2c a;
-    public final sm4 b;
-    public final rs c;
-    public final ej9 d;
-    public final gla e;
-    public final mq7 f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class cj9 extends FrameLayout {
+    public final js4 a;
+    public final TextView b;
+    public final de0 c;
+    public final ImageView d;
+    public final xf0 e;
+    public final int f;
+    public boolean h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public final ug7 s;
+    public int w;
+    public lx2 x;
 
-    static {
-        int i = cv3.d;
-        g = (int) cv3.d(eve.c(24, gv3.f), gv3.d);
-        h = new wh9("com/google/firebase/sessions//");
+    public cj9(Context context, int i, ug7 ug7Var) {
+        super(context);
+        this.n = new ArrayList();
+        this.r = new ArrayList();
+        this.f = i;
+        this.s = ug7Var;
+        js4 js4Var = new js4(context, null);
+        this.a = js4Var;
+        js4Var.e(j6c.A8, j6c.c6, -1);
+        js4Var.setViewType(13);
+        js4Var.setIsSingleCell(false);
+        addView(js4Var, zdf.c(-1.0f, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        m7c.X(textView, j6c.y8, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, zdf.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
+        de0 de0Var = new de0(context, false);
+        this.c = de0Var;
+        de0Var.setStyle(11);
+        de0Var.setAvatarsTextSize(cm.M(22.0f));
+        addView(de0Var, zdf.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        addView(imageView, zdf.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
+        m7c.x(this, mutate, j6c.z8, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setImageDrawable(mutate);
+        imageView.setVisibility(8);
+        xf0 xf0Var = new xf0(context);
+        this.e = xf0Var;
+        addView(xf0Var, zdf.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
+        textView.setAlpha(0.0f);
+        de0Var.setAlpha(0.0f);
+        setBackground(j6c.K0(false));
     }
 
-    public cj9(d2c d2cVar, sm4 sm4Var, rs rsVar, ej9 ej9Var, gla glaVar) {
-        d2cVar.getClass();
-        sm4Var.getClass();
-        rsVar.getClass();
-        ej9Var.getClass();
-        glaVar.getClass();
-        this.a = d2cVar;
-        this.b = sm4Var;
-        this.c = rsVar;
-        this.d = ej9Var;
-        this.e = glaVar;
-        this.f = new mq7();
+    public final void a() {
+        int i = this.f;
+        ep7 s1 = ep7.s1(i);
+        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
+        ug7 ug7Var = this.s;
+        tL_messages_getMessageReactionsList.peer = s1.j1(ug7.B0(ug7Var.k));
+        tL_messages_getMessageReactionsList.id = ug7Var.f1();
+        tL_messages_getMessageReactionsList.limit = 3;
+        tL_messages_getMessageReactionsList.reaction = null;
+        tL_messages_getMessageReactionsList.offset = null;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new ic5(this, (byte) 25), 64);
     }
 
-    public static String e(String str) {
-        wh9 wh9Var = h;
-        wh9Var.getClass();
-        String replaceAll = wh9Var.a.matcher(str).replaceAll("");
-        replaceAll.getClass();
-        return replaceAll;
+    public List<bj9> getSeenUsers() {
+        return this.n;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:3|(6:5|6|(1:(3:(1:(5:11|12|13|14|15)(2:21|22))(5:23|24|25|26|(3:28|29|30)(4:31|(1:33)|(3:36|14|15)|35))|19|20)(1:39))(2:51|(1:56)(1:55))|40|41|(3:43|44|45)(3:46|(3:48|26|(0)(0))|35)))|58|6|(0)(0)|40|41|(0)(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0144, code lost:
-    
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0145, code lost:
-    
-        r2 = r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x006d, code lost:
-    
-        if (r1.d(r2) != r11) goto L60;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009d A[Catch: all -> 0x0142, TRY_LEAVE, TryCatch #0 {all -> 0x0142, blocks: (B:25:0x0048, B:26:0x0091, B:28:0x009d, B:31:0x00a6), top: B:24:0x0048 }] */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00a6 A[Catch: all -> 0x0142, TRY_ENTER, TRY_LEAVE, TryCatch #0 {all -> 0x0142, blocks: (B:25:0x0048, B:26:0x0091, B:28:0x009d, B:31:0x00a6), top: B:24:0x0048 }] */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0075 A[Catch: all -> 0x0144, TRY_LEAVE, TryCatch #1 {all -> 0x0144, blocks: (B:41:0x006f, B:43:0x0075, B:46:0x007e), top: B:40:0x006f }] */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007e A[Catch: all -> 0x0144, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x0144, blocks: (B:41:0x006f, B:43:0x0075, B:46:0x007e), top: B:40:0x006f }] */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0053  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0030  */
-    @Override // jla
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(qz2 qz2Var) {
-        bj9 bj9Var;
-        int i;
-        gla glaVar;
-        mq7 mq7Var;
-        mq7 mq7Var2;
-        mq7 mq7Var3;
-        String str;
-        if (qz2Var instanceof bj9) {
-            bj9Var = (bj9) qz2Var;
-            int i2 = bj9Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                bj9Var.d = i2 - TLObject.FLAG_31;
-                Object obj = bj9Var.b;
-                i = bj9Var.d;
-                glaVar = this.e;
-                qjc qjcVar = qjc.a;
-                qz2 qz2Var2 = null;
-                m03 m03Var = m03.a;
-                if (i != 0) {
-                    e9f.b(obj);
-                    mq7Var = this.f;
-                    if (!mq7Var.c() && !glaVar.b()) {
-                        return qjcVar;
-                    }
-                    bj9Var.a = mq7Var;
-                    bj9Var.d = 1;
-                } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            mq7Var3 = bj9Var.a;
-                            try {
-                                e9f.b(obj);
-                                str = ((zw5) obj).a;
-                                if (!str.equals("")) {
-                                    Log.w("FirebaseSessions", "Error getting Firebase Installation ID. Skipping this Session Event.");
-                                    mq7Var3.f(null);
-                                    return qjcVar;
-                                }
-                                i68 i68Var = new i68("X-Crashlytics-Installation-ID", str);
-                                i68 i68Var2 = new i68("X-Crashlytics-Device-Model", e(Build.MANUFACTURER + Build.MODEL));
-                                String str2 = Build.VERSION.INCREMENTAL;
-                                str2.getClass();
-                                i68 i68Var3 = new i68("X-Crashlytics-OS-Build-Version", e(str2));
-                                String str3 = Build.VERSION.RELEASE;
-                                str3.getClass();
-                                i68 i68Var4 = new i68("X-Crashlytics-OS-Display-Version", e(str3));
-                                this.c.getClass();
-                                Map c = qr6.c(i68Var, i68Var2, i68Var3, i68Var4, new i68("X-Crashlytics-API-Client-Version", "3.0.8"));
-                                Log.d("FirebaseSessions", "Fetching settings from server.");
-                                ej9 ej9Var = this.d;
-                                uj1 uj1Var = new uj1(this, qz2Var2, (byte) 7);
-                                qa3 qa3Var = new qa3(2, null, (byte) 1);
-                                bj9Var.a = mq7Var3;
-                                bj9Var.d = 3;
-                                Object c2 = w5e.c(ej9Var.b, new dj9(ej9Var, c, uj1Var, qa3Var, null), bj9Var);
-                                if (c2 != m03Var) {
-                                    c2 = qjcVar;
-                                }
-                                if (c2 != m03Var) {
-                                    mq7Var2 = mq7Var3;
-                                    mq7Var2.f(null);
-                                    return qjcVar;
-                                }
-                                return m03Var;
-                            } catch (Throwable th) {
-                                th = th;
-                                mq7Var2 = mq7Var3;
-                            }
-                        } else {
-                            if (i != 3) {
-                                vrb.b("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            mq7Var2 = bj9Var.a;
-                            try {
-                                e9f.b(obj);
-                                mq7Var2.f(null);
-                                return qjcVar;
-                            } catch (Throwable th2) {
-                                th = th2;
-                            }
-                        }
-                        mq7Var2.f(null);
-                        throw th;
-                    }
-                    mq7 mq7Var4 = bj9Var.a;
-                    e9f.b(obj);
-                    mq7Var = mq7Var4;
-                }
-                if (glaVar.b()) {
-                    Log.d("FirebaseSessions", "Remote settings cache not expired. Using cached values.");
-                    mq7Var.f(null);
-                    return qjcVar;
-                }
-                wuf wufVar = zw5.c;
-                sm4 sm4Var = this.b;
-                bj9Var.a = mq7Var;
-                bj9Var.d = 2;
-                Object B = wufVar.B(sm4Var, bj9Var);
-                if (B != m03Var) {
-                    mq7Var3 = mq7Var;
-                    obj = B;
-                    str = ((zw5) obj).a;
-                    if (!str.equals("")) {
-                    }
-                }
-                return m03Var;
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = this.f;
+        ep7 s1 = ep7.s1(i);
+        ug7 ug7Var = this.s;
+        TLRPC.Chat M0 = s1.M0(Long.valueOf(ug7Var.x0()));
+        TLRPC.ChatFull N0 = s1.N0(ug7Var.x0());
+        if (M0 == null || !ug7Var.T3() || !ug7Var.u4() || ug7Var.d3() || ug7Var.s4() || ug7Var.r4() || ug7Var.k.media_unread || ug7Var.K4() || ConnectionsManager.getInstance(i).getCurrentTime() - ug7Var.k.date >= 604800 || ((!dg2.n0(M0) && dg2.T(M0)) || N0 == null || N0.participants_count > ep7.s1(i).q4.X0.f() || (ug7Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
+            a();
+            return;
         }
-        bj9Var = new bj9(this, (rz2) qz2Var);
-        Object obj2 = bj9Var.b;
-        i = bj9Var.d;
-        glaVar = this.e;
-        qjc qjcVar2 = qjc.a;
-        qz2 qz2Var22 = null;
-        m03 m03Var2 = m03.a;
-        if (i != 0) {
-        }
-        if (glaVar.b()) {
-        }
+        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
+        tL_messages_getMessageReadParticipants.msg_id = ug7Var.f1();
+        tL_messages_getMessageReadParticipants.peer = ep7.s1(i).j1(ug7.B0(ug7Var.k));
+        TLRPC.Peer peer = ug7Var.k.from_id;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new vk7((Object) this, peer != null ? peer.user_id : 0L, (Object) M0, (byte) 14), 64);
     }
 
-    @Override // jla
-    public final Boolean b() {
-        return this.e.a().a;
-    }
-
-    @Override // jla
-    public final cv3 c() {
-        Integer num = this.e.a().c;
-        if (num == null) {
-            return null;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.w;
+        if (i3 > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
         }
-        int i = cv3.d;
-        return new cv3(eve.c(num.intValue(), gv3.d));
+        js4 js4Var = this.a;
+        if (js4Var.getVisibility() != 0) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        this.h = true;
+        js4Var.setVisibility(8);
+        super.onMeasure(i, i2);
+        js4Var.getLayoutParams().width = getMeasuredWidth();
+        js4Var.setVisibility(0);
+        this.h = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // jla
-    public final Double d() {
-        return this.e.a().b;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setSeenCallback(lx2 lx2Var) {
+        this.x = lx2Var;
     }
 }

@@ -1,27 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vec implements u56, t56 {
-    public final /* synthetic */ lfc a;
-    public final /* synthetic */ db7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ vec(lfc lfcVar, db7 db7Var, long j, int i) {
-        this.a = lfcVar;
-        this.b = db7Var;
-        this.c = j;
-        this.d = i;
+public enum vec extends lfc {
+    public vec() {
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
-    @Override // u56
-    public final void a(String str) {
-        bm.f3(new rec(this.a, str, this.b, this.c, this.d, (byte) 1));
-    }
-
-    @Override // t56
-    public final void k(Exception exc) {
-        bm.f3(new je7((Object) this.a, (Object) this.b, this.c, this.d, (byte) 20));
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        mcc mccVar = vccVar.m;
+        char d = qm1Var.d();
+        if (d == 0) {
+            vccVar.m(this);
+            mccVar.f.append((char) 65533);
+            return;
+        }
+        if (d == '\"') {
+            vccVar.c = lfc.z0;
+            return;
+        }
+        gdc gdcVar = lfc.a;
+        if (d == '>') {
+            vccVar.m(this);
+            vccVar.j();
+            vccVar.c = gdcVar;
+        } else {
+            if (d != 65535) {
+                mccVar.f.append(d);
+                return;
+            }
+            vccVar.l(this);
+            vccVar.j();
+            vccVar.c = gdcVar;
+        }
     }
 }

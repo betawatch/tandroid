@@ -1,114 +1,32 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cl1 extends i8a {
-    public final i21 g;
-    public final /* synthetic */ AtomicReferenceArray h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cl1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.TL_error b;
 
-    public cl1(long j, cl1 cl1Var, i21 i21Var, int i) {
-        super(j, cl1Var, i);
-        this.g = i21Var;
-        this.h = new AtomicReferenceArray(k21.b << 1);
+    public /* synthetic */ cl1(TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = tL_error;
     }
 
-    @Override // i8a
-    public final int g() {
-        return k21.b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
-    
-        n(r5, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
-    
-        if (r0 == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
-    
-        r2.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
-    
-        return;
-     */
-    @Override // i8a
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(int i, d03 d03Var) {
-        int i2 = k21.b;
-        boolean z = i >= i2;
-        if (z) {
-            i -= i2;
-        }
-        this.h.get(i << 1);
-        while (true) {
-            Object l = l(i);
-            boolean z2 = l instanceof ezc;
-            i21 i21Var = this.g;
-            if (z2 || (l instanceof fzc)) {
-                if (k(i, l, z ? k21.j : k21.k)) {
-                    n(i, null);
-                    m(i, !z);
-                    if (z) {
-                        i21Var.getClass();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (l == k21.j || l == k21.k) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.b;
+        switch (b) {
+            case 0:
+                d51.e0(tL_error);
+                break;
+            default:
+                if (tL_error != null) {
+                    d51.e0(tL_error);
                     break;
                 }
-                if (l != k21.g && l != k21.f) {
-                    if (l == k21.i || l == k21.d || l == k21.l) {
-                        return;
-                    }
-                    j95.j(l, "unexpected state: ");
-                    return;
-                }
-            }
+                break;
         }
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            i21 i21Var = this.g;
-            i21Var.getClass();
-            i21Var.F((this.d * k21.b) + i);
-        }
-        i();
-    }
-
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
-    }
-
-    public final void o(int i, bl9 bl9Var) {
-        this.h.set((i << 1) + 1, bl9Var);
     }
 }

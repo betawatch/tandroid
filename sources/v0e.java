@@ -1,67 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.text.TextUtils;
+import android.util.Log;
+import java.net.UnknownHostException;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class v0e {
-    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.b != l2Var) {
-                return false;
+    public static final Object a = new Object();
+
+    public static String a(String str, Throwable th) {
+        String replace;
+        if (th != null) {
+            synchronized (a) {
+                Throwable th2 = th;
+                while (true) {
+                    if (th2 == null) {
+                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
+                        break;
+                    }
+                    if (th2 instanceof UnknownHostException) {
+                        replace = "UnknownHostException (no network)";
+                        break;
+                    }
+                    th2 = th2.getCause();
+                }
             }
-            u2Var.b = l2Var2;
-            return true;
+        } else {
+            replace = null;
+        }
+        if (TextUtils.isEmpty(replace)) {
+            return str;
+        }
+        return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
+    }
+
+    public static void b(String str, String str2) {
+        synchronized (a) {
+            Log.d(str, a(str2, null));
         }
     }
 
-    public boolean b(u2 u2Var, Object obj, Object obj2) {
-        synchronized (u2Var) {
-            if (u2Var.a != obj) {
-                return false;
-            }
-            u2Var.a = obj2;
-            return true;
+    public static void c(String str, String str2, Exception exc) {
+        synchronized (a) {
+            Log.d(str, a(str2, exc));
         }
     }
 
-    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.c != t2Var) {
-                return false;
-            }
-            u2Var.c = t2Var2;
-            return true;
+    public static void d(String str, String str2) {
+        synchronized (a) {
+            Log.e(str, a(str2, null));
         }
     }
 
-    public l2 d(u2 u2Var) {
-        l2 l2Var;
-        l2 l2Var2 = l2.d;
-        synchronized (u2Var) {
-            l2Var = u2Var.b;
-            if (l2Var != l2Var2) {
-                u2Var.b = l2Var2;
-            }
+    public static void e(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.e(str, a(str2, th));
         }
-        return l2Var;
     }
 
-    public t2 e(u2 u2Var) {
-        t2 t2Var;
-        t2 t2Var2 = t2.c;
-        synchronized (u2Var) {
-            t2Var = u2Var.c;
-            if (t2Var != t2Var2) {
-                u2Var.c = t2Var2;
-            }
+    public static void f(String str, String str2) {
+        synchronized (a) {
+            Log.i(str, a(str2, null));
         }
-        return t2Var;
     }
 
-    public void f(t2 t2Var, t2 t2Var2) {
-        t2Var.b = t2Var2;
+    public static void g(String str, String str2) {
+        synchronized (a) {
+            Log.w(str, a(str2, null));
+        }
     }
 
-    public void g(t2 t2Var, Thread thread) {
-        t2Var.a = thread;
+    public static void h(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.w(str, a(str2, th));
+        }
     }
 }

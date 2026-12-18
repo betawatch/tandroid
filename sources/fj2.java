@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fj2 extends fe9 {
-    public static final fj2 c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        fj2 fj2Var = new fj2();
-        c = fj2Var;
-        fj2Var.setStackTrace(fe9.b);
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public interface fj2 {
+    void a(TLRPC.User user);
+
+    void b(long j);
+
+    void c(long j, TLObject tLObject);
+
+    void d(long j);
 }

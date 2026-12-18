@@ -1,83 +1,26 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e03 implements vv4 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class e03 extends o8 {
+    public final /* synthetic */ j03 p;
 
-    public /* synthetic */ e03(gm5 gm5Var) {
-        this.a = (byte) 2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e03(j03 j03Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = j03Var;
     }
 
-    @Override // vv4
-    public final Object invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                b03 b03Var = (b03) obj;
-                if (b03Var instanceof g03) {
-                    return (g03) b03Var;
-                }
-                return null;
-            case 1:
-                q03 q03Var = (q03) obj;
-                q03Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", q03Var);
-                return wuf.e;
-            default:
-                gq7 gq7Var = (gq7) obj;
-                Map a = gq7Var.a();
-                LinkedHashMap linkedHashMap = gq7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            ws8 ws8Var = (ws8) entry.getKey();
-                            Set set = (Set) entry.getValue();
-                            String c = gm5.c(System.currentTimeMillis());
-                            if (set.contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    gq7Var.c(ws8Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    ji6.i(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                ws8Var.getClass();
-                                gq7Var.b();
-                                linkedHashMap.remove(ws8Var);
-                            }
-                        }
-                    } else {
-                        ws8 ws8Var2 = gm5.c;
-                        if (j == 0) {
-                            ws8Var2.getClass();
-                            gq7Var.b();
-                            linkedHashMap.remove(ws8Var2);
-                        } else {
-                            gq7Var.c(ws8Var2, Long.valueOf(j));
-                        }
-                    }
-                }
-                return null;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        n03 n03Var = this.p.a;
+        n03Var.k = null;
+        n03Var.K = false;
+        if (n03Var.R) {
+            n03Var.b();
         }
-    }
-
-    public /* synthetic */ e03(byte b) {
-        this.a = b;
     }
 }

@@ -1,67 +1,43 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class az2 implements View.OnClickListener {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ez2 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class az2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gz2 b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ HashMap d;
 
-    public az2(ez2 ez2Var, ArrayList arrayList, boolean z) {
-        this.c = ez2Var;
-        this.a = arrayList;
-        this.b = z;
+    public /* synthetic */ az2(gz2 gz2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = gz2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        iz2 iz2Var = this.c.a;
-        if (iz2Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() == 0 || ((Integer) arrayList.get(intValue)).intValue() == 6) {
-                gz2 gz2Var = iz2Var.l;
-                if (gz2Var != null) {
-                    TLRPC.Document document = iz2Var.W;
-                    String str = iz2Var.Y;
-                    boolean z = true;
-                    Object obj = iz2Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
-                    }
-                    gz2Var.l(document, str, obj, z, 0, 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                gz2 gz2Var = this.b;
+                Utilities.e.b(new az2(gz2Var, this.c, this.d, (byte) 1));
+                if (!gz2Var.e) {
+                    gz2Var.e = true;
+                    sr7 messagesStorage = gz2Var.getMessagesStorage();
+                    messagesStorage.a.b(new tq7(messagesStorage, false, (byte) 0));
+                    break;
                 }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                gz2 gz2Var2 = iz2Var.l;
-                if (gz2Var2 != null) {
-                    gz2Var2.P(iz2Var.a0, iz2Var.i);
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                sy6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                TLRPC.Document document2 = iz2Var.W;
-                Object obj2 = iz2Var.b0;
-                String str2 = iz2Var.Y;
-                gz2 gz2Var3 = iz2Var.l;
-                if (gz2Var3 == null) {
-                    return;
-                } else {
-                    dk.J(iz2Var.w, gz2Var3.a(), new mu((Object) gz2Var3, (Object) document2, obj2, str2, (byte) 8));
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                sy6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                iz2Var.l.J(iz2Var.X);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                iz2Var.l.n(iz2Var.W);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                iz2Var.l.C(iz2Var.W);
-            }
-            iz2Var.d();
+                break;
+            default:
+                gz2 gz2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                gz2Var2.o0 = hashMap;
+                gz2Var2.p0 = hashMap2;
+                break;
         }
     }
 }

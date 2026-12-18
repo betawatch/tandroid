@@ -1,18 +1,33 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class fd5 extends xg9 {
-    public final /* synthetic */ xf5 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class fd5 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ byte[] f;
+    public final /* synthetic */ rvc h;
+    public final /* synthetic */ c n;
 
-    public fd5(xf5 xf5Var) {
-        this.a = xf5Var;
+    public fd5(c cVar, String str, long j, String str2, byte[] bArr, rvc rvcVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = rvcVar;
     }
 
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    @Override // java.lang.Runnable
+    public final synchronized void run() {
+        if (this.a) {
+            return;
+        }
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new ai2((Object) this, (Object) this.h, (byte) 19));
     }
 }

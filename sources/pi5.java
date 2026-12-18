@@ -1,26 +1,49 @@
 // default package
 
-import android.app.Activity;
+import android.content.SharedPreferences;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class pi5 extends eb6 {
-    public final /* synthetic */ qi5 O2;
+public final class pi5 implements ez0 {
+    public final /* synthetic */ rk5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pi5(qi5 qi5Var, qi5 qi5Var2, Activity activity, int i, int i2, cyb cybVar) {
-        super(i, i2, cybVar, activity, qi5Var2);
-        this.O2 = qi5Var;
+    public pi5(rk5 rk5Var) {
+        this.a = rk5Var;
     }
 
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.O2.C0 = false;
+    @Override // ez0
+    public final void a() {
+        CountDownLatch groupCallBottomSheetLatch;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
+            groupCallBottomSheetLatch.countDown();
+        }
+        rk5 rk5Var = this.a;
+        if (rk5Var.y3 == 6) {
+            SharedPreferences e1 = ep7.e1();
+            if (e1.getBoolean("reminderhint", false)) {
+                return;
+            }
+            e1.edit().putBoolean("reminderhint", true).commit();
+            if (rk5Var.f2 == null) {
+                qr5 qr5Var = new qr5(rk5Var.getContext(), 8);
+                rk5Var.f2 = qr5Var;
+                qr5Var.setAlpha(0.0f);
+                rk5Var.f2.setVisibility(4);
+                rk5Var.f2.setShowingDuration(4000L);
+                rk5Var.b.addView(rk5Var.f2, zdf.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+                rk5Var.f2.setText(on6.M0(2131742956, null));
+                rk5Var.f2.b();
+            }
+            rk5Var.f2.setExtraTranslationY(-cm.m);
+            rk5Var.f2.c(rk5Var.u1);
+        }
     }
 
-    @Override // vy0
-    public final void i0() {
-        this.O2.C0 = false;
+    @Override // ez0
+    public final boolean b() {
+        return true;
     }
 }

@@ -1,48 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.widget.SeekBar;
-import org.telegram.messenger.beta.R;
+import android.app.Activity;
+import android.content.ClipData;
+import android.os.Build;
+import android.text.Selection;
+import android.text.Spannable;
+import android.view.DragEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class rq extends SeekBar {
-    public final sq a;
-
-    public rq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.seekBarStyle);
-        n1c.a(getContext(), this);
-        sq sqVar = new sq(this);
-        this.a = sqVar;
-        sqVar.z(attributeSet, R.attr.seekBarStyle);
-    }
-
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public void drawableStateChanged() {
-        super.drawableStateChanged();
-        sq sqVar = this.a;
-        rq rqVar = sqVar.r;
-        Drawable drawable = sqVar.s;
-        if (drawable != null && drawable.isStateful() && drawable.setState(rqVar.getDrawableState())) {
-            rqVar.invalidateDrawable(drawable);
+public abstract class rq {
+    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
+        tz2 tz2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
+        textView.beginBatchEdit();
+        try {
+            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
+            ClipData clipData = dragEvent.getClipData();
+            if (Build.VERSION.SDK_INT >= 31) {
+                tz2Var = new sz2(clipData, 3);
+            } else {
+                uz2 uz2Var = new uz2();
+                uz2Var.b = clipData;
+                uz2Var.c = (byte) 3;
+                tz2Var = uz2Var;
+            }
+            c2d.j(textView, tz2Var.build());
+            textView.endBatchEdit();
+            return true;
+        } catch (Throwable th) {
+            textView.endBatchEdit();
+            throw th;
         }
     }
 
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        Drawable drawable = this.a.s;
-        if (drawable != null) {
-            drawable.jumpToCurrentState();
+    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
+        tz2 tz2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        ClipData clipData = dragEvent.getClipData();
+        if (Build.VERSION.SDK_INT >= 31) {
+            tz2Var = new sz2(clipData, 3);
+        } else {
+            uz2 uz2Var = new uz2();
+            uz2Var.b = clipData;
+            uz2Var.c = (byte) 3;
+            tz2Var = uz2Var;
         }
-    }
-
-    @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        this.a.T(canvas);
+        c2d.j(view, tz2Var.build());
+        return true;
     }
 }

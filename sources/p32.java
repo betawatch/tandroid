@@ -1,177 +1,83 @@
 // default package
 
-import android.view.View;
-import com.google.firebase.components.ComponentRegistrar;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.util.List;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.utils.code.highlight.PrismaHighlighter;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p32 implements tva, uva, gz4, gy4, vd, wmc, aa3, bnc, ft2 {
-    public final /* synthetic */ byte a;
+public final class p32 implements qo8 {
+    public boolean a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ d42 d;
 
-    public /* synthetic */ p32(byte b) {
-        this.a = b;
+    public p32(d42 d42Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = d42Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    public static om2 a() {
-        InputStream open = a.b.getAssets().open("grammars.dat");
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            try {
-                byte[] bArr = new byte[TLObject.FLAG_13];
-                while (true) {
-                    int read = open.read(bArr);
-                    if (read == -1) {
-                        byte[] byteArray = byteArrayOutputStream.toByteArray();
-                        byteArrayOutputStream.close();
-                        open.close();
-                        return new om2(new PrismaHighlighter(byteArray));
-                    }
-                    byteArrayOutputStream.write(bArr, 0, read);
-                }
-            } finally {
+    @Override // qo8
+    public final void N(int i, boolean z, boolean z2) {
+        if (z) {
+            return;
+        }
+        HashMap hashMap = this.b;
+        if (hashMap.isEmpty() || this.a) {
+            return;
+        }
+        this.a = true;
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList2 = this.c;
+            if (i2 >= arrayList2.size()) {
+                ((zw1) this.d.n1).B6(i, arrayList, z2);
+                return;
             }
-        } catch (Throwable th) {
-            if (open != null) {
-                try {
-                    open.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
+            Object obj = hashMap.get(arrayList2.get(i2));
+            moa moaVar = new moa();
+            arrayList.add(moaVar);
+            t07 t07Var = (t07) obj;
+            String str = t07Var.h;
+            if (str != null) {
+                moaVar.c = str;
+            } else {
+                moaVar.l = t07Var;
             }
-            throw th;
+            moaVar.e = t07Var.c;
+            moaVar.k = t07Var.s;
+            CharSequence charSequence = t07Var.I;
+            moaVar.d = charSequence != null ? charSequence.toString() : null;
+            moaVar.i = t07Var.n;
+            moaVar.j = t07Var.r;
+            moaVar.h = t07Var.x;
+            TLRPC.BotInlineResult botInlineResult = t07Var.N;
+            if (botInlineResult != null && t07Var.H) {
+                moaVar.m = botInlineResult;
+                moaVar.n = t07Var.O;
+            }
+            System.currentTimeMillis();
+            i2++;
         }
     }
 
-    public static /* synthetic */ void c(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
+    @Override // qo8
+    public final boolean f() {
+        return true;
     }
 
-    public static /* synthetic */ void g(String str, Object obj, Object obj2, Object obj3) {
-        throw new IllegalArgumentException(str + obj + obj2 + obj3);
+    @Override // qo8
+    public final void J() {
     }
 
-    @Override // uva
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 1:
-                ((q32) obj).setLoadProgress(f);
-                break;
-            case 3:
-                ((v32) obj).setSwipeOffsetY(f);
-                break;
-            case 18:
-                zm2 zm2Var = (zm2) obj;
-                zm2Var.N1 = f;
-                if (zm2Var.getParent() != null) {
-                    ((View) zm2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 20:
-                zm2 zm2Var2 = (zm2) obj;
-                zm2Var2.O1 = f;
-                if (zm2Var2.getParent() != null) {
-                    ((View) zm2Var2.getParent()).invalidate();
-                    break;
-                }
-                break;
-            case 22:
-                zm2 zm2Var3 = (zm2) obj;
-                zm2Var3.P1 = f;
-                if (zm2Var3.getParent() != null) {
-                    ((View) zm2Var3.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                zm2 zm2Var4 = (zm2) obj;
-                zm2Var4.Q1 = f;
-                if (zm2Var4.getParent() != null) {
-                    ((View) zm2Var4.getParent()).invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // qo8
+    public final void q() {
     }
 
-    @Override // aa3
-    public final ca3 createDataSource() {
-        return new iy(a.b);
-    }
-
-    @Override // gy4
-    public final boolean d(wu6 wu6Var) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return ChatAttachAlertPhotoLayout.Y1.containsValue(wu6Var);
-        }
-    }
-
-    @Override // ft2
-    public final List e(ComponentRegistrar componentRegistrar) {
-        return componentRegistrar.getComponents();
-    }
-
-    @Override // wmc
-    public final Object f(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        return num.intValue() == 0 ? ki6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
-    }
-
-    @Override // tva
-    public final float get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((q32) obj).c;
-            case 2:
-                return ((v32) obj).getSwipeOffsetY();
-            case 17:
-                return ((zm2) obj).N1;
-            case 19:
-                return ((zm2) obj).O1;
-            case 21:
-                return ((zm2) obj).P1;
-            default:
-                return ((zm2) obj).Q1;
-        }
-    }
-
-    @Override // bnc
-    public final Boolean i(kic kicVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override // gz4
-    public final Object n(Object obj) {
-        switch (this.a) {
-            case 4:
-                vva vvaVar = v32.c0;
-                return Boolean.FALSE;
-            default:
-                return CheckBoxBase.I;
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        switch (this.a) {
-            case 6:
-                deVar.dismiss();
-                break;
-            default:
-                deVar.dismiss();
-                break;
-        }
+    @Override // qo8
+    public final void t(Editable editable) {
     }
 }

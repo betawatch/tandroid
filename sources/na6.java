@@ -1,64 +1,136 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class na6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eb6 b;
+public final class na6 extends FrameLayout {
+    public float a;
+    public float b;
+    private Path c;
+    public final /* synthetic */ sr8 d;
 
-    public /* synthetic */ na6(eb6 eb6Var, byte b) {
-        this.a = b;
-        this.b = eb6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public na6(sr8 sr8Var, Context context) {
+        super(context);
+        this.d = sr8Var;
+        this.c = new Path();
+        setWillNotDraw(false);
+        Paint paint = sr8Var.l1;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cm.M(2.0f));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        eb6 eb6Var = this.b;
-        byte b2 = 2;
-        switch (b) {
-            case 0:
-                bm.f3(new d86(eb6Var, tLObject, b2));
-                break;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    bm.f3(eb6Var.y2);
-                    break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ViewGroup barView;
+        Canvas canvas2;
+        super.onDraw(canvas);
+        sr8 sr8Var = this.d;
+        qyb qybVar = sr8Var.o1;
+        Paint paint = sr8Var.m1;
+        Paint paint2 = sr8Var.l1;
+        Paint paint3 = sr8Var.n1;
+        barView = sr8Var.getBarView();
+        Rect rect = cm.Q;
+        int left = barView.getLeft();
+        ma6 ma6Var = sr8Var.k1;
+        rect.set(cm.X1(sr8Var.r1, left, ma6Var.getLeft()), cm.X1(sr8Var.r1, barView.getTop(), ma6Var.getTop()), cm.X1(sr8Var.r1, barView.getRight(), ma6Var.getRight()), cm.X1(sr8Var.r1, barView.getBottom(), ma6Var.getBottom()));
+        RectF rectF = cm.P;
+        rectF.set(rect);
+        float X1 = cm.X1(sr8Var.r1, cm.M(32.0f), cm.M(24.0f));
+        if (sr8Var.K1 != null) {
+            rect.inset(-cm.M(4.0f), -cm.M(4.0f));
+            sr8Var.K1.s(X1);
+            sr8Var.K1.setBounds(rect);
+            sr8Var.K1.draw(canvas);
+        } else {
+            canvas.drawRoundRect(rectF, X1, X1, sr8Var.s1);
+        }
+        if (barView.getChildCount() < 1 || sr8Var.r1 == 1.0f) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(barView.getLeft(), barView.getTop());
+        View childAt = barView.getChildAt(0);
+        if (barView instanceof pa8) {
+            childAt = ((pa8) barView).getColorClickableView();
+        }
+        if (childAt.getAlpha() != 0.0f) {
+            canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
+            paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - sr8Var.r1) * 255.0f));
+            int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
+            int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
+            float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
+            float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
+            int i = qybVar.a;
+            int i2 = sr8Var.L0;
+            View view = childAt;
+            if (i2 != -1) {
+                ViewGroup viewGroup = i2 == 0 ? sr8Var.X0 : i2 == 2 ? sr8Var.Y0 : null;
+                View childAt2 = (viewGroup == null ? barView : viewGroup).getChildAt(0);
+                if (viewGroup instanceof pa8) {
+                    childAt2 = ((pa8) viewGroup).getColorClickableView();
                 }
-                break;
-            default:
-                if (tL_error == null) {
-                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
-                    int i = 0;
-                    while (true) {
-                        eb6 eb6Var2 = this.b;
-                        if (i >= min) {
-                            bm.f3(new qa6((Object) eb6Var2, (Object) arrayList, min, (Object) tL_messages_inactiveChats, (byte) 0));
-                            break;
-                        } else {
-                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
-                            int currentTime = (ConnectionsManager.getInstance(eb6Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
-                            String G = currentTime < 30 ? ki6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? ki6.G(currentTime / 30, "Months", new Object[0]) : ki6.G(currentTime / 365, "Years", new Object[0]);
-                            if (bf2.n0(chat)) {
-                                arrayList.add(ki6.a0("InactiveChatSignature", null, 2131748932, ki6.G(chat.participants_count, "Members", new Object[0]), G));
-                            } else if (bf2.T(chat)) {
-                                arrayList.add(ki6.a0("InactiveChannelSignature", null, 2131748933, G));
-                            } else {
-                                arrayList.add(ki6.a0("InactiveChatSignature", null, 2131748932, ki6.G(chat.participants_count, "Members", new Object[0]), G));
-                            }
-                            i++;
-                        }
-                    }
-                }
-                break;
+                x = cm.U1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), sr8Var.M0);
+                y = cm.U1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), sr8Var.M0);
+            }
+            if (ma6Var != null && ma6Var.getChildCount() > 0) {
+                View childAt3 = ma6Var.getChildAt(0);
+                x = cm.U1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (ma6Var.getX() - barView.getLeft()), sr8Var.r1);
+                y = cm.U1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (ma6Var.getY() - barView.getTop()), sr8Var.r1);
+                i = lq2.f(sr8Var.r1, qybVar.a, sr8Var.z1.b(0));
+            }
+            float f = x;
+            float f2 = y;
+            if (f != this.a || f2 != this.b) {
+                this.a = f;
+                this.b = f2;
+                paint2.setShader(new SweepGradient(f, f2, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
+            }
+            float min = (Math.min(width, height) / 2.0f) - cm.M(0.5f);
+            if (ma6Var != null && ma6Var.getChildCount() > 0) {
+                View childAt4 = ma6Var.getChildAt(0);
+                min = cm.U1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - cm.M(2.0f), sr8Var.r1);
+            }
+            float f3 = min;
+            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+            canvas2 = canvas;
+            canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
+            paint.setColor(i);
+            paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
+            paint3.setColor(i);
+            paint3.setAlpha((int) (view.getAlpha() * 255.0f));
+            float M = f3 - cm.M(3.0f);
+            if (ma6Var != null && ma6Var.getSelectedColorIndex() != 0) {
+                M = cm.U1(f3 - cm.M(3.0f), cm.M(2.0f) + f3, sr8Var.r1);
+            }
+            ia8.H1(f, f2, M, paint.getColor(), canvas2);
+            if (ma6Var != null && ma6Var.getSelectedColorIndex() == 0) {
+                paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * sr8Var.r1));
+                canvas2.drawCircle(f, f2, le9.e(1.0f, sr8Var.r1, paint3.getStrokeWidth() + cm.M(3.0f), f3), paint3);
+            }
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        la6 la6Var = this.d.H0;
+        if (la6Var != null) {
+            la6Var.invalidate();
         }
     }
 }

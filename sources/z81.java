@@ -1,97 +1,46 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class z81 extends u81 {
-    public final ArrayList f;
-    public final /* synthetic */ j91 h;
+public final class z81 extends c81 {
+    public final /* synthetic */ a91 i0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z81(j91 j91Var) {
-        super(0);
-        this.h = j91Var;
-        this.f = new ArrayList();
+    public z81(a91 a91Var, Context context) {
+        super(context, 11, c81.d0, 0, c81.e0);
+        this.i0 = a91Var;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return true;
-    }
-
-    @Override // u81
-    public final void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        j91 j91Var = this.h;
-        if (j91Var.h != null) {
-            for (int i = 0; i < j91Var.h.b.size(); i++) {
-                f81 f81Var = (f81) j91Var.h.b.get(i);
-                c91 c91Var = new c91(1, true);
-                c91Var.c = f81Var;
-                arrayList2.add(c91Var);
-            }
+    @Override // c81
+    public final void c(int i, boolean z) {
+        c91 c91Var = (c91) this.i0.f;
+        if (!z) {
+            c91Var.b.t1();
+            return;
         }
-        E(arrayList, arrayList2);
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        String G;
-        if (hh9Var.f == 1) {
-            k81 k81Var = (k81) hh9Var.a;
-            ArrayList arrayList = this.e;
-            f81 f81Var = ((c91) arrayList.get(i)).c;
-            j91 j91Var = this.h;
-            TLObject b2 = j91Var.e.getMessagesController().b2(f81Var.a);
-            f81 f81Var2 = k81Var.a;
-            boolean z = f81Var2 != null && f81Var2.a == f81Var.a;
-            if (f81Var.a == Long.MAX_VALUE) {
-                G = ki6.M0(2131752622, null);
-                k81Var.getImageView().getAvatarDrawable().f(14);
-                k81Var.getImageView().g(null, k81Var.getImageView().getAvatarDrawable());
-            } else {
-                mf0 imageView = k81Var.getImageView();
-                G = imageView != null ? si3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2) : si3.G(null, null, b2);
-            }
-            k81Var.a = f81Var;
-            k81Var.getImageView().setRoundRadius(bm.M(((b2 instanceof TLRPC.Chat) && ((TLRPC.Chat) b2).forum) ? 12.0f : 19.0f));
-            String j0 = bm.j0(f81Var.c, false, false);
-            boolean z2 = i < arrayList.size() - 1;
-            TextView textView = k81Var.c;
-            textView.setText(ry3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            jo joVar = k81Var.d;
-            joVar.c(j0, false, true);
-            joVar.setVisibility(0);
-            k81Var.f = z2;
-            k81Var.setWillNotDraw(!z2);
-            k81Var.requestLayout();
-            boolean contains = j91Var.h.l.contains(Long.valueOf(f81Var.a));
-            if (k81Var.n == null) {
-                if (!contains) {
-                    return;
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 < c91Var.j0.size()) {
+                y81 y81Var = (y81) c91Var.j0.get(i3);
+                if (y81Var != null && y81Var.a == 11 && y81Var.f == i) {
+                    i2 = i3;
+                    break;
                 }
-                yi2 yi2Var = new yi2(21, k81Var.b, k81Var.getContext());
-                k81Var.n = yi2Var;
-                yi2Var.b(-1, gyb.X5, gyb.e7);
-                k81Var.n.setDrawUnchecked(false);
-                k81Var.n.setDrawBackgroundAsArc(3);
-                k81Var.addView(k81Var.n, l3f.d(24, 24.0f, (ki6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
+                i3++;
+            } else {
+                break;
             }
-            k81Var.n.a(contains, z);
         }
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        return new qf9(i == 1 ? new k81(this.h.getContext(), null) : null);
+        if (i2 >= 0) {
+            c91Var.b.k1(new ue(i2, (byte) 2), 0, true);
+        } else {
+            c91Var.b.t1();
+        }
     }
 }

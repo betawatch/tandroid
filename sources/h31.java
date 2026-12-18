@@ -1,9 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public interface h31 {
-    void l(i31 i31Var, s21 s21Var, ct0 ct0Var, p62 p62Var);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class h31 extends zi6 {
+    public char g;
 
-    void o(i31 i31Var, s21 s21Var, t21 t21Var, dx dxVar);
+    @Override // zi6, bv6
+    public final void a(ube ubeVar) {
+        ubeVar.b(this);
+    }
 }

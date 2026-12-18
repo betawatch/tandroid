@@ -1,83 +1,262 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class uk2 implements sk2, t36, r36 {
-    public static final Map b;
-    public final Class a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class uk2 extends ujb {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public float e;
+    public int f;
+    public final Paint g;
+    public final Object h;
 
-    static {
-        int i = 0;
-        List b2 = fo2.b(tv4.class, vv4.class, jw4.class, lw4.class, mw4.class, nw4.class, ow4.class, pw4.class, qw4.class, rw4.class, uv4.class, wv4.class, xv4.class, yv4.class, zv4.class, aw4.class, bw4.class, cw4.class, dw4.class, ew4.class, gw4.class, hw4.class, iw4.class);
-        ArrayList arrayList = new ArrayList(go2.c(b2, 10));
-        for (Object obj : b2) {
-            int i2 = i + 1;
-            if (i < 0) {
-                throw new ArithmeticException("Index overflow has happened.");
-            }
-            arrayList.add(new i68((Class) obj, Integer.valueOf(i)));
-            i = i2;
+    public uk2(boolean z) {
+        this.a = (byte) 1;
+        this.b = false;
+        this.c = 0L;
+        this.d = false;
+        this.h = new RectF();
+        this.f = v18.d4;
+        if (z) {
+            Paint paint = new Paint(1);
+            this.g = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(cm.M(2.0f));
         }
-        b = qr6.e(arrayList);
     }
 
-    public uk2(Class cls) {
-        cls.getClass();
-        this.a = cls;
-    }
-
-    @Override // sk2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final String b() {
-        String b2;
-        Class cls = this.a;
-        cls.getClass();
-        String str = null;
-        if (cls.isAnonymousClass()) {
-            return null;
+    @Override // ujb
+    public final void b(int i) {
+        byte b = this.a;
+        Paint paint = this.g;
+        switch (b) {
+            case 0:
+                if (this.f != i) {
+                    ((Paint) this.h).setColor(i);
+                    paint.setColor(i);
+                }
+                this.f = i;
+                break;
+            default:
+                if (paint != null) {
+                    paint.setColor(i);
+                    break;
+                }
+                break;
         }
-        if (!cls.isLocalClass()) {
-            if (!cls.isArray()) {
-                String b3 = l7e.b(cls.getName());
-                return b3 == null ? cls.getSimpleName() : b3;
-            }
-            Class<?> componentType = cls.getComponentType();
-            if (componentType.isPrimitive() && (b2 = l7e.b(componentType.getName())) != null) {
-                str = b2.concat("Array");
-            }
-            return str == null ? "Array" : str;
-        }
-        String simpleName = cls.getSimpleName();
-        Method enclosingMethod = cls.getEnclosingMethod();
-        if (enclosingMethod != null) {
-            return knb.j(simpleName, enclosingMethod.getName() + '$', simpleName);
-        }
-        Constructor<?> enclosingConstructor = cls.getEnclosingConstructor();
-        if (enclosingConstructor == null) {
-            int g = knb.g(simpleName, '$', 0, 6);
-            return g == -1 ? simpleName : simpleName.substring(g + 1, simpleName.length());
-        }
-        return knb.j(simpleName, enclosingConstructor.getName() + '$', simpleName);
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof uk2) && d2f.a(this).equals(d2f.a((uk2) obj));
+    @Override // ujb
+    public final void c(boolean z) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                this.b = z;
+                break;
+        }
     }
 
-    public final int hashCode() {
-        return d2f.a(this).hashCode();
+    @Override // ujb
+    public final void d() {
+        switch (this.a) {
+            case 0:
+                this.c = System.currentTimeMillis();
+                this.b = true;
+                invalidateSelf();
+                break;
+            default:
+                this.c = System.currentTimeMillis();
+                this.d = true;
+                invalidateSelf();
+                break;
+        }
     }
 
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float M;
+        float O;
+        byte b = this.a;
+        Paint paint = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                float min = Math.min(this.e, 1.0f);
+                float interpolation = i83.i.getInterpolation(min < 0.3f ? min / 0.3f : 1.0f);
+                i83 i83Var = i83.g;
+                float interpolation2 = i83Var.getInterpolation(min < 0.3f ? 0.0f : (min - 0.3f) / 0.7f);
+                if (this.d) {
+                    M = nk4.z(1.0f, interpolation, cm.M(7.0f) - cm.M(2.1f), cm.M(2.1f) * interpolation);
+                    O = (1.0f - i83Var.getInterpolation(this.e / 2.0f)) * cm.O(1.5f);
+                } else {
+                    M = ((cm.M(7.0f) - cm.M(2.1f)) * interpolation) + ((1.0f - interpolation) * cm.M(2.1f));
+                    O = cm.O(1.5f) * i83.h.getInterpolation(this.e / 2.0f);
+                }
+                float M2 = cm.M(11.0f) / 2.0f;
+                float O2 = cm.O(2.0f);
+                float O3 = (cm.O(0.5f) * interpolation) - (cm.O(0.5f) * interpolation2);
+                if (paint == null) {
+                    paint = j6c.b2;
+                }
+                Paint paint2 = (Paint) obj;
+                if (paint2 == null) {
+                    paint2 = j6c.a2;
+                }
+                if (paint.getStrokeWidth() != cm.M(0.8f)) {
+                    paint.setStrokeWidth(cm.M(0.8f));
+                }
+                int i = 0;
+                for (int i2 = 2; i < i2; i2 = 2) {
+                    canvas.save();
+                    canvas.translate(cm.O(0.2f) + (paint.getStrokeWidth() / 2.0f) + O + (cm.M(9.0f) * i) + getBounds().left, cm.O(2.0f) + (paint.getStrokeWidth() / 2.0f) + getBounds().top);
+                    RectF rectF = cm.P;
+                    rectF.set(0.0f, O3, cm.M(7.0f), cm.M(11.0f) - O3);
+                    canvas.drawOval(rectF, paint);
+                    canvas.drawCircle(M, M2, O2, paint2);
+                    canvas.restore();
+                    i++;
+                }
+                if (this.b) {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j = currentTimeMillis - this.c;
+                    this.c = currentTimeMillis;
+                    float f = ((j > 50 ? 50L : j) / 500.0f) + this.e;
+                    this.e = f;
+                    if (f >= 2.0f) {
+                        this.e = 0.0f;
+                        this.d = !this.d;
+                    }
+                    a();
+                    break;
+                }
+                break;
+            default:
+                RectF rectF2 = (RectF) obj;
+                if (paint == null) {
+                    paint = j6c.b2;
+                }
+                if (paint.getStrokeWidth() != cm.M(2.0f)) {
+                    paint.setStrokeWidth(cm.M(2.0f));
+                }
+                canvas.save();
+                canvas.translate(0.0f, cm.M(this.b ? 1.0f : 2.0f) + (cm.M(14.0f) / 2));
+                for (int i3 = 0; i3 < 4; i3++) {
+                    int i4 = this.f;
+                    if (i3 == 0) {
+                        paint.setAlpha((int) (i4 * this.e));
+                    } else if (i3 == 3) {
+                        paint.setAlpha((int) ((1.0f - this.e) * i4));
+                    } else {
+                        paint.setAlpha(i4);
+                    }
+                    float M3 = (cm.M(4.0f) * this.e) + (cm.M(4.0f) * i3);
+                    float f2 = -M3;
+                    rectF2.set(f2, f2, M3, M3);
+                    canvas.drawArc(rectF2, -15.0f, 30.0f, false, paint);
+                }
+                canvas.restore();
+                if (this.d) {
+                    long currentTimeMillis2 = System.currentTimeMillis();
+                    long j2 = currentTimeMillis2 - this.c;
+                    this.c = currentTimeMillis2;
+                    this.e = ((j2 <= 50 ? j2 : 50L) / 800.0f) + this.e;
+                    while (true) {
+                        float f3 = this.e;
+                        if (f3 <= 1.0f) {
+                            a();
+                            break;
+                        } else {
+                            this.e = f3 - 1.0f;
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // ujb
+    public final void e() {
+        switch (this.a) {
+            case 0:
+                this.b = false;
+                break;
+            default:
+                this.d = false;
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return cm.M(18.0f);
+            default:
+                return cm.M(14.0f);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return cm.M(20.0f);
+            default:
+                return cm.M(18.0f);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        byte b = this.a;
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                this.f = i;
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void f(int i) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(boolean z) {
+    }
+
+    public uk2() {
+        this.a = (byte) 0;
+        this.c = 0L;
+        this.b = false;
+        this.d = true;
+        Paint paint = new Paint(1);
+        this.g = paint;
+        this.h = new Paint(1);
+        fr1.r(paint, Paint.Style.STROKE, 1.2f);
     }
 }

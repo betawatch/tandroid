@@ -1,314 +1,52 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class pl5 {
-    public static volatile pl5[] g = new pl5[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public final ol5 b;
-    public final ol5 c;
-    public final ol5 d;
-    public final SharedPreferences e;
-    public final ArrayList f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class pl5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rl5 b;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
+    public /* synthetic */ pl5(rl5 rl5Var, byte b) {
+        this.a = b;
+        this.b = rl5Var;
     }
 
-    public pl5(int i) {
-        ArrayList arrayList = new ArrayList();
-        this.f = arrayList;
-        this.a = i;
-        this.b = new ol5(i);
-        this.c = new ol5(i);
-        this.d = new ol5(i);
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("hashtag_search_history" + i, 0);
-        this.e = sharedPreferences;
-        int i2 = sharedPreferences.getInt("count", 0);
-        arrayList.clear();
-        arrayList.ensureCapacity(i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            String string = sharedPreferences.getString("e_" + i3, "");
-            if (!string.startsWith("#") && !string.startsWith("$")) {
-                string = "#".concat(string);
-            }
-            arrayList.add(string);
-        }
-    }
-
-    public static pl5 a(int i) {
-        pl5 pl5Var;
-        pl5 pl5Var2 = g[i];
-        if (pl5Var2 != null) {
-            return pl5Var2;
-        }
-        synchronized (h[i]) {
-            pl5Var = g[i];
-            if (pl5Var == null) {
-                pl5[] pl5VarArr = g;
-                pl5 pl5Var3 = new pl5(i);
-                pl5VarArr[i] = pl5Var3;
-                pl5Var = pl5Var3;
-            }
-        }
-        return pl5Var;
-    }
-
-    public final ol5 b(int i) {
-        if (i == 1) {
-            return this.b;
-        }
-        if (i == 2) {
-            return this.c;
-        }
-        if (i == 3) {
-            return this.d;
-        }
-        lm4.j("Unknown search type");
-        return null;
-    }
-
-    public final void c(String str) {
-        if (str.startsWith("#") || str.startsWith("$")) {
-            ArrayList arrayList = this.f;
-            int indexOf = arrayList.indexOf(str);
-            if (indexOf != -1) {
-                if (indexOf == 0) {
-                    return;
-                } else {
-                    arrayList.remove(indexOf);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rl5 rl5Var = this.b;
+        switch (b) {
+            case 0:
+                rl5Var.I = false;
+                rl5Var.invalidate();
+                break;
+            case 1:
+                ql5 ql5Var = rl5Var.e0;
+                float f = rl5Var.c0 ? 0.0f : 1.0f;
+                rl5Var.d0 = f;
+                ql5Var.setAlpha(f);
+                ql5Var.setVisibility(rl5Var.c0 ? 8 : 0);
+                rl5Var.a.invalidate();
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                rl5Var.K0 = null;
+                nl5 nl5Var = rl5Var.a;
+                nl5Var.setRotationY(0.0f);
+                if (!rl5Var.L0) {
+                    nl5Var.d.a();
+                    break;
                 }
-            }
-            arrayList.add(0, str);
-            if (arrayList.size() >= 100) {
-                arrayList.subList(99, arrayList.size()).clear();
-            }
-            d();
+                break;
+            case 3:
+                rl5Var.I = false;
+                break;
+            default:
+                rl5Var.I = false;
+                break;
         }
-    }
-
-    public final void d() {
-        SharedPreferences.Editor edit = this.e.edit();
-        edit.clear();
-        ArrayList arrayList = this.f;
-        edit.putInt("count", arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            edit.putString(ss9.j(i, "e_"), (String) arrayList.get(i));
-        }
-        edit.apply();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void e(final int i, final int i2, final int i3, String str) {
-        final String str2;
-        String str3;
-        final String str4;
-        final pl5 pl5Var;
-        TLRPC.TL_channels_searchPosts tL_channels_searchPosts;
-        final ol5 b = b(i2);
-        String str5 = b.k;
-        if (str5 == null && str == null) {
-            return;
-        }
-        if (str == null) {
-            str2 = str5;
-        } else {
-            if (str.isEmpty()) {
-                return;
-            }
-            if (!TextUtils.equals(str, b.k)) {
-                b.a();
-            } else if (b.f) {
-                return;
-            }
-            str2 = str;
-        }
-        b.k = str2;
-        int indexOf = str2.indexOf(64);
-        TLObject tLObject = null;
-        if (indexOf >= 0) {
-            String substring = str2.substring(indexOf + 1);
-            str3 = str2.substring(0, indexOf);
-            str4 = substring;
-        } else {
-            str3 = str2;
-            str4 = null;
-        }
-        b.f = true;
-        boolean isEmpty = TextUtils.isEmpty(str4);
-        int i4 = this.a;
-        if (isEmpty) {
-            pl5Var = this;
-        } else {
-            TLObject c2 = oj7.s1(i4).c2(str4);
-            if (c2 == null) {
-                o2c a = oj7.s1(i4).a2().a(str4, null, new cnc() { // from class: kl5
-                    @Override // cnc
-                    public final void a(Object obj) {
-                        pl5 pl5Var2 = pl5.this;
-                        int i5 = pl5Var2.a;
-                        ol5 ol5Var = b;
-                        String str6 = ol5Var.k;
-                        String str7 = str2;
-                        if (TextUtils.equals(str6, str7)) {
-                            TLObject c22 = oj7.s1(i5).c2(str4);
-                            int i6 = i;
-                            if (c22 != null) {
-                                pl5Var2.e(i6, i2, i3, str7);
-                                return;
-                            }
-                            if (r5[0] == ol5Var.e) {
-                                ol5Var.e = null;
-                                ol5Var.f = false;
-                                ol5Var.n = true;
-                                ol5Var.m = 0;
-                                uv7.f(i5).k(uv7.K0, Integer.valueOf(i6), Integer.valueOf(ol5Var.m), Boolean.valueOf(ol5Var.n), Integer.valueOf(ol5Var.b()), Integer.valueOf(ol5Var.l), 0);
-                            }
-                        }
-                    }
-                });
-                b.e = a;
-                final Runnable[] runnableArr = {a};
-                return;
-            }
-            pl5Var = this;
-            tLObject = c2;
-        }
-        if (i2 == 1) {
-            TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
-            tL_messages_searchGlobal.limit = 21;
-            tL_messages_searchGlobal.q = str2;
-            tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-            tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
-            tL_channels_searchPosts = tL_messages_searchGlobal;
-            if (b.i != null) {
-                tL_messages_searchGlobal.offset_rate = b.g;
-                tL_messages_searchGlobal.offset_id = b.h;
-                tL_messages_searchGlobal.offset_peer = oj7.s1(i4).m1(b.i);
-                tL_channels_searchPosts = tL_messages_searchGlobal;
-            }
-        } else if (tLObject != null) {
-            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-            tL_messages_search.peer = oj7.k1(tLObject);
-            tL_messages_search.q = str3;
-            tL_messages_search.limit = 21;
-            int i5 = b.h;
-            tL_channels_searchPosts = tL_messages_search;
-            if (i5 != 0) {
-                tL_messages_search.offset_id = i5;
-                tL_channels_searchPosts = tL_messages_search;
-            }
-        } else {
-            TLRPC.TL_channels_searchPosts tL_channels_searchPosts2 = new TLRPC.TL_channels_searchPosts();
-            tL_channels_searchPosts2.flags |= 1;
-            tL_channels_searchPosts2.hashtag = str2;
-            tL_channels_searchPosts2.limit = 21;
-            tL_channels_searchPosts2.offset_peer = new TLRPC.TL_inputPeerEmpty();
-            tL_channels_searchPosts = tL_channels_searchPosts2;
-            if (b.i != null) {
-                tL_channels_searchPosts2.offset_rate = b.g;
-                tL_channels_searchPosts2.offset_id = b.h;
-                tL_channels_searchPosts2.offset_peer = oj7.s1(i4).m1(b.i);
-                tL_channels_searchPosts = tL_channels_searchPosts2;
-            }
-        }
-        int sendRequest = ConnectionsManager.getInstance(i4).sendRequest(tL_channels_searchPosts, new RequestDelegate() { // from class: ll5
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(TLObject tLObject2, TLRPC.TL_error tL_error) {
-                if (!(tLObject2 instanceof TLRPC.messages_Messages)) {
-                    return;
-                }
-                final TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject2;
-                final ArrayList arrayList = new ArrayList();
-                ArrayList<TLRPC.Message> arrayList2 = messages_messages.messages;
-                int size = arrayList2.size();
-                int i6 = 0;
-                while (true) {
-                    final pl5 pl5Var2 = pl5.this;
-                    if (i6 >= size) {
-                        final int[] iArr = r4;
-                        final ol5 ol5Var = b;
-                        final int i7 = i;
-                        final int i8 = i3;
-                        bm.f3(new Runnable() { // from class: ml5
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                int i9 = pl5.this.a;
-                                int i10 = iArr[0];
-                                ol5 ol5Var2 = ol5Var;
-                                int i11 = ol5Var2.d;
-                                HashMap hashMap = ol5Var2.b;
-                                if (i10 == i11) {
-                                    ol5Var2.d = -1;
-                                    ol5Var2.f = false;
-                                    TLRPC.messages_Messages messages_messages2 = messages_messages;
-                                    ol5Var2.g = messages_messages2.next_rate;
-                                    ArrayList arrayList3 = arrayList;
-                                    int size2 = arrayList3.size();
-                                    int i12 = 0;
-                                    while (i12 < size2) {
-                                        Object obj = arrayList3.get(i12);
-                                        i12++;
-                                        db7 db7Var = (db7) obj;
-                                        nl5 nl5Var = new nl5(db7Var.k);
-                                        Integer num = (Integer) hashMap.get(nl5Var);
-                                        if (num == null) {
-                                            int i13 = ol5Var2.j;
-                                            ol5Var2.j = i13 - 1;
-                                            num = Integer.valueOf(i13);
-                                            hashMap.put(nl5Var, num);
-                                            ol5Var2.a.add(db7Var);
-                                        }
-                                        TLRPC.Message message = db7Var.k;
-                                        message.realId = message.id;
-                                        message.id = num.intValue();
-                                    }
-                                    if (!messages_messages2.messages.isEmpty()) {
-                                        TLRPC.Message message2 = (TLRPC.Message) o40.h(1, messages_messages2.messages);
-                                        ol5Var2.h = message2.realId;
-                                        ol5Var2.i = message2.peer_id;
-                                    }
-                                    cm7.a0(i9).q1(messages_messages2.users, messages_messages2.chats, true, true);
-                                    oj7.s1(i9).k4(messages_messages2.users, false);
-                                    oj7.s1(i9).d4(messages_messages2.chats, false);
-                                    ol5Var2.n = messages_messages2.messages.size() < 21;
-                                    ol5Var2.m = Math.max(messages_messages2.count, messages_messages2.messages.size());
-                                    uv7 f = uv7.f(i9);
-                                    Integer valueOf = Integer.valueOf(arrayList3.size());
-                                    int i14 = i7;
-                                    f.k(uv7.C, 0L, valueOf, arrayList3, Boolean.FALSE, 0, 0, 0, 0, 2, Boolean.TRUE, Integer.valueOf(i14), Integer.valueOf(i8), 0, 0, 7);
-                                    uv7.f(i9).k(uv7.K0, Integer.valueOf(i14), Integer.valueOf(ol5Var2.m), Boolean.valueOf(ol5Var2.n), Integer.valueOf(ol5Var2.b()), Integer.valueOf(ol5Var2.l), 0);
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    TLRPC.Message message = arrayList2.get(i6);
-                    i6++;
-                    db7 db7Var = new db7(pl5Var2.a, message, null, null, null, null, null, true, true, 0L, false, false, false, i2);
-                    if (db7Var.B2()) {
-                        db7Var.T2 = true;
-                    }
-                    db7Var.O5(str2, false);
-                    arrayList.add(db7Var);
-                }
-            }
-        });
-        b.d = sendRequest;
-        final int[] iArr = {sendRequest};
     }
 }

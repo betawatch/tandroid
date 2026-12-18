@@ -1,45 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qa1 extends ej5 {
-    public final /* synthetic */ int w0;
-    public final /* synthetic */ e x0;
+public final /* synthetic */ class qa1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nb1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qa1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public /* synthetic */ qa1(nb1 nb1Var, byte b) {
+        this.a = b;
+        this.b = nb1Var;
     }
 
-    @Override // ej5
-    public final void s0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User X1 = oj7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = oj7.s1(i).Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = oj7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new zh7((Object) this, i, (Object) X1, (byte) 2));
-                return;
-            }
-            lvc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new zh7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                Long l = (Long) view.getTag();
+                nb1 nb1Var = this.b;
+                bg2 g1 = nb1Var.getMessagesController().g1(l.longValue(), false, null);
+                TLRPC.Chat M0 = nb1Var.getMessagesController().M0(l);
+                nb1Var.P = M0;
+                if (g1 == null) {
+                    nb1Var.Q = l;
+                    nb1Var.getMessagesController().e3(0, l.longValue(), true);
+                    break;
+                } else {
+                    u5d.l(M0, null, false, null, nb1Var.getParentActivity(), nb1Var, nb1Var.getAccountInstance());
+                    break;
+                }
+            default:
+                nb1.r0(this.b);
+                break;
         }
-        finishFragment();
     }
 }

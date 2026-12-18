@@ -1,91 +1,41 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class mg8 implements ai8 {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mg8 implements cqc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ pg8 d;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ zvc c;
+    public final /* synthetic */ kw0 d;
+    public final /* synthetic */ rg8 e;
+    public final /* synthetic */ tvc f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ w84 r;
 
-    public /* synthetic */ mg8(pg8 pg8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+    public /* synthetic */ mg8(int i, zvc zvcVar, kw0 kw0Var, rg8 rg8Var, tvc tvcVar, boolean z, boolean z2, w84 w84Var, byte b) {
         this.a = b;
-        this.d = pg8Var;
-        this.b = hashMap;
-        this.c = arrayList;
+        this.b = i;
+        this.c = zvcVar;
+        this.d = kw0Var;
+        this.e = rg8Var;
+        this.f = tvcVar;
+        this.h = z;
+        this.n = z2;
+        this.r = w84Var;
     }
 
-    @Override // ai8
-    public final boolean e() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // ai8
-    public final void h() {
-        byte b = this.a;
-    }
-
-    @Override // ai8
-    public final void i(Editable editable) {
-        byte b = this.a;
-        pg8 pg8Var = this.d;
-        switch (b) {
+    @Override // cqc
+    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        switch (this.a) {
             case 0:
-                mx3 mx3Var = pg8Var.P;
-                pg8Var.a = editable;
-                mx3Var.setText(editable);
+                sg8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
                 break;
             default:
-                mx3 mx3Var2 = pg8Var.P;
-                pg8Var.a = editable;
-                mx3Var2.setText(editable);
+                sg8.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
                 break;
         }
-    }
-
-    @Override // ai8
-    public final void j() {
-        byte b = this.a;
-    }
-
-    @Override // ai8
-    public final void l(int i, boolean z, boolean z2) {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        HashMap hashMap = this.b;
-        pg8 pg8Var = this.d;
-        switch (b) {
-            case 0:
-                pg8Var.removeSelfFromStack();
-                if (!z) {
-                    pg8Var.b0(hashMap, arrayList, z2, i);
-                    break;
-                }
-                break;
-            default:
-                pg8Var.removeSelfFromStack();
-                if (!z) {
-                    pg8Var.b0(hashMap, arrayList, z2, i);
-                    break;
-                }
-                break;
-        }
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
     }
 }

@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class zzcx {
     public static final zzcx zza = new zzcx();
@@ -10,13 +10,13 @@ public final class zzcx {
     private zzcx() {
     }
 
-    public static final Object zzc(long j, int i, long j2, long j3, double d, vv4 vv4Var, qz2 qz2Var) {
-        return ubf.a(j, new zzcw(20, 100L, 1000L, 2.0d, vv4Var, null), qz2Var);
+    public static final Object zzc(long j, int i, long j2, long j3, double d, xz4 xz4Var, v03 v03Var) {
+        return jnf.a(j, new zzcw(20, 100L, 1000L, 2.0d, xz4Var, null), v03Var);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:34:0x00bb, code lost:
     
-        if (mte.a(r3, r1) != r7) goto L18;
+        if (g4f.a(r3, r1) != r7) goto L18;
      */
     /* JADX WARN: Removed duplicated region for block: B:20:0x00c2  */
     /* JADX WARN: Removed duplicated region for block: B:24:0x0080 A[EXC_TOP_SPLITTER, SYNTHETIC] */
@@ -27,135 +27,135 @@ public final class zzcx {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zza(int i, long j, long j2, double d, vv4 vv4Var, qz2 qz2Var) {
+    public final Object zza(int i, long j, long j2, double d, xz4 xz4Var, v03 v03Var) {
         zzcu zzcuVar;
         int i2;
-        qh9 qh9Var;
+        lo9 lo9Var;
         zzcu zzcuVar2;
         int i3;
         int i4;
         long j3;
         double d2;
-        vv4 vv4Var2;
-        vv4 vv4Var3;
-        qh9 qh9Var2;
+        xz4 xz4Var2;
+        xz4 xz4Var3;
+        lo9 lo9Var2;
         long j4;
         double d3;
         int i5;
         int i6;
         long j5;
-        if (qz2Var instanceof zzcu) {
-            zzcuVar = (zzcu) qz2Var;
+        if (v03Var instanceof zzcu) {
+            zzcuVar = (zzcu) v03Var;
             int i7 = zzcuVar.zzh;
             if ((i7 & TLObject.FLAG_31) != 0) {
                 zzcuVar.zzh = i7 - TLObject.FLAG_31;
                 Object obj = zzcuVar.zzf;
                 i2 = zzcuVar.zzh;
-                qh9 qh9Var3 = null;
-                m03 m03Var = m03.a;
+                lo9 lo9Var3 = null;
+                r13 r13Var = r13.a;
                 if (i2 != 0) {
-                    e9f.b(obj);
-                    qh9 qh9Var4 = new qh9();
-                    qh9Var4.a = j;
-                    qh9Var = qh9Var4;
+                    wjf.b(obj);
+                    lo9 lo9Var4 = new lo9();
+                    lo9Var4.a = j;
+                    lo9Var = lo9Var4;
                     zzcuVar2 = zzcuVar;
                     i3 = i - 1;
                     i4 = 0;
                     j3 = j2;
                     d2 = d;
-                    vv4Var2 = vv4Var;
+                    xz4Var2 = xz4Var;
                     if (i4 >= i3) {
                     }
-                    return m03Var;
+                    return r13Var;
                 }
                 if (i2 != 1) {
                     if (i2 != 2) {
                         if (i2 == 3) {
-                            e9f.b(obj);
+                            wjf.b(obj);
                             return obj;
                         }
-                        vrb.b("call to 'resume' before 'invoke' with coroutine");
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     i6 = zzcuVar.zze;
                     i5 = zzcuVar.zzd;
                     d3 = zzcuVar.zzb;
                     j4 = zzcuVar.zza;
-                    qh9Var2 = zzcuVar.zzi;
-                    vv4Var3 = (vv4) zzcuVar.zzc;
-                    e9f.b(obj);
+                    lo9Var2 = zzcuVar.zzi;
+                    xz4Var3 = (xz4) zzcuVar.zzc;
+                    wjf.b(obj);
                     long j6 = j4;
                     zzcuVar2 = zzcuVar;
                     j3 = j6;
                     int i8 = i6;
                     i3 = i5;
                     d2 = d3;
-                    qh9Var = qh9Var2;
-                    vv4Var2 = vv4Var3;
+                    lo9Var = lo9Var2;
+                    xz4Var2 = xz4Var3;
                     i4 = i8 + 1;
-                    qh9Var3 = null;
+                    lo9Var3 = null;
                     if (i4 >= i3) {
                         try {
                         } catch (Exception unused) {
-                            vv4Var3 = vv4Var2;
+                            xz4Var3 = xz4Var2;
                             i6 = i4;
-                            qh9Var2 = qh9Var;
+                            lo9Var2 = lo9Var;
                             d3 = d2;
                             i5 = i3;
                             zzcuVar = zzcuVar2;
                             j4 = j3;
-                            j5 = (long) (qh9Var2.a * d3);
+                            j5 = (long) (lo9Var2.a * d3);
                             if (j5 > j4) {
                             }
-                            qh9Var2.a = j5;
-                            zzcuVar.zzc = vv4Var3;
-                            zzcuVar.zzi = qh9Var2;
+                            lo9Var2.a = j5;
+                            zzcuVar.zzc = xz4Var3;
+                            zzcuVar.zzi = lo9Var2;
                             zzcuVar.zza = j4;
                             zzcuVar.zzb = d3;
                             zzcuVar.zzd = i5;
                             zzcuVar.zze = i6;
                             zzcuVar.zzh = 2;
                         }
-                        zzcuVar2.zzc = vv4Var2;
-                        zzcuVar2.zzi = qh9Var;
+                        zzcuVar2.zzc = xz4Var2;
+                        zzcuVar2.zzi = lo9Var;
                         zzcuVar2.zza = j3;
                         zzcuVar2.zzb = d2;
                         zzcuVar2.zzd = i3;
                         zzcuVar2.zze = i4;
                         zzcuVar2.zzh = 1;
-                        Object invoke = vv4Var2.invoke(zzcuVar2);
-                        if (invoke != m03Var) {
+                        Object invoke = xz4Var2.invoke(zzcuVar2);
+                        if (invoke != r13Var) {
                             return invoke;
                         }
                     } else {
-                        qh9 qh9Var5 = qh9Var3;
-                        zzcuVar2.zzc = qh9Var5;
-                        zzcuVar2.zzi = qh9Var5;
+                        lo9 lo9Var5 = lo9Var3;
+                        zzcuVar2.zzc = lo9Var5;
+                        zzcuVar2.zzi = lo9Var5;
                         zzcuVar2.zzh = 3;
-                        Object invoke2 = vv4Var2.invoke(zzcuVar2);
-                        if (invoke2 != m03Var) {
+                        Object invoke2 = xz4Var2.invoke(zzcuVar2);
+                        if (invoke2 != r13Var) {
                             return invoke2;
                         }
                     }
-                    return m03Var;
+                    return r13Var;
                 }
                 i6 = zzcuVar.zze;
                 i5 = zzcuVar.zzd;
                 d3 = zzcuVar.zzb;
                 j4 = zzcuVar.zza;
-                qh9Var2 = zzcuVar.zzi;
-                vv4Var3 = (vv4) zzcuVar.zzc;
+                lo9Var2 = zzcuVar.zzi;
+                xz4Var3 = (xz4) zzcuVar.zzc;
                 try {
-                    e9f.b(obj);
+                    wjf.b(obj);
                     return obj;
                 } catch (Exception unused2) {
-                    j5 = (long) (qh9Var2.a * d3);
+                    j5 = (long) (lo9Var2.a * d3);
                     if (j5 > j4) {
                         j5 = j4;
                     }
-                    qh9Var2.a = j5;
-                    zzcuVar.zzc = vv4Var3;
-                    zzcuVar.zzi = qh9Var2;
+                    lo9Var2.a = j5;
+                    zzcuVar.zzc = xz4Var3;
+                    zzcuVar.zzi = lo9Var2;
                     zzcuVar.zza = j4;
                     zzcuVar.zzb = d3;
                     zzcuVar.zzd = i5;
@@ -164,18 +164,18 @@ public final class zzcx {
                 }
             }
         }
-        zzcuVar = new zzcu(this, qz2Var);
+        zzcuVar = new zzcu(this, v03Var);
         Object obj2 = zzcuVar.zzf;
         i2 = zzcuVar.zzh;
-        qh9 qh9Var32 = null;
-        m03 m03Var2 = m03.a;
+        lo9 lo9Var32 = null;
+        r13 r13Var2 = r13.a;
         if (i2 != 0) {
         }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:27:0x00a9, code lost:
     
-        if (mte.a(r6, r1) == r5) goto L34;
+        if (g4f.a(r6, r1) == r5) goto L34;
      */
     /* JADX WARN: Removed duplicated region for block: B:15:0x007d A[RETURN] */
     /* JADX WARN: Removed duplicated region for block: B:17:0x00ab A[RETURN] */
@@ -187,59 +187,59 @@ public final class zzcx {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzb(vv4 vv4Var, long j, long j2, double d, vv4 vv4Var2, qz2 qz2Var) {
+    public final Object zzb(xz4 xz4Var, long j, long j2, double d, xz4 xz4Var2, v03 v03Var) {
         zzcv zzcvVar;
         int i;
         long j3;
         long j4;
         double d2;
-        vv4 vv4Var3;
+        xz4 xz4Var3;
         zzcv zzcvVar2;
-        vv4 vv4Var4;
-        vv4 vv4Var5;
+        xz4 xz4Var4;
+        xz4 xz4Var5;
         long j5;
         double d3;
         Exception e;
-        if (qz2Var instanceof zzcv) {
-            zzcvVar = (zzcv) qz2Var;
+        if (v03Var instanceof zzcv) {
+            zzcvVar = (zzcv) v03Var;
             int i2 = zzcvVar.zzh;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzcvVar.zzh = i2 - TLObject.FLAG_31;
                 Object obj = zzcvVar.zzf;
                 i = zzcvVar.zzh;
-                m03 m03Var = m03.a;
+                r13 r13Var = r13.a;
                 if (i != 0) {
-                    e9f.b(obj);
+                    wjf.b(obj);
                     j3 = j;
                     j4 = j2;
                     d2 = d;
-                    vv4Var3 = vv4Var2;
+                    xz4Var3 = xz4Var2;
                     zzcvVar2 = zzcvVar;
-                    vv4Var4 = vv4Var;
-                    zzcvVar2.zza = vv4Var4;
-                    zzcvVar2.zzb = vv4Var3;
+                    xz4Var4 = xz4Var;
+                    zzcvVar2.zza = xz4Var4;
+                    zzcvVar2.zzb = xz4Var3;
                     zzcvVar2.zzc = j4;
                     zzcvVar2.zze = d2;
                     zzcvVar2.zzd = j3;
                     zzcvVar2.zzh = 1;
-                    Object invoke = vv4Var3.invoke(zzcvVar2);
-                    if (invoke == m03Var) {
+                    Object invoke = xz4Var3.invoke(zzcvVar2);
+                    if (invoke == r13Var) {
                     }
                 } else {
                     if (i != 1) {
                         if (i != 2) {
-                            vrb.b("call to 'resume' before 'invoke' with coroutine");
+                            wzb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         j3 = zzcvVar.zzd;
                         d3 = zzcvVar.zze;
                         j5 = zzcvVar.zzc;
-                        vv4Var3 = (vv4) zzcvVar.zzb;
-                        vv4Var5 = (vv4) zzcvVar.zza;
-                        e9f.b(obj);
-                        vv4 vv4Var6 = vv4Var5;
+                        xz4Var3 = (xz4) zzcvVar.zzb;
+                        xz4Var5 = (xz4) zzcvVar.zza;
+                        wjf.b(obj);
+                        xz4 xz4Var6 = xz4Var5;
                         zzcvVar2 = zzcvVar;
-                        vv4Var4 = vv4Var6;
+                        xz4Var4 = xz4Var6;
                         long j6 = j5;
                         d2 = d3;
                         j4 = j6;
@@ -247,54 +247,54 @@ public final class zzcx {
                         } catch (Exception e2) {
                             e = e2;
                             zzcv zzcvVar3 = zzcvVar2;
-                            vv4Var5 = vv4Var4;
+                            xz4Var5 = xz4Var4;
                             zzcvVar = zzcvVar3;
                             double d4 = d2;
                             j5 = j4;
                             d3 = d4;
-                            if (((Boolean) vv4Var5.invoke(e)).booleanValue()) {
+                            if (((Boolean) xz4Var5.invoke(e)).booleanValue()) {
                                 throw e;
                             }
                             j3 = (long) (j3 * d3);
                             if (j3 > j5) {
                                 j3 = j5;
                             }
-                            zzcvVar.zza = vv4Var5;
-                            zzcvVar.zzb = vv4Var3;
+                            zzcvVar.zza = xz4Var5;
+                            zzcvVar.zzb = xz4Var3;
                             zzcvVar.zzc = j5;
                             zzcvVar.zze = d3;
                             zzcvVar.zzd = j3;
                             zzcvVar.zzh = 2;
                         }
-                        zzcvVar2.zza = vv4Var4;
-                        zzcvVar2.zzb = vv4Var3;
+                        zzcvVar2.zza = xz4Var4;
+                        zzcvVar2.zzb = xz4Var3;
                         zzcvVar2.zzc = j4;
                         zzcvVar2.zze = d2;
                         zzcvVar2.zzd = j3;
                         zzcvVar2.zzh = 1;
-                        Object invoke2 = vv4Var3.invoke(zzcvVar2);
-                        return invoke2 == m03Var ? invoke2 : m03Var;
+                        Object invoke2 = xz4Var3.invoke(zzcvVar2);
+                        return invoke2 == r13Var ? invoke2 : r13Var;
                     }
                     j3 = zzcvVar.zzd;
                     d3 = zzcvVar.zze;
                     j5 = zzcvVar.zzc;
-                    vv4Var3 = (vv4) zzcvVar.zzb;
-                    vv4Var5 = (vv4) zzcvVar.zza;
+                    xz4Var3 = (xz4) zzcvVar.zzb;
+                    xz4Var5 = (xz4) zzcvVar.zza;
                     try {
-                        e9f.b(obj);
+                        wjf.b(obj);
                         return obj;
                     } catch (Exception e3) {
                         e = e3;
-                        if (((Boolean) vv4Var5.invoke(e)).booleanValue()) {
+                        if (((Boolean) xz4Var5.invoke(e)).booleanValue()) {
                         }
                     }
                 }
             }
         }
-        zzcvVar = new zzcv(this, qz2Var);
+        zzcvVar = new zzcv(this, v03Var);
         Object obj2 = zzcvVar.zzf;
         i = zzcvVar.zzh;
-        m03 m03Var2 = m03.a;
+        r13 r13Var2 = r13.a;
         if (i != 0) {
         }
     }

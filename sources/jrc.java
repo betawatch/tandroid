@@ -1,126 +1,35 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jrc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final /* synthetic */ byte e;
+public final class jrc implements Executor {
+    public static final jrc a;
+    public static final Handler b;
+    public static final /* synthetic */ jrc[] c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jrc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    static {
+        jrc jrcVar = new jrc("INSTANCE", 0);
+        a = jrcVar;
+        c = new jrc[]{jrcVar};
+        b = new Handler(Looper.getMainLooper());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
-    
-        r2 = !r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(View view, Object obj) {
-        Object tag;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i = Build.VERSION.SDK_INT;
-        byte b = this.e;
-        byte b2 = this.c;
-        if (i >= b2) {
-            switch (b) {
-                case 0:
-                    qrc.f(view, ((Boolean) obj).booleanValue());
-                    break;
-                case 1:
-                    qrc.e(view, (CharSequence) obj);
-                    break;
-                default:
-                    qrc.d(view, ((Boolean) obj).booleanValue());
-                    break;
-            }
-            return;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = this.a;
-        if (i2 >= b2) {
-            switch (b) {
-                case 0:
-                    tag = Boolean.valueOf(qrc.c(view));
-                    break;
-                case 1:
-                    tag = qrc.a(view);
-                    break;
-                default:
-                    tag = Boolean.valueOf(qrc.b(view));
-                    break;
-            }
-        } else {
-            tag = view.getTag(i3);
-            if (!this.b.isInstance(tag)) {
-                tag = null;
-            }
-        }
-        boolean z4 = false;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) tag;
-                Boolean bool2 = (Boolean) obj;
-                boolean z5 = bool != null && bool.booleanValue();
-                if (bool2 != null && bool2.booleanValue()) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
-                }
-                break;
-            case 1:
-                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
-                break;
-            default:
-                Boolean bool3 = (Boolean) tag;
-                Boolean bool4 = (Boolean) obj;
-                boolean z6 = bool3 != null && bool3.booleanValue();
-                if (bool4 != null && bool4.booleanValue()) {
-                    z3 = true;
-                    break;
-                } else {
-                    z3 = false;
-                    break;
-                }
-        }
-        if (z2) {
-            View.AccessibilityDelegate e = vrc.e(view);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            if (r4Var == null) {
-                r4Var = new r4();
-            }
-            vrc.l(view, r4Var);
-            view.setTag(i3, obj);
-            vrc.h(this.d, view);
-        }
+    public static jrc valueOf(String str) {
+        return (jrc) Enum.valueOf(jrc.class, str);
+    }
+
+    public static jrc[] values() {
+        return (jrc[]) c.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

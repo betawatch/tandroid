@@ -1,27 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wv9 b;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-    public /* synthetic */ uv9(wv9 wv9Var, byte b) {
-        this.a = b;
-        this.b = wv9Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class uv9 implements TextWatcher {
+    public final /* synthetic */ yv9 a;
+
+    public uv9(yv9 yv9Var) {
+        this.a = yv9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wv9 wv9Var = this.b;
-        switch (b) {
-            case 0:
-                wv9Var.g(false);
-                break;
-            default:
-                uv7.f(wv9Var.c).k(uv7.j5, new Object[0]);
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        Editable editable2;
+        yv9 yv9Var = this.a;
+        if (yv9Var.m2 || yv9Var.i2 == null) {
+            return;
         }
+        if (!yv9Var.u2 || editable.length() <= 0) {
+            editable2 = editable;
+        } else {
+            editable2 = editable;
+            i2a.o(editable2, 0, editable.length(), 1, true, yv9Var.B2);
+        }
+        if (yv9Var.r2 || yv9Var.n2 || yv9Var.o2) {
+            yv9Var.i2.w1(editable2);
+            return;
+        }
+        yv9Var.m2 = true;
+        boolean z = false;
+        for (int length = editable2.length() - 1; length >= 0; length--) {
+            if (editable2.charAt(length) == '\n') {
+                editable2.delete(length, length + 1);
+                z = true;
+            }
+        }
+        yv9Var.m2 = false;
+        xv9 xv9Var = yv9Var.i2;
+        if (z) {
+            xv9Var.F1(yv9Var);
+        } else {
+            xv9Var.w1(editable2);
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        xv9 xv9Var;
+        yv9 yv9Var = this.a;
+        if (yv9Var.m2 || (xv9Var = yv9Var.i2) == null) {
+            return;
+        }
+        xv9Var.u(i2, i3);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        yv9 yv9Var = this.a;
+        if (i2 > 0 && i3 == 0) {
+            yv9Var.C2 = SystemClock.uptimeMillis();
+        }
+        yv9Var.z2 = true;
+        yv9Var.O();
+        yv9Var.setLongClickable(yv9Var.length() == 0);
     }
 }

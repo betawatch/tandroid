@@ -1,96 +1,27 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class p2c {
-    public final gn a;
-    public final int b;
-    public final short[] d;
-    public short e;
-    public final MediaExtractor f;
-    public final MediaFormat g;
-    public final long h;
-    public final FfmpegAudioWaveformLoader k;
-    public final /* synthetic */ w2c l;
-    public int c = 0;
-    public final Object i = new Object();
-    public boolean j = false;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class p2c extends c4 {
+    public static final Parcelable.Creator<p2c> CREATOR = new ird((byte) 0);
+    public final int a;
+    public List b;
 
-    public p2c(w2c w2cVar, String str, int i) {
-        this.l = w2cVar;
-        this.a = new gn(w2cVar, 0L, 600L, f73.h);
-        int i2 = 0;
-        MediaExtractor mediaExtractor = new MediaExtractor();
-        this.f = mediaExtractor;
-        String str2 = null;
-        try {
-            mediaExtractor.setDataSource(str);
-            int trackCount = mediaExtractor.getTrackCount();
-            while (true) {
-                if (i2 < trackCount) {
-                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
-                    str2 = trackFormat.getString("mime");
-                    if (str2 != null && str2.startsWith("audio/")) {
-                        this.f.selectTrack(i2);
-                        this.g = trackFormat;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-            MediaFormat mediaFormat = this.g;
-            if (mediaFormat != null) {
-                this.h = mediaFormat.getLong("durationUs") / 1000000;
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        int min = Math.min(Math.round((((this.h * 1000) / Math.min(w2cVar.h != null ? r8.e : !w2cVar.s.isEmpty() ? w2cVar.getBaseDuration() : w2cVar.F ? w2cVar.I : this.h * 1000, w2cVar.getMaxScrollDuration())) * i) / Math.round(bm.O(3.3333f))), 4000);
-        this.b = min;
-        this.d = new short[min];
-        if (this.h <= 0 || this.g == null) {
-            return;
-        }
-        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
-            this.k = new FfmpegAudioWaveformLoader(str, min, new i9b(this, (byte) 7));
-        } else {
-            Utilities.h.b(new wrb(this, (byte) 12));
-        }
+    public p2c(int i, List list) {
+        this.a = i;
+        this.b = list;
     }
 
-    public final void a() {
-        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
-        if (ffmpegAudioWaveformLoader != null) {
-            ffmpegAudioWaveformLoader.destroy();
-        }
-        Utilities.h.a(new wrb(this, (byte) 12));
-        synchronized (this.i) {
-            this.j = true;
-        }
-    }
-
-    public final void b(short[] sArr, int i) {
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = this.c + i2;
-            short[] sArr2 = this.d;
-            if (i3 >= sArr2.length) {
-                break;
-            }
-            sArr2[i3] = sArr[i2];
-            short s = this.e;
-            short s2 = sArr[i2];
-            if (s < s2) {
-                this.e = s2;
-            }
-        }
-        this.c += i;
-        this.l.invalidate();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.p(parcel, 2, this.b);
+        hkf.s(parcel, r);
     }
 }

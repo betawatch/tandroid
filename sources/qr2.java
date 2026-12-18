@@ -1,209 +1,104 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qr2 implements nq2 {
-    public final Context a;
-    public final cyb b;
-    public final m41 c;
-    public final int d;
-    public final long e;
-    public final TLRPC.Chat f;
-    public pr2 h;
-    public or2 i;
-    public String k;
-    public int l;
-    public boolean m;
-    public boolean n;
-    public long o;
-    public int p;
-    public de q;
-    public int r;
-    public final wo6 g = new wo6();
-    public final ArrayList j = new ArrayList();
+public final class qr2 extends FrameLayout implements c6c {
+    public final e79 a;
+    public final xf0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public qr2(Context context, cyb cybVar, m41 m41Var, int i, long j) {
-        this.a = context;
-        this.b = cybVar;
-        this.c = m41Var;
-        this.d = i;
-        this.e = j;
-        this.f = oj7.s1(i).M0(Long.valueOf(j));
-        this.o = oj7.s1(i).a4.getLong(g37.n(j, "community_requests_last_view_time_"), 0L);
+    public qr2(Context context, e79 e79Var) {
+        super(context);
+        this.a = e79Var;
+        xf0 xf0Var = new xf0(context);
+        this.b = xf0Var;
+        xf0Var.setRoundRadius(cm.M(9.0f));
+        addView(xf0Var, zdf.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(cm.o());
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, zdf.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, zdf.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, zdf.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_inputarrow);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, zdf.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
     }
 
-    public final void a() {
-        this.p = 0;
-        ArrayList arrayList = this.j;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (!this.g.d(si3.n(((TL_communities.CommunityPeerRequest) arrayList.get(i)).peer))) {
-                if (r3.date <= this.o) {
-                    return;
-                } else {
-                    this.p++;
-                }
-            }
-        }
-    }
-
-    public final void b(akc akcVar) {
-        if (this.m || this.n || akcVar.g3.M0() + 10 <= akcVar.h3.E.size()) {
+    public final void a(int i, TLRPC.Chat chat) {
+        if (chat == null) {
             return;
         }
-        d();
+        TLRPC.ChatFull N0 = ep7.s1(i).N0(chat.id);
+        setTitle(gl3.t(chat));
+        setSubtitle(on6.G(N0 != null ? N0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new ld0(chat));
     }
 
-    public final void c(ArrayList arrayList) {
-        ArrayList arrayList2 = this.j;
-        if (arrayList2.isEmpty()) {
-            return;
-        }
-        if (!arrayList2.isEmpty()) {
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                TL_communities.CommunityPeerRequest communityPeerRequest = (TL_communities.CommunityPeerRequest) arrayList2.get(i);
-                long n = si3.n(communityPeerRequest.peer);
-                if (!this.g.d(n)) {
-                    TLRPC.User X1 = oj7.s1(this.d).X1(Long.valueOf(communityPeerRequest.requested_by));
-                    boolean z = !communityPeerRequest.visible;
-                    boolean z2 = i < size + (-1);
-                    int i2 = pq2.b;
-                    kic M = kic.M(pq2.class);
-                    M.H = new oq2(n, X1, z);
-                    M.I = this;
-                    M.j = !z2;
-                    arrayList.add(M);
-                }
-                i++;
-            }
-        }
-        if (this.n) {
-            return;
-        }
-        arrayList.add(kic.p(29));
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.t6));
+        hashSet.add(Integer.valueOf(j6c.A6));
     }
 
-    public final void d() {
-        if (this.m || this.n || !bf2.y(27, this.f)) {
-            return;
-        }
-        this.m = true;
-        oj7 s1 = oj7.s1(this.d);
-        String str = this.k;
-        nr2 nr2Var = new nr2(this, (byte) 1);
-        TL_communities.TL_communities_getPeerLinkRequests tL_communities_getPeerLinkRequests = new TL_communities.TL_communities_getPeerLinkRequests();
-        tL_communities_getPeerLinkRequests.community = s1.h1(this.e);
-        tL_communities_getPeerLinkRequests.offset = str;
-        tL_communities_getPeerLinkRequests.limit = 100;
-        s1.getConnectionsManager().sendRequestTyped(tL_communities_getPeerLinkRequests, new tc((byte) 0), new eh7(s1, nr2Var, (byte) 0));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable drawable = j6c.P0;
+        xf0 xf0Var = this.b;
+        rw3.a(canvas, drawable, (xf0Var.getWidth() / 2.0f) + xf0Var.getLeft(), (xf0Var.getHeight() / 2.0f) + xf0Var.getTop(), xf0Var.getHeight());
+        super.dispatchDraw(canvas);
     }
 
-    public final void e() {
-        int i = this.d;
-        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        this.o = currentTime;
-        oj7.s1(i).a4.edit().putLong("community_requests_last_view_time_" + this.e, currentTime).apply();
-        a();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(60.0f), TLObject.FLAG_30));
     }
 
-    public final void f(boolean z, boolean z2) {
-        TextView textView;
-        if (this.q == null && this.r == 0) {
-            byte b = 0;
-            if (z2) {
-                de M = dk.M(this.a, this.b, ki6.M0(z ? 2131751942 : 2131751894, null), bm.V2(ki6.G(this.l, z ? "CommunityAddAllChatsMessage" : "CommunityDeclineAllMessage", new Object[0])), ki6.M0(z ? 2131754479 : 2131751563, null), new glc((byte) 13, this, z));
-                M.show();
-                if (z || (textView = (TextView) M.d(-1)) == null) {
-                    return;
-                }
-                izb.X(textView, gyb.k7, null);
-                return;
-            }
-            or2 or2Var = this.i;
-            if (or2Var != null) {
-                or2Var.run();
-            }
-            this.i = null;
-            de deVar = new de(3, this.b, this.a);
-            this.q = deVar;
-            deVar.setOnCancelListener(new lt0(this, (byte) 8));
-            this.q.r(500L);
-            oj7 s1 = oj7.s1(this.d);
-            nr2 nr2Var = new nr2(this, b);
-            TL_communities.TL_communities_toggleAllPeerLinkRequestApproval tL_communities_toggleAllPeerLinkRequestApproval = new TL_communities.TL_communities_toggleAllPeerLinkRequestApproval();
-            long j = this.e;
-            tL_communities_toggleAllPeerLinkRequestApproval.community = s1.h1(j);
-            tL_communities_toggleAllPeerLinkRequestApproval.reject = !z;
-            this.r = s1.getConnectionsManager().sendRequestTyped(tL_communities_toggleAllPeerLinkRequestApproval, new tc((byte) 0), new b05((Object) s1, j, (Object) nr2Var, (byte) 2));
-        }
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
     }
 
-    public final void g(long j, boolean z) {
-        int i;
-        this.g.k(j, null);
-        this.l--;
-        a();
-        pr2 pr2Var = this.h;
-        if (pr2Var != null) {
-            pr2Var.Y0();
-        }
-        int i2 = z ? 2131751839 : 2131751838;
-        int i3 = this.d;
-        SpannableStringBuilder V2 = bm.V2(ki6.a0(null, null, i2, si3.r(i3, j)));
-        or2 or2Var = this.i;
-        if (or2Var != null) {
-            or2Var.run();
-        }
-        this.i = new or2((Object) this, j, z, (byte) 0);
-        cyb cybVar = this.b;
-        Context context = this.a;
-        d41 d41Var = new d41(cybVar, context, false);
-        TLObject b2 = oj7.s1(i3).b2(j);
-        sd0 sd0Var = d41Var.a;
-        if (b2 != null) {
-            sd0Var.setCount(1);
-            sd0Var.b(0, ilc.t0, b2);
-            i = 1;
-        } else {
-            i = 0;
-        }
-        sd0Var.setTranslationX(bm.M(7.0f));
-        sd0Var.setScaleX(1.333f);
-        sd0Var.setScaleY(1.333f);
-        sd0Var.a(false);
-        id6 id6Var = d41Var.b;
-        id6Var.setSingleLine(false);
-        id6Var.setMaxLines(2);
-        id6Var.setTextSize(1, 14.0f);
-        id6Var.setText(V2);
-        if (id6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
-            int M = bm.M(74 - ((3 - i) * 12));
-            if (ki6.a0) {
-                ((ViewGroup.MarginLayoutParams) id6Var.getLayoutParams()).rightMargin = M;
-            } else {
-                ((ViewGroup.MarginLayoutParams) id6Var.getLayoutParams()).leftMargin = M;
-            }
-        }
-        if (ki6.a0) {
-            sd0Var.setTranslationX(bm.M(32 - ((i - 1) * 12)));
-        }
-        c41 c41Var = new c41(cybVar, context, true, true);
-        c41Var.e(ki6.M0(2131743443, null));
-        c41Var.b = new hu(this, j, (byte) 11);
-        c41Var.c = this.i;
-        d41Var.setButton(c41Var);
-        this.c.b(d41Var, 5000).j();
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        int i = j6c.t6;
+        e79 e79Var = this.a;
+        this.e.setColorFilter(j6c.u0(i, e79Var));
+        this.c.setTextColor(j6c.u0(j6c.A6, e79Var));
+        this.d.setTextColor(j6c.u0(i, e79Var));
     }
 }

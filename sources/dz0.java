@@ -1,52 +1,141 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class dz0 {
-    public final hz0 a;
-    public final RectF b = new RectF();
-    public final float[] c = new float[8];
-    private final Path d = new Path();
-    public final Paint e = new Paint(1);
+public final class dz0 extends FrameLayout {
+    public final bn a;
+    public final ImageView b;
+    public final ImageView c;
+    public final byte d;
+    public boolean e;
+    public boolean f;
 
-    public dz0(hz0 hz0Var) {
-        this.a = hz0Var;
-    }
-
-    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
-        hz0 hz0Var = this.a;
-        int i2 = (int) ((z2 ? 0 : (int) hz0Var.H) * f);
-        int M = bm.M(10.0f) * Math.min(1, i2 / bm.M(60.0f));
-        if (i2 <= 0) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public dz0(int i, f6c f6cVar, Context context) {
+        super(context);
+        this.f = false;
+        this.d = i;
+        if (i != 4) {
+            setBackgroundDrawable(j6c.J0(f6cVar, false));
+        }
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        m7c.s(imageView, j6c.D5, f6cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, zdf.e(56, 48, (on6.a0 ? 5 : 3) | 16));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        m7c.s(imageView2, j6c.b7, f6cVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, zdf.e(56, 48, (on6.a0 ? 3 : 5) | 16));
+        bn bnVar = new bn(context);
+        this.a = bnVar;
+        bnVar.setLines(1);
+        bnVar.setSingleLine(true);
+        bnVar.setGravity(1);
+        bnVar.setEllipsize(TextUtils.TruncateAt.END);
+        if (i == 0 || i == 4) {
+            m7c.X(bnVar, j6c.d5, f6cVar);
+            bnVar.setTextSize(1, 16.0f);
+            addView(bnVar, zdf.e(-2, -2, (on6.a0 ? 5 : 3) | 16));
             return;
         }
-        float[] fArr = this.c;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float f2 = M;
-        fArr[7] = f2;
-        fArr[6] = f2;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        this.d.rewind();
-        float y = (hz0Var.getY() + hz0Var.getHeight()) - i2;
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, i, y);
-        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
-        Paint paint = this.e;
-        paint.setAlpha(0);
-        if (z) {
-            paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(1.0f), TLObject.FLAG_28);
-            canvas.drawPath(this.d, paint);
+        if (i == 1) {
+            bnVar.setGravity(17);
+            m7c.X(bnVar, j6c.d5, f6cVar);
+            bnVar.setTextSize(1, 14.0f);
+            bnVar.setTypeface(cm.o());
+            addView(bnVar, zdf.c(-1.0f, -1));
+            return;
         }
-        canvas.clipPath(this.d);
+        if (i == 2) {
+            bnVar.setGravity(17);
+            m7c.X(bnVar, j6c.Bi, f6cVar);
+            bnVar.setTextSize(1, 14.0f);
+            bnVar.setTypeface(cm.o());
+            bnVar.setBackground(b6c.e(j6c.u0(j6c.xi, f6cVar), 6.0f));
+            addView(bnVar, zdf.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        }
+    }
+
+    public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
+        bn bnVar = this.a;
+        bnVar.setText(charSequence);
+        ImageView imageView = this.b;
+        if (i == 0 && drawable == null) {
+            imageView.setVisibility(4);
+            bnVar.setPadding(cm.M(z ? 21.0f : 16.0f), 0, cm.M(z ? 21.0f : 16.0f), 0);
+            return;
+        }
+        if (drawable != null) {
+            imageView.setImageDrawable(drawable);
+        } else {
+            imageView.setImageResource(i);
+        }
+        imageView.setVisibility(0);
+        boolean z2 = on6.a0;
+        if (z) {
+            bnVar.setPadding(cm.M(z2 ? 21.0f : 72.0f), 0, cm.M(on6.a0 ? 72.0f : 21.0f), 0);
+            imageView.setPadding(on6.a0 ? 0 : cm.M(5.0f), 0, on6.a0 ? cm.M(5.0f) : 5, 0);
+        } else {
+            bnVar.setPadding(cm.M(z2 ? 16.0f : 72.0f), 0, cm.M(on6.a0 ? 72.0f : 16.0f), 0);
+            imageView.setPadding(0, 0, 0, 0);
+        }
+    }
+
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public bn getTextView() {
+        return this.a;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f) {
+            accessibilityNodeInfo.setSelected(true);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.d;
+        int i3 = b == 2 ? 80 : 48;
+        if (b == 0) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(i3), TLObject.FLAG_30));
+    }
+
+    public void setChecked(boolean z) {
+        this.e = z;
+        this.c.setImageResource(z ? R.drawable.checkbig : 0);
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setIconColor(int i) {
+        this.b.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

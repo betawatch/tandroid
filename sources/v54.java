@@ -1,40 +1,23 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class v54 implements d03, Serializable {
-    public static final v54 a = new v54();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class v54 extends w74 {
+    public final /* synthetic */ i84 L;
 
-    @Override // d03
-    public final b03 get(c03 c03Var) {
-        c03Var.getClass();
-        return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v54(i84 i84Var, Context context) {
+        super(i84Var, context, 0);
+        this.L = i84Var;
     }
 
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // d03
-    public final d03 minusKey(c03 c03Var) {
-        c03Var.getClass();
-        return this;
-    }
-
-    @Override // d03
-    public final d03 plus(d03 d03Var) {
-        d03Var.getClass();
-        return d03Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override // d03
-    public final Object fold(Object obj, jw4 jw4Var) {
-        return obj;
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.L.B0.invalidate();
+        }
     }
 }

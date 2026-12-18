@@ -1,127 +1,126 @@
 // default package
 
-import android.os.Looper;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class im implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mm b;
-    public final /* synthetic */ ArrayList c;
+public final class im extends ImageReceiver {
+    public final /* synthetic */ byte Q1;
+    public final /* synthetic */ Object R1;
 
-    public /* synthetic */ im(mm mmVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = mmVar;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ im(Object obj, byte b) {
+        super(null);
+        this.Q1 = b;
+        this.R1 = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0054 A[Catch: SQLiteException -> 0x005e, TryCatch #3 {SQLiteException -> 0x005e, blocks: (B:5:0x0013, B:6:0x0019, B:8:0x001f, B:10:0x0027, B:18:0x0054, B:25:0x004e, B:20:0x0057, B:29:0x005a), top: B:4:0x0013 }] */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0057 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        NativeByteBuffer nativeByteBuffer;
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        mm mmVar = this.b;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        Runnable runnable;
+        byte b = this.Q1;
+        Object obj = this.R1;
         switch (b) {
             case 0:
-                int i = mmVar.e;
-                cm7 a0 = cm7.a0(i);
-                SQLiteDatabase sQLiteDatabase = a0.b;
-                if (sQLiteDatabase != null) {
-                    try {
-                        String join = TextUtils.join(",", arrayList);
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM animated_emoji WHERE document_id IN (" + join + ")", new Object[0]);
-                        ArrayList arrayList2 = new ArrayList();
-                        HashSet hashSet = new HashSet(arrayList);
-                        while (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                            try {
-                                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                                if (TLdeserialize != null && TLdeserialize.id != 0) {
-                                    arrayList2.add(TLdeserialize);
-                                    hashSet.remove(Long.valueOf(TLdeserialize.id));
-                                }
-                            } catch (Exception e) {
-                                cg4.g(e, true);
-                            }
-                            if (byteBufferValue != null) {
-                                byteBufferValue.reuse();
-                            }
-                        }
-                        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-                            mmVar.d(arrayList2);
-                            if (!hashSet.isEmpty()) {
-                                ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                                TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
-                                tL_messages_getCustomEmojiDocuments.document_id = arrayList3;
-                                ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new km(mmVar, arrayList3, objArr2 == true ? 1 : 0));
-                            }
-                        } else {
-                            uv7.f(i).d(new jm(mmVar, arrayList2, hashSet, objArr == true ? 1 : 0));
-                        }
-                        queryFinalized.dispose();
-                        break;
-                    } catch (SQLiteException e2) {
-                        a0.p(e2, true);
-                        return;
-                    }
+                rm rmVar = (rm) obj;
+                rmVar.j();
+                boolean g0 = super.g0(drawable, str, i, z, i2);
+                if (rmVar.m && B()) {
+                    rmVar.m = false;
+                    cm.f3(new b1(rmVar, (byte) 15));
+                }
+                return g0;
+            case 1:
+                boolean g02 = super.g0(drawable, str, i, z, i2);
+                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
+                duration.addUpdateListener(new f0(this, (byte) 20));
+                duration.start();
+                return g02;
+            case 2:
+            case 3:
+            default:
+                return super.g0(drawable, str, i, z, i2);
+            case 4:
+                if (drawable != null && i != 1) {
+                    wz8.u(((uo6) ((gd0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), i83.k, 250L);
+                }
+                return super.g0(drawable, str, i, z, i2);
+            case 5:
+                xl8 xl8Var = (xl8) obj;
+                boolean g03 = super.g0(drawable, str, i, z, i2);
+                if (i == 1 && (runnable = xl8Var.M0) != null) {
+                    runnable.run();
+                    xl8Var.M0 = null;
+                }
+                return g03;
+            case 6:
+                boolean g04 = super.g0(drawable, str, i, z, i2);
+                ((PhotoViewer) obj).u1();
+                return g04;
+        }
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver, zm
+    public final void invalidate() {
+        byte b = this.Q1;
+        Object obj = this.R1;
+        switch (b) {
+            case 0:
+                ((rm) obj).j();
+                super.invalidate();
+                break;
+            case 2:
+                View view = ((eb2) obj).b;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 7:
+                super.invalidate();
+                zdd zddVar = ((ydd) obj).d0;
+                int i = zdd.M1;
+                zddVar.h0();
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver
+    public final void r0(int[] iArr) {
+        ax8 ax8Var;
+        switch (this.Q1) {
+            case 3:
+                super.r0(iArr);
+                bf2 bf2Var = (bf2) this.R1;
+                int[] iArr2 = bf2Var.W0;
+                iArr2[0] = iArr[0];
+                iArr2[1] = iArr[1];
+                int M = cm.M(6.0f);
+                iArr2[3] = M;
+                iArr2[2] = M;
+                hf2 hf2Var = bf2Var.A2;
+                if (hf2Var != null && (ax8Var = hf2Var.m) != null) {
+                    ax8Var.b.r0(iArr2);
+                    break;
                 }
                 break;
             default:
-                try {
-                    SQLitePreparedStatement executeFast = cm7.a0(mmVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        if (arrayList.get(i2) instanceof TLRPC.Document) {
-                            TLRPC.Document document = (TLRPC.Document) arrayList.get(i2);
-                            NativeByteBuffer nativeByteBuffer2 = null;
-                            try {
-                                nativeByteBuffer = new NativeByteBuffer(document.getObjectSize());
-                            } catch (Exception e3) {
-                                e = e3;
-                            }
-                            try {
-                                document.serializeToStream(nativeByteBuffer);
-                                executeFast.requery();
-                                executeFast.bindLong(1, document.id);
-                                executeFast.bindByteBuffer(2, nativeByteBuffer);
-                                executeFast.step();
-                            } catch (Exception e4) {
-                                e = e4;
-                                nativeByteBuffer2 = nativeByteBuffer;
-                                e.printStackTrace();
-                                nativeByteBuffer = nativeByteBuffer2;
-                                if (nativeByteBuffer == null) {
-                                }
-                            }
-                            if (nativeByteBuffer == null) {
-                                nativeByteBuffer.reuse();
-                            }
-                        }
-                    }
-                    executeFast.dispose();
-                    break;
-                } catch (SQLiteException e5) {
-                    cg4.g(e5, true);
-                }
+                super.r0(iArr);
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ im(Object obj, View view, byte b) {
+        super(view);
+        this.Q1 = b;
+        this.R1 = obj;
     }
 }

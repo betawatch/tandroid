@@ -1,126 +1,24 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class bb2 extends ul8 {
-    public final /* synthetic */ fb2 a;
+public final class bb2 extends o8 {
+    public final /* synthetic */ db2 p;
 
-    public bb2(fb2 fb2Var) {
-        this.a = fb2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bb2(db2 db2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = db2Var;
     }
 
-    @Override // ul8, am8
-    public final void F() {
-        this.a.e.getImageReceiver().v0(true, true);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0027, code lost:
-    
-        if (r11 != null) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0040, code lost:
-    
-        if (r11 != null) goto L23;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x007e  */
-    @Override // ul8, am8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        fb2 fb2Var = this.a;
-        long j = fb2Var.C0;
-        if (fileLocation != null) {
-            if (fb2Var.D0 != null) {
-                TLRPC.User X1 = j == 0 ? null : fb2Var.getMessagesController().X1(Long.valueOf(j));
-                if (X1 != null) {
-                    TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
-                    if (userProfilePhoto != null) {
-                        fileLocation2 = userProfilePhoto.photo_big;
-                    }
-                }
-                fileLocation2 = null;
-                if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                    int[] iArr = new int[2];
-                    fb2Var.e.getLocationInWindow(iArr);
-                    bm8 bm8Var = new bm8();
-                    bm8Var.b = iArr[0];
-                    bm8Var.c = iArr[1];
-                    vc0 vc0Var = fb2Var.e;
-                    bm8Var.d = vc0Var;
-                    ImageReceiver imageReceiver = vc0Var.getImageReceiver();
-                    bm8Var.a = imageReceiver;
-                    if (j == 0) {
-                        j = -fb2Var.w0;
-                    }
-                    bm8Var.f = j;
-                    bm8Var.e = imageReceiver.p();
-                    bm8Var.g = -1L;
-                    bm8Var.h = fb2Var.e.getImageReceiver().z();
-                    bm8Var.k = fb2Var.d.getScaleX();
-                    bm8Var.p = true;
-                    return bm8Var;
-                }
-            } else {
-                TLRPC.Chat M0 = fb2Var.getMessagesController().M0(Long.valueOf(fb2Var.w0));
-                if (M0 != null) {
-                    TLRPC.ChatPhoto chatPhoto = M0.photo;
-                    if (chatPhoto != null) {
-                        fileLocation2 = chatPhoto.photo_big;
-                    }
-                }
-                fileLocation2 = null;
-                if (fileLocation2 != null) {
-                    int[] iArr2 = new int[2];
-                    fb2Var.e.getLocationInWindow(iArr2);
-                    bm8 bm8Var2 = new bm8();
-                    bm8Var2.b = iArr2[0];
-                    bm8Var2.c = iArr2[1];
-                    vc0 vc0Var2 = fb2Var.e;
-                    bm8Var2.d = vc0Var2;
-                    ImageReceiver imageReceiver2 = vc0Var2.getImageReceiver();
-                    bm8Var2.a = imageReceiver2;
-                    if (j == 0) {
-                    }
-                    bm8Var2.f = j;
-                    bm8Var2.e = imageReceiver2.p();
-                    bm8Var2.g = -1L;
-                    bm8Var2.h = fb2Var.e.getImageReceiver().z();
-                    bm8Var2.k = fb2Var.d.getScaleX();
-                    bm8Var2.p = true;
-                    return bm8Var2;
-                }
-            }
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        zw1 zw1Var = this.p.K;
+        if (zw1Var != null) {
+            zw1Var.E6(false, true, 0.0f);
         }
-        return null;
-    }
-
-    @Override // ul8, am8
-    public final boolean N() {
-        fb2 fb2Var = this.a;
-        long j = fb2Var.C0;
-        if (j == 0) {
-            return true;
-        }
-        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
-        tL_photos_updateProfilePhoto.bot = fb2Var.getMessagesController().o1(j);
-        tL_photos_updateProfilePhoto.flags |= 2;
-        tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
-        fb2Var.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new tf(this, (byte) 12));
-        return false;
-    }
-
-    @Override // ul8, am8
-    public final void g(String str, String str2, boolean z) {
-        this.a.s.p(str, str2, z);
-    }
-
-    @Override // ul8, am8
-    public final int x() {
-        return 1;
     }
 }

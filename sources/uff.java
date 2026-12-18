@@ -1,22 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class uff extends c4 {
-    public static final Parcelable.Creator<uff> CREATOR = new wff((byte) 4);
-    public final byte[] a;
+public final class uff {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    public uff(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.c(parcel, 1, this.a);
-        q9f.s(parcel, r);
+    public /* synthetic */ uff(iff iffVar) {
+        this.a = iffVar.a;
+        this.b = iffVar.b;
+        this.c = iffVar.c;
+        this.d = iffVar.d;
+        this.e = iffVar.e;
+        this.f = iffVar.f;
     }
 }

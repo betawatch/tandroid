@@ -1,221 +1,84 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class d30 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public int c;
-    public int d;
-    public final /* synthetic */ p30 e;
+public final class d30 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e30 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d30(p30 p30Var, Activity activity) {
-        super(activity);
-        this.e = p30Var;
-        this.a = new RectF();
-        this.b = false;
+    public /* synthetic */ d30(e30 e30Var, byte b) {
+        this.a = b;
+        this.b = e30Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        setTag(R.id.bulletin_delegate_tag, new dz(this, (byte) 1));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        setTag(R.id.bulletin_delegate_tag, null);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        p30 p30Var = this.e;
-        x20 x20Var = p30Var.n1;
-        e30 e30Var = p30Var.i1;
-        boolean z = p30Var.j2;
-        if (p30Var.m2.size() <= 1) {
-            p30Var.q0.setBounds(0, (getMeasuredHeight() - p30Var.t1.getMeasuredHeight()) - p30Var.r0, getMeasuredWidth(), getMeasuredHeight());
-            p30Var.q0.draw(canvas);
-            if (z) {
-                e30Var.setVisibility(8);
-                return;
-            }
-            return;
-        }
-        if (x20Var.getVisibility() == 0) {
-            int M = bm.M(13.0f);
-            int translationY = (int) (x20Var.getTranslationY() + ((p30Var.p2 - p30Var.r0) - M));
-            if (z) {
-                translationY = (translationY - a.getCurrentActionBarHeight()) + bm.M(10.0f);
-            }
-            int M2 = bm.M(20.0f) + translationY;
-            int M3 = bm.M(15.0f) + getMeasuredHeight();
-            int i = p30Var.r0;
-            int i2 = M3 + i;
-            if (z || i + translationY >= a.getCurrentActionBarHeight()) {
-                f = 0.0f;
-                f2 = 1.0f;
-            } else {
-                float M4 = bm.M(4.0f) + M;
-                f = Math.min(1.0f, ((a.getCurrentActionBarHeight() - translationY) - p30Var.r0) / M4);
-                int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * f);
-                translationY -= currentActionBarHeight;
-                M2 -= currentActionBarHeight;
-                i2 += currentActionBarHeight;
-                f2 = 1.0f - f;
-            }
-            int i3 = (int) ((1.0f - f) * bm.m);
-            int i4 = translationY + i3;
-            int i5 = M2 + i3;
-            p30Var.q0.setBounds(0, i4, getMeasuredWidth(), i2);
-            p30Var.q0.draw(canvas);
-            RectF rectF = this.a;
-            if (z || f2 == 1.0f) {
-                f3 = 20.0f;
-                f4 = 4.0f;
-            } else {
-                f3 = 20.0f;
-                gyb.q0.setColor(gyb.u0(gyb.b5, p30Var.H0));
-                f4 = 4.0f;
-                rectF.set(p30Var.s0, p30Var.r0 + i4, getMeasuredWidth() - p30Var.s0, bm.M(24.0f) + p30Var.r0 + i4);
-                canvas.drawRoundRect(rectF, bm.M(12.0f) * f2, bm.M(12.0f) * f2, gyb.q0);
-            }
-            if (!z && f2 != 0.0f) {
-                int M5 = bm.M(36.0f);
-                rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, bm.M(f4) + i5);
-                int u0 = gyb.u0(gyb.rj, p30Var.H0);
-                int alpha = Color.alpha(u0);
-                gyb.q0.setColor(u0);
-                gyb.q0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), gyb.q0);
-            }
-            if (z) {
-                e30Var.setVisibility(0);
-                float max = Math.max(0.0f, jo4.z(1.0f, p30Var.G2, bm.M(6.0f), bm.M(f3) + ((i4 - bm.m) - p30Var.r0)) - e30Var.getTop());
-                e30Var.setTranslationY(max);
-                p30Var.j1.setTranslationY(max);
-            }
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x002f, code lost:
-    
-        if (r5.getY() < (bm.M(12.0f) + r0.p2)) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0055, code lost:
-    
-        r0.dismiss();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0059, code lost:
-    
-        return true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
-    
-        if (r5.getY() < (getMeasuredHeight() - bm.M(((r0.D0() || r0.o2) ? 0 : 52) + uv7.U2))) goto L21;
-     */
-    @Override // android.view.ViewGroup
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            p30 p30Var = this.e;
-            if (p30Var.p2 != 0 && p30Var.i1.getAlpha() == 0.0f) {
-                if (p30Var.p1.b() > 0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e30 e30Var = this.b;
+        switch (b) {
+            case 0:
+                int i = e30Var.w + 1;
+                e30Var.w = i;
+                if (i != 1) {
+                    if (i == 2) {
+                        cm.g3(this, 2000L);
+                        break;
+                    }
+                } else {
+                    z30 z30Var = e30Var.L;
+                    z30Var.z2 = -1;
+                    z30Var.A2 = MediaController.x().y0.b0;
+                    e30Var.x = System.currentTimeMillis();
+                    cm.g3(this, 2000L);
+                    cm.f3(e30Var.I);
+                    break;
                 }
-            }
+                break;
+            default:
+                z30 z30Var2 = e30Var.L;
+                b0d b0dVar = MediaController.x().m0;
+                long U = b0dVar == null ? 0L : b0dVar.U();
+                if (U != 0 && U != -9223372036854775807L) {
+                    float f = z30Var2.A2;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j = currentTimeMillis - e30Var.x;
+                    e30Var.x = currentTimeMillis;
+                    long j2 = currentTimeMillis - e30Var.y;
+                    int i2 = e30Var.w;
+                    float f2 = ((long) ((f * r2) - (j * (i2 == 1 ? 3L : i2 == 2 ? 6L : 12L)))) / U;
+                    if (f2 < 0.0f) {
+                        f2 = 0.0f;
+                    }
+                    z30Var2.A2 = f2;
+                    ug7 ug7Var = MediaController.x().y0;
+                    if (ug7Var != null && ug7Var.N3()) {
+                        z30Var2.R0(ug7Var, false);
+                    }
+                    if (z30Var2.z2 == -1 && e30Var.w > 0) {
+                        if (j2 > 200 || z30Var2.A2 == 0.0f) {
+                            e30Var.y = currentTimeMillis;
+                            if (z30Var2.A2 == 0.0f) {
+                                MediaController.x().f0(MediaController.x().y0, 0.0f);
+                                b0d b0dVar2 = MediaController.x().m0;
+                                if (b0dVar2 != null) {
+                                    b0dVar2.f0();
+                                }
+                            } else {
+                                MediaController.x().f0(MediaController.x().y0, f2);
+                            }
+                        }
+                        if (e30Var.w > 0 && z30Var2.A2 > 0.0f) {
+                            cm.g3(e30Var.I, 16L);
+                            break;
+                        }
+                    }
+                } else {
+                    e30Var.x = System.currentTimeMillis();
+                    break;
+                }
+                break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        p30 p30Var = this.e;
-        p30Var.P0();
-        p30Var.O0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        p30 p30Var = this.e;
-        s20 s20Var = p30Var.t1;
-        s20 s20Var2 = p30Var.X1;
-        x20 x20Var = p30Var.n1;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        if (size != this.c || size2 != this.d) {
-            if (s20Var2.getTag() != null) {
-                p30Var.L0(false, false);
-            }
-            this.d = size2;
-            this.c = size;
-        }
-        this.b = true;
-        s20Var.setVisibility((p30Var.l1 || p30Var.d) ? 4 : 0);
-        p30Var.k1.setVisibility(s20Var.getVisibility());
-        int paddingTop = size - getPaddingTop();
-        ((FrameLayout.LayoutParams) x20Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + bm.m;
-        ((FrameLayout.LayoutParams) p30Var.j1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + bm.m;
-        ((FrameLayout.LayoutParams) s20Var2.getLayoutParams()).topMargin = -getPaddingTop();
-        int M2 = bm.M(uv7.I2 + ((p30Var.D0() || p30Var.o2) ? 0 : 52));
-        if (p30Var.m2.size() > 1) {
-            M2 += (bm.M(56.0f) * p30Var.m2.size()) + p30Var.r0;
-        }
-        if (p30Var.m1 || p30Var.d) {
-            M = bm.M(8.0f);
-        } else {
-            if (M2 >= paddingTop) {
-                M2 = (int) ((paddingTop / 5) * 3.5f);
-            }
-            M = bm.M(8.0f) + (paddingTop - M2);
-            if (M > paddingTop - bm.M(((p30Var.D0() || p30Var.o2) ? 0 : 52) + uv7.z5)) {
-                M = paddingTop - bm.M(((p30Var.D0() || p30Var.o2) ? 0 : 52) + uv7.z5);
-            }
-            if (M < 0) {
-                M = 0;
-            }
-        }
-        if (p30Var.k2) {
-            M = 0;
-        }
-        if (x20Var.getPaddingTop() != M) {
-            x20Var.setPadding(0, M, 0, (p30Var.m1 && p30Var.d) ? 0 : x20Var.getPaddingBottom());
-        }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-        getMeasuredHeight();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.e.I && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
     }
 }

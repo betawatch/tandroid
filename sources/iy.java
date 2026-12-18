@@ -1,117 +1,146 @@
 // default package
 
 import android.content.Context;
-import android.content.res.AssetManager;
-import android.net.Uri;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
+import android.graphics.Matrix;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class iy extends ah0 {
-    public final AssetManager a;
-    public Uri b;
-    public InputStream c;
-    public long d;
-    public boolean e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public class iy extends FrameLayout {
+    public final hy a;
+    public float b;
+    public int c;
+    public boolean d;
+    public int e;
+    public final Matrix f;
 
     public iy(Context context) {
-        super(false);
-        this.a = context.getAssets();
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new hy(this, (byte) 0);
     }
 
-    @Override // ca3
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    inputStream.close();
-                }
-            } catch (IOException e) {
-                throw new hy(e, 2000);
-            }
-        } finally {
-            this.c = null;
-            if (this.e) {
-                this.e = false;
-                transferEnded();
-            }
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
     }
 
-    @Override // ca3
-    public final Uri getUri() {
+    public float getAspectRatio() {
         return this.b;
     }
 
-    @Override // ca3
-    public final long open(ia3 ia3Var) {
-        try {
-            Uri uri = ia3Var.a;
-            long j = ia3Var.e;
-            this.b = uri;
-            String path = uri.getPath();
-            path.getClass();
-            if (path.startsWith("/android_asset/")) {
-                path = path.substring(15);
-            } else if (path.startsWith("/")) {
-                path = path.substring(1);
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004b, code lost:
+    
+        if (r4 > 0.0f) goto L31;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
+    
+        r1 = r1 / r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0067, code lost:
+    
+        r2 = r2 * r4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0052, code lost:
+    
+        if (r4 <= 0.0f) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0063, code lost:
+    
+        if (r4 > 0.0f) goto L30;
+     */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void onMeasure(int i, int i2) {
+        float f;
+        super.onMeasure(i, i2);
+        if (this.b > 0.0f) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            float f2 = measuredWidth;
+            float f3 = measuredHeight;
+            float f4 = (this.b / (f2 / f3)) - 1.0f;
+            float abs = Math.abs(f4);
+            hy hyVar = this.a;
+            if (abs <= 0.01f) {
+                if (hyVar.b) {
+                    return;
+                }
+                hyVar.b = true;
+                ((iy) hyVar.c).post(hyVar);
+                return;
             }
-            transferInitializing(ia3Var);
-            InputStream open = this.a.open(path, 1);
-            this.c = open;
-            if (open.skip(j) < j) {
-                throw new hy(null, 2008);
+            int i3 = this.c;
+            if (i3 == 0) {
+                f = this.b;
+            } else if (i3 == 1) {
+                float f5 = f2 / this.b;
+                measuredHeight = (int) f5;
+            } else if (i3 == 2) {
+                float f6 = f3 * this.b;
+                measuredWidth = (int) f6;
+            } else if (i3 == 3) {
+                f = this.b;
+            } else if (i3 == 4) {
+                f = this.b;
             }
-            long j2 = ia3Var.f;
-            if (j2 != -1) {
-                this.d = j2;
-            } else {
-                long available = this.c.available();
-                this.d = available;
-                if (available == 2147483647L) {
-                    this.d = -1L;
+            if (!hyVar.b) {
+                hyVar.b = true;
+                ((iy) hyVar.c).post(hyVar);
+            }
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
+            int childCount = getChildCount();
+            for (int i4 = 0; i4 < childCount; i4++) {
+                View childAt = getChildAt(i4);
+                if (childAt instanceof TextureView) {
+                    Matrix matrix = this.f;
+                    matrix.reset();
+                    float width = getWidth() / 2;
+                    float height = getHeight() / 2;
+                    matrix.postRotate(this.e, width, height);
+                    int i5 = this.e;
+                    if (i5 == 90 || i5 == 270) {
+                        float height2 = getHeight() / getWidth();
+                        matrix.postScale(1.0f / height2, height2, width, height);
+                    }
+                    ((TextureView) childAt).setTransform(matrix);
+                    return;
                 }
             }
-            this.e = true;
-            transferStarted(ia3Var);
-            return this.d;
-        } catch (hy e) {
-            throw e;
-        } catch (IOException e2) {
-            throw new hy(e2, e2 instanceof FileNotFoundException ? 2005 : 2000);
         }
     }
 
-    @Override // u93
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
         }
-        long j = this.d;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new hy(e, 2000);
-                }
-            }
-            InputStream inputStream = this.c;
-            String str = smc.a;
-            int read = inputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.d;
-                if (j2 != -1) {
-                    this.d = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
+        this.d = z;
+    }
+
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
         }
-        return -1;
+    }
+
+    public void setAspectRatioListener(gy gyVar) {
     }
 }

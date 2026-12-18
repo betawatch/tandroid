@@ -1,42 +1,28 @@
 // default package
 
-import android.util.SparseArray;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class f81 {
-    public long a;
-    public int b;
-    public long c;
-    public final SparseArray d = new SparseArray();
+public final class f81 extends na {
+    public final x71 c;
 
-    public f81(long j) {
-        this.a = j;
+    public f81(int i, x71 x71Var) {
+        super(i, false);
+        this.c = x71Var;
     }
 
-    public final void a(o81 o81Var, int i) {
-        SparseArray sparseArray = this.d;
-        g81 g81Var = (g81) sparseArray.get(i, null);
-        if (g81Var == null) {
-            g81Var = new g81();
-            sparseArray.put(i, g81Var);
+    public final boolean equals(Object obj) {
+        x71 x71Var;
+        if (this == obj) {
+            return true;
         }
-        long j = o81Var.c;
-        g81Var.a += j;
-        this.c += j;
-        this.b++;
-        g81Var.b.add(o81Var);
-    }
-
-    public final void b(o81 o81Var) {
-        g81 g81Var = (g81) this.d.get(o81Var.d, null);
-        if (g81Var == null || !g81Var.b.remove(o81Var)) {
-            return;
+        if (obj == null || f81.class != obj.getClass()) {
+            return false;
         }
-        long j = g81Var.a;
-        long j2 = o81Var.c;
-        g81Var.a = j - j2;
-        this.c -= j2;
-        this.b--;
+        f81 f81Var = (f81) obj;
+        if (this.a != f81Var.a) {
+            return false;
+        }
+        x71 x71Var2 = this.c;
+        return x71Var2 == null || (x71Var = f81Var.c) == null || x71Var2.a == x71Var.a;
     }
 }

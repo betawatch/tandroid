@@ -1,52 +1,91 @@
 // default package
 
-import java.util.Iterator;
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tx5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+public final /* synthetic */ class tx5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ py5 b;
+    public final /* synthetic */ String c;
 
-    public tx5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
+    public /* synthetic */ tx5(py5 py5Var, String str, byte b) {
+        this.a = b;
+        this.b = py5Var;
+        this.c = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        py5 py5Var = this.b;
+        switch (b) {
+            case 0:
+                dy5 dy5Var = (dy5) py5Var.g.get(str);
+                if (dy5Var != null) {
+                    ky5 ky5Var = dy5Var.t;
+                    if (ky5Var != null) {
+                        ky5 ky5Var2 = new ky5(py5Var, ky5Var.a, ky5Var.c);
+                        dy5Var.t = ky5Var2;
+                        py5Var.n.add(ky5Var2);
+                    }
+                    py5Var.R(false);
+                    break;
+                }
+                break;
+            case 1:
+                dy5 dy5Var2 = (dy5) py5Var.g.get(str);
+                if (dy5Var2 != null) {
+                    cy5 cy5Var = dy5Var2.s;
+                    if (cy5Var != null) {
+                        cy5 cy5Var2 = new cy5(py5Var, cy5Var.a);
+                        dy5Var2.s = cy5Var2;
+                        py5Var.o.add(cy5Var2);
+                    }
+                    py5Var.Q(false);
+                    break;
+                }
+                break;
+            case 2:
+                dy5 dy5Var3 = (dy5) py5Var.g.get(str);
+                if (dy5Var3 != null) {
+                    dy5Var3.c(null, null);
+                    break;
+                }
+                break;
+            case 3:
+                py5Var.w.remove(str);
+                break;
+            default:
+                String x = py5.x(str, "jpg");
+                String str2 = Utilities.a(str) + "." + x;
+                File file = new File(kj4.A(4), str2);
+                if (!file.exists()) {
+                    qy5 g = qy5.g(str);
+                    dy5 dy5Var4 = new dy5(py5Var);
+                    dy5Var4.m = 1;
+                    dy5Var4.d = Utilities.a(str);
+                    dy5Var4.f = null;
+                    dy5Var4.i = g;
+                    dy5Var4.g = x;
+                    dy5Var4.j = null;
+                    byte b2 = g.p;
+                    if (b2 != 0) {
+                        dy5Var4.l = b2;
+                    }
+                    dy5Var4.e = str2;
+                    py5Var.g.put(str2, dy5Var4);
+                    dy5Var4.q = new File(kj4.A(4), nk4.q(Utilities.a(g.g), "_temp.jpg"));
+                    dy5Var4.p = file;
+                    cy5 cy5Var3 = new cy5(py5Var, dy5Var4);
+                    dy5Var4.s = cy5Var3;
+                    py5Var.o.add(cy5Var3);
+                    py5Var.Q(false);
+                    break;
+                }
+                break;
         }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i != this.b) {
-            this.d = this.a + i;
-            return i;
-        }
-        if (this.c) {
-            this.c = false;
-            return i;
-        }
-        j95.p();
-        return 0;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

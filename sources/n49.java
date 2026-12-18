@@ -1,112 +1,112 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class n49 extends zsc {
-    public boolean a;
-    public final /* synthetic */ spa b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class n49 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    public n49(spa spaVar) {
-        this.b = spaVar;
-    }
-
-    @Override // zsc
-    public final void a(ArrayList arrayList) {
-        spa spaVar = this.b;
-        gtc gtcVar = spaVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2 && intValue != 0) {
-                arrayList2.add(num);
+    public n49(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.d = optString2;
+        if (TextUtils.isEmpty(optString)) {
+            nn6.k("Product id cannot be empty.");
+            throw null;
+        }
+        if (TextUtils.isEmpty(optString2)) {
+            nn6.k("Product type cannot be empty.");
+            throw null;
+        }
+        this.e = jSONObject.optString("title");
+        jSONObject.optString("name");
+        jSONObject.optString("description");
+        jSONObject.optString("packageDisplayName");
+        jSONObject.optString("iconUrl");
+        this.f = jSONObject.optString("skuDetailsToken");
+        this.g = jSONObject.optString("serializedDocid");
+        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+        if (optJSONArray != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(new m49(optJSONArray.getJSONObject(i)));
             }
+            this.h = arrayList;
+        } else {
+            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
         }
-        int f = f(gtcVar.getCurrentPosition());
-        spaVar.c.e(arrayList2);
-        if (f >= 0) {
-            int i2 = i(f);
-            gtcVar.g(0.0f, i2, i2);
+        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+        ArrayList arrayList2 = new ArrayList();
+        if (optJSONArray2 != null) {
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                arrayList2.add(new j49(optJSONArray2.getJSONObject(i2)));
+            }
+            this.i = arrayList2;
+            return;
+        }
+        if (optJSONObject == null) {
+            this.i = null;
+        } else {
+            arrayList2.add(new j49(optJSONObject));
+            this.i = arrayList2;
         }
     }
 
-    @Override // zsc
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        return (this.a && i == e() - 1) ? false : true;
-    }
-
-    @Override // zsc
-    public final View d(int i) {
-        if (i == -1) {
+    public final j49 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList == null || arrayList.isEmpty()) {
             return null;
         }
-        return new View(this.b.getContext());
+        return (j49) arrayList.get(0);
     }
 
-    @Override // zsc
-    public final int e() {
-        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof n49) {
+            return TextUtils.equals(this.a, ((n49) obj).a);
+        }
+        return false;
     }
 
-    @Override // zsc
-    public final int f(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return ((yfb) this.b.c.h.get(i - 1)).a;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // zsc
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return ki6.M0(2131744346, null);
-        }
-        if (!this.a || i != e() - 1) {
-            return ((yfb) this.b.c.h.get(i - 1)).b;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-        spannableStringBuilder.append((CharSequence) ki6.M0(2131744367, null));
-        ip2 ip2Var = new ip2(R.drawable.poll_add_plus, 0);
-        ip2Var.H = 0.8f;
-        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-        return spannableStringBuilder;
-    }
-
-    @Override // zsc
-    public final int h(int i) {
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        int c = this.b.c.c(i);
-        if (c == -1) {
-            return -1;
-        }
-        return c + 1;
-    }
-
-    @Override // zsc
-    public final void b(View view, int i, int i2) {
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        ny6.v(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

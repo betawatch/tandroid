@@ -1,82 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class s4b extends cs2 {
-    public final o61 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class s4b extends FrameLayout {
+    public final o4b a;
+    public final View b;
 
-    public s4b(o61 o61Var, int i) {
-        super(o61Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = o61Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-bm.O(2.91f), bm.O(1.08f));
-        path.lineTo(0.0f, -bm.O(1.08f));
-        path.lineTo(bm.O(2.91f), bm.O(1.08f));
+    public s4b(Context context, f6c f6cVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, zdf.o(-1, -1));
+        m7c.h(j6c.b5, f6cVar, view);
+        o4b o4bVar = new o4b(context, f6cVar);
+        this.a = o4bVar;
+        addView(o4bVar, zdf.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        m7c.Z(this, getContext(), R.drawable.greydivider_top, j6c.V6);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(bm.O(1.33f));
-        canvas.save();
-        ss9.m(ds1.h(1.166f, 2.0f, bm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float U1 = bm.U1(0.5f, 1.0f, f);
-            canvas.scale(U1, U1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, bm.O(3.3260002f) * f);
-            i++;
-        }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        o61 o61Var = this.c;
-        if (o61Var != null) {
-            o61Var.invalidate();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override // cs2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+    public void setCallBack(n4b n4bVar) {
+        this.a.setCallback(n4bVar);
     }
 }

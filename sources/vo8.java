@@ -1,48 +1,82 @@
 // default package
 
-import android.util.SparseBooleanArray;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vo8 {
-    public static final io4 b;
-    public static final io4 c;
-    public final w41 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vo8 extends FrameLayout {
+    public to8[] a;
+    public f07[] b;
+    public int c;
+    public uo8 d;
+    public Paint e;
 
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            o7f.p(!false);
-            sparseBooleanArray.append(i, true);
+    public final void a(int i, f07 f07Var) {
+        this.b[i] = f07Var;
+        to8[] to8VarArr = this.a;
+        if (f07Var == null) {
+            to8VarArr[i].setVisibility(4);
+            return;
         }
-        o7f.p(!false);
-        b = new io4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            o7f.p(!false);
-            sparseBooleanArray2.append(i2, true);
+        p07 p07Var = f07Var.d;
+        to8 to8Var = to8VarArr[i];
+        xf0 xf0Var = (xf0) to8Var.b;
+        xf0Var.r();
+        if (p07Var == null || p07Var.I == null) {
+            xf0Var.setImageDrawable(j6c.L4);
+        } else {
+            xf0Var.s(p07Var.J, p07Var.K, true);
+            boolean z = p07Var.b;
+            int i2 = p07Var.C;
+            if (z) {
+                StringBuilder m = le9.m(i2, "vthumb://", ":");
+                m.append(p07Var.I);
+                xf0Var.p(m.toString(), null, j6c.L4);
+            } else {
+                StringBuilder m2 = le9.m(i2, "thumb://", ":");
+                m2.append(p07Var.I);
+                xf0Var.p(m2.toString(), null, j6c.L4);
+            }
         }
-        o7f.p(!false);
-        c = new io4(sparseBooleanArray2);
+        ((TextView) to8Var.c).setText(f07Var.c);
+        ((TextView) to8Var.d).setText(String.format("%d", Integer.valueOf(f07Var.e.size())));
     }
 
-    public vo8(wo8 wo8Var) {
-        w41 w41Var = new w41();
-        this.a = w41Var;
-        w41Var.c(wo8Var.a);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View[] viewArr = this.a;
+        int M = cm.R1() ? ((cm.M(490.0f) - cm.M(12.0f)) - (cm.M(4.0f) * (this.c - 1))) / this.c : ((cm.q.x - cm.M(12.0f)) - (cm.M(4.0f) * (this.c - 1))) / this.c;
+        for (int i3 = 0; i3 < this.c; i3++) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
+            layoutParams.topMargin = cm.M(4.0f);
+            layoutParams.leftMargin = (cm.M(4.0f) + M) * i3;
+            layoutParams.width = M;
+            layoutParams.height = M;
+            layoutParams.gravity = 51;
+            viewArr[i3].setLayoutParams(layoutParams);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(4.0f) + M, TLObject.FLAG_30));
     }
 
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
+    public void setAlbumsCount(int i) {
+        int i2 = 0;
+        while (true) {
+            to8[] to8VarArr = this.a;
+            if (i2 >= to8VarArr.length) {
+                this.c = i;
+                return;
+            } else {
+                to8VarArr[i2].setVisibility(i2 < i ? 0 : 4);
+                i2++;
+            }
         }
     }
 
-    public final wo8 b() {
-        return new wo8(this.a.f());
-    }
-
-    public vo8() {
-        this.a = new w41();
+    public void setDelegate(uo8 uo8Var) {
+        this.d = uo8Var;
     }
 }

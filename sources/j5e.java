@@ -1,15 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class j5e {
-    public final x4e a;
-    public final Integer b;
-    public final n5f c;
+public final class j5e extends q2e {
+    public static final j5e r = new j5e(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public /* synthetic */ j5e(dyd dydVar) {
-        this.a = (x4e) dydVar.b;
-        this.b = (Integer) dydVar.c;
-        this.c = (n5f) dydVar.d;
+    public j5e(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+    }
+
+    @Override // q2e, dzd
+    public final int f(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // dzd
+    public final int g() {
+        return this.n;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        pwf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // dzd
+    public final int j() {
+        return 0;
+    }
+
+    @Override // dzd
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,21 +1,75 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class f35 extends bea {
-    public final /* synthetic */ s35 q2;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class f35 {
+    public static final f35 h = new f35(4201, TLObject.FLAG_12, 1);
+    public static final f35 i = new f35(1033, 1024, 1);
+    public static final f35 j = new f35(67, 64, 1);
+    public static final f35 k = new f35(19, 16, 1);
+    public static final f35 l = new f35(v18.H4, 256, 0);
+    public static final f35 m = new f35(v18.X4, 256, 1);
+    public final int[] a;
+    public final int[] b;
+    public final g35 c;
+    public final g35 d;
+    public final short e;
+    public final short f;
+    public final boolean g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f35(s35 s35Var, Context context, int i, k25 k25Var, long j, y25 y25Var) {
-        super(context, i, null, k25Var, j, y25Var, false, false);
-        this.q2 = s35Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public f35(int i2, int i3, int i4) {
+        this.f = i2;
+        this.e = i3;
+        this.g = i4;
+        this.a = new int[i3];
+        this.b = new int[i3];
+        int i5 = 1;
+        for (int i6 = 0; i6 < i3; i6++) {
+            this.a[i6] = i5;
+            i5 <<= 1;
+            if (i5 >= i3) {
+                i5 = (i5 ^ i2) & (i3 - 1);
+            }
+        }
+        for (int i7 = 0; i7 < i3 - 1; i7++) {
+            this.b[this.a[i7]] = i7;
+        }
+        this.c = new g35(this, new int[]{0});
+        this.d = new g35(this, new int[]{1});
     }
 
-    @Override // bea
-    public final m41 U0() {
-        s35 s35Var = this.q2;
-        return new m41(s35Var.c, s35Var.H0);
+    public final g35 a(int i2, int i3) {
+        if (i2 < 0) {
+            ce8.d();
+            return null;
+        }
+        if (i3 == 0) {
+            return this.c;
+        }
+        int[] iArr = new int[i2 + 1];
+        iArr[0] = i3;
+        return new g35(this, iArr);
+    }
+
+    public final int b(int i2) {
+        if (i2 == 0) {
+            throw new ArithmeticException();
+        }
+        return this.a[(this.e - this.b[i2]) - 1];
+    }
+
+    public final int c(int i2, int i3) {
+        if (i2 == 0 || i3 == 0) {
+            return 0;
+        }
+        int[] iArr = this.b;
+        return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
+    }
+
+    public final String toString() {
+        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
     }
 }

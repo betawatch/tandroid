@@ -1,29 +1,70 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cn5 extends ai0 {
-    public final List d;
-    public final long e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class cn5 extends t3b {
+    public float R0;
+    public final /* synthetic */ int S0;
+    public final /* synthetic */ fn5 T0;
 
-    public cn5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cn5(fn5 fn5Var, Context context, int i) {
+        super(context);
+        this.T0 = fn5Var;
+        this.S0 = i;
     }
 
-    @Override // bt6
-    public final long a() {
-        b();
-        return this.e + ((pn5) this.d.get((int) this.c)).e;
+    @Override // android.view.View
+    public final float getAlpha() {
+        return this.R0;
     }
 
-    @Override // bt6
-    public final long d() {
-        b();
-        pn5 pn5Var = (pn5) this.d.get((int) this.c);
-        return this.e + pn5Var.e + pn5Var.c;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        this.R0 = f;
+        fn5 fn5Var = this.T0;
+        t3b[] t3bVarArr = fn5Var.d;
+        if (this.S0 != 4) {
+            super.setAlpha((1.0f - t3bVarArr[4].getFullAlpha()) * f);
+            return;
+        }
+        float fullAlpha = t3bVarArr[4].getFullAlpha();
+        if (fn5Var.c()) {
+            float f2 = fn5Var.i0;
+            if (f2 > 0.0f) {
+                super.setAlpha(1.0f - f2);
+                return;
+            }
+        }
+        if (fullAlpha > 0.0f) {
+            super.setAlpha(Math.max(f, fullAlpha));
+        } else {
+            super.setAlpha(f);
+        }
+    }
+
+    @Override // t3b
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            t3b[] t3bVarArr = this.T0.d;
+            if (i >= t3bVarArr.length) {
+                return;
+            }
+            t3b t3bVar = t3bVarArr[i];
+            t3bVar.setAlpha(t3bVar.getAlpha());
+            i++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (this.S0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

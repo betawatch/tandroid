@@ -1,119 +1,142 @@
 // default package
 
-import j$.util.Map;
-import java.util.Arrays;
+import java.lang.reflect.Array;
 import java.util.Collection;
 import java.util.Iterator;
-import java.util.Map;
 import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class pt extends ova implements Map, j$.util.Map {
-    public lt d;
-    public nt e;
-    public jt f;
+public final class pt implements Set {
+    public final /* synthetic */ rt a;
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
+    public pt(rt rtVar) {
+        this.a = rtVar;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    @Override // java.util.Set, java.util.Collection
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    @Override // java.util.Set, java.util.Collection
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map
-    public final Set entrySet() {
-        lt ltVar = this.d;
-        if (ltVar != null) {
-            return ltVar;
+    @Override // java.util.Set, java.util.Collection
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean containsAll(Collection collection) {
+        return this.a.j(collection);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean equals(Object obj) {
+        rt rtVar = this.a;
+        if (this == obj) {
+            return true;
         }
-        lt ltVar2 = new lt(this, (byte) 0);
-        this.d = ltVar2;
-        return ltVar2;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    public final boolean j(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!super.containsKey(it.next())) {
-                return false;
+        if (!(obj instanceof Set)) {
+            return false;
+        }
+        Set set = (Set) obj;
+        try {
+            if (rtVar.c == set.size()) {
+                return rtVar.j(set);
             }
+            return false;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
         }
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final int hashCode() {
+        rt rtVar = this.a;
+        int i = 0;
+        for (int i2 = rtVar.c - 1; i2 >= 0; i2--) {
+            Object f = rtVar.f(i2);
+            i += f == null ? 0 : f.hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new ot(this.a, (byte) 0);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public final boolean remove(Object obj) {
+        rt rtVar = this.a;
+        int d = rtVar.d(obj);
+        if (d < 0) {
+            return false;
+        }
+        rtVar.g(d);
         return true;
     }
 
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            super.remove(it.next());
-        }
-        return i != this.c;
+    @Override // java.util.Set, java.util.Collection
+    public final boolean removeAll(Collection collection) {
+        return this.a.k(collection);
     }
 
-    @Override // java.util.Map
-    public final Set keySet() {
-        nt ntVar = this.e;
-        if (ntVar != null) {
-            return ntVar;
+    @Override // java.util.Set, java.util.Collection
+    public final boolean retainAll(Collection collection) {
+        rt rtVar = this.a;
+        int i = rtVar.c;
+        for (int i2 = i - 1; i2 >= 0; i2--) {
+            if (!collection.contains(rtVar.f(i2))) {
+                rtVar.g(i2);
+            }
         }
-        nt ntVar2 = new nt(this);
-        this.e = ntVar2;
-        return ntVar2;
+        return i != rtVar.c;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    @Override // java.util.Set, java.util.Collection
+    public final int size() {
+        return this.a.c;
     }
 
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        rt rtVar = this.a;
+        int i = rtVar.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
         }
-        if (this.c != i) {
-            vg.b();
-            return;
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = rtVar.f(i2);
         }
-        for (Map.Entry entry : map.entrySet()) {
-            put(entry.getKey(), entry.getValue());
+        if (objArr.length > i) {
+            objArr[i] = null;
         }
+        return objArr;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Collection values() {
-        jt jtVar = this.f;
-        if (jtVar != null) {
-            return jtVar;
+    @Override // java.util.Set, java.util.Collection
+    public final Object[] toArray() {
+        rt rtVar = this.a;
+        int i = rtVar.c;
+        Object[] objArr = new Object[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            objArr[i2] = rtVar.f(i2);
         }
-        jt jtVar2 = new jt(this);
-        this.f = jtVar2;
-        return jtVar2;
+        return objArr;
     }
 }

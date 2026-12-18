@@ -1,18 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class nd3 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final Object d;
-    public int e;
+import android.os.SystemClock;
+import java.util.LinkedHashMap;
 
-    public nd3(long j, boolean z, long j2, Object obj) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = obj;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class nd3 {
+    public static final LinkedHashMap a = new LinkedHashMap();
+
+    static {
+        SystemClock.elapsedRealtime();
+    }
+
+    public static synchronized void a(boolean z, boolean z2) {
+        synchronized (nd3.class) {
+            b();
+        }
+    }
+
+    public static synchronized void b() {
+        synchronized (nd3.class) {
+        }
+    }
+
+    public static synchronized void c() {
+        synchronized (nd3.class) {
+            b();
+        }
+    }
+
+    public static synchronized void d() {
+        synchronized (nd3.class) {
+            a.clear();
+            SystemClock.elapsedRealtime();
+        }
     }
 }

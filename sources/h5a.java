@@ -1,41 +1,38 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class h5a extends ve3 {
-    @Override // ve3, wva
-    public final boolean r(hh9 hh9Var, r99 r99Var, int i, int i2, int i3, int i4) {
-        n5a n5aVar;
-        m5a m5aVar;
-        View view = hh9Var.a;
-        if ((view instanceof n5a) && (m5aVar = (n5aVar = (n5a) view).a) != null) {
-            m5aVar.h = m5aVar.M;
-            m5aVar.f = m5aVar.N;
-            m5aVar.g = m5aVar.O;
-            n5aVar.b.e(true, 0.0f);
-            n5aVar.invalidate();
-        }
-        int translationX = i + ((int) view.getTranslationX());
-        int translationY = i2 + ((int) view.getTranslationY());
-        R(hh9Var);
-        int i5 = i4 - translationY;
-        if (i3 - translationX != 0) {
-            view.setTranslationX(-r11);
-        } else if (i5 == 0) {
-            v(hh9Var);
-            return false;
-        }
-        if (i5 != 0) {
-            view.setTranslationY(-i5);
-        }
-        this.r.add(new ue3(hh9Var, translationX, translationY, i3, i4));
-        return true;
+public final /* synthetic */ class h5a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kn4 b;
+
+    public /* synthetic */ h5a(kn4 kn4Var, byte b) {
+        this.a = b;
+        this.b = kn4Var;
     }
 
-    @Override // wva
-    public final boolean t(hh9 hh9Var) {
-        return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long cameraFlipElapsedMs;
+        byte b = this.a;
+        kn4 kn4Var = this.b;
+        switch (b) {
+            case 0:
+                s sVar = (s) kn4Var.a;
+                sVar.u0 = true;
+                StringBuilder sb = new StringBuilder("RoundVideo camera flip first frame: elapsedMs=");
+                cameraFlipElapsedMs = sVar.getCameraFlipElapsedMs();
+                sb.append(cameraFlipElapsedMs);
+                pj4.b(sb.toString());
+                sVar.A();
+                break;
+            default:
+                s sVar2 = (s) kn4Var.a;
+                sVar2.w();
+                sVar2.x(true);
+                break;
+        }
     }
 }

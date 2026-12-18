@@ -1,30 +1,39 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class y7d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y7d implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b8d b;
 
-    public final String a() {
-        boolean a = z7d.a();
-        float f = this.d;
-        if (!a) {
-            return ss9.k(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
-        }
-        return Math.round(f) + "°C";
+    public /* synthetic */ y7d(b8d b8dVar, byte b) {
+        this.a = b;
+        this.b = b8dVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        b8d b8dVar = this.b;
+        switch (b) {
+            case 0:
+                b8dVar.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b8dVar.invalidate();
+                break;
+            case 1:
+                b8dVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                b8dVar.invalidate();
+                break;
+            case 2:
+                b8dVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                b8dVar.invalidate();
+                break;
+            default:
+                b8dVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                b8dVar.invalidate();
+                break;
+        }
     }
 }

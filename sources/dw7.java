@@ -1,25 +1,68 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class dw7 {
-    public static Notification.BubbleMetadata a(fw7 fw7Var) {
-        PendingIntent pendingIntent;
-        if (fw7Var == null || (pendingIntent = fw7Var.a) == null) {
-            return null;
+public final class dw7 {
+    public int[] a;
+    public int b;
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof dw7) {
+            dw7 dw7Var = (dw7) obj;
+            int i = dw7Var.b;
+            int i2 = this.b;
+            if (i == i2) {
+                int[] iArr = this.a;
+                int[] iArr2 = dw7Var.a;
+                x26 a = njf.a(0, i2);
+                int i3 = a.a;
+                int i4 = a.b;
+                if (i3 > i4) {
+                    return true;
+                }
+                while (iArr[i3] == iArr2[i3]) {
+                    if (i3 == i4) {
+                        return true;
+                    }
+                    i3++;
+                }
+                return false;
+            }
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = fw7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(x0f.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((fw7Var.d & 1) != 0).setSuppressNotification((fw7Var.d & 2) != 0);
-        int i = fw7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
+        return false;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3] * 31;
         }
-        return suppressNotification.build();
+        return i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                sb.append((CharSequence) "]");
+                break;
+            }
+            int i3 = iArr[i2];
+            if (i2 == -1) {
+                sb.append((CharSequence) "...");
+                break;
+            }
+            if (i2 != 0) {
+                sb.append((CharSequence) ", ");
+            }
+            sb.append(i3);
+            i2++;
+        }
+        return sb.toString();
     }
 }

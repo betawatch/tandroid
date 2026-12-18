@@ -1,192 +1,124 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.SystemClock;
-import android.os.Trace;
-import java.io.IOException;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ih6 extends Handler implements Runnable {
-    public final int a;
-    public final jh6 b;
-    public final long c;
-    public gh6 d;
-    public IOException e;
-    public int f;
-    public Thread h;
-    public boolean n;
-    public volatile boolean r;
-    public final /* synthetic */ y37 s;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ih6 extends FrameLayout {
+    public final h7b a;
+    public final FrameLayout b;
+    public String c;
+    public String d;
+    public final ImageView e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ih6(y37 y37Var, Looper looper, jh6 jh6Var, gh6 gh6Var, int i, long j) {
-        super(looper);
-        this.s = y37Var;
-        this.b = jh6Var;
-        this.d = gh6Var;
-        this.a = i;
-        this.c = j;
+    public ih6(Context context, f6c f6cVar) {
+        super(context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        h7b h7bVar = new h7b(context);
+        this.a = h7bVar;
+        h7bVar.setPadding(cm.M(18.0f), cm.M(13.0f), cm.M(50.0f), cm.M(13.0f));
+        final byte b = 1;
+        h7bVar.setTextSize(1, 16.0f);
+        h7bVar.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+        h7bVar.setSingleLine(true);
+        m7c.X(h7bVar, j6c.A6, f6cVar);
+        final byte b2 = 0;
+        h7bVar.r = false;
+        frameLayout.addView(h7bVar, zdf.e(-2, -2, 17));
+        int M = cm.M(8.0f);
+        int i = j6c.Y6;
+        int u0 = j6c.u0(i, f6cVar);
+        int i2 = j6c.c6;
+        int o = lq2.o(j6c.u0(i2, f6cVar), 76);
+        w2a g0 = j6c.g0(M, M, M, M, u0, o, o);
+        i7c M2 = m7c.M(i);
+        i7c g = m7c.g(i2, 76);
+        frameLayout.setBackground(g0);
+        m7c.j(frameLayout, g0, M2, g, f6cVar);
+        addView(frameLayout, zdf.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: hh6
+            public final /* synthetic */ ih6 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                ih6 ih6Var = this.b;
+                switch (b3) {
+                    case 0:
+                        cm.g(ih6Var.d);
+                        break;
+                    default:
+                        cm.g(ih6Var.d);
+                        break;
+                }
+            }
+        });
+        ImageView imageView = new ImageView(getContext());
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.menu_copy_s);
+        m7c.s(imageView, j6c.d5, f6cVar, PorterDuff.Mode.SRC_ATOP);
+        imageView.setPadding(cm.M(8.0f), cm.M(8.0f), cm.M(8.0f), cm.M(8.0f));
+        int M3 = cm.M(20.0f);
+        int o2 = lq2.o(j6c.u0(i2, f6cVar), 76);
+        imageView.setBackground(j6c.g0(M3, M3, M3, M3, 0, o2, o2));
+        addView(imageView, zdf.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: hh6
+            public final /* synthetic */ ih6 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                ih6 ih6Var = this.b;
+                switch (b3) {
+                    case 0:
+                        cm.g(ih6Var.d);
+                        break;
+                    default:
+                        cm.g(ih6Var.d);
+                        break;
+                }
+            }
+        });
     }
 
-    public final void a(boolean z) {
-        this.r = z;
-        this.e = null;
-        if (hasMessages(1)) {
-            this.n = true;
-            removeMessages(1);
-            if (!z) {
-                sendEmptyMessage(2);
-            }
-        } else {
-            synchronized (this) {
-                this.n = true;
-                this.b.c();
-                Thread thread = this.h;
-                if (thread != null) {
-                    thread.interrupt();
-                }
-            }
+    public final void a(Runnable runnable) {
+        this.e.setVisibility(4);
+        int M = cm.M(18.0f);
+        int M2 = cm.M(14.0f);
+        int M3 = cm.M(14.0f);
+        int M4 = cm.M(18.0f);
+        h7b h7bVar = this.a;
+        h7bVar.setPadding(M, M2, M3, M4);
+        a5c a5cVar = new a5c();
+        a5cVar.a |= 256;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("t.me/giftcode/" + this.c);
+        if (this.c == null) {
+            spannableStringBuilder.append((CharSequence) "1234567891011123654897566536223");
         }
-        if (z) {
-            this.s.c = null;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            gh6 gh6Var = this.d;
-            gh6Var.getClass();
-            gh6Var.i(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
-            this.d = null;
-        }
+        spannableStringBuilder.setSpan(new b5c(a5cVar, 0), 0, spannableStringBuilder.length(), 33);
+        h7bVar.setText(spannableStringBuilder);
+        this.b.setOnClickListener(new lq3(runnable, (byte) 6));
     }
 
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        gh6 gh6Var = this.d;
-        gh6Var.getClass();
-        gh6Var.r(this.b, elapsedRealtime, j, this.f);
-        this.e = null;
-        y37 y37Var = this.s;
-        ti9 ti9Var = (ti9) y37Var.b;
-        ih6 ih6Var = (ih6) y37Var.c;
-        ih6Var.getClass();
-        ti9Var.execute(ih6Var);
-    }
-
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        if (this.r) {
-            return;
-        }
-        int i = message.what;
-        if (i == 1) {
-            b();
-            return;
-        }
-        if (i == 4) {
-            throw ((Error) message.obj);
-        }
-        this.s.c = null;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        gh6 gh6Var = this.d;
-        gh6Var.getClass();
-        if (this.n) {
-            gh6Var.i(this.b, elapsedRealtime, j, false);
-            return;
-        }
-        int i2 = message.what;
-        if (i2 == 2) {
-            try {
-                gh6Var.l(this.b, elapsedRealtime, j);
-                return;
-            } catch (RuntimeException e) {
-                nqd.d("LoadTask", "Unexpected exception handling load completed", e);
-                this.s.d = new lh6(e);
-                return;
-            }
-        }
-        if (i2 == 3) {
-            IOException iOException = (IOException) message.obj;
-            this.e = iOException;
-            int i3 = this.f + 1;
-            this.f = i3;
-            hh6 z = gh6Var.z(this.b, elapsedRealtime, j, iOException, i3);
-            byte b = z.a;
-            if (b == 3) {
-                this.s.d = this.e;
-                return;
-            }
-            if (b != 2) {
-                if (b == 1) {
-                    this.f = 1;
-                }
-                long j2 = z.b;
-                if (j2 == -9223372036854775807L) {
-                    j2 = Math.min((this.f - 1) * 1000, 5000);
-                }
-                y37 y37Var = this.s;
-                o7f.p(((ih6) y37Var.c) == null);
-                y37Var.c = this;
-                if (j2 > 0) {
-                    sendEmptyMessageDelayed(1, j2);
-                } else {
-                    b();
-                }
-            }
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        try {
-            synchronized (this) {
-                z = this.n;
-                this.h = Thread.currentThread();
-            }
-            if (!z) {
-                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
-                try {
-                    this.b.a();
-                    Trace.endSection();
-                } catch (Throwable th) {
-                    Trace.endSection();
-                    throw th;
-                }
-            }
-            synchronized (this) {
-                this.h = null;
-                Thread.interrupted();
-            }
-            if (this.r) {
-                return;
-            }
-            sendEmptyMessage(2);
-        } catch (IOException e) {
-            if (this.r) {
-                return;
-            }
-            obtainMessage(3, e).sendToTarget();
-        } catch (Error e2) {
-            if (!this.r) {
-                nqd.d("LoadTask", "Unexpected error loading stream", e2);
-                obtainMessage(4, e2).sendToTarget();
-            }
-            throw e2;
-        } catch (Exception e3) {
-            if (this.r) {
-                return;
-            }
-            nqd.d("LoadTask", "Unexpected exception loading stream", e3);
-            obtainMessage(3, new lh6(e3)).sendToTarget();
-        } catch (OutOfMemoryError e4) {
-            if (this.r) {
-                return;
-            }
-            nqd.d("LoadTask", "OutOfMemory error loading stream", e4);
-            obtainMessage(3, new lh6(e4)).sendToTarget();
-        }
+    public void setSlug(String str) {
+        this.c = str;
+        this.d = y40.i("https://t.me/giftcode/", str);
+        this.a.setText("t.me/giftcode/" + str);
     }
 }

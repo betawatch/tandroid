@@ -1,53 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class sjb extends ve3 {
-    public final /* synthetic */ xjb F;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-    public sjb(xjb xjbVar) {
-        this.F = xjbVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class sjb implements ib3 {
+    public final ib3 a;
+    public long b;
+    public Uri c;
+    public Map d;
+
+    public sjb(ib3 ib3Var) {
+        ib3Var.getClass();
+        this.a = ib3Var;
+        this.c = Uri.EMPTY;
+        this.d = Collections.EMPTY_MAP;
     }
 
-    @Override // ve3
-    public final void M() {
-        xjb xjbVar = this.F;
-        dkb dkbVar = xjbVar.a0;
-        int i = dkb.T1;
-        dkbVar.b.invalidate();
-        xjbVar.e.invalidate();
+    @Override // ib3
+    public final void addTransferListener(olc olcVar) {
+        olcVar.getClass();
+        this.a.addTransferListener(olcVar);
     }
 
-    @Override // ve3
-    public final void O() {
-        xjb xjbVar = this.F;
-        dkb dkbVar = xjbVar.a0;
-        int i = dkb.T1;
-        dkbVar.b.invalidate();
-        xjbVar.e.invalidate();
+    @Override // ib3
+    public final void close() {
+        this.a.close();
     }
 
-    @Override // ve3
-    public final void P(hh9 hh9Var) {
-        xjb xjbVar = this.F;
-        dkb dkbVar = xjbVar.a0;
-        int i = dkb.T1;
-        dkbVar.b.invalidate();
-        xjbVar.e.invalidate();
-        xjbVar.f.invalidate();
+    @Override // ib3
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
     }
 
-    @Override // ve3
-    public final void Q() {
-        xjb xjbVar = this.F;
-        dkb dkbVar = xjbVar.a0;
-        int i = dkb.T1;
-        dkbVar.b.invalidate();
-        xjbVar.e.invalidate();
+    @Override // ib3
+    public final Uri getUri() {
+        return this.a.getUri();
     }
 
-    @Override // wva
-    public final boolean t(hh9 hh9Var) {
-        return true;
+    @Override // ib3
+    public final long open(ob3 ob3Var) {
+        ib3 ib3Var = this.a;
+        this.c = ob3Var.a;
+        this.d = Collections.EMPTY_MAP;
+        try {
+            return ib3Var.open(ob3Var);
+        } finally {
+            Uri uri = ib3Var.getUri();
+            if (uri != null) {
+                this.c = uri;
+            }
+            this.d = ib3Var.getResponseHeaders();
+        }
+    }
+
+    @Override // ab3
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        if (read != -1) {
+            this.b += read;
+        }
+        return read;
     }
 }

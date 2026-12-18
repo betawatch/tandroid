@@ -1,36 +1,23 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class svf {
-    public static final ovf a = new ovf();
-    public static final qvf b = new qvf();
+public final class svf {
+    public final b3g a;
+    public final qvf b;
+    public final wuf c;
+    public final y0g d;
+    public final m1g e;
+    public final j1g f;
+    public final tie g;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) axf.g(obj, j);
-        if (list instanceof mvf) {
-            unmodifiableList = ((mvf) list).zzd();
-        } else {
-            if (ovf.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof jwf) && (list instanceof xuf)) {
-                ftf ftfVar = (ftf) ((xuf) list);
-                boolean z = ftfVar.a;
-                if (z && z) {
-                    ftfVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        axf.i(obj, j, unmodifiableList);
+    public /* synthetic */ svf(wk4 wk4Var) {
+        this.a = (b3g) wk4Var.a;
+        this.b = (qvf) wk4Var.b;
+        this.c = (wuf) wk4Var.c;
+        this.d = (y0g) wk4Var.d;
+        this.e = (m1g) wk4Var.e;
+        this.f = (j1g) wk4Var.f;
+        this.g = (tie) wk4Var.h;
     }
-
-    public abstract void b(long j, Object obj, Object obj2);
 }

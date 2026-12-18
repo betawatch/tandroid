@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface f8a extends a8a {
-    long a();
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
 
-    long b();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class f8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ RtpReceiver a;
 
-    long c(long j);
+    public /* synthetic */ f8a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
+    }
 
-    int g();
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        this.a.lambda$dispose$2(j);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        this.a.lambda$SetObserver$3(j);
+    }
 }

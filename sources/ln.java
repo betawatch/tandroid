@@ -1,27 +1,42 @@
 // default package
 
-import android.graphics.RectF;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ln {
-    public final RectF a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final long f;
-    public final short g;
+public final /* synthetic */ class ln implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Spanned b;
 
-    /* JADX WARN: Type inference failed for: r3v5, types: [int, short] */
-    public ln(RectF rectF, float f, float f2, long j, long j2) {
-        this.a = rectF;
-        this.b = 0.0f + rectF.left;
-        float f3 = rectF.top;
-        this.c = f3;
-        this.d = f3 + f;
-        this.e = 1.0f - f2;
-        this.f = j;
-        this.g = (int) j2;
+    public /* synthetic */ ln(Spanned spanned, byte b) {
+        this.a = b;
+        this.b = spanned;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int spanStart;
+        int spanStart2;
+        byte b = this.a;
+        Spanned spanned = this.b;
+        switch (b) {
+            case 0:
+                return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
+            case 1:
+                spanStart = spanned.getSpanStart((xn2) obj2);
+                spanStart2 = spanned.getSpanStart((xn2) obj);
+                break;
+            case 2:
+                spanStart = spanned.getSpanStart((p4c) obj2);
+                spanStart2 = spanned.getSpanStart((p4c) obj);
+                break;
+            default:
+                spanStart = spanned.getSpanStart((b0a) obj2);
+                spanStart2 = spanned.getSpanStart((b0a) obj);
+                break;
+        }
+        return spanStart - spanStart2;
     }
 }

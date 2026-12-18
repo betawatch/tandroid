@@ -1,19 +1,109 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class dk8 extends swb {
-    public final /* synthetic */ byte q0;
+import android.app.Activity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dk8(ghb ghbVar, s83 s83Var, byte b) {
-        super(ghbVar, s83Var);
-        this.q0 = b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dk8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xl8 b;
+
+    public /* synthetic */ dk8(xl8 xl8Var, byte b) {
+        this.a = b;
+        this.b = xl8Var;
     }
 
-    @Override // vwb
-    public final int n() {
-        byte b = this.q0;
-        return 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = false;
+        byte b2 = 1;
+        xl8 xl8Var = this.b;
+        switch (b) {
+            case 0:
+                xl8Var.b0(true);
+                break;
+            case 1:
+                xl8Var.R0(false);
+                ep7.e1().edit().putInt("taptostorysoundhint", ep7.e1().getInt("taptostorysoundhint", 0) + 1).apply();
+                break;
+            case 2:
+                xl8Var.N1.setVisibility(8);
+                break;
+            case 3:
+                if (!xl8Var.n0.K0) {
+                    xl8Var.d3 = null;
+                    if (xl8Var.l0 == null) {
+                        pr5 pr5Var = new pr5(xl8Var.getContext(), 3);
+                        pr5Var.p(1.0f, -22.0f);
+                        xl8Var.l0 = pr5Var;
+                        pr5Var.i(lq2.o(lq2.f(0.13f, -16777216, -1), 240));
+                        pr5 pr5Var2 = xl8Var.l0;
+                        pr5Var2.b0 = false;
+                        pr5Var2.v(on6.M0(2131746005, null));
+                        xl8Var.l0.setPadding(cm.M(8.0f), 0, cm.M(8.0f), cm.M(1.0f));
+                        xl8Var.G0.addView(xl8Var.l0, zdf.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, xl8Var.b2 ? 0.0f : 56.0f));
+                    }
+                    xl8Var.l0.x();
+                    hwa.G(true);
+                    break;
+                }
+                break;
+            case 4:
+                xl8Var.E0();
+                break;
+            case 5:
+                ((bub) xl8Var.u1).b(true);
+                break;
+            case 6:
+                xl8Var.B0();
+                break;
+            case 7:
+                xl8Var.o3 = 0L;
+                rk8 rk8Var = xl8Var.F1;
+                if (rk8Var != null) {
+                    rk8Var.P(true);
+                    xl8Var.F1.K2();
+                    xl8Var.b0(true);
+                    break;
+                }
+                break;
+            case 8:
+                Activity X = cm.X(xl8Var.getContext());
+                if (X != null) {
+                    ik8 ik8Var = new ik8(xl8Var, X, b2);
+                    kub kubVar = ((bub) xl8Var.u1).d;
+                    jub jubVar = kubVar.D0;
+                    if (jubVar != null) {
+                        z = jubVar.release(ik8Var);
+                        kubVar.D0 = null;
+                    }
+                    if (!z) {
+                        cm.g3(ik8Var, 80L);
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                kub kubVar2 = ((bub) xl8Var.u1).d;
+                kubVar2.l1 = false;
+                kubVar2.U();
+                break;
+            case 10:
+                xl8Var.y0(null);
+                break;
+            case 11:
+                kub kubVar3 = xl8Var.n0;
+                if (kubVar3 != null) {
+                    kubVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                    break;
+                }
+                break;
+            default:
+                xl8Var.x3 = true;
+                xl8Var.setActive(false);
+                break;
+        }
     }
 }

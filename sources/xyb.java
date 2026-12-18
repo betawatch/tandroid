@@ -1,71 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class xyb extends qvb {
-    public int E;
-    public float F;
-    public ValueAnimator G;
-    public Layout x;
-    public float y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xyb extends g2 {
+    public static final /* synthetic */ br4 f;
+    public static final /* synthetic */ br4 h;
+    public long[] e;
 
-    public final void d(String str, boolean z) {
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
-        }
-        if (!z || getHeight() <= 0 || getTextView().getLayout() == null || TextUtils.equals(str, getText())) {
-            this.x = null;
-            this.E = -1;
-            this.F = 1.0f;
-            getTextView().setAlpha(1.0f);
-            setText(str);
-            return;
-        }
-        this.x = getTextView().getLayout();
-        this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
-        this.E = getHeight();
-        this.F = 0.0f;
-        setText(str);
-        getTextView().setAlpha(0.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.G = ofFloat;
-        ofFloat.setDuration(420L);
-        this.G.setInterpolator(qd7.M);
-        this.G.addUpdateListener(new yjb(this, (byte) 3));
-        this.G.addListener(new kcb(this, (byte) 10));
-        this.G.start();
+    static {
+        ff4 ff4Var = new ff4(xyb.class, "SyncSampleBox.java");
+        ff4Var.e(ff4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
+        f = ff4Var.e(ff4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
+        h = ff4Var.e(ff4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Layout layout = this.x;
-        if (layout == null || this.F >= 1.0f) {
-            return;
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = jhe.a(dcf.g(byteBuffer));
+        this.e = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.e[i] = dcf.g(byteBuffer);
         }
-        TextPaint paint = layout.getPaint();
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) ((1.0f - this.F) * alpha));
-        canvas.save();
-        canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
-        this.x.draw(canvas);
-        canvas.restore();
-        paint.setAlpha(alpha);
     }
 
-    @Override // qvb, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.E >= 0) {
-            setMeasuredDimension(getMeasuredWidth(), Math.round(bm.X1(this.F, this.E, getMeasuredHeight())));
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.length);
+        for (long j : this.e) {
+            byteBuffer.putInt((int) j);
         }
+    }
+
+    @Override // y1
+    public final long getContentSize() {
+        return (this.e.length << 2) + 8;
+    }
+
+    public final String toString() {
+        zpa b = ff4.b(f, this, this);
+        as9.a().getClass();
+        as9.b(b);
+        return cyb.h(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

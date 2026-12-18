@@ -1,24 +1,36 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qe9 extends akc {
-    public final /* synthetic */ int o3;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qe9 {
+    public static final qe9[] f = new qe9[4];
+    public final int a;
+    public TLRPC.TL_shareThemeBackdrops b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qe9(e eVar, pe9 pe9Var, int i) {
-        super(eVar, pe9Var, null, null);
-        this.o3 = i;
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(bm.M(220.0f), View.MeasureSpec.getSize(i));
-        View.MeasureSpec.getSize(i2);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(q4f.b(this.o3, 1, 5) * 48), TLObject.FLAG_30));
+    public qe9(int i) {
+        this.a = i;
+        String string = ep7.s1(i).d4.getString("qrBackdrops", null);
+        if (TextUtils.isEmpty(string)) {
+            return;
+        }
+        try {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
+                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+            }
+            serializedData.cleanup();
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
     }
 }

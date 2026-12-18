@@ -1,45 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m61 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o61 b;
+public final class m61 {
+    public TL_account.TL_businessChatLink a;
 
-    public /* synthetic */ m61(o61 o61Var, byte b) {
-        this.a = b;
-        this.b = o61Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o61 o61Var = this.b;
-        switch (b) {
-            case 0:
-                o61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                o61Var.invalidate();
-                break;
-            case 1:
-                o61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                break;
-            case 2:
-                o61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                break;
-            case 3:
-                o61Var.getClass();
-                o61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                break;
-            default:
-                o61Var.getClass();
-                o61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o61Var.invalidate();
-                break;
+    public final boolean equals(Object obj) {
+        TL_account.TL_businessChatLink tL_businessChatLink = this.a;
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && m61.class == obj.getClass()) {
+            TL_account.TL_businessChatLink tL_businessChatLink2 = ((m61) obj).a;
+            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && l47.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

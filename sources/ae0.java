@@ -1,82 +1,130 @@
 // default package
 
-import android.opengl.GLES20;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Spannable;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class ae0 {
-    public int a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ae0 extends ReplacementSpan {
+    public final Paint a;
+    public final ImageReceiver b;
+    public final ld0 c;
+    public float d;
+    public final int e;
+    public View f;
+    public boolean h;
+    public final jd n;
+    public float r;
+    public int s;
+    public boolean w;
 
-    public ae0(String str, String str2) {
-        int l = ix9.l(35633, str);
-        this.b = l;
-        int l2 = ix9.l(35632, str2);
-        this.c = l2;
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, l);
-        GLES20.glAttachShader(glCreateProgram, l2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
-        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] == 0) {
-            String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-            GLES20.glDeleteProgram(glCreateProgram);
-            vrb.b(o40.j("Unable to link program: ", glGetProgramInfoLog));
-            throw null;
-        }
-        this.a = glCreateProgram;
-        int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
-        GLES20.glUseProgram(glCreateProgram);
-        GLES20.glUniform1i(glGetUniformLocation, 0);
+    public ae0(float f, int i, View view) {
+        this.h = true;
+        this.n = new jd(this, (byte) 2);
+        this.s = v18.d4;
+        this.w = true;
+        this.e = i;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.b = imageReceiver;
+        imageReceiver.N0 = true;
+        this.c = new ld0((f6c) null);
+        imageReceiver.p0(cm.M(f));
+        this.d = f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setShadowLayer(cm.M(1.0f), 0.0f, cm.M(0.66f), 855638016);
+        d(view);
     }
 
-    public static ae0 a(int i, byte[] bArr) {
-        kk5 kk5Var = new kk5();
-        kk5Var.a = bArr;
-        kk5Var.b = Math.min(i, bArr.length);
-        if (kk5Var.b() != -1590787827) {
-            return null;
+    public static void a(CharSequence charSequence, f3c f3cVar) {
+        if (charSequence == null || !(charSequence instanceof Spannable)) {
+            return;
         }
-        kk5Var.c();
-        kk5Var.b();
-        int b = kk5Var.b();
-        if (kk5Var.d || b <= 0) {
-            return null;
+        Spannable spannable = (Spannable) charSequence;
+        for (ae0 ae0Var : (ae0[]) spannable.getSpans(0, spannable.length(), ae0.class)) {
+            ae0Var.d(f3cVar);
         }
-        int b2 = kk5Var.b();
-        kk5Var.c();
-        int b3 = kk5Var.b();
-        kk5Var.b();
-        if (kk5Var.d || b2 < 0) {
-            return null;
-        }
-        long j = kk5Var.c + b2;
-        if (j > i) {
-            return null;
-        }
-        int i2 = (int) j;
-        return new ae0(b3, i2, i - i2);
     }
 
-    public final void b() {
-        GLES20.glDeleteProgram(this.a);
-        GLES20.glDeleteShader(this.b);
-        GLES20.glDeleteShader(this.c);
+    public final void b(TLRPC.Chat chat) {
+        ld0 ld0Var = this.c;
+        ld0Var.p(chat);
+        this.b.T(chat, ld0Var, null);
     }
 
-    public /* synthetic */ ae0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public final void c(long j) {
+        int i = this.e;
+        if (j >= 0) {
+            e(ep7.s1(i).X1(Long.valueOf(j)));
+        } else {
+            b(ep7.s1(i).M0(Long.valueOf(-j)));
+        }
     }
 
-    public ae0() {
-        this.a = 0;
-        this.b = 0;
-        this.c = 0;
+    public final void d(View view) {
+        View view2 = this.f;
+        if (view2 != view) {
+            jd jdVar = this.n;
+            ImageReceiver imageReceiver = this.b;
+            if (view2 != null) {
+                view2.removeOnAttachStateChangeListener(jdVar);
+                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
+                    imageReceiver.J();
+                }
+            }
+            View view3 = this.f;
+            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
+                imageReceiver.H();
+            }
+            this.f = view;
+            imageReceiver.o0(view);
+            if (view != null) {
+                view.addOnAttachStateChangeListener(jdVar);
+            }
+        }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (this.h) {
+            int i6 = this.s;
+            int alpha = paint.getAlpha();
+            Paint paint2 = this.a;
+            if (i6 != alpha) {
+                int alpha2 = paint.getAlpha();
+                this.s = alpha2;
+                paint2.setAlpha(alpha2);
+                paint2.setShadowLayer(cm.M(1.0f), 0.0f, cm.M(0.66f), j6c.p1(this.s / 255.0f, 855638016));
+            }
+            canvas.drawCircle((cm.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, cm.M(this.d) / 2.0f, paint2);
+        }
+        float f2 = 0.0f + f;
+        float M = (((i3 + i5) / 2.0f) + this.r) - (cm.M(this.d) / 2.0f);
+        float M2 = cm.M(this.d);
+        float M3 = cm.M(this.d);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.h0(f2, M, M2, M3);
+        imageReceiver.setAlpha(this.w ? paint.getAlpha() / 255.0f : 1.0f);
+        imageReceiver.g(canvas);
+    }
+
+    public final void e(TLRPC.User user) {
+        ld0 ld0Var = this.c;
+        ld0Var.q(user);
+        this.b.T(user, ld0Var, null);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cm.M(this.d);
+    }
+
+    public ae0(int i, View view) {
+        this(18.0f, i, view);
     }
 }

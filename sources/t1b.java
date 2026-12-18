@@ -1,30 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t1b implements vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v4b b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class t1b {
+    public final String a;
+    public final String b;
+    public final n1b c;
 
-    public /* synthetic */ t1b(v4b v4bVar, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        v4b v4bVar = this.b;
-        switch (b) {
-            case 0:
-                v4bVar.U1();
-                break;
-            case 1:
-                m1d.P0(v4bVar.a, v4bVar.H0, v4bVar.getContext());
-                break;
-            default:
-                v4bVar.U1();
-                break;
-        }
+    public t1b(n1b n1bVar, String str, String str2) {
+        this.c = n1bVar;
+        this.a = str;
+        this.b = str2;
     }
 }

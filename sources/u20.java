@@ -1,100 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.messenger.MediaController;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class u20 extends jb9 {
-    public final t20 E;
-    public final t20 F;
-    public long G;
-    public final /* synthetic */ float H;
-    public final /* synthetic */ p30 I;
-    public float r;
-    public float s;
-    public int w;
-    public long x;
-    public long y;
+public final /* synthetic */ class u20 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z30 b;
+    public final /* synthetic */ y56 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u20(p30 p30Var, Activity activity, float f) {
-        super(activity);
-        this.I = p30Var;
-        this.H = f;
-        this.w = 0;
-        this.E = new t20(this, (byte) 0);
-        this.F = new t20(this, (byte) 1);
+    public /* synthetic */ u20(z30 z30Var, y56 y56Var, byte b) {
+        this.a = b;
+        this.b = z30Var;
+        this.c = y56Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0028, code lost:
-    
-        if (r6 != 3) goto L19;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        p30 p30Var = this.I;
-        u20 u20Var = p30Var.z1;
-        if (p30Var.I1.x || p30Var.w2 == 1) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y56 y56Var = this.c;
+        z30 z30Var = this.b;
+        switch (b) {
+            case 0:
+                y56Var.v();
+                z30Var.E0(1);
+                break;
+            case 1:
+                y56Var.v();
+                z30Var.E0(2);
+                break;
+            case 2:
+                y56Var.v();
+                z30Var.E0(4);
+                break;
+            case 3:
+                y56Var.v();
+                z30Var.E0(7);
+                break;
+            default:
+                z30Var.J0(true);
+                xv2.v(null, 2131753898, new d51((FrameLayout) z30Var.b, z30Var.K0), R.raw.saved_messages, 36);
+                y56Var.v();
+                break;
         }
-        float rawX = motionEvent.getRawX();
-        float rawY = motionEvent.getRawY();
-        int action = motionEvent.getAction();
-        t20 t20Var = this.E;
-        if (action == 0) {
-            this.r = rawX;
-            this.s = rawY;
-            this.G = System.currentTimeMillis();
-            p30Var.w2 = 0;
-            bm.g3(t20Var, 300L);
-            if (getBackground() != null) {
-                getBackground().setHotspot(this.r, this.s);
-            }
-            setPressed(true);
-            return true;
-        }
-        if (action != 1) {
-            if (action == 2) {
-                float f = rawX - this.r;
-                float f2 = rawY - this.s;
-                float f3 = (f2 * f2) + (f * f);
-                float f4 = this.H;
-                if (f3 > f4 * f4 && p30Var.w2 == 0) {
-                    bm.r(t20Var);
-                    setPressed(false);
-                }
-            }
-            return true;
-        }
-        bm.r(t20Var);
-        t20 t20Var2 = this.F;
-        bm.r(t20Var2);
-        if (p30Var.w2 == 0 && motionEvent.getAction() == 1 && System.currentTimeMillis() - this.G < 300) {
-            MediaController.y().T();
-            u20Var.setProgress(0.0f);
-            u20Var.d();
-        }
-        if (this.w > 0) {
-            this.y = 0L;
-            t20Var2.run();
-            MediaController.y().Z();
-        }
-        p30Var.x2 = -1.0f;
-        setPressed(false);
-        p30Var.w2 = 0;
-        this.w = 0;
-        return true;
     }
 }

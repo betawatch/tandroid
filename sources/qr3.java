@@ -1,64 +1,41 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.Iterator;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qr3 implements Handler.Callback {
+public final /* synthetic */ class qr3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ llc c;
 
-    public /* synthetic */ qr3(Object obj, byte b) {
+    public /* synthetic */ qr3(boolean[] zArr, llc llcVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = zArr;
+        this.c = llcVar;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ((ur3) obj).handleMessage(message);
-                return true;
-            case 1:
-                xe6 xe6Var = (xe6) obj;
-                ve6 ve6Var = xe6Var.c;
-                ve6Var.getClass();
-                Iterator it = xe6Var.d.iterator();
-                while (it.hasNext()) {
-                    we6 we6Var = (we6) it.next();
-                    if (!we6Var.d && we6Var.c) {
-                        io4 f = we6Var.b.f();
-                        we6Var.b = new w41();
-                        we6Var.c = false;
-                        ve6Var.e(we6Var.a, f);
-                    }
-                    erb erbVar = xe6Var.b;
-                    erbVar.getClass();
-                    if (erbVar.a.hasMessages(1)) {
-                        return true;
-                    }
+                boolean[] zArr = this.b;
+                llc llcVar = this.c;
+                yr3[] yr3VarArr = DictationAsr.a;
+                if (!zArr[0]) {
+                    llcVar.a(null, null, true);
+                    break;
                 }
-                return true;
+                break;
             default:
-                za0 za0Var = (za0) obj;
-                int i = message.what;
-                if (i == 1) {
-                    ((bob) za0Var.g).a();
-                } else if (i == 2) {
-                    ((cob) za0Var.h).a();
-                } else if (i == 3) {
-                    ((dob) za0Var.i).a();
-                } else {
-                    if (i != 4) {
-                        return false;
-                    }
-                    ((eob) za0Var.j).a();
+                boolean[] zArr2 = this.b;
+                llc llcVar2 = this.c;
+                yr3[] yr3VarArr2 = DictationAsr.a;
+                if (!zArr2[0]) {
+                    llcVar2.a(null, null, true);
+                    break;
                 }
-                return true;
+                break;
         }
     }
 }

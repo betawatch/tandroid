@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class gde implements iz7 {
-    public static final gde a = new gde();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        n4c.y(n4c.q(g0e.class, new yyd(1)));
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class gde extends c4 {
+    public static final Parcelable.Creator<gde> CREATOR = new rfe((byte) 15);
+    public final long a;
+    public final sp5[] b;
+    public final int c;
+    public final boolean d;
+
+    public gde(long j, sp5[] sp5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = sp5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        hkf.o(parcel, 3, this.b, i);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        hkf.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        hkf.s(parcel, r);
     }
 }

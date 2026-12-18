@@ -1,110 +1,96 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.CharsetEncoder;
-import java.nio.charset.StandardCharsets;
-import java.nio.charset.UnsupportedCharsetException;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yv3 {
-    public static final ArrayList c = new ArrayList();
-    public final CharsetEncoder[] a;
-    public final int b;
+public final /* synthetic */ class yv3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bw3 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ ug7 d;
 
-    static {
-        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
-        for (int i = 0; i < 20; i++) {
-            String str = strArr[i];
-            if (((vl1) vl1.d.get(str)) != null) {
-                try {
-                    c.add(Charset.forName(str).newEncoder());
-                } catch (UnsupportedCharsetException unused) {
-                }
-            }
-        }
+    public /* synthetic */ yv3(bw3 bw3Var, TLRPC.Document document, ug7 ug7Var, byte b) {
+        this.a = b;
+        this.b = bw3Var;
+        this.c = document;
+        this.d = ug7Var;
     }
 
-    public yv3(String str, Charset charset) {
-        int i;
-        boolean z;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(StandardCharsets.ISO_8859_1.newEncoder());
-        int i2 = 0;
-        boolean z2 = charset != null && charset.name().startsWith("UTF");
-        int i3 = 0;
-        while (true) {
-            i = -1;
-            if (i3 >= str.length()) {
-                break;
-            }
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                CharsetEncoder charsetEncoder = (CharsetEncoder) obj;
-                char charAt = str.charAt(i3);
-                if (charAt == 65535 || charsetEncoder.canEncode(charAt)) {
-                    z = true;
-                    break;
-                }
-            }
-            z = false;
-            if (!z) {
-                ArrayList arrayList2 = c;
-                int size2 = arrayList2.size();
-                int i5 = 0;
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        TLRPC.Document F0;
+        TLRPC.Document F02;
+        byte b2 = this.a;
+        ug7 ug7Var = this.d;
+        TLRPC.Document document = this.c;
+        bw3 bw3Var = this.b;
+        byte b3 = 1;
+        switch (b2) {
+            case 0:
+                ArrayList arrayList = bw3Var.L;
+                ArrayList arrayList2 = bw3Var.K;
+                int i = 0;
                 while (true) {
-                    if (i5 >= size2) {
-                        break;
+                    if (i < arrayList.size()) {
+                        ug7 ug7Var2 = (ug7) arrayList.get(i);
+                        if (ug7Var2 == null || (F02 = ug7Var2.F0()) == null || F02.id != document.id) {
+                            i++;
+                        } else {
+                            b = 1;
+                        }
+                    } else {
+                        b = 0;
                     }
-                    Object obj2 = arrayList2.get(i5);
-                    i5++;
-                    CharsetEncoder charsetEncoder2 = (CharsetEncoder) obj2;
-                    if (charsetEncoder2.canEncode(str.charAt(i3))) {
-                        arrayList.add(charsetEncoder2);
-                        z = true;
+                }
+                if (b == 0) {
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        ug7 ug7Var3 = (ug7) arrayList2.get(i2);
+                        if (ug7Var3 != null && (F0 = ug7Var3.F0()) != null && F0.id == document.id) {
+                            if (b3 == 0) {
+                                arrayList2.add(0, ug7Var);
+                                bw3Var.getMessagesStorage().a.b(new wv3(bw3Var, ug7Var, (byte) 2));
+                            }
+                            bw3Var.getNotificationCenter().k(v18.g5, new Object[0]);
+                            break;
+                        }
+                    }
+                }
+                b3 = b;
+                if (b3 == 0) {
+                }
+                bw3Var.getNotificationCenter().k(v18.g5, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList3 = bw3Var.L;
+                ArrayList arrayList4 = bw3Var.K;
+                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                    if (((ug7) arrayList4.get(i3)).F0() != null && ((ug7) arrayList4.get(i3)).F0().id == document.id) {
+                        arrayList4.remove(i3);
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= arrayList3.size()) {
+                                arrayList3.add(0, ug7Var);
+                                bw3Var.M.put(ug7Var.f1(), ug7Var);
+                                o1 o1Var = bw3Var.W;
+                                cm.r(o1Var);
+                                cm.g3(o1Var, 60000L);
+                            } else if (((ug7) arrayList3.get(i4)).F0() == null || ((ug7) arrayList3.get(i4)).F0().id != document.id) {
+                                i4++;
+                            }
+                        }
+                        bw3Var.getNotificationCenter().k(v18.g5, new Object[0]);
+                        bw3Var.getMessagesStorage().a.b(new wv3(bw3Var, ug7Var, b3));
                         break;
                     }
                 }
-            }
-            if (!z) {
-                z2 = true;
-            }
-            i3++;
+                break;
         }
-        if (arrayList.size() != 1 || z2) {
-            this.a = new CharsetEncoder[arrayList.size() + 2];
-            int size3 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size3) {
-                Object obj3 = arrayList.get(i7);
-                i7++;
-                this.a[i6] = (CharsetEncoder) obj3;
-                i6++;
-            }
-            this.a[i6] = StandardCharsets.UTF_8.newEncoder();
-            this.a[i6 + 1] = StandardCharsets.UTF_16BE.newEncoder();
-        } else {
-            this.a = new CharsetEncoder[]{(CharsetEncoder) arrayList.get(0)};
-        }
-        if (charset != null) {
-            while (true) {
-                CharsetEncoder[] charsetEncoderArr = this.a;
-                if (i2 < charsetEncoderArr.length) {
-                    if (charsetEncoderArr[i2] != null && charset.name().equals(this.a[i2].charset().name())) {
-                        i = i2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-        }
-        this.b = i;
     }
 }

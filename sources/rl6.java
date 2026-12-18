@@ -1,34 +1,60 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class rl6 {
+    public final m58 a;
+    public boolean b;
+    public int c = -1;
+    public final /* synthetic */ ew7 d;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rl6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ am6 b;
-    public final /* synthetic */ String c;
-
-    public /* synthetic */ rl6(am6 am6Var, String str, byte b) {
-        this.a = b;
-        this.b = am6Var;
-        this.c = str;
+    public rl6(ew7 ew7Var, m58 m58Var) {
+        this.d = ew7Var;
+        this.a = m58Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        String str = this.c;
-        am6 am6Var = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new tl6(am6Var, tL_error, str, tLObject));
-                break;
-            default:
-                bm.f3(new tl6(am6Var, tL_error, tLObject, str));
-                break;
+    public final void a(boolean z) {
+        if (z != this.b) {
+            this.b = z;
+            int i = z ? 1 : -1;
+            ew7 ew7Var = this.d;
+            int i2 = ew7Var.c;
+            ew7Var.c = i + i2;
+            if (!ew7Var.d) {
+                ew7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = ew7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        boolean z2 = i2 == 0 && i3 > 0;
+                        boolean z3 = i2 > 0 && i3 == 0;
+                        if (z2) {
+                            ew7Var.e();
+                        } else if (z3) {
+                            ew7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        ew7Var.d = false;
+                    }
+                }
+            }
+            if (this.b) {
+                ew7Var.c(this);
+            }
         }
+    }
+
+    public boolean d(ef6 ef6Var) {
+        return false;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

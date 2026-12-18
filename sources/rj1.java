@@ -1,60 +1,58 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class rj1 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sj1 b;
+public final class rj1 extends an9 {
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ f6c d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ tj1 f;
 
-    public /* synthetic */ rj1(sj1 sj1Var, byte b) {
-        this.a = b;
-        this.b = sj1Var;
+    public rj1(tj1 tj1Var, Activity activity, f6c f6cVar, int i) {
+        this.f = tj1Var;
+        this.c = activity;
+        this.d = f6cVar;
+        this.e = i;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        qj1 qj1Var;
-        switch (this.a) {
-            case 0:
-                sj1 sj1Var = this.b;
-                hva hvaVar = sj1Var.a;
-                if (hvaVar != null && sj1Var.i0 == 0 && (qj1Var = sj1Var.c) != null) {
-                    hvaVar.a(qj1Var.a.length() > 0, true);
-                    break;
-                }
-                break;
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return true;
+    }
+
+    @Override // gn9
+    public final int b() {
+        vo7 vo7Var = ep7.s1(this.e).K3;
+        if (vo7Var == null) {
+            return 0;
+        }
+        return vo7Var.c.size();
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        sj1 sj1Var = (sj1) co9Var.a;
+        m7c.h(j6c.X5, this.d, sj1Var);
+        boolean z = i == this.f.e;
+        sj1Var.s = z;
+        sj1Var.w.f(z, true);
+        sj1Var.invalidate();
+        vo7 vo7Var = ep7.s1(this.e).K3;
+        if (vo7Var != null) {
+            ArrayList arrayList = vo7Var.c;
+            if (i < 0 || i >= arrayList.size()) {
+                return;
+            }
+            sj1Var.a((uo7) arrayList.get(i));
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                sj1 sj1Var = this.b;
-                sj1Var.d0(sj1Var.x.getText().toString());
-                break;
-        }
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        return new lm9(new sj1(this.f, this.c));
     }
 }

@@ -1,27 +1,48 @@
 // default package
 
-import java.security.SecureRandom;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class z0a {
-    public static final /* synthetic */ int a = 0;
+public final class z0a {
+    public float a;
+    public boolean b;
+    public float c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    private final Path g = new Path();
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = an7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    public final void a(Canvas canvas) {
+        if (this.a > 0.0f) {
+            this.g.rewind();
+            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
+            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
         }
+    }
+
+    public final boolean b() {
+        return this.b && this.a >= 1.0f;
+    }
+
+    public final void c(View view, float f, float f2, float f3, float f4) {
+        if (this.b || this.f != null) {
+            return;
+        }
+        this.c = f;
+        this.d = f2;
+        this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.setDuration((long) Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
+        this.f.setInterpolator(i83.j);
+        this.f.addUpdateListener(new gl(this, view, (byte) 29));
+        this.f.addListener(new sf8((Object) this, (Object) view, (byte) 12));
+        this.f.start();
     }
 }

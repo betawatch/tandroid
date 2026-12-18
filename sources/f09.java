@@ -1,16 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class f09 extends lj4 {
-    @Override // lj4, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(bm.M(2.0f), 0.0f);
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+public final class f09 extends sn9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m09 b;
+
+    public /* synthetic */ f09(m09 m09Var, byte b) {
+        this.a = b;
+        this.b = m09Var;
+    }
+
+    @Override // sn9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        m09 m09Var = this.b;
+        switch (b) {
+            case 0:
+                m09Var.b.invalidate();
+                m09Var.x0();
+                break;
+            default:
+                m09Var.b.invalidate();
+                m09Var.x0();
+                break;
+        }
     }
 }

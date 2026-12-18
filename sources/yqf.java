@@ -1,77 +1,201 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yqf {
-    public final int a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-    public final byte c;
-    public final Bundle d;
-    public final /* synthetic */ byte e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public yqf(int i, int i2, Bundle bundle, byte b) {
-        this.e = b;
-        this.a = i;
-        this.c = i2;
-        this.d = bundle;
-    }
-
-    public final boolean a() {
-        switch (this.e) {
-            case 0:
-                return true;
-            default:
-                return false;
+public abstract class yqf {
+    public static int a(int i, byte[] bArr, int i2, int i3, y0e y0eVar) {
+        if ((i >>> 3) == 0) {
+            throw new xae("Protocol message contained an invalid tag (zero).");
         }
-    }
-
-    public final void b(Bundle bundle) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String yqfVar = toString();
-            String valueOf = String.valueOf(bundle);
-            StringBuilder sb = new StringBuilder(yqfVar.length() + 16 + valueOf.length());
-            sb.append("Finishing ");
-            sb.append(yqfVar);
-            sb.append(" with ");
-            sb.append(valueOf);
-            Log.d("MessengerIpcClient", sb.toString());
+        int i4 = i & 7;
+        if (i4 == 0) {
+            return e(bArr, i2, y0eVar);
         }
-        this.b.setResult(bundle);
-    }
-
-    public final void c(e50 e50Var) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String yqfVar = toString();
-            String obj = e50Var.toString();
-            StringBuilder sb = new StringBuilder(yqfVar.length() + 14 + obj.length());
-            sb.append("Failing ");
-            sb.append(yqfVar);
-            sb.append(" with ");
-            sb.append(obj);
-            Log.d("MessengerIpcClient", sb.toString());
+        if (i4 == 1) {
+            return i2 + 8;
         }
-        this.b.setException(e50Var);
+        if (i4 == 2) {
+            return d(bArr, i2, y0eVar) + y0eVar.a;
+        }
+        if (i4 != 3) {
+            if (i4 == 5) {
+                return i2 + 4;
+            }
+            throw new xae("Protocol message contained an invalid tag (zero).");
+        }
+        int i5 = (i & (-8)) | 4;
+        int i6 = 0;
+        while (i2 < i3) {
+            i2 = d(bArr, i2, y0eVar);
+            i6 = y0eVar.a;
+            if (i6 == i5) {
+                break;
+            }
+            i2 = a(i6, bArr, i2, i3, y0eVar);
+        }
+        if (i2 > i3 || i6 != i5) {
+            throw xae.b();
+        }
+        return i2;
     }
 
-    public final String toString() {
-        byte b = this.c;
-        int length = String.valueOf((int) b).length();
-        int i = this.a;
-        int length2 = String.valueOf(i).length();
-        boolean a = a();
-        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
-        sb.append("Request { what=");
-        sb.append((int) b);
-        sb.append(" id=");
-        sb.append(i);
-        sb.append(" oneWay=");
-        sb.append(a);
-        sb.append("}");
-        return sb.toString();
+    public static int b(int i, byte[] bArr, int i2, int i3, eoe eoeVar, y0e y0eVar) {
+        if ((i >>> 3) == 0) {
+            throw new xae("Protocol message contained an invalid tag (zero).");
+        }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int e = e(bArr, i2, y0eVar);
+            eoeVar.a(i, Long.valueOf(y0eVar.b));
+            return e;
+        }
+        if (i4 == 1) {
+            eoeVar.a(i, Long.valueOf(h(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int d = d(bArr, i2, y0eVar);
+            int i5 = y0eVar.a;
+            eoeVar.a(i, i5 == 0 ? g3e.c : g3e.g(d, i5, bArr));
+            return d + i5;
+        }
+        if (i4 != 3) {
+            if (i4 != 5) {
+                throw new xae("Protocol message contained an invalid tag (zero).");
+            }
+            eoeVar.a(i, Integer.valueOf(f(i2, bArr)));
+            return i2 + 4;
+        }
+        eoe b = eoe.b();
+        int i6 = (i & (-8)) | 4;
+        int i7 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int d2 = d(bArr, i2, y0eVar);
+            int i8 = y0eVar.a;
+            if (i8 == i6) {
+                i7 = i8;
+                i2 = d2;
+                break;
+            }
+            i2 = b(i8, bArr, d2, i3, b, y0eVar);
+            i7 = i8;
+        }
+        if (i2 > i3 || i7 != i6) {
+            throw xae.b();
+        }
+        eoeVar.a(i, b);
+        return i2;
+    }
+
+    public static int c(int i, byte[] bArr, int i2, y0e y0eVar) {
+        int i3;
+        int i4 = i & v18.K1;
+        int i5 = i2 + 1;
+        byte b = bArr[i2];
+        if (b >= 0) {
+            i3 = b << 7;
+        } else {
+            int i6 = i4 | ((b & Byte.MAX_VALUE) << 7);
+            int i7 = i2 + 2;
+            byte b2 = bArr[i5];
+            if (b2 >= 0) {
+                y0eVar.a = i6 | (b2 << 14);
+                return i7;
+            }
+            i4 = i6 | ((b2 & Byte.MAX_VALUE) << 14);
+            i5 = i2 + 3;
+            byte b3 = bArr[i7];
+            if (b3 >= 0) {
+                i3 = b3 << 21;
+            } else {
+                int i8 = i4 | ((b3 & Byte.MAX_VALUE) << 21);
+                int i9 = i2 + 4;
+                byte b4 = bArr[i5];
+                if (b4 >= 0) {
+                    y0eVar.a = i8 | (b4 << 28);
+                    return i9;
+                }
+                int i10 = i8 | ((b4 & Byte.MAX_VALUE) << 28);
+                while (true) {
+                    int i11 = i9 + 1;
+                    if (bArr[i9] >= 0) {
+                        y0eVar.a = i10;
+                        return i11;
+                    }
+                    i9 = i11;
+                }
+            }
+        }
+        y0eVar.a = i4 | i3;
+        return i5;
+    }
+
+    public static int d(byte[] bArr, int i, y0e y0eVar) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return c(b, bArr, i2, y0eVar);
+        }
+        y0eVar.a = b;
+        return i2;
+    }
+
+    public static int e(byte[] bArr, int i, y0e y0eVar) {
+        int i2 = i + 1;
+        long j = bArr[i];
+        if (j >= 0) {
+            y0eVar.b = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
+        }
+        y0eVar.b = j2;
+        return i3;
+    }
+
+    public static int f(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int g(byte[] bArr, int i, y0e y0eVar) {
+        int d = d(bArr, i, y0eVar);
+        int i2 = y0eVar.a;
+        if (i2 == 0) {
+            y0eVar.c = "";
+            return d;
+        }
+        int i3 = d + i2;
+        if (!mqe.a.b(bArr, d, i3)) {
+            throw new xae("Protocol message had invalid UTF-8.");
+        }
+        y0eVar.c = new String(bArr, d, i2, g9e.a);
+        return i3;
+    }
+
+    public static long h(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    public static int i(byte[] bArr, int i, y0e y0eVar) {
+        int d = d(bArr, i, y0eVar);
+        int i2 = y0eVar.a;
+        if (i2 == 0) {
+            y0eVar.c = g3e.c;
+            return d;
+        }
+        y0eVar.c = g3e.g(d, i2, bArr);
+        return d + i2;
     }
 }

@@ -1,102 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ue8 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cf8 b;
-    public final /* synthetic */ ff8 c;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-    public /* synthetic */ ue8(cf8 cf8Var, ff8 ff8Var, byte b) {
-        this.a = b;
-        this.b = cf8Var;
-        this.c = ff8Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ue8 implements e63 {
+    public final /* synthetic */ nt6 a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
+
+    public ue8(nt6 nt6Var, Context context, int i) {
+        this.a = nt6Var;
+        this.b = context;
+        this.c = i;
     }
 
-    @Override // zmc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        ff8 ff8Var = this.c;
-        cf8 cf8Var = this.b;
-        switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Boolean bool = (Boolean) obj3;
-                long currentTimeMillis = System.currentTimeMillis();
-                hf8 hf8Var = cf8Var.x;
-                k40 k40Var = hf8Var.n2;
-                rmb rmbVar = (rmb) k40Var.c;
-                if (rmbVar != null) {
-                    rmbVar.firstFrameRendered = false;
-                    k40Var.a = false;
-                    rmbVar.setOnReadyListener(new td8(runnable, currentTimeMillis, (byte) 1));
-                    ((jmb) hf8Var.r1).g(false);
-                    jb9 jb9Var = hf8Var.a0;
-                    if (jb9Var != null) {
-                        jb9Var.setAnimation(ff8Var.u);
-                    }
-                    if (hf8Var.s2 > 0 && l.longValue() > hf8Var.s2 - 1400) {
-                        l = 0L;
-                    }
-                    hf8Var.I0(l.longValue(), true);
-                    hf8Var.u3 = false;
-                    bm.g3(runnable, 400L);
-                    if (bool.booleanValue()) {
-                        hf8Var.W0(false);
-                        break;
-                    }
-                } else {
-                    ((jmb) hf8Var.r1).g(false);
-                    hf8Var.setActive(true);
-                    hf8Var.u3 = false;
-                    hf8Var.J0 = new uv2(runnable, (byte) 5);
-                    if (bool.booleanValue()) {
-                        hf8Var.W0(false);
-                    }
-                    bm.g3(runnable, 400L);
-                    break;
+    @Override // e63
+    public final void b(Object obj) {
+        s35 s35Var = (s35) obj;
+        boolean z = s35Var instanceof y08;
+        nt6 nt6Var = this.a;
+        if (z) {
+            nt6Var.a(0L, null, "EMPTY");
+            return;
+        }
+        if (s35Var instanceof p35) {
+            nt6Var.a(0L, null, "CANCELLED");
+        } else if (s35Var instanceof t35) {
+            nt6Var.a(0L, null, "CANCELLED");
+        } else if (s35Var != null) {
+            nt6Var.a(0L, null, s35Var.getMessage());
+        }
+    }
+
+    @Override // e63
+    public final void onResult(Object obj) {
+        final nt6 nt6Var = this.a;
+        b63 b63Var = ((v35) obj).a;
+        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
+        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
+        try {
+            JSONObject jSONObject = new JSONObject(((Bundle) b63Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
+            finishpasskeylogin.credential.id = jSONObject.getString("id");
+            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
+            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
+            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            inputpasskeyresponselogin.client_data = tL_dataJSON;
+            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
+            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
+            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
+            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
+            inputpasskeyresponselogin.user_handle = str;
+            int parseInt = Integer.parseInt(str.split(":")[0]);
+            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
+            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
+            ee eeVar = new ee(3, null, this.b);
+            eeVar.r(500L);
+            int i = this.c;
+            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
+                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
+                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
+                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
+                finishpasskeylogin.flags |= 1;
+                finishpasskeylogin.from_dc_id = currentDatacenterId;
+                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+            }
+            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new tc((byte) 0), new c45(eeVar, nt6Var, parseLong, (byte) 4), parseInt, 72);
+            final int i2 = this.c;
+            eeVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: te8
+                @Override // android.content.DialogInterface.OnCancelListener
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
+                    nt6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
                 }
-                break;
-            default:
-                Long l2 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Boolean bool2 = (Boolean) obj3;
-                long currentTimeMillis2 = System.currentTimeMillis();
-                hf8 hf8Var2 = cf8Var.x;
-                k40 k40Var2 = hf8Var2.n2;
-                rmb rmbVar2 = (rmb) k40Var2.c;
-                if (rmbVar2 != null) {
-                    rmbVar2.firstFrameRendered = false;
-                    k40Var2.a = false;
-                    rmbVar2.setOnReadyListener(new td8(runnable2, currentTimeMillis2, (byte) 2));
-                    ((jmb) hf8Var2.r1).g(false);
-                    jb9 jb9Var2 = hf8Var2.a0;
-                    if (jb9Var2 != null) {
-                        jb9Var2.setAnimation(ff8Var.u);
-                    }
-                    if (hf8Var2.s2 > 0 && l2.longValue() > hf8Var2.s2 - 1400) {
-                        l2 = 0L;
-                    }
-                    hf8Var2.I0(l2.longValue(), true);
-                    hf8Var2.u3 = false;
-                    bm.g3(runnable2, 400L);
-                    if (bool2.booleanValue()) {
-                        hf8Var2.W0(false);
-                        break;
-                    }
-                } else {
-                    ((jmb) hf8Var2.r1).g(false);
-                    hf8Var2.setActive(true);
-                    hf8Var2.u3 = false;
-                    hf8Var2.J0 = new uv2(runnable2, (byte) 6);
-                    if (bool2.booleanValue()) {
-                        hf8Var2.W0(false);
-                    }
-                    bm.g3(runnable2, 400L);
-                    break;
-                }
-                break;
+            });
+        } catch (Exception e) {
+            pj4.g(e, true);
+            nt6Var.a(0L, null, e.getMessage());
         }
     }
 }

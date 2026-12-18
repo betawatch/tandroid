@@ -1,55 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.o;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lu implements RequestDelegate {
+public final /* synthetic */ class lu implements Runnable {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+    public final /* synthetic */ ax b;
+    public final /* synthetic */ View c;
 
-    public /* synthetic */ lu(u11 u11Var, de[] deVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = u11Var;
-        this.e = deVarArr;
-        this.b = i;
-        this.f = uri;
-        this.g = context;
-        this.c = z;
+    public /* synthetic */ lu(ax axVar, View view) {
+        this.b = axVar;
+        this.c = view;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        View view = this.c;
+        ax axVar = this.b;
         switch (b) {
             case 0:
-                bm.f3(new du((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (db7) obj2, this.c, (String) obj));
+                view.post(new lu(axVar, view));
                 break;
             default:
-                bm.f3(new du((u11) obj4, (de[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                axVar.M.clear();
+                axVar.O.set(null);
+                view.invalidate();
                 break;
         }
     }
 
-    public /* synthetic */ lu(o oVar, int i, TLRPC.WebPage webPage, db7 db7Var, boolean z, String str) {
-        this.d = oVar;
-        this.b = i;
-        this.e = webPage;
-        this.f = db7Var;
-        this.c = z;
-        this.g = str;
+    public /* synthetic */ lu(View view, ax axVar) {
+        this.c = view;
+        this.b = axVar;
     }
 }

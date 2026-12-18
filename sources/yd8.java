@@ -1,54 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class yd8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hf8 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class yd8 extends FrameLayout {
+    public final ei9 a;
 
-    public /* synthetic */ yd8(hf8 hf8Var, byte b) {
-        this.a = b;
-        this.b = hf8Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ce8 ce8Var;
-        Runnable runnable;
-        byte b = this.a;
-        hf8 hf8Var = this.b;
-        switch (b) {
-            case 0:
-                hf8Var.U2 = 0.0f;
-                hf8Var.S2.setAlpha(1.0f);
-                hf8Var.S2.setVisibility(8);
-                hf8Var.S2.k();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                hf8Var.o2.e();
-                hf8Var.i2 = hf8Var.P1;
-                ae8 ae8Var = hf8Var.C1;
-                if (ae8Var != null && (runnable = ae8Var.x) != null) {
-                    runnable.run();
-                    ae8Var.x = null;
-                }
-                if (hf8Var.l1 && !hf8Var.W1) {
-                    smb smbVar = ((jmb) hf8Var.r1).d;
-                    if (smbVar.y) {
-                        smbVar.y = false;
-                        smbVar.U();
-                    }
-                }
-                if (!hf8Var.W1 && (ce8Var = hf8Var.E2) != null) {
-                    ce8Var.setVisibility(8);
-                }
-                hf8Var.w2 = true;
-                hf8Var.invalidate();
-                break;
-        }
+    public yd8(Context context) {
+        super(context);
+        ei9 ei9Var = new ei9(context);
+        this.a = ei9Var;
+        ei9Var.setOnClickListener(new k67(this, (byte) 10));
+        int M = cm.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView(ei9Var, layoutParams);
+        setPadding(0, cm.M(32.0f), 0, 0);
+        setLayoutParams(new on9(-1, -2));
     }
 }

@@ -1,322 +1,330 @@
 // default package
 
 import android.content.Context;
-import android.text.InputFilter;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.content.res.TypedArray;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Handler;
+import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.widget.AdapterView;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class pj6 extends e implements qv7 {
-    public boolean E;
-    public int F;
-    public boolean G;
-    public akc a;
-    public hva b;
-    public boolean c;
-    public FrameLayout d;
-    public s52 e;
-    public FrameLayout f;
-    public hj6 h;
-    public tl2 n;
-    public vc0 r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class pj6 implements u1b {
+    public static final Method T;
+    public static final Method U;
+    public static final Method V;
+    public s83 H;
+    public View I;
+    public AdapterView.OnItemClickListener J;
+    public final Handler O;
+    public Rect Q;
+    public boolean R;
+    public final oq S;
+    public final Context a;
+    public ListAdapter b;
+    public jx3 c;
+    public int f;
+    public int h;
+    public boolean r;
     public boolean s;
-    public TLRPC.TL_businessLocation w;
-    public TLRPC.GeoPoint x;
-    public String y;
+    public boolean w;
+    public final int d = -2;
+    public int e = -2;
+    public final short n = 1002;
+    public int x = 0;
+    public final int y = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public final nj6 K = new nj6(this, 1);
+    public final e74 L = new e74(this, 3);
+    public final oj6 M = new oj6(this);
+    public final nj6 N = new nj6(this, 0);
+    public final Rect P = new Rect();
 
-    public pj6() {
-        super(null);
-        this.F = -4;
+    static {
+        int i = Build.VERSION.SDK_INT;
+        Class cls = Boolean.TYPE;
+        if (i <= 28) {
+            try {
+                T = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
+            } catch (NoSuchMethodException unused) {
+                Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
+            }
+            try {
+                V = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
+            } catch (NoSuchMethodException unused2) {
+                Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
+            }
+        }
+        if (Build.VERSION.SDK_INT <= 23) {
+            try {
+                U = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
+            } catch (NoSuchMethodException unused3) {
+                Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
+            }
+        }
     }
 
-    public final void a0(boolean z) {
-        if (this.b != null) {
-            this.b.a(b0(), z);
-            akc akcVar = this.a;
-            if (akcVar == null || akcVar.h3 == null) {
-                return;
-            }
-            if (this.G != ((this.w == null || (this.x == null && TextUtils.isEmpty(this.y))) ? false : true)) {
-                this.a.h3.O(true);
-            }
+    public pj6(Context context, AttributeSet attributeSet, int i) {
+        int resourceId;
+        this.a = context;
+        this.O = new Handler(context.getMainLooper());
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, wh9.o, i, 0);
+        this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
+        int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
+        this.h = dimensionPixelOffset;
+        if (dimensionPixelOffset != 0) {
+            this.r = true;
         }
+        obtainStyledAttributes.recycle();
+        oq oqVar = new oq(context, attributeSet, i, 0);
+        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, wh9.s, i, 0);
+        if (obtainStyledAttributes2.hasValue(2)) {
+            oqVar.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
+        }
+        oqVar.setBackgroundDrawable((!obtainStyledAttributes2.hasValue(0) || (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) == 0) ? obtainStyledAttributes2.getDrawable(0) : tce.a(context, resourceId));
+        obtainStyledAttributes2.recycle();
+        this.S = oqVar;
+        oqVar.setInputMethodMode(1);
     }
 
-    public final boolean b0() {
-        TLRPC.GeoPoint geoPoint;
-        if (((this.x == null && TextUtils.isEmpty(this.y)) ? false : true) != (this.w != null)) {
-            return true;
-        }
-        boolean z = (this.x == null && TextUtils.isEmpty(this.y)) ? false : true;
-        TLRPC.TL_businessLocation tL_businessLocation = this.w;
-        if (z != ((tL_businessLocation == null || (tL_businessLocation.geo_point instanceof TLRPC.TL_geoPointEmpty)) ? false : true)) {
-            return true;
-        }
-        if (!TextUtils.equals(this.y, tL_businessLocation != null ? tL_businessLocation.address : "")) {
-            return true;
-        }
-        TLRPC.GeoPoint geoPoint2 = this.x;
-        boolean z2 = geoPoint2 != null;
-        TLRPC.TL_businessLocation tL_businessLocation2 = this.w;
-        if (z2 != ((tL_businessLocation2 == null || tL_businessLocation2.geo_point == null) ? false : true)) {
-            return true;
-        }
-        return geoPoint2 != null && (tL_businessLocation2 == null || (geoPoint = tL_businessLocation2.geo_point) == null || !((geoPoint instanceof TLRPC.TL_geoPointEmpty) || (geoPoint2.lat == geoPoint.lat && geoPoint2._long == geoPoint._long)));
+    @Override // u1b
+    public final boolean a() {
+        return this.S.isShowing();
     }
 
-    public final void c0() {
-        if (this.b.y.f) {
-            return;
+    public final int b() {
+        return this.f;
+    }
+
+    public final void c(int i) {
+        this.f = i;
+    }
+
+    @Override // u1b
+    public final jx3 d() {
+        return this.c;
+    }
+
+    @Override // u1b
+    public final void dismiss() {
+        oq oqVar = this.S;
+        oqVar.dismiss();
+        oqVar.setContentView(null);
+        this.c = null;
+        this.O.removeCallbacks(this.K);
+    }
+
+    public final Drawable f() {
+        return this.S.getBackground();
+    }
+
+    @Override // u1b
+    public final void g() {
+        int i;
+        int a;
+        int paddingBottom;
+        jx3 jx3Var;
+        jx3 jx3Var2 = this.c;
+        Context context = this.a;
+        oq oqVar = this.S;
+        if (jx3Var2 == null) {
+            jx3 p = p(context, !this.R);
+            this.c = p;
+            p.setAdapter(this.b);
+            this.c.setOnItemClickListener(this.J);
+            this.c.setFocusable(true);
+            this.c.setFocusableInTouchMode(true);
+            this.c.setOnItemSelectedListener(new kj6(this, (byte) 0));
+            this.c.setOnScrollListener(this.M);
+            oqVar.setContentView(this.c);
         }
-        byte b = 0;
-        boolean z = this.x == null && TextUtils.isEmpty(this.y);
-        if (!z) {
-            if (!b0()) {
-                finishFragment();
-                return;
+        Drawable background = oqVar.getBackground();
+        Rect rect = this.P;
+        if (background != null) {
+            background.getPadding(rect);
+            int i2 = rect.top;
+            i = rect.bottom + i2;
+            if (!this.r) {
+                this.h = -i2;
             }
-            String str = this.y;
-            String trim = str == null ? "" : str.trim();
-            if (TextUtils.isEmpty(trim) || trim.length() > 96) {
-                gy0.E.a();
-                s52 s52Var = this.e;
-                int i = -this.F;
-                this.F = i;
-                bm.D3(i, s52Var, null);
-                return;
-            }
+        } else {
+            rect.setEmpty();
+            i = 0;
         }
-        this.b.b(true);
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
-        if (!z) {
-            if (this.x != null) {
-                updatebusinesslocation.flags |= 2;
-                TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-                updatebusinesslocation.geo_point = tL_inputGeoPoint;
-                TLRPC.GeoPoint geoPoint = this.x;
-                tL_inputGeoPoint.lat = geoPoint.lat;
-                tL_inputGeoPoint._long = geoPoint._long;
-            }
-            updatebusinesslocation.flags |= 1;
-            updatebusinesslocation.address = this.y;
-            if (Y1 != null) {
-                Y1.flags2 |= 2;
-                TLRPC.TL_businessLocation tL_businessLocation = new TLRPC.TL_businessLocation();
-                Y1.business_location = tL_businessLocation;
-                tL_businessLocation.address = this.y;
-                if (this.x != null) {
-                    tL_businessLocation.flags |= 1;
-                    tL_businessLocation.geo_point = new TLRPC.TL_geoPoint();
-                    TLRPC.GeoPoint geoPoint2 = Y1.business_location.geo_point;
-                    TLRPC.GeoPoint geoPoint3 = this.x;
-                    geoPoint2.lat = geoPoint3.lat;
-                    geoPoint2._long = geoPoint3._long;
+        boolean z = oqVar.getInputMethodMode() == 2;
+        View view = this.I;
+        int i3 = this.h;
+        if (Build.VERSION.SDK_INT <= 23) {
+            Method method = U;
+            if (method != null) {
+                try {
+                    a = ((Integer) method.invoke(oqVar, view, Integer.valueOf(i3), Boolean.valueOf(z))).intValue();
+                } catch (Exception unused) {
+                    Log.i("ListPopupWindow", "Could not call getMaxAvailableHeightMethod(View, int, boolean) on PopupWindow. Using the public version.");
                 }
             }
-        } else if (Y1 != null) {
-            Y1.flags2 &= -3;
-            Y1.business_location = null;
-        }
-        getConnectionsManager().sendRequest(updatebusinesslocation, new cj6(this, b));
-        getMessagesStorage().p2(Y1, false);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ki6.M0(2131752673, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new qy5(this, (byte) 4));
-        this.b = this.simpleActionBar.C(1, ki6.M0(2131745586, null), null, null);
-        byte b = 0;
-        a0(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        s52 s52Var = new s52(this, getParentActivity());
-        this.e = s52Var;
-        s52Var.setTextSize(1, 17.0f);
-        izb.D(this.e, gyb.B6, null);
-        s52 s52Var2 = this.e;
-        int i = gyb.A6;
-        izb.X(s52Var2, i, null);
-        this.e.setBackgroundDrawable(null);
-        this.e.setMaxLines(5);
-        this.e.setSingleLine(false);
-        this.e.setPadding(0, 0, bm.M(42.0f), 0);
-        this.e.setGravity((ki6.a0 ? 5 : 3) | 48);
-        this.e.setInputType(180225);
-        this.e.setHint(ki6.M0(2131752672, null));
-        izb.v(this.e, i, null);
-        this.e.setCursorSize(bm.M(19.0f));
-        this.e.setCursorWidth(1.5f);
-        this.e.addTextChangedListener(new d7(this, (byte) 28));
-        this.e.setFilters(new InputFilter[]{new fj6((byte) 0)});
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.d = frameLayout2;
-        frameLayout2.addView(this.e, l3f.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
-        FrameLayout frameLayout3 = this.d;
-        int i2 = gyb.X5;
-        izb.h(i2, getResourceProvider(), frameLayout3);
-        s52 s52Var3 = this.e;
-        if (s52Var3 != null) {
-            this.c = true;
-            s52Var3.setText(this.y);
-            s52 s52Var4 = this.e;
-            s52Var4.setSelection(s52Var4.getText().length());
-            this.c = false;
-        }
-        this.r = new vc0((byte) 6, context, this);
-        nqb c = ls3.c(0.2f, gyb.Ac);
-        cyb resourceProvider = getResourceProvider();
-        c.m = i;
-        c.o = resourceProvider;
-        c.t = true;
-        c.k = this.r.getImageReceiver();
-        tl2 tl2Var = new tl2(c);
-        this.n = tl2Var;
-        tl2Var.setCallback(this.r);
-        izb.h(i2, getResourceProvider(), this.r);
-        this.h = new hj6(this, context);
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        this.f = frameLayout4;
-        frameLayout4.addView(this.r, l3f.c(-1.0f, -1));
-        this.f.addView(this.h, l3f.d(-2, -2.0f, 17, 0.0f, -31.0f, 0.0f, 0.0f));
-        e0();
-        akc akcVar = new akc(this, new jy4((Object) this, (byte) 15), new vi6(this, b), null);
-        this.a = akcVar;
-        akcVar.y1();
-        this.a.setSectionsDrawBackground(true);
-        akc akcVar2 = this.a;
-        akcVar2.h3.r = false;
-        frameLayout.addView(akcVar2, l3f.c(-1.0f, -1));
-        d0();
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    public final void d0() {
-        String str;
-        vjc vjcVar;
-        if (this.s) {
-            return;
-        }
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        if (Y1 == null) {
-            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
-            return;
-        }
-        TLRPC.TL_businessLocation tL_businessLocation = Y1.business_location;
-        this.w = tL_businessLocation;
-        if (tL_businessLocation != null) {
-            this.x = tL_businessLocation.geo_point;
-            str = tL_businessLocation.address;
-            this.y = str;
+            a = oqVar.getMaxAvailableHeight(view, i3);
         } else {
-            this.x = null;
-            str = "";
-            this.y = "";
+            a = lj6.a(oqVar, view, i3, z);
         }
-        s52 s52Var = this.e;
-        if (s52Var != null) {
-            this.c = true;
-            s52Var.setText(str);
-            s52 s52Var2 = this.e;
-            s52Var2.setSelection(s52Var2.getText().length());
-            this.c = false;
+        int i4 = this.d;
+        if (i4 == -1) {
+            paddingBottom = a + i;
+        } else {
+            int i5 = this.e;
+            int a2 = this.c.a(i5 != -2 ? i5 != -1 ? View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_31), a);
+            paddingBottom = a2 + (a2 > 0 ? this.c.getPaddingBottom() + this.c.getPaddingTop() + i : 0);
         }
-        e0();
-        akc akcVar = this.a;
-        if (akcVar != null && (vjcVar = akcVar.h3) != null) {
-            vjcVar.O(true);
-        }
-        this.s = true;
-    }
-
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.G0) {
-            d0();
-        }
-    }
-
-    public final void e0() {
-        vc0 vc0Var;
-        hj6 hj6Var = this.h;
-        if (hj6Var == null || (vc0Var = this.r) == null) {
+        boolean z2 = oqVar.getInputMethodMode() == 2;
+        oqVar.setWindowLayoutType(this.n);
+        if (oqVar.isShowing()) {
+            View view2 = this.I;
+            WeakHashMap weakHashMap = c2d.a;
+            if (view2.isAttachedToWindow()) {
+                int i6 = this.e;
+                if (i6 == -1) {
+                    i6 = -1;
+                } else if (i6 == -2) {
+                    i6 = this.I.getWidth();
+                }
+                if (i4 == -1) {
+                    i4 = z2 ? paddingBottom : -1;
+                    int i7 = this.e;
+                    if (z2) {
+                        oqVar.setWidth(i7 == -1 ? -1 : 0);
+                        oqVar.setHeight(0);
+                    } else {
+                        oqVar.setWidth(i7 == -1 ? -1 : 0);
+                        oqVar.setHeight(-1);
+                    }
+                } else if (i4 == -2) {
+                    i4 = paddingBottom;
+                }
+                oqVar.setOutsideTouchable(true);
+                View view3 = this.I;
+                int i8 = i6;
+                int i9 = this.f;
+                int i10 = this.h;
+                int i11 = i8 < 0 ? -1 : i8;
+                if (i4 < 0) {
+                    i4 = -1;
+                }
+                oqVar.update(view3, i9, i10, i11, i4);
+                return;
+            }
             return;
         }
-        if (this.x == null) {
-            vc0Var.setImageBitmap(null);
+        int i12 = this.e;
+        if (i12 == -1) {
+            i12 = -1;
+        } else if (i12 == -2) {
+            i12 = this.I.getWidth();
+        }
+        if (i4 == -1) {
+            i4 = -1;
+        } else if (i4 == -2) {
+            i4 = paddingBottom;
+        }
+        oqVar.setWidth(i12);
+        oqVar.setHeight(i4);
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method2 = T;
+            if (method2 != null) {
+                try {
+                    method2.invoke(oqVar, Boolean.TRUE);
+                } catch (Exception unused2) {
+                    Log.i("ListPopupWindow", "Could not call setClipToScreenEnabled() on PopupWindow. Oh well.");
+                }
+            }
+        } else {
+            mj6.b(oqVar, true);
+        }
+        oqVar.setOutsideTouchable(true);
+        oqVar.setTouchInterceptor(this.L);
+        if (this.w) {
+            oqVar.setOverlapAnchor(this.s);
+        }
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method3 = V;
+            if (method3 != null) {
+                try {
+                    method3.invoke(oqVar, this.Q);
+                } catch (Exception e) {
+                    Log.e("ListPopupWindow", "Could not invoke setEpicenterBounds on PopupWindow", e);
+                }
+            }
+        } else {
+            mj6.a(oqVar, this.Q);
+        }
+        oqVar.showAsDropDown(this.I, this.f, this.h, this.x);
+        this.c.setSelection(-1);
+        if ((!this.R || this.c.isInTouchMode()) && (jx3Var = this.c) != null) {
+            jx3Var.setListSelectionHidden(true);
+            jx3Var.requestLayout();
+        }
+        if (this.R) {
             return;
         }
-        hj6Var.setAlpha(0.0f);
-        this.h.setTranslationY(-bm.M(12.0f));
-        int measuredWidth = this.r.getMeasuredWidth() <= 0 ? bm.q.x : this.r.getMeasuredWidth();
-        float f = bm.p;
-        int i = (int) (measuredWidth / f);
-        int min = Math.min(2, (int) Math.ceil(f));
-        vc0 vc0Var2 = this.r;
-        TLRPC.GeoPoint geoPoint = this.x;
-        vc0Var2.q(vt5.p(p8d.a(geoPoint.lat, geoPoint._long, 0L, min * i, min * uv7.O3, 15, min)), ds1.q(i, "_240"), this.n, null);
+        this.O.post(this.N);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final gg9 getListViewForSimpleGlass() {
-        return this.a;
+    public final void i(Drawable drawable) {
+        this.S.setBackgroundDrawable(drawable);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public final void j(int i) {
+        this.h = i;
+        this.r = true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return !b0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        byte b = 1;
-        boolean z2 = this.x == null && TextUtils.isEmpty(this.y);
-        if (!b0() || z2) {
-            return super.onBackPressed(z);
+    public final int m() {
+        if (this.r) {
+            return this.h;
         }
-        if (z) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ki6.M0(2131743393, null);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = M0;
-            deVar.U = ki6.M0(2131752665, null);
-            alertDialog$Builder.j(ki6.M0(2131754201, null), new vi6(this, b));
-            alertDialog$Builder.g(ki6.M0(2131747222, null), new vi6(this, (byte) 2));
-            showDialog(deVar);
+        return 0;
+    }
+
+    public void n(ListAdapter listAdapter) {
+        s83 s83Var = this.H;
+        if (s83Var == null) {
+            this.H = new s83(this, (byte) 1);
+        } else {
+            ListAdapter listAdapter2 = this.b;
+            if (listAdapter2 != null) {
+                listAdapter2.unregisterDataSetObserver(s83Var);
+            }
         }
-        return false;
+        this.b = listAdapter;
+        if (listAdapter != null) {
+            listAdapter.registerDataSetObserver(this.H);
+        }
+        jx3 jx3Var = this.c;
+        if (jx3Var != null) {
+            jx3Var.setAdapter(this.b);
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, uv7.G0);
-        return super.onFragmentCreate();
+    public jx3 p(Context context, boolean z) {
+        return new jx3(context, z);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, uv7.G0);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void q(int i) {
+        Drawable background = this.S.getBackground();
+        if (background == null) {
+            this.e = i;
+            return;
+        }
+        Rect rect = this.P;
+        background.getPadding(rect);
+        this.e = rect.left + rect.right + i;
     }
 }

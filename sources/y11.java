@@ -1,41 +1,33 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.media.MediaDataSource;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class y11 extends e21 {
-    @Override // e21
-    public final float a() {
-        return 1.0f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class y11 extends MediaDataSource {
+    public final byte[] a;
+
+    public y11(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @Override // e21
-    public final float c() {
-        return 1.0f;
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.a.length;
     }
 
-    @Override // e21
-    public final int d() {
-        return R.raw.photo_blur;
-    }
-
-    @Override // e21
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override // e21
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskBlurer";
+    @Override // android.media.MediaDataSource
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
         }
-        if (i == 1) {
-            return "compositeWithMaskBlurer";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

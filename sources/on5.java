@@ -1,22 +1,40 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class on5 extends pn5 {
-    public final String x;
-    public final bv5 y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class on5 extends oy4 {
+    public final /* synthetic */ xn5 r;
 
-    public on5(String str, on5 on5Var, String str2, long j, int i, long j2, hu3 hu3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
-        super(str, on5Var, j, i, j2, hu3Var, str3, str4, j3, j4, z);
-        this.x = str2;
-        this.y = bv5.q(list);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public on5(xn5 xn5Var, Context context, int i) {
+        super(context, i);
+        this.r = xn5Var;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public on5(String str, long j, long j2, String str2, String str3) {
-        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, li9.e);
-        zu5 zu5Var = bv5.b;
+    @Override // oy4
+    public final void a(eo5 eo5Var) {
+        super.a(eo5Var);
+        this.r.D0();
+    }
+
+    @Override // oy4
+    public final void b() {
+        super.b();
+        this.r.D0();
+    }
+
+    @Override // oy4
+    public final void c(eo5 eo5Var) {
+        xn5 xn5Var = this.r;
+        if (eo5Var == xn5Var.b0) {
+            xn5Var.b0 = null;
+        }
+        if (eo5Var == xn5Var.c0) {
+            xn5Var.c0 = null;
+        }
+        super.c(eo5Var);
+        xn5Var.D0();
     }
 }

@@ -1,85 +1,63 @@
 // default package
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class un2 extends VideoPlayerHolderBase {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public class un2 extends SpannableString {
+    public static final /* synthetic */ int b = 0;
+    public volatile boolean a;
 
-    public /* synthetic */ un2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public un2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((vn2) this.b).p.o0;
-            default:
-                return super.needRepeat();
-        }
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                vn2 vn2Var = (vn2) obj;
-                vn2Var.f = true;
-                vn2Var.p.invalidate();
-                break;
-            default:
-                mqc mqcVar = (mqc) obj;
-                TextureView textureView = mqcVar.K;
-                if (textureView != null && !mqcVar.G) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new kcb(this, (byte) 24)).setDuration(200L);
-                    break;
-                }
-                break;
-        }
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                mqc mqcVar = (mqc) this.b;
-                un2 un2Var = mqcVar.I;
-                if (un2Var != null) {
-                    if (i != 4) {
-                        if (i == 1) {
-                            un2Var.play();
-                            break;
-                        }
-                    } else {
-                        un2Var.seekTo(0L);
-                        mqcVar.I.play();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onStateChanged(z, i);
-                break;
-        }
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                bm.f3(new tn2(this, i, i2, i3, (byte) 0));
-                break;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                break;
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanEnd(Object obj) {
+        if (this.a) {
+            return super.getSpanEnd(obj);
         }
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanFlags(Object obj) {
+        if (this.a) {
+            return super.getSpanFlags(obj);
+        }
+        return 0;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanStart(Object obj) {
+        if (this.a) {
+            return super.getSpanStart(obj);
+        }
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public Object[] getSpans(int i, int i2, Class cls) {
+        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
     }
 }

@@ -1,68 +1,51 @@
 // default package
 
-import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mw2 implements Runnable {
-    public final /* synthetic */ byte a = 1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class mw2 extends kkd {
     public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ mw2(tw2 tw2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = tw2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mw2(String str, ekd ekdVar, int i, byte b) {
+        super(str, ekdVar, i);
+        this.b = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+    @Override // kkd
+    public final void a() {
+        byte b = this.b;
+        ekd ekdVar = this.a;
         switch (b) {
             case 0:
-                ((tw2) obj5).h0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
-                break;
-            default:
-                sy6 sy6Var = (sy6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        sy6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
+                try {
+                    ekdVar.b();
                     break;
+                } catch (fkd e) {
+                    pp4 pp4Var = ekdVar.d;
+                    pp4Var.d(e);
+                    ArrayList arrayList = (ArrayList) pp4Var.r();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        oe5 oe5Var = (oe5) obj;
+                        try {
+                            try {
+                                cm.f3(new i17((Object) oe5Var.c, pp4Var.b, oe5Var.a, (Object) "connect error: ".concat(pe5.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            oe5Var.getClass();
+                        }
+                    }
+                    return;
                 }
+            default:
+                ekdVar.d();
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ mw2(sy6 sy6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = sy6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

@@ -6,20 +6,20 @@ import java.util.NavigableSet;
 import java.util.SortedMap;
 import java.util.SortedSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class h3 extends k3 implements NavigableSet {
-    public final /* synthetic */ up7 e;
+    public final /* synthetic */ pv7 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h3(up7 up7Var, NavigableMap navigableMap) {
-        super(up7Var, navigableMap);
-        this.e = up7Var;
+    public h3(pv7 pv7Var, NavigableMap navigableMap) {
+        super(pv7Var, navigableMap);
+        this.e = pv7Var;
     }
 
     @Override // java.util.NavigableSet
     public final Object ceiling(Object obj) {
-        return h().ceilingKey(obj);
+        return f().ceilingKey(obj);
     }
 
     @Override // java.util.NavigableSet
@@ -29,33 +29,33 @@ public final class h3 extends k3 implements NavigableSet {
 
     @Override // java.util.NavigableSet
     public final NavigableSet descendingSet() {
-        return new h3(this.e, h().descendingMap());
+        return new h3(this.e, f().descendingMap());
     }
 
     @Override // java.util.NavigableSet
     public final Object floor(Object obj) {
-        return h().floorKey(obj);
-    }
-
-    @Override // java.util.NavigableSet
-    public final NavigableSet headSet(Object obj, boolean z) {
-        return new h3(this.e, h().headMap(obj, z));
-    }
-
-    @Override // java.util.NavigableSet
-    public final Object higher(Object obj) {
-        return h().higherKey(obj);
+        return f().floorKey(obj);
     }
 
     @Override // k3
-    /* renamed from: i, reason: merged with bridge method [inline-methods] */
-    public final NavigableMap h() {
+    /* renamed from: g, reason: merged with bridge method [inline-methods] */
+    public final NavigableMap f() {
         return (NavigableMap) ((SortedMap) this.b);
     }
 
     @Override // java.util.NavigableSet
+    public final NavigableSet headSet(Object obj, boolean z) {
+        return new h3(this.e, f().headMap(obj, z));
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object higher(Object obj) {
+        return f().higherKey(obj);
+    }
+
+    @Override // java.util.NavigableSet
     public final Object lower(Object obj) {
-        return h().lowerKey(obj);
+        return f().lowerKey(obj);
     }
 
     @Override // java.util.NavigableSet
@@ -82,12 +82,12 @@ public final class h3 extends k3 implements NavigableSet {
 
     @Override // java.util.NavigableSet
     public final NavigableSet subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        return new h3(this.e, h().subMap(obj, z, obj2, z2));
+        return new h3(this.e, f().subMap(obj, z, obj2, z2));
     }
 
     @Override // java.util.NavigableSet
     public final NavigableSet tailSet(Object obj, boolean z) {
-        return new h3(this.e, h().tailMap(obj, z));
+        return new h3(this.e, f().tailMap(obj, z));
     }
 
     @Override // k3, java.util.SortedSet, java.util.NavigableSet

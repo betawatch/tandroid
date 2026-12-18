@@ -1,88 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class uw4 extends gb1 implements tw4, u36 {
-    private final int arity;
-    private final int flags;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-    public uw4(int i, Object obj, Class cls, String str, String str2, int i2) {
-        super(obj, cls, str, str2, (i2 & 1) == 1);
-        this.arity = i;
-        this.flags = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class uw4 extends FrameLayout implements df4, c6c {
+    public ShapeDrawable a;
+    public final f6c b;
+    public final pkb c;
+    public final TextView d;
+    public final fo0 e;
+
+    public uw4(Context context, f6c f6cVar) {
+        super(context);
+        this.e = new fo0(0, this, i83.h, 380L, false);
+        this.b = f6cVar;
+        pkb pkbVar = new pkb(f6cVar, context, false);
+        this.c = pkbVar;
+        addView(pkbVar, zdf.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 10.0f);
+        textView.setGravity(17);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setSingleLine();
+        addView(textView, zdf.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
+        updateColors();
     }
 
-    @Override // gb1
-    public s36 computeReflected() {
-        uh9.a.getClass();
-        return this;
-    }
-
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // df4
+    public final void L(int i, float f, float f2, ef4 ef4Var) {
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            shapeDrawable.setAlpha((int) (f * 255.0f));
         }
-        if (obj instanceof uw4) {
-            uw4 uw4Var = (uw4) obj;
-            return getName().equals(uw4Var.getName()) && getSignature().equals(uw4Var.getSignature()) && this.flags == uw4Var.flags && this.arity == uw4Var.arity && gy5.a(getBoundReceiver(), uw4Var.getBoundReceiver()) && gy5.a(getOwner(), uw4Var.getOwner());
+        invalidate();
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (z && this.a == null) {
+            this.a = j6c.Y(cm.M(10.0f), lq2.o(j6c.u0(j6c.Fl, this.b), 25));
         }
-        if (obj instanceof u36) {
-            return obj.equals(compute());
+        fo0 fo0Var = this.e;
+        if (fo0Var.f != z || z2) {
+            fo0Var.a(z, z2);
         }
-        return false;
     }
 
-    @Override // tw4
-    public int getArity() {
-        return this.arity;
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.Fl));
     }
 
-    @Override // gb1
-    public u36 getReflected() {
-        s36 compute = compute();
-        if (compute != this) {
-            return (u36) compute;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            fo0 fo0Var = this.e;
+            if (fo0Var.e > 0.0f) {
+                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
+                rw3.b(canvas, this.a, cm.U1(0.9f, 1.0f, fo0Var.e));
+            }
         }
-        throw new p03("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+        super.dispatchDraw(canvas);
     }
 
-    public int hashCode() {
-        return getSignature().hashCode() + ((getName().hashCode() + (getOwner() == null ? 0 : getOwner().hashCode() * 31)) * 31);
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.e.f;
     }
 
-    @Override // u36
-    public boolean isExternal() {
-        return getReflected().isExternal();
+    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.d.setText(tL_messages_stickerSet.set.short_name);
+        this.c.d(!tL_messages_stickerSet.documents.isEmpty() ? tL_messages_stickerSet.documents.get(0) : null, null, null, null, false, false);
     }
 
-    @Override // u36
-    public boolean isInfix() {
-        return getReflected().isInfix();
-    }
-
-    @Override // u36
-    public boolean isInline() {
-        return getReflected().isInline();
-    }
-
-    @Override // u36
-    public boolean isOperator() {
-        return getReflected().isOperator();
-    }
-
-    @Override // u36
-    public boolean isSuspend() {
-        return getReflected().isSuspend();
-    }
-
-    public String toString() {
-        s36 compute = compute();
-        if (compute != this) {
-            return compute.toString();
+    @Override // c6c
+    public final void updateColors() {
+        ShapeDrawable shapeDrawable = this.a;
+        f6c f6cVar = this.b;
+        if (shapeDrawable != null) {
+            j6c.A1(lq2.o(j6c.u0(j6c.Fl, f6cVar), 25), shapeDrawable);
+            this.a.setAlpha((int) (this.e.e * 255.0f));
+            invalidate();
         }
-        if ("<init>".equals(getName())) {
-            return "constructor (Kotlin reflection is not available)";
-        }
-        return "function " + getName() + " (Kotlin reflection is not available)";
+        this.d.setTextColor(lq2.o(j6c.u0(j6c.Fl, f6cVar), v18.F3));
+    }
+
+    @Override // df4
+    public final void z0(float f, int i) {
     }
 }

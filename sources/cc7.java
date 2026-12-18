@@ -1,18 +1,133 @@
 // default package
 
-import android.graphics.RectF;
+import android.util.Pair;
+import java.io.IOException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class cc7 {
-    public final byte a;
-    public final xub b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class cc7 implements wb7, bx3 {
+    public final ec7 a;
+    public final /* synthetic */ fc7 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cc7(int i, String str) {
-        this.a = i;
-        this.b = new xub(str, 14.0f, bm.o());
+    public cc7(fc7 fc7Var, ec7 ec7Var) {
+        this.b = fc7Var;
+        this.a = ec7Var;
+    }
+
+    @Override // bx3
+    public final void J(int i, sb7 sb7Var) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new bc7(this, b, (byte) 0));
+        }
+    }
+
+    @Override // wb7
+    public final void O(int i, sb7 sb7Var, im6 im6Var, k57 k57Var, int i2) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new tj7((Object) this, (Object) b, (Object) im6Var, (Object) k57Var, i2, (byte) 22));
+        }
+    }
+
+    @Override // bx3
+    public final void a(int i, sb7 sb7Var, Exception exc) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new qs6((Object) this, (Object) b, (Object) exc, (byte) 16));
+        }
+    }
+
+    public final Pair b(int i, sb7 sb7Var) {
+        sb7 sb7Var2;
+        ec7 ec7Var = this.a;
+        sb7 sb7Var3 = null;
+        if (sb7Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= ec7Var.c.size()) {
+                    sb7Var2 = null;
+                    break;
+                }
+                if (((sb7) ec7Var.c.get(i2)).d == sb7Var.d) {
+                    Object obj = sb7Var.a;
+                    Object obj2 = ec7Var.b;
+                    int i3 = fw8.n;
+                    sb7Var2 = sb7Var.a(Pair.create(obj2, obj));
+                    break;
+                }
+                i2++;
+            }
+            if (sb7Var2 == null) {
+                return null;
+            }
+            sb7Var3 = sb7Var2;
+        }
+        return Pair.create(Integer.valueOf(i + ec7Var.d), sb7Var3);
+    }
+
+    @Override // wb7
+    public final void i(int i, sb7 sb7Var, k57 k57Var) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new zb7(this, b, k57Var, (byte) 1));
+        }
+    }
+
+    @Override // wb7
+    public final void k(int i, sb7 sb7Var, k57 k57Var) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new zb7(this, b, k57Var, (byte) 0));
+        }
+    }
+
+    @Override // bx3
+    public final void m(int i, sb7 sb7Var, c5g c5gVar) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new qs6((Object) this, (Object) b, (Object) c5gVar, (byte) 15));
+        }
+    }
+
+    @Override // bx3
+    public final void o(int i, sb7 sb7Var, int i2) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new fj4((Object) this, (Object) b, i2, (byte) 9));
+        }
+    }
+
+    @Override // wb7
+    public final void t(int i, sb7 sb7Var, im6 im6Var, k57 k57Var) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new ac7(this, b, im6Var, k57Var, (byte) 0));
+        }
+    }
+
+    @Override // wb7
+    public final void v(int i, sb7 sb7Var, im6 im6Var, k57 k57Var) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new ac7(this, b, im6Var, k57Var, (byte) 1));
+        }
+    }
+
+    @Override // wb7
+    public final void x(int i, sb7 sb7Var, im6 im6Var, k57 k57Var, IOException iOException, boolean z) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new una((Object) this, (Object) b, (Object) im6Var, (Object) k57Var, (Serializable) iOException, z, (byte) 10));
+        }
+    }
+
+    @Override // bx3
+    public final void z(int i, sb7 sb7Var) {
+        Pair b = b(i, sb7Var);
+        if (b != null) {
+            this.b.j.f(new bc7(this, b, (byte) 1));
+        }
     }
 }

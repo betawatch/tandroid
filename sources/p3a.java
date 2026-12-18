@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface p3a {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
 
-    void onScrollProgress(int i, int i2, int i3, int i4);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class p3a {
+    public final ByteBuffer a;
+    public final MediaCodec.BufferInfo b;
+
+    public p3a(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = byteBuffer;
+        this.b = bufferInfo;
+    }
 }

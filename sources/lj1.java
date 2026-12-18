@@ -1,50 +1,19 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lj1 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sj1 b;
+public final class lj1 extends zha {
+    public final /* synthetic */ ck1 e;
 
-    public /* synthetic */ lj1(sj1 sj1Var, byte b) {
-        this.a = b;
-        this.b = sj1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lj1(ck1 ck1Var, kj1 kj1Var) {
+        super(kj1Var);
+        this.e = ck1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 1;
-        sj1 sj1Var = this.b;
-        switch (b) {
-            case 0:
-                sj1Var.g0(view);
-                break;
-            case 1:
-                sj1Var.w.n(sj1Var.y != null, new jj1(sj1Var, b2), new o1(sj1Var, (byte) 11), 0);
-                sj1Var.K.I(0);
-                sj1Var.K.L(43);
-                sj1Var.h.d();
-                break;
-            case 2:
-                if (!sj1Var.k0) {
-                    sj1Var.l0();
-                    break;
-                } else if (sj1Var.b0) {
-                    sj1Var.b0 = false;
-                    sj1Var.n0();
-                    break;
-                }
-                break;
-            default:
-                if (!sj1Var.b0) {
-                    sj1Var.b0 = true;
-                    sj1Var.n0();
-                    break;
-                }
-                break;
-        }
+    @Override // zha, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.U = null;
     }
 }

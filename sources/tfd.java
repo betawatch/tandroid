@@ -1,37 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tfd {
-    public final byte a;
-    public final long b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tfd implements yvc {
+    public final /* synthetic */ vfd a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tfd(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ tfd(vfd vfdVar, boolean z, long j) {
+        this.a = vfdVar;
+        this.b = z;
+        this.c = j;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof tfd)) {
-            return false;
-        }
-        tfd tfdVar = (tfd) obj;
-        return this.a == tfdVar.a && this.b == tfdVar.b;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return g37.p(sb, this.b, "}");
+    @Override // yvc
+    public final void a(Object obj) {
+        this.a.q0(this.c, (String) obj, this.b);
     }
 }

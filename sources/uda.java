@@ -1,85 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class uda implements im1 {
-    @Override // im1
-    public final boolean S(lm1 lm1Var, float f, float f2) {
-        return false;
+public final class uda extends iq5 {
+    public final /* synthetic */ io3 i0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uda(io3 io3Var, bn9 bn9Var, Activity activity, int i) {
+        super(bn9Var, activity, i);
+        this.i0 = io3Var;
     }
 
-    @Override // im1
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // im1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // im1
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // im1
-    public final e v() {
-        return null;
-    }
-
-    @Override // im1
-    public final void A(long j) {
-    }
-
-    @Override // im1
-    public final void F(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void I(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void L(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void n(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void s(lm1 lm1Var) {
-    }
-
-    @Override // im1
-    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // im1
-    public final void o(lm1 lm1Var, String str) {
-    }
-
-    @Override // im1
-    public final void z(lm1 lm1Var, int i) {
-    }
-
-    @Override // im1
-    public final void M(vb2 vb2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // im1
-    public final void O(lm1 lm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // im1
-    public final void p(lm1 lm1Var, int i, int i2) {
-    }
-
-    @Override // im1
-    public final void y(lm1 lm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // ksc
+    public final void O(boolean z) {
+        super.O(z);
+        qda qdaVar = this.i0.y0;
+        qdaVar.e(false, z);
+        qdaVar.d.setText(on6.M0(2131747777, null));
+        qdaVar.e.setVisibility(8);
     }
 }

@@ -1,42 +1,49 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class aj7 {
-    public final String a;
-    public final String[] b;
-    public final String c;
-    public int d;
+public final class aj7 extends db2 {
+    public final /* synthetic */ ej7 E0;
 
-    public aj7(String str, String[] strArr, String str2) {
-        this.a = str;
-        this.b = strArr;
-        this.c = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aj7(ej7 ej7Var, Context context) {
+        super(context, null, false, null);
+        this.E0 = ej7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof aj7) {
-            return this.a.equals(((aj7) obj).a);
+    @Override // db2, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        ej7 ej7Var = this.E0;
+        ej7Var.a0.h0(ej7Var.f0.getAvatarImageView().getX(), ej7Var.f0.getAvatarImageView().getY(), ej7Var.f0.getAvatarImageView().getWidth(), ej7Var.f0.getAvatarImageView().getHeight());
+        if (ej7Var.c0) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, ej7Var.a0.q(), ej7Var.a0.r());
+            ej7Var.a0.g(canvas);
+            canvas.restore();
         }
-        return false;
+        if (ej7Var.b0) {
+            int q = (int) (ej7Var.a0.q() - (j6c.R0.getIntrinsicWidth() / 2));
+            int r = (int) (ej7Var.a0.r() - (j6c.R0.getIntrinsicHeight() / 2));
+            Drawable drawable = j6c.R0;
+            drawable.setBounds(q, r, drawable.getIntrinsicWidth() + q, j6c.R0.getIntrinsicHeight() + r);
+            j6c.R0.draw(canvas);
+        }
     }
 
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.d);
-        serializedData.writeInt32(0);
-        serializedData.writeString(this.a);
-        String[] strArr = this.b;
-        serializedData.writeInt32(strArr != null ? strArr.length : 0);
-        if (strArr != null) {
-            for (String str : strArr) {
-                serializedData.writeString(str);
-            }
-        }
-        serializedData.writeString(this.c);
-        return Utilities.f(serializedData.toByteArray());
+    @Override // db2, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.E0.a0.H();
+    }
+
+    @Override // db2, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.E0.a0.J();
     }
 }

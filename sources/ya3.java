@@ -1,26 +1,115 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import java.io.File;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ya3 extends rz2 {
-    public jb3 a;
-    public mq7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ jb3 d;
-    public int e;
+public final class ya3 extends gyb implements xz4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ya3(jb3 jb3Var, rz2 rz2Var) {
-        super(rz2Var);
-        this.d = jb3Var;
+    public /* synthetic */ ya3(Object obj, v03 v03Var, byte b) {
+        super(1, v03Var);
+        this.a = b;
+        this.c = obj;
     }
 
-    @Override // yg0
+    @Override // jh0
+    public final v03 create(v03 v03Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return new ya3((u0b) obj, v03Var, (byte) 0);
+            default:
+                return new ya3((lc3) obj, v03Var, (byte) 1);
+        }
+    }
+
+    @Override // xz4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        v03 v03Var = (v03) obj;
+        switch (b) {
+        }
+        return ((ya3) create(v03Var)).invokeSuspend(fscVar);
+    }
+
+    @Override // jh0
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(this);
+        byte b = this.a;
+        Object obj2 = this.c;
+        r13 r13Var = r13.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                fsc fscVar = fsc.a;
+                if (z) {
+                    if (z) {
+                        wjf.b(obj);
+                        return fscVar;
+                    }
+                    wzb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                wjf.b(obj);
+                u0b u0bVar = (u0b) obj2;
+                this.b = true;
+                SharedPreferences.Editor edit = ((SharedPreferences) u0bVar.e.getValue()).edit();
+                LinkedHashSet linkedHashSet = u0bVar.f;
+                if (linkedHashSet == null) {
+                    edit.clear();
+                } else {
+                    Iterator it = linkedHashSet.iterator();
+                    while (it.hasNext()) {
+                        edit.remove((String) it.next());
+                    }
+                }
+                if (!edit.commit()) {
+                    nn6.o("Unable to delete migrated keys from SharedPreferences.");
+                    return null;
+                }
+                if (((SharedPreferences) u0bVar.e.getValue()).getAll().isEmpty()) {
+                    Context context = u0bVar.c;
+                    String str = u0bVar.d;
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        s0b.a(context, str);
+                    } else {
+                        File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
+                        File file2 = new File(file.getPath() + ".bak");
+                        file.delete();
+                        file2.delete();
+                    }
+                }
+                if (linkedHashSet != null) {
+                    linkedHashSet.clear();
+                }
+                if (fscVar == r13Var) {
+                    return r13Var;
+                }
+                return fscVar;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    wjf.b(obj);
+                    this.b = true;
+                    Object invoke = ((lc3) obj2).invoke(this);
+                    return invoke == r13Var ? r13Var : invoke;
+                }
+                if (z2) {
+                    wjf.b(obj);
+                    return obj;
+                }
+                wzb.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+        }
     }
 }

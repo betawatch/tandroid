@@ -1,135 +1,49 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ae9 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
-    public long g;
-    public long h;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ae9 implements Parcelable {
 
-    public static ae9 b(String str) {
-        if (str == null) {
-            str = "";
-        }
-        ae9 ae9Var = new ae9();
-        if (!str.startsWith("animated_")) {
-            ae9Var.f = str;
-            ae9Var.h = str.hashCode();
-            return ae9Var;
-        }
-        try {
-            long parseLong = Long.parseLong(str.substring(9));
-            ae9Var.g = parseLong;
-            ae9Var.h = parseLong;
-            return ae9Var;
-        } catch (Exception unused) {
-            ae9Var.f = str;
-            ae9Var.h = str.hashCode();
-            return ae9Var;
-        }
-    }
+    /* JADX INFO: Fake field, exist only in values array */
+    ae9 EF5;
+    public static final /* synthetic */ ae9[] a = {new ae9("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<ae9> CREATOR = new pzd((byte) 1);
 
-    public static ae9 c(TLRPC.TL_availableReaction tL_availableReaction) {
-        ae9 ae9Var = new ae9();
-        ae9Var.f = tL_availableReaction.reaction;
-        ae9Var.h = r3.hashCode();
-        return ae9Var;
-    }
-
-    public static ae9 d(TLRPC.Reaction reaction) {
-        ae9 ae9Var = new ae9();
-        if (reaction instanceof TLRPC.TL_reactionPaid) {
-            ae9Var.a = true;
-            return ae9Var;
-        }
-        if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            ae9Var.f = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
-            ae9Var.h = r3.hashCode();
-            return ae9Var;
-        }
-        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-            long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
-            ae9Var.g = j;
-            ae9Var.h = j;
-        }
-        return ae9Var;
-    }
-
-    public static ae9 e(TLRPC.TL_availableEffect tL_availableEffect) {
-        ae9 ae9Var = new ae9();
-        ae9Var.b = true;
-        long j = tL_availableEffect.id;
-        ae9Var.c = j;
-        ae9Var.e = tL_availableEffect.effect_animation_id == 0;
-        ae9Var.g = tL_availableEffect.effect_sticker_id;
-        ae9Var.h = j;
-        ae9Var.d = tL_availableEffect.premium_required;
-        ae9Var.f = tL_availableEffect.emoticon;
-        return ae9Var;
-    }
-
-    public final ae9 a() {
-        String V;
-        long j = this.g;
-        return (j == 0 || (V = db7.V(qm.e(ilc.t0, j), null, null)) == null) ? this : b(V);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ae9.class == obj.getClass()) {
-            ae9 ae9Var = (ae9) obj;
-            if (this.g == ae9Var.g && Objects.equals(this.f, ae9Var.f)) {
-                return true;
+    public static ae9 a(String str) {
+        for (ae9 ae9Var : values()) {
+            ae9Var.getClass();
+            if (str.equals("public-key")) {
+                return ae9Var;
             }
         }
-        return false;
+        throw new zd9(ny6.m("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public final boolean f(TLRPC.Reaction reaction) {
-        return reaction instanceof TLRPC.TL_reactionEmoji ? TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f) : (reaction instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == this.g;
+    public static ae9 valueOf(String str) {
+        return (ae9) Enum.valueOf(ae9.class, str);
     }
 
-    public final TLRPC.Reaction g() {
-        if (this.a) {
-            return new TLRPC.TL_reactionPaid();
-        }
-        if (this.f != null) {
-            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-            tL_reactionEmoji.emoticon = this.f;
-            return tL_reactionEmoji;
-        }
-        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
-        tL_reactionCustomEmoji.document_id = this.g;
-        return tL_reactionCustomEmoji;
+    public static ae9[] values() {
+        return (ae9[]) a.clone();
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.f, Long.valueOf(this.g));
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
+    @Override // java.lang.Enum
     public final String toString() {
-        TLRPC.Document e;
-        if (!TextUtils.isEmpty(this.f)) {
-            return this.f;
-        }
-        long j = this.g;
-        if (j != 0 && (e = qm.e(ilc.t0, j)) != null) {
-            return db7.V(e, null, null);
-        }
-        StringBuilder sb = new StringBuilder("VisibleReaction{");
-        sb.append(this.g);
-        sb.append(", ");
-        return o40.l(sb, this.f, "}");
+        return "public-key";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

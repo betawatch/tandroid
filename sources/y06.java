@@ -1,187 +1,50 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class y06 {
-    public static final ei3 c = new ei3(1);
-    public static final ei3 d = new ei3(2);
-    public final /* synthetic */ byte a;
-    public int b;
+public final class y06 extends el2 {
+    public final o51 s;
+    public yk2 w;
+    public long x;
+    public volatile boolean y;
 
-    public y06() {
-        this.a = (byte) 0;
-        this.b = -1;
+    public y06(ib3 ib3Var, ob3 ob3Var, ew4 ew4Var, int i, Object obj, o51 o51Var) {
+        super(ib3Var, ob3Var, 2, ew4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
+        this.s = o51Var;
     }
 
-    public static int c(int i, int i2) {
-        int i3 = i & 789516;
-        if (i3 == 0) {
-            return i;
+    @Override // nm6
+    public final void a() {
+        if (this.x == 0) {
+            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
         }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 << 1;
-            i4 |= (-789517) & i5;
-            i3 = i5 & 789516;
-        }
-        return i4 | (i3 << 2);
-    }
-
-    public static String e(int i) {
-        return "" + ((char) ((i >> 24) & uv7.d4)) + ((char) ((i >> 16) & uv7.d4)) + ((char) ((i >> 8) & uv7.d4)) + ((char) (i & uv7.d4));
-    }
-
-    public static int m(int i, int i2) {
-        return i2 | i | (i2 << 8) | (i << 16);
-    }
-
-    public static void t(StringBuilder sb) {
-        sb.delete(0, sb.length());
-    }
-
-    public void a(RecyclerView recyclerView, hh9 hh9Var) {
-        View view = hh9Var.a;
-        Object tag = view.getTag();
-        if (tag instanceof Float) {
-            float floatValue = ((Float) tag).floatValue();
-            WeakHashMap weakHashMap = vrc.a;
-            nrc.h(view, floatValue);
-        }
-        view.setTag(null);
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
-    }
-
-    public int b(int i, int i2) {
-        int i3 = i & 3158064;
-        if (i3 == 0) {
-            return i;
-        }
-        int i4 = i & (~i3);
-        if (i2 != 0) {
-            int i5 = i3 >> 1;
-            i4 |= (-3158065) & i5;
-            i3 = i5 & 3158064;
-        }
-        return i4 | (i3 >> 2);
-    }
-
-    public long d(RecyclerView recyclerView, int i, float f, float f2) {
-        qg9 itemAnimator = recyclerView.getItemAnimator();
-        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
-    }
-
-    public int f(RecyclerView recyclerView, hh9 hh9Var) {
-        return hh9Var.f != 3 ? m(0, 0) : m(3, 0);
-    }
-
-    public float h() {
-        return 0.5f;
-    }
-
-    public final int j(int i, int i2, long j) {
-        int i3 = this.b;
-        if (i3 == -1) {
-            i3 = bm.M(20.0f);
-            this.b = i3;
-        }
-        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
-        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
-    }
-
-    public boolean k() {
-        return true;
-    }
-
-    public boolean l() {
-        return !(this instanceof sx3);
-    }
-
-    public void n(Canvas canvas, RecyclerView recyclerView, hh9 hh9Var, float f, float f2, int i, boolean z) {
-        View view = hh9Var.a;
-        if (z && view.getTag() == null) {
-            WeakHashMap weakHashMap = vrc.a;
-            Float valueOf = Float.valueOf(nrc.e(view));
-            int childCount = recyclerView.getChildCount();
-            float f3 = 0.0f;
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = recyclerView.getChildAt(i2);
-                if (childAt != view) {
-                    WeakHashMap weakHashMap2 = vrc.a;
-                    float e = nrc.e(childAt);
-                    if (e > f3) {
-                        f3 = e;
+        try {
+            ob3 b = this.b.b(this.x);
+            sjb sjbVar = this.r;
+            tf3 tf3Var = new tf3(sjbVar, b.e, sjbVar.open(b));
+            while (!this.y) {
+                try {
+                    int b2 = this.s.a.b(tf3Var, o51.s);
+                    boolean z = false;
+                    nif.q(b2 != 1);
+                    if (b2 == 0) {
+                        z = true;
                     }
+                    if (!z) {
+                        break;
+                    }
+                } finally {
+                    this.x = tf3Var.d - this.b.e;
+                    this.s.a();
                 }
             }
-            nrc.h(view, f3 + 1.0f);
-            view.setTag(valueOf);
-        }
-        view.setTranslationX(f);
-        view.setTranslationY(f2);
-    }
-
-    public abstract boolean o(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2);
-
-    public void p(RecyclerView recyclerView, hh9 hh9Var, hh9 hh9Var2, int i, int i2, int i3) {
-        View view = hh9Var2.a;
-        sg9 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof qb6) {
-            ((qb6) layoutManager).a1(hh9Var.a, view, i2, i3);
-            return;
-        }
-        if (layoutManager.d()) {
-            if (sg9.w(view) <= recyclerView.getPaddingLeft()) {
-                recyclerView.A0(i);
-            }
-            if (sg9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
-                recyclerView.A0(i);
-            }
-        }
-        if (layoutManager.e()) {
-            if (sg9.y(view) <= recyclerView.getPaddingTop()) {
-                recyclerView.A0(i);
-            }
-            if (sg9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
-                recyclerView.A0(i);
-            }
+        } finally {
+            o3f.a(this.r);
         }
     }
 
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return e(this.b);
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ y06(int i, byte b) {
-        this.a = b;
-        this.b = i;
-    }
-
-    public y06 s() {
-        return this;
-    }
-
-    public float g(float f) {
-        return f;
-    }
-
-    public float i(float f) {
-        return f;
-    }
-
-    public void r(hh9 hh9Var) {
-    }
-
-    public void q(hh9 hh9Var, int i) {
+    @Override // nm6
+    public final void g() {
+        this.y = true;
     }
 }

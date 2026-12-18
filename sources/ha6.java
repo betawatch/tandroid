@@ -1,34 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ha6 implements ValueAnimator.AnimatorUpdateListener {
+public final class ha6 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ka6 b;
-    public final /* synthetic */ ja6 c;
+    public final /* synthetic */ ra6 b;
 
-    public /* synthetic */ ha6(ka6 ka6Var, ja6 ja6Var, byte b) {
+    public /* synthetic */ ha6(ra6 ra6Var, byte b) {
         this.a = b;
-        this.b = ka6Var;
-        this.c = ja6Var;
+        this.b = ra6Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ja6 ja6Var = this.c;
-        ka6 ka6Var = this.b;
+        ra6 ra6Var = this.b;
         switch (b) {
             case 0:
-                ja6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ka6Var.invalidate();
+                ra6Var.N1.setTranslationY(0.0f);
                 break;
             default:
-                ka6Var.getClass();
-                ja6Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ka6Var.invalidate();
+                ra6Var.Q1 = false;
+                ra6Var.N1.setTranslationY(0.0f);
+                ra6Var.d0();
                 break;
         }
     }

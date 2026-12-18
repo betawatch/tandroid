@@ -1,76 +1,48 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bbd implements Continuation {
-    public static /* synthetic */ void b() {
-        throw new UnsupportedOperationException();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class bbd implements r18 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ gr5 c;
+
+    public bbd(int i, TL_wallet.walletTransaction[] wallettransactionArr, gr5 gr5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = gr5Var;
     }
 
-    public static /* synthetic */ void c(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static /* synthetic */ void d(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static /* synthetic */ void e(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static /* synthetic */ void f(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static /* synthetic */ void g(Throwable th) {
-        throw new ks2(th);
-    }
-
-    public static /* synthetic */ void h() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static /* synthetic */ void i(String str) {
-        throw new oje(str);
-    }
-
-    public static /* synthetic */ void j(String str) {
-        throw new zzsx(str);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        Task forException;
-        String message;
-        task.getClass();
-        ah4 ah4Var = ah4.e;
-        boolean isSuccessful = task.isSuccessful();
-        vi0 vi0Var = bgd.b;
-        if (isSuccessful) {
-            vi0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(ah4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == v18.e4 || i == v18.f4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 >= size) {
+                    wallettransaction = null;
+                    break;
+                }
+                Object obj = arrayList.get(i3);
+                i3++;
+                wallettransaction = (TL_wallet.walletTransaction) obj;
+                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                if (wallettransaction == wallettransaction2 || c.A0(wallettransaction2, wallettransaction)) {
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
         }
-        Log.e(vi0Var.b, vi0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception == null || (message = exception.getMessage()) == null || knb.f(0, 2, message, "test_number_token is invalid") < 0) {
-            forException = Tasks.forException(new fm4(exception instanceof bp ? ((bp) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
-        } else {
-            vi0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new fm4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        }
-        forException.getClass();
-        return forException;
     }
 }

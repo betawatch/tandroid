@@ -1,15 +1,29 @@
 // default package
 
-import android.os.CancellationSignal;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kc1 implements ey3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qc1 b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class kc1 {
-    public static void a(CancellationSignal cancellationSignal) {
-        cancellationSignal.cancel();
+    public /* synthetic */ kc1(qc1 qc1Var, byte b) {
+        this.a = b;
+        this.b = qc1Var;
     }
 
-    public static CancellationSignal b() {
-        return new CancellationSignal();
+    @Override // ey3
+    public final void a(j7b j7bVar, float f, float f2) {
+        byte b = this.a;
+        qc1 qc1Var = this.b;
+        switch (b) {
+            case 0:
+                qc1Var.g0 = qc1Var.S ? f / 500.0f : 1.0f - (f / 500.0f);
+                qc1Var.fragmentView.invalidate();
+                break;
+            default:
+                qc1Var.J = f / 500.0f;
+                qc1Var.fragmentView.invalidate();
+                break;
+        }
     }
 }

@@ -1,11 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class xrc {
-    public static final /* synthetic */ int a = 0;
+public final class xrc implements g13, h13 {
+    public static final xrc a = new xrc();
 
-    static {
-        rdd.b.g();
+    @Override // i13
+    public final Object fold(Object obj, l05 l05Var) {
+        return l05Var.invoke(obj, this);
+    }
+
+    @Override // i13
+    public final g13 get(h13 h13Var) {
+        return f0f.a(this, h13Var);
+    }
+
+    @Override // i13
+    public final i13 minusKey(h13 h13Var) {
+        return f0f.b(this, h13Var);
+    }
+
+    @Override // i13
+    public final i13 plus(i13 i13Var) {
+        return f0f.c(this, i13Var);
+    }
+
+    @Override // g13
+    public final h13 getKey() {
+        return this;
     }
 }

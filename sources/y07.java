@@ -1,68 +1,116 @@
 // default package
 
-import android.view.animation.Animation;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class y07 implements Animation.AnimationListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i17 b;
+public final class y07 extends Binder implements ov5 {
+    public final WeakReference a;
 
-    public /* synthetic */ y07(i17 i17Var, byte b) {
-        this.a = b;
-        this.b = i17Var;
+    public y07(x67 x67Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(x67Var);
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationEnd(Animation animation) {
-        switch (this.a) {
-            case 0:
-                this.b.j(true);
-                break;
+    @Override // ov5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        x67 x67Var = (x67) this.a.get();
+        if (x67Var != null) {
+            x67Var.e(2, playbackStateCompat, null);
         }
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationRepeat(Animation animation) {
-        byte b = this.a;
+    @Override // ov5
+    public final void g(int i) {
+        x67 x67Var = (x67) this.a.get();
+        if (x67Var != null) {
+            x67Var.e(9, Integer.valueOf(i), null);
+        }
     }
 
-    @Override // android.view.animation.Animation.AnimationListener
-    public final void onAnimationStart(Animation animation) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                i17 i17Var = this.b;
-                OverlayListView overlayListView = i17Var.V;
-                ArrayList arrayList = overlayListView.a;
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    d38 d38Var = (d38) obj;
-                    if (!d38Var.j) {
-                        d38Var.i = overlayListView.getDrawingTime();
-                        d38Var.j = true;
-                    }
+    @Override // ov5
+    public final void i(int i) {
+        x67 x67Var = (x67) this.a.get();
+        if (x67Var != null) {
+            x67Var.e(12, Integer.valueOf(i), null);
+        }
+    }
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) dbf.a(parcel, Bundle.CREATOR);
+                x67 x67Var = (x67) this.a.get();
+                if (x67Var != null) {
+                    x67Var.e(1, readString, bundle);
                 }
-                i17Var.V.postDelayed(i17Var.F0, i17Var.y0);
-                break;
+                return true;
+            case 2:
+                wd5.i();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) dbf.a(parcel, PlaybackStateCompat.CREATOR));
+                return true;
+            case 4:
+                wd5.i();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                wd5.i();
+                return false;
+            case 6:
+                wd5.i();
+                return false;
+            case 7:
+                wd5.i();
+                return false;
+            case 8:
+                wd5.i();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                return true;
+            case 10:
+                parcel.readInt();
+                return true;
+            case 11:
+                boolean z = parcel.readInt() != 0;
+                x67 x67Var2 = (x67) this.a.get();
+                if (x67Var2 != null) {
+                    x67Var2.e(11, Boolean.valueOf(z), null);
+                }
+                return true;
+            case 12:
+                i(parcel.readInt());
+                return true;
+            case 13:
+                x67 x67Var3 = (x67) this.a.get();
+                if (x67Var3 != null) {
+                    x67Var3.e(13, null, null);
+                }
+                return true;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
         }
     }
 
-    private final void a(Animation animation) {
-    }
-
-    private final void b(Animation animation) {
-    }
-
-    private final void c(Animation animation) {
-    }
-
-    private final void d(Animation animation) {
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

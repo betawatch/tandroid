@@ -1,40 +1,68 @@
 // default package
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class yta implements Callable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class yta {
+    public static final Matrix e = new Matrix();
+    public static final float[] f = new float[4];
+    public final Shader.TileMode a;
+    public WeakReference b;
+    public boolean c;
+    public BitmapShader d;
 
-    public /* synthetic */ yta(hn7 hn7Var, vw5 vw5Var) {
-        this.b = hn7Var;
-        this.c = vw5Var;
+    public yta(Shader.TileMode tileMode) {
+        this.a = tileMode;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return (aua) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
-            default:
-                int i = dff.a;
-                cif.M3();
-                int i2 = yhf.a;
-                cif.M3();
-                int i3 = dff.a;
-                return ((hn7) obj2).b.h((vw5) obj);
+    public static boolean a(float f2) {
+        return Math.abs(f2 - 1.0f) <= 1.0E-4f;
+    }
+
+    public static void d(Matrix matrix, float[] fArr) {
+        Matrix matrix2 = e;
+        matrix.invert(matrix2);
+        float[] fArr2 = f;
+        fArr2[0] = 0.0f;
+        fArr2[1] = 0.0f;
+        fArr2[2] = 1.0f;
+        fArr2[3] = 1.0f;
+        matrix2.mapPoints(fArr2);
+        fArr[0] = fArr2[2] - fArr2[0];
+        fArr[1] = fArr2[3] - fArr2[1];
+        fArr[2] = fArr2[0];
+        fArr[3] = fArr2[1];
+    }
+
+    public final void b(boolean z) {
+        if (this.c != z) {
+            this.c = z;
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader == null || Build.VERSION.SDK_INT < 33) {
+                return;
+            }
+            bitmapShader.setFilterMode(z ? 1 : 2);
         }
     }
 
-    public yta(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
+    public final boolean c(Bitmap bitmap) {
+        WeakReference weakReference;
+        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
+            return false;
+        }
+        this.b = new WeakReference(bitmap);
+        Shader.TileMode tileMode = this.a;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        this.d = bitmapShader;
+        if (Build.VERSION.SDK_INT >= 33) {
+            bitmapShader.setFilterMode(this.c ? 1 : 2);
+        }
+        return true;
     }
 }

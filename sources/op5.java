@@ -1,34 +1,42 @@
 // default package
 
-import java.io.InputStream;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class op5 extends o10 {
-    public static String b(int i, int i2, byte[] bArr) {
-        try {
-            String str = new String(bArr, i, i2, "ISO-8859-1");
-            int indexOf = str.indexOf(0);
-            return indexOf < 0 ? str : str.substring(0, indexOf);
-        } catch (Exception unused) {
-            return "";
-        }
+public final /* synthetic */ class op5 implements tu3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ op5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static boolean c(InputStream inputStream) {
-        boolean z;
-        inputStream.mark(3);
-        try {
-            if (inputStream.read() == 84 && inputStream.read() == 65) {
-                if (inputStream.read() == 71) {
-                    z = true;
-                    return z;
+    @Override // tu3
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                pp5 pp5Var = (pp5) this.b;
+                pp5Var.c.removeCallbacks((ibc) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                mv7 mv7Var = (mv7) this.c;
+                synchronized (nv7.b) {
+                    LinkedHashMap linkedHashMap = nv7.c;
+                    nv7 nv7Var = (nv7) linkedHashMap.get(str);
+                    if (nv7Var != null) {
+                        nv7Var.a.remove(mv7Var);
+                        if (nv7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            nv7Var.stopWatching();
+                        }
+                    }
                 }
-            }
-            z = false;
-            return z;
-        } finally {
-            inputStream.reset();
+                return;
         }
     }
 }

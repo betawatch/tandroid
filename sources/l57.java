@@ -1,168 +1,80 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_ephemeral;
-import org.webrtc.MediaSource;
-import org.webrtc.MediaStream;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l57 implements w57, ew2, NativeLifecycleLock.NativePointerCallable, Vector.TLDeserializer, idc, gs5, CallAudioDevice.SamplesCallback {
-    public final /* synthetic */ byte a;
+public final class l57 extends c4 {
+    public final MediaInfo a;
+    public final c67 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final jq6 H = new jq6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<l57> CREATOR = new k6e(9);
 
-    public static /* synthetic */ void a(Object obj) {
-        throw new AssertionError(obj);
+    public l57(MediaInfo mediaInfo, c67 c67Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = c67Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
     }
 
-    @Override // ew2
-    public final void accept(Object obj) {
-        lp8 lp8Var = (lp8) obj;
-        switch (this.a) {
-            case 1:
-                lp8Var.a0();
-                break;
-            case 2:
-            case 5:
-            case 7:
-            case 11:
-            default:
-                lp8Var.stop();
-                break;
-            case 3:
-                lp8Var.E();
-                break;
-            case 4:
-                lp8Var.a();
-                break;
-            case 6:
-                lp8Var.t();
-                break;
-            case 8:
-                lp8Var.f();
-                break;
-            case 9:
-                lp8Var.L0();
-                break;
-            case 10:
-                lp8Var.S();
-                break;
-            case 12:
-                lp8Var.K0();
-                break;
-            case 13:
-                lp8Var.J0();
-                break;
-        }
-    }
-
-    @Override // idc
-    public final Object apply(Object obj) {
-        hm7 hm7Var = (hm7) obj;
-        hm7Var.getClass();
-        z59 z59Var = r59.a;
-        z59Var.getClass();
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            z59Var.b(hm7Var, byteArrayOutputStream);
-        } catch (IOException unused) {
-        }
-        return byteArrayOutputStream.toByteArray();
-    }
-
-    @Override // gs5
-    public final boolean b(int i, int i2, int i3, int i4, int i5) {
-        if (i2 == 67 && i3 == 79 && i4 == 77 && (i5 == 77 || i == 2)) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (i2 == 77 && i3 == 76 && i4 == 76) {
-            return i5 == 84 || i == 2;
+        if (!(obj instanceof l57)) {
+            return false;
         }
-        return false;
+        l57 l57Var = (l57) obj;
+        return t86.a(this.n, l57Var.n) && ghf.a(this.a, l57Var.a) && ghf.a(this.b, l57Var.b) && ghf.a(this.c, l57Var.c) && this.d == l57Var.d && this.e == l57Var.e && Arrays.equals(this.f, l57Var.f) && ghf.a(this.r, l57Var.r) && ghf.a(this.s, l57Var.s) && ghf.a(this.w, l57Var.w) && ghf.a(this.x, l57Var.x) && this.y == l57Var.y;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaSource.State lambda$state$1;
-        String lambda$getId$11;
-        Boolean lambda$enabled$2;
-        MediaStreamTrack.State lambda$state$4;
-        String lambda$kind$1;
-        String lambda$id$0;
-        switch (this.a) {
-            case 16:
-                lambda$state$1 = MediaSource.lambda$state$1(j);
-                return lambda$state$1;
-            case 17:
-                lambda$getId$11 = MediaStream.lambda$getId$11(j);
-                return lambda$getId$11;
-            case 18:
-                lambda$enabled$2 = MediaStreamTrack.lambda$enabled$2(j);
-                return lambda$enabled$2;
-            case 19:
-                lambda$state$4 = MediaStreamTrack.lambda$state$4(j);
-                return lambda$state$4;
-            case 20:
-                lambda$kind$1 = MediaStreamTrack.lambda$kind$1(j);
-                return lambda$kind$1;
-            default:
-                lambda$id$0 = MediaStreamTrack.lambda$id$0(j);
-                return lambda$id$0;
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
     }
 
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 22:
-                return TLRPC.Peer.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TL_account.WebBrowserSettings.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.MessageEntity.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TL_ephemeral.EphemeralMessage.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    @Override // w57
-    public final Object k(g47 g47Var, d37 d37Var, int i) {
-        switch (this.a) {
-            case 0:
-                g47Var.getClass();
-                throw new ClassCastException();
-            case 2:
-                g47Var.getClass();
-                throw new ClassCastException();
-            case 5:
-                g47Var.getClass();
-                throw new ClassCastException();
-            case 7:
-                g47Var.getClass();
-                throw new ClassCastException();
-            default:
-                wuf wufVar = g47Var.e;
-                g47Var.q(d37Var);
-                wufVar.getClass();
-                return rye.c(new pja(-6));
-        }
-    }
-
-    @Override // org.telegram.messenger.voip.CallAudioDevice.SamplesCallback
-    public final void onSamples(byte[] bArr, int i, int i2) {
-        NativeInstance.onRecordedSamples(bArr, i, i2);
-    }
-
-    public /* synthetic */ l57(byte b) {
-        this.a = b;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.n;
+        this.h = jSONObject == null ? null : jSONObject.toString();
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 2, this.a, i);
+        hkf.k(parcel, 3, this.b, i);
+        hkf.a(parcel, 4, this.c);
+        hkf.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        hkf.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        hkf.j(parcel, 7, this.f);
+        hkf.l(parcel, 8, this.h);
+        hkf.l(parcel, 9, this.r);
+        hkf.l(parcel, 10, this.s);
+        hkf.l(parcel, 11, this.w);
+        hkf.l(parcel, 12, this.x);
+        hkf.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        hkf.s(parcel, r);
     }
 }

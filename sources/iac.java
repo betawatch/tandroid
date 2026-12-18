@@ -1,30 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class iac extends na {
-    public final TLRPC.TL_forumTopic c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class iac extends c4 {
+    public static final Parcelable.Creator<iac> CREATOR = new s7f(23);
+    public long a;
+    public long b;
 
-    public iac(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
-    }
-
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || iac.class != obj.getClass()) {
-            return false;
-        }
-        iac iacVar = (iac) obj;
-        if (this.a != iacVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        return tL_forumTopic2 == null || (tL_forumTopic = iacVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        long j = this.a;
+        hkf.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        hkf.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        hkf.s(parcel, r);
     }
 }

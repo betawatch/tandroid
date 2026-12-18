@@ -1,226 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class akc extends gg9 {
-    public qb6 g3;
-    public final vjc h3;
-    public b16 i3;
-    public boolean j3;
-    public boolean k3;
-    public boolean l3;
-    public hh9 m3;
-    public boolean n3;
+public final class akc {
+    public static final akc a;
+    public static final akc b;
+    public static final akc c;
+    public static final /* synthetic */ akc[] d;
 
-    public akc(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar, int i3, int i4) {
-        super(context, cybVar);
-        byte b = 1;
-        this.n3 = true;
-        byte b2 = 0;
-        if (i3 == -1) {
-            wh2 wh2Var = new wh2(this, i4);
-            this.g3 = wh2Var;
-            setLayoutManager(wh2Var);
-        } else {
-            yjc yjcVar = new yjc(this, i3, b2);
-            yjcVar.O = new mqa(this, yjcVar, b);
-            this.g3 = yjcVar;
-            setLayoutManager(yjcVar);
-        }
-        vjc vjcVar = new vjc(this, context, i, i2, z, vmcVar, cybVar);
-        this.h3 = vjcVar;
-        setAdapter(vjcVar);
-        if (ancVar != null) {
-            setOnItemClickListener(new a1a(this, ancVar, (byte) 21));
-        }
-        if (bncVar != null) {
-            setOnItemLongClickListener(new a1a(this, bncVar, (byte) 22));
-        }
-        zjc zjcVar = new zjc(this);
-        zjcVar.m = false;
-        zjcVar.C = false;
-        zjcVar.o(f73.h);
-        zjcVar.n(350L);
-        setItemAnimator(zjcVar);
+    static {
+        akc akcVar = new akc("TOP", 0);
+        a = akcVar;
+        akc akcVar2 = new akc("LEFT", 1);
+        b = akcVar2;
+        akc akcVar3 = new akc("BOTTOM", 2);
+        c = akcVar3;
+        d = new akc[]{akcVar, akcVar2, akcVar3};
     }
 
-    public final void G1(boolean z) {
-        if (this.l3 == z) {
-            return;
-        }
-        this.l3 = z;
-        this.h3.O = z;
-        bm.e0(this, new kp9(this, (byte) 25));
+    public static akc valueOf(String str) {
+        return (akc) Enum.valueOf(akc.class, str);
     }
 
-    public final int H1(int i) {
-        int i2 = 0;
-        while (true) {
-            vjc vjcVar = this.h3;
-            if (i2 >= vjcVar.E.size()) {
-                return -1;
-            }
-            kic G = vjcVar.G(i2);
-            if (G != null && G.d == i) {
-                return i2;
-            }
-            i2++;
-        }
-    }
-
-    public final View I1(int i) {
-        int i2 = 0;
-        while (true) {
-            vjc vjcVar = this.h3;
-            if (i2 >= vjcVar.E.size()) {
-                i2 = -1;
-                break;
-            }
-            kic G = vjcVar.G(i2);
-            if (G != null && G.d == i) {
-                break;
-            }
-            i2++;
-        }
-        return a1(i2);
-    }
-
-    public final View J1(Object obj) {
-        int i = 0;
-        while (true) {
-            vjc vjcVar = this.h3;
-            if (i >= vjcVar.E.size()) {
-                i = -1;
-                break;
-            }
-            kic G = vjcVar.G(i);
-            if (G != null && G.H == obj) {
-                break;
-            }
-            i++;
-        }
-        return a1(i);
-    }
-
-    public boolean K1() {
-        return false;
-    }
-
-    public final void L1(vmc vmcVar, boolean z) {
-        this.k3 = z;
-        b16 b16Var = new b16(new z20(this, (byte) 8));
-        this.i3 = b16Var;
-        b16Var.h(this);
-        this.h3.N = vmcVar;
-    }
-
-    @Override // gg9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        if (!g1()) {
-            vjc vjcVar = this.h3;
-            ArrayList arrayList = vjcVar.H;
-            for (int i = 0; i < arrayList.size(); i++) {
-                sjc sjcVar = (sjc) arrayList.get(i);
-                int i2 = sjcVar.b;
-                if (i2 >= 0) {
-                    int i3 = sjcVar.a;
-                    int u0 = gyb.u0(vjcVar.n ? gyb.b5 : gyb.X5, vjcVar.x);
-                    if (i2 >= i3 && i3 >= 0 && i2 >= 0) {
-                        int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        int i5 = TLObject.FLAG_31;
-                        for (int i6 = 0; i6 < getChildCount(); i6++) {
-                            View childAt = getChildAt(i6);
-                            if (childAt != null) {
-                                int T = RecyclerView.T(childAt);
-                                int top = childAt.getTop();
-                                if (T >= i3 && T <= i2) {
-                                    i4 = Math.min(top, i4);
-                                    i5 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i5);
-                                }
-                            }
-                        }
-                        if (i4 < i5) {
-                            Paint paint = this.t2;
-                            if (paint == null) {
-                                paint = new Paint(1);
-                                this.t2 = paint;
-                            }
-                            paint.setColor(u0);
-                            canvas.drawRect(0.0f, i4, getWidth(), i5, this.t2);
-                        }
-                    }
-                }
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public int getSpanCount() {
-        qb6 qb6Var = this.g3;
-        if (qb6Var instanceof pa4) {
-            return ((pa4) qb6Var).J;
-        }
-        return -1;
-    }
-
-    public void setReorderLongPressEnabled(boolean z) {
-        this.n3 = z;
-    }
-
-    public void setSpanCount(int i) {
-        qb6 qb6Var = this.g3;
-        if (qb6Var instanceof pa4) {
-            ((pa4) qb6Var).x1(i);
-            return;
-        }
-        if (qb6Var == null || i == -1) {
-            return;
-        }
-        getContext();
-        yjc yjcVar = new yjc(this, i, (byte) 1);
-        yjcVar.O = new mqa(this, yjcVar, (byte) 2);
-        this.g3 = yjcVar;
-        setLayoutManager(yjcVar);
-    }
-
-    @Override // gg9
-    public final void z1(int i, float f, boolean z) {
-        A1(new d32(this, (byte) 12), new vb((byte) 13), i, f, z);
-    }
-
-    public void M1() {
-    }
-
-    public void N1() {
-    }
-
-    public void O1(hh9 hh9Var) {
-    }
-
-    public void P1(hh9 hh9Var) {
-    }
-
-    public void Q1(hh9 hh9Var) {
-    }
-
-    public void R1() {
-    }
-
-    public akc(Context context, int i, int i2, boolean z, vmc vmcVar, anc ancVar, bnc bncVar, cyb cybVar) {
-        this(context, i, i2, z, vmcVar, ancVar, bncVar, cybVar, -1, 1);
-    }
-
-    public akc(e eVar, vmc vmcVar, anc ancVar, bnc bncVar) {
-        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, vmcVar, ancVar, bncVar, eVar.getResourceProvider());
+    public static akc[] values() {
+        return (akc[]) d.clone();
     }
 }

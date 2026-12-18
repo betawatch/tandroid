@@ -1,81 +1,119 @@
 // default package
 
-import android.graphics.Color;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vza {
-    public final String a;
-    public final int b;
-    public final Integer c;
-    public final Integer d;
-    public final float e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final int j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vza extends an9 {
+    public final Context c;
+    public final int d;
+    public final f6c e;
+    public final tza f;
+    public final ArrayList h = new ArrayList(10);
+    public final ArrayList n = new ArrayList();
+    public txa r;
+    public final /* synthetic */ m0b s;
 
-    public vza(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = num;
-        this.d = num2;
-        this.e = f;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
-        this.j = i2;
+    public vza(m0b m0bVar, Context context, int i, f6c f6cVar) {
+        this.s = m0bVar;
+        this.c = context;
+        this.d = i;
+        this.e = f6cVar;
+        this.f = new tza(this, i, f6cVar);
+        E();
     }
 
-    public static int a(String str) {
-        boolean z;
-        try {
-            int parseInt = Integer.parseInt(str.trim());
-            switch (parseInt) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                    z = true;
-                    break;
-                default:
-                    z = false;
-                    break;
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        return false;
+    }
+
+    public final void E() {
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        ArrayList arrayList2 = this.s.g1[8].a;
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            ug7 ug7Var = (ug7) arrayList2.get(i2);
+            if (ug7Var.X != i) {
+                int i3 = ug7Var.k.date;
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                long j = i3;
+                tL_message.message = on6.u(j, false);
+                tL_message.id = 0;
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(j * 1000);
+                calendar.set(11, 0);
+                calendar.set(12, 0);
+                calendar.set(13, 0);
+                calendar.set(14, 0);
+                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
+                ug7 ug7Var2 = new ug7(this.d, tL_message, false, false);
+                ug7Var2.D = 10;
+                ug7Var2.U = ed2.b;
+                ug7Var2.l0 = true;
+                arrayList.add(ug7Var2);
+                i = ug7Var.X;
             }
-            if (z) {
-                return parseInt;
+            arrayList.add(ug7Var);
+        }
+    }
+
+    @Override // gn9
+    public final int b() {
+        return this.n.size();
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                return ed2.c((ug7) arrayList.get(i)).ordinal();
             }
-        } catch (NumberFormatException unused) {
         }
-        ds1.t("Ignoring unknown alignment: ", str, "SsaStyle");
-        return -1;
+        ed2 ed2Var = ed2.a;
+        return 0;
     }
 
-    public static boolean b(String str) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            return parseInt == 1 || parseInt == -1;
-        } catch (NumberFormatException e) {
-            nqd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
-            return false;
+    @Override // gn9
+    public final void f() {
+        E();
+        super.f();
+    }
+
+    @Override // gn9
+    public final void t(co9 co9Var, int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ug7 ug7Var = (ug7) arrayList.get(i);
+                ed2 ed2Var = ed2.P[co9Var.f];
+                ed2 ed2Var2 = ed2.a;
+                View view = co9Var.a;
+                if (ed2Var == ed2Var2) {
+                    ((bf2) view).D3(ug7Var, null, false, false, false, false);
+                } else {
+                    ((hn1) view).setMessageObject(ug7Var);
+                }
+            }
         }
     }
 
-    public static Integer c(String str) {
-        try {
-            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
-            o7f.f(parseLong <= 4294967295L);
-            return Integer.valueOf(Color.argb(j1f.b(((parseLong >> 24) & 255) ^ 255), j1f.b(parseLong & 255), j1f.b((parseLong >> 8) & 255), j1f.b((parseLong >> 16) & 255)));
-        } catch (IllegalArgumentException e) {
-            nqd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
-            return null;
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        ed2 ed2Var = ed2.P[i];
+        if (ed2Var != ed2.a) {
+            return new lm9(hn1.A(this.c, ed2Var, false, this.e));
         }
+        f6c f6cVar = this.e;
+        uza uzaVar = new uza(this.c, this.d, false, null, f6cVar);
+        uzaVar.setDelegate(this.f);
+        return new lm9(uzaVar);
     }
 }

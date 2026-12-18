@@ -1,147 +1,70 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
+import j$.util.function.Function$-CC;
+import java.util.List;
+import java.util.function.Function;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jh1 implements Runnable {
+public final /* synthetic */ class jh1 implements Function {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ jh1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    public /* synthetic */ jh1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Function andThen(Function function) {
         byte b = this.a;
-        byte b2 = 1;
-        Context context = this.b;
+        return Function$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                v11.u(context, ki6.M0(2131752475, null));
-                break;
-            case 1:
-                gyb.G(context, false);
-                break;
-            case 2:
-                new jk5(context).show();
-                break;
-            case 3:
-                fh5.k(context);
-                break;
-            case 4:
-                v11.u(context, ki6.M0(2131744526, null));
-                break;
-            case 5:
-                Activity X = bm.X(context);
-                if (X == null) {
-                    X = LaunchActivity.I1;
+                ci1 ci1Var = (ci1) obj2;
+                Long l = (Long) obj;
+                if (l.longValue() >= 0) {
+                    return muc.l(ci1Var.getMessagesController().X1(l));
                 }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
-                    break;
+                TLRPC.Chat M0 = ci1Var.getMessagesController().M0(Long.valueOf(-l.longValue()));
+                if (M0 != null) {
+                    return M0.title;
                 }
-                break;
-            case 6:
-                (Build.VERSION.SDK_INT >= 28 ? w39.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new jh1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                break;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new jh1(context, (byte) 8));
-                break;
-            case 8:
-                gsd.b(context, new tc(b2), gsd.a, false);
-                break;
-            case 9:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 10:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 11:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 12:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 13:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 14:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 15:
-                new jk5(context).show();
-                break;
-            case 16:
-                v11.u(context, ki6.M0(2131744526, null));
-                break;
-            case 17:
-                v11.u(context, ki6.M0(2131744526, null));
-                break;
-            case 18:
-                v11.u(context, ki6.M0(2131747376, null));
-                break;
-            case 19:
-                v11.u(context, ki6.M0(2131744579, null));
-                break;
-            case 20:
-                v11.u(context, ki6.M0(2131744526, null));
-                break;
-            case 21:
-                v11.u(context, ki6.M0(2131744604, null));
-                break;
-            case 22:
-                Activity X2 = bm.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, eb6.g1(10)));
-                    break;
-                }
-                break;
-            case 23:
-                Activity X3 = bm.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, eb6.g1(9)));
-                    break;
-                }
-                break;
-            case 24:
-                new jk5(context).show();
-                break;
-            case 25:
-                v11.w(context, ki6.M0(2131743752, null), false);
-                break;
-            case 26:
-                v11.w(context, ki6.M0(2131743752, null), false);
-                break;
-            case 27:
-                new o1d(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new vc((byte) 10));
-                break;
-            case 28:
-                v11.u(context, ki6.M0(2131742400, null));
-                break;
+                return null;
             default:
-                z.d(context);
-                break;
+                na0 na0Var = (na0) obj2;
+                c33 c33Var = (c33) obj;
+                ma0 a = na0Var.a();
+                pa0 pa0Var = na0Var.c;
+                oa0 a2 = pa0Var.a();
+                qa0 qa0Var = pa0Var.a;
+                List list = qa0Var.a;
+                sa0 sa0Var = qa0Var.b;
+                x23 x23Var = qa0Var.c;
+                ta0 ta0Var = qa0Var.e;
+                List list2 = qa0Var.f;
+                if (list2 != null) {
+                    a2.a = new qa0(list, sa0Var, x23Var, c33Var, ta0Var, list2);
+                    a.d = a2.a();
+                    return a.a();
+                }
+                StringBuilder sb = new StringBuilder();
+                if (list2 == null) {
+                    sb.append(" binaries");
+                }
+                wzb.b(xv2.o("Missing required properties:", sb));
+                return null;
         }
     }
 
-    public /* synthetic */ jh1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

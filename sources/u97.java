@@ -1,163 +1,203 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.ViewGroup;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class u97 extends Drawable {
-    public Paint a;
-    public Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public long l;
-    public yd2 m;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class u97 extends Handler {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ w97 c;
 
-    public final void a() {
-        Rect bounds = getBounds();
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        int i = bounds.left;
-        float f = (i - centerX) * (i - centerX);
-        int i2 = bounds.top;
-        this.g = (float) Math.ceil(Math.sqrt(jo4.z(i2, centerY, i2 - centerY, f)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u97(w97 w97Var, Looper looper) {
+        super(looper);
+        this.c = w97Var;
+        this.a = true;
+        this.b = true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
-    
-        if (r7 < 0.0f) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
-    
-        if (r7 < 0.0f) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float f;
-        yd2 yd2Var;
-        Paint paint = this.a;
-        float f2 = this.d;
-        if (f2 == 1.0f) {
-            Rect bounds = getBounds();
-            Paint paint2 = this.b;
-            if (paint2 != null) {
-                paint = paint2;
-            }
-            canvas.drawRect(bounds, paint);
-        } else if (f2 != 0.0f) {
-            float interpolation = this.e ? f73.h.getInterpolation(f2) : 1.0f - f73.h.getInterpolation(1.0f - f2);
-            Rect bounds2 = getBounds();
-            float centerX = bounds2.centerX();
-            float centerY = bounds2.centerY();
-            float f3 = this.j;
-            if (f3 >= 0.0f) {
-                f = this.k;
-            }
-            f3 = this.h;
-            if (f3 >= 0.0f) {
-                f = this.i;
-            }
-            f = centerY;
-            f3 = centerX;
-            float f4 = 1.0f - interpolation;
-            float z = jo4.z(f3, centerX, f4, centerX);
-            float z2 = jo4.z(f, centerY, f4, centerY);
-            float f5 = this.g * interpolation;
-            Paint paint3 = this.b;
-            if (paint3 != null) {
-                paint = paint3;
-            }
-            canvas.drawCircle(z, z2, f5, paint);
+    public final void a(boolean z, boolean z2) {
+        boolean z3 = false;
+        this.a = this.a && z;
+        if (this.b && z2) {
+            z3 = true;
         }
-        if (!this.f) {
+        this.b = z3;
+        if (hasMessages(1)) {
             return;
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        if (j > 20) {
-            j = 17;
+        sendEmptyMessage(1);
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        w97 w97Var;
+        boolean z;
+        uz5 uz5Var;
+        rt rtVar;
+        int i;
+        v87 v87Var;
+        ykc ykcVar;
+        boolean z2;
+        int i2;
+        w97 w97Var2 = this.c;
+        pb7 pb7Var = w97Var2.g;
+        boolean z3 = true;
+        if (message.what != 1) {
+            hpd.f(message.what, "Invalid message what=");
+            return;
         }
-        this.c = elapsedRealtime;
-        boolean z3 = this.e;
-        float f6 = this.d;
-        if (z3) {
-            float f7 = (j / 240.0f) + f6;
-            this.d = f7;
-            if (f7 >= 1.0f) {
-                this.d = 1.0f;
-                this.h = -1.0f;
-                this.i = -1.0f;
-                this.j = -1.0f;
-                this.k = -1.0f;
-                this.f = false;
-            }
-            yd2Var = this.m;
-            if (yd2Var == null) {
-                yd2Var.invalidate();
-                if (yd2Var.getParent() != null) {
-                    ((ViewGroup) yd2Var.getParent()).invalidate();
-                    return;
+        yv8 yv8Var = w97Var2.s;
+        w97Var2.t();
+        uac T0 = w97Var2.t.T0();
+        w97Var2.t();
+        yv8 c = yv8Var.c(T0, w97Var2.t.R0(), w97Var2.s.k);
+        w97Var2.s = c;
+        boolean z4 = this.a;
+        boolean z5 = this.b;
+        yv8 b0 = pb7Var.b0(c);
+        p97 p97Var = pb7Var.b;
+        yv8 a0 = pb7Var.a0(b0);
+        ykc ykcVar2 = a0.F;
+        uac uacVar = a0.j;
+        uz5 P = p97Var.P();
+        rt rtVar2 = (rt) p97Var.c;
+        int i3 = 0;
+        while (i3 < P.size()) {
+            v87 v87Var2 = (v87) P.get(i3);
+            try {
+                if (p97Var.b0(v87Var2)) {
+                    p97Var.H0();
+                    qw2 qw2Var = (qw2) rtVar2.get(v87Var2);
+                    qw2Var.getClass();
+                    uac uacVar2 = qw2Var.h;
+                    p97Var.H0();
+                    qw2 qw2Var2 = (qw2) rtVar2.get(v87Var2);
+                    qw2Var2.getClass();
+                    ykc ykcVar3 = qw2Var2.i;
+                    boolean z6 = (z4 && uacVar.equals(uacVar2)) ? z3 : false;
+                    if (z5 && ykcVar2.equals(ykcVar3)) {
+                        ykcVar = ykcVar3;
+                        z2 = z3;
+                    } else {
+                        ykcVar = ykcVar3;
+                        z2 = false;
+                    }
+                    s01 V = p97Var.V(v87Var2);
+                    if (V == null) {
+                        if (!w97Var2.g(v87Var2)) {
+                            break;
+                        } else {
+                            i2 = 0;
+                        }
+                    } else {
+                        i2 = V.d();
+                    }
+                    p97Var.H0();
+                    p97Var.H0();
+                    p97Var.H0();
+                    qw2 qw2Var3 = (qw2) rtVar2.get(v87Var2);
+                    nv8 nv8Var = qw2Var3 != null ? qw2Var3.e : null;
+                    w97Var2.t();
+                    nv8 a = rff.a(nv8Var, w97Var2.t.q());
+                    uz5Var = P;
+                    try {
+                        u87 u87Var = v87Var2.e;
+                        u87Var.getClass();
+                        z = z4;
+                        v87Var = v87Var2;
+                        boolean z7 = z6;
+                        w97Var = w97Var2;
+                        rtVar = rtVar2;
+                        int i4 = i2;
+                        i = i3;
+                        try {
+                            u87Var.i(i4, a0, a, z7, z2);
+                            uac uacVar3 = z7 ? uacVar2 : uacVar;
+                            ykc ykcVar4 = z2 ? ykcVar : ykcVar2;
+                            p97Var.H0();
+                            qw2 qw2Var4 = (qw2) rtVar.get(v87Var);
+                            if (qw2Var4 != null) {
+                                qw2Var4.h = uacVar3;
+                                qw2Var4.i = ykcVar4;
+                            }
+                        } catch (DeadObjectException unused) {
+                            pb7Var.b.k0(v87Var);
+                            i3 = i + 1;
+                            z4 = z;
+                            rtVar2 = rtVar;
+                            P = uz5Var;
+                            w97Var2 = w97Var;
+                            z3 = true;
+                        } catch (RemoteException e) {
+                            e = e;
+                            v0e.h("MediaSessionImpl", "Exception in " + v87Var, e);
+                            i3 = i + 1;
+                            z4 = z;
+                            rtVar2 = rtVar;
+                            P = uz5Var;
+                            w97Var2 = w97Var;
+                            z3 = true;
+                        }
+                    } catch (DeadObjectException unused2) {
+                        w97Var = w97Var2;
+                        z = z4;
+                        rtVar = rtVar2;
+                        i = i3;
+                        v87Var = v87Var2;
+                        pb7Var.b.k0(v87Var);
+                        i3 = i + 1;
+                        z4 = z;
+                        rtVar2 = rtVar;
+                        P = uz5Var;
+                        w97Var2 = w97Var;
+                        z3 = true;
+                    } catch (RemoteException e2) {
+                        e = e2;
+                        w97Var = w97Var2;
+                        z = z4;
+                        rtVar = rtVar2;
+                        i = i3;
+                        v87Var = v87Var2;
+                        v0e.h("MediaSessionImpl", "Exception in " + v87Var, e);
+                        i3 = i + 1;
+                        z4 = z;
+                        rtVar2 = rtVar;
+                        P = uz5Var;
+                        w97Var2 = w97Var;
+                        z3 = true;
+                    }
+                } else {
+                    w97Var = w97Var2;
+                    z = z4;
+                    uz5Var = P;
+                    rtVar = rtVar2;
+                    i = i3;
                 }
-                return;
+            } catch (DeadObjectException unused3) {
+                w97Var = w97Var2;
+                z = z4;
+                uz5Var = P;
+            } catch (RemoteException e3) {
+                e = e3;
+                w97Var = w97Var2;
+                z = z4;
+                uz5Var = P;
             }
-            return;
+            i3 = i + 1;
+            z4 = z;
+            rtVar2 = rtVar;
+            P = uz5Var;
+            w97Var2 = w97Var;
+            z3 = true;
         }
-        float f8 = f6 - (j / 240.0f);
-        this.d = f8;
-        if (f8 <= 0.0f) {
-            this.d = 0.0f;
-            this.h = -1.0f;
-            this.i = -1.0f;
-            this.j = -1.0f;
-            this.k = -1.0f;
-            this.f = false;
-        }
-        yd2Var = this.m;
-        if (yd2Var == null) {
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        a();
+        boolean z8 = z3;
+        this.a = z8;
+        this.b = z8;
     }
 }

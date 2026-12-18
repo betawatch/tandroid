@@ -1,44 +1,34 @@
 // default package
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class kdd extends jdd {
-    public kdd(rdd rddVar, WindowInsets windowInsets) {
-        super(rddVar, windowInsets);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kdd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ FutureTask c;
+
+    public /* synthetic */ kdd(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
-    @Override // odd
-    public rdd a() {
-        return rdd.h(null, this.c.consumeDisplayCutout());
-    }
-
-    @Override // odd
-    public cs3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                break;
         }
-        return new cs3(displayCutout);
-    }
-
-    @Override // idd, odd
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof kdd)) {
-            return false;
-        }
-        kdd kddVar = (kdd) obj;
-        return Objects.equals(this.c, kddVar.c) && Objects.equals(this.g, kddVar.g) && idd.B(this.h, kddVar.h);
-    }
-
-    @Override // odd
-    public int hashCode() {
-        return this.c.hashCode();
     }
 }

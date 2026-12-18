@@ -1,34 +1,49 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class mwd {
-    public static final /* synthetic */ int a = 0;
+public final class mwd implements nxd {
+    public final byte a;
 
-    static {
-        mwd.class.getClassLoader();
+    /* JADX WARN: Multi-variable type inference failed */
+    public mwd(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return nxd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(ss9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        if (!(obj instanceof nxd)) {
+            return false;
         }
+        nxd nxdVar = (nxd) obj;
+        return this.a == nxdVar.zza() && fxd.a.equals(nxdVar.zzb());
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        parcel.writeStrongBinder(iInterface.asBinder());
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (fxd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + fxd.a + ')';
+    }
+
+    @Override // nxd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // nxd
+    public final fxd zzb() {
+        return fxd.a;
     }
 }

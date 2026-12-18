@@ -1,27 +1,87 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class th0 extends BasePendingResult implements uh0 {
-    public final yo o;
-    public final ap p;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class th0 implements s31 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public th0(ap apVar, rhd rhdVar) {
-        super(rhdVar);
-        n7f.i(rhdVar, "GoogleApiClient must not be null");
-        n7f.i(apVar, "Api must not be null");
-        this.o = apVar.b;
-        this.p = apVar;
+    public /* synthetic */ th0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public abstract void n(b65 b65Var);
+    @Override // s31
+    public final boolean a() {
+        byte b = this.a;
+        return true;
+    }
 
-    public final void o(Status status) {
-        n7f.a("Failed result must not be success", !status.b());
-        a(d(status));
+    @Override // s31
+    public final void b(float f) {
+        byte b = this.a;
+    }
+
+    @Override // s31
+    public final void c(w41 w41Var) {
+        byte b = this.a;
+    }
+
+    @Override // s31
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // s31
+    public final int e(int i) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                if (eVar.isSupportEdgeToEdge()) {
+                    return cm.n;
+                }
+                return 0;
+            default:
+                return eVar.getBottomInset();
+        }
+    }
+
+    @Override // s31
+    public final boolean f(int i) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // s31
+    public final void g(w41 w41Var) {
+        byte b = this.a;
+    }
+
+    @Override // s31
+    public final int h(int i) {
+        byte b = this.a;
+        return 0;
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(w41 w41Var) {
+    }
+
+    private final void l(w41 w41Var) {
+    }
+
+    private final void m(w41 w41Var) {
+    }
+
+    private final void n(w41 w41Var) {
     }
 }

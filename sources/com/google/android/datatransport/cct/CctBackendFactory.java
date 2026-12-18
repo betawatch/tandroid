@@ -2,12 +2,12 @@ package com.google.android.datatransport.cct;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public class CctBackendFactory {
-    public ofc create(t43 t43Var) {
-        Context context = ((xa0) t43Var).a;
-        xa0 xa0Var = (xa0) t43Var;
-        return new hf1(context, xa0Var.b, xa0Var.c);
+    public eoc create(x53 x53Var) {
+        Context context = ((ib0) x53Var).a;
+        ib0 ib0Var = (ib0) x53Var;
+        return new yf1(context, ib0Var.b, ib0Var.c);
     }
 }

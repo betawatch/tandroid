@@ -1,9 +1,16 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public interface mj6 {
-    void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class mj6 {
+    public static void a(PopupWindow popupWindow, Rect rect) {
+        popupWindow.setEpicenterBounds(rect);
+    }
+
+    public static void b(PopupWindow popupWindow, boolean z) {
+        popupWindow.setIsClippedToScreen(z);
+    }
 }

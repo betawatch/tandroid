@@ -1,25 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zfd extends c4 {
-    public static final Parcelable.Creator<zfd> CREATOR = new t37((byte) 24);
-    public final ArrayList a;
+public abstract class zfd {
+    public static ju3 a;
+    public static final int[] b = new int[v18.M1];
 
-    public zfd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q9f.r(parcel, 20293);
-        q9f.p(parcel, 1, this.a);
-        q9f.s(parcel, r);
+    static {
+        int i = 0;
+        while (true) {
+            int[] iArr = b;
+            if (i >= 129) {
+                return;
+            }
+            iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
+            i++;
+        }
     }
 }

@@ -1,6 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class hxe extends zfe {
+public enum hxe {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4);
+
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    hxe(int i) {
+        this.a = i;
+    }
 }

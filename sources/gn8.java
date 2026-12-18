@@ -1,89 +1,20 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public interface gn8 {
-    void A0(View view);
+public final class gn8 extends View {
+    public int a;
 
-    boolean C2();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getMode(i) == 1073741824 ? View.MeasureSpec.getSize(i) : this.a;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
 
-    void D2(int i);
-
-    View E0();
-
-    boolean F();
-
-    boolean J0();
-
-    void K0(kn8 kn8Var);
-
-    void K1(View view);
-
-    int L0();
-
-    void O1();
-
-    void P0();
-
-    int R1();
-
-    boolean S();
-
-    boolean T(boolean z, float f, d8a d8aVar);
-
-    boolean U();
-
-    int U0();
-
-    void W0(float f);
-
-    float Z1();
-
-    boolean d1();
-
-    void f();
-
-    void g(long j);
-
-    boolean g1();
-
-    long getDuration();
-
-    boolean k();
-
-    void l();
-
-    ap8 m1();
-
-    void m2(int i, ArrayList arrayList);
-
-    long n();
-
-    void o(View view);
-
-    void p0(Rect rect);
-
-    void p2(Canvas canvas, int i, int i2);
-
-    View r0(LaunchActivity launchActivity);
-
-    boolean r1();
-
-    void s0(View view);
-
-    int v();
-
-    void v1();
-
-    boolean v2();
-
-    void y(SurfaceTexture surfaceTexture, Bitmap bitmap);
+    public void setItemSize(int i) {
+        this.a = i;
+    }
 }

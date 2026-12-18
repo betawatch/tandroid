@@ -1,50 +1,35 @@
 // default package
 
-import android.R;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class cu3 {
-    public static final int[] a = {R.attr.state_checked};
-    public static final int[] b = new int[0];
+public final class cu3 implements Executor {
+    public static final cu3 b = new cu3(0);
+    public static final /* synthetic */ cu3 c = new cu3(1);
+    public static final /* synthetic */ cu3 d = new cu3(2);
+    public static final /* synthetic */ cu3 e = new cu3(3);
+    public final /* synthetic */ byte a;
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            return;
-        }
-        int[] state = drawable.getState();
-        if (state == null || state.length == 0) {
-            drawable.setState(a);
-        } else {
-            drawable.setState(b);
-        }
-        drawable.setState(state);
+    public /* synthetic */ cu3(byte b2) {
+        this.a = b2;
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i == 3) {
-            return PorterDuff.Mode.SRC_OVER;
-        }
-        if (i == 5) {
-            return PorterDuff.Mode.SRC_IN;
-        }
-        if (i == 9) {
-            return PorterDuff.Mode.SRC_ATOP;
-        }
-        switch (i) {
-            case 14:
-                return PorterDuff.Mode.MULTIPLY;
-            case 15:
-                return PorterDuff.Mode.SCREEN;
-            case 16:
-                return PorterDuff.Mode.ADD;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
             default:
-                return mode;
+                runnable.run();
+                break;
         }
     }
 }

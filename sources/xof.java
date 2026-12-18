@@ -1,38 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xof extends puf {
-    private static final xof zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+import android.content.Context;
+import java.util.ArrayList;
 
-    static {
-        xof xofVar = new xof();
-        zzb = xofVar;
-        puf.e(xof.class, xofVar);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xof extends b63 {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xof(byte b) {
+        super((byte) 4);
+        this.b = b;
     }
 
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // b63
+    public final Object a(Object obj) {
+        switch (this.b) {
+            case 0:
+                hmf hmfVar = (hmf) obj;
+                ts7 c = ts7.c();
+                return new tnf(c.b(), (r0b) c.a(r0b.class), new zmf(ts7.c().b(), hmfVar), hmfVar.a);
+            case 1:
+                ts7 c2 = ts7.c();
+                return new grf(c2.b(), (r0b) c2.a(r0b.class), new xqf(ts7.c().b(), (kqf) obj));
+            case 2:
+                ts7 c3 = ts7.c();
+                return new auf(c3.b(), (r0b) c3.a(r0b.class), new otf(ts7.c().b(), (htf) obj));
+            case 3:
+                ts7 c4 = ts7.c();
+                Context b = ts7.c().b();
+                ArrayList arrayList = new ArrayList();
+                ((k2g) obj).getClass();
+                ymd ymdVar = new ymd();
+                t71 t71Var = t71.e;
+                ioc.b(b);
+                ioc.a().c(t71Var);
+                t71.d.contains(new k94("json"));
+                arrayList.add(ymdVar);
+                return new h3g(c4.b(), (r0b) c4.a(r0b.class));
+            default:
+                ts7 c5 = ts7.c();
+                return new s4g(c5.b(), (r0b) c5.a(r0b.class), new n4g(ts7.c().b(), (g4g) obj));
         }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", ilf.w, "zzg"});
-        }
-        if (i2 == 3) {
-            return new xof();
-        }
-        if (i2 == 4) {
-            return new pof(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

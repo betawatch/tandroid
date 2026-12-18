@@ -1,12 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class efc {
-    public int a;
-    public String b;
-    public String c;
-    public TLRPC.TL_textWithEntities d;
+public enum efc extends lfc {
+    public efc() {
+        super("AfterDoctypeSystemIdentifier", 64);
+    }
+
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        gdc gdcVar = lfc.a;
+        if (d == '>') {
+            vccVar.j();
+            vccVar.c = gdcVar;
+        } else if (d != 65535) {
+            vccVar.m(this);
+            vccVar.c = lfc.G0;
+        } else {
+            vccVar.l(this);
+            vccVar.j();
+            vccVar.c = gdcVar;
+        }
+    }
 }

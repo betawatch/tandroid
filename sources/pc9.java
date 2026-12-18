@@ -1,56 +1,107 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class pc9 extends LinearLayout {
-    public boolean a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class pc9 extends t3 implements RandomAccess {
+    public static final pc9 d = new pc9(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        lc9 lc9Var = null;
-        if (this.a) {
-            i3 = 0;
+    public pc9(Object[] objArr, int i, boolean z) {
+        this.a = z;
+        this.b = objArr;
+        this.c = i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        f();
+        if (i < 0 || i > (i2 = this.c)) {
+            nn6.h(this.c, le9.m(i, "Index:", ", Size:"));
+            return;
+        }
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
         } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof tc9) {
-                    lc9Var = ((tc9) getChildAt(i4)).e;
-                    if (lc9Var.getAdapter().b() == lc9Var.getChildCount()) {
-                        int childCount = lc9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            lc9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(bm.M(1000.0f), 0), i2);
-                            if (lc9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = lc9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += bm.M(16.0f);
-                    }
-                }
-            }
+            Object[] objArr2 = new Object[ny6.z(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+            this.b = objArr2;
         }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < bm.M(240.0f)) {
-            size = bm.M(240.0f);
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    public final void g(int i) {
+        if (i < 0 || i >= this.c) {
+            nn6.h(this.c, le9.m(i, "Index:", ", Size:"));
         }
-        if (size > bm.M(280.0f)) {
-            size = bm.M(280.0f);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        g(i);
+        return this.b[i];
+    }
+
+    public final pc9 j(int i) {
+        if (i >= this.c) {
+            return new pc9(Arrays.copyOf(this.b, i), this.c, true);
         }
-        if (size < 0) {
-            size = 0;
+        ce8.d();
+        return null;
+    }
+
+    @Override // t3, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        f();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
         }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        f();
+        g(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        f();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
         }
-        if (lc9Var != null) {
-            for (int i6 = 0; i6 < lc9Var.getChildCount(); i6++) {
-                lc9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

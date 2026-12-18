@@ -1,129 +1,133 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.text.TextUtils;
-import android.util.Log;
+import android.content.Context;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nrd extends di9 {
-    public final /* synthetic */ rh0 a;
+public final class nrd implements Runnable {
+    public final /* synthetic */ qrd a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ qrd c;
+    public final Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nrd(rh0 rh0Var, Looper looper) {
-        super(looper, (byte) 4);
-        this.a = rh0Var;
+    public /* synthetic */ nrd(qrd qrdVar, Object obj, byte b) {
+        this.b = b;
+        this.c = qrdVar;
+        this.a = qrdVar;
+        this.d = obj;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        Boolean bool;
-        jkd jkdVar;
-        rh0 rh0Var = this.a;
-        int i = rh0Var.C.get();
-        int i2 = message.arg1;
-        int i3 = message.what;
-        if (i != i2) {
-            if ((i3 == 2 || i3 == 1 || i3 == 7) && (jkdVar = (jkd) message.obj) != null) {
-                jkdVar.c();
-                return;
+    public final void a() {
+        f2b f2bVar;
+        Set set;
+        byte b = this.b;
+        int i = 0;
+        Object obj = this.d;
+        qrd qrdVar = this.c;
+        switch (b) {
+            case 0:
+                va5 va5Var = qrdVar.d;
+                rrd rrdVar = qrdVar.a.e;
+                Context context = qrdVar.c;
+                iga igaVar = new iga(va5Var);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                HashMap hashMap = (HashMap) obj;
+                for (oa5 oa5Var : hashMap.keySet()) {
+                    if (!oa5Var.v() || ((lrd) hashMap.get(oa5Var)).c) {
+                        arrayList2.add(oa5Var);
+                    } else {
+                        arrayList.add(oa5Var);
+                    }
+                }
+                int i2 = -1;
+                if (arrayList.isEmpty()) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        i2 = igaVar.N(context, (oa5) arrayList2.get(i));
+                        i++;
+                        if (i2 == 0) {
+                        }
+                    }
+                } else {
+                    int size2 = arrayList.size();
+                    while (i < size2) {
+                        i2 = igaVar.N(context, (oa5) arrayList.get(i));
+                        i++;
+                        if (i2 != 0) {
+                        }
+                    }
+                }
+                if (i2 != 0) {
+                    rrdVar.sendMessage(rrdVar.obtainMessage(1, new mrd(this, qrdVar, new sw2(i2, null, null))));
+                    break;
+                } else {
+                    if (qrdVar.y && (f2bVar = qrdVar.w) != null) {
+                        f2bVar.a(new ci0(f2bVar));
+                    }
+                    for (oa5 oa5Var2 : hashMap.keySet()) {
+                        bi0 bi0Var = (bi0) hashMap.get(oa5Var2);
+                        if (!oa5Var2.v() || igaVar.N(context, oa5Var2) == 0) {
+                            oa5Var2.a(bi0Var);
+                        } else {
+                            rrdVar.sendMessage(rrdVar.obtainMessage(1, new jrd(this, qrdVar, bi0Var)));
+                        }
+                    }
+                    break;
+                }
+                break;
+            default:
+                yrd yrdVar = qrdVar.a;
+                trd trdVar = yrdVar.o;
+                wk4 wk4Var = qrdVar.L;
+                if (wk4Var == null) {
+                    set = Collections.EMPTY_SET;
+                } else {
+                    HashSet hashSet = new HashSet((Set) wk4Var.b);
+                    Map map = (Map) wk4Var.d;
+                    for (bp bpVar : map.keySet()) {
+                        if (!yrdVar.i.containsKey(bpVar.b)) {
+                            map.get(bpVar).getClass();
+                            nhc.g();
+                            break;
+                        }
+                    }
+                    set = hashSet;
+                }
+                trdVar.J = set;
+                ArrayList arrayList3 = (ArrayList) obj;
+                int size3 = arrayList3.size();
+                while (i < size3) {
+                    ((oa5) arrayList3.get(i)).j(qrdVar.I, yrdVar.o.J);
+                    i++;
+                }
+                break;
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        qrd qrdVar = this.a;
+        ReentrantLock reentrantLock = qrdVar.b;
+        reentrantLock.lock();
+        try {
+            try {
+                if (!Thread.interrupted()) {
+                    a();
+                }
+            } catch (RuntimeException e) {
+                rrd rrdVar = qrdVar.a.e;
+                rrdVar.sendMessage(rrdVar.obtainMessage(2, e));
             }
-            return;
+        } finally {
+            reentrantLock.unlock();
         }
-        if ((i3 == 1 || i3 == 7 || i3 == 4 || i3 == 5) && !rh0Var.r()) {
-            jkd jkdVar2 = (jkd) message.obj;
-            if (jkdVar2 != null) {
-                jkdVar2.c();
-                return;
-            }
-            return;
-        }
-        int i4 = message.what;
-        if (i4 == 4) {
-            rh0Var.z = new mv2(message.arg2, null, null);
-            if (!rh0Var.A) {
-                TextUtils.isEmpty(rh0Var.l());
-            }
-            mv2 mv2Var = rh0Var.z;
-            if (mv2Var == null) {
-                mv2Var = new mv2(8, null, null);
-            }
-            rh0Var.o.a(mv2Var);
-            rh0Var.s(mv2Var);
-            return;
-        }
-        if (i4 == 5) {
-            mv2 mv2Var2 = rh0Var.z;
-            if (mv2Var2 == null) {
-                mv2Var2 = new mv2(8, null, null);
-            }
-            rh0Var.o.a(mv2Var2);
-            rh0Var.s(mv2Var2);
-            return;
-        }
-        if (i4 == 3) {
-            Object obj = message.obj;
-            mv2 mv2Var3 = new mv2(message.arg2, obj instanceof PendingIntent ? (PendingIntent) obj : null, null);
-            rh0Var.o.a(mv2Var3);
-            rh0Var.s(mv2Var3);
-            return;
-        }
-        if (i4 == 6) {
-            rh0Var.A(5, null);
-            u89 u89Var = rh0Var.t;
-            if (u89Var != null) {
-                ((i65) u89Var.b).onConnectionSuspended(message.arg2);
-            }
-            rh0Var.t(message.arg2);
-            rh0Var.y(5, 1, null);
-            return;
-        }
-        if (i4 == 2 && !rh0Var.q()) {
-            jkd jkdVar3 = (jkd) message.obj;
-            if (jkdVar3 != null) {
-                jkdVar3.c();
-                return;
-            }
-            return;
-        }
-        int i5 = message.what;
-        if (i5 != 2 && i5 != 1 && i5 != 7) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i5).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i5);
-            Log.wtf("GmsClient", sb.toString(), new Exception());
-            return;
-        }
-        jkd jkdVar4 = (jkd) message.obj;
-        synchronized (jkdVar4) {
-            bool = jkdVar4.a;
-            if (jkdVar4.b) {
-                String obj2 = jkdVar4.toString();
-                StringBuilder sb2 = new StringBuilder(obj2.length() + 47);
-                sb2.append("Callback proxy ");
-                sb2.append(obj2);
-                sb2.append(" being reused. This is not safe.");
-                Log.w("GmsClient", sb2.toString());
-            }
-        }
-        if (bool != null) {
-            rh0 rh0Var2 = jkdVar4.f;
-            int i6 = jkdVar4.d;
-            if (i6 != 0) {
-                rh0Var2.A(1, null);
-                Bundle bundle = jkdVar4.e;
-                jkdVar4.b(new mv2(i6, bundle != null ? (PendingIntent) bundle.getParcelable("pendingIntent") : null, null));
-            } else if (!jkdVar4.a()) {
-                rh0Var2.A(1, null);
-                jkdVar4.b(new mv2(8, null, null));
-            }
-        }
-        synchronized (jkdVar4) {
-            jkdVar4.b = true;
-        }
-        jkdVar4.c();
     }
 }

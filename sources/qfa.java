@@ -1,388 +1,443 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.a;
-import org.telegram.messenger.support.SparseLongArray;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qfa implements Runnable {
-    public final /* synthetic */ tga a;
-    public final /* synthetic */ TLRPC.TL_messages_forwardMessages b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ wo6 h;
-    public final /* synthetic */ ArrayList n;
-    public final /* synthetic */ ArrayList r;
-    public final /* synthetic */ db7 s;
-    public final /* synthetic */ TLRPC.Peer w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qfa {
+    public static Paint N;
+    public static Paint O;
+    public long A;
+    public hn B;
+    public Paint C;
+    public float D;
+    public int E;
+    public int F;
+    public float[] G;
+    public float[] H;
+    public float[] I;
+    public boolean J;
+    public float K;
+    public float L;
+    public pfa M;
+    public int a;
+    public int b;
+    public float c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public bf2 k;
+    public byte[] l;
+    public ug7 m;
+    public bf2 n;
+    public boolean o;
+    public int p;
+    public int q;
+    public int r;
+    public float s;
+    public float t;
+    public boolean u;
+    public hn v;
+    public float w;
+    private Path x;
+    private Path y;
+    public boolean z;
 
-    public /* synthetic */ qfa(int i, long j, wo6 wo6Var, db7 db7Var, tga tgaVar, ArrayList arrayList, ArrayList arrayList2, TLRPC.Peer peer, TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages, boolean z, boolean z2) {
-        this.a = tgaVar;
-        this.b = tL_messages_forwardMessages;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        this.h = wo6Var;
-        this.n = arrayList;
-        this.r = arrayList2;
-        this.s = db7Var;
-        this.w = peer;
+    public final void a(float f, float f2, Path path) {
+        float O2 = cm.O(2.0f);
+        int E = wz8.E(14.0f, this.h, 2);
+        float f3 = f2 * this.w;
+        RectF rectF = cm.P;
+        float f4 = O2 / 2.0f;
+        rectF.set((cm.O(1.0f) + f) - f4, ((-f3) - f4) + cm.M(7.0f) + E, cm.O(1.0f) + f + f4, f3 + f4 + cm.M(7.0f) + E);
+        path.addRoundRect(rectF, O2, O2, Path.Direction.CW);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        final tga tgaVar = this.a;
-        ConnectionsManager connectionsManager = tgaVar.getConnectionsManager();
-        final int i = this.d;
-        final long j = this.c;
-        final wo6 wo6Var = this.h;
-        final db7 db7Var = this.s;
-        final ArrayList arrayList = this.n;
-        final ArrayList arrayList2 = this.r;
-        final TLRPC.Peer peer = this.w;
-        final TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages = this.b;
-        final boolean z = this.e;
-        final boolean z2 = this.f;
-        connectionsManager.sendRequest(tL_messages_forwardMessages, new RequestDelegate() { // from class: dga
-            /* JADX WARN: Removed duplicated region for block: B:39:0x0131  */
-            /* JADX WARN: Removed duplicated region for block: B:44:0x013e  */
-            /* JADX WARN: Removed duplicated region for block: B:51:0x0150  */
-            /* JADX WARN: Removed duplicated region for block: B:54:0x0163  */
-            /* JADX WARN: Type inference failed for: r5v0 */
-            /* JADX WARN: Type inference failed for: r5v1, types: [boolean, byte] */
-            /* JADX WARN: Type inference failed for: r5v37 */
-            @Override // org.telegram.tgnet.RequestDelegate
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                int i2;
-                ?? r5;
-                ArrayList arrayList3;
-                ArrayList arrayList4;
-                int i3;
-                String str;
-                String str2;
-                boolean z3;
-                TLRPC.Updates updates;
-                TLRPC.Message message;
-                ArrayList arrayList5;
-                int i4;
-                TLRPC.Message message2;
-                int i5;
-                long j2;
-                SparseLongArray sparseLongArray;
-                final int i6;
-                ArrayList arrayList6;
-                final long j3;
-                TLRPC.Updates updates2;
-                ArrayList arrayList7;
-                final TLRPC.Message message3;
-                int indexOf;
-                final tga tgaVar2 = tgaVar;
-                int i7 = i;
-                ArrayList arrayList8 = arrayList;
-                ArrayList arrayList9 = arrayList2;
-                TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages2 = tL_messages_forwardMessages;
-                if (tL_error == null) {
-                    SparseLongArray sparseLongArray2 = new SparseLongArray();
-                    TLRPC.Updates updates3 = (TLRPC.Updates) tLObject;
-                    int i8 = 0;
-                    while (i8 < updates3.updates.size()) {
-                        TLRPC.Update update = updates3.updates.get(i8);
-                        if (update instanceof TL_update.TL_updateMessageID) {
-                            TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) update;
-                            sparseLongArray2.put(tL_updateMessageID.id, tL_updateMessageID.random_id);
-                            updates3.updates.remove(i8);
-                            i8--;
-                        }
-                        i8++;
-                    }
-                    tgaVar2.getNotificationCenter().m(uv7.n3, sparseLongArray2);
-                    ConcurrentHashMap concurrentHashMap = tgaVar2.getMessagesController().S;
-                    long j4 = j;
-                    Integer num = (Integer) concurrentHashMap.get(Long.valueOf(j4));
-                    if (num == null) {
-                        num = Integer.valueOf(tgaVar2.getMessagesStorage().U(j4, true));
-                        tgaVar2.getMessagesController().S.put(Long.valueOf(j4), num);
-                    }
-                    Integer num2 = num;
-                    ArrayList arrayList10 = new ArrayList();
-                    int i9 = 0;
-                    int i10 = 0;
-                    while (i9 < updates3.updates.size()) {
-                        TLRPC.Update update2 = updates3.updates.get(i9);
-                        boolean z4 = update2 instanceof TL_update.TL_updateNewMessage;
-                        long j5 = j4;
-                        if (z4 || (update2 instanceof TL_update.TL_updateNewChannelMessage) || (update2 instanceof TL_update.TL_updateNewScheduledMessage) || (update2 instanceof TL_update.TL_updateQuickReplyMessage)) {
-                            int i11 = i7 != 0 ? 1 : 0;
-                            updates3.updates.remove(i9);
-                            int i12 = i9 - 1;
-                            if (z4) {
-                                TL_update.TL_updateNewMessage tL_updateNewMessage = (TL_update.TL_updateNewMessage) update2;
-                                message = tL_updateNewMessage.message;
-                                updates = updates3;
-                                tgaVar2.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                            } else {
-                                updates = updates3;
-                                if (update2 instanceof TL_update.TL_updateNewScheduledMessage) {
-                                    arrayList5 = arrayList10;
-                                    i4 = i11;
-                                    message2 = ((TL_update.TL_updateNewScheduledMessage) update2).message;
-                                    i5 = 1;
-                                    if (z && message2.date != 2147483646) {
-                                        i5 = 0;
-                                    }
-                                    ut5.S(message2);
-                                    if (i5 == 0) {
-                                        message2.unread = num2.intValue() < message2.id;
-                                    }
-                                    if (z2) {
-                                        message2.out = true;
-                                        message2.unread = false;
-                                        message2.media_unread = false;
-                                    }
-                                    j2 = sparseLongArray2.get(message2.id);
-                                    if (j2 != 0 || (message3 = (TLRPC.Message) wo6Var.f(j2)) == null || (indexOf = arrayList8.indexOf(message3)) == -1) {
-                                        sparseLongArray = sparseLongArray2;
-                                        i6 = i7;
-                                        arrayList6 = arrayList9;
-                                        j3 = j5;
-                                        updates2 = updates;
-                                        arrayList7 = arrayList8;
-                                        i10 = i10;
-                                        i9 = i12;
-                                    } else {
-                                        db7 db7Var2 = (db7) arrayList9.get(indexOf);
-                                        arrayList8.remove(indexOf);
-                                        arrayList9.remove(indexOf);
-                                        final int i13 = message3.id;
-                                        final ArrayList arrayList11 = new ArrayList();
-                                        arrayList11.add(message2);
-                                        TLRPC.Message message4 = db7Var2.k;
-                                        sparseLongArray = sparseLongArray2;
-                                        message4.post_author = message2.post_author;
-                                        if ((message2.flags & 33554432) != 0) {
-                                            message4.ttl_period = message2.ttl_period;
-                                            message4.flags |= 33554432;
-                                        }
-                                        tga tgaVar3 = tgaVar2;
-                                        arrayList6 = arrayList9;
-                                        updates2 = updates;
-                                        int i14 = i7;
-                                        arrayList7 = arrayList8;
-                                        int i15 = i4;
-                                        j3 = j5;
-                                        tgaVar3.y0(db7Var2, message2, message2.id, Collections.singletonList(null), true, -1, message2.params);
-                                        final int p1 = db7Var2.p1();
-                                        message3.id = message2.id;
-                                        int i16 = i10 + 1;
-                                        if (i15 != i5) {
-                                            tgaVar2 = tgaVar3;
-                                            bm.f3(new vea(tgaVar2, arrayList11, i5, i13, message3, i15, message2, db7Var, i14, (byte) 0));
-                                            i6 = i14;
-                                        } else {
-                                            tgaVar2 = tgaVar3;
-                                            tr3 tr3Var = tgaVar2.getMessagesStorage().a;
-                                            final TLRPC.Peer peer2 = peer;
-                                            final TLRPC.Message message5 = message2;
-                                            i6 = i14;
-                                            tr3Var.b(new Runnable() { // from class: wea
-                                                @Override // java.lang.Runnable
-                                                public final void run() {
-                                                    final tga tgaVar4;
-                                                    final int i17 = i6;
-                                                    int i18 = i17 != 0 ? 1 : 0;
-                                                    final TLRPC.Message message6 = message5;
-                                                    if (db7.f5(message6)) {
-                                                        i18 = 9;
-                                                    } else if (message6.quick_reply_shortcut_id != 0 || message6.quick_reply_shortcut != null) {
-                                                        i18 = 5;
-                                                    }
-                                                    int i19 = i18;
-                                                    tga tgaVar5 = tga.this;
-                                                    cm7 messagesStorage = tgaVar5.getMessagesStorage();
-                                                    final TLRPC.Message message7 = message3;
-                                                    long j6 = message7.random_id;
-                                                    long C1 = db7.C1(peer2);
-                                                    final int i20 = i13;
-                                                    messagesStorage.f2(j6, C1, Integer.valueOf(i20), message7.id, 0, i17 != 0 ? 1 : 0, message6.quick_reply_shortcut_id);
-                                                    tgaVar5.getMessagesStorage().n1(arrayList11, true, false, false, 0, false, i19, message6.quick_reply_shortcut_id);
-                                                    if (db7.g3(message7)) {
-                                                        long C12 = db7.C1(message7.peer_id);
-                                                        ArrayList arrayList12 = new ArrayList(1);
-                                                        arrayList12.add(Integer.valueOf(message7.id));
-                                                        tgaVar5.getMessagesStorage().S0(C12, arrayList12, false, false, i19, (int) db7.a2(tgaVar5.currentAccount, message7, 0));
-                                                        tgaVar5.getMessagesStorage().W1(C12, -C12, arrayList12, null);
-                                                        tgaVar4 = tgaVar5;
-                                                        bm.f3(new qea(tgaVar5, C12, arrayList12, (byte) 1));
-                                                    } else {
-                                                        tgaVar4 = tgaVar5;
-                                                    }
-                                                    final long j7 = j3;
-                                                    final int i21 = p1;
-                                                    bm.f3(new Runnable() { // from class: afa
-                                                        @Override // java.lang.Runnable
-                                                        public final void run() {
-                                                            message7.send_state = 0;
-                                                            tga tgaVar6 = tga.this;
-                                                            sy6 mediaDataController = tgaVar6.getMediaDataController();
-                                                            long j8 = j7;
-                                                            mediaDataController.x0(j8);
-                                                            uv7 notificationCenter = tgaVar6.getNotificationCenter();
-                                                            int i22 = i20;
-                                                            Integer valueOf = Integer.valueOf(i22);
-                                                            TLRPC.Message message8 = message6;
-                                                            Integer valueOf2 = Integer.valueOf(message8.id);
-                                                            Long valueOf3 = Long.valueOf(j8);
-                                                            int i23 = i21;
-                                                            Integer valueOf4 = Integer.valueOf(i23);
-                                                            int i24 = i17;
-                                                            notificationCenter.k(uv7.J, valueOf, valueOf2, message8, valueOf3, 0L, valueOf4, Boolean.valueOf(i24 != 0));
-                                                            tgaVar6.getNotificationCenter().k(uv7.K, Integer.valueOf(i22), Integer.valueOf(message8.id), message8, Long.valueOf(j8), 0L, Integer.valueOf(i23), Boolean.valueOf(i24 != 0));
-                                                            tgaVar6.c0(i22);
-                                                            tgaVar6.h0(i22, i24 != 0);
-                                                        }
-                                                    });
-                                                }
-                                            });
-                                        }
-                                        i9 = i12;
-                                        i10 = i16;
-                                    }
-                                } else if (update2 instanceof TL_update.TL_updateQuickReplyMessage) {
-                                    ga9.f(tgaVar2.currentAccount).j(update2, null, 0);
-                                    message = ((TL_update.TL_updateQuickReplyMessage) update2).message;
-                                } else if (update2 instanceof TL_update.TL_updateNewEphemeralMessage) {
-                                    TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage = (TL_update.TL_updateNewEphemeralMessage) update2;
-                                    message = o74.b(tL_updateNewEphemeralMessage.message);
-                                    arrayList10.add(tL_updateNewEphemeralMessage.message);
-                                } else {
-                                    TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = (TL_update.TL_updateNewChannelMessage) update2;
-                                    message = tL_updateNewChannelMessage.message;
-                                    arrayList5 = arrayList10;
-                                    i4 = i11;
-                                    tgaVar2.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, message.peer_id.channel_id);
-                                    message2 = message;
-                                    i5 = 0;
-                                    if (z) {
-                                        i5 = 0;
-                                    }
-                                    ut5.S(message2);
-                                    if (i5 == 0) {
-                                    }
-                                    if (z2) {
-                                    }
-                                    j2 = sparseLongArray2.get(message2.id);
-                                    if (j2 != 0) {
-                                    }
-                                    sparseLongArray = sparseLongArray2;
-                                    i6 = i7;
-                                    arrayList6 = arrayList9;
-                                    j3 = j5;
-                                    updates2 = updates;
-                                    arrayList7 = arrayList8;
-                                    i10 = i10;
-                                    i9 = i12;
-                                }
-                            }
-                            arrayList5 = arrayList10;
-                            i4 = i11;
-                            message2 = message;
-                            i5 = 0;
-                            if (z) {
-                            }
-                            ut5.S(message2);
-                            if (i5 == 0) {
-                            }
-                            if (z2) {
-                            }
-                            j2 = sparseLongArray2.get(message2.id);
-                            if (j2 != 0) {
-                            }
-                            sparseLongArray = sparseLongArray2;
-                            i6 = i7;
-                            arrayList6 = arrayList9;
-                            j3 = j5;
-                            updates2 = updates;
-                            arrayList7 = arrayList8;
-                            i10 = i10;
-                            i9 = i12;
-                        } else {
-                            sparseLongArray = sparseLongArray2;
-                            arrayList5 = arrayList10;
-                            arrayList6 = arrayList9;
-                            j3 = j5;
-                            updates2 = updates3;
-                            i6 = i7;
-                            arrayList7 = arrayList8;
-                        }
-                        i9++;
-                        i7 = i6;
-                        updates3 = updates2;
-                        arrayList9 = arrayList6;
-                        arrayList8 = arrayList7;
-                        sparseLongArray2 = sparseLongArray;
-                        arrayList10 = arrayList5;
-                        j4 = j3;
-                    }
-                    ArrayList arrayList12 = arrayList10;
-                    int i17 = i10;
-                    arrayList3 = arrayList8;
-                    arrayList4 = arrayList9;
-                    TLRPC.Updates updates4 = updates3;
-                    i2 = i7;
-                    if (!arrayList12.isEmpty()) {
-                        tgaVar2.getMessagesStorage().j1(arrayList12, true);
-                    }
-                    if (updates4.updates.isEmpty()) {
-                        z3 = false;
-                    } else {
-                        z3 = false;
-                        tgaVar2.getMessagesController().Z3(updates4, false);
-                    }
-                    i3 = 1;
-                    tgaVar2.getStatsController().i(a.f(), 1, i17);
-                    r5 = z3;
-                } else {
-                    i2 = i7;
-                    r5 = 0;
-                    arrayList3 = arrayList8;
-                    arrayList4 = arrayList9;
-                    i3 = 1;
-                    bm.f3(new ly6(tgaVar2, tL_error, tL_messages_forwardMessages2, (byte) 4));
+    public final float[] b(int i) {
+        byte[] bArr = this.l;
+        if (bArr == null || i <= 0) {
+            return null;
+        }
+        float[] fArr = new float[i];
+        int i2 = 5;
+        int length = (bArr.length << 3) / 5;
+        float f = length / i;
+        float f2 = 0.0f;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        loop0: while (i3 < length) {
+            if (i3 == i4) {
+                int i6 = i4;
+                int i7 = 0;
+                while (i4 == i6) {
+                    f2 += f;
+                    i6 = (int) f2;
+                    i7++;
                 }
-                int i18 = r5;
-                while (i18 < arrayList3.size()) {
-                    ArrayList arrayList13 = arrayList3;
-                    TLRPC.Message message6 = (TLRPC.Message) arrayList13.get(i18);
-                    tgaVar2.getMessagesStorage().Q0(i2 != 0 ? i3 : r5, message6);
-                    if (tL_error != null && (str2 = tL_error.text) != null && str2.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
-                        g7b.v(tgaVar2.currentAccount, r5);
-                        message6.errorAllowedPriceStars = g7b.l(tL_messages_forwardMessages2);
-                        message6.errorNewPriceStars = Long.parseLong(tL_error.text.substring(23)) / tL_messages_forwardMessages2.id.size();
-                        tgaVar2.getMessagesStorage().c2(db7.B0(message6), message6);
+                int i8 = i3 * 5;
+                int i9 = i8 / 8;
+                int i10 = i8 - (i9 << 3);
+                int i11 = 5 - (8 - i10);
+                byte min = (byte) ((this.l[i9] >> i10) & ((2 << (Math.min(i2, r15) - 1)) - 1));
+                if (i11 > 0) {
+                    int i12 = i9 + 1;
+                    byte[] bArr2 = this.l;
+                    if (i12 < bArr2.length) {
+                        min = (byte) (((byte) (min << i11)) | (bArr2[i12] & ((2 << (4 - r15)) - 1)));
                     }
-                    bm.f3(new xea(tgaVar2, message6, i2, r5));
-                    i18++;
-                    arrayList3 = arrayList13;
                 }
-                if (tL_error == null || (str = tL_error.text) == null || !str.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
-                    return;
+                int i13 = 0;
+                while (i13 < i7) {
+                    if (i5 >= i) {
+                        break loop0;
+                    }
+                    fArr[i5] = Math.max(0.0f, (min * 7) / 31.0f);
+                    i13++;
+                    i5++;
                 }
-                bm.f3(new ch2(tgaVar2, arrayList4, (byte) 11));
+                i4 = i6;
             }
-        }, 68);
+            i3++;
+            i2 = 5;
+        }
+        return fArr;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:108:0x02ce  */
+    /* JADX WARN: Removed duplicated region for block: B:121:0x0373 A[LOOP:3: B:119:0x036d->B:121:0x0373, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x0282  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(Canvas canvas, bf2 bf2Var) {
+        int i;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        RectF rectF;
+        pfa pfaVar;
+        ArrayList arrayList;
+        int i2;
+        int i3;
+        float[] fArr;
+        float[] fArr2;
+        ug7 ug7Var;
+        if (this.l == null || (i = this.g) == 0 || this.s <= 0.0f) {
+            return;
+        }
+        float O2 = i / cm.O(3.0f);
+        if (O2 > 0.1f) {
+            float f5 = this.t;
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.10666667f;
+                this.t = f6;
+                if (f6 > 1.0f) {
+                    this.t = 1.0f;
+                } else {
+                    bf2Var.invalidate();
+                }
+            }
+            float e = this.v.e(false, 1.0f);
+            Path path = this.x;
+            if (path == null) {
+                this.x = new Path();
+            } else {
+                path.reset();
+            }
+            Path path2 = this.y;
+            if (path2 == null) {
+                this.y = new Path();
+            } else {
+                path2.reset();
+            }
+            bf2 bf2Var2 = this.k;
+            boolean z = (bf2Var2 == null || (ug7Var = bf2Var2.W5) == null || !ug7Var.X4()) ? false : true;
+            float[] fArr3 = this.H;
+            if (fArr3 == null || (fArr2 = this.I) == null) {
+                f = O2;
+                f2 = 3.0f;
+                if (this.G != null) {
+                    int i4 = 0;
+                    while (true) {
+                        float f7 = i4;
+                        if (f7 >= f || i4 >= this.G.length) {
+                            break;
+                        }
+                        float O3 = cm.O(3.0f) * f7;
+                        float a = dff.a((e * f) - f7, 0.0f, 1.0f);
+                        a(O3, le9.e(1.0f, a, cm.O(1.0f), cm.O(this.G[z ? (r3.length - 1) - i4 : i4]) * a), this.x);
+                        i4++;
+                    }
+                }
+                f3 = 0.0f;
+            } else {
+                int i5 = this.g;
+                int i6 = this.i;
+                float f8 = (i5 - i6) / (this.j - i6);
+                int max = Math.max(fArr3.length, fArr2.length);
+                int min = Math.min(this.H.length, this.I.length);
+                float[] fArr4 = this.H;
+                int length = fArr4.length;
+                float[] fArr5 = this.I;
+                f2 = 3.0f;
+                float[] fArr6 = length < fArr5.length ? fArr4 : fArr5;
+                float[] fArr7 = fArr4.length < fArr5.length ? fArr5 : fArr4;
+                if (fArr4.length >= fArr5.length) {
+                    f8 = 1.0f - f8;
+                }
+                int i7 = -1;
+                f3 = 0.0f;
+                int i8 = 0;
+                while (i8 < max) {
+                    float f9 = i8;
+                    float f10 = O2;
+                    int b = dff.b((int) Math.floor((f9 / max) * min), 0, min - 1);
+                    float f11 = b;
+                    if (i7 < b) {
+                        a(cm.O(3.0f) * cm.U1(f11, f9, f8), cm.O(cm.U1(fArr6[z ? (fArr6.length - 1) - b : b], fArr7[z ? (fArr7.length - 1) - i8 : i8], f8)), this.x);
+                        i7 = b;
+                    } else {
+                        float O4 = cm.O(3.0f) * cm.U1(f11, f9, f8);
+                        if (z) {
+                            b = (fArr6.length - 1) - b;
+                        }
+                        a(O4, cm.O(cm.U1(fArr6[b], fArr7[z ? (fArr7.length - 1) - i8 : i8], f8)), this.y);
+                        f3 = f8;
+                    }
+                    i8++;
+                    O2 = f10;
+                }
+                f = O2;
+            }
+            if (this.J || this.L > 0.0f) {
+                canvas.save();
+                f4 = 0.0f;
+                canvas.clipRect(0.0f, 0.0f, cyb.B(this.K, this.L, 1.0f, cm.O(f2) * f), this.h);
+            } else {
+                f4 = 0.0f;
+            }
+            if (f3 > f4) {
+                canvas.save();
+                canvas.clipPath(this.y);
+                d(canvas, f3 * this.s);
+                canvas.restore();
+            }
+            canvas.save();
+            canvas.clipPath(this.x);
+            d(canvas, this.s);
+            canvas.restore();
+            if (this.J || this.L > 0.0f) {
+                canvas.restore();
+                if (this.M == null) {
+                    this.M = new pfa(new w0a(this, (byte) 22));
+                }
+                float f12 = this.K;
+                if (f12 < 0.99f && (fArr = this.G) != null) {
+                    int i9 = (int) ((1.0f - f12) * f);
+                    if (z) {
+                        i9 = (int) ((f - 1.0f) - i9);
+                    }
+                    if (i9 >= 0 && i9 < fArr.length) {
+                        float O5 = cm.O(this.G[i9]) * dff.a((e * f) - i9, 0.0f, 1.0f);
+                        rectF = cm.P;
+                        float O6 = cm.O(f2) * (1.0f - this.K) * f;
+                        float O7 = cm.O(2.0f);
+                        int E = wz8.E(14.0f, this.h, 2);
+                        float f13 = O5 * this.w;
+                        float f14 = O7 / 2.0f;
+                        rectF.set((cm.O(1.0f) + O6) - f14, ((-f13) - f14) + cm.M(7.0f) + E, cm.O(1.0f) + O6 + f14, f13 + f14 + cm.M(7.0f) + E);
+                        pfaVar = this.M;
+                        pfaVar.d.setColor(this.q);
+                        pfaVar.e = rectF;
+                        float f15 = this.L;
+                        Paint paint = pfaVar.d;
+                        ArrayList arrayList2 = pfaVar.c;
+                        arrayList = pfaVar.b;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        long min2 = Math.min(20L, currentTimeMillis - pfaVar.f);
+                        pfaVar.f = currentTimeMillis;
+                        i2 = 0;
+                        while (i2 < arrayList.size()) {
+                            ofa ofaVar = (ofa) arrayList.get(i2);
+                            float f16 = min2;
+                            float f17 = ofaVar.f - (f16 / ofaVar.g);
+                            ofaVar.f = f17;
+                            if (f17 < 0.0f) {
+                                arrayList2.add(ofaVar);
+                                arrayList.remove(i2);
+                                i2--;
+                            } else {
+                                float f18 = ofaVar.a;
+                                float f19 = ofaVar.d;
+                                float f20 = ofaVar.c;
+                                ofaVar.a = (((f19 * f20) * f16) / 500.0f) + f18;
+                                float f21 = ofaVar.b;
+                                float f22 = ofaVar.e;
+                                ofaVar.b = (((f20 * f22) * f16) / 500.0f) + f21;
+                                ofaVar.e = f22 - ((cm.M(0.33f) * min2) / 500.0f);
+                            }
+                            i2++;
+                        }
+                        if (pfaVar.e != null) {
+                            int min3 = Math.min(4, 250 - arrayList.size());
+                            for (int i10 = 0; i10 < min3; i10++) {
+                                ofa ofaVar2 = arrayList2.isEmpty() ? new ofa() : (ofa) arrayList2.remove(0);
+                                RectF rectF2 = pfaVar.e;
+                                float f23 = rectF2.left;
+                                float width = rectF2.width();
+                                SecureRandom secureRandom = Utilities.b;
+                                ofaVar2.a = (secureRandom.nextFloat() * width) + f23;
+                                RectF rectF3 = pfaVar.e;
+                                ofaVar2.b = (secureRandom.nextFloat() * rectF3.height()) + rectF3.top;
+                                double nextInt = (secureRandom.nextInt(v18.d3) - 125) * 0.017453292519943295d;
+                                ofaVar2.d = ((float) (Math.cos(nextInt) - Math.sin(nextInt))) * 0.8f;
+                                ofaVar2.e = ((float) (Math.cos(nextInt) + Math.sin(nextInt))) - 0.2f;
+                                ofaVar2.f = 1.0f;
+                                ofaVar2.c = cm.M((secureRandom.nextFloat() * 7.0f) + 10.0f);
+                                ofaVar2.g = cm.X1(secureRandom.nextFloat(), 420, 550);
+                                arrayList.add(ofaVar2);
+                            }
+                        }
+                        for (i3 = 0; i3 < arrayList.size(); i3++) {
+                            ofa ofaVar3 = (ofa) arrayList.get(i3);
+                            paint.setAlpha((int) (255.0f * f15 * ofaVar3.f));
+                            canvas.drawPoint(ofaVar3.a, ofaVar3.b, paint);
+                        }
+                        pfaVar.a.run();
+                    }
+                }
+                rectF = null;
+                pfaVar = this.M;
+                pfaVar.d.setColor(this.q);
+                pfaVar.e = rectF;
+                float f152 = this.L;
+                Paint paint2 = pfaVar.d;
+                ArrayList arrayList22 = pfaVar.c;
+                arrayList = pfaVar.b;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                long min22 = Math.min(20L, currentTimeMillis2 - pfaVar.f);
+                pfaVar.f = currentTimeMillis2;
+                i2 = 0;
+                while (i2 < arrayList.size()) {
+                }
+                if (pfaVar.e != null) {
+                }
+                while (i3 < arrayList.size()) {
+                }
+                pfaVar.a.run();
+            }
+        }
+    }
+
+    public final void d(Canvas canvas, float f) {
+        hn hnVar = this.B;
+        float O2 = cm.O(2.0f);
+        ug7 ug7Var = this.m;
+        boolean z = ug7Var != null && ug7Var.k.media_unread && !ug7Var.S3() && this.c <= 0.0f;
+        this.u = z;
+        N.setColor(z ? this.q : this.o ? this.r : this.p);
+        O.setColor(this.q);
+        hnVar.a = this.n;
+        float e = hnVar.e(false, (!this.z || MediaController.x().H(this.m)) ? 0.0f : 1.0f);
+        Paint paint = N;
+        paint.setColor(lq2.f(e, paint.getColor(), this.p));
+        float f2 = 1.0f - e;
+        O.setAlpha((int) (r3.getAlpha() * f2 * f));
+        N.setAlpha((int) (r3.getAlpha() * f));
+        canvas.drawRect(0.0f, 0.0f, this.g + O2, this.h, N);
+        if (e < 1.0f) {
+            canvas.drawRect(0.0f, 0.0f, (this.g + O2) * this.c * f2, this.h, O);
+        }
+        if (e > 0.0f) {
+            if (this.C == null || Math.abs(this.D - this.g) > cm.M(8.0f) || this.E != this.p || this.F != this.q) {
+                Paint paint2 = this.C;
+                if (paint2 == null) {
+                    paint2 = new Paint(1);
+                    this.C = paint2;
+                }
+                this.E = this.p;
+                this.F = this.q;
+                float f3 = this.g;
+                this.D = f3;
+                int i = this.E;
+                paint2.setShader(new LinearGradient(0.0f, 0.0f, f3, 0.0f, new int[]{i, this.F, i}, new float[]{0.0f, 0.2f, 0.4f}, Shader.TileMode.CLAMP));
+            }
+            this.C.setAlpha((int) (e * 255.0f * f));
+            canvas.save();
+            float pow = ((((float) Math.pow((SystemClock.elapsedRealtime() - this.A) / 270.0f, 0.75d)) % 1.6f) - 0.6f) * this.D;
+            canvas.translate(pow, 0.0f);
+            canvas.drawRect(-pow, 0.0f, (this.g + 5) - pow, this.h, this.C);
+            canvas.restore();
+            bf2 bf2Var = this.n;
+            if (bf2Var != null) {
+                bf2Var.invalidate();
+            }
+        }
+    }
+
+    public final void e() {
+        f(false, 0.0f);
+    }
+
+    public final void f(boolean z, float f) {
+        if (!this.k.P2()) {
+            this.c = 1.0f;
+            return;
+        }
+        boolean z2 = this.u;
+        this.c = z2 ? 1.0f : f;
+        int i = z2 ? this.g : this.a;
+        if (z && i != 0 && f == 0.0f) {
+            this.t = 0.0f;
+        } else if (!z) {
+            this.t = 1.0f;
+        }
+        int ceil = (int) Math.ceil(this.g * f);
+        this.a = ceil;
+        if (ceil < 0) {
+            this.a = 0;
+            return;
+        }
+        int i2 = this.g;
+        if (ceil > i2) {
+            this.a = i2;
+        }
+    }
+
+    public final void g(int i, int i2, int i3, int i4) {
+        this.g = i;
+        this.h = i2;
+        float[] fArr = this.G;
+        if (fArr == null || fArr.length != ((int) (i / cm.O(3.0f)))) {
+            this.G = b((int) (this.g / cm.O(3.0f)));
+        }
+        if (i3 == i4) {
+            this.I = null;
+            this.H = null;
+        } else {
+            if (this.i == i3 && this.j == i4) {
+                return;
+            }
+            this.i = i3;
+            this.j = i4;
+            this.H = b((int) (i3 / cm.O(3.0f)));
+            this.I = b((int) (this.j / cm.O(3.0f)));
+        }
     }
 }

@@ -1,9 +1,18 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public interface m95 {
-    String a(TL_wallet.walletStakingPrepared walletstakingprepared);
+public final class m95 {
+    public static final m95 c = new m95(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
+
+    public m95(boolean z, float f) {
+        if (Float.isNaN(f) || f < 0.0f) {
+            nn6.k("distance must be >= 0");
+            throw null;
+        }
+        this.a = f;
+        this.b = z;
+    }
 }

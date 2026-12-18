@@ -1,135 +1,126 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class v38 extends gg9 {
-    public static final Paint l3;
-    public static final Paint m3;
-    private static Path n3;
-    public static final Paint o3;
-    public final Paint g3;
-    public final Paint h3;
-    public int i3;
-    public tf8 j3;
-    public fw2 k3;
+public final /* synthetic */ class v38 implements vo3, wd, ya9 {
+    public final /* synthetic */ NotificationsCustomSettingsActivity a;
 
-    static {
-        Paint paint = new Paint(1);
-        l3 = paint;
-        Paint paint2 = new Paint(1);
-        m3 = paint2;
-        paint.setColor(-2013265920);
-        paint2.setColor(-1996488705);
-        n3 = new Path();
-        o3 = new Paint(1);
+    public /* synthetic */ v38(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
+        this.a = notificationsCustomSettingsActivity;
     }
 
-    public v38(Context context) {
-        super(context, null);
-        this.g3 = new Paint(1);
-        Paint paint = new Paint(1);
-        this.h3 = paint;
-        this.i3 = -1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-        setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        setLayoutManager(new dc5(7));
-        setAdapter(new t38(this, context));
-        setOverScrollMode(2);
-        setOnItemClickListener(new al4(this, (byte) 15));
+    @Override // vo3
+    public final boolean I() {
+        return false;
     }
 
-    public static void G1(Canvas canvas, RectF rectF, int i) {
-        float f = rectF.left;
-        while (f <= rectF.right) {
-            float f2 = rectF.top;
-            while (f2 <= rectF.bottom) {
-                float f3 = i;
-                float f4 = f + f3;
-                float f5 = f2 + f3;
-                Paint paint = l3;
-                Canvas canvas2 = canvas;
-                canvas2.drawRect(f, f2, f4, f5, paint);
-                float f6 = i << 1;
-                float f7 = f + f6;
-                Paint paint2 = m3;
-                float f8 = f2;
-                canvas2.drawRect(f4, f8, f7, f5, paint2);
-                float f9 = f8 + f6;
-                canvas2.drawRect(f4, f5, f7, f9, paint);
-                canvas2.drawRect(f, f5, f4, f9, paint2);
-                canvas = canvas2;
-                f2 = f9;
-            }
-            f += i << 1;
-            canvas = canvas;
-        }
+    @Override // ya9
+    public final void g(g48 g48Var) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.x.add(0, g48Var);
+        notificationsCustomSettingsActivity.x0(true);
     }
 
-    public static void H1(float f, float f2, float f3, int i, Canvas canvas) {
-        Paint paint = o3;
-        paint.setColor(i);
-        if (paint.getAlpha() == 255) {
-            canvas.drawCircle(f, f2, f3, paint);
-            return;
-        }
-        RectF rectF = bm.P;
-        rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-        paint.setAlpha(uv7.d4);
-        canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
-        n3.rewind();
-        n3.moveTo(rectF.centerX(), rectF.centerY());
-        n3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-        n3.moveTo(rectF.centerX(), rectF.centerY());
-        n3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-        n3.addArc(rectF, -45.0f, 180.0f);
-        canvas.save();
-        canvas.clipPath(n3);
-        G1(canvas, rectF, bm.M(4.0f));
-        canvas.restore();
-        paint.setColor(i);
-        canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
-    }
-
-    public final void I1(boolean z, float f) {
-        float interpolation = z ? f73.g.getInterpolation(f) : f73.i.getInterpolation(f);
-        float childCount = 1.0f / (getChildCount() - 1);
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (i == 0) {
-                childAt.setAlpha(interpolation == 1.0f ? 1.0f : 0.0f);
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        SharedPreferences.Editor edit = notificationsCustomSettingsActivity.getNotificationsSettings().edit();
+        int size = notificationsCustomSettingsActivity.x.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            g48 g48Var = (g48) notificationsCustomSettingsActivity.x.get(i2);
+            if (notificationsCustomSettingsActivity.s == 3) {
+                edit.remove("stories_" + g48Var.d);
             } else {
-                float f2 = i * childCount;
-                float min = Math.min(interpolation, f2) / f2;
-                childAt.setScaleX(min);
-                childAt.setScaleY(min);
+                edit.remove("notify2_" + g48Var.d).remove("custom_" + g48Var.d);
+            }
+            notificationsCustomSettingsActivity.getMessagesStorage().J1(g48Var.d, 0L);
+            TLRPC.Dialog dialog = (TLRPC.Dialog) notificationsCustomSettingsActivity.getMessagesController().W.f(g48Var.d);
+            if (dialog != null) {
+                dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
             }
         }
-        invalidate();
+        edit.commit();
+        int size2 = notificationsCustomSettingsActivity.x.size();
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = notificationsCustomSettingsActivity.x;
+            if (i3 >= size2) {
+                arrayList.clear();
+                notificationsCustomSettingsActivity.y.clear();
+                notificationsCustomSettingsActivity.x0(true);
+                notificationsCustomSettingsActivity.getNotificationCenter().k(v18.h0, new Object[0]);
+                return;
+            }
+            notificationsCustomSettingsActivity.getNotificationsController().c0(((g48) arrayList.get(i3)).d, 0L, false);
+            i3++;
+        }
     }
 
-    public int getSelectedColorIndex() {
-        return this.i3;
+    @Override // vo3
+    public final boolean t(bp3 bp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, lic licVar) {
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.a;
+        notificationsCustomSettingsActivity.getClass();
+        int i3 = 0;
+        long j = ((rr7) arrayList.get(0)).a;
+        if (notificationsCustomSettingsActivity.s != 3) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("dialog_id", j);
+            bundle.putBoolean("exception", true);
+            za9 za9Var = new za9(bundle, notificationsCustomSettingsActivity.getResourceProvider());
+            za9Var.s = new v38(notificationsCustomSettingsActivity);
+            notificationsCustomSettingsActivity.presentFragment(za9Var, true);
+            return true;
+        }
+        ArrayList arrayList2 = notificationsCustomSettingsActivity.w;
+        if (arrayList2 != null) {
+            Iterator it = arrayList2.iterator();
+            while (it.hasNext()) {
+                if (((g48) it.next()).d == j) {
+                    it.remove();
+                }
+            }
+        }
+        ArrayList arrayList3 = notificationsCustomSettingsActivity.x;
+        if (arrayList3 != null) {
+            Iterator it2 = arrayList3.iterator();
+            while (it2.hasNext()) {
+                if (((g48) it2.next()).d == j) {
+                    it2.remove();
+                }
+            }
+        }
+        g48 g48Var = new g48();
+        g48Var.d = j;
+        g48Var.e = true;
+        Boolean bool = notificationsCustomSettingsActivity.n;
+        if (bool != null && bool.booleanValue()) {
+            i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        g48Var.c = i3;
+        ArrayList arrayList4 = notificationsCustomSettingsActivity.x;
+        if (arrayList4 == null) {
+            arrayList4 = new ArrayList();
+            notificationsCustomSettingsActivity.x = arrayList4;
+        }
+        arrayList4.add(g48Var);
+        notificationsCustomSettingsActivity.x0(true);
+        return true;
     }
 
-    public void setColorListener(fw2 fw2Var) {
-        this.k3 = fw2Var;
+    @Override // vo3
+    public final boolean v(bp3 bp3Var) {
+        return false;
     }
 
-    public void setColorPalette(tf8 tf8Var) {
-        this.j3 = tf8Var;
-        getAdapter().f();
-    }
-
-    public void setSelectedColorIndex(int i) {
-        this.i3 = i;
-        getAdapter().f();
+    @Override // ya9
+    public final void h() {
     }
 }

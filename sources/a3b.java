@@ -1,27 +1,27 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class a3b extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ v4b b;
+public final class a3b {
+    public static final a3b a;
+    public static final a3b b;
+    public static final /* synthetic */ a3b[] c;
 
-    public a3b(v4b v4bVar, long j) {
-        this.b = v4bVar;
-        this.a = j;
+    static {
+        a3b a3bVar = new a3b("ICON", 0);
+        a = a3bVar;
+        a3b a3bVar2 = new a3b("TEXT", 1);
+        b = a3bVar2;
+        c = new a3b[]{a3bVar, a3bVar2};
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.b.V1(this.a);
+    public static a3b valueOf(String str) {
+        return (a3b) Enum.valueOf(a3b.class, str);
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public static a3b[] values() {
+        return (a3b[]) c.clone();
     }
 }

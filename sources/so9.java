@@ -1,96 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class so9 extends xn9 implements zxb, iwb {
-    public final cyb n;
-    public final Paint r;
-    public final Paint s;
-    public mq9 w;
-    public boolean x;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class so9 extends c4 {
+    public static final Parcelable.Creator<so9> CREATOR = new k97((byte) 14);
 
-    public so9(Context context, cyb cybVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = cybVar;
-        setWillNotDraw(false);
-        updateColors();
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.el));
-        hashSet.add(Integer.valueOf(gyb.fg));
-    }
-
-    @Override // xn9
-    public final void e(int i) {
-        invalidate();
-    }
-
-    public final int g() {
-        return getMeasuredWidth() - (this.x ? this.c : 0);
-    }
-
-    public wl0 getRow() {
-        return this.a;
-    }
-
-    @Override // iwb
-    public final void j(ArrayList arrayList) {
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        arrayList.add(h9f.a((i + g) - bm.M(12.0f), 0, bm.M(12.0f) + (g() - g), bm.M(12.0f)));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        jwb textSelectionHelper;
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        int i2 = i + g;
-        int g2 = g() - g;
-        mq9 mq9Var = this.w;
-        if (mq9Var != null && (textSelectionHelper = mq9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int T = RecyclerView.T(this);
-            if (T >= 0 && T >= textSelectionHelper.p0 && T <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - bm.M(12.0f), 0.0f, bm.M(12.0f) + g2, bm.M(12.0f), bm.M(6.0f), bm.M(6.0f), this.s);
-                float M = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-                RectF rectF = bm.P;
-                rectF.set(i2, M, g2, bm.M(1.0f) + M);
-                canvas2.drawRoundRect(rectF, bm.M(0.5f), bm.M(0.5f), this.r);
-            }
-        }
-        canvas2 = canvas;
-        float M2 = (bm.M(12.0f) - bm.M(1.0f)) / 2.0f;
-        RectF rectF2 = bm.P;
-        rectF2.set(i2, M2, g2, bm.M(1.0f) + M2);
-        canvas2.drawRoundRect(rectF2, bm.M(0.5f), bm.M(0.5f), this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(12.0f));
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        int i = gyb.el;
-        cyb cybVar = this.n;
-        this.r.setColor(gyb.u0(i, cybVar));
-        this.s.setColor(gyb.u0(gyb.fg, cybVar));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        hkf.s(parcel, hkf.r(parcel, 20293));
     }
 }

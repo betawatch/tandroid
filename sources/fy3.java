@@ -1,22 +1,14 @@
 // default package
 
-import android.content.DialogInterface;
+import dalvik.system.DelegateLastClassLoader;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class fy3 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ ky3 a;
-
-    public fy3(ky3 ky3Var) {
-        this.a = ky3Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class fy3 {
+    public static /* synthetic */ DelegateLastClassLoader a(ClassLoader classLoader, String str) {
+        return new DelegateLastClassLoader(str, classLoader);
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
-        ky3 ky3Var = this.a;
-        o9d o9dVar = ky3Var.i1;
-        if (ky3Var.C0() && o9dVar.f()) {
-            o9dVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 2));
-        }
+    public static /* synthetic */ void b() {
     }
 }

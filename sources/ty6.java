@@ -1,74 +1,129 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
+import android.app.Activity;
+import android.content.Context;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class ty6 {
-    public static MediaDescription a(MediaDescription.Builder builder) {
-        return builder.build();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ty6 extends m0b {
+    public final /* synthetic */ uy6 m2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ty6(uy6 uy6Var, Context context, long j, e0b e0bVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, uy6 uy6Var2, sy6 sy6Var, f6c f6cVar, jn0 jn0Var) {
+        super(context, j, e0bVar, 0, null, chatFull, userFull, i, 0, uy6Var2, sy6Var, 0, f6cVar, jn0Var);
+        this.m2 = uy6Var;
     }
 
-    public static MediaDescription.Builder b() {
-        return new MediaDescription.Builder();
+    @Override // m0b
+    public final boolean H() {
+        uy6 uy6Var = this.m2;
+        return uy6Var.k0() || uy6Var.a == 3;
     }
 
-    public static CharSequence c(MediaDescription mediaDescription) {
-        return mediaDescription.getDescription();
+    @Override // m0b
+    public final void O0(SparseArray sparseArray) {
+        int size = sparseArray.size();
+        uy6 uy6Var = this.m2;
+        uy6Var.w = sparseArray;
+        f71 f71Var = uy6Var.R;
+        if (f71Var != null) {
+            f71Var.setEnabled(size > 0);
+            uy6Var.R.c(size, true);
+            if (uy6Var.V.getClosestTab() == 8) {
+                uy6Var.R.i(on6.G(size, "ArchiveStories", new Object[0]), true, true);
+            }
+        }
     }
 
-    public static Bundle d(MediaDescription mediaDescription) {
-        return mediaDescription.getExtras();
+    @Override // m0b
+    public final void W0(boolean z) {
+        int i;
+        uy6 uy6Var = this.m2;
+        Activity parentActivity = uy6Var.getParentActivity();
+        i = ((e) uy6Var).classGuid;
+        cm.B2(parentActivity, i);
     }
 
-    public static Bitmap e(MediaDescription mediaDescription) {
-        return mediaDescription.getIconBitmap();
+    @Override // m0b
+    public final void X0() {
+        super.X0();
+        this.m2.m0();
     }
 
-    public static Uri f(MediaDescription mediaDescription) {
-        return mediaDescription.getIconUri();
+    @Override // m0b
+    public final void Y0(float f) {
+        uy6 uy6Var = this.m2;
+        if (uy6Var.a != 1) {
+            return;
+        }
+        int i = Math.round(f - 8.0f) > 0 ? 1 : 0;
+        kv6 kv6Var = uy6Var.N;
+        if (kv6Var != null && uy6Var.P != i) {
+            uy6Var.P = i;
+            kv6Var.r(uy6Var.O[i], true);
+        }
+        uy6Var.n0(true);
     }
 
-    public static String g(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaId();
+    @Override // m0b
+    public final int getInitialTab() {
+        return this.m2.W;
     }
 
-    public static CharSequence h(MediaDescription mediaDescription) {
-        return mediaDescription.getSubtitle();
+    @Override // m0b
+    public final String getStoriesHashtag() {
+        return this.m2.h;
     }
 
-    public static CharSequence i(MediaDescription mediaDescription) {
-        return mediaDescription.getTitle();
+    @Override // m0b
+    public final String getStoriesHashtagUsername() {
+        return this.m2.n;
     }
 
-    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
+    @Override // m0b
+    public final boolean j0() {
+        uy6 uy6Var = this.m2;
+        return uy6Var.a == 0 && uy6Var.e == uy6Var.getUserConfig().e() && uy6Var.f == 0;
     }
 
-    public static void k(MediaDescription.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
+    @Override // m0b
+    public final boolean k0() {
+        return this.m2.k0();
     }
 
-    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
-        builder.setIconBitmap(bitmap);
+    @Override // m0b
+    public final boolean m0() {
+        return this.m2.a == 2;
     }
 
-    public static void m(MediaDescription.Builder builder, Uri uri) {
-        builder.setIconUri(uri);
+    @Override // m0b
+    public final boolean q() {
+        return !this.m2.k0();
     }
 
-    public static void n(MediaDescription.Builder builder, String str) {
-        builder.setMediaId(str);
+    @Override // m0b
+    public final void q1(boolean z) {
+        if (this.p1 != z) {
+            super.q1(z);
+            uy6 uy6Var = this.m2;
+            if (uy6Var.k0()) {
+                if (z) {
+                    w1(null);
+                }
+                this.A1 = z;
+            }
+            fo0 fo0Var = uy6Var.S;
+            if (fo0Var != null) {
+                fo0Var.a(z, true);
+            }
+        }
     }
 
-    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setSubtitle(charSequence);
-    }
-
-    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    @Override // m0b
+    public final boolean x0() {
+        return this.m2.k0();
     }
 }

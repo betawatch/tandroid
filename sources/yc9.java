@@ -1,51 +1,49 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Point;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yc9 implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ md9 b;
+public final class yc9 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ bd9 b;
 
-    public /* synthetic */ yc9(md9 md9Var, byte b) {
-        this.a = b;
-        this.b = md9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yc9(bd9 bd9Var, Activity activity) {
+        super(activity);
+        this.b = bd9Var;
+        this.a = false;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        md9 md9Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = md9Var.d;
-                md9Var.b.getClass();
-                int T = RecyclerView.T(view);
-                if (T >= 0 && T < arrayList.size() && (view instanceof kd9)) {
-                    ((kd9) view).f(((dd9) arrayList.get(T)).c, true);
-                    break;
-                }
-                break;
-            default:
-                if (view instanceof kd9) {
-                    kd9 kd9Var = (kd9) view;
-                    jd9 jd9Var = kd9Var.b;
-                    kd9Var.O = false;
-                    jd9Var.setAlpha(1.0f);
-                    if (!md9Var.O0) {
-                        kd9Var.c();
-                        break;
-                    } else {
-                        jd9Var.setScaleX(kd9Var.J * (kd9Var.x ? 0.76f : 1.0f));
-                        jd9Var.setScaleY(kd9Var.J * (kd9Var.x ? 0.76f : 1.0f));
-                        break;
-                    }
-                }
-                break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        bd9 bd9Var = this.b;
+        s48 s48Var = bd9Var.L;
+        s48 s48Var2 = bd9Var.K;
+        this.a = true;
+        Point point = cm.q;
+        int i3 = point.x > point.y ? 3 : 5;
+        s48Var2.setItemCount(i3);
+        s48Var.setItemCount(i3);
+        s48Var2.getLayoutParams().height = cm.M(54.0f) * i3;
+        s48Var.getLayoutParams().height = cm.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        bd9Var.R = size;
+        if (size != 0) {
+            bd9Var.c(false);
         }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

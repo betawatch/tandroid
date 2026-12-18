@@ -1,47 +1,118 @@
 // default package
 
-import android.view.KeyEvent;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vb6 implements m8, vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cc6 b;
+public final /* synthetic */ class vb6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ TLRPC.TL_error f;
+    public final /* synthetic */ xb6 h;
 
-    public /* synthetic */ vb6(cc6 cc6Var, byte b) {
-        this.a = b;
-        this.b = cc6Var;
+    public /* synthetic */ vb6(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, xb6 xb6Var) {
+        this.b = launchActivity;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.f = tL_error;
+        this.h = xb6Var;
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            cc6 cc6Var = this.b;
-            if (cc6Var.s.isShowing()) {
-                cc6Var.s.d(true);
-            }
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        d51 b0;
+        int i;
+        int i2;
         byte b = this.a;
-        cc6 cc6Var = this.b;
+        xb6 xb6Var = this.h;
+        TLRPC.TL_error tL_error = this.f;
+        String str = this.e;
+        TLObject tLObject = this.c;
         switch (b) {
-            case 1:
-                bc6 bc6Var = cc6Var.r;
-                if (bc6Var != null) {
-                    bc6Var.e();
+            case 0:
+                String str2 = LaunchActivity.G1;
+                if (tL_error != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
+                            b0 = d51.b0(S);
+                            i = R.raw.fire_on;
+                            i2 = 2131743402;
+                        } else {
+                            b0 = d51.b0(S);
+                            i = R.raw.error;
+                            i2 = 2131743403;
+                        }
+                        xv2.v(null, i2, b0, i, 36);
+                    }
+                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    LaunchActivity launchActivity = this.b;
+                    ep7.s1(launchActivity.S).k4(tL_payments_uniqueStarGift.users, false);
+                    ep7.s1(launchActivity.S).d4(tL_payments_uniqueStarGift.chats, false);
+                    e S2 = LaunchActivity.S();
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        pcb pcbVar = new pcb(launchActivity, this.d, 0L, null, null);
+                        pcbVar.j2(str, (TL_stars.TL_starGiftUnique) starGift, null);
+                        if (S2 == null) {
+                            pcbVar.show();
+                        } else if (S2.getLastStoryViewer() == null || !S2.getLastStoryViewer().N0) {
+                            S2.showDialog(pcbVar);
+                        } else {
+                            S2.getLastStoryViewer().t(pcbVar);
+                        }
+                    }
+                }
+                try {
+                    xb6Var.run();
                     break;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
                 }
                 break;
             default:
-                bc6 bc6Var2 = cc6Var.r;
-                if (bc6Var2 != null) {
-                    bc6Var2.h();
-                    break;
+                String str3 = LaunchActivity.G1;
+                boolean z = tLObject instanceof TLRPC.User;
+                LaunchActivity launchActivity2 = this.b;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) tLObject;
+                    ep7.s1(this.d).j4(user, false, false);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", user.id);
+                    launchActivity2.t0(new zw1(bundle));
+                } else {
+                    StringBuilder p = wz8.p("cant import contact token. token=", str, " err=");
+                    p.append(tL_error == null ? null : tL_error.text);
+                    pj4.d(p.toString());
+                    cyb.v(null, 2131747744, d51.b0((e) y40.g(1, launchActivity2.h0)), null);
                 }
-                break;
+                try {
+                    xb6Var.run();
+                    break;
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                }
         }
+    }
+
+    public /* synthetic */ vb6(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, xb6 xb6Var) {
+        this.b = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.h = xb6Var;
     }
 }

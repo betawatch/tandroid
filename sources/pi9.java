@@ -1,36 +1,30 @@
 // default package
 
-import j$.util.Objects;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pi9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iq0 b;
+    public final /* synthetic */ ei9 c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class pi9 extends bv5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public pi9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public /* synthetic */ pi9(iq0 iq0Var, ei9 ei9Var, byte b) {
+        this.a = b;
+        this.b = iq0Var;
+        this.c = ei9Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        o7f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // vu5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.e;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ei9 ei9Var = this.c;
+        iq0 iq0Var = this.b;
+        switch (b) {
+            case 0:
+                cm.f3(new pi9(iq0Var, ei9Var, (byte) 1));
+                break;
+            default:
+                iq0Var.removeView(ei9Var);
+                break;
+        }
     }
 }

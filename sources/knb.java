@@ -1,152 +1,136 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class knb extends snb {
-    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
-        String str2;
-        boolean z2;
-        boolean regionMatches;
-        charSequence.getClass();
-        str.getClass();
-        if (!z && (charSequence instanceof String)) {
-            return ((String) charSequence).indexOf(str, i);
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class knb {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public boolean i;
+    public final /* synthetic */ vnb j;
+
+    public knb(int i, long j, vnb vnbVar) {
+        this.j = vnbVar;
+        this.a = i;
+        this.b = j;
+        this.c = j == ztc.h(i).e();
+        d();
+    }
+
+    public final boolean a() {
+        return (this.c || this.j.h(this.b)) && this.f && this.h.size() < ep7.s1(this.a).q4.D.f();
+    }
+
+    public final pnb b(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 >= arrayList.size()) {
+                return null;
+            }
+            pnb pnbVar = (pnb) arrayList.get(i2);
+            if (i == pnbVar.a) {
+                return pnbVar;
+            }
+            i2++;
         }
-        int length = charSequence.length();
-        if (i < 0) {
-            i = 0;
-        }
-        int length2 = charSequence.length();
-        if (length > length2) {
-            length = length2;
-        }
-        ux5 ux5Var = new ux5(i, length, 1);
-        boolean z3 = charSequence instanceof String;
-        int i2 = ux5Var.c;
-        int i3 = ux5Var.b;
-        if (z3) {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+    }
+
+    public final int c(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 >= arrayList.size()) {
                 return -1;
             }
-            int i4 = i;
-            while (true) {
-                String str3 = (String) charSequence;
-                int length3 = str.length();
-                if (z) {
-                    str2 = str;
-                    z2 = z;
-                    regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
-                } else {
-                    regionMatches = str.regionMatches(0, str3, i4, length3);
-                    str2 = str;
-                    z2 = z;
-                }
-                if (regionMatches) {
-                    return i4;
-                }
-                if (i4 == i3) {
-                    return -1;
-                }
-                i4 += i2;
-                str = str2;
-                z = z2;
+            if (i == ((pnb) arrayList.get(i2)).a) {
+                return i2;
             }
+            i2++;
+        }
+    }
+
+    public final void d() {
+        if (this.e || this.f) {
+            return;
+        }
+        byte b = 1;
+        this.e = true;
+        boolean z = this.d;
+        long j = this.b;
+        int i = this.a;
+        if (z) {
+            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
+            tL_getAlbums.peer = ep7.s1(i).j1(j);
+            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new u2a(this, (byte) 12));
         } else {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-                return -1;
-            }
-            while (true) {
-                int length4 = str.length();
-                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
-                    for (int i5 = 0; i5 < length4; i5++) {
-                        if (e7e.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
-                        }
-                    }
-                    return i;
-                }
-                if (i == i3) {
-                    return -1;
-                }
-                i += i2;
-            }
+            sr7 a0 = sr7.a0(i);
+            a0.a.b(new xn6((Object) a0, j, (Object) new l59(this, b), (byte) 17));
         }
     }
 
-    public static /* synthetic */ int f(int i, int i2, CharSequence charSequence, String str) {
-        if ((i2 & 2) != 0) {
-            i = 0;
+    public final void e(ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        ArrayList arrayList2 = this.h;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            pnb pnbVar = (pnb) obj;
+            hashMap.put(Integer.valueOf(pnbVar.a), pnbVar);
         }
-        return e(i, charSequence, str, false);
-    }
-
-    public static int g(CharSequence charSequence, char c, int i, int i2) {
-        if ((i2 & 2) != 0) {
-            i = 0;
-        }
-        charSequence.getClass();
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(c, i);
-        }
-        char[] cArr = {c};
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(cArr[0], i);
-        }
-        if (i < 0) {
-            i = 0;
-        }
-        int length = charSequence.length() - 1;
-        if (i > length) {
-            return -1;
-        }
-        while (!e7e.a(cArr[0], charSequence.charAt(i), false)) {
-            if (i == length) {
-                return -1;
-            }
+        ArrayList arrayList3 = new ArrayList();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
             i++;
-        }
-        return i;
-    }
-
-    public static boolean h(CharSequence charSequence) {
-        charSequence.getClass();
-        for (int i = 0; i < charSequence.length(); i++) {
-            char charAt = charSequence.charAt(i);
-            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
-                return false;
+            Integer num = (Integer) obj2;
+            num.intValue();
+            pnb pnbVar2 = (pnb) hashMap.get(num);
+            if (pnbVar2 != null) {
+                arrayList3.add(pnbVar2);
             }
         }
-        return true;
+        arrayList2.clear();
+        arrayList2.addAll(arrayList3);
     }
 
-    public static String i(int i, String str) {
-        CharSequence charSequence;
-        str.getClass();
-        if (i < 0) {
-            ji6.j(jo4.n(i, "Desired length ", " is less than zero."));
-            return null;
+    public final void f() {
+        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
+        int i = this.a;
+        tL_reorderAlbums.peer = ep7.s1(i).j1(this.b);
+        tL_reorderAlbums.order = new ArrayList<>();
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            tL_reorderAlbums.order.add(Integer.valueOf(((pnb) obj).a));
         }
-        if (i <= str.length()) {
-            charSequence = str.subSequence(0, str.length());
-        } else {
-            StringBuilder sb = new StringBuilder(i);
-            sb.append((CharSequence) str);
-            int length = i - str.length();
-            int i2 = 1;
-            if (1 <= length) {
-                while (true) {
-                    sb.append(' ');
-                    if (i2 == length) {
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            charSequence = sb;
-        }
-        return charSequence.toString();
+        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
     }
 
-    public static String j(String str, String str2, String str3) {
-        int f = f(0, 6, str, str2);
-        return f == -1 ? str3 : str.substring(str2.length() + f, str.length());
+    public final void g(boolean z) {
+        int i = this.a;
+        sr7 a0 = sr7.a0(i);
+        iu3 iu3Var = a0.a;
+        long j = this.b;
+        iu3Var.b(new ar7(a0, j, this.h, (byte) 2));
+        if (z) {
+            v18.f(i).k(v18.m3, Long.valueOf(j), this);
+        }
     }
 }

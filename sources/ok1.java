@@ -1,268 +1,377 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.util.Log;
+import java.util.List;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ok1 extends xg9 {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ok1 extends gyb implements l05 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ ok1(Object obj, Object obj2, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ok1(Object obj, Object obj2, v03 v03Var, byte b) {
+        super(2, v03Var);
         this.a = b;
         this.c = obj;
-        this.b = obj2;
+        this.d = obj2;
     }
 
-    @Override // xg9
-    public final void a(RecyclerView recyclerView, int i) {
-        a aVar;
-        a aVar2;
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 3:
-                xi3 xi3Var = (xi3) obj2;
-                wi3[] wi3VarArr = xi3Var.f;
-                ((xg9) obj).a(recyclerView, i);
-                if (i != 1) {
-                    aVar = ((e) xi3Var).actionBar;
-                    int i2 = (int) (-aVar.getTranslationY());
-                    int currentActionBarHeight = a.getCurrentActionBarHeight();
-                    if (i2 != 0 && i2 != currentActionBarHeight) {
-                        if (i2 >= currentActionBarHeight / 2) {
-                            int i3 = currentActionBarHeight - i2;
-                            wi3VarArr[0].d.B0(0, i3, null);
-                            zc9 zc9Var = wi3VarArr[0].e;
-                            if (zc9Var != null) {
-                                zc9Var.B0(0, i3, null);
-                                break;
-                            }
-                        } else {
-                            int i4 = -i2;
-                            wi3VarArr[0].d.B0(0, i4, null);
-                            zc9 zc9Var2 = wi3VarArr[0].e;
-                            if (zc9Var2 != null) {
-                                zc9Var2.B0(0, i4, null);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-            case 5:
-                ((xg9) obj).a(recyclerView, i);
-                ((b77) obj2).D.getClass();
-                break;
-            case 6:
-                ki8 ki8Var = (ki8) obj2;
-                ((xg9) obj).a(recyclerView, i);
-                if (i != 1) {
-                    aVar2 = ((e) ki8Var).actionBar;
-                    int i5 = (int) (-aVar2.getTranslationY());
-                    int currentActionBarHeight2 = a.getCurrentActionBarHeight();
-                    if (i5 != 0 && i5 != currentActionBarHeight2) {
-                        int i6 = currentActionBarHeight2 / 2;
-                        ji8[] ji8VarArr = ki8Var.n;
-                        if (i5 >= i6) {
-                            ji8VarArr[0].d.B0(0, currentActionBarHeight2 - i5, null);
-                            break;
-                        } else {
-                            ji8VarArr[0].d.B0(0, -i5, null);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 11:
-                if (i == 0) {
-                    ((mr9) obj2).w3.U();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        a aVar;
-        a aVar2;
-        View H;
-        byte b = this.a;
-        float f = 0.0f;
-        int i5 = 0;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                akc akcVar = ((pk1) obj2).a;
-                if (akcVar.canScrollVertically(1)) {
-                    while (i5 < akcVar.getChildCount()) {
-                        if (!(akcVar.getChildAt(i5) instanceof ro4)) {
-                            i5++;
-                        }
-                    }
-                    break;
-                }
-                ((be) obj).run();
-                break;
+                ok1 ok1Var = new ok1((pk1) obj2, v03Var, (byte) 0);
+                ok1Var.c = obj;
+                return ok1Var;
             case 1:
-                gw1 gw1Var = (gw1) obj2;
-                if (recyclerView.getScrollState() == 1) {
-                    bm.w1(gw1Var.m1);
-                }
-                int M0 = ((qb6) obj).M0();
-                if ((M0 == -1 ? 0 : M0) > 0 && M0 > gw1Var.b4.h - 5) {
-                    if (gw1Var.g4 != 7) {
-                        gw1Var.getMediaDataController().R0();
-                        break;
-                    } else if (!gw1Var.Y6 && !gw1Var.U6[0]) {
-                        gw1Var.Y6 = true;
-                        gw1Var.z6.add(Integer.valueOf(gw1Var.n6));
-                        i3 = ((e) gw1Var).currentAccount;
-                        pl5 a = pl5.a(i3);
-                        String str = gw1Var.J3;
-                        i4 = ((e) gw1Var).classGuid;
-                        int i6 = gw1Var.d4;
-                        int i7 = gw1Var.n6;
-                        gw1Var.n6 = i7 + 1;
-                        a.e(i4, i6, i7, str);
-                        break;
-                    }
-                }
-                break;
+                ok1 ok1Var2 = new ok1((pk1) obj2, v03Var, (byte) 1);
+                ok1Var2.c = obj;
+                return ok1Var2;
             case 2:
-                if (((tw2) obj2).X.J1) {
-                    bm.w1((FrameLayout) obj);
-                    break;
-                }
-                break;
+                ok1 ok1Var3 = new ok1((kla) obj2, v03Var, (byte) 2);
+                ok1Var3.c = obj;
+                return ok1Var3;
             case 3:
-                ((xg9) obj).b(recyclerView, i, i2);
-                xi3 xi3Var = (xi3) obj2;
-                wi3 wi3Var = xi3Var.f[0];
-                if (recyclerView == wi3Var.d || recyclerView == wi3Var.e) {
-                    aVar = ((e) xi3Var).actionBar;
-                    float translationY = aVar.getTranslationY();
-                    float f2 = translationY - i2;
-                    if (f2 < (-a.getCurrentActionBarHeight())) {
-                        f = -a.getCurrentActionBarHeight();
-                    } else if (f2 <= 0.0f) {
-                        f = f2;
-                    }
-                    if (f != translationY) {
-                        xi3Var.q0(f);
-                        break;
-                    }
-                }
-                break;
+                ok1 ok1Var4 = new ok1((List) obj2, v03Var, (byte) 3);
+                ok1Var4.c = obj;
+                return ok1Var4;
             case 4:
-                yq6 yq6Var = (yq6) obj2;
-                if (yq6Var.c0 && !yq6Var.X) {
-                    if (yq6Var.Y - ((ys) obj).M0() < 10) {
-                        yq6Var.j0(true);
-                        break;
-                    }
-                }
-                break;
+                return new ok1((l05) this.c, (la3) obj2, v03Var, (byte) 4);
             case 5:
-                ((xg9) obj).b(recyclerView, i, i2);
-                ((b77) obj2).D.b(recyclerView, i, i2);
-                break;
+                ok1 ok1Var5 = new ok1((pc3) obj2, v03Var, (byte) 5);
+                ok1Var5.c = obj;
+                return ok1Var5;
             case 6:
-                ((xg9) obj).b(recyclerView, i, i2);
-                ki8 ki8Var = (ki8) obj2;
-                if (recyclerView == ki8Var.n[0].d) {
-                    aVar2 = ((e) ki8Var).actionBar;
-                    float translationY2 = aVar2.getTranslationY();
-                    float f3 = translationY2 - i2;
-                    if (f3 < (-a.getCurrentActionBarHeight())) {
-                        f = -a.getCurrentActionBarHeight();
-                    } else if (f3 <= 0.0f) {
-                        f = f3;
-                    }
-                    if (f != translationY2) {
-                        ki8Var.o0(f);
-                        break;
-                    }
-                }
-                break;
+                return new ok1((v66) this.c, (xz4) obj2, v03Var, (byte) 6);
             case 7:
-                e eVar = (e) obj;
-                js8 js8Var = (js8) obj2;
-                akc akcVar2 = js8Var.c;
-                if (!(TextUtils.isEmpty(js8Var.x) ? js8Var.e : js8Var.n).isEmpty()) {
-                    if (akcVar2.canScrollVertically(1)) {
-                        for (int i8 = 0; i8 < akcVar2.getChildCount(); i8++) {
-                            if (!(akcVar2.getChildAt(i8) instanceof ro4)) {
-                            }
-                        }
-                    }
-                    js8Var.a(false);
-                }
-                if (akcVar2.J1 && !js8Var.R && eVar.getParentActivity() != null) {
-                    bm.w1(eVar.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 8:
-                i39 i39Var = (i39) obj2;
-                za zaVar = i39Var.f;
-                if (i39Var.isAttachedToWindow()) {
-                    if (zaVar.canScrollVertically(1)) {
-                        while (i5 < zaVar.getChildCount()) {
-                            if (!(zaVar.getChildAt(i5) instanceof ro4)) {
-                                i5++;
-                            }
-                        }
-                    }
-                    i39Var.e.a();
-                }
-                ((opa) obj).s();
-                break;
-            case 9:
-                i89 i89Var = (i89) obj;
-                float translationY3 = i89Var.getTranslationY();
-                float f4 = ((y89) obj2).e0;
-                if (translationY3 != f4) {
-                    i89Var.setTranslationY(f4);
-                    i89Var.invalidate();
-                    break;
-                }
-                break;
-            case 10:
-                ve9 ve9Var = (ve9) obj2;
-                ue9 ue9Var = (ue9) obj;
-                if (!ue9Var.h && !ue9Var.i) {
-                    if ((ve9Var.c.h3.E.size() - 1) - ve9Var.c.g3.L0() < 5) {
-                        ue9Var.a();
-                        break;
-                    }
-                }
-                break;
+                ok1 ok1Var6 = new ok1((yp9) obj2, v03Var, (byte) 7);
+                ok1Var6.c = obj;
+                return ok1Var6;
             default:
-                mr9 mr9Var = (mr9) obj2;
-                ((kr9) obj).y(i2);
-                mr9Var.w3.F();
-                bp9 bp9Var = mr9Var.U3;
-                if (bp9Var != null && (H = mr9Var.H(bp9Var)) != null) {
-                    if (H.getBottom() <= 0 || H.getTop() >= mr9Var.getHeight()) {
-                        mr9Var.U3 = null;
-                        bp9Var.clearFocus();
-                        bm.w1(mr9Var);
-                        break;
-                    }
-                }
-                break;
+                ok1 ok1Var7 = new ok1((eu4) obj2, v03Var, (byte) 8);
+                ok1Var7.c = obj;
+                return ok1Var7;
         }
+    }
+
+    @Override // l05
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        switch (b) {
+            case 0:
+                return ((ok1) create((i49) obj, (v03) obj2)).invokeSuspend(fscVar);
+            case 1:
+                return ((ok1) create((eu4) obj, (v03) obj2)).invokeSuspend(fscVar);
+            case 2:
+                return ((ok1) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
+            case 3:
+                return ((ok1) create((sb3) obj, (v03) obj2)).invokeSuspend(fscVar);
+            case 4:
+                return ((ok1) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
+            case 5:
+                return ((ok1) create((if7) obj, (v03) obj2)).invokeSuspend(fscVar);
+            case 6:
+                return ((ok1) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
+            case 7:
+                return ((ok1) create((JSONObject) obj, (v03) obj2)).invokeSuspend(fscVar);
+            default:
+                return ((ok1) create(obj, (v03) obj2)).invokeSuspend(fscVar);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:174:0x0253, code lost:
+    
+        if (r0 == r6) goto L148;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:175:0x0260, code lost:
+    
+        r0 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:181:0x025e, code lost:
+    
+        if (r0 != r6) goto L147;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00fb  */
+    /* JADX WARN: Removed duplicated region for block: B:52:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00d5  */
+    /* JADX WARN: Type inference failed for: r7v0, types: [v03] */
+    /* JADX WARN: Type inference failed for: r7v7 */
+    @Override // jh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Object invoke;
+        Object cu9Var;
+        Object a;
+        Boolean bool;
+        Double d;
+        Integer num;
+        Integer num2;
+        Double d2;
+        Boolean bool2;
+        byte b = this.a;
+        Object obj2 = fsc.a;
+        Object obj3 = this.d;
+        byte b2 = 1;
+        r13 r13Var = r13.a;
+        Integer num3 = 0;
+        r7 = null;
+        Integer num4 = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        wjf.b(obj);
+                        return obj2;
+                    }
+                    wzb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                wjf.b(obj);
+                i49 i49Var = (i49) this.c;
+                pk1 pk1Var = (pk1) obj3;
+                this.b = true;
+                switch (pk1Var.d) {
+                    case 0:
+                        invoke = ((bc3) pk1Var.e).invoke(i49Var, this);
+                        break;
+                    default:
+                        invoke = ((du4) pk1Var.e).d(new apa(i49Var), this);
+                        if (invoke != r13Var) {
+                            invoke = obj2;
+                            break;
+                        }
+                        break;
+                }
+                return invoke == r13Var ? r13Var : obj2;
+            case 1:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        wjf.b(obj);
+                        return obj2;
+                    }
+                    wzb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                wjf.b(obj);
+                eu4 eu4Var = (eu4) this.c;
+                this.b = true;
+                Object d3 = ((du4) ((pk1) obj3).e).d(eu4Var, this);
+                if (d3 != r13Var) {
+                    d3 = obj2;
+                }
+                return d3 == r13Var ? r13Var : obj2;
+            case 2:
+                boolean z3 = this.b;
+                try {
+                    if (!z3) {
+                        wjf.b(obj);
+                        kla klaVar = (kla) obj3;
+                        this.b = true;
+                        if (klaVar.a(this, obj2) == r13Var) {
+                            return r13Var;
+                        }
+                    } else {
+                        if (!z3) {
+                            wzb.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        wjf.b(obj);
+                    }
+                    cu9Var = obj2;
+                } catch (Throwable th) {
+                    cu9Var = new cu9(th);
+                }
+                if (cu9Var instanceof cu9) {
+                    obj2 = new vl1(du9.a(cu9Var));
+                }
+                return new xl1(obj2);
+            case 3:
+                boolean z4 = this.b;
+                if (!z4) {
+                    wjf.b(obj);
+                    sb3 sb3Var = (sb3) this.c;
+                    this.b = true;
+                    return jw6.c.l((List) obj3, sb3Var, this) == r13Var ? r13Var : obj2;
+                }
+                if (z4) {
+                    wjf.b(obj);
+                    return obj2;
+                }
+                wzb.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            case 4:
+                boolean z5 = this.b;
+                if (z5) {
+                    if (z5) {
+                        wjf.b(obj);
+                        return obj;
+                    }
+                    wzb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                wjf.b(obj);
+                l05 l05Var = (l05) this.c;
+                Object obj4 = ((la3) obj3).b;
+                this.b = true;
+                Object invoke2 = l05Var.invoke(obj4, this);
+                return invoke2 == r13Var ? r13Var : invoke2;
+            case 5:
+                boolean z6 = this.b;
+                if (!z6) {
+                    wjf.b(obj);
+                    if7 if7Var = (if7) this.c;
+                    this.b = true;
+                    return ((pc3) obj3).d(if7Var, this) == r13Var ? r13Var : obj2;
+                }
+                if (z6) {
+                    wjf.b(obj);
+                    return obj2;
+                }
+                wzb.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            case 6:
+                v66 v66Var = (v66) this.c;
+                ThreadLocal threadLocal = v66Var.b;
+                boolean z7 = this.b;
+                try {
+                    if (z7) {
+                        if (!z7) {
+                            wzb.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        wjf.b(obj);
+                        a = obj;
+                        return (fw7) a;
+                    }
+                    wjf.b(obj);
+                    Object obj5 = threadLocal.get();
+                    Boolean bool3 = Boolean.TRUE;
+                    if (j36.a(obj5, bool3)) {
+                        wzb.b("Don't call JavaDataStorage.edit() from within an existing edit() callback.\nThis causes deadlocks, and is generally indicative of a code smell.\nInstead, either pass around the initial `MutablePreferences` instance, or don't do everything in a single callback. ");
+                        return null;
+                    }
+                    threadLocal.set(bool3);
+                    lz8 lz8Var = v66Var.c;
+                    xb3 xb3Var = new xb3((xz4) obj3, num3, (byte) 2);
+                    this.b = true;
+                    a = lz8Var.a(new kz8(xb3Var, num3, b2), this);
+                    if (a == r13Var) {
+                        return r13Var;
+                    }
+                    return (fw7) a;
+                } finally {
+                    threadLocal.set(Boolean.FALSE);
+                }
+                threadLocal.set(Boolean.FALSE);
+            case 7:
+                yp9 yp9Var = (yp9) obj3;
+                boolean z8 = this.b;
+                if (z8) {
+                    if (z8) {
+                        wjf.b(obj);
+                        return obj2;
+                    }
+                    wzb.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                wjf.b(obj);
+                JSONObject jSONObject = (JSONObject) this.c;
+                Log.d("FirebaseSessions", "Fetched settings: " + jSONObject);
+                if (jSONObject.has("app_quality")) {
+                    Object obj6 = jSONObject.get("app_quality");
+                    obj6.getClass();
+                    JSONObject jSONObject2 = (JSONObject) obj6;
+                    try {
+                        bool2 = jSONObject2.has("sessions_enabled") ? (Boolean) jSONObject2.get("sessions_enabled") : null;
+                        try {
+                            d2 = jSONObject2.has("sampling_rate") ? (Double) jSONObject2.get("sampling_rate") : null;
+                            try {
+                                num2 = jSONObject2.has("session_timeout_seconds") ? (Integer) jSONObject2.get("session_timeout_seconds") : null;
+                                try {
+                                    if (jSONObject2.has("cache_duration")) {
+                                        num4 = (Integer) jSONObject2.get("cache_duration");
+                                    }
+                                } catch (JSONException e) {
+                                    e = e;
+                                    bge.a(Log.e("FirebaseSessions", "Error parsing the configs remotely fetched: ", e));
+                                    num = num2;
+                                    d = d2;
+                                    bool = bool2;
+                                    num3 = num4;
+                                    eta etaVar = yp9Var.e;
+                                    if (num3 == 0) {
+                                    }
+                                    yp9Var.a.getClass();
+                                    qqa qqaVar = new qqa(bool, d, num, new Integer(r4), new Long(lac.a().c));
+                                    this.b = true;
+                                    if (etaVar.c(qqaVar, this) != r13Var) {
+                                    }
+                                }
+                            } catch (JSONException e2) {
+                                e = e2;
+                                num2 = null;
+                            }
+                        } catch (JSONException e3) {
+                            e = e3;
+                            num2 = null;
+                            d2 = null;
+                        }
+                    } catch (JSONException e4) {
+                        e = e4;
+                        num2 = null;
+                        d2 = null;
+                        bool2 = null;
+                    }
+                    num = num2;
+                    d = d2;
+                    bool = bool2;
+                    num3 = num4;
+                } else {
+                    bool = null;
+                    d = null;
+                    num = null;
+                }
+                eta etaVar2 = yp9Var.e;
+                int intValue = num3 == 0 ? num3.intValue() : yp9.g;
+                yp9Var.a.getClass();
+                qqa qqaVar2 = new qqa(bool, d, num, new Integer(intValue), new Long(lac.a().c));
+                this.b = true;
+                return etaVar2.c(qqaVar2, this) != r13Var ? r13Var : obj2;
+            default:
+                boolean z9 = this.b;
+                if (!z9) {
+                    wjf.b(obj);
+                    Object obj7 = this.c;
+                    this.b = true;
+                    return ((eu4) obj3).c(obj7, this) == r13Var ? r13Var : obj2;
+                }
+                if (z9) {
+                    wjf.b(obj);
+                    return obj2;
+                }
+                wzb.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ok1(Object obj, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.d = obj;
     }
 }

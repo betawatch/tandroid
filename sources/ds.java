@@ -1,42 +1,41 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.util.ArrayList;
+import android.util.AttributeSet;
+import android.view.View;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class ds {
-    public final String a;
-    public final String b;
-    public final ArrayList c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final vj2 h;
+    public static final Class[] b = {Context.class, AttributeSet.class};
+    public static final int[] c = {R.attr.onClick};
+    public static final int[] d = {R.attr.accessibilityHeading};
+    public static final int[] e = {R.attr.accessibilityPaneTitle};
+    public static final int[] f = {R.attr.screenReaderFocusable};
+    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
+    public static final j3b h = new j3b(0);
+    public final Object[] a = new Object[2];
 
-    public ds(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, vj2 vj2Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = arrayList;
-        this.d = str3;
-        this.e = str4;
-        this.f = str5;
-        this.g = str6;
-        this.h = vj2Var;
-    }
-
-    public static ds a(Context context, ls5 ls5Var, String str, String str2, ArrayList arrayList, vj2 vj2Var) {
-        String packageName = context.getPackageName();
-        String d = ls5Var.d();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        String l = Build.VERSION.SDK_INT >= 28 ? Long.toString(packageInfo.getLongVersionCode()) : Integer.toString(packageInfo.versionCode);
-        String str3 = packageInfo.versionName;
-        if (str3 == null) {
-            str3 = "0.0";
+    public final View a(Context context, String str, String str2) {
+        String concat;
+        j3b j3bVar = h;
+        Constructor constructor = (Constructor) j3bVar.get(str);
+        if (constructor == null) {
+            if (str2 != null) {
+                try {
+                    concat = str2.concat(str);
+                } catch (Exception unused) {
+                    return null;
+                }
+            } else {
+                concat = str;
+            }
+            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
+            j3bVar.put(str, constructor);
         }
-        return new ds(str, str2, arrayList, d, packageName, l, str3, vj2Var);
+        constructor.setAccessible(true);
+        return (View) constructor.newInstance(this.a);
     }
 }

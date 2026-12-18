@@ -1,35 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lh5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mh5 b;
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ lh5(mh5 mh5Var, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lh5 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rk5 b;
+
+    public /* synthetic */ lh5(rk5 rk5Var, byte b) {
         this.a = b;
-        this.b = mh5Var;
+        this.b = rk5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        mh5 mh5Var = this.b;
+        rk5 rk5Var = this.b;
         switch (b) {
             case 0:
-                int width = mh5Var.getWidth();
-                int height = mh5Var.getHeight();
-                if (mh5Var.w && !mh5Var.y && width > 0 && height > 0 && !mh5Var.a.isEmpty() && mh5Var.F > 0.0f && mh5Var.b() && Math.abs(Math.log((width / height) / mh5Var.F)) > 0.06d) {
-                    mh5Var.f(true);
+                e S = LaunchActivity.S();
+                if (rk5Var.q2 && (S instanceof zw1)) {
+                    ((zw1) S).ma(true, true);
                     break;
                 }
                 break;
+            case 1:
+                rk5Var.dismiss();
+                break;
+            case 2:
+                rk5Var.j2 = null;
+                break;
             default:
-                if (mh5Var.y) {
-                    mh5Var.g();
-                    mh5Var.post(new lh5(mh5Var, (byte) 0));
-                    break;
-                }
+                rk5Var.x3 = null;
                 break;
         }
     }

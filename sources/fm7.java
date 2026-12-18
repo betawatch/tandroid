@@ -1,25 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.function.Consumer;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public enum fm7 implements t59 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final /* synthetic */ class fm7 implements Consumer {
+    public final /* synthetic */ ep7 a;
+    public final /* synthetic */ long b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    fm7(int i) {
-        this.a = i;
+    public /* synthetic */ fm7(ep7 ep7Var, long j) {
+        this.a = ep7Var;
+        this.b = j;
     }
 
-    @Override // t59
-    public final int a() {
-        return this.a;
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        ep7 ep7Var = this.a;
+        ep7Var.getClass();
+        cm.f3(new xj7(ep7Var, (ArrayList) obj, this.b, (byte) 2));
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

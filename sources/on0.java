@@ -1,77 +1,36 @@
 // default package
 
-import android.view.View;
-import android.view.animation.Interpolator;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class on0 implements qb4 {
-    public final int a;
-    public final qb4 b;
-    public Interpolator c;
-    public long d;
-    public float e;
-    public boolean f;
-    public rb4 h;
+public final /* synthetic */ class on0 implements mn0 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f6c b;
 
-    public on0(int i, qb4 qb4Var, Interpolator interpolator, long j, boolean z) {
-        this.a = i;
-        this.b = qb4Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = z;
-        this.e = z ? 1.0f : 0.0f;
+    public /* synthetic */ on0(f6c f6cVar, byte b) {
+        this.a = b;
+        this.b = f6cVar;
     }
 
-    @Override // qb4
-    public final void E(float f, int i) {
-        this.b.E(f, this.a);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.f == z && z2) {
-            return;
+    @Override // mn0
+    public final int o(f6c f6cVar, boolean z) {
+        byte b = this.a;
+        f6c f6cVar2 = this.b;
+        switch (b) {
+            case 0:
+                if (pfe.d(ztc.w0, f6cVar2)) {
+                    return j6c.p1(fk6.e(262144) ? 0.85f : 0.76f, j6c.u0(j6c.De, f6cVar));
+                }
+                return lq2.o(j6c.u0(j6c.De, f6cVar), v18.d4);
+            case 1:
+                if (pfe.d(ztc.w0, f6cVar2)) {
+                    return j6c.p1(fk6.e(262144) ? 0.85f : 0.76f, j6c.u0(j6c.Ne, f6cVar));
+                }
+                return lq2.o(j6c.u0(z ? j6c.m8 : j6c.Ne, f6cVar), v18.d4);
+            default:
+                if (pfe.d(ztc.w0, f6cVar2)) {
+                    return j6c.p1(fk6.e(262144) ? 0.85f : 0.76f, j6c.u0(j6c.Ne, f6cVar));
+                }
+                return lq2.o(j6c.u0(z ? j6c.m8 : j6c.Ne, f6cVar), v18.d4);
         }
-        this.f = z;
-        float f = z ? 1.0f : 0.0f;
-        rb4 rb4Var = this.h;
-        if (z2) {
-            if (rb4Var == null) {
-                rb4 rb4Var2 = new rb4(0, this, this.c, this.d, this.e);
-                this.h = rb4Var2;
-                rb4Var = rb4Var2;
-            }
-            rb4Var.a(f);
-            return;
-        }
-        if (rb4Var != null) {
-            rb4Var.c(f);
-        }
-        float f2 = this.e;
-        if (f2 != f) {
-            int i = this.a;
-            qb4 qb4Var = this.b;
-            if (f2 != f) {
-                this.e = f;
-                qb4Var.u(i, f, -1.0f, null);
-            }
-            qb4Var.E(f, i);
-        }
-    }
-
-    @Override // qb4
-    public final void u(int i, float f, float f2, rb4 rb4Var) {
-        if (this.e != f) {
-            this.e = f;
-            this.b.u(this.a, f, -1.0f, null);
-        }
-    }
-
-    public on0(int i, qb4 qb4Var, f73 f73Var, long j) {
-        this(i, qb4Var, f73Var, j, false);
-    }
-
-    public on0(long j, View view, Interpolator interpolator) {
-        this(0, new nn0(view), interpolator, j, false);
     }
 }

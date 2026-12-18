@@ -1,56 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class n86 implements cj7 {
-    public final /* synthetic */ d86 a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Bundle c;
-    public final /* synthetic */ TLRPC.ChatInvite d;
-    public final /* synthetic */ LaunchActivity e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class n86 implements hwc {
+    public static final SimpleDateFormat a;
 
-    public n86(LaunchActivity launchActivity, d86 d86Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
-        this.e = launchActivity;
-        this.a = d86Var;
-        this.b = zArr;
-        this.c = bundle;
-        this.d = chatInvite;
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
     }
 
-    @Override // cj7
-    public final void a() {
-        LaunchActivity launchActivity = this.e;
-        if (!launchActivity.isFinishing()) {
-            dk.r0((e) o40.h(1, launchActivity.e0), null, ki6.M0(2131748796, null), null);
-        }
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override // cj7
-    public final void m(boolean z) {
-        try {
-            this.a.run();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-        if (this.b[0]) {
-            return;
-        }
-        gw1 gw1Var = new gw1(this.c);
-        TLRPC.ChatInvite chatInvite = this.d;
-        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
-            gw1Var.c6 = chatInvite;
-        }
-        ((ActionBarLayout) this.e.N()).R(gw1Var);
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        ((iwc) obj2).b(a.format((Date) obj));
     }
 }

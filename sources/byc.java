@@ -1,70 +1,256 @@
 // default package
 
+import android.graphics.PointF;
+import java.util.ArrayList;
 import java.util.Locale;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_videomessage;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class byc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jyc b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class byc {
+    public byte[] A;
+    public r07 B;
+    public String C;
+    public String D;
+    public String E;
+    public String F;
+    public String G;
+    public ArrayList H;
+    public h07 I;
+    public boolean J;
+    public boolean K;
+    public zpb L;
+    public po2 M;
+    public ArrayList N;
+    public boolean O;
+    public boolean P;
+    public Integer Q;
+    public Integer R;
+    public int S;
+    public boolean T;
+    public boolean V;
+    public boolean W;
+    public boolean X;
+    public long a;
+    public boolean a0;
+    public long b;
+    public float d;
+    public float e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public String o;
+    public long p;
+    public long q;
+    public long r;
+    public boolean s;
+    public TL_videomessage.TL_videoMessageDisplayMetadata t;
+    public boolean u;
+    public long w;
+    public TLRPC.InputFile x;
+    public TLRPC.InputEncryptedFile y;
+    public byte[] z;
+    public long c = -1;
+    public int n = 24;
+    public float v = 1.0f;
+    public long U = Long.MIN_VALUE;
+    public boolean Y = false;
+    public boolean Z = true;
+    public final ArrayList b0 = new ArrayList();
 
-    public /* synthetic */ byc(jyc jycVar, byte b) {
-        this.a = b;
-        this.b = jycVar;
+    public final String a() {
+        byte[] bArr;
+        String f;
+        Object obj;
+        ArrayList arrayList;
+        if (this.c == -1 && this.B == null && this.C == null && this.D == null && (((arrayList = this.H) == null || arrayList.isEmpty()) && this.I == null)) {
+            f = "";
+        } else {
+            int i = this.B != null ? v18.z2 : 10;
+            String str = this.C;
+            byte[] bArr2 = null;
+            if (str != null) {
+                bArr = str.getBytes();
+                i += bArr.length;
+            } else {
+                bArr = null;
+            }
+            String str2 = this.D;
+            if (str2 != null) {
+                bArr2 = str2.getBytes();
+                i += bArr2.length;
+            }
+            SerializedData serializedData = new SerializedData(i);
+            serializedData.writeInt32(11);
+            serializedData.writeInt64(this.c);
+            serializedData.writeInt32(this.j);
+            if (this.B != null) {
+                serializedData.writeByte(1);
+                serializedData.writeFloat(this.B.a);
+                serializedData.writeFloat(this.B.b);
+                serializedData.writeFloat(this.B.c);
+                serializedData.writeFloat(this.B.d);
+                serializedData.writeFloat(this.B.e);
+                serializedData.writeFloat(this.B.f);
+                serializedData.writeFloat(this.B.g);
+                serializedData.writeInt32(this.B.h);
+                serializedData.writeInt32(this.B.i);
+                serializedData.writeFloat(this.B.j);
+                serializedData.writeFloat(this.B.k);
+                serializedData.writeFloat(this.B.l);
+                serializedData.writeFloat(this.B.m);
+                serializedData.writeInt32(this.B.n);
+                serializedData.writeFloat(this.B.o);
+                serializedData.writeFloat(this.B.q);
+                PointF pointF = this.B.r;
+                if (pointF != null) {
+                    serializedData.writeFloat(pointF.x);
+                    serializedData.writeFloat(this.B.r.y);
+                } else {
+                    serializedData.writeFloat(0.0f);
+                    serializedData.writeFloat(0.0f);
+                }
+                serializedData.writeFloat(this.B.s);
+                serializedData.writeFloat(this.B.t);
+                int i2 = 0;
+                while (i2 < 4) {
+                    if (i2 == 0) {
+                        obj = this.B.p.b;
+                    } else {
+                        r07 r07Var = this.B;
+                        obj = i2 == 1 ? r07Var.p.c : i2 == 2 ? r07Var.p.d : r07Var.p.e;
+                    }
+                    ho8 ho8Var = (ho8) obj;
+                    serializedData.writeFloat(ho8Var.a);
+                    serializedData.writeFloat(ho8Var.b);
+                    serializedData.writeFloat(ho8Var.c);
+                    serializedData.writeFloat(ho8Var.d);
+                    serializedData.writeFloat(ho8Var.e);
+                    i2++;
+                }
+            } else {
+                serializedData.writeByte(0);
+            }
+            if (bArr != null) {
+                serializedData.writeByte(1);
+                serializedData.writeByteArray(bArr);
+            } else {
+                serializedData.writeByte(0);
+            }
+            ArrayList arrayList2 = this.H;
+            if (arrayList2 == null || arrayList2.isEmpty()) {
+                serializedData.writeByte(0);
+            } else {
+                serializedData.writeByte(1);
+                serializedData.writeInt32(this.H.size());
+                int size = this.H.size();
+                for (int i3 = 0; i3 < size; i3++) {
+                    ((zxc) this.H.get(i3)).b(serializedData, false);
+                }
+                serializedData.writeByte(this.J ? 1 : 0);
+            }
+            if (this.I != null) {
+                serializedData.writeByte(1);
+                serializedData.writeFloat(this.I.a);
+                serializedData.writeFloat(this.I.b);
+                serializedData.writeFloat(this.I.e);
+                serializedData.writeFloat(this.I.f);
+                serializedData.writeFloat(this.I.c);
+                serializedData.writeFloat(this.I.d);
+                serializedData.writeInt32(this.I.i);
+                serializedData.writeInt32(this.I.j);
+                serializedData.writeInt32(this.I.k);
+                serializedData.writeBool(this.I.l);
+            } else {
+                serializedData.writeByte(0);
+            }
+            serializedData.writeInt32(0);
+            serializedData.writeBool(this.K);
+            serializedData.writeBool(this.a0);
+            if (bArr2 != null) {
+                serializedData.writeByte(1);
+                serializedData.writeByteArray(bArr2);
+            } else {
+                serializedData.writeByte(0);
+            }
+            serializedData.writeFloat(this.v);
+            serializedData.writeBool(this.O);
+            po2 po2Var = this.M;
+            if (po2Var == null || this.N == null || po2Var.e.size() <= 1 || this.N.isEmpty()) {
+                serializedData.writeInt32(TLRPC.TL_null.constructor);
+            } else {
+                serializedData.writeInt32(-559038737);
+                serializedData.writeString(this.M.a);
+                for (int i4 = 0; i4 < this.N.size(); i4++) {
+                    ((ayc) this.N.get(i4)).serializeToStream(serializedData);
+                }
+            }
+            f = Utilities.f(serializedData.toByteArray());
+            serializedData.cleanup();
+        }
+        Locale locale = Locale.US;
+        long j = this.a;
+        long j2 = this.b;
+        int i5 = this.g;
+        int i6 = this.h;
+        int i7 = this.i;
+        int i8 = this.m;
+        int i9 = this.k;
+        int i10 = this.l;
+        long j3 = this.w;
+        int i11 = this.n;
+        long j4 = this.p;
+        String str3 = this.o;
+        StringBuilder o = wz8.o(j, "-1_", "_");
+        o.append(j2);
+        o.append("_");
+        o.append(i5);
+        o.append("_");
+        o.append(i6);
+        o.append("_");
+        o.append(i7);
+        o.append("_");
+        o.append(i8);
+        o.append("_");
+        o.append(i9);
+        o.append("_");
+        o.append(i10);
+        o.append("_");
+        o.append(j3);
+        o.append("_");
+        o.append(i11);
+        o.append("_");
+        o.append(j4);
+        o.append("_-");
+        return ny6.o(f, "_", str3, o);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        jyc jycVar = this.b;
-        switch (b) {
-            case 0:
-                jycVar.i(true);
-                break;
-            case 1:
-                if (jycVar.c == 2) {
-                    if (jycVar.y != 0) {
-                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                        sb.append(jycVar.y);
-                        sb.append(" in=");
-                        sb.append(jycVar.w);
-                        sb.append("B out=");
-                        sb.append(jycVar.x);
-                        sb.append("B (ratio ");
-                        sb.append(jycVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(jycVar.w / jycVar.x)) : "-");
-                        sb.append(", expect 3.00 at 48 kHz) source=");
-                        ss9.r(jycVar.F == 2 ? "AudioRecorderV2" : "none", sb);
-                        break;
-                    } else {
-                        cg4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                if (jycVar.c == 2) {
-                    jycVar.x();
-                    break;
-                }
-                break;
-            case 3:
-                jycVar.v();
-                gw1 gw1Var = jycVar.b.a.E3;
-                if (gw1Var != null) {
-                    gw1Var.presentFragment(new oya());
-                    break;
-                }
-                break;
-            default:
-                boolean z = jycVar.c == 4;
-                jycVar.j("field send preview", false);
-                ayc aycVar = jycVar.O;
-                if (aycVar != null) {
-                    bm.g3(new kwc(jycVar, aycVar, b2), z ? 470L : 60L);
-                    break;
-                }
-                break;
+    public final boolean b() {
+        boolean z = this.K;
+        ArrayList arrayList = this.b0;
+        if (!z) {
+            if (!arrayList.isEmpty() || this.H != null || this.C != null || this.D != null || this.B != null || this.I != null || !this.s || this.a > 0) {
+                return true;
+            }
+            long j = this.b;
+            return (j == -1 || j == this.r) ? false : true;
         }
+        if (!this.a0 || !arrayList.isEmpty() || this.H != null || this.C != null || this.D != null || this.B != null) {
+            return true;
+        }
+        h07 h07Var = this.I;
+        if ((h07Var != null && !h07Var.b()) || this.a > 0) {
+            return true;
+        }
+        long j2 = this.b;
+        return ((j2 == -1 || j2 == this.r) && this.i == this.l && this.h == this.k) ? false : true;
     }
 }

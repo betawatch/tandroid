@@ -1,45 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class m2c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w2c b;
+public final class m2c {
+    public final File a;
+    public long b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public TLRPC.InputFile f;
+    public TLRPC.InputEncryptedFile g;
+    public byte[] h;
+    public byte[] i;
 
-    public /* synthetic */ m2c(w2c w2cVar, byte b) {
-        this.a = b;
-        this.b = w2cVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        w2c w2cVar = this.b;
-        switch (b) {
-            case 0:
-                u2c u2cVar = w2cVar.N;
-                if (u2cVar != null) {
-                    long j = u2cVar.a;
-                    if (j > 0) {
-                        w2cVar.I = j;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                q2c q2cVar = w2cVar.a;
-                if (q2cVar != null) {
-                    q2cVar.b0();
-                    break;
-                }
-                break;
-            default:
-                q2c q2cVar2 = w2cVar.a;
-                if (q2cVar2 != null) {
-                    q2cVar2.y();
-                    break;
-                }
-                break;
-        }
+    public m2c(File file) {
+        this.a = file;
     }
 }

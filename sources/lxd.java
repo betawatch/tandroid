@@ -1,51 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class lxd extends sxd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ sxd w;
+public final class lxd {
+    public final Context a;
+    public final String b;
+    public final bwd c;
+    public final qf1 d;
+    public final s2e e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lxd(sxd sxdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = sxdVar;
-        this.r = i;
-        this.s = i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        ogf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // efd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // efd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // efd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // sxd, java.util.List
-    /* renamed from: z */
-    public final sxd subList(int i, int i2) {
-        ogf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public lxd(Context context, qf1 qf1Var, s2e s2eVar) {
+        String g;
+        boolean isEmpty = DesugarCollections.unmodifiableList(qf1Var.b).isEmpty();
+        String str = qf1Var.a;
+        if (isEmpty) {
+            g = ehe.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(qf1Var.b);
+            if (str == null) {
+                nn6.k("applicationId cannot be null");
+                throw null;
+            }
+            if (unmodifiableList == null) {
+                nn6.k("namespaces cannot be null");
+                throw null;
+            }
+            g = hsa.g(new hsa(str, unmodifiableList));
+        }
+        this.c = new bwd(this);
+        this.a = context.getApplicationContext();
+        mif.f(g);
+        this.b = g;
+        this.d = qf1Var;
+        this.e = s2eVar;
     }
 }

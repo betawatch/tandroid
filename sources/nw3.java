@@ -1,62 +1,35 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class nw3 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ yw3 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ pw3 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nw3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yvc b;
+    public final /* synthetic */ ArrayList c;
 
-    public nw3(pw3 pw3Var, int i, yw3 yw3Var, boolean z) {
-        this.d = pw3Var;
-        this.a = i;
-        this.b = yw3Var;
-        this.c = z;
+    public /* synthetic */ nw3(yvc yvcVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = yvcVar;
+        this.c = arrayList;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        pw3 pw3Var = this.d;
-        boolean z = pw3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                pw3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                yw3 yw3Var = this.b;
-                yw3Var.setText(subSequence);
-                yw3Var.setSelection(yw3Var.length());
-                pw3Var.a = false;
-            }
-            pw3Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        yvc yvcVar = this.b;
+        switch (b) {
+            case 0:
+                yvcVar.a(arrayList);
+                break;
+            default:
+                if (yvcVar != null) {
+                    yvcVar.a(arrayList);
                     break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
                 }
-            }
+                break;
         }
-        io ioVar = pw3Var.y;
-        if (ioVar == null || i <= 0) {
-            return;
-        }
-        ioVar.a();
-        pw3Var.c();
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

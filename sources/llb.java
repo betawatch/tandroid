@@ -1,15 +1,23 @@
 // default package
 
-import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class llb extends l63 {
-    public final /* synthetic */ zlb G;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class llb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final f6c b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public llb(zlb zlbVar, Context context, olb olbVar) {
-        super(context, olbVar);
-        this.G = zlbVar;
+    public llb(int i, f6c f6cVar) {
+        this.a = i;
+        this.b = f6cVar;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(j6c.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

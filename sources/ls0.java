@@ -1,39 +1,101 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ls0 extends ro4 {
-    public final Paint V;
-    public final /* synthetic */ ps0 W;
+public final class ls0 extends FrameLayout {
+    public final h7b a;
+    public final ImageView b;
+    public final TL_keyboard.KeyboardButton c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final /* synthetic */ ns0 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls0(ps0 ps0Var, Context context) {
-        super(context, null);
-        this.W = ps0Var;
-        this.V = new Paint();
+    public ls0(ns0 ns0Var, Context context, TL_keyboard.KeyboardButton keyboardButton) {
+        super(context);
+        this.n = ns0Var;
+        this.c = keyboardButton;
+        h7b h7bVar = new h7b(context);
+        this.a = h7bVar;
+        h7bVar.r = false;
+        h7bVar.setTextSize(1, 14.0f);
+        h7bVar.setTypeface(cm.o());
+        v18.i(h7bVar);
+        addView(h7bVar, zdf.e(-2, -2, 17));
+        v18.i(h7bVar);
+        setTag(keyboardButton);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = keyboardButton.style;
+        if (keyboardButtonStyle != null && keyboardButtonStyle.icon != 0) {
+            spannableStringBuilder.append((CharSequence) "* ");
+            spannableStringBuilder.setSpan(new cn(keyboardButton.style.icon, h7bVar.getPaint().getFontMetricsInt()), 0, 1, 33);
+        }
+        spannableStringBuilder.append(m14.m(keyboardButton.text, h7bVar.getPaint().getFontMetricsInt(), false, null, 0));
+        ImageView imageView = new ImageView(getContext());
+        this.b = imageView;
+        m7c.s(imageView, j6c.Jf, ns0Var.a, PorterDuff.Mode.SRC_ATOP);
+        if (nzb.b(keyboardButton)) {
+            imageView.setImageResource(R.drawable.bot_webview);
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        addView(imageView, zdf.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
+        h7bVar.setText(spannableStringBuilder);
     }
 
-    @Override // ro4
-    public final int getColumnsCount() {
-        return this.W.d;
-    }
-
-    @Override // ro4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override // ro4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int u0 = gyb.u0(gyb.X5, this.W.a0.c);
-        Paint paint = this.V;
-        paint.setColor(u0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final void a() {
+        int i;
+        int i2;
+        int p1;
+        int k;
+        int M = cm.M(21.0f);
+        int M2 = cm.M(11.0f);
+        int i3 = j6c.Kf;
+        f6c f6cVar = this.n.a;
+        int u0 = j6c.u0(i3, f6cVar);
+        int u02 = j6c.u0(j6c.Lf, f6cVar);
+        int u03 = j6c.u0(j6c.Jf, f6cVar);
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.c.style;
+        if (keyboardButtonStyle != null) {
+            if (keyboardButtonStyle.bg_primary) {
+                p1 = j6c.p1(0.8f, j6c.u0(j6c.Ml, f6cVar));
+                k = lq2.k(j6c.u0(j6c.c6, f6cVar), p1);
+            } else if (keyboardButtonStyle.bg_danger) {
+                p1 = j6c.p1(0.8f, j6c.u0(j6c.Nl, f6cVar));
+                k = lq2.k(j6c.u0(j6c.c6, f6cVar), p1);
+            } else if (keyboardButtonStyle.bg_success) {
+                p1 = j6c.p1(0.8f, j6c.u0(j6c.Ol, f6cVar));
+                k = lq2.k(j6c.u0(j6c.c6, f6cVar), p1);
+            }
+            i = p1;
+            i2 = k;
+            u03 = -1;
+            this.b.setColorFilter(u03);
+            this.a.setTextColor(u03);
+            boolean z = this.d;
+            int i4 = (z || !this.e) ? M2 : M;
+            boolean z2 = this.f;
+            setBackground(j6c.g0(i4, (z2 || !this.e) ? M2 : M, (z2 || !this.h) ? M2 : M, (z || !this.h) ? M2 : M, i, i2, i2));
+        }
+        i = u0;
+        i2 = u02;
+        this.b.setColorFilter(u03);
+        this.a.setTextColor(u03);
+        boolean z3 = this.d;
+        if (z3) {
+        }
+        boolean z22 = this.f;
+        setBackground(j6c.g0(i4, (z22 || !this.e) ? M2 : M, (z22 || !this.h) ? M2 : M, (z3 || !this.h) ? M2 : M, i, i2, i2));
     }
 }

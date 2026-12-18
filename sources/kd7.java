@@ -1,49 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class kd7 extends aa2 {
-    public final /* synthetic */ od7 B0;
+public final class kd7 implements Comparator {
+    public final /* synthetic */ cu6 a;
+    public final /* synthetic */ ArrayList b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kd7(od7 od7Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = od7Var;
+    public kd7(cu6 cu6Var, ArrayList arrayList) {
+        this.a = cu6Var;
+        this.b = arrayList;
     }
 
-    @Override // aa2, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        od7 od7Var = this.B0;
-        od7Var.X.i0(od7Var.c0.getAvatarImageView().getX(), od7Var.c0.getAvatarImageView().getY(), od7Var.c0.getAvatarImageView().getWidth(), od7Var.c0.getAvatarImageView().getHeight());
-        if (od7Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, od7Var.X.r(), od7Var.X.s());
-            od7Var.X.h(canvas, null);
-            canvas.restore();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
+        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
+        cu6 cu6Var = this.a;
+        if (cu6Var.h(j) >= 0 && cu6Var.h(j2) >= 0) {
+            return 0;
         }
-        if (od7Var.Y) {
-            int r = (int) (od7Var.X.r() - (gyb.R0.getIntrinsicWidth() / 2));
-            int s = (int) (od7Var.X.s() - (gyb.R0.getIntrinsicHeight() / 2));
-            Drawable drawable = gyb.R0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, gyb.R0.getIntrinsicHeight() + s);
-            gyb.R0.draw(canvas);
+        if (cu6Var.h(j) < 0) {
+            if (cu6Var.h(j2) >= 0) {
+                return 1;
+            }
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(valueOf);
+            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+            if (indexOf == -1) {
+                return indexOf2 != -1 ? 1 : 0;
+            }
+            if (indexOf2 != -1) {
+                if (indexOf >= indexOf2) {
+                    return indexOf == indexOf2 ? 0 : 1;
+                }
+            } else if (indexOf2 != -1) {
+                return 0;
+            }
         }
-    }
-
-    @Override // aa2, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override // aa2, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
+        return -1;
     }
 }

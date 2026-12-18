@@ -1,55 +1,7 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ji0 extends nc3 {
-    public long r;
-    public int s;
-    public byte w;
-
-    @Override // nc3, f21
-    public final void clear() {
-        super.clear();
-        this.s = 0;
-    }
-
-    public final boolean f(nc3 nc3Var) {
-        ByteBuffer byteBuffer;
-        o7f.f(!nc3Var.getFlag(TLObject.FLAG_30));
-        o7f.f(!nc3Var.hasSupplementalData());
-        o7f.f(!nc3Var.isEndOfStream());
-        if (i()) {
-            if (this.s >= this.w) {
-                return false;
-            }
-            ByteBuffer byteBuffer2 = nc3Var.c;
-            if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
-                if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
-                    return false;
-                }
-            }
-        }
-        int i = this.s;
-        this.s = i + 1;
-        if (i == 0) {
-            this.e = nc3Var.e;
-            if (nc3Var.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        ByteBuffer byteBuffer3 = nc3Var.c;
-        if (byteBuffer3 != null) {
-            c(byteBuffer3.remaining());
-            this.c.put(byteBuffer3);
-        }
-        this.r = nc3Var.e;
-        return true;
-    }
-
-    public final boolean i() {
-        return this.s > 0;
-    }
+public interface ji0 {
+    void b();
 }

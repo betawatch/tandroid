@@ -1,43 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class gx8 {
-    public static final fx8 Companion = new fx8();
-    public final int a;
-    public final String b;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 
-    public /* synthetic */ gx8(int i, int i2, String str) {
-        if (3 != (i & 3)) {
-            j7f.a(i, 3, ex8.a.d());
-            throw null;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class gx8 extends nx8 {
+    public final /* synthetic */ ix8 J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gx8(ix8 ix8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.J = ix8Var;
+    }
+
+    @Override // nx8
+    public final void h(g00 g00Var, ActionMode actionMode) {
+        if (g00Var.isFocused() && g00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                zw1.K6(menu, this.J.d.f.h, false, true, true, true);
+            }
         }
-        this.a = i2;
-        this.b = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof gx8)) {
-            return false;
-        }
-        gx8 gx8Var = (gx8) obj;
-        return this.a == gx8Var.a && gy5.a(this.b, gx8Var.b);
+    @Override // nx8
+    public final void j(boolean z) {
+        this.J.d.v0(this, z);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
-    }
-
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
-    }
-
-    public gx8(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
+    @Override // nx8
+    public final void k(nx8 nx8Var) {
+        this.J.d.w0(nx8Var);
     }
 }

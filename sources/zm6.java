@@ -1,28 +1,48 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class zm6 implements View.OnAttachStateChangeListener {
-    public boolean b;
-    public final /* synthetic */ an6 d;
-    public long a = System.currentTimeMillis();
-    public final ym6 c = new ym6(this, (byte) 0);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class zm6 implements hta {
+    public final Bundle a;
 
-    public zm6(an6 an6Var) {
-        this.d = an6Var;
+    public zm6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.b = true;
-        view.post(this.c);
+    @Override // hta
+    public final Object a(v03 v03Var) {
+        return fsc.a;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.b = false;
-        view.removeCallbacks(this.c);
+    @Override // hta
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
+        }
+        return null;
+    }
+
+    @Override // hta
+    public final px3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new px3(v5f.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), tx3.d));
+        }
+        return null;
+    }
+
+    @Override // hta
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mn9 extends y16 {
-    public final jc1 e;
-
-    public mn9(jc1 jc1Var) {
-        this.e = jc1Var;
+public abstract class mn9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, zn9 zn9Var) {
+        ((on9) view.getLayoutParams()).a();
+        rect.set(0, 0, 0, 0);
     }
 
-    @Override // y16
-    public final boolean k() {
-        return false;
+    public void f(Canvas canvas, RecyclerView recyclerView) {
     }
 
-    @Override // y16
-    public final void l(Throwable th) {
-        this.e.resumeWith(qjc.a);
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

@@ -1,53 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class yef {
-    public static ref a;
-
-    public static void a(int i, int i2) {
-        String a2;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a2 = zef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ji6.j(ss9.j(i2, "negative size: "));
-                    return;
+    public static int a(t01 t01Var, boolean z) {
+        int i = t01Var.b;
+        int i2 = t01Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
+        }
+        byte[][] bArr = (byte[][]) t01Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
+                if (b2 == b) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b = b2;
                 }
-                a2 = zef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-            throw new IndexOutOfBoundsException(a2);
-        }
-    }
-
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : zef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return zef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return zef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ji6.j(ss9.j(i2, "negative size: "));
-        return null;
-    }
-
-    public static synchronized ndf d(bcf bcfVar) {
-        ndf ndfVar;
-        synchronized (yef.class) {
-            ref refVar = a;
-            if (refVar == null) {
-                refVar = new ref((byte) 0);
-                a = refVar;
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
             }
-            ndfVar = (ndf) refVar.c(bcfVar);
         }
-        return ndfVar;
+        return i3;
     }
 }

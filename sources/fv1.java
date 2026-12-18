@@ -1,66 +1,28 @@
 // default package
 
+import android.graphics.Outline;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fv1 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zlb b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ vy0 d;
+public final class fv1 extends ViewOutlineProvider {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
 
-    public /* synthetic */ fv1(vy0 vy0Var, zlb zlbVar, View view, byte b) {
-        this.a = b;
-        this.d = vy0Var;
-        this.b = zlbVar;
-        this.c = view;
+    public fv1(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
-    @Override // zmc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        slb slbVar = null;
-        View view = this.c;
-        zlb zlbVar = this.b;
-        vy0 vy0Var = this.d;
-        switch (b) {
-            case 0:
-                kv1 kv1Var = (kv1) vy0Var;
-                Runnable runnable = (Runnable) obj2;
-                Long l = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    bm.f3(new hk1(kv1Var, l, (byte) 22));
-                    kv1Var.dismiss();
-                    zlbVar.Y(null);
-                } else {
-                    if ((view instanceof zna) && view.isAttachedToWindow()) {
-                        slbVar = ulb.b((zna) view);
-                    }
-                    zlbVar.Y(slbVar);
-                }
-                bm.f3(runnable);
-                break;
-            default:
-                v4b v4bVar = (v4b) vy0Var;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    bm.f3(new dra(v4bVar, l2, (byte) 10));
-                    zlbVar.Y(null);
-                    u2b u2bVar = v4bVar.U2;
-                    if (u2bVar != null) {
-                        u2bVar.dismiss();
-                        v4bVar.U2 = null;
-                    }
-                } else {
-                    if ((view instanceof zna) && view.isAttachedToWindow()) {
-                        slbVar = ulb.b((zna) view);
-                    }
-                    zlbVar.Y(slbVar);
-                }
-                bm.f3(runnable2);
-                break;
-        }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        float f = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
+        outline.setAlpha(0.28f);
     }
 }

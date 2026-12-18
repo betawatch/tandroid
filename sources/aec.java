@@ -1,40 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum aec extends lfc {
+    public aec() {
+        super("AttributeValue_doubleQuoted", 37);
+    }
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class aec extends lg9 {
-    public Context c;
-    public View d;
-    public int e;
-
-    public final void D(View view) {
-        if (this.d == view) {
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        String g = qm1Var.g(lfc.J0);
+        int length = g.length();
+        qcc qccVar = vccVar.i;
+        if (length > 0) {
+            qccVar.w(g);
+        } else {
+            qccVar.j = true;
+        }
+        char d = qm1Var.d();
+        if (d == 0) {
+            vccVar.m(this);
+            vccVar.i.v((char) 65533);
             return;
         }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
-
-    @Override // lg9
-    public final int b() {
-        return 2;
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+        if (d == '\"') {
+            vccVar.c = lfc.h0;
+            return;
         }
-        return this.e;
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new qf9(new zdc(this.c, (byte) 0)) : new qf9(this.d);
+        if (d != '&') {
+            if (d != 65535) {
+                vccVar.i.v(d);
+                return;
+            } else {
+                vccVar.l(this);
+                vccVar.c = lfc.a;
+                return;
+            }
+        }
+        int[] c = vccVar.c('\"', true);
+        qcc qccVar2 = vccVar.i;
+        if (c != null) {
+            qccVar2.x(c);
+        } else {
+            qccVar2.v('&');
+        }
     }
 }

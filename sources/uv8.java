@@ -1,27 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class uv8 {
-    public final String a;
-    public final String b;
-    public final int c;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-    public uv8(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.hashCode() + (str.hashCode() * 31);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class uv8 implements Handler.Callback {
+    public final re3 a;
+    public final ha5 b;
+    public aa3 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = ovc.r(this);
+    public final rs c = new rs((byte) 1);
+
+    public uv8(aa3 aa3Var, ha5 ha5Var, re3 re3Var) {
+        this.f = aa3Var;
+        this.b = ha5Var;
+        this.a = re3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uv8)) {
-            return false;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            sv8 sv8Var = (sv8) message.obj;
+            long j = sv8Var.a;
+            long j2 = sv8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
         }
-        uv8 uv8Var = (uv8) obj;
-        return this.a.equals(uv8Var.a) && this.b.equals(uv8Var.b);
-    }
-
-    public final int hashCode() {
-        return this.c;
+        return true;
     }
 }

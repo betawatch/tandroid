@@ -1,73 +1,77 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n4d implements vmc {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class n4d extends ReplacementSpan {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x4d b;
+    public final Object b;
+    public final Object c;
 
-    public /* synthetic */ n4d(x4d x4dVar, byte b) {
-        this.a = b;
-        this.b = x4dVar;
+    public n4d(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new i83(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
-    @Override // vmc
-    public final void a(Object obj, Object obj2) {
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
-        x4d x4dVar = this.b;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                x4dVar.r0((TL_wallet.walletUserAddress) obj);
-                break;
-            case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction != null) {
-                    x4dVar.f0 = wallettransaction.fee;
-                    x4dVar.E0();
-                    break;
+                i83 i83Var = (i83) obj;
+                canvas.save();
+                canvas.translate(f + cm.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
+                    canvas.drawCircle(cm.O((i83Var.getInterpolation(min) * 16.0f) + 1.667f), cm.M(3.0f), cm.O((min <= 0.425f ? i83Var.getInterpolation(min / 0.425f) : 1.0f - i83Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
                 }
-                break;
-            case 2:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                x4dVar.r = false;
-                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    x4dVar.e = walletuseraddress;
-                    if (walletuseraddress != null) {
-                        x4dVar.h = walletuseraddress.address;
-                    }
-                    za zaVar = x4dVar.a;
-                    if (zaVar != null) {
-                        zaVar.h3.O(true);
-                    }
-                    x4dVar.D0();
-                    x4dVar.t0();
-                    f4d f4dVar = x4dVar.w;
-                    if (f4dVar != null) {
-                        f4dVar.a(x4dVar.h, x4dVar.f);
-                        break;
-                    }
-                } else {
-                    x4dVar.finishFragment();
-                    break;
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
                 }
-                break;
-            case 3:
-                x4dVar.h0 = (String) obj;
-                x4dVar.i0 = ((Boolean) obj2).booleanValue();
-                x4dVar.Q.setText(x4dVar.h0);
-                x4dVar.Q.setVisibility(TextUtils.isEmpty(x4dVar.h0) ? 8 : 0);
-                x4dVar.F0();
                 break;
             default:
-                x4dVar.h0 = (String) obj;
-                x4dVar.i0 = ((Boolean) obj2).booleanValue();
-                x4dVar.Q.setText(x4dVar.h0);
-                x4dVar.Q.setVisibility(TextUtils.isEmpty(x4dVar.h0) ? 8 : 0);
-                x4dVar.F0();
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float x = nk4.x(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + cm.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(cm.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, x, cm.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(cm.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, xv2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, x), textPaint);
                 break;
         }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return cm.M(20.0f);
+            default:
+                return cm.M(18.0f);
+        }
+    }
+
+    public n4d() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

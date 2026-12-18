@@ -1,24 +1,21 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class lz8 implements pb3 {
+    public final pb3 a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class lz8 extends n29 {
-    public final /* synthetic */ ProfileActivity t1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lz8(ProfileActivity profileActivity, Context context, long j, a aVar, bz8 bz8Var, kz8 kz8Var, j29 j29Var, e29 e29Var) {
-        super(context, j, aVar, bz8Var, kz8Var, j29Var, e29Var);
-        this.t1 = profileActivity;
+    public lz8(pb3 pb3Var) {
+        this.a = pb3Var;
     }
 
-    @Override // n29
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.t5 = f;
-        profileActivity.O1();
+    @Override // pb3
+    public final Object a(l05 l05Var, w03 w03Var) {
+        return this.a.a(new kz8(l05Var, null, (byte) 0), w03Var);
+    }
+
+    @Override // pb3
+    public final du4 getData() {
+        return this.a.getData();
     }
 }

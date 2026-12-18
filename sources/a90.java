@@ -1,27 +1,17 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class a90 implements iz7 {
+public final class a90 implements j58 {
     public static final a90 a = new a90();
-    public static final se4 b = se4.c("appId");
-    public static final se4 c = se4.c("deviceModel");
-    public static final se4 d = se4.c("sessionSdkVersion");
-    public static final se4 e = se4.c("osVersion");
-    public static final se4 f = se4.c("logEnvironment");
-    public static final se4 g = se4.c("androidAppInfo");
+    public static final fi4 b = new fi4("logSource", y40.o(y40.n(nc9.class, new yy(1))));
+    public static final fi4 c = new fi4("logEventDropped", y40.o(y40.n(nc9.class, new yy(2))));
 
-    @Override // m64
+    @Override // g94
     public final void a(Object obj, Object obj2) {
-        rs rsVar = (rs) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, rsVar.a);
-        jz7Var.a(c, Build.MODEL);
-        jz7Var.a(d, "3.0.8");
-        jz7Var.a(e, Build.VERSION.RELEASE);
-        jz7Var.a(f, wk6.b);
-        jz7Var.a(g, rsVar.b);
+        gq6 gq6Var = (gq6) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, gq6Var.a);
+        k58Var.a(c, gq6Var.b);
     }
 }

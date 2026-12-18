@@ -1,43 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class wuc extends LinearLayout {
-    public final /* synthetic */ avc a;
+public final class wuc extends wtc {
+    public final f6c f0;
+    public pq2 g0;
+    public boolean h0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wuc(avc avcVar, Activity activity) {
-        super(activity);
-        this.a = avcVar;
+    public wuc(Context context, f6c f6cVar) {
+        super(6, 0, f6cVar, context, false, false);
+        this.f0 = f6cVar;
+        this.c.setTextSize(14);
+        this.b.setTranslationY(-cm.O(0.33f));
+        this.c.setTranslationY(-cm.O(0.67f));
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.F.getText();
-        if (sharedState == null || TextUtils.isEmpty(text)) {
+    @Override // wtc
+    public final void i(int i) {
+        pq2 pq2Var;
+        super.i(i);
+        if (!this.h0 || (pq2Var = this.g0) == null) {
             return;
         }
-        StringBuilder sb = new StringBuilder(text);
-        sb.append(", ");
-        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
-            sb.append(ki6.M0(2131742854, null));
-        } else {
-            sb.append(ki6.M0(2131742851, null));
-        }
-        long callDuration = sharedState.getCallDuration();
-        if (callDuration > 0) {
-            sb.append(", ");
-            sb.append(ki6.z((int) (callDuration / 1000)));
-        }
-        accessibilityNodeInfo.setText(sb);
+        this.a.setImageDrawable(pq2Var);
     }
 }

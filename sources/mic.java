@@ -1,32 +1,24 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class mic extends URLSpan {
-    public final zwb a;
+public final /* synthetic */ class mic implements wd {
+    public final /* synthetic */ pic a;
 
-    public mic(String str, zwb zwbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = zwbVar;
+    public /* synthetic */ mic(pic picVar) {
+        this.a = picVar;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        v11.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        zwb zwbVar = this.a;
-        if (zwbVar != null) {
-            zwbVar.a(textPaint);
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        sic sicVar = this.a.a;
+        Iterator it = sicVar.e.iterator();
+        while (it.hasNext()) {
+            sicVar.g0(((Integer) it.next()).intValue());
         }
-        textPaint.setUnderlineText(true);
+        sicVar.e.clear();
+        sicVar.h0();
     }
 }

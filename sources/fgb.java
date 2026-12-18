@@ -1,14 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class fgb extends m75 {
-    public int n;
-    public int o;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class fgb implements r18 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ jz0[] b;
 
-    @Override // m75
-    public final void e() {
-        d(gyb.v0(null, this.n, false), gyb.v0(null, this.o, false), 0, 0);
-        super.e();
+    public fgb(boolean[] zArr, jz0[] jz0VarArr) {
+        this.a = zArr;
+        this.b = jz0VarArr;
+    }
+
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        jz0 jz0Var;
+        if (i == v18.D3 && this.a[0] && (jz0Var = this.b[0]) != null) {
+            jz0Var.dismiss();
+        }
     }
 }

@@ -1,17 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tc3 {
-    public final long a;
-    public final long b;
-    public long c;
-    public int d;
+import android.text.TextUtils;
 
-    public tc3(int i, long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = i;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class tc3 extends na {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final CharSequence f;
+    public final String g;
+    public final int h;
+
+    public tc3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
+        super(2, false);
+        this.h = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = charSequence;
+        this.g = str;
+    }
+
+    public static tc3 b(CharSequence charSequence, String str) {
+        return new tc3(-1, 0, 0, 0, charSequence, str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof tc3)) {
+            return false;
+        }
+        tc3 tc3Var = (tc3) obj;
+        CharSequence charSequence = tc3Var.f;
+        int i = tc3Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        CharSequence charSequence2 = this.f;
+        if (i2 == 1 || i2 == 4 || i2 == 3 || i2 == 5) {
+            return TextUtils.equals(charSequence2, charSequence);
+        }
+        if (i2 == 2) {
+            return tc3Var.h == this.h && TextUtils.equals(charSequence2, charSequence) && tc3Var.d == this.d && tc3Var.e == this.e && tc3Var.c == this.c;
+        }
+        return true;
+    }
+
+    public tc3(int i, String str) {
+        super(i, false);
+        this.f = str;
     }
 }

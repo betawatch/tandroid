@@ -1,22 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class w14 extends v14 {
-    public final /* synthetic */ x14 P;
+public final class w14 extends ojf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w14(x14 x14Var, Context context, int i) {
-        super(x14Var.s, context, i);
-        this.P = x14Var;
+    public /* synthetic */ w14(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    @Override // ojf
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((z14) obj).n3 = false;
+                break;
+            case 1:
+                ((pz7) obj).m2();
+                break;
+            case 2:
+                ((rf9) obj).w = false;
+                break;
+            default:
+                ((iia) obj).B1 = false;
+                break;
+        }
+    }
+
+    @Override // ojf
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((z14) obj).n3 = true;
+                break;
+            case 3:
+                ((iia) obj).B1 = true;
+                break;
+        }
     }
 }

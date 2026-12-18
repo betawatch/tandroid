@@ -1,42 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ob0 extends xr7 {
-    public final wr7 a;
-    public final vr7 b;
+public final class ob0 extends ke4 {
+    public final Integer a;
 
-    public ob0(wr7 wr7Var, vr7 vr7Var) {
-        this.a = wr7Var;
-        this.b = vr7Var;
+    public ob0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof xr7) {
-            xr7 xr7Var = (xr7) obj;
-            wr7 wr7Var = this.a;
-            if (wr7Var != null ? wr7Var.equals(((ob0) xr7Var).a) : ((ob0) xr7Var).a == null) {
-                vr7 vr7Var = this.b;
-                ob0 ob0Var = (ob0) xr7Var;
-                if (vr7Var != null ? vr7Var.equals(ob0Var.b) : ob0Var.b == null) {
-                    return true;
-                }
-            }
+        if (!(obj instanceof ke4)) {
+            return false;
         }
-        return false;
+        Integer num = this.a;
+        ob0 ob0Var = (ob0) ((ke4) obj);
+        return num == null ? ob0Var.a == null : num.equals(ob0Var.a);
     }
 
     public final int hashCode() {
-        wr7 wr7Var = this.a;
-        int hashCode = ((wr7Var == null ? 0 : wr7Var.hashCode()) ^ 1000003) * 1000003;
-        vr7 vr7Var = this.b;
-        return hashCode ^ (vr7Var != null ? vr7Var.hashCode() : 0);
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

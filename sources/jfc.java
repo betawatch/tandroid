@@ -1,6 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jfc {
+public enum jfc extends lfc {
+    public jfc() {
+        super("TagOpen", 7);
+    }
+
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char i = qm1Var.i();
+        if (i == '!') {
+            vccVar.a(lfc.k0);
+            return;
+        }
+        if (i == '/') {
+            vccVar.a(lfc.n);
+            return;
+        }
+        if (i == '?') {
+            vccVar.a(lfc.j0);
+            return;
+        }
+        if (qm1Var.o()) {
+            vccVar.d(true);
+            vccVar.c = lfc.r;
+        } else {
+            vccVar.m(this);
+            vccVar.f('<');
+            vccVar.c = lfc.a;
+        }
+    }
 }

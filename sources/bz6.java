@@ -1,12 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class bz6 {
-    public long a;
-    public long b = Long.MIN_VALUE;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
+public interface bz6 {
+    void c(int i, e83 e83Var, long j, int i2);
+
+    void f(int i, int i2, int i3, long j);
+
+    void flush();
+
+    void s0();
+
+    void setParameters(Bundle bundle);
+
+    void shutdown();
+
+    void start();
 }

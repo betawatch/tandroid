@@ -1,144 +1,88 @@
 // default package
 
-import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class bc2 {
-    public static final bc2 E;
-    public static final bc2 F;
-    public static final bc2 G;
-    public static final bc2 H;
-    public static final bc2 I;
-    public static final bc2 J;
-    public static final bc2 K;
-    public static final bc2 L;
-    public static final bc2[] M;
-    public static final /* synthetic */ bc2[] N;
-    public static final bc2 a;
-    public static final bc2 b;
-    public static final bc2 c;
-    public static final bc2 d;
-    public static final bc2 e;
-    public static final bc2 f;
-    public static final bc2 h;
-    public static final bc2 n;
-    public static final bc2 r;
-    public static final bc2 s;
-    public static final bc2 w;
-    public static final bc2 x;
-    public static final bc2 y;
+public final /* synthetic */ class bc2 implements wd, mr7, ro6, jr7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ic2 b;
 
-    static {
-        bc2 bc2Var = new bc2("MESSAGE", 0);
-        a = bc2Var;
-        bc2 bc2Var2 = new bc2("ACTION", 1);
-        b = bc2Var2;
-        bc2 bc2Var3 = new bc2("UNREAD", 2);
-        c = bc2Var3;
-        bc2 bc2Var4 = new bc2("BOT_INFO", 3);
-        d = bc2Var4;
-        bc2 bc2Var5 = new bc2("LOADING", 4);
-        e = bc2Var5;
-        bc2 bc2Var6 = new bc2("SPACER", 5);
-        f = bc2Var6;
-        bc2 bc2Var7 = new bc2("USER_INFO", 6);
-        h = bc2Var7;
-        bc2 bc2Var8 = new bc2("USER_NAME_TIME", 7);
-        n = bc2Var8;
-        bc2 bc2Var9 = new bc2("BOT_ASK", 8);
-        r = bc2Var9;
-        bc2 bc2Var10 = new bc2("UNSUPPORTED", 9);
-        s = bc2Var10;
-        bc2 bc2Var11 = new bc2("BACKGROUND_BUTTONS", 10);
-        w = bc2Var11;
-        bc2 bc2Var12 = new bc2("MESSAGES_BUTTONS", 11);
-        x = bc2Var12;
-        bc2 bc2Var13 = new bc2("HIDDEN", 12);
-        y = bc2Var13;
-        bc2 bc2Var14 = new bc2("ACTION_GIFT", 13);
-        E = bc2Var14;
-        bc2 bc2Var15 = new bc2("ACTION_OFFER", 14);
-        F = bc2Var15;
-        bc2 bc2Var16 = new bc2("ACTION_NOTICE", 15);
-        G = bc2Var16;
-        bc2 bc2Var17 = new bc2("ACTION_UNIQUE_GIFT", 16);
-        H = bc2Var17;
-        bc2 bc2Var18 = new bc2("ACTION_WALLET", 17);
-        I = bc2Var18;
-        bc2 bc2Var19 = new bc2("ACTION_BIRTHDAY", 18);
-        J = bc2Var19;
-        bc2 bc2Var20 = new bc2("ACTION_PHOTO", 19);
-        K = bc2Var20;
-        bc2 bc2Var21 = new bc2("ACTION_POST_APPROVAL", 20);
-        L = bc2Var21;
-        N = new bc2[]{bc2Var, bc2Var2, bc2Var3, bc2Var4, bc2Var5, bc2Var6, bc2Var7, bc2Var8, bc2Var9, bc2Var10, bc2Var11, bc2Var12, bc2Var13, bc2Var14, bc2Var15, bc2Var16, bc2Var17, bc2Var18, bc2Var19, bc2Var20, bc2Var21};
-        M = values();
+    public /* synthetic */ bc2(ic2 ic2Var, byte b) {
+        this.a = b;
+        this.b = ic2Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0071, code lost:
-    
-        if (r1.rejected == false) goto L53;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static bc2 a(db7 db7Var) {
-        TLRPC.Message message = db7Var.k;
-        if (message != null && (message.action instanceof TLRPC.TL_messageActionGramTransfer)) {
-            return I;
+    @Override // ro6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+        tL_channelLocation.address = messageMedia.address;
+        tL_channelLocation.geo_point = messageMedia.geo;
+        ic2 ic2Var = this.b;
+        TLRPC.ChatFull chatFull = ic2Var.B0;
+        chatFull.location = tL_channelLocation;
+        chatFull.flags |= 32768;
+        ic2Var.C0(false, true);
+        ic2Var.getMessagesController().e3(0, ic2Var.z0, true);
+    }
+
+    @Override // jr7
+    public final void m(boolean z) {
+        boolean R1 = cm.R1();
+        int i = v18.s;
+        ic2 ic2Var = this.b;
+        if (R1) {
+            ic2Var.getNotificationCenter().k(i, Long.valueOf(-ic2Var.z0));
+        } else {
+            ic2Var.getNotificationCenter().k(i, new Object[0]);
         }
-        int i = db7Var.D;
-        if (i == 32) {
-            return J;
+        ic2Var.finishFragment();
+        ic2Var.getNotificationCenter().k(v18.L2, Long.valueOf(-ic2Var.A0.id), null, ic2Var.A0, Boolean.valueOf(z));
+    }
+
+    @Override // wd
+    public final void p(ee eeVar, int i) {
+        byte b = this.a;
+        ic2 ic2Var = this.b;
+        switch (b) {
+            case 0:
+                ic2Var.v0();
+                break;
+            case 1:
+                ic2Var.finishFragment();
+                break;
+            case 2:
+                ic2Var.v0();
+                break;
+            default:
+                ic2Var.finishFragment();
+                break;
         }
-        if (message != null) {
-            TLRPC.MessageAction messageAction = message.action;
-            if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                if (!tL_messageActionStarGiftUnique.refunded && (tL_messageActionStarGiftUnique.gift instanceof TL_stars.TL_starGiftUnique)) {
-                    return H;
+    }
+
+    @Override // mr7
+    public final void run(long j) {
+        byte b = this.a;
+        ic2 ic2Var = this.b;
+        switch (b) {
+            case 4:
+                ic2Var.G0(Long.valueOf(j));
+                break;
+            default:
+                if (j != 0) {
+                    ic2Var.z0 = j;
+                    ic2Var.A0 = ic2Var.getMessagesController().M0(Long.valueOf(j));
+                    ic2Var.R0 = false;
+                    TLRPC.ChatFull chatFull = ic2Var.B0;
+                    if (chatFull != null) {
+                        chatFull.hidden_prehistory = true;
+                    }
+                    ic2Var.v0();
+                    break;
+                } else {
+                    ic2Var.R0 = false;
+                    break;
                 }
-            }
         }
-        HashMap hashMap = j05.k0;
-        if (i == 30 || i == 18 || i == 25 || i == 31) {
-            return E;
-        }
-        if (i == 33 || i == 35 || i == 34) {
-            return F;
-        }
-        if (i != 37 && i != 21 && i != 22 && !db7Var.A4()) {
-            TLRPC.Message message2 = db7Var.k;
-            TLRPC.MessageAction messageAction2 = message2 != null ? message2.action : null;
-            if (messageAction2 instanceof TLRPC.TL_messageActionSuggestedPostApproval) {
-                TLRPC.TL_messageActionSuggestedPostApproval tL_messageActionSuggestedPostApproval = (TLRPC.TL_messageActionSuggestedPostApproval) messageAction2;
-                if (!tL_messageActionSuggestedPostApproval.balance_too_low) {
-                }
-            }
-            return db7Var.D == 11 ? K : (message2 == null || !(message2.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) ? b : L;
-        }
-        return G;
-    }
-
-    public static bc2 c(db7 db7Var) {
-        bc2 bc2Var = db7Var.U;
-        return bc2Var == b ? a(db7Var) : bc2Var;
-    }
-
-    public static bc2 valueOf(String str) {
-        return (bc2) Enum.valueOf(bc2.class, str);
-    }
-
-    public static bc2[] values() {
-        return (bc2[]) N.clone();
-    }
-
-    public final boolean b() {
-        return this == b || this == E || this == F || this == G || this == H || this == I || this == J || this == K || this == L;
     }
 }

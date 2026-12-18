@@ -1,69 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class m2a {
-    public long a;
-    public boolean b;
-    public int c;
-    public db7 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class m2a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n2a b;
 
-    public static m2a a(int i, TLRPC.Message message) {
-        m2a m2aVar = new m2a();
-        m2aVar.a = db7.R1(ilc.h(i).e(), message);
-        m2aVar.b = false;
-        m2aVar.c = message.id;
-        m2aVar.d = new db7(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return m2aVar;
+    public /* synthetic */ m2a(n2a n2aVar, byte b) {
+        this.a = b;
+        this.b = n2aVar;
     }
 
-    public static m2a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        m2a m2aVar = new m2a();
-        m2aVar.a = si3.n(saveddialog.peer);
-        m2aVar.b = saveddialog.pinned;
-        m2aVar.c = saveddialog.top_message;
-        m2aVar.f = saveddialog.unread_count;
-        m2aVar.g = saveddialog.read_inbox_max_id;
-        m2aVar.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= arrayList.size()) {
-                message = null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        n2a n2aVar = this.b;
+        switch (b) {
+            case 0:
+                if (n2aVar.h != null) {
+                    n2aVar.h = null;
+                    n2aVar.e = 0.0f;
+                    n2aVar.g();
+                    n2aVar.n.e();
+                    ao3 ao3Var = n2aVar.a;
+                    if (ao3Var != null) {
+                        ao3Var.onPause();
+                        n2aVar.a.onFragmentDestroy();
+                        n2aVar.removeAllViews();
+                        n2aVar.a = null;
+                        v18.e().k(v18.w4, new Object[0]);
+                    }
+                    n2aVar.d(false);
+                    break;
+                }
                 break;
-            }
-            message = (TLRPC.Message) arrayList.get(i2);
-            if (m2aVar.c == message.id) {
+            default:
+                if (n2aVar.h != null) {
+                    n2aVar.h = null;
+                    n2aVar.d(true);
+                    break;
+                }
                 break;
-            }
-            i2++;
         }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            m2aVar.d = new db7(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return m2aVar;
-    }
-
-    public final int c() {
-        TLRPC.Message message;
-        db7 db7Var = this.d;
-        return (db7Var == null || (message = db7Var.k) == null) ? this.j : (message.flags & 32768) != 0 ? message.edit_date : message.date;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        db7 db7Var = this.d;
-        return (db7Var == null || (message = db7Var.k) == null || !(message.action instanceof TLRPC.TL_messageActionHistoryClear)) ? false : true;
     }
 }

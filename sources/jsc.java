@@ -1,27 +1,26 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class jsc extends ViewOutlineProvider {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ float b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class jsc extends ColorDrawable {
+    public final int a;
+    public final f6c b;
 
-    public jsc(int i, float f) {
+    public jsc(int i, f6c f6cVar) {
+        super(j6c.u0(i, f6cVar));
         this.a = i;
-        this.b = f;
+        this.b = f6cVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        int height = view.getHeight() - i;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, height, f);
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int u0 = j6c.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
+        }
+        super.draw(canvas);
     }
 }

@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class i70 implements iz7 {
+public final class i70 implements j58 {
     public static final i70 a = new i70();
+    public static final fi4 b = fi4.c("requestTimeMs");
+    public static final fi4 c = fi4.c("requestUptimeMs");
+    public static final fi4 d = fi4.c("clientInfo");
+    public static final fi4 e = fi4.c("logSource");
+    public static final fi4 f = fi4.c("logSourceName");
+    public static final fi4 g = fi4.c("logEvent");
+    public static final fi4 h = fi4.c("qosTier");
 
-    static {
-        se4.c("clsId");
-    }
-
-    @Override // m64
+    @Override // g94
     public final void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        fq6 fq6Var = (fq6) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.g(b, ((xb0) fq6Var).a);
+        xb0 xb0Var = (xb0) fq6Var;
+        k58Var.g(c, xb0Var.b);
+        k58Var.a(d, xb0Var.c);
+        k58Var.a(e, xb0Var.d);
+        k58Var.a(f, xb0Var.e);
+        k58Var.a(g, xb0Var.f);
+        k58Var.a(h, pe9.a);
     }
 }

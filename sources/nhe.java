@@ -1,58 +1,145 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class nhe extends h3f {
-    private static final nhe zzj;
-    private static volatile xbf zzk;
-    private int zzc;
-    private long zze;
-    private tge zzf;
-    private ghe zzh;
-    private vge zzi;
-    private String zzd = "";
-    private String zzg = "";
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-    static {
-        nhe nheVar = new nhe();
-        zzj = nheVar;
-        h3f.g(nhe.class, nheVar);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class nhe extends ahe implements List, RandomAccess {
+    public static final fhe b = new fhe(the.e, 0);
+
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, xbf] */
-    @Override // h3f
-    public final Object d(int i) {
-        xbf xbfVar;
-        switch (gie.a[i - 1]) {
-            case 1:
-                return new nhe();
-            case 2:
-                return new uge(zzj);
-            case 3:
-                return new mcf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-            case 4:
-                return zzj;
-            case 5:
-                xbf xbfVar2 = zzk;
-                if (xbfVar2 != null) {
-                    return xbfVar2;
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (int i = 0; i < size; i++) {
+                        if (asf.b(get(i), list.get(i))) {
+                        }
+                    }
+                    return true;
                 }
-                synchronized (nhe.class) {
-                    xbf xbfVar3 = zzk;
-                    xbfVar = xbfVar3;
-                    if (xbfVar3 == null) {
-                        ?? c3fVar = new c3f();
-                        zzk = c3fVar;
-                        xbfVar = c3fVar;
+                fhe listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || !asf.b(listIterator.next(), it.next())) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
                     }
                 }
-                return xbfVar;
-            case 6:
-                return (byte) 1;
-            default:
-                bbd.b();
-            case 7:
-                return null;
+            }
         }
+        return false;
+    }
+
+    @Override // ahe
+    public int f(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m */
+    public nhe subList(int i, int i2) {
+        bsf.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? the.e : new ghe(this, i, i3);
+    }
+
+    @Override // java.util.List
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final fhe listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? b : new fhe(this, i);
+        }
+        au3.e(bsf.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

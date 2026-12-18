@@ -1,29 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kq1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ gw1 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kq1 implements zvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public kq1(gw1 gw1Var, boolean z, boolean z2, boolean z3) {
-        this.d = gw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public /* synthetic */ kq1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        gw1 gw1Var = this.d;
-        gw1Var.b3 = null;
-        gw1Var.Y2.setVisibility(this.a ? 0 : 4);
-        gw1Var.a3.setVisibility(this.b ? 0 : 4);
-        gw1Var.Z2.setVisibility(this.c ? 0 : 4);
+    @Override // zvc
+    public final Object a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                zw1 zw1Var = (zw1) obj3;
+                View view = (View) obj2;
+                zw1Var.s6((URLSpan) obj, false, zw1Var.y5, view instanceof bf2 ? (bf2) view : null);
+                return Boolean.TRUE;
+            case 1:
+                return qw8.d((View) obj, (String) obj3, (String) obj2, null, null);
+            default:
+                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                ((yvc) obj2).a(starGift);
+                obb obbVar = ((pcb) obj3).Z1.Q;
+                for (mbb mbbVar : obbVar.n) {
+                    if (mbbVar != null) {
+                        TL_stars.StarGift starGift2 = mbbVar.r;
+                        if (starGift2 == null) {
+                            starGift2 = null;
+                        }
+                        if (starGift2 == starGift) {
+                            mbbVar.c(true);
+                        }
+                    }
+                }
+                return new tv9(obbVar, starGift, (byte) 14);
+        }
     }
 }

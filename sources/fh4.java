@@ -1,320 +1,266 @@
 // default package
 
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fh4 implements dm2 {
-    public final File a;
-    public final vha b;
-    public final zx5 c;
-    public final bh4 d;
-    public final AtomicBoolean e;
-    public final mq7 f;
-
-    public fh4(File file, vha vhaVar, zx5 zx5Var, bh4 bh4Var) {
-        vhaVar.getClass();
-        zx5Var.getClass();
-        this.a = file;
-        this.b = vhaVar;
-        this.c = zx5Var;
-        this.d = bh4Var;
-        this.e = new AtomicBoolean(false);
-        this.f = new mq7();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class fh4 extends yqc {
+    static {
+        yqc.h(new fh4());
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(7:5|6|(1:(3:9|10|11)(2:42|43))(2:44|(7:46|47|48|49|50|51|(1:53)(1:54))(2:58|59))|12|13|14|(2:(1:17)|18)(2:20|21)))|60|6|(0)(0)|12|13|14|(0)(0)|(2:(0)|(1:40))) */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
-    
-        r8 = th;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007b A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0038  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    public static zqc i(gh4 gh4Var) {
+        zqc M = zqc.M(fh4.class);
+        M.H = gh4Var;
+        StringBuilder sb = new StringBuilder(gh4Var.b);
+        sb.append('|');
+        sb.append(gh4Var.d);
+        sb.append('|');
+        sb.append((CharSequence) gh4Var.c);
+        sb.append("|null|");
+        sb.append(gh4Var.g);
+        sb.append('|');
+        sb.append(gh4Var.h != null);
+        ArrayList arrayList = gh4Var.i;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            eh4 eh4Var = (eh4) obj;
+            sb.append('|');
+            sb.append(eh4Var.a);
+            sb.append(gh4Var.j.contains(eh4Var.a) ? '+' : '-');
+        }
+        ArrayList arrayList2 = gh4Var.l;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            sb.append('|');
+            sb.append((CharSequence) ((ch4) obj2).a);
+            sb.append(true);
+        }
+        sb.append('|');
+        sb.append(gh4Var.m != null);
+        M.I = sb.toString();
+        return M;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:86:0x01d5 A[LOOP:1: B:84:0x01cf->B:86:0x01d5, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x01f7  */
+    @Override // yqc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object a(sa3 sa3Var, rz2 rz2Var) {
-        dh4 dh4Var;
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ArrayList arrayList;
         int i;
-        boolean e;
-        Throwable th;
-        mg4 mg4Var;
-        fh4 fh4Var;
-        boolean z;
-        if (rz2Var instanceof dh4) {
-            dh4Var = (dh4) rz2Var;
-            int i2 = dh4Var.f;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                dh4Var.f = i2 - TLObject.FLAG_31;
-                Object obj = dh4Var.d;
-                i = dh4Var.f;
-                if (i != 0) {
-                    e9f.b(obj);
-                    if (this.e.get()) {
-                        vrb.b("StorageConnection has already been disposed.");
-                        return null;
+        int i2;
+        Boolean bool;
+        ih4 ih4Var = (ih4) view;
+        gh4 gh4Var = (gh4) zqcVar.H;
+        View view2 = ih4.S;
+        gh4 gh4Var2 = ih4Var.O;
+        byte b = 0;
+        byte b2 = 1;
+        boolean z2 = gh4Var2 != null && gh4Var2.a.equals(gh4Var.a);
+        boolean z3 = z2 && !TextUtils.equals(ih4Var.P, gh4Var.b);
+        if (!z2 || (gh4Var.m == null && (ih4Var.J < 1.0f || ih4Var.M != null))) {
+            ValueAnimator valueAnimator = ih4Var.M;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                ih4Var.M.cancel();
+                ih4Var.M = null;
+            }
+            if (ih4Var.J < 1.0f) {
+                ih4Var.J = 1.0f;
+                for (int i3 = 0; i3 < ih4Var.getChildCount(); i3++) {
+                    ih4Var.getChildAt(i3).setAlpha(1.0f);
+                }
+                ih4Var.requestLayout();
+            }
+            ValueAnimator valueAnimator2 = ih4Var.N;
+            if (valueAnimator2 != null) {
+                valueAnimator2.end();
+            }
+            for (int i4 = 0; i4 < ih4Var.getChildCount(); i4++) {
+                ih4Var.getChildAt(i4).setAlpha(1.0f);
+                ih4Var.getChildAt(i4).setTranslationY(0.0f);
+            }
+        }
+        ih4Var.O = gh4Var;
+        if (z3) {
+            ih4Var.P = gh4Var.b;
+            b24 b24Var = new b24(ih4Var, (byte) 15);
+            if (!ih4Var.isAttachedToWindow() || ih4Var.getHeight() == 0) {
+                ValueAnimator valueAnimator3 = ih4Var.N;
+                if (valueAnimator3 != null) {
+                    valueAnimator3.cancel();
+                }
+                b24Var.run();
+            } else {
+                ValueAnimator valueAnimator4 = ih4Var.N;
+                if (valueAnimator4 != null) {
+                    valueAnimator4.removeAllListeners();
+                    ih4Var.N.cancel();
+                }
+                int height = ih4Var.getHeight();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+                ih4Var.N = ofFloat;
+                ofFloat.addUpdateListener(new kg4(ih4Var, b2));
+                ofFloat.addListener(new bh4(ih4Var, height, b24Var, b));
+                ofFloat.setDuration(130L);
+                ofFloat.setInterpolator(i83.g);
+                ofFloat.start();
+            }
+        } else if (!z2 || ih4Var.P == null) {
+            ih4Var.P = gh4Var.b;
+            ih4Var.a(gh4Var);
+        } else {
+            TextView textView = ih4Var.c;
+            ArrayList arrayList2 = ih4Var.e;
+            ArrayList arrayList3 = gh4Var.i;
+            ArrayList arrayList4 = gh4Var.l;
+            int size = arrayList3.size();
+            ArrayList arrayList5 = ih4Var.d;
+            boolean z4 = size == arrayList5.size() && arrayList4.size() == arrayList2.size();
+            int i5 = 0;
+            while (true) {
+                if (!z4) {
+                    HashSet hashSet = new HashSet();
+                    int size2 = arrayList5.size();
+                    int i6 = 0;
+                    while (i6 < size2) {
+                        Object obj = arrayList5.get(i6);
+                        i6++;
+                        dh4 dh4Var = (dh4) obj;
+                        if (dh4Var.getTag() instanceof String) {
+                            hashSet.add((String) dh4Var.getTag());
+                        }
                     }
-                    e = this.f.e();
-                    try {
-                        mg4 mg4Var2 = new mg4(this.a, this.b);
-                        try {
-                            Object valueOf = Boolean.valueOf(e);
-                            dh4Var.a = this;
-                            dh4Var.b = mg4Var2;
-                            dh4Var.c = e;
-                            dh4Var.f = 1;
-                            Object a = sa3Var.a(mg4Var2, valueOf, dh4Var);
-                            Object obj2 = m03.a;
-                            if (a == obj2) {
-                                return obj2;
+                    int height2 = ih4Var.getHeight();
+                    ih4Var.a(gh4Var);
+                    if (ih4Var.isAttachedToWindow() && height2 > 0 && ih4Var.M == null) {
+                        int size3 = arrayList5.size();
+                        int i7 = 0;
+                        while (i7 < size3) {
+                            Object obj2 = arrayList5.get(i7);
+                            i7++;
+                            dh4 dh4Var2 = (dh4) obj2;
+                            if (!hashSet.contains(dh4Var2.getTag())) {
+                                dh4Var2.setAlpha(0.0f);
                             }
-                            fh4Var = this;
-                            z = e;
-                            obj = a;
-                            mg4Var = mg4Var2;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            mg4Var = mg4Var2;
-                            mg4Var.close();
-                            throw th;
                         }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        if (e) {
-                            this.f.f(null);
+                        ValueAnimator valueAnimator5 = ih4Var.N;
+                        if (valueAnimator5 != null) {
+                            valueAnimator5.cancel();
                         }
-                        throw th;
+                        ih4Var.K = height2;
+                        ih4Var.L = 0.0f;
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        ih4Var.N = ofFloat2;
+                        ofFloat2.addUpdateListener(new gl(ih4Var, hashSet, (byte) 16));
+                        ofFloat2.addListener(new bk2(ih4Var, (byte) 26));
+                        ofFloat2.setDuration(320L);
+                        ofFloat2.setInterpolator(i83.h);
+                        ofFloat2.start();
                     }
+                } else if (i5 < arrayList5.size()) {
+                    z4 = TextUtils.equals((String) ((dh4) arrayList5.get(i5)).getTag(), ((eh4) arrayList3.get(i5)).a) && TextUtils.equals(((dh4) arrayList5.get(i5)).getText().toString(), ((eh4) arrayList3.get(i5)).b.toString());
+                    i5++;
                 } else {
-                    if (i != 1) {
-                        vrb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
+                    if (!TextUtils.equals(textView.getText(), gh4Var.c)) {
+                        String str = gh4Var.c;
+                        textView.animate().cancel();
+                        textView.animate().alpha(0.0f).setDuration(125L).withEndAction(new s34(ih4Var, str, (byte) 16)).start();
                     }
-                    z = dh4Var.c;
-                    mg4Var = dh4Var.b;
-                    fh4Var = dh4Var.a;
-                    try {
-                        e9f.b(obj);
-                    } catch (Throwable th4) {
-                        e = z;
-                        this = fh4Var;
-                        th = th4;
-                        try {
-                            mg4Var.close();
-                            throw th;
-                        } catch (Throwable th5) {
-                            yve.a(th, th5);
-                            throw th;
-                        }
-                    }
-                }
-                mg4Var.close();
-                th = null;
-                if (th != null) {
-                    if (z) {
-                        fh4Var.f.f(null);
-                    }
-                    return obj;
-                }
-                try {
-                    throw th;
-                } catch (Throwable th6) {
-                    th = th6;
-                    e = z;
-                    this = fh4Var;
-                    if (e) {
-                    }
-                    throw th;
-                }
-            }
-        }
-        dh4Var = new dh4(this, rz2Var);
-        Object obj3 = dh4Var.d;
-        i = dh4Var.f;
-        if (i != 0) {
-        }
-        mg4Var.close();
-        th = null;
-        if (th != null) {
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x00cd A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0111 A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TRY_LEAVE, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0054  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0025  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(ib3 ib3Var, rz2 rz2Var) {
-        eh4 eh4Var;
-        int i;
-        m03 m03Var;
-        File file;
-        kq7 kq7Var;
-        jw4 jw4Var;
-        qh4 qh4Var;
-        Throwable th;
-        qh4 qh4Var2;
-        fh4 fh4Var;
-        File file2;
-        try {
-            try {
-                try {
-                    try {
-                        if (rz2Var instanceof eh4) {
-                            eh4Var = (eh4) rz2Var;
-                            int i2 = eh4Var.h;
-                            if ((i2 & TLObject.FLAG_31) != 0) {
-                                eh4Var.h = i2 - TLObject.FLAG_31;
-                                Object obj = eh4Var.e;
-                                i = eh4Var.h;
-                                m03Var = m03.a;
-                                if (i != 0) {
-                                    e9f.b(obj);
-                                    if (this.e.get()) {
-                                        vrb.b("StorageConnection has already been disposed.");
-                                        return null;
-                                    }
-                                    File file3 = this.a;
-                                    File parentFile = file3.getCanonicalFile().getParentFile();
-                                    if (parentFile != null) {
-                                        parentFile.mkdirs();
-                                        if (!parentFile.isDirectory()) {
-                                            vg.f(file3, "Unable to create parent directories of ");
-                                            return null;
-                                        }
-                                    }
-                                    eh4Var.a = this;
-                                    eh4Var.b = ib3Var;
-                                    mq7 mq7Var = this.f;
-                                    eh4Var.c = mq7Var;
-                                    eh4Var.h = 1;
-                                    if (mq7Var.d(eh4Var) != m03Var) {
-                                        kq7Var = mq7Var;
-                                        jw4Var = ib3Var;
-                                    }
-                                    return m03Var;
+                    View view3 = ih4Var.h;
+                    if ((view3 instanceof ug4) && (bool = gh4Var.f) != null) {
+                        ug4 ug4Var = (ug4) view3;
+                        boolean booleanValue = bool.booleanValue();
+                        if (booleanValue != ug4Var.a) {
+                            long uptimeMillis = SystemClock.uptimeMillis();
+                            if (ug4Var.isAttachedToWindow()) {
+                                ug4Var.b = ug4Var.a;
+                                arrayList = arrayList3;
+                                ug4Var.c = ug4Var.s;
+                                ug4Var.d = uptimeMillis;
+                            } else {
+                                arrayList = arrayList3;
+                                ug4Var.d = -1L;
+                            }
+                            ug4Var.a = booleanValue;
+                            ug4Var.s = uptimeMillis;
+                            ug4Var.invalidate();
+                            ih4Var.setSubtitle(null);
+                            ih4Var.setClose(gh4Var.h);
+                            for (i = 0; i < arrayList5.size(); i++) {
+                                ((dh4) arrayList5.get(i)).a(gh4Var.j.contains(((eh4) arrayList.get(i)).a), true);
+                            }
+                            for (i2 = 0; i2 < arrayList2.size(); i2++) {
+                                hh4 hh4Var = (hh4) arrayList2.get(i2);
+                                ch4 ch4Var = (ch4) arrayList4.get(i2);
+                                if (!TextUtils.equals(hh4Var.getText(), ch4Var.a)) {
+                                    hh4Var.setText(ch4Var.a);
                                 }
-                                if (i != 1) {
-                                    if (i != 2) {
-                                        vrb.b("call to 'resume' before 'invoke' with coroutine");
-                                        return null;
-                                    }
-                                    qh4Var2 = eh4Var.d;
-                                    file2 = (File) eh4Var.c;
-                                    kq7Var = (kq7) eh4Var.b;
-                                    fh4Var = eh4Var.a;
-                                    try {
-                                        e9f.b(obj);
-                                        try {
-                                            qh4Var2.close();
-                                            th = null;
-                                        } catch (Throwable th2) {
-                                            th = th2;
-                                        }
-                                        if (th == null) {
-                                            throw th;
-                                        }
-                                        if (file2.exists()) {
-                                            File file4 = fh4Var.a;
-                                            if (!(Build.VERSION.SDK_INT >= 26 ? q10.g(file2, file4) : file2.renameTo(file4))) {
-                                                throw new IOException("Unable to rename " + file2 + " to " + fh4Var.a + ". This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.");
-                                            }
-                                        }
-                                        ((mq7) kq7Var).f(null);
-                                        return qjc.a;
-                                    } catch (Throwable th3) {
-                                        th = th3;
-                                        try {
-                                            qh4Var2.close();
-                                        } catch (Throwable th4) {
-                                            yve.a(th, th4);
-                                        }
-                                        throw th;
-                                    }
-                                }
-                                kq7 kq7Var2 = (kq7) eh4Var.c;
-                                jw4 jw4Var2 = (jw4) eh4Var.b;
-                                fh4 fh4Var2 = eh4Var.a;
-                                e9f.b(obj);
-                                kq7Var = kq7Var2;
-                                this = fh4Var2;
-                                jw4Var = jw4Var2;
-                                file = new File(this.a.getAbsolutePath() + ".tmp");
-                                vha vhaVar = this.b;
-                                vhaVar.getClass();
-                                qh4Var = new qh4(file, vhaVar);
-                                eh4Var.a = this;
-                                eh4Var.b = kq7Var;
-                                eh4Var.c = file;
-                                eh4Var.d = qh4Var;
-                                eh4Var.h = 2;
-                                if (jw4Var.invoke(qh4Var, eh4Var) != m03Var) {
-                                    fh4Var = this;
-                                    file2 = file;
-                                    qh4Var2 = qh4Var;
-                                    qh4Var2.close();
-                                    th = null;
-                                    if (th == null) {
-                                    }
-                                }
-                                return m03Var;
+                                hh4Var.setEnabled(true);
                             }
                         }
-                        eh4Var.a = this;
-                        eh4Var.b = kq7Var;
-                        eh4Var.c = file;
-                        eh4Var.d = qh4Var;
-                        eh4Var.h = 2;
-                        if (jw4Var.invoke(qh4Var, eh4Var) != m03Var) {
-                        }
-                        return m03Var;
-                    } catch (Throwable th5) {
-                        th = th5;
-                        qh4Var2 = qh4Var;
-                        qh4Var2.close();
-                        throw th;
                     }
-                    vha vhaVar2 = this.b;
-                    vhaVar2.getClass();
-                    qh4Var = new qh4(file, vhaVar2);
-                } catch (IOException e) {
-                    e = e;
-                    if (file.exists()) {
-                        file.delete();
+                    arrayList = arrayList3;
+                    ih4Var.setSubtitle(null);
+                    ih4Var.setClose(gh4Var.h);
+                    while (i < arrayList5.size()) {
                     }
-                    throw e;
+                    while (i2 < arrayList2.size()) {
+                    }
                 }
-                file = new File(this.a.getAbsolutePath() + ".tmp");
-            } catch (Throwable th6) {
-                ((mq7) kq7Var).f(null);
-                throw th6;
             }
-            if (i != 0) {
-            }
-        } catch (IOException e2) {
-            e = e2;
-            file = ib3Var;
         }
-        eh4Var = new eh4(this, rz2Var);
-        Object obj2 = eh4Var.e;
-        i = eh4Var.h;
-        m03Var = m03.a;
+        Runnable runnable = gh4Var.m;
+        if (runnable == null || ih4Var.M != null) {
+            return;
+        }
+        if (!ih4Var.isAttachedToWindow() || ih4Var.getHeight() == 0) {
+            runnable.run();
+            return;
+        }
+        s34 s34Var = new s34(new boolean[1], runnable, (byte) 17);
+        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
+        ih4Var.M = ofFloat3;
+        ofFloat3.addUpdateListener(new gl(ih4Var, s34Var, (byte) 17));
+        ih4Var.M.addListener(new bk2(s34Var, (byte) 24));
+        ih4Var.M.setDuration(380L);
+        ih4Var.M.setInterpolator(i83.h);
+        ih4Var.M.start();
     }
 
-    @Override // dm2
-    public final void close() {
-        this.e.set(true);
-        this.d.invoke();
+    @Override // yqc
+    public final boolean c(zqc zqcVar, zqc zqcVar2) {
+        return TextUtils.equals((String) zqcVar.I, (String) zqcVar2.I);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new ih4(i, f6cVar, context);
+    }
+
+    @Override // yqc
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        return ((gh4) zqcVar.H).a.equals(((gh4) zqcVar2.H).a);
+    }
+
+    @Override // yqc
+    public final boolean f() {
+        return false;
     }
 }

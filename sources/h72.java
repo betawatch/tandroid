@@ -1,119 +1,56 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class h72 extends ul8 {
-    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
+public final class h72 extends xo6 {
+    public final /* synthetic */ byte H = 0;
+    public final /* synthetic */ r18 I;
 
-    public h72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h72(vo6 vo6Var, Context context, f6c f6cVar, boolean z) {
+        super(f6cVar, context, false, z);
+        this.I = vo6Var;
     }
 
-    @Override // ul8, am8
-    public final int D(int i, bpc bpcVar) {
-        boolean z;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        cv cvVar = chatAttachAlertPhotoLayout.K;
-        x20 x20Var = chatAttachAlertPhotoLayout.Q;
-        b32 b32Var = chatAttachAlertPhotoLayout.d;
-        if (b32Var.W2 < 0 || ChatAttachAlertPhotoLayout.Y1.size() < b32Var.W2 || w(i)) {
-            boolean z2 = ChatAttachAlertPhotoLayout.W1;
-            wu6 y0 = chatAttachAlertPhotoLayout.y0(i);
-            if (y0 != null && !chatAttachAlertPhotoLayout.o0(y0)) {
-                if (ChatAttachAlertPhotoLayout.Y1.size() + 1 <= chatAttachAlertPhotoLayout.F0()) {
-                    int f0 = chatAttachAlertPhotoLayout.f0(y0, -1);
-                    if (f0 == -1) {
-                        f0 = ChatAttachAlertPhotoLayout.Z1.indexOf(Integer.valueOf(y0.C));
-                        z = true;
-                    } else {
-                        y0.s = null;
-                        z = false;
-                    }
-                    y0.s = bpcVar;
-                    int childCount = x20Var.getChildCount();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 >= childCount) {
-                            break;
-                        }
-                        View childAt = x20Var.getChildAt(i2);
-                        if (!(childAt instanceof wg8) || ((Integer) childAt.getTag()).intValue() != i) {
-                            i2++;
-                        } else if ((b32Var.k1 instanceof gw1) && b32Var.X2) {
-                            ((wg8) childAt).d(f0, z, false);
-                        } else {
-                            ((wg8) childAt).d(-1, z, false);
-                        }
-                    }
-                    int childCount2 = cvVar.getChildCount();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= childCount2) {
-                            break;
-                        }
-                        View childAt2 = cvVar.getChildAt(i3);
-                        if (!(childAt2 instanceof wg8) || ((Integer) childAt2.getTag()).intValue() != i) {
-                            i3++;
-                        } else if ((b32Var.k1 instanceof gw1) && b32Var.X2) {
-                            ((wg8) childAt2).d(f0, z, false);
-                        } else {
-                            ((wg8) childAt2).d(-1, z, false);
-                        }
-                    }
-                    b32Var.m1(z ? 1 : 2);
-                    return f0;
+    @Override // gn9
+    public final void f() {
+        byte b = this.H;
+        r18 r18Var = this.I;
+        switch (b) {
+            case 0:
+                k72 k72Var = (k72) r18Var;
+                h72 h72Var = k72Var.l0;
+                g3b g3bVar = k72Var.Q;
+                if (g3bVar != null) {
+                    g3bVar.setShowSearchProgress(h72Var.w);
                 }
-            }
+                TextView textView = k72Var.P;
+                if (textView != null) {
+                    textView.setText(on6.a0(null, null, 2131747775, h72Var.h));
+                }
+                super.f();
+                break;
+            default:
+                vo6 vo6Var = (vo6) r18Var;
+                g3b g3bVar2 = vo6Var.r;
+                if (g3bVar2 != null) {
+                    g3bVar2.setShowSearchProgress(vo6Var.W.w);
+                }
+                TextView textView2 = vo6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(on6.a0(null, null, 2131747775, vo6Var.W.h));
+                }
+                super.f();
+                break;
         }
-        return -1;
     }
 
-    @Override // ul8, am8
-    public final int G() {
-        return ChatAttachAlertPhotoLayout.Y1.size();
-    }
-
-    @Override // ul8, am8
-    public final boolean O() {
-        b32 b32Var = this.a.d;
-        return b32Var != null && b32Var.o1;
-    }
-
-    @Override // ul8, am8
-    public final int S(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.W1;
-        wu6 y0 = this.a.y0(i);
-        if (y0 == null) {
-            return -1;
-        }
-        return ChatAttachAlertPhotoLayout.Z1.indexOf(Integer.valueOf(y0.C));
-    }
-
-    @Override // ul8, am8
-    public final ArrayList d() {
-        return ChatAttachAlertPhotoLayout.Z1;
-    }
-
-    @Override // ul8, am8
-    public final void m() {
-        boolean z = ChatAttachAlertPhotoLayout.W1;
-        this.a.Y0();
-    }
-
-    @Override // ul8, am8
-    public final HashMap u() {
-        return ChatAttachAlertPhotoLayout.Y1;
-    }
-
-    @Override // ul8, am8
-    public final boolean w(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.W1;
-        wu6 y0 = this.a.y0(i);
-        return y0 != null && ChatAttachAlertPhotoLayout.Y1.containsKey(Integer.valueOf(y0.C));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h72(k72 k72Var, Context context, f6c f6cVar, boolean z) {
+        super(f6cVar, context, z, false);
+        this.I = k72Var;
     }
 }

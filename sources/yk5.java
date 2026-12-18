@@ -1,37 +1,62 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class yk5 {
-    private static volatile Choreographer choreographer;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class yk5 extends FrameLayout {
+    public int a;
+    public ym5 b;
+    public rl5 c;
+    public cg2 d;
+    public boolean e;
+    public final boolean f;
 
-    static {
-        Object dn9Var;
-        try {
-            dn9Var = new xk5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            dn9Var = new dn9(th);
-        }
-        if (dn9Var instanceof dn9) {
-            dn9Var = null;
+    public yk5(Context context, boolean z) {
+        super(context);
+        this.f = z;
+    }
+
+    public float getItemHeight() {
+        return this.b != null ? r0.F() : getMeasuredHeight();
+    }
+
+    public cg2 getParticipant() {
+        return this.d;
+    }
+
+    public rl5 getRenderer() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
+        } else {
+            float f = rk5.t5 ? 3.0f : 2.0f;
+            float M = (cm.q.x - (cm.M(14.0f) << 1)) + (rk5.t5 ? -cm.M(90.0f) : 0);
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((rk5.u5 ? M / 2.0f : M / f) + cm.M(4.0f)), TLObject.FLAG_30));
         }
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT < 28) {
-            try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
-                return new Handler(looper);
-            }
-        }
-        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-        invoke.getClass();
-        return (Handler) invoke;
+    public void setRenderer(rl5 rl5Var) {
+        this.c = rl5Var;
     }
 }

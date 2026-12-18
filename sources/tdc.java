@@ -1,24 +1,38 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class tdc extends bec {
-    public final /* synthetic */ wrb P1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tdc(Context context, String str, String str2, CharSequence charSequence, wrb wrbVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = wrbVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum tdc extends lfc {
+    public tdc() {
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
-    @Override // bec, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        wrb wrbVar = this.P1;
-        if (wrbVar != null) {
-            wrbVar.run();
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        qdc qdcVar = lfc.V;
+        if (d == 0) {
+            vccVar.m(this);
+            vccVar.f((char) 65533);
+            vccVar.c = qdcVar;
+            return;
+        }
+        if (d == '-') {
+            vccVar.f(d);
+            return;
+        }
+        if (d == '<') {
+            vccVar.f(d);
+            vccVar.c = lfc.Y;
+        } else if (d == '>') {
+            vccVar.f(d);
+            vccVar.c = lfc.f;
+        } else if (d != 65535) {
+            vccVar.f(d);
+            vccVar.c = qdcVar;
+        } else {
+            vccVar.l(this);
+            vccVar.c = lfc.a;
         }
     }
 }

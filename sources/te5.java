@@ -1,35 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class te5 implements DialogInterface.OnShowListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class te5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ de b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ cd5 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ te5(Object obj, de deVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ te5(cd5 cd5Var, String str, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = deVar;
-        this.c = editTextBoldCursor;
+        this.b = cd5Var;
+        this.c = str;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        de deVar = this.b;
-        Object obj = this.d;
+        String str = this.c;
+        cd5 cd5Var = this.b;
         switch (b) {
             case 0:
-                ((ze5) obj).b.f1(null, deVar, editTextBoldCursor, true);
+                cd5Var.a(str);
                 break;
             default:
-                ((ue5) obj).n1.b.f1(null, deVar, editTextBoldCursor, true);
+                cd5Var.a(str);
                 break;
         }
     }

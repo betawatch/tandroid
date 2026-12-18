@@ -1,55 +1,56 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class cx4 extends i9f implements n2d, ef6, kaa, hy4 {
+    public final Activity a;
+    public final Context b;
+    public final Handler c;
+    public final ey4 d;
+    public final /* synthetic */ dx4 e;
 
-    public /* synthetic */ cx4(Object obj, float f, float f2, float f3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+    public cx4(dx4 dx4Var) {
+        this.e = dx4Var;
+        Handler handler = new Handler();
+        this.a = dx4Var;
+        this.b = dx4Var;
+        this.c = handler;
+        this.d = new ey4();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zw4 zw4Var = ((jx4) obj).b;
-                zw4Var.d = f3 * floatValue;
-                zw4Var.e = f2 * floatValue;
-                zw4Var.i = floatValue * f;
-                break;
-            case 1:
-                zh5 zh5Var = (zh5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zh5Var.z0 = jo4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                zh5Var.s0 = f2 * floatValue2;
-                zh5Var.t0 = f * floatValue2;
-                zh5Var.invalidate();
-                break;
-            default:
-                avc avcVar = (avc) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                avcVar.f1 = jo4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                avcVar.Y0 = f2 * floatValue3;
-                avcVar.Z0 = f * floatValue3;
-                avcVar.s.invalidate();
-                break;
-        }
+    @Override // i9f
+    public final View b(int i) {
+        return this.e.findViewById(i);
+    }
+
+    @Override // i9f
+    public final boolean c() {
+        Window window = this.e.getWindow();
+        return (window == null || window.peekDecorView() == null) ? false : true;
+    }
+
+    @Override // n2d
+    public final m2d f() {
+        return this.e.f();
+    }
+
+    @Override // kaa
+    public final pp g() {
+        return (pp) this.e.e.d;
+    }
+
+    @Override // ef6
+    public final gf6 m() {
+        return this.e.O;
+    }
+
+    @Override // hy4
+    public final void a() {
     }
 }

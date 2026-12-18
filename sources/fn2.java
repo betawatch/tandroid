@@ -1,491 +1,219 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fn2 extends hn2 {
-    public final byte[] c;
-    public int d;
-    public int e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class fn2 extends Drawable {
+    public final Paint a;
+    public long b;
+    public final RectF c;
+    public float d;
+    public boolean e;
     public int f;
-    public final int g;
-    public int h;
-    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int g;
 
-    public fn2(byte[] bArr, int i, int i2, boolean z) {
-        this.c = bArr;
-        this.d = i2 + i;
-        this.f = i;
-        this.g = i;
+    public fn2(float f) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new RectF();
+        this.g = v18.d4;
+        paint.setColor(-1);
+        paint.setStrokeWidth(cm.M(f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        this.f = cm.M(8.0f);
     }
 
-    public final long A() {
-        int i = this.f;
-        if (this.d - i < 8) {
-            throw oy5.e();
-        }
-        this.f = i + 8;
-        byte[] bArr = this.c;
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    public int a() {
+        return j6c.v0(null, j6c.Zf, false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0066, code lost:
-    
-        if (r3[r2] < 0) goto L32;
-     */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x015b  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x017f  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x01b5  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0156  */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int B() {
-        int i;
-        int i2 = this.f;
-        int i3 = this.d;
-        if (i3 != i2) {
-            int i4 = i2 + 1;
-            byte[] bArr = this.c;
-            byte b = bArr[i2];
-            if (b >= 0) {
-                this.f = i4;
-                return b;
-            }
-            if (i3 - i4 >= 9) {
-                int i5 = i2 + 2;
-                int i6 = b ^ (bArr[i4] << 7);
-                if (i6 < 0) {
-                    i = i6 ^ (-128);
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float y;
+        Paint paint;
+        float f5;
+        long currentTimeMillis = System.currentTimeMillis();
+        int a = a();
+        Paint paint2 = this.a;
+        if (a != 0) {
+            this.g = Color.alpha(a);
+            paint2.setColor(lq2.o(a, v18.d4));
+        }
+        long j = this.b;
+        if (j != 0) {
+            long j2 = currentTimeMillis - j;
+            boolean z = this.e;
+            if (z || this.d != 0.0f) {
+                float f6 = ((j2 * 360) / 500.0f) + this.d;
+                this.d = f6;
+                if (z || f6 < 720.0f) {
+                    this.d = f6 - (((int) (f6 / 720.0f)) * 720);
                 } else {
-                    int i7 = i2 + 3;
-                    int i8 = i6 ^ (bArr[i5] << 14);
-                    if (i8 >= 0) {
-                        i = i8 ^ 16256;
-                    } else {
-                        i5 = i2 + 4;
-                        int i9 = i8 ^ (bArr[i7] << 21);
-                        if (i9 < 0) {
-                            i = i9 ^ (-2080896);
-                        } else {
-                            i7 = i2 + 5;
-                            byte b2 = bArr[i5];
-                            i = (i9 ^ (b2 << 28)) ^ 266354560;
-                            if (b2 < 0) {
-                                i5 = i2 + 6;
-                                if (bArr[i7] < 0) {
-                                    i7 = i2 + 7;
-                                    if (bArr[i5] < 0) {
-                                        i5 = i2 + 8;
-                                        if (bArr[i7] < 0) {
-                                            i7 = i2 + 9;
-                                            if (bArr[i5] < 0) {
-                                                i5 = i2 + 10;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    i5 = i7;
+                    this.d = 0.0f;
                 }
-                this.f = i5;
-                return i;
+                invalidateSelf();
             }
         }
-        return (int) D();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x00ad, code lost:
-    
-        if (r3[r2] < 0) goto L39;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long C() {
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        int i;
-        int i2 = this.f;
-        int i3 = this.d;
-        if (i3 != i2) {
-            int i4 = i2 + 1;
-            byte[] bArr = this.c;
-            byte b = bArr[i2];
-            if (b >= 0) {
-                this.f = i4;
-                return b;
-            }
-            if (i3 - i4 >= 9) {
-                int i5 = i2 + 2;
-                int i6 = b ^ (bArr[i4] << 7);
-                if (i6 >= 0) {
-                    int i7 = i2 + 3;
-                    int i8 = i6 ^ (bArr[i5] << 14);
-                    if (i8 >= 0) {
-                        j4 = i8 ^ 16256;
-                    } else {
-                        i5 = i2 + 4;
-                        int i9 = i8 ^ (bArr[i7] << 21);
-                        if (i9 < 0) {
-                            i = i9 ^ (-2080896);
-                        } else {
-                            i7 = i2 + 5;
-                            long j5 = i9 ^ (bArr[i5] << 28);
-                            if (j5 < 0) {
-                                i5 = i2 + 6;
-                                long j6 = j5 ^ (bArr[i7] << 35);
-                                if (j6 < 0) {
-                                    j2 = -34093383808L;
-                                } else {
-                                    i7 = i2 + 7;
-                                    j5 = j6 ^ (bArr[i5] << 42);
-                                    if (j5 >= 0) {
-                                        j3 = 4363953127296L;
-                                    } else {
-                                        i5 = i2 + 8;
-                                        j6 = j5 ^ (bArr[i7] << 49);
-                                        if (j6 >= 0) {
-                                            long j7 = (j6 ^ (bArr[i5] << 56)) ^ 71499008037633920L;
-                                            i5 = j7 < 0 ? i2 + 10 : i2 + 9;
-                                            j = j7;
-                                            this.f = i5;
-                                            return j;
-                                        }
-                                        j2 = -558586000294016L;
-                                    }
-                                }
-                                j = j2 ^ j6;
-                                this.f = i5;
-                                return j;
-                            }
-                            j3 = 266354560;
-                            j4 = j3 ^ j5;
-                        }
-                    }
-                    i5 = i7;
-                    j = j4;
-                    this.f = i5;
-                    return j;
-                }
-                i = i6 ^ (-128);
-                j = i;
-                this.f = i5;
-                return j;
-            }
-        }
-        return D();
-    }
-
-    public final long D() {
-        long j = 0;
-        for (int i = 0; i < 64; i += 7) {
-            int i2 = this.f;
-            if (i2 == this.d) {
-                throw oy5.e();
-            }
-            this.f = i2 + 1;
-            j |= (r3 & Byte.MAX_VALUE) << i;
-            if ((this.c[i2] & 128) == 0) {
-                return j;
-            }
-        }
-        throw oy5.c();
-    }
-
-    public final void E() {
-        int i = this.d + this.e;
-        this.d = i;
-        int i2 = i - this.g;
-        int i3 = this.i;
-        if (i2 <= i3) {
-            this.e = 0;
-            return;
-        }
-        int i4 = i2 - i3;
-        this.e = i4;
-        this.d = i - i4;
-    }
-
-    public final void F(int i) {
-        if (i < 0) {
-            throw oy5.d();
-        }
-        int i2 = this.d;
-        int i3 = this.f;
-        if (i > i2 - i3) {
-            throw oy5.e();
-        }
-        this.f = i3 + i;
-    }
-
-    @Override // hn2
-    public final void a(int i) {
-        if (this.h != i) {
-            throw new oy5("Protocol message end-group tag did not match expected tag.");
-        }
-    }
-
-    @Override // hn2
-    public final int b() {
-        return this.f - this.g;
-    }
-
-    @Override // hn2
-    public final boolean c() {
-        return this.f == this.d;
-    }
-
-    @Override // hn2
-    public final void d(int i) {
-        this.i = i;
-        E();
-    }
-
-    @Override // hn2
-    public final int e(int i) {
-        if (i < 0) {
-            throw oy5.d();
-        }
-        int b = b() + i;
-        if (b < 0) {
-            throw new oy5("Failed to parse the message.");
-        }
-        int i2 = this.i;
-        if (b > i2) {
-            throw oy5.e();
-        }
-        this.i = b;
-        E();
-        return i2;
-    }
-
-    @Override // hn2
-    public final boolean f() {
-        return C() != 0;
-    }
-
-    @Override // hn2
-    public final z61 g() {
-        byte[] bArr;
-        int B = B();
-        byte[] bArr2 = this.c;
-        if (B > 0) {
-            int i = this.d;
-            int i2 = this.f;
-            if (B <= i - i2) {
-                z61 j = z61.j(i2, B, bArr2);
-                this.f += B;
-                return j;
-            }
-        }
-        if (B == 0) {
-            return z61.c;
-        }
-        if (B > 0) {
-            int i3 = this.d;
-            int i4 = this.f;
-            if (B > i3 - i4) {
-                throw oy5.e();
-            }
-            int i5 = B + i4;
-            this.f = i5;
-            bArr = Arrays.copyOfRange(bArr2, i4, i5);
+        if (this.g == 255 || getBounds() == null || getBounds().isEmpty()) {
+            canvas2 = canvas;
+            canvas2.save();
         } else {
-            if (B != 0) {
-                throw oy5.d();
-            }
-            bArr = by5.b;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, this.g, 31);
         }
-        z61 z61Var = z61.c;
-        return new z61(bArr);
-    }
-
-    @Override // hn2
-    public final double h() {
-        return Double.longBitsToDouble(A());
-    }
-
-    @Override // hn2
-    public final int i() {
-        return B();
-    }
-
-    @Override // hn2
-    public final int j() {
-        return z();
-    }
-
-    @Override // hn2
-    public final long k() {
-        return A();
-    }
-
-    @Override // hn2
-    public final float l() {
-        return Float.intBitsToFloat(z());
-    }
-
-    @Override // hn2
-    public final int m() {
-        return B();
-    }
-
-    @Override // hn2
-    public final long n() {
-        return C();
-    }
-
-    @Override // hn2
-    public final int o() {
-        return z();
-    }
-
-    @Override // hn2
-    public final long p() {
-        return A();
-    }
-
-    @Override // hn2
-    public final int q() {
-        int B = B();
-        return (B >>> 1) ^ (-(B & 1));
-    }
-
-    @Override // hn2
-    public final long r() {
-        long C = C();
-        return (C >>> 1) ^ (-(C & 1));
-    }
-
-    @Override // hn2
-    public final String s() {
-        int B = B();
-        if (B > 0) {
-            int i = this.d;
-            int i2 = this.f;
-            if (B <= i - i2) {
-                String str = new String(this.c, i2, B, by5.a);
-                this.f += B;
-                return str;
-            }
-        }
-        if (B == 0) {
-            return "";
-        }
-        if (B < 0) {
-            throw oy5.d();
-        }
-        throw oy5.e();
-    }
-
-    @Override // hn2
-    public final String t() {
-        int B = B();
-        if (B > 0) {
-            int i = this.d;
-            int i2 = this.f;
-            if (B <= i - i2) {
-                String a = rmc.a.a(i2, B, this.c);
-                this.f += B;
-                return a;
-            }
-        }
-        if (B == 0) {
-            return "";
-        }
-        if (B <= 0) {
-            throw oy5.d();
-        }
-        throw oy5.e();
-    }
-
-    @Override // hn2
-    public final int u() {
-        if (c()) {
-            this.h = 0;
-            return 0;
-        }
-        int B = B();
-        this.h = B;
-        if ((B >>> 3) != 0) {
-            return B;
-        }
-        throw new oy5("Protocol message contained an invalid tag (zero).");
-    }
-
-    @Override // hn2
-    public final int v() {
-        return B();
-    }
-
-    @Override // hn2
-    public final long w() {
-        return C();
-    }
-
-    @Override // hn2
-    public final boolean x(int i) {
-        int i2 = i & 7;
-        int i3 = 0;
-        if (i2 != 0) {
-            if (i2 == 1) {
-                F(8);
-                return true;
-            }
-            if (i2 == 2) {
-                F(B());
-                return true;
-            }
-            if (i2 == 3) {
-                y();
-                a(((i >>> 3) << 3) | 4);
-                return true;
-            }
-            if (i2 == 4) {
-                return false;
-            }
-            if (i2 != 5) {
-                throw oy5.b();
-            }
-            F(4);
-            return true;
-        }
-        int i4 = this.d - this.f;
-        byte[] bArr = this.c;
-        if (i4 >= 10) {
-            while (i3 < 10) {
-                int i5 = this.f;
-                this.f = i5 + 1;
-                if (bArr[i5] < 0) {
-                    i3++;
+        canvas2.translate(cm.M(24.0f) / 2, cm.M(24.0f) / 2);
+        canvas2.rotate(-45.0f);
+        float f7 = this.d;
+        if (f7 < 0.0f || f7 >= 90.0f) {
+            if (f7 >= 90.0f && f7 < 180.0f) {
+                f4 = nk4.y(f7, 90.0f, 90.0f, 1.0f);
+                f2 = 0.0f;
+                f = 0.0f;
+                f3 = 1.0f;
+            } else if (f7 < 180.0f || f7 >= 270.0f) {
+                if (f7 >= 270.0f && f7 < 360.0f) {
+                    y = (f7 - 270.0f) / 90.0f;
+                } else if (f7 >= 360.0f && f7 < 450.0f) {
+                    y = nk4.y(f7, 360.0f, 90.0f, 1.0f);
+                } else if (f7 >= 450.0f && f7 < 540.0f) {
+                    f2 = (f7 - 450.0f) / 90.0f;
+                    f4 = 0.0f;
+                    f3 = 0.0f;
+                    f = 0.0f;
+                } else if (f7 >= 540.0f && f7 < 630.0f) {
+                    f4 = (f7 - 540.0f) / 90.0f;
+                    f3 = 0.0f;
+                    f = 0.0f;
+                    f2 = 1.0f;
+                } else if (f7 < 630.0f || f7 >= 720.0f) {
+                    f = 0.0f;
+                    f2 = 1.0f;
+                    f4 = f2;
+                } else {
+                    f3 = (f7 - 630.0f) / 90.0f;
+                    f = 0.0f;
+                    f2 = 1.0f;
+                    f4 = 1.0f;
                 }
+                f = y;
+                f2 = 0.0f;
+                f4 = f2;
+            } else {
+                f3 = nk4.y(f7, 180.0f, 90.0f, 1.0f);
+                f2 = 0.0f;
+                f4 = 0.0f;
+                f = 0.0f;
             }
-            throw oy5.c();
+            if (f2 == 0.0f) {
+                paint = paint2;
+                canvas2.drawLine(0.0f, 0.0f, 0.0f, this.f * f2, paint);
+            } else {
+                paint = paint2;
+            }
+            if (f4 != 0.0f) {
+                canvas.drawLine((-this.f) * f4, 0.0f, 0.0f, 0.0f, paint);
+            }
+            if (f3 != 0.0f) {
+                canvas.drawLine(0.0f, (-this.f) * f3, 0.0f, 0.0f, paint);
+            }
+            if (f != 1.0f) {
+                float f8 = this.f;
+                canvas.drawLine(f8 * f, 0.0f, f8, 0.0f, paint);
+            }
+            canvas.restore();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY();
+            int i = this.f;
+            float f9 = centerX - i;
+            float f10 = centerY - i;
+            float f11 = centerX + i;
+            float f12 = centerY + i;
+            RectF rectF = this.c;
+            rectF.set(f9, f10, f11, f12);
+            f5 = this.d;
+            float f13 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
+            if (f5 >= 360.0f) {
+                f5 = 720.0f - f5;
+            }
+            canvas.drawArc(rectF, f13, f5, false, paint);
+            this.b = currentTimeMillis;
         }
-        while (i3 < 10) {
-            int i6 = this.f;
-            if (i6 == this.d) {
-                throw oy5.e();
-            }
-            this.f = i6 + 1;
-            if (bArr[i6] < 0) {
-                i3++;
-            }
+        f2 = 1.0f - (f7 / 90.0f);
+        f = 0.0f;
+        f4 = 1.0f;
+        f3 = f4;
+        if (f2 == 0.0f) {
         }
-        throw oy5.c();
-        return true;
+        if (f4 != 0.0f) {
+        }
+        if (f3 != 0.0f) {
+        }
+        if (f != 1.0f) {
+        }
+        canvas.restore();
+        int centerX2 = getBounds().centerX();
+        int centerY2 = getBounds().centerY();
+        int i2 = this.f;
+        float f92 = centerX2 - i2;
+        float f102 = centerY2 - i2;
+        float f112 = centerX2 + i2;
+        float f122 = centerY2 + i2;
+        RectF rectF2 = this.c;
+        rectF2.set(f92, f102, f112, f122);
+        f5 = this.d;
+        float f132 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
+        if (f5 >= 360.0f) {
+        }
+        canvas.drawArc(rectF2, f132, f5, false, paint);
+        this.b = currentTimeMillis;
     }
 
-    public final int z() {
-        int i = this.f;
-        if (this.d - i < 4) {
-            throw oy5.e();
-        }
-        this.f = i + 4;
-        byte[] bArr = this.c;
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public fn2() {
+        this(2.0f);
     }
 }

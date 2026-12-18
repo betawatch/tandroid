@@ -1,36 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_phone;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class az9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final /* synthetic */ ez9 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class az9 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ az9(ez9 ez9Var) {
-        this.a = ez9Var;
+    static {
+        yqc.h(new az9());
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        ez9 ez9Var = this.a;
-        if (ez9Var.P == null) {
-            return;
-        }
-        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
-        getgroupparticipants.call = ez9Var.f;
-        getgroupparticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = jo4.g(iArr[i], i, 1, getgroupparticipants.sources);
-        }
-        ConnectionsManager.getInstance(ez9Var.e).sendRequest(getgroupparticipants, new gf7((Object) ez9Var, (Object) iArr, j, (byte) 15));
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((bz9) view).g((mm0) zqcVar.H, (zy9) zqcVar.I);
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
-    public final void run(int i, String str) {
-        this.a.s(i, str);
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new bz9(i, f6cVar, context);
+    }
+
+    @Override // yqc
+    public final boolean f() {
+        return false;
     }
 }

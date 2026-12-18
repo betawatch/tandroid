@@ -1,42 +1,32 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f16 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i16 b;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class f16 implements Iterator {
-    public static final f16 a;
-    public static final /* synthetic */ f16[] b;
-
-    static {
-        f16 f16Var = new f16("INSTANCE", 0);
-        a = f16Var;
-        b = new f16[]{f16Var};
+    public /* synthetic */ f16(i16 i16Var, byte b) {
+        this.a = b;
+        this.b = i16Var;
     }
 
-    public static f16 valueOf(String str) {
-        return (f16) Enum.valueOf(f16.class, str);
-    }
-
-    public static f16[] values() {
-        return (f16[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        o7f.o("no calls to next() since the last call to remove()", false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        i16 i16Var = this.b;
+        switch (b) {
+            case 0:
+                v21 v21Var = i16Var.A;
+                if (v21Var != null) {
+                    i16Var.a.g(v21Var);
+                    i16Var.A = null;
+                    break;
+                }
+                break;
+            default:
+                i16Var.a(null, true, null);
+                break;
+        }
     }
 }

@@ -1,98 +1,75 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xe4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hf4 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xe4 extends lz3 {
+    public final gm i2;
+    public int j2;
+    public final jo k2;
+    public final /* synthetic */ int l2;
+    public final /* synthetic */ f6c m2;
 
-    public /* synthetic */ xe4(hf4 hf4Var, byte b) {
-        this.a = b;
-        this.b = hf4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xe4(Activity activity, f6c f6cVar, int i, f6c f6cVar2) {
+        super(activity, f6cVar);
+        this.l2 = i;
+        this.m2 = f6cVar2;
+        this.i2 = new gm(this);
+        jo joVar = new jo(false, true, true);
+        this.k2 = joVar;
+        joVar.n(0.2f, 160L, i83.h);
+        joVar.w(cm.M(15.33f));
+        joVar.setCallback(this);
+        joVar.b = 5;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        hf4 hf4Var = this.b;
-        switch (b) {
-            case 0:
-                if (hf4Var.Y == 1 && !hf4Var.Z) {
-                    hf4Var.q(-1);
-                    break;
-                }
-                break;
-            case 1:
-                if (hf4Var.j) {
-                    if (o21.a) {
-                        cg4.b("debug_loading: " + hf4Var.L0.getName() + " pause operation, clear requests");
-                    }
-                    hf4Var.c(null, false, true);
-                    break;
-                } else {
-                    while (i < hf4Var.G0.size()) {
-                        ConnectionsManager.getInstance(hf4Var.R).failNotRunningRequest(((gf4) hf4Var.G0.get(i)).a);
-                        i++;
-                    }
-                    break;
-                }
-            case 2:
-                if (hf4Var.Y == 5) {
-                    hf4Var.h(1, false);
-                    break;
-                }
-                break;
-            case 3:
-                hf4Var.F0.clear();
-                break;
-            case 4:
-                hf4Var.j();
-                xf4.H(hf4Var.R).e(null, null, null, null, null, hf4Var.r);
-                break;
-            case 5:
-                hf4Var.h(0, false);
-                break;
-            case 6:
-                hf4Var.q(-1);
-                break;
-            default:
-                if (hf4Var.Y != 3) {
-                    byte b2 = 2;
-                    if (hf4Var.Y != 2) {
-                        hf4Var.Y = (byte) 5;
-                        xe4 xe4Var = new xe4(hf4Var, b2);
-                        cg4.b("cancelRequests with callback");
-                        if (hf4Var.G0 != null) {
-                            int[] iArr = new int[1];
-                            int[] iArr2 = new int[8];
-                            for (int i2 = 0; i2 < hf4Var.G0.size(); i2++) {
-                                gf4 gf4Var = (gf4) hf4Var.G0.get(i2);
-                                if (gf4Var.a != 0) {
-                                    gf4Var.j = true;
-                                    gf4Var.l = new g33(gf4Var, iArr, xe4Var, (byte) 22);
-                                    iArr[0] = iArr[0] + 1;
-                                    cg4.b("cancelRequests cancel " + gf4Var.a + " with callback");
-                                    ConnectionsManager.getInstance(hf4Var.R).cancelRequest(gf4Var.a, true, new bf4(gf4Var, (byte) 1));
-                                    int i3 = gf4Var.d >>> 16;
-                                    iArr2[i3] = iArr2[i3] + gf4Var.c;
-                                }
-                            }
-                            while (i < 8) {
-                                int i4 = (i << 16) | 2;
-                                if (iArr2[i] > ((!hf4Var.j || pt3.d()) ? TLObject.FLAG_20 : 262144)) {
-                                    ConnectionsManager.getInstance(hf4Var.R).discardConnection(hf4Var.u0 ? hf4Var.y0 : hf4Var.T, i4);
-                                }
-                                i++;
-                            }
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.i2.a(j6c.u0(this.j2 < 0 ? j6c.j7 : j6c.J5, this.m2), false);
+        jo joVar = this.k2;
+        joVar.u(a);
+        joVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        joVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
+            return;
         }
+        menu.removeItem(android.R.id.shareText);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(on6.M0(2131753658, null));
+        spannableStringBuilder.setSpan(new wqc(cm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(on6.M0(2131748772, null));
+        spannableStringBuilder2.setSpan(new wqc(cm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, on6.M0(2131751703, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, on6.M0(2131745943, null));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, pz3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        jo joVar = this.k2;
+        if (joVar != null) {
+            this.j2 = this.l2 - charSequence.length();
+            joVar.a();
+            joVar.t(this.j2 > 4 ? "" : String.valueOf(this.j2), true, true);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.k2 || super.verifyDrawable(drawable);
     }
 }

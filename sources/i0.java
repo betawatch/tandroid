@@ -1,37 +1,72 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class i0 extends evb {
-    public boolean L;
-    public float M;
-    public float N;
-    public ValueAnimator O;
+public final class i0 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final Rect c;
+    public float d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        View childAt = getChildAt(0);
-        TextView valueTextView = getValueTextView();
-        if (childAt == null || valueTextView == null) {
-            return;
-        }
-        int measuredHeight = childAt.getMeasuredHeight();
-        int measuredHeight2 = valueTextView.getMeasuredHeight();
-        int M = bm.M(3.0f);
-        float M2 = (bm.M(60.0f) - ((measuredHeight + M) + measuredHeight2)) / 2.0f;
-        childAt.setTranslationY(bm.U1((bm.M(50.0f) - measuredHeight) / 2.0f, M2, this.M) - childAt.getTop());
-        valueTextView.setTranslationY((((1.0f - this.M) * bm.M(5.0f)) + ((M2 + measuredHeight) + M)) - valueTextView.getTop());
-        valueTextView.setAlpha(this.M);
+    public i0() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = new Rect();
+        this.d = -1.0f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // evb, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setMeasuredDimension(getMeasuredWidth(), Math.round(bm.X1(this.M, bm.M(50.0f), bm.M(60.0f))));
+    public final void a(Paint paint) {
+        float textSize = paint.getTextSize();
+        if (textSize == this.d) {
+            return;
+        }
+        this.d = textSize;
+        this.e = 0.62f * textSize;
+        this.f = 0.1f * textSize;
+        this.h = textSize * 0.3f;
+        paint.getTextBounds("x", 0, 1, this.c);
+        this.n = r3.height();
+        float f = this.e;
+        float f2 = 0.475f * f;
+        float f3 = f * 0.46f;
+        this.b.rewind();
+        this.b.moveTo(0.0f, 0.0f);
+        this.b.lineTo(this.e, 0.0f);
+        this.b.moveTo(this.e - f2, -f3);
+        this.b.lineTo(this.e, 0.0f);
+        this.b.lineTo(this.e - f2, f3);
+        this.a.setStrokeWidth(this.f);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a(paint);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        canvas.save();
+        le9.n(this.n, 2.0f, i4, (this.f / 2.0f) + f, canvas);
+        canvas.drawPath(this.b, paint2);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a(paint);
+        return (int) Math.ceil(this.f + this.e + this.h);
     }
 }

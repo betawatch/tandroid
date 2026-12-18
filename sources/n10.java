@@ -1,48 +1,69 @@
 // default package
 
-import android.media.AudioFocusRequest;
 import android.media.AudioManager;
-import android.os.Build;
-import android.os.Handler;
-import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class n10 {
-    public final byte a;
-    public final AudioManager.OnAudioFocusChangeListener b;
-    public final Handler c;
-    public final y00 d;
-    public final boolean e;
-    public final Object f;
+public final /* synthetic */ class n10 implements AudioManager.OnAudioFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public n10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, y00 y00Var, boolean z, boolean z2) {
-        this.a = i;
-        this.c = handler;
-        this.d = y00Var;
-        this.e = z;
-        if (Build.VERSION.SDK_INT < 26) {
-            this.b = new m10(onAudioFocusChangeListener, handler);
-            this.f = null;
-        } else {
-            this.b = onAudioFocusChangeListener;
-            this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(y00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
-        }
+    public /* synthetic */ n10(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.media.AudioManager.OnAudioFocusChangeListener
+    public final void onAudioFocusChange(int i) {
+        e10 e10Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                p10 p10Var = (p10) obj;
+                p10Var.getClass();
+                if (i != -3 && i != -2) {
+                    if (i == -1) {
+                        fd4 fd4Var = p10Var.c;
+                        if (fd4Var != null) {
+                            fd4Var.h.b(33, -1, 0).b();
+                        }
+                        p10Var.a();
+                        p10Var.b(1);
+                        break;
+                    } else if (i == 1) {
+                        p10Var.b(2);
+                        fd4 fd4Var2 = p10Var.c;
+                        if (fd4Var2 != null) {
+                            fd4Var2.h.b(33, 1, 0).b();
+                            break;
+                        }
+                    } else {
+                        wz8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                        break;
+                    }
+                } else if (i != -2 && ((e10Var = p10Var.d) == null || e10Var.a != 1)) {
+                    p10Var.b(4);
+                    break;
+                } else {
+                    fd4 fd4Var3 = p10Var.c;
+                    if (fd4Var3 != null) {
+                        fd4Var3.h.b(33, 0, 0).b();
+                    }
+                    p10Var.b(3);
+                    break;
+                }
+                break;
+            default:
+                MediaController mediaController = (MediaController) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                if (i != 1) {
+                    mediaController.Z = false;
+                    break;
+                }
+                break;
         }
-        if (!(obj instanceof n10)) {
-            return false;
-        }
-        n10 n10Var = (n10) obj;
-        return this.a == n10Var.a && this.e == n10Var.e && Objects.equals(this.b, n10Var.b) && this.c.equals(n10Var.c) && Objects.equals(this.d, n10Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b, this.c, this.d, Boolean.valueOf(this.e));
     }
 }

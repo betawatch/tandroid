@@ -1,29 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public enum x6c extends e7c {
-    public x6c() {
-        super("AfterDoctypeSystemIdentifier", 64);
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.f0;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class x6c extends b11 implements c6c {
+    public int e;
+    public final /* synthetic */ f0 f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x6c(f0 f0Var, Context context) {
+        super(context);
+        this.f = f0Var;
     }
 
-    @Override // e7c
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        z4c z4cVar = e7c.a;
-        if (d == '>') {
-            o4cVar.j();
-            o4cVar.c = z4cVar;
-        } else if (d != 65535) {
-            o4cVar.m(this);
-            o4cVar.c = e7c.D0;
-        } else {
-            o4cVar.l(this);
-            o4cVar.j();
-            o4cVar.c = z4cVar;
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(j6c.Ej));
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        a11 a11Var = this.d;
+        if (a11Var != null) {
+            try {
+                int v0 = j6c.v0(null, j6c.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    a11Var.setOuterColor(v0);
+                    a11Var.invalidate();
+                }
+            } catch (Exception e) {
+                pj4.g(e, true);
+            }
         }
     }
 }

@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class t70 implements iz7 {
+public final class t70 implements j58 {
     public static final t70 a = new t70();
-    public static final se4 b = se4.c("batteryLevel");
-    public static final se4 c = se4.c("batteryVelocity");
-    public static final se4 d = se4.c("proximityOn");
-    public static final se4 e = se4.c("orientation");
-    public static final se4 f = se4.c("ramUsed");
-    public static final se4 g = se4.c("diskUsed");
 
-    @Override // m64
+    static {
+        fi4.c("clsId");
+    }
+
+    @Override // g94
     public final void a(Object obj, Object obj2) {
-        j23 j23Var = (j23) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, ((oa0) j23Var).a);
-        oa0 oa0Var = (oa0) j23Var;
-        jz7Var.e(c, oa0Var.b);
-        jz7Var.d(d, oa0Var.c);
-        jz7Var.e(e, oa0Var.d);
-        jz7Var.g(f, oa0Var.e);
-        jz7Var.g(g, oa0Var.f);
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

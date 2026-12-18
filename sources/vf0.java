@@ -1,30 +1,42 @@
 // default package
 
-import android.graphics.Paint;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class vf0 extends hb6 {
-    public final cyb q;
-    public final Paint r;
-    public int s;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class vf0 extends d16 {
+    public static final Pattern e = Pattern.compile("`+");
+    public static final Pattern f = Pattern.compile("^`+");
 
-    public vf0(zl1 zl1Var, cyb cybVar) {
-        super(zl1Var, false, null);
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = 0;
-        this.q = cybVar;
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    @Override // d16
+    public final bv6 b() {
+        String a;
+        String a2 = a(f);
+        if (a2 == null) {
+            return null;
+        }
+        int i = this.d;
+        do {
+            a = a(e);
+            if (a == null) {
+                this.d = i;
+                return e(a2);
+            }
+        } while (!a.equals(a2));
+        ln2 ln2Var = new ln2((byte) 0);
+        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
+        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
+            int length = replace.length();
+            if (phf.b(' ', replace, 0, length) != length) {
+                replace = xv2.n(1, 1, replace);
+            }
+        }
+        ln2Var.h = replace;
+        return ln2Var;
     }
 
-    @Override // hb6
-    public final void a() {
-        super.a();
-        this.s = hp2.f(0.3f, gyb.u0(gyb.X5, this.q), this.m);
+    @Override // d16
+    public final char c() {
+        return '`';
     }
 }

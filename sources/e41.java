@@ -1,267 +1,84 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class e41 {
-    public static e41 x;
-    public int a;
-    public int b;
-    public r21 c;
-    public pza d;
-    public final i31 e;
-    public final u21 f;
-    public final e g;
-    public final FrameLayout h;
-    public final Runnable i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public a31 q;
-    public h31 r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public Runnable w;
+public final class e41 extends hk9 {
+    public final /* synthetic */ byte q1 = 0;
+    public final /* synthetic */ Object r1;
 
-    public e41(e eVar, FrameLayout frameLayout, i31 i31Var, int i) {
-        this.i = new t21(this, (byte) 2);
-        this.s = true;
-        this.v = true;
-        this.e = i31Var;
-        this.o = !(i31Var instanceof j31);
-        this.f = new u21(this, i31Var, frameLayout);
-        this.g = eVar;
-        this.h = frameLayout;
-        this.j = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e41(n03 n03Var, Context context, int i, f6c f6cVar) {
+        super(4, i, f6cVar, context, null);
+        this.r1 = n03Var;
     }
 
-    public static void a(FrameLayout frameLayout, a31 a31Var) {
-        if (frameLayout != null) {
-            frameLayout.setTag(R.id.bulletin_delegate_tag, a31Var);
-        }
-    }
-
-    public static void d(FrameLayout frameLayout) {
-        e41 e41Var;
-        int childCount = frameLayout.getChildCount();
-        int i = 0;
-        while (true) {
-            if (i >= childCount) {
-                e41Var = null;
-                break;
-            }
-            View childAt = frameLayout.getChildAt(i);
-            if (childAt instanceof i31) {
-                e41Var = ((i31) childAt).bulletin;
-                break;
-            }
-            i++;
-        }
-        if (e41Var != null) {
-            e41Var.c(0L, oj7.e1().getBoolean("view_animations", true));
-        }
-    }
-
-    public static void e() {
-        e41 e41Var = x;
-        if (e41Var != null) {
-            e41Var.b();
-        }
-    }
-
-    public static e41 f(FrameLayout frameLayout, i31 i31Var, int i) {
-        return frameLayout == null ? new b31() : new e41(null, frameLayout, i31Var, i);
-    }
-
-    public static e41 g(e eVar, i31 i31Var, int i) {
-        if (eVar == null) {
-            return new b31();
-        }
-        if (eVar instanceof gw1) {
-            to4 to4Var = i31.IN_OUT_OFFSET_Y;
-            i31Var.e(-2, 1);
-        } else if (eVar instanceof om3) {
-            to4 to4Var2 = i31.IN_OUT_OFFSET_Y;
-            i31Var.e(-1, 0);
-        }
-        return new e41(eVar, eVar.getBulletinLayoutContainer(), i31Var, i);
-    }
-
-    public static void h(FrameLayout frameLayout) {
-        if (frameLayout != null) {
-            frameLayout.setTag(R.id.bulletin_delegate_tag, null);
-        }
-    }
-
-    public final void b() {
-        c(0L, oj7.e1().getBoolean("view_animations", true));
-    }
-
-    public final void c(long j, boolean z) {
-        i31 i31Var = this.e;
-        if (i31Var == null || !this.m) {
-            return;
-        }
-        byte b = 0;
-        this.m = false;
-        if (x == this) {
-            x = null;
-        }
-        WeakHashMap weakHashMap = vrc.a;
-        byte b2 = 1;
-        if (i31Var.isLaidOut() || this.u) {
-            i31Var.removeCallbacks(this.i);
-            if (z) {
-                i31Var.transitionRunningExit = true;
-                i31Var.delegate = this.q;
-                i31Var.invalidate();
-                if (j >= 0 && !this.l) {
-                    e31 e31Var = new e31();
-                    e31Var.a = j;
-                    this.r = e31Var;
-                } else if (i31Var != null && this.r == null) {
-                    this.r = i31Var.createTransition();
-                }
-                h31 h31Var = this.r;
-                Objects.requireNonNull(i31Var);
-                h31Var.o(i31Var, new s21(i31Var, b), new t21(this, b), new dx(this, (byte) 2));
-                return;
-            }
-        }
-        a31 a31Var = this.q;
-        if (a31Var != null && !i31Var.top) {
-            a31Var.b(0.0f);
-            this.q.c(this);
-        }
-        i31Var.onExitTransitionStart();
-        i31Var.onExitTransitionEnd();
-        i31Var.onHide();
-        if (this.h != null) {
-            bm.f3(new t21(this, b2));
-        }
-        i31Var.onDetach();
-        Runnable runnable = this.w;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public final void i(boolean z) {
-        i31 i31Var;
-        boolean z2 = z && this.o;
-        if (this.n == z2 || (i31Var = this.e) == null) {
-            return;
-        }
-        this.n = z2;
-        Runnable runnable = this.i;
-        if (!z2) {
-            i31Var.removeCallbacks(runnable);
-            return;
-        }
-        int i = this.j;
-        if (i >= 0) {
-            i31Var.postDelayed(runnable, i);
-        }
-    }
-
-    public e41 j() {
-        k(false);
-        return this;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v3, types: [android.view.View$OnLayoutChangeListener, r21] */
-    public final void k(final boolean z) {
-        FrameLayout frameLayout;
-        if (this.m || (frameLayout = this.h) == 0) {
-            return;
-        }
-        this.m = true;
-        i31 i31Var = this.e;
-        i31Var.setTop(z);
-        CharSequence accessibilityText = i31Var.getAccessibilityText();
-        if (accessibilityText != null) {
-            bm.j2(accessibilityText);
-        }
-        ViewParent parent = i31Var.getParent();
-        u21 u21Var = this.f;
-        if (parent != u21Var) {
-            vrb.b("Layout has incorrect parent");
-            return;
-        }
-        e41 e41Var = x;
-        if (e41Var != null) {
-            e41Var.b();
-        }
-        x = this;
-        i31Var.onAttach(this);
-        ?? r2 = new View.OnLayoutChangeListener() { // from class: r21
-            @Override // android.view.View.OnLayoutChangeListener
-            public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                e41 e41Var2 = e41.this;
-                a31 a31Var = e41Var2.q;
-                if ((a31Var == null || a31Var.a()) && !z) {
-                    a31 a31Var2 = e41Var2.q;
-                    int e = a31Var2 != null ? a31Var2.e(e41Var2.a) : 0;
-                    int i9 = e41Var2.p;
-                    if (i9 != e) {
-                        pza pzaVar = e41Var2.d;
-                        if (pzaVar == null || !pzaVar.f) {
-                            pza pzaVar2 = new pza(new vo4(i9));
-                            qza qzaVar = new qza();
-                            qzaVar.i = e;
-                            qzaVar.b(900.0f);
-                            qzaVar.a(1.0f);
-                            pzaVar2.m = qzaVar;
-                            e41Var2.d = pzaVar2;
-                            byte b = 1;
-                            pzaVar2.b(new p20(e41Var2, b));
-                            e41Var2.d.a(new qx0(e41Var2, b));
-                        } else {
-                            pzaVar.m.i = e;
-                        }
-                        e41Var2.d.h();
+    @Override // hk9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w41 w41Var;
+        switch (this.q1) {
+            case 0:
+                h41 h41Var = (h41) this.r1;
+                if (motionEvent.getAction() == 0) {
+                    w41 w41Var2 = h41Var.n;
+                    if (w41Var2 != null) {
+                        w41Var2.i(false);
                     }
+                } else if (motionEvent.getAction() == 1 && (w41Var = h41Var.n) != null) {
+                    w41Var.i(true);
                 }
-            }
-        };
-        this.c = r2;
-        frameLayout.addOnLayoutChangeListener(r2);
-        i31Var.addOnLayoutChangeListener(new v21(this, z));
-        if (!this.u) {
-            i31Var.addOnAttachStateChangeListener(new id(this, (byte) 4));
+                break;
         }
-        frameLayout.addView(u21Var);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final void l() {
-        i31 i31Var = this.e;
-        if (i31Var != null) {
-            i31Var.updatePosition();
+    @Override // hk9
+    public final void g() {
+        switch (this.q1) {
+            case 1:
+                super.g();
+                n03 n03Var = (n03) this.r1;
+                boolean z = getReactionsWindow() != null;
+                WindowManager.LayoutParams layoutParams = n03Var.x;
+                if (z) {
+                    layoutParams.flags &= -131073;
+                    layoutParams.softInputMode = 16;
+                } else {
+                    layoutParams.flags |= 131072;
+                }
+                try {
+                    ((WindowManager) n03Var.w.getSystemService("window")).updateViewLayout(n03Var.y, n03Var.x);
+                    break;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
+            default:
+                super.g();
+                break;
         }
     }
 
-    public e41() {
-        this.i = new t21(this, (byte) 2);
-        this.o = true;
-        this.s = true;
-        this.v = true;
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        this.h = null;
+    @Override // hk9
+    public final void j() {
+        switch (this.q1) {
+            case 0:
+                w41 w41Var = w41.x;
+                if (w41Var != null) {
+                    w41Var.i(false);
+                }
+                ((h41) this.r1).d.getReactionsWindow().c.setOnClickListener(new j1(this, (byte) 24));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e41(h41 h41Var, e eVar, Context context, int i, f6c f6cVar) {
+        super(3, i, f6cVar, context, eVar);
+        this.r1 = h41Var;
     }
 }

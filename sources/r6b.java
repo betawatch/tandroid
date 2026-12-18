@@ -1,74 +1,120 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r6b implements cnc {
-    public final /* synthetic */ g7b a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ cnc d;
-    public final /* synthetic */ Context e;
-    public final /* synthetic */ cyb f;
-    public final /* synthetic */ boolean g;
-    public final /* synthetic */ String h;
-    public final /* synthetic */ db7 i;
-    public final /* synthetic */ TLRPC.InputInvoice j;
-    public final /* synthetic */ TLRPC.TL_payments_paymentFormStars k;
-    public final /* synthetic */ int l;
-    public final /* synthetic */ long m;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class r6b extends clf {
+    public final jd8 a = new jd8();
+    public final eg1 b = new eg1();
+    public pbc c;
 
-    public /* synthetic */ r6b(g7b g7bVar, long j, boolean[] zArr, cnc cncVar, Context context, cyb cybVar, boolean z, String str, db7 db7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, int i, long j2) {
-        this.a = g7bVar;
-        this.b = j;
-        this.c = zArr;
-        this.d = cncVar;
-        this.e = context;
-        this.f = cybVar;
-        this.g = z;
-        this.h = str;
-        this.i = db7Var;
-        this.j = inputInvoice;
-        this.k = tL_payments_paymentFormStars;
-        this.l = i;
-        this.m = j2;
-    }
-
-    @Override // cnc
-    public final void a(Object obj) {
-        cnc cncVar = (cnc) obj;
-        g7b g7bVar = this.a;
-        long j = g7bVar.f.amount;
-        long j2 = this.b;
-        boolean[] zArr = this.c;
-        cnc cncVar2 = this.d;
-        db7 db7Var = this.i;
-        TLRPC.InputInvoice inputInvoice = this.j;
-        TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = this.k;
-        int i = this.l;
-        if (j >= j2) {
-            g7bVar.Y(db7Var, inputInvoice, tL_payments_paymentFormStars, new q5b(g7bVar, i, cncVar, zArr, cncVar2));
-            return;
+    @Override // clf
+    public final es7 b(gs7 gs7Var, ByteBuffer byteBuffer) {
+        cs7 t6bVar;
+        long j;
+        pbc pbcVar = this.c;
+        if (pbcVar == null || gs7Var.r != pbcVar.e()) {
+            pbc pbcVar2 = new pbc(gs7Var.e);
+            this.c = pbcVar2;
+            pbcVar2.a(gs7Var.e - gs7Var.r);
         }
-        boolean j5 = oj7.s1(g7bVar.a).j5();
-        Context context = this.e;
-        cyb cybVar = this.f;
-        if (j5) {
-            boolean[] zArr2 = {false};
-            b9b b9bVar = new b9b(context, cybVar, j2, this.g ? 9 : 0, this.h, new gz1(g7bVar, zArr2, db7Var, inputInvoice, tL_payments_paymentFormStars, zArr, i, cncVar2, cncVar), this.m);
-            b9bVar.setOnDismissListener(new vv0(g7bVar, cncVar, zArr2, zArr, cncVar2, (byte) 3));
-            b9bVar.show();
-            return;
+        byte[] array = byteBuffer.array();
+        int limit = byteBuffer.limit();
+        jd8 jd8Var = this.a;
+        jd8Var.L(limit, array);
+        eg1 eg1Var = this.b;
+        eg1Var.j(limit, array);
+        eg1Var.n(39);
+        long f = (eg1Var.f(1) << 32) | eg1Var.f(32);
+        eg1Var.n(20);
+        int f2 = eg1Var.f(12);
+        int f3 = eg1Var.f(8);
+        jd8Var.O(14);
+        if (f3 == 0) {
+            t6bVar = new t6b();
+        } else if (f3 == 255) {
+            long C = jd8Var.C();
+            int i = f2 - 4;
+            jd8Var.k(0, i, new byte[i]);
+            t6bVar = new n39(C, f, (byte) 0);
+        } else if (f3 == 4) {
+            int A = jd8Var.A();
+            ArrayList arrayList = new ArrayList(A);
+            for (int i2 = 0; i2 < A; i2++) {
+                jd8Var.C();
+                boolean z = (jd8Var.A() & 128) != 0;
+                ArrayList arrayList2 = new ArrayList();
+                if (!z) {
+                    int A2 = jd8Var.A();
+                    boolean z2 = (A2 & 64) != 0;
+                    boolean z3 = (A2 & 32) != 0;
+                    if (z2) {
+                        jd8Var.C();
+                    } else {
+                        int A3 = jd8Var.A();
+                        ArrayList arrayList3 = new ArrayList(A3);
+                        for (int i3 = 0; i3 < A3; i3++) {
+                            jd8Var.A();
+                            jd8Var.C();
+                            arrayList3.add(new ewe());
+                        }
+                        arrayList2 = arrayList3;
+                    }
+                    if (z3) {
+                        jd8Var.A();
+                        jd8Var.C();
+                    }
+                    jd8Var.H();
+                    jd8Var.A();
+                    jd8Var.A();
+                }
+                arrayList.add(new jg1(arrayList2));
+            }
+            t6bVar = new u6b(arrayList);
+        } else if (f3 == 5) {
+            pbc pbcVar3 = this.c;
+            jd8Var.C();
+            boolean z4 = (jd8Var.A() & 128) != 0;
+            List list = Collections.EMPTY_LIST;
+            if (z4) {
+                j = -9223372036854775807L;
+            } else {
+                int A4 = jd8Var.A();
+                boolean z5 = (A4 & 64) != 0;
+                boolean z6 = (A4 & 32) != 0;
+                boolean z7 = (A4 & 16) != 0;
+                long d = (!z5 || z7) ? -9223372036854775807L : n39.d(f, jd8Var);
+                if (!z5) {
+                    int A5 = jd8Var.A();
+                    ArrayList arrayList4 = new ArrayList(A5);
+                    for (int i4 = 0; i4 < A5; i4++) {
+                        jd8Var.A();
+                        pbcVar3.b(!z7 ? n39.d(f, jd8Var) : -9223372036854775807L);
+                        arrayList4.add(new bt7());
+                    }
+                    list = arrayList4;
+                }
+                if (z6) {
+                    jd8Var.A();
+                    jd8Var.C();
+                }
+                jd8Var.H();
+                jd8Var.A();
+                jd8Var.A();
+                j = d;
+            }
+            t6bVar = new s6b(j, pbcVar3.b(j), list);
+        } else if (f3 != 6) {
+            t6bVar = null;
+        } else {
+            pbc pbcVar4 = this.c;
+            long d2 = n39.d(f, jd8Var);
+            t6bVar = new n39(d2, pbcVar4.b(d2), (byte) 1);
         }
-        if (cncVar != null) {
-            cncVar.a(Boolean.FALSE);
-        }
-        if (!zArr[0] && cncVar2 != null) {
-            cncVar2.a("cancelled");
-            zArr[0] = true;
-        }
-        g7b.d0(context, cybVar);
+        return t6bVar == null ? new es7(new cs7[0]) : new es7(t6bVar);
     }
 }

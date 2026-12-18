@@ -1,35 +1,63 @@
 // default package
 
 import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ljc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UndoView b;
+public final /* synthetic */ class ljc implements df4, wvc, xvc {
+    public final /* synthetic */ ekc a;
 
-    public /* synthetic */ ljc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    public /* synthetic */ ljc(ekc ekcVar) {
+        this.a = ekcVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    break;
-                }
-                break;
-            default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
-                break;
+    @Override // df4
+    public final void L(int i, float f, float f2, ef4 ef4Var) {
+        this.a.e();
+    }
+
+    @Override // xvc
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        ekc ekcVar = this.a;
+        boolean z = false;
+        if (!ekcVar.N.o3 && !ekcVar.y.o3) {
+            Object obj = zqcVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = ekcVar.l((TLRPC.TL_forumTopic) obj, view, false);
+            }
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // wvc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        zqc zqcVar = (zqc) obj;
+        ekc ekcVar = this.a;
+        if (ekcVar.n) {
+            rvc rvcVar = ekcVar.m0;
+            if (rvcVar != null) {
+                rvcVar.a(Long.valueOf(zqcVar.C), Boolean.FALSE);
+                return;
+            }
+            return;
+        }
+        if (zqcVar.C == -2) {
+            Runnable runnable = ekcVar.l0;
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        rvc rvcVar2 = ekcVar.k0;
+        if (rvcVar2 != null) {
+            rvcVar2.a(Integer.valueOf(zqcVar.d), Boolean.FALSE);
+        }
+    }
+
+    @Override // df4
+    public final void z0(float f, int i) {
     }
 }

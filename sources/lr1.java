@@ -1,67 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.view.ViewTreeObserver;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class lr1 extends u11 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ yd2 f;
-    public final /* synthetic */ gw1 g;
+public final class lr1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ lr1(gw1 gw1Var, int i, yd2 yd2Var, byte b) {
-        this.d = b;
-        this.g = gw1Var;
-        this.e = i;
-        this.f = yd2Var;
+    public lr1(rk5 rk5Var, cg2 cg2Var, boolean z) {
+        this.d = rk5Var;
+        this.c = cg2Var;
+        this.b = z;
     }
 
-    @Override // u11
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    bm.g3(new be((Object) this, this.e, (byte) 17), 240L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    bm.g3(new be((Object) this, this.e, (byte) 19), 240L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    bm.g3(new be((Object) this, this.e, (byte) 20), 240L);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // u11
-    public final void d() {
-        byte b = this.d;
-        yd2 yd2Var = this.f;
-        int i = this.e;
-        gw1 gw1Var = this.g;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                gw1Var.xc = i;
-                gw1Var.yc = 6;
-                yd2Var.invalidate();
-                break;
-            case 1:
-                gw1Var.xc = i;
-                gw1Var.yc = 5;
-                gw1Var.Ac = null;
-                yd2Var.invalidate();
-                break;
+                zw1 zw1Var = (zw1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                ss1 ss1Var = zw1Var.s1;
+                if (ss1Var != null) {
+                    ss1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return zw1Var.U6();
             default:
-                gw1Var.xc = i;
-                gw1Var.yc = 7;
-                yd2Var.invalidate();
-                break;
+                rk5 rk5Var = (rk5) obj2;
+                zj5 zj5Var = rk5Var.I1;
+                zj5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                rk5Var.h4 = null;
+                cg2 cg2Var = (cg2) obj;
+                rk5Var.S3.h(cg2Var);
+                if (rk5Var.k2) {
+                    rk5Var.k2 = false;
+                    rk5Var.x0(true);
+                    if (this.b && cg2Var != null) {
+                        zj5Var.B0(0);
+                    }
+                    rk5Var.k2 = true;
+                } else {
+                    rk5Var.x0(true);
+                }
+                rk5Var.b.requestLayout();
+                return false;
         }
+    }
+
+    public lr1(zw1 zw1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = zw1Var;
+        this.c = viewTreeObserver;
     }
 }

@@ -1,33 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.widget.Toast;
+import java.util.ArrayList;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class vh2 implements uf2 {
-    public final /* synthetic */ TLObject a;
-    public final /* synthetic */ ji2 b;
+public final class vh2 implements ResultCallback {
+    public final /* synthetic */ ki2 a;
+    public final /* synthetic */ yh2 b;
 
-    public vh2(ji2 ji2Var, TLObject tLObject) {
-        this.b = ji2Var;
-        this.a = tLObject;
+    public vh2(yh2 yh2Var, ki2 ki2Var) {
+        this.b = yh2Var;
+        this.a = ki2Var;
     }
 
-    @Override // uf2
-    public final void a(TLRPC.User user) {
-        this.b.x0(user);
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        ki2 ki2Var = this.a;
+        ArrayList d = ki2Var.d((ki2Var.f.c ? 2 : 0) | 5);
+        yh2 yh2Var = this.b;
+        v18.f(yh2Var.a).d(new nd2(this, d, (byte) 9));
+        yh2Var.T1 = false;
     }
 
-    @Override // uf2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

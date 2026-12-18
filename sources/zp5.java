@@ -1,6 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface zp5 {
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zp5 implements wvc, xvc {
+    public final /* synthetic */ aq5 a;
+
+    public /* synthetic */ zp5(aq5 aq5Var) {
+        this.a = aq5Var;
+    }
+
+    @Override // xvc
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        int i = zqcVar.d;
+        boolean z = false;
+        if (i != 0) {
+            aq5 aq5Var = this.a;
+            String str = (String) aq5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, aq5Var.b, aq5Var.getContext());
+            String M0 = on6.M0(2131752013, null);
+            ee eeVar = alertDialog$Builder.a;
+            eeVar.V = M0;
+            eeVar.X = on6.a0(null, null, 2131752011, str);
+            alertDialog$Builder.j(on6.M0(2131752014, null), new p34(aq5Var, str, (byte) 10));
+            alertDialog$Builder.g(on6.M0(2131752564, null), null);
+            eeVar.show();
+            z = true;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // wvc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        int i = ((zqc) obj).d;
+        aq5 aq5Var = this.a;
+        if (i == 0) {
+            hq5 a = hq5.a(aq5Var.a);
+            a.f.clear();
+            a.d();
+            aq5Var.f.O(true);
+            return;
+        }
+        yvc yvcVar = aq5Var.h;
+        if (yvcVar != null) {
+            yvcVar.a((String) aq5Var.c.get(i - 1));
+        }
+    }
 }

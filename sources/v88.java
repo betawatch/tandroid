@@ -1,83 +1,49 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class v88 implements TextWatcher {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ qv7 e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class v88 {
+    public int a;
+    public int b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public v88(seb sebVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = sebVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public v88(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                u98 u98Var = (u98) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == u98Var.u1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                u98Var.Q0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = u98Var.Z[intValue];
-                if (intValue == 6) {
-                    u98Var.S0(true);
-                    break;
+    public static String a(int i) {
+        int i2 = i % 60;
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
+        on6 D0 = on6.D0();
+        if (D0.c == null) {
+            synchronized (D0) {
+                if (D0.c == null) {
+                    Locale locale = D0.y;
+                    if (locale == null) {
+                        locale = Locale.getDefault();
+                    }
+                    String language = locale.getLanguage();
+                    if (language == null) {
+                        language = "en";
+                    }
+                    String lowerCase = language.toLowerCase();
+                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
+                        locale = Locale.US;
+                    }
+                    boolean z = on6.c0;
+                    D0.c = on6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
                 }
-                break;
+            }
         }
+        String format = D0.c.format(calendar.getTime());
+        return i > 1440 ? on6.a0(null, null, 2131752723, format) : format;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((seb) this.e).z0((TextView) this.d, this.b.getText().toString(), false);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public v88(u98 u98Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = u98Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final String toString() {
+        return a(this.a) + " - " + a(this.b);
     }
 }

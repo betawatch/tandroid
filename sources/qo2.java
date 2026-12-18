@@ -1,76 +1,166 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.p;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qo2 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1;
-    public final /* synthetic */ int O1;
-    public final /* synthetic */ p P1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class qo2 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Path d;
+    public final float[] e;
+    public final boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qo2(p pVar, Context context, int i, byte b) {
-        super(context);
-        this.N1 = b;
-        this.P1 = pVar;
-        this.O1 = i;
+    public qo2(po2 po2Var, boolean z) {
+        po2 po2Var2 = po2Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        Path path = new Path();
+        this.d = path;
+        this.e = new float[8];
+        this.f = z;
+        paint.setColor(-1);
+        float O = cm.O(13.333333f);
+        float O2 = cm.O(18.666666f);
+        float O3 = cm.O(3.0f);
+        float O4 = cm.O(10.0f);
+        float O5 = cm.O(15.333333f);
+        float O6 = cm.O(1.0f);
+        float f = 1.33f;
+        float O7 = cm.O(1.33f);
+        path.setFillType(Path.FillType.EVEN_ODD);
+        RectF rectF = cm.P;
+        float f2 = 2.0f;
+        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
+        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
+        ArrayList arrayList = po2Var2.e;
+        int i = po2Var2.c;
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            int i4 = i3 + 1;
+            oo2 oo2Var = (oo2) obj;
+            int[] iArr = po2Var2.d;
+            float f3 = f;
+            int i5 = oo2Var.c;
+            int i6 = oo2Var.b;
+            int i7 = iArr[i5];
+            float f4 = f2;
+            int i8 = i7 - 1;
+            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
+            int i9 = i - 1;
+            int i10 = i2;
+            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
+            RectF rectF2 = cm.P;
+            ArrayList arrayList2 = arrayList;
+            float f5 = (-O4) / f4;
+            int i11 = i;
+            float f6 = i6;
+            float f7 = (max * f6) + f5;
+            float f8 = f6 * O7;
+            int i12 = size;
+            float f9 = (-O5) / f4;
+            float f10 = O4;
+            float f11 = i5;
+            float f12 = (max2 * f11) + f9;
+            float f13 = f11 * O7;
+            float f14 = O5;
+            float f15 = f13 + f12;
+            float f16 = O6;
+            rectF2.set(f8 + f7, f15, xv2.i(max, i6 + 1, f5, f8), xv2.i(max2, i5 + 1, f9, f13));
+            float[] fArr = this.e;
+            float f17 = 0.0f;
+            float f18 = (i6 == 0 && i5 == 0) ? f16 : 0.0f;
+            fArr[1] = f18;
+            fArr[i10] = f18;
+            float f19 = (i6 == i8 && i5 == 0) ? f16 : 0.0f;
+            fArr[3] = f19;
+            fArr[2] = f19;
+            float f20 = (i6 == i8 && i5 == i9) ? f16 : 0.0f;
+            fArr[5] = f20;
+            fArr[4] = f20;
+            if (i6 == 0 && i5 == i9) {
+                f17 = f16;
+            }
+            fArr[7] = f17;
+            fArr[6] = f17;
+            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
+            po2Var2 = po2Var;
+            f = f3;
+            f2 = f4;
+            i2 = i10;
+            arrayList = arrayList2;
+            i = i11;
+            i3 = i4;
+            size = i12;
+            O4 = f10;
+            O6 = f16;
+            O5 = f14;
+        }
+        Paint paint2 = this.b;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        this.b.setStrokeWidth(cm.M(3.33f));
+        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.c.setStyle(style);
+        this.c.setStrokeWidth(cm.M(f));
+        this.c.setColor(-1);
+        this.c.setStrokeCap(Paint.Cap.ROUND);
+        this.c.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // android.view.View
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.N1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = bm.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        boolean z = this.f;
+        if (z) {
+            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, v18.d4, 31);
+        } else {
+            canvas.save();
         }
+        canvas.translate(getBounds().centerX(), getBounds().centerY());
+        canvas.drawPath(this.d, this.a);
+        if (z) {
+            canvas.drawLine(-cm.M(8.66f), -cm.M(8.66f), cm.M(8.66f), cm.M(8.66f), this.b);
+            canvas.drawLine(-cm.M(8.66f), -cm.M(8.66f), cm.M(8.66f), cm.M(8.66f), this.c);
+        }
+        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.N1) {
-            case 1:
-                super.invalidate();
-                this.P1.F[this.O1 - 1].invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cm.M(32.0f);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.N1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.O1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        bm.H3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (isFocused()) {
-                    bm.H3(this);
-                    return super.onTouchEvent(motionEvent);
-                }
-                requestFocus();
-                return false;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cm.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

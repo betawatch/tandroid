@@ -1,63 +1,62 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hj8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class hj8 extends LinearLayout implements c6c {
+    public final mi6 a;
+    public final mi6 b;
+    public final /* synthetic */ jj8 c;
 
-    public /* synthetic */ hj8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hj8(jj8 jj8Var, Context context) {
+        super(context);
+        f6c f6cVar;
+        f6c f6cVar2;
+        this.c = jj8Var;
+        setOrientation(1);
+        int i = j6c.X5;
+        qj8 qj8Var = jj8Var.t0;
+        m7c.h(i, qj8Var.getResourceProvider(), this);
+        xf0 xf0Var = new xf0(getContext());
+        xf0Var.setImageDrawable(new bi9(R.raw.utyan_draw, cm.M(120.0f), cm.M(120.0f)));
+        addView(xf0Var, zdf.t(v18.E1, v18.E1, 1, 0, 6, 0, 0));
+        Context context2 = getContext();
+        int i2 = j6c.s6;
+        f6cVar = ((e) qj8Var).resourceProvider;
+        mi6 a = ymf.a(context2, 14.0f, i2, false, f6cVar);
+        this.a = a;
+        a.setGravity(17);
+        a.setText(on6.M0(!jj8Var.q0 ? 2131750007 : 2131750006, null));
+        addView(a, zdf.t(-1, -2, 1, 64, 8, 64, 8));
+        Context context3 = getContext();
+        int i3 = j6c.Rc;
+        f6cVar2 = ((e) qj8Var).resourceProvider;
+        mi6 a2 = ymf.a(context3, 14.0f, i3, false, f6cVar2);
+        this.b = a2;
+        a2.setGravity(17);
+        a2.setText(cm.I2(cm.Q2(on6.M0(2131750008, null), -1, 0, new p88(this, (byte) 16), null), true, cm.M(2.6666667f), cm.M(1.33f), 1.0f, R.drawable.msg_mini_forumarrow));
+        addView(a2, zdf.t(-1, -2, 1, 32, 4, 32, 24));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                this.b.F1(false, 0, 0, true, false, false);
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.f9;
-                photoViewer.i2();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.f9;
-                this.b.F1(false, 0, 0, false, false, false);
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.f9;
-                photoViewer.A(false, false);
-                b32 b32Var = photoViewer.b2;
-                if (b32Var != null) {
-                    b32Var.W(true);
-                }
-                e eVar = photoViewer.l4;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
-                    break;
-                }
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.f9;
-                photoViewer.t7 = null;
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.f9;
-                photoViewer.A(true, false);
-                break;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.f9;
-                photoViewer.F2();
-                break;
-        }
+    @Override // c6c
+    public final void updateColors() {
+        qj8 qj8Var = this.c.t0;
+        setBackgroundColor(qj8Var.getThemedColor(j6c.X5));
+        this.a.setTextColor(qj8Var.getThemedColor(j6c.s6));
+        int i = j6c.Rc;
+        int themedColor = qj8Var.getThemedColor(i);
+        mi6 mi6Var = this.b;
+        mi6Var.setTextColor(themedColor);
+        mi6Var.setLinkTextColor(qj8Var.getThemedColor(i));
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,115 +1,79 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class hi6 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public boolean g;
-    public int h;
-    public int i;
-    public boolean j;
-    public int k;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class hi6 extends t3b {
+    public final ji6 R0;
+    public final Paint S0;
+    public ni6 T0;
 
-    public static hi6 a(String str) {
-        hi6 hi6Var = null;
-        if (str != null && str.length() != 0) {
-            String[] split = str.split("\\|");
-            if (split.length >= 4) {
-                hi6Var = new hi6();
-                hi6Var.a = split[0];
-                hi6Var.b = split[1];
-                hi6Var.c = split[2].toLowerCase();
-                hi6Var.d = split[3];
-                if (split.length >= 5) {
-                    hi6Var.h = Utilities.z(split[4]).intValue();
+    public hi6(Context context) {
+        super(context);
+        this.R0 = new ji6(this);
+        this.S0 = new Paint(1);
+    }
+
+    private int getLinkColor() {
+        return lq2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    }
+
+    @Override // t3b, android.view.View
+    public void onDraw(Canvas canvas) {
+        if (isClickable()) {
+            RectF rectF = cm.P;
+            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
+            int linkColor = getLinkColor();
+            Paint paint = this.S0;
+            paint.setColor(linkColor);
+            canvas.drawRoundRect(rectF, cm.M(4.0f), cm.M(4.0f), paint);
+        }
+        super.onDraw(canvas);
+        if (isClickable() && this.R0.g(canvas)) {
+            invalidate();
+        }
+    }
+
+    @Override // t3b, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isClickable()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        ji6 ji6Var = this.R0;
+        if (ji6Var != null) {
+            if (motionEvent.getAction() == 0) {
+                ni6 ni6Var = new ni6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
+                ni6Var.d(getLinkColor());
+                this.T0 = ni6Var;
+                ji6Var.a(ni6Var, null);
+                ci6 b = this.T0.b();
+                b.e(null, 0, 0.0f, 0.0f);
+                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
+                cm.g3(new xb6(this, ni6Var, (byte) 14), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                ji6Var.e(true);
+                if (this.T0 != null) {
+                    performClick();
                 }
-                hi6Var.e = split.length >= 6 ? split[5] : "";
-                hi6Var.f = split.length >= 7 ? split[6] : hi6Var.c;
-                if (split.length >= 8) {
-                    hi6Var.g = Utilities.z(split[7]).intValue() == 1;
-                }
-                if (split.length >= 9) {
-                    hi6Var.i = Utilities.z(split[8]).intValue();
-                }
-                if (split.length >= 10) {
-                    hi6Var.k = Utilities.z(split[9]).intValue();
-                } else {
-                    hi6Var.k = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                }
-                if (!TextUtils.isEmpty(hi6Var.e)) {
-                    hi6Var.e = hi6Var.e.replace("-", "_");
-                }
+                this.T0 = null;
+                return true;
+            }
+            if (motionEvent.getAction() == 3) {
+                ji6Var.e(true);
+                this.T0 = null;
+                return true;
             }
         }
-        return hi6Var;
-    }
-
-    public final String b() {
-        if (this.d == null || i() || j()) {
-            boolean j = j();
-            String str = this.c;
-            return j ? o40.j("unofficial_", str) : str;
-        }
-        return "local_" + this.c;
-    }
-
-    public final String c() {
-        return this.c.replace("_", "-");
-    }
-
-    public final File d() {
-        if (j()) {
-            return new File(a.h(), o40.l(new StringBuilder("unofficial_base_"), this.c, ".xml"));
-        }
-        return null;
-    }
-
-    public final File e() {
-        if (i()) {
-            return new File(a.h(), o40.l(new StringBuilder("remote_"), this.c, ".xml"));
-        }
-        if (j()) {
-            return new File(a.h(), o40.l(new StringBuilder("unofficial_"), this.c, ".xml"));
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            return null;
-        }
-        return new File(this.d);
-    }
-
-    public final String f() {
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        TextUtils.isEmpty(this.f);
-        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
-    }
-
-    public final boolean g() {
-        return (!j() || TextUtils.isEmpty(this.e) || this.e.equals(this.c)) ? false : true;
-    }
-
-    public final boolean h() {
-        return (TextUtils.isEmpty(this.d) || i() || j()) ? false : true;
-    }
-
-    public final boolean i() {
-        return "remote".equals(this.d);
-    }
-
-    public final boolean j() {
-        return "unofficial".equals(this.d);
+        return this.T0 != null || super.onTouchEvent(motionEvent);
     }
 }

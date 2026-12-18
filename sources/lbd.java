@@ -1,96 +1,153 @@
 // default package
 
-import android.os.SystemClock;
-import java.nio.charset.StandardCharsets;
-import org.json.JSONObject;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class lbd {
-    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public boolean j;
-    public int l;
-    public long f = -4611686018427387904L;
-    public long g = -4611686018427387904L;
-    public long h = -4611686018427387904L;
-    public final long[] k = new long[10];
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class lbd extends View {
+    public ValueAnimator H;
+    public final Paint a;
+    private final Path b;
+    public final PathMeasure c;
+    public final String d;
+    public final RectF e;
+    public final float[] f;
+    public final float[] h;
+    public String n;
+    public float[] r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public lbd(JSONObject jSONObject) {
-        boolean z = false;
-        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
-        this.a = z2;
-        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
-        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
-            z = true;
-        }
-        this.c = z;
+    public lbd(Context context, String str) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = new PathMeasure();
+        this.e = new RectF();
+        this.f = new float[2];
+        this.h = new float[2];
+        this.d = vbd.u0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
+        paint.setColor(-16747826);
+        paint.setTextSize(cm.M(12.0f));
+        paint.setTypeface(cm.q1("fonts/rmono.ttf"));
     }
 
-    public final synchronized boolean a(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z) {
-            long[] jArr = this.k;
-            int i = this.l;
-            if (elapsedRealtime - jArr[i] >= 1000) {
-                jArr[i] = elapsedRealtime;
-                this.l = (i + 1) % jArr.length;
-                return true;
+    public final void a() {
+        if (!isAttachedToWindow() || this.x <= 0.0f) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
+        this.H = ofFloat;
+        ofFloat.setDuration(Math.max(1L, (long) ((this.x / cm.M(24.0f)) * 1000.0f)));
+        this.H.setInterpolator(new LinearInterpolator());
+        this.H.setRepeatCount(-1);
+        this.H.addUpdateListener(new grb(this, (byte) 24));
+        this.H.start();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.H;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.H = null;
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        if (this.r == null || this.w <= 0.0f || this.x <= 0.0f) {
+            return;
+        }
+        int i = 0;
+        float f = 0.0f;
+        while (i < this.n.length()) {
+            float f2 = this.r[i] * this.s;
+            float f3 = ((f2 / 2.0f) + f) - this.y;
+            float f4 = this.w;
+            float f5 = f3 % f4;
+            if (f5 < 0.0f) {
+                f5 += f4;
             }
-        }
-        return false;
-    }
-
-    public final boolean b(long j) {
-        return this.e < this.d && j - this.f <= 10000;
-    }
-
-    public final synchronized boolean c(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z || !b(elapsedRealtime)) {
-            return false;
-        }
-        this.e = this.d;
-        return true;
-    }
-
-    public final synchronized boolean d(String str, boolean z, boolean z2) {
-        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z2 && b(elapsedRealtime)) {
-            this.e = this.d;
-            this.h = -4611686018427387904L;
-            this.j = true;
-        } else {
-            if (!this.b || z || elapsedRealtime - this.g < 1000) {
-                return false;
+            if (this.n.charAt(i) != ' ') {
+                PathMeasure pathMeasure = this.c;
+                float[] fArr = this.f;
+                if (pathMeasure.getPosTan(f5, fArr, this.h)) {
+                    canvas.save();
+                    canvas.translate(fArr[0], fArr[1]);
+                    canvas.rotate((float) Math.toDegrees(Math.atan2(r7[1], r7[0])));
+                    canvas2 = canvas;
+                    canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, cm.M(3.0f), this.a);
+                    canvas2.restore();
+                    f += f2;
+                    i++;
+                    canvas = canvas2;
+                }
             }
-            this.g = elapsedRealtime;
+            canvas2 = canvas;
+            f += f2;
+            i++;
+            canvas = canvas2;
         }
-        this.i = true;
-        return true;
     }
 
-    public final synchronized boolean e(String str, boolean z) {
-        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
-            return false;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = cm.M(12.0f) + cm.M(266.0f);
+        RectF rectF = this.e;
+        rectF.set(((i - cm.M(212.0f)) / 2.0f) - cm.M(12.0f), cm.M(22.0f) - cm.M(12.0f), ((cm.M(212.0f) + i) / 2.0f) + cm.M(12.0f), M);
+        this.b.reset();
+        this.b.addRoundRect(rectF, cm.M(32.0f), cm.M(32.0f), Path.Direction.CW);
+        Path path = this.b;
+        PathMeasure pathMeasure = this.c;
+        pathMeasure.setPath(path, true);
+        this.w = pathMeasure.getLength();
+        Paint paint = this.a;
+        String str = this.d;
+        int f = le9.f(this.w, paint.measureText(str), 1);
+        StringBuilder sb = new StringBuilder(str.length() * f);
+        int i5 = 0;
+        for (int i6 = 0; i6 < f; i6++) {
+            sb.append(str);
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (b(elapsedRealtime)) {
-            this.e = this.d;
-        } else if (elapsedRealtime - this.h > 10000) {
-            return false;
+        String sb2 = sb.toString();
+        this.n = sb2;
+        this.r = new float[sb2.length()];
+        float f2 = 0.0f;
+        while (i5 < this.n.length()) {
+            int i7 = i5 + 1;
+            this.r[i5] = paint.measureText(this.n, i5, i7);
+            f2 += this.r[i5];
+            i5 = i7;
         }
-        this.h = -4611686018427387904L;
-        this.j = true;
-        this.i = true;
-        return true;
+        float f3 = this.w;
+        this.s = f3 / f2;
+        this.x = f3 / f;
+        a();
     }
 }

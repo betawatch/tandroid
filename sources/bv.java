@@ -1,307 +1,193 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.Layout;
-import android.util.Property;
+import android.text.Spannable;
+import android.text.TextUtils;
+import android.text.style.MetricAffectingSpan;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class bv extends FrameLayout implements iwb, zxb {
-    public AnimatorSet E;
-    public final boolean F;
-    public TL_iv.pageBlockChannel G;
-    public int a;
-    public final jp5 b;
-    public final ay c;
-    public final nz2 d;
-    public final TextView e;
-    public final ImageView f;
-    public byte h;
-    public yw n;
-    public int r;
-    public final int s;
-    public final int w;
-    public int x;
-    public final Paint y;
+public final class bv extends View implements j4c, cx {
+    public final bu5 a;
+    public final dy b;
+    public ax c;
+    public int d;
+    public final int e;
+    public TL_iv.pageBlockAuthorDate f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bv(Context context, jp5 jp5Var, ay ayVar, int i) {
-        super(context);
-        this.s = bm.M(18.0f);
-        this.w = bm.M(11.0f);
-        this.b = jp5Var;
-        this.c = ayVar;
-        setWillNotDraw(false);
-        this.y = new Paint();
-        this.F = i;
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(bm.o());
-        textView.setText(ki6.M0(2131752363, null));
-        textView.setGravity(19);
-        addView(textView, l3f.e(-2, 39, 53));
-        textView.setOnClickListener(new t(this, jp5Var, (byte) 18));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setImageResource(R.drawable.list_check);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, l3f.e(39, 39, 53));
-        nz2 nz2Var = new nz2(context, 0);
-        this.d = nz2Var;
-        addView(nz2Var, l3f.e(39, 39, 53));
+    public bv(Activity activity, bu5 bu5Var, dy dyVar) {
+        super(activity);
+        this.e = cm.M(8.0f);
+        this.a = bu5Var;
+        this.b = dyVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, boolean z) {
-        AnimatorSet animatorSet = this.E;
-        if (animatorSet != null) {
-            animatorSet.cancel();
+    @Override // cx
+    public int getBoundLeft() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
         }
-        this.h = i;
-        ImageView imageView = this.f;
-        nz2 nz2Var = this.d;
-        TextView textView = this.e;
-        if (!z) {
-            textView.setAlpha(i == 0 ? 1.0f : 0.0f);
-            textView.setScaleX(i == 0 ? 1.0f : 0.1f);
-            textView.setScaleY(i == 0 ? 1.0f : 0.1f);
-            nz2Var.setAlpha(i == 1 ? 1.0f : 0.0f);
-            nz2Var.setScaleX(i == 1 ? 1.0f : 0.1f);
-            nz2Var.setScaleY(i == 1 ? 1.0f : 0.1f);
-            imageView.setAlpha(i == 2 ? 1.0f : 0.0f);
-            imageView.setScaleX(i == 2 ? 1.0f : 0.1f);
-            imageView.setScaleY(i == 2 ? 1.0f : 0.1f);
-            return;
+        return wz8.h(this.a, 18.0f, axVar.m() + axVar.s);
+    }
+
+    @Override // cx
+    public int getBoundRight() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
         }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.E = animatorSet2;
-        float[] fArr = {i == 0 ? 1.0f : 0.0f};
-        Property property = View.ALPHA;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr);
-        float[] fArr2 = {i == 0 ? 1.0f : 0.1f};
-        Property property2 = View.SCALE_X;
-        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, fArr2);
-        float f = i == 0 ? 1.0f : 0.1f;
-        Property property3 = View.SCALE_Y;
-        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(nz2Var, (Property<nz2, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(nz2Var, (Property<nz2, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(nz2Var, (Property<nz2, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
-        this.E.setDuration(150L);
-        this.E.start();
+        return wz8.D(this.a, 18.0f, axVar.n() + axVar.s);
     }
 
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.G6));
-        hashSet.add(Integer.valueOf(gyb.D6));
-        hashSet.add(Integer.valueOf(gyb.s6));
+    @Override // cx
+    public int getLastLineBoundRight() {
+        ax axVar = this.c;
+        if (axVar == null) {
+            return -1;
+        }
+        return wz8.D(this.a, 18.0f, axVar.o() + axVar.s);
     }
 
-    @Override // iwb
+    public /* bridge */ /* synthetic */ int getMinWidth() {
+        return wz8.a(this);
+    }
+
+    @Override // j4c
     public final void j(ArrayList arrayList) {
-        yw ywVar = this.n;
-        if (ywVar != null) {
-            arrayList.add(ywVar);
+        ax axVar = this.c;
+        if (axVar != null) {
+            arrayList.add(axVar);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        yw ywVar = this.n;
-        if (ywVar != null) {
-            ywVar.k(this);
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.k(this);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        yw ywVar = this.n;
-        if (ywVar != null) {
-            ywVar.h(this);
+        ax axVar = this.c;
+        if (axVar != null) {
+            axVar.h(this);
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.G != null) {
-            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), bm.M(39.0f), this.y);
-            yw ywVar = this.n;
-            if (ywVar == null || ywVar.d.getLineCount() <= 0) {
-                return;
-            }
-            canvas.save();
-            int i = this.w;
-            int i2 = this.s;
-            ay ayVar = this.c;
-            if (ayVar == null || !ayVar.H) {
-                canvas.translate(i2, i);
-            } else {
-                canvas.translate((getMeasuredWidth() - this.n.d.getLineWidth(0)) - i2, i);
-            }
-            if (!this.F) {
-                o.s(this.b, canvas, this, 0);
-            }
-            this.n.d(canvas, this);
-            canvas.restore();
+        if (this.f == null || this.c == null) {
+            return;
         }
+        canvas.save();
+        canvas.translate(this.d, this.e);
+        o.s(this.a, canvas, this, 0);
+        this.c.d(canvas, this);
+        canvas.restore();
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
         accessibilityNodeInfo.setEnabled(true);
-        yw ywVar = this.n;
-        if (ywVar == null) {
+        ax axVar = this.c;
+        if (axVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754900, o.g(this.b, this.c, ywVar)));
+        accessibilityNodeInfo.setText(o.g(this.a, this.b, axVar));
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.f.layout(((this.r / 2) + this.x) - bm.M(19.0f), 0, bm.M(20.0f) + (this.r / 2) + this.x, bm.M(39.0f));
-        this.d.layout(((this.r / 2) + this.x) - bm.M(19.0f), 0, bm.M(20.0f) + (this.r / 2) + this.x, bm.M(39.0f));
-        int i5 = this.x;
-        TextView textView = this.e;
-        textView.layout(i5, 0, textView.getMeasuredWidth() + i5, textView.getMeasuredHeight());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v10 */
+    /* JADX WARN: Type inference failed for: r4v11, types: [android.text.Spannable] */
+    /* JADX WARN: Type inference failed for: r4v12 */
+    /* JADX WARN: Type inference failed for: r4v28 */
+    /* JADX WARN: Type inference failed for: r4v29 */
+    /* JADX WARN: Type inference failed for: r4v30 */
+    /* JADX WARN: Type inference failed for: r4v9, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r5v5, types: [android.text.Spannable$Factory] */
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
+        int i3;
+        Spannable spannable;
+        MetricAffectingSpan[] metricAffectingSpanArr;
+        int indexOf;
+        int M;
         int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, bm.M(48.0f));
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(bm.M(39.0f), TLObject.FLAG_30);
-        TextView textView = this.e;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.r = textView.getMeasuredWidth();
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(bm.M(39.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(39.0f), TLObject.FLAG_30));
-        this.f.measure(View.MeasureSpec.makeMeasureSpec(bm.M(39.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(39.0f), TLObject.FLAG_30));
-        TL_iv.pageBlockChannel pageblockchannel = this.G;
-        if (pageblockchannel != null) {
-            String str = pageblockchannel.channel.title;
-            int M = (size - bm.M(52.0f)) - this.r;
-            TL_iv.pageBlockChannel pageblockchannel2 = this.G;
-            Layout.Alignment[] alignmentArr = nab.a;
-            this.n = o.n(this.b, this, str, null, M, this.w, pageblockchannel2, alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL, 1, this.c);
-            int i3 = this.s;
-            ay ayVar = this.c;
-            if (ayVar == null || !ayVar.H) {
-                this.x = (getMeasuredWidth() - i3) - this.r;
+        TL_iv.pageBlockAuthorDate pageblockauthordate = this.f;
+        int i4 = 1;
+        if (pageblockauthordate != null) {
+            TL_iv.RichText richText = pageblockauthordate.author;
+            HashSet hashSet = o.g1;
+            dy dyVar = this.b;
+            CharSequence z = o.z(this.a, dyVar != null ? dyVar.I : null, this, richText, richText, pageblockauthordate, size);
+            i3 = size;
+            if (z instanceof Spannable) {
+                spannable = (Spannable) z;
+                metricAffectingSpanArr = (MetricAffectingSpan[]) spannable.getSpans(0, z.length(), MetricAffectingSpan.class);
             } else {
-                this.x = i3;
+                spannable = null;
+                metricAffectingSpanArr = null;
             }
-            yw ywVar = this.n;
-            if (ywVar != null) {
-                ywVar.s = i3;
-                ywVar.w = this.w;
+            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? on6.a0(null, null, 2131754041, z) : on6.D0().h0().format(this.f.published_date * 1000) : on6.a0(null, null, 2131754025, on6.D0().h0().format(this.f.published_date * 1000), z);
+            if (metricAffectingSpanArr != null) {
+                try {
+                    if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {
+                        a0 = Spannable.Factory.getInstance().newSpannable(a0);
+                        for (int i5 = 0; i5 < metricAffectingSpanArr.length; i5++) {
+                            MetricAffectingSpan metricAffectingSpan = metricAffectingSpanArr[i5];
+                            a0.setSpan(metricAffectingSpan, spannable.getSpanStart(metricAffectingSpan) + indexOf, spannable.getSpanEnd(metricAffectingSpanArr[i5]) + indexOf, 33);
+                        }
+                    }
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
             }
+            ax m = o.m(this.a, this, a0, null, i3 - cm.M(36.0f), this.e, this.f, this.b);
+            this.c = m;
+            if (m != null) {
+                int height = this.c.d.getHeight() + cm.M(16.0f);
+                if (dyVar == null || !dyVar.K) {
+                    M = cm.M(18.0f);
+                    this.d = M;
+                } else {
+                    M = (int) Math.floor(((i3 - this.c.d.getLineLeft(0)) - this.c.d.getLineWidth(0)) - cm.M(16.0f));
+                    this.d = M;
+                }
+                ax axVar = this.c;
+                axVar.s = M;
+                axVar.w = this.e;
+                i4 = height;
+            } else {
+                i4 = 0;
+            }
+        } else {
+            i3 = size;
         }
+        setMeasuredDimension(i3, i4);
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.F) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return o.i(this.b, this.c, motionEvent, this, this.n, this.s, this.w) || super.onTouchEvent(motionEvent);
+        return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(TL_iv.pageBlockChannel pageblockchannel) {
-        bv bvVar;
-        this.G = pageblockchannel;
-        boolean z = this.F;
-        ImageView imageView = this.f;
-        Paint paint = this.y;
-        TextView textView = this.e;
-        jp5 jp5Var = this.b;
-        if (z) {
-            textView.setTextColor(-1);
-            paint.setColor(2130706432);
-            imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        } else {
-            int i = gyb.G6;
-            o oVar = (o) jp5Var;
-            oVar.getClass();
-            int v0 = gyb.v0(null, i, false);
-            int red = Color.red(v0);
-            int green = Color.green(v0);
-            int blue = Color.blue(v0);
-            oVar.getClass();
-            textView.setTextColor(gyb.v0(null, gyb.D6, false));
-            paint.setColor(Color.argb(34, red, green, blue));
-            oVar.getClass();
-            this.a = gyb.v0(null, gyb.s6, false);
-            imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
-        }
-        TLRPC.Chat M0 = oj7.s1(((o) jp5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
-        if (M0 == null || M0.min) {
-            TLRPC.Chat chat = pageblockchannel.channel;
-            if (jp5Var.r || !bf2.t0(chat)) {
-                bvVar = this;
-            } else {
-                jp5Var.r = true;
-                int i2 = ((o) jp5Var).Y;
-                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                tL_contacts_resolveUsername.username = chat.username;
-                bvVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new fi((Object) jp5Var, (Object) this.c, i2, (Object) bvVar, (byte) 1));
-            }
-            bvVar.a(1, false);
-        } else {
-            jp5Var.n = M0;
-            if (!M0.left || M0.kicked) {
-                a(4, false);
-            } else {
-                a(0, false);
-            }
-            bvVar = this;
-        }
-        bvVar.requestLayout();
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        TextView textView;
-        ImageView imageView;
-        Paint paint;
-        try {
-            if (this.F || this.G == null || this.b == null || (textView = this.e) == null || (imageView = this.f) == null || (paint = this.y) == null) {
-                return;
-            }
-            int v0 = gyb.v0(null, gyb.G6, false);
-            textView.setTextColor(gyb.v0(null, gyb.D6, false));
-            paint.setColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-            int v02 = gyb.v0(null, gyb.s6, false);
-            if (v02 != this.a) {
-                this.a = v02;
-                imageView.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
-            }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    public void setBlock(TL_iv.pageBlockAuthorDate pageblockauthordate) {
+        this.f = pageblockauthordate;
+        requestLayout();
     }
 }

@@ -1,143 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import android.os.Build;
-import android.os.SystemClock;
-import android.telephony.SubscriptionManager;
-import android.text.TextUtils;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.tl.TL_account;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vua extends zp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ tva d;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vua extends zg0 {
-    public static final vua[] e = new vua[4];
-    public static volatile long f;
-    public static volatile boolean h;
-    public final xua a;
-    public volatile TL_account.simBindState b;
-    public int c;
-    public tua d;
-
-    public vua(int i) {
-        super(i);
-        this.a = new xua(i);
+    public /* synthetic */ vua(tva tvaVar, byte b) {
+        this.c = b;
+        this.d = tvaVar;
     }
 
-    public static vua b(int i) {
-        vua vuaVar;
-        vua[] vuaVarArr = e;
-        vua vuaVar2 = vuaVarArr[i];
-        if (vuaVar2 != null) {
-            return vuaVar2;
-        }
-        synchronized (vua.class) {
-            vuaVar = vuaVarArr[i];
-            if (vuaVar == null) {
-                vuaVar = new vua(i);
-                vuaVarArr[i] = vuaVar;
-            }
-        }
-        return vuaVar;
-    }
-
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:20:0x0050 -> B:17:0x0053). Please report as a decompilation issue!!! */
-    public static void c() {
-        boolean z;
-        if (h) {
-            return;
-        }
-        h = true;
-        Context context = a.b;
-        try {
-            z = context.getPackageManager().hasSystemFeature("android.hardware.telephony");
-        } catch (Exception unused) {
-            z = false;
-        }
-        if (z) {
-            try {
-                td.o(context, new ss((byte) 4), new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), 4);
-            } catch (Throwable th) {
-                cg4.g(th, true);
-            }
-            try {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                if (subscriptionManager != null) {
-                    uua uuaVar = new uua();
-                    uuaVar.a = true;
-                    if (Build.VERSION.SDK_INT >= 30) {
-                        subscriptionManager.addOnSubscriptionsChangedListener(context.getMainExecutor(), uuaVar);
-                    } else {
-                        subscriptionManager.addOnSubscriptionsChangedListener(uuaVar);
-                    }
+    @Override // zp
+    public final int i(int i) {
+        byte b = this.c;
+        tva tvaVar = this.d;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return tvaVar.B1.J;
                 }
-            } catch (Throwable th2) {
-                cg4.g(th2, true);
-            }
+                return 1;
+            case 1:
+                qva qvaVar = tvaVar.G1;
+                return (i == qvaVar.x || i == qvaVar.y || i == qvaVar.H || i == qvaVar.J || qvaVar.d(i) == 0) ? 4 : 1;
+            default:
+                if (i == 0) {
+                    return tvaVar.C1.J;
+                }
+                return 1;
         }
-    }
-
-    public final TL_account.inputSimBindDiagnosticEvent a(String str) {
-        int i;
-        Context context = a.b;
-        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = new TL_account.inputSimBindDiagnosticEvent();
-        inputsimbinddiagnosticevent.event_id = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
-        inputsimbinddiagnosticevent.trigger = str;
-        String str2 = "other";
-        try {
-            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
-            Network activeNetwork = connectivityManager != null ? connectivityManager.getActiveNetwork() : null;
-            NetworkCapabilities networkCapabilities = activeNetwork != null ? connectivityManager.getNetworkCapabilities(activeNetwork) : null;
-            if (networkCapabilities == null) {
-                str2 = "offline";
-            } else if (networkCapabilities.hasTransport(1) || networkCapabilities.hasTransport(3)) {
-                str2 = "wifi";
-            } else if (networkCapabilities.hasTransport(0)) {
-                str2 = "cellular";
-            }
-        } catch (Throwable unused) {
-        }
-        inputsimbinddiagnosticevent.network = str2;
-        inputsimbinddiagnosticevent.client_date = (int) (System.currentTimeMillis() / 1000);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        l68 d = yua.d(context);
-        int[] iArr = new int[1];
-        inputsimbinddiagnosticevent.subscriptions = yua.e(context, iArr);
-        inputsimbinddiagnosticevent.check_duration_ms = (int) Math.min(3600000L, SystemClock.elapsedRealtime() - elapsedRealtime);
-        inputsimbinddiagnosticevent.active_subscription_count = iArr[0];
-        inputsimbinddiagnosticevent.flags |= 10;
-        byte b = d.b;
-        inputsimbinddiagnosticevent.sim_present = b == 1;
-        if (b == 1) {
-            TL_account.inputSimInfo inputsiminfo = new TL_account.inputSimInfo();
-            int[] iArr2 = (int[]) d.c;
-            if (iArr2.length == 1) {
-                inputsiminfo.subscription_id = iArr2[0];
-                inputsiminfo.flags |= 1;
-            } else if (iArr2.length > 1) {
-                inputsiminfo.ambiguous = true;
-            }
-            String str3 = (String) d.e;
-            inputsiminfo.carrier = str3;
-            inputsimbinddiagnosticevent.sim = ((inputsiminfo.flags & 1) == 0 && !inputsiminfo.ambiguous && TextUtils.isEmpty(str3)) ? null : inputsiminfo;
-        }
-        if (this.b != null && (i = this.c) > 0) {
-            inputsimbinddiagnosticevent.cached_state_age_seconds = Math.max(0, Math.min(31536000, inputsimbinddiagnosticevent.client_date - i));
-            inputsimbinddiagnosticevent.flags |= 512;
-        }
-        return inputsimbinddiagnosticevent;
-    }
-
-    public final void d(TL_account.updateSimBindState updatesimbindstate) {
-        if (updatesimbindstate.state == null) {
-            return;
-        }
-        Utilities.d.b(new dra((Object) this, (Object) updatesimbindstate, (byte) 3));
     }
 }

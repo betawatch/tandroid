@@ -5,18 +5,18 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
 public abstract class i9 {
     public boolean a;
     public Object b;
 
-    public i9(Context context, s83 s83Var, boolean z) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, s83Var, context);
+    public i9(Context context, y93 y93Var, boolean z) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, y93Var, context);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
         byte b = 4;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new c7(this, b));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new ow2(this, (byte) 11));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new lz2(this, (byte) 10));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
         j(actionBarPopupWindow$ActionBarPopupWindowLayout);
         o8 o8Var = new o8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -28,7 +28,7 @@ public abstract class i9 {
         o8Var.setInputMethodMode(2);
         o8Var.setSoftInputMode(0);
         o8Var.getContentView().setFocusableInTouchMode(true);
-        if (bm.D1()) {
+        if (cm.D1()) {
             o8Var.setFocusable(true);
         }
         o8Var.setOnDismissListener(new z6(this, b));
@@ -45,9 +45,9 @@ public abstract class i9 {
 
     public abstract View c();
 
-    public abstract n87 d();
+    public abstract de7 d();
 
-    public abstract aqb e();
+    public abstract zxb e();
 
     public abstract CharSequence f();
 

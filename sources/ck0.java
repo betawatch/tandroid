@@ -1,33 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ck0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lk0 b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ck0(lk0 lk0Var, byte b) {
-        this.a = b;
-        this.b = lk0Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ck0 extends TLObject {
+    public int a;
+    public long b;
+    public TLRPC.InputStorePaymentPurpose c;
+
+    public static ck0 a(int i, SerializedData serializedData) {
+        return (ck0) TLObject.TLdeserialize(ck0.class, i != 495638674 ? null : new ck0(), serializedData, i, true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lk0 lk0Var = this.b;
-        switch (b) {
-            case 0:
-                wk0 wk0Var = lk0Var.m0;
-                i4e i4eVar = wk0Var.c;
-                if (i4eVar == null) {
-                    i4eVar = new tk0();
-                    wk0Var.c = i4eVar;
-                }
-                i4eVar.b();
-                break;
-            default:
-                lk0Var.m0.u = false;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt32(z);
+        this.b = inputSerializedData.readInt64(z);
+        if ((this.a & 1) != 0) {
+            this.c = TLRPC.InputStorePaymentPurpose.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(495638674);
+        outputSerializedData.writeInt32(this.a);
+        outputSerializedData.writeInt64(this.b);
+        if ((this.a & 1) != 0) {
+            this.c.serializeToStream(outputSerializedData);
         }
     }
 }

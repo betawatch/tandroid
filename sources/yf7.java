@@ -1,215 +1,129 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.TextureView;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yf7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oj7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ long i;
-    public final /* synthetic */ int j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ int l;
-    public final /* synthetic */ int m;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ long o;
-    public final /* synthetic */ int p;
-    public final /* synthetic */ boolean q;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ boolean t;
-    public final /* synthetic */ TLObject u;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class yf7 extends bf2 {
+    public final xn0 qe;
+    public final float[] re;
+    private final Path se;
+    public final Paint te;
+    public final Rect ue;
+    public final RectF ve;
+    public final /* synthetic */ zf7 we;
 
-    public /* synthetic */ yf7(oj7 oj7Var, long j, int i, int i2, int i3, long j2, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = oj7Var;
-        this.h = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.i = j2;
-        this.f = i4;
-        this.g = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
-        this.u = tLObject;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yf7(zf7 zf7Var, Context context, int i, bg7 bg7Var) {
+        super(context, i, false, null, bg7Var);
+        this.we = zf7Var;
+        this.qe = new xn0(zf7Var.d, this, 10, false);
+        this.re = new float[8];
+        this.se = new Path();
+        Paint paint = new Paint();
+        this.te = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.ue = new Rect();
+        this.ve = new RectF();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        int i2;
-        byte b = this.a;
-        TLObject tLObject2 = this.u;
-        int i3 = this.d;
-        switch (b) {
-            case 0:
-                TLRPC.TL_messages_getSavedHistory tL_messages_getSavedHistory = (TLRPC.TL_messages_getSavedHistory) tLObject2;
-                oj7 oj7Var = this.b;
-                int i4 = this.f;
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
-                    long j = this.h;
-                    oj7Var.q4(arrayList, j);
-                    int size = messages_messages.messages.size();
-                    int i5 = this.c;
-                    if (size > i5) {
-                        messages_messages.messages.remove(0);
-                    }
-                    int i6 = this.e;
-                    if (i6 != 0 && !messages_messages.messages.isEmpty()) {
-                        i3 = ((TLRPC.Message) o40.h(1, messages_messages.messages)).id;
-                        int size2 = messages_messages.messages.size() - 1;
-                        while (true) {
-                            if (size2 >= 0) {
-                                TLRPC.Message message = messages_messages.messages.get(size2);
-                                if (message.date > i6) {
-                                    i3 = message.id;
-                                } else {
-                                    size2--;
-                                }
-                            }
-                        }
-                    }
-                    oj7Var.V3(messages_messages, messages_messages.messages.size(), j, this.i, i5, i3, i6, false, i4, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                    break;
-                } else {
-                    bm.f3(new qa6(oj7Var, i4, tL_messages_getSavedHistory, tL_error, (byte) 9));
-                    break;
-                }
-            case 1:
-                TLRPC.TL_messages_getReplies tL_messages_getReplies = (TLRPC.TL_messages_getReplies) tLObject2;
-                oj7 oj7Var2 = this.b;
-                int i7 = this.j;
-                if (tLObject == null) {
-                    bm.f3(new qa6(oj7Var2, i7, tL_messages_getReplies, tL_error, (byte) 6));
-                    break;
-                } else {
-                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
-                    int size3 = messages_messages2.messages.size();
-                    int i8 = this.c;
-                    if (size3 > i8) {
-                        messages_messages2.messages.remove(0);
-                    }
-                    boolean isEmpty = messages_messages2.messages.isEmpty();
-                    int i9 = this.e;
-                    int i10 = this.g;
-                    if (!isEmpty) {
-                        if (i9 == 0) {
-                            int i11 = this.f;
-                            if (i11 != 0 && i10 == 2 && i3 > 0) {
-                                for (int size4 = messages_messages2.messages.size() - 1; size4 >= 0; size4--) {
-                                    TLRPC.Message message2 = messages_messages2.messages.get(size4);
-                                    int i12 = message2.id;
-                                    if (i12 > i11 && !message2.out) {
-                                        i2 = i3;
-                                        i = i12;
-                                        oj7Var2.V3(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                                        break;
-                                    }
-                                }
-                            }
-                        } else {
-                            int i13 = ((TLRPC.Message) o40.h(1, messages_messages2.messages)).id;
-                            int size5 = messages_messages2.messages.size() - 1;
-                            while (true) {
-                                if (size5 >= 0) {
-                                    TLRPC.Message message3 = messages_messages2.messages.get(size5);
-                                    if (message3.date > i9) {
-                                        i3 = message3.id;
-                                    } else {
-                                        size5--;
-                                    }
-                                } else {
-                                    i3 = i13;
-                                }
-                            }
-                        }
-                    }
-                    i = 0;
-                    i2 = i3;
-                    oj7Var2.V3(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                }
-                break;
-            default:
-                TLRPC.TL_messages_getHistory tL_messages_getHistory = (TLRPC.TL_messages_getHistory) tLObject2;
-                oj7 oj7Var3 = this.b;
-                int i14 = this.f;
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages3 = (TLRPC.messages_Messages) tLObject;
-                    ArrayList<TLRPC.Message> arrayList2 = messages_messages3.messages;
-                    long j2 = this.h;
-                    oj7Var3.q4(arrayList2, j2);
-                    int size6 = messages_messages3.messages.size();
-                    int i15 = this.c;
-                    if (size6 > i15) {
-                        messages_messages3.messages.remove(0);
-                    }
-                    int i16 = this.e;
-                    if (i16 != 0 && !messages_messages3.messages.isEmpty()) {
-                        i3 = ((TLRPC.Message) o40.h(1, messages_messages3.messages)).id;
-                        int size7 = messages_messages3.messages.size() - 1;
-                        while (true) {
-                            if (size7 >= 0) {
-                                TLRPC.Message message4 = messages_messages3.messages.get(size7);
-                                if (message4.date > i16) {
-                                    i3 = message4.id;
-                                } else {
-                                    size7--;
-                                }
-                            }
-                        }
-                    }
-                    oj7Var3.V3(messages_messages3, messages_messages3.messages.size(), j2, this.i, i15, i3, i16, false, i14, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                    break;
-                } else {
-                    bm.f3(new qa6(oj7Var3, i14, tL_messages_getHistory, tL_error, (byte) 7));
-                    break;
-                }
+    @Override // bf2
+    public final Paint a2(float f, int i) {
+        if (i == 1) {
+            this.we.h.A0 = true;
+            Paint c = this.qe.c(f);
+            if (c != null) {
+                return c;
+            }
         }
+        return this.Q.b(f, i);
     }
 
-    public /* synthetic */ yf7(oj7 oj7Var, int i, int i2, int i3, int i4, int i5, long j, long j2, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLRPC.TL_messages_getReplies tL_messages_getReplies) {
-        this.a = (byte) 1;
-        this.b = oj7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = j;
-        this.i = j2;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
-        this.u = tL_messages_getReplies;
+    @Override // bf2
+    public final boolean k1(Canvas canvas) {
+        f20 f20Var;
+        float[] fArr;
+        ImageReceiver photoImage = getPhotoImage();
+        zf7 zf7Var = this.we;
+        zb8 zb8Var = zf7Var.h;
+        if (!zf7Var.f || photoImage == null || (((f20Var = zf7Var.e) == null || !f20Var.g || !f20Var.d || !zb8Var.C0) && !zb8Var.z0 && (zb8Var.B0 == null || !zb8Var.R0.m0))) {
+            return super.k1(canvas);
+        }
+        int i = 0;
+        while (true) {
+            int[] iArr = photoImage.a1;
+            int length = iArr.length;
+            fArr = this.re;
+            if (i >= length) {
+                break;
+            }
+            int i2 = i << 1;
+            float f = iArr[i];
+            fArr[i2] = f;
+            fArr[i2 + 1] = f;
+            i++;
+        }
+        RectF rectF = cm.P;
+        rectF.set(photoImage.O0, photoImage.P0, photoImage.v(), photoImage.w());
+        this.se.rewind();
+        this.se.addRoundRect(rectF, fArr, Path.Direction.CW);
+        TextureView textureView = zb8Var.B0;
+        if (textureView == null || !zb8Var.R0.m0) {
+            canvas.drawPath(this.se, this.te);
+            return true;
+        }
+        Bitmap bitmap = textureView.getBitmap();
+        if (bitmap == null) {
+            return super.k1(canvas);
+        }
+        canvas.save();
+        canvas.clipPath(this.se);
+        canvas.translate(-getX(), -getY());
+        float max = Math.max(photoImage.Q0 / zb8Var.D0, photoImage.R0 / zb8Var.E0);
+        canvas.translate(photoImage.q() - ((zb8Var.D0 * max) / 2.0f), photoImage.r() - ((zb8Var.E0 * max) / 2.0f));
+        canvas.scale((zb8Var.D0 / zb8Var.B0.getWidth()) * max, (zb8Var.E0 / zb8Var.B0.getHeight()) * max);
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        Rect rect = this.ue;
+        rect.set(0, 0, width, height);
+        float width2 = zb8Var.B0.getWidth();
+        float height2 = zb8Var.B0.getHeight();
+        RectF rectF2 = this.ve;
+        rectF2.set(0.0f, 0.0f, width2, height2);
+        canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
+        canvas.restore();
+        return true;
+    }
+
+    @Override // bf2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        zf7 zf7Var = this.we;
+        f20 f20Var = zf7Var.e;
+        if ((f20Var != null && f20Var.g && f20Var.d) || zf7Var.h.z0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v18.d4, 31);
+        } else {
+            canvas2 = canvas;
+            canvas2.save();
+        }
+        c1(canvas2);
+        canvas2.restore();
+    }
+
+    @Override // bf2, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

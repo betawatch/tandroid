@@ -1,37 +1,53 @@
 // default package
 
-import j$.util.Objects;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mv5 extends tu5 {
-    @Override // uu5
-    public final /* bridge */ /* synthetic */ uu5 a(Object obj) {
-        f(obj);
-        return this;
+public final class mv5 implements ov5 {
+    public IBinder a;
+
+    @Override // ov5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(1);
+            playbackStateCompat.writeToParcel(obtain, 0);
+            this.a.transact(3, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 
-    public final nv5 g() {
-        int i = this.b;
-        if (i == 0) {
-            int i2 = nv5.c;
-            return si9.s;
+    @Override // ov5
+    public final void g(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(9, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        Object[] objArr = this.a;
-        if (i != 1) {
-            nv5 p = nv5.p(i, objArr);
-            this.b = p.size();
-            this.c = true;
-            return p;
+    }
+
+    @Override // ov5
+    public final void i(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(12, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        Object obj = objArr[0];
-        Objects.requireNonNull(obj);
-        int i3 = nv5.c;
-        return new iwa(obj);
     }
 }

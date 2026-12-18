@@ -1,27 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dp4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fyb b;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-    public /* synthetic */ dp4(fyb fybVar, byte b) {
-        this.a = b;
-        this.b = fybVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class dp4 extends pg3 {
+    @Override // pg3
+    public final void D(co9 co9Var) {
+        View view = co9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(co9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new i32(this, co9Var, animate, view, (byte) 3)).start();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fyb fybVar = this.b;
-        switch (b) {
-            case 0:
-                uv7.e().k(uv7.y4, fybVar, Boolean.TRUE, null, -1);
-                break;
-            default:
-                fybVar.r();
-                break;
-        }
+    @Override // pg3
+    public final long K(long j, long j2, long j3) {
+        return 0L;
+    }
+
+    @Override // pg3
+    public final long L() {
+        return 0L;
+    }
+
+    @Override // ln9
+    public final long h() {
+        return 220L;
+    }
+
+    @Override // ln9
+    public final long j() {
+        return 220L;
+    }
+
+    @Override // pg3, r3b
+    public final void p(co9 co9Var) {
+        super.p(co9Var);
+        View view = co9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

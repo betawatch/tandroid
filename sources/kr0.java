@@ -1,89 +1,146 @@
 // default package
 
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLObject;
+import android.app.DownloadManager;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Environment;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kr0 extends zg0 {
-    public static volatile kr0[] b = new kr0[4];
-    public final LongSparseLongArray a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class kr0 {
+    public Long a;
+    public final String b;
+    public final String c;
+    public File d;
+    public final String e;
+    public long f;
+    public long g;
+    public boolean h;
+    public boolean i;
+    public long j;
+    public boolean k;
+    public boolean l;
+    public final Runnable m = new a00(this, 22);
+    public final /* synthetic */ lr0 n;
 
-    public kr0(int i) {
-        super(i);
-        this.a = new LongSparseLongArray();
+    public kr0(lr0 lr0Var, String str, String str2) {
+        this.n = lr0Var;
+        this.b = str;
+        this.c = str2;
+        TLRPC.User X1 = ep7.s1(lr0Var.b).X1(Long.valueOf(lr0Var.c));
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
+        request.setTitle(muc.r(X1));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : ny6.m("Downloading ", str2, "..."));
+        request.setNotificationVisibility(0);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
+        this.a = Long.valueOf(lr0Var.d.enqueue(request));
     }
 
-    public static kr0 b(int i) {
-        kr0 kr0Var;
-        kr0 kr0Var2 = b[i];
-        if (kr0Var2 != null) {
-            return kr0Var2;
+    public final void a() {
+        lr0 lr0Var = this.n;
+        lr0Var.getClass();
+        this.i = true;
+        Long l = this.a;
+        if (l != null) {
+            lr0Var.d.remove(l.longValue());
+            this.a = null;
         }
-        synchronized (fr0.class) {
-            kr0Var = b[i];
-            if (kr0Var == null) {
-                kr0[] kr0VarArr = b;
-                kr0 kr0Var3 = new kr0(i);
-                kr0VarArr[i] = kr0Var3;
-                kr0Var = kr0Var3;
-            }
-        }
-        return kr0Var;
+        lr0Var.e.remove(this);
+        lr0Var.e();
     }
 
-    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
-        this.a.get(j2, 0L);
-        getNotificationCenter().k(uv7.V5, new jr0(j, joinChatBotResult));
-        HashSet hashSet = fy0.b1;
-        if (hashSet != null) {
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                fy0 fy0Var = (fy0) it.next();
-                mad madVar = fy0Var.x0;
-                if (madVar != null && madVar.g == 5) {
-                    long j3 = madVar.b;
-                    if (j3 == j || j3 == 0) {
-                        TLObject tLObject = madVar.q;
-                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
-                            fy0Var.m(false);
-                            return;
-                        }
-                    }
-                }
-            }
+    public final Pair b() {
+        if (this.h) {
+            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
         }
+        if (this.a == null || this.i) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        if (System.currentTimeMillis() - this.j < 150) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        d();
+        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
     }
 
-    public final void c(long j, long j2, long j3, boolean z) {
-        e Q;
-        if (LaunchActivity.I1 == null || (Q = LaunchActivity.Q()) == null) {
+    public final boolean c() {
+        return (this.h || this.a == null) ? false : true;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a7, code lost:
+    
+        if (0 == 0) goto L29;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        lr0 lr0Var = this.n;
+        if (this.h || this.i) {
             return;
         }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
-        if (!z) {
-            if (iaf.b(this.currentAccount, j2) || getMessagesController().V3.contains(Long.valueOf(j2))) {
-                c(j, j2, j3, true);
-                return;
-            } else {
-                dk.n(Q, X1, new ir0(this, j, j2, j3), new vc((byte) 10));
-                return;
+        Runnable runnable = this.m;
+        cm.r(runnable);
+        this.j = System.currentTimeMillis();
+        DownloadManager.Query query = new DownloadManager.Query();
+        query.setFilterById(this.a.longValue());
+        Cursor cursor = null;
+        try {
+            try {
+                cursor = lr0Var.d.query(query);
+                if (cursor.moveToFirst()) {
+                    int i = cursor.getInt(cursor.getColumnIndex("status"));
+                    if (i == 8) {
+                        File file = new File(Uri.parse(cursor.getString(cursor.getColumnIndex("local_uri"))).getPath());
+                        this.d = file;
+                        this.h = true;
+                        long length = file.length();
+                        this.g = length;
+                        if (length <= 0) {
+                            a();
+                        }
+                        lr0Var.f();
+                    } else if (i == 16) {
+                        a();
+                        cursor.close();
+                        return;
+                    } else {
+                        this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
+                        this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
+                        cm.g3(runnable, 160L);
+                    }
+                } else if (!this.h) {
+                    a();
+                }
+            } catch (Exception e) {
+                pj4.g(e, true);
             }
+            cursor.close();
+            lr0Var.e();
+        } catch (Throwable th) {
+            if (0 != 0) {
+                cursor.close();
+            }
+            throw th;
         }
-        this.a.put(j3, j2);
-        e Q2 = LaunchActivity.Q();
-        mad b2 = mad.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
-        b2.d = j3;
-        fy0 fy0Var = new fy0(LaunchActivity.I1, null);
-        fy0Var.B(false);
-        fy0Var.C0 = true;
-        fy0Var.m0 = LaunchActivity.I1;
-        fy0Var.x(Q2, b2);
-        fy0Var.show();
+    }
+
+    public kr0(lr0 lr0Var, JSONObject jSONObject) {
+        this.n = lr0Var;
+        this.b = jSONObject.optString("url");
+        this.c = jSONObject.optString("file_name");
+        this.g = jSONObject.optLong("size");
+        this.h = jSONObject.optBoolean("done");
+        this.e = jSONObject.optString("mime");
+        String optString = jSONObject.optString("path");
+        if (TextUtils.isEmpty(optString)) {
+            return;
+        }
+        this.d = new File(optString);
     }
 }

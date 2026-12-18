@@ -1,59 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class lqe {
-    public static w33 a(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        try {
-            int hashCode = str.hashCode();
-            if (hashCode != -1678407252) {
-                if (hashCode != -543568185) {
-                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
-                            string.getClass();
-                            return new n43(string, bundle);
-                        } catch (Exception unused) {
-                            throw new ov4();
-                        }
-                    }
-                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                    return new x33("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                }
-                throw new ov4();
+public final class lqe extends WeakReference {
+    public final int a;
+
+    public lqe(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == lqe.class) {
+            if (this == obj) {
+                return true;
             }
-            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                try {
-                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
-                    string2.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
-                    x33 x33Var = new x33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
-                    if (string2.length() != 0) {
-                        try {
-                            new JSONObject(string2);
-                            return x33Var;
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
-                } catch (Exception unused3) {
-                    throw new ov4();
-                }
+            lqe lqeVar = (lqe) obj;
+            if (this.a == lqeVar.a && get() == lqeVar.get()) {
+                return true;
             }
-            throw new ov4();
-        } catch (ov4 unused4) {
-            x33 x33Var2 = new x33(str, bundle);
-            if (str.length() > 0) {
-                return x33Var2;
-            }
-            ji6.j("type should not be empty");
-            return null;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

@@ -1,42 +1,63 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class wd8 extends lp2 {
-    public final /* synthetic */ byte E;
+public final class wd8 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wd8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public /* synthetic */ wd8(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
-    @Override // lp2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wd8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                qd8 qd8Var = passcodeActivity.W;
+                if (passcodeActivity.V) {
+                    passcodeActivity.n.removeCallbacks(qd8Var);
+                    qd8Var.run();
+                    break;
+                }
+                break;
+            default:
+                qd8 qd8Var2 = passcodeActivity.W;
+                if (passcodeActivity.V) {
+                    passcodeActivity.n.removeCallbacks(qd8Var2);
+                    qd8Var2.run();
+                    break;
+                }
+                break;
+        }
     }
 
-    private final void a(ColorFilter colorFilter) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    private final void b(ColorFilter colorFilter) {
+    private final void a(Editable editable) {
     }
 
-    private final void c(ColorFilter colorFilter) {
+    private final void b(Editable editable) {
     }
 
-    private final void d(ColorFilter colorFilter) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    private final void e(ColorFilter colorFilter) {
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

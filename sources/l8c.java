@@ -1,43 +1,20 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class l8c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class l8c extends AnimatorListenerAdapter {
+    public final /* synthetic */ f9c a;
 
-    public l8c(String str, String str2) {
-        String str3;
-        if (str2 == null || !str2.startsWith("/topics/")) {
-            str3 = str2;
-        } else {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        }
-        if (str3 == null || !d.matcher(str3).matches()) {
-            ji6.j(jo4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-            throw null;
-        }
-        this.a = str3;
-        this.b = str;
-        this.c = jo4.p(str, "!", str2);
+    public l8c(f9c f9cVar) {
+        this.a = f9cVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l8c)) {
-            return false;
-        }
-        l8c l8cVar = (l8c) obj;
-        return this.a.equals(l8cVar.a) && this.b.equals(l8cVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        f9c f9cVar = this.a;
+        f9cVar.O0[f9cVar.b1 != null ? (char) 0 : (char) 2].setVisibility(4);
     }
 }

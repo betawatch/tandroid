@@ -1,108 +1,97 @@
 // default package
 
-import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class md6 implements rha {
-    public final rha a;
-    public final rha b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class md6 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ xb6 c;
+    public final /* synthetic */ Long d;
 
-    public md6(rha rhaVar, rha rhaVar2) {
-        rhaVar.getClass();
-        rhaVar2.getClass();
-        this.a = rhaVar;
-        this.b = rhaVar2;
+    public /* synthetic */ md6(LaunchActivity launchActivity, xb6 xb6Var, Long l, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+        this.c = xb6Var;
+        this.d = l;
     }
 
-    @Override // rha
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override // rha
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // rha
-    public final int d(String str) {
-        str.getClass();
-        Integer b = rnb.b(str);
-        if (b != null) {
-            return b.intValue();
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Long l = this.d;
+        xb6 xb6Var = this.c;
+        LaunchActivity launchActivity = this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.G1;
+                try {
+                    xb6Var.run();
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                }
+                e Q = LaunchActivity.Q();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (Q != null) {
+                            storyItem.dialogId = l.longValue();
+                            kub createOverlayStoryViewer = Q.createOverlayStoryViewer();
+                            createOverlayStoryViewer.z();
+                            createOverlayStoryViewer.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        d51 Y = d51.Y();
+                        if (Y != null) {
+                            xv2.v(null, 2131744127, Y, R.raw.story_bomb1, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    d51 Y2 = d51.Y();
+                    if (Y2 != null) {
+                        xv2.v(null, 2131744127, Y2, R.raw.story_bomb2, 36);
+                        break;
+                    }
+                }
+                break;
+            default:
+                String str2 = LaunchActivity.G1;
+                try {
+                    xb6Var.run();
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                }
+                e Q2 = LaunchActivity.Q();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (Q2 != null) {
+                            storyItem.dialogId = l.longValue();
+                            kub createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
+                            createOverlayStoryViewer2.z();
+                            createOverlayStoryViewer2.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        d51 Y3 = d51.Y();
+                        if (Y3 != null) {
+                            xv2.v(null, 2131744127, Y3, R.raw.story_bomb1, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    d51 Y4 = d51.Y();
+                    if (Y4 != null) {
+                        xv2.v(null, 2131744127, Y4, R.raw.story_bomb2, 36);
+                        break;
+                    }
+                }
+                break;
         }
-        ji6.j(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override // rha
-    public final baf e() {
-        return aob.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof md6)) {
-            return false;
-        }
-        md6 md6Var = (md6) obj;
-        return gy5.a(this.a, md6Var.a) && gy5.a(this.b, md6Var.b);
-    }
-
-    @Override // rha
-    public final int f() {
-        return 2;
-    }
-
-    @Override // rha
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override // rha
-    public final List getAnnotations() {
-        return y54.a;
-    }
-
-    @Override // rha
-    public final List h(int i) {
-        if (i >= 0) {
-            return y54.a;
-        }
-        mja.j(jo4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override // rha
-    public final rha i(int i) {
-        if (i < 0) {
-            mja.j(jo4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-            return null;
-        }
-        int i2 = i % 2;
-        if (i2 == 0) {
-            return this.a;
-        }
-        if (i2 == 1) {
-            return this.b;
-        }
-        vrb.b("Unreached");
-        return null;
-    }
-
-    @Override // rha
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

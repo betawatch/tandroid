@@ -1,49 +1,20 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.util.SparseArray;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class u91 extends AnimatorListenerAdapter {
-    public final /* synthetic */ x91 a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ v91 h;
+public final class u91 extends p0b {
+    public final /* synthetic */ v91 K0;
 
-    public u91(v91 v91Var, x91 x91Var, float f, float f2, float f3, int i, boolean z) {
-        this.h = v91Var;
-        this.a = x91Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = i;
-        this.f = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u91(v91 v91Var, Context context, nu2 nu2Var, int i) {
+        super(context, nu2Var, i);
+        this.K0 = v91Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        float f = this.b;
-        x91 x91Var = this.a;
-        x91Var.a = f;
-        x91Var.b = this.c;
-        x91Var.c = this.d;
-        this.h.invalidate();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        v91 v91Var = this.h;
-        SparseArray sparseArray = v91Var.w;
-        int i = this.e;
-        sparseArray.remove(i);
-        if (this.f) {
-            return;
-        }
-        v91Var.x.remove(i);
+    @Override // p0b
+    public final void i() {
+        this.K0.w.J.e(null, (f91) getTag(), true);
     }
 }

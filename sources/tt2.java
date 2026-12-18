@@ -1,40 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tt2 implements lha {
-    public final lha a;
-    public final bv5 b;
+public final /* synthetic */ class tt2 implements ju2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public tt2(lha lhaVar, List list) {
-        this.a = lhaVar;
-        this.b = bv5.q(list);
+    public /* synthetic */ tt2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // lha
-    public final boolean d() {
-        return this.a.d();
-    }
-
-    @Override // lha
-    public final long g() {
-        return this.a.g();
-    }
-
-    @Override // lha
-    public final boolean u(sh6 sh6Var) {
-        return this.a.u(sh6Var);
-    }
-
-    @Override // lha
-    public final long v() {
-        return this.a.v();
-    }
-
-    @Override // lha
-    public final void w(long j) {
-        this.a.w(j);
+    @Override // ju2
+    public final Object x(pp2 pp2Var) {
+        byte b = this.a;
+        return this.b;
     }
 }

@@ -1,99 +1,34 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p77 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ qv7 c;
-    public final /* synthetic */ Serializable d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Serializable f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+public final class p77 extends n77 {
+    public final int A;
+    public final /* synthetic */ t77 B;
+    public final TextView z;
 
-    public /* synthetic */ p77(z77 z77Var, String str, boolean z, TLRPC.User user, String str2, cm7 cm7Var, String str3) {
-        this.c = z77Var;
-        this.d = str;
-        this.b = z;
-        this.g = user;
-        this.e = str2;
-        this.h = cm7Var;
-        this.f = str3;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean[] zArr;
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Serializable serializable = this.f;
-        Object obj3 = this.e;
-        Serializable serializable2 = this.d;
-        qv7 qv7Var = this.c;
-        switch (b) {
-            case 0:
-                bm.f3(new ww6((z77) qv7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj2, (String) obj3, (cm7) obj, (String) serializable, (byte) 4));
-                break;
-            default:
-                tga tgaVar = (tga) qv7Var;
-                ArrayList arrayList = (ArrayList) serializable2;
-                TLObject tLObject2 = (TLObject) obj3;
-                ArrayList arrayList2 = (ArrayList) serializable;
-                ArrayList arrayList3 = (ArrayList) obj2;
-                fga fgaVar = (fga) obj;
-                boolean z = this.b;
-                if (tL_error != null && yg4.r(tL_error.text)) {
-                    int c = yg4.c(tL_error.text);
-                    if (arrayList == null) {
-                        if (fgaVar != null) {
-                            if (!((c < 0 || (zArr = fgaVar.s) == null || c >= zArr.length) ? fgaVar.r : zArr[c])) {
-                                if (c < 0) {
-                                    fgaVar.r = true;
-                                } else {
-                                    boolean[] zArr2 = fgaVar.s;
-                                    if (zArr2 == null) {
-                                        zArr2 = new boolean[fgaVar.x.size()];
-                                        fgaVar.s = zArr2;
-                                    }
-                                    zArr2[c] = true;
-                                }
-                                bm.f3(new p85(tgaVar, tLObject2, c, fgaVar, arrayList2, z, (byte) 4));
-                                break;
-                            }
-                        }
-                    } else {
-                        ArrayList arrayList4 = new ArrayList(arrayList);
-                        if (c >= 0) {
-                            int i = 0;
-                            while (i < arrayList4.size()) {
-                                arrayList4.set(i, c == i ? arrayList4.get(i) : null);
-                                i++;
-                            }
-                        }
-                        tgaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, fgaVar, Boolean.valueOf(z)}, arrayList4);
-                        break;
-                    }
-                }
-                bm.f3(new ffa(tgaVar, tL_error, tLObject, z, arrayList2, arrayList3, tLObject2));
-                break;
-        }
-    }
-
-    public /* synthetic */ p77(tga tgaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, fga fgaVar, boolean z) {
-        this.c = tgaVar;
-        this.d = arrayList;
-        this.e = tLObject;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.h = fgaVar;
-        this.b = z;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public p77(t77 t77Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.B = t77Var;
+        v77 v77Var = t77Var.x;
+        this.z = (TextView) view.findViewById(R.id.mr_group_volume_route_name);
+        Resources resources = v77Var.H.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_volume_group_list_item_height, typedValue, true);
+        this.A = (int) typedValue.getDimension(displayMetrics);
     }
 }

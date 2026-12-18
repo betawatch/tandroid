@@ -1,40 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class q21 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
-
-    public q21(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+public final class q21 extends v21 {
+    @Override // v21
+    public final float a() {
+        return 0.3f;
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                i5 -= layout.getLineForOffset(i6) != layout.getLineCount() + (-1) ? (int) layout.getSpacingAdd() : 0;
-            }
-            canvas.drawCircle((i2 * r0) + i, (i3 + i5) / 2.0f, this.b, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
-        }
+    @Override // v21
+    public final int b() {
+        return -10742;
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    @Override // v21
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // v21
+    public final int d() {
+        return R.raw.photo_marker;
+    }
+
+    @Override // v21
+    public final float e() {
+        return 0.45f;
+    }
+
+    @Override // v21
+    public final float f() {
+        return 0.4f;
+    }
+
+    @Override // v21
+    public final float g() {
+        return 1.5f;
+    }
+
+    @Override // v21
+    public final float j() {
+        return 0.04f;
+    }
+
+    @Override // v21
+    public final int k() {
+        return R.drawable.paint_elliptical_brush;
     }
 }

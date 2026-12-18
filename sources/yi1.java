@@ -1,111 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class yi1 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    private final Path e;
-    private final Path f;
-    public boolean h;
-    public boolean n;
-    public final e61 r;
-    public boolean s;
-    public final gn w;
-    public final /* synthetic */ zi1 x;
+public final class yi1 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yi1(zi1 zi1Var, Activity activity) {
-        super(activity);
-        this.x = zi1Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Path();
-        this.f = new Path();
-        this.r = new e61(this);
-        this.w = new gn(this, 0L, 320L, f73.h);
-        paint.setStyle(Paint.Style.STROKE);
+    public yi1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    public final void a(dj7 dj7Var) {
-        cyb cybVar = this.x.a;
-        boolean a = cybVar != null ? cybVar.a() : gyb.I.o();
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        if (a && dj7Var.g() != dj7Var.f() && dj7Var.i() == dj7Var.f()) {
-            paint2.setColor(dj7Var.e(1, cybVar));
-            paint.setColor(dj7Var.e(0, cybVar));
-        } else {
-            paint2.setColor(dj7Var.e(0, cybVar));
-            paint.setColor(dj7Var.e(1, cybVar));
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
-        this.d.setColor(dj7Var.e(2, cybVar));
-        this.h = dj7Var.g() != dj7Var.f();
-        this.n = dj7Var.i() != dj7Var.f();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float a = this.r.a(0.05f);
-        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        canvas.save();
-        canvas.clipPath(this.e);
-        canvas.drawPaint(this.b);
-        if (this.h) {
-            canvas.drawPath(this.f, this.c);
+        if (obj == null || yi1.class != obj.getClass()) {
+            return false;
         }
-        canvas.restore();
-        if (this.n) {
-            canvas.save();
-            RectF rectF = bm.P;
-            rectF.set((getMeasuredWidth() - bm.M(12.4f)) / 2.0f, (getMeasuredHeight() - bm.M(12.4f)) / 2.0f, (bm.M(12.4f) + getMeasuredWidth()) / 2.0f, (bm.M(12.4f) + getMeasuredHeight()) / 2.0f);
-            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, bm.M(2.33f), bm.M(2.33f), this.d);
-            canvas.restore();
+        yi1 yi1Var = (yi1) obj;
+        TL_stories.Boost boost = yi1Var.d;
+        boolean z2 = yi1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = yi1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
         }
-        float d = this.w.d(this.s);
-        if (d > 0.0f) {
-            float O = bm.O(2.0f);
-            Paint paint = this.a;
-            paint.setStrokeWidth(O);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.U1((paint.getStrokeWidth() * 0.5f) + bm.M(20.0f), bm.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
         }
-        canvas.restore();
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == yi1Var.g;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(bm.M(56.0f), bm.M(56.0f));
-        this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.M(20.0f), Path.Direction.CW);
-        this.f.rewind();
-        this.f.moveTo(getMeasuredWidth(), 0.0f);
-        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
-        this.f.lineTo(0.0f, getMeasuredHeight());
-        this.f.close();
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
     }
 
-    @Override // android.view.View
-    public final void setBackgroundColor(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
+    public yi1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

@@ -1,41 +1,84 @@
 // default package
 
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class wk1 extends e61 {
-    public final /* synthetic */ byte k;
-    public final /* synthetic */ Object l;
+public final /* synthetic */ class wk1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rl1 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wk1(n19 n19Var) {
-        super((View) null);
-        this.k = (byte) 2;
-        this.l = n19Var;
+    public /* synthetic */ wk1(rl1 rl1Var, int i, byte b) {
+        this.a = b;
+        this.b = rl1Var;
+        this.c = i;
     }
 
-    @Override // e61
-    public final void b() {
-        byte b = this.k;
-        Object obj = this.l;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long f;
+        byte b = this.a;
+        int i = this.c;
+        rl1 rl1Var = this.b;
         switch (b) {
             case 0:
-                ((yd2) obj).s2();
+                l21.u(rl1Var.getContext(), on6.M0(i, null));
                 break;
             case 1:
-                ((yd2) obj).s2();
+                wk1 wk1Var = rl1Var.i1;
+                uu0 uu0Var = rl1Var.R0;
+                w41.e();
+                if (rl1Var.G0.amount < ep7.s1(i).q4.A2.f()) {
+                    rl1Var.P0 = true;
+                    f = rl1Var.G0.amount;
+                    rl1Var.Q0 = f;
+                } else {
+                    rl1Var.P0 = false;
+                    f = ep7.s1(i).q4.A2.f();
+                    rl1Var.Q0 = f;
+                }
+                rl1Var.O0 = true;
+                uu0Var.setText(Long.toString(f));
+                uu0Var.setSelection(uu0Var.getText().length());
+                rl1Var.O0 = false;
+                cm.r(wk1Var);
+                wk1Var.run();
                 break;
             default:
-                ((n19) obj).invalidateSelf();
+                wk1 wk1Var2 = rl1Var.i1;
+                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+                gl1 gl1Var = rl1Var.J0;
+                gl1Var.setEnabled(rl1Var.Q0 > 0 || rl1Var.E0 > currentTime);
+                if (currentTime >= rl1Var.E0) {
+                    gl1Var.g(null, true);
+                    gl1Var.i(fhb.h1(false, rl1Var.P0 ? on6.M0(2131748043, null) : on6.H(' ', "MonetizationStarsWithdraw", (int) rl1Var.Q0), rl1Var.K0), true, true);
+                    break;
+                } else {
+                    gl1Var.i(on6.M0(2131748042, null), true, true);
+                    if (rl1Var.h1 == null) {
+                        rl1Var.h1 = new SpannableStringBuilder("l");
+                        mq2 mq2Var = new mq2(R.drawable.mini_switch_lock, 0);
+                        mq2Var.n = 1;
+                        rl1Var.h1.setSpan(mq2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) rl1Var.h1).append((CharSequence) xu0.F0(rl1Var.E0 - currentTime));
+                    gl1Var.g(spannableStringBuilder, true);
+                    w41 w41Var = rl1Var.S0;
+                    if (w41Var != null) {
+                        a41 a41Var = w41Var.e;
+                        if ((a41Var instanceof d41) && a41Var.isAttachedToWindow()) {
+                            le9.r(null, null, 2131752927, new Object[]{xu0.F0(rl1Var.E0 - currentTime)}, ((d41) rl1Var.S0.e).b);
+                        }
+                    }
+                    cm.r(wk1Var2);
+                    cm.g3(wk1Var2, 1000L);
+                    break;
+                }
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wk1(yd2 yd2Var, yd2 yd2Var2, byte b) {
-        super(yd2Var);
-        this.k = b;
-        this.l = yd2Var2;
     }
 }

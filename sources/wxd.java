@@ -1,51 +1,37 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.util.Log;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public final class wxd extends svd {
-    public final transient cnd c;
-    public final transient Object[] d;
-    public final transient int e;
+public final class wxd extends nwd {
+    public final /* synthetic */ byte i;
 
-    public wxd(cnd cndVar, Object[] objArr, int i) {
-        this.c = cndVar;
-        this.d = objArr;
-        this.e = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wxd(e29 e29Var, String str, Object obj, byte b) {
+        super(e29Var, str, obj);
+        this.i = b;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    @Override // nwd
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (q7g.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (q7g.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
         }
-        return false;
-    }
-
-    @Override // jud
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override // svd
-    public final avd n() {
-        return new pxd(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.e;
     }
 }

@@ -1,141 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class tsc extends htc {
-    public boolean W;
-    private final Path a0;
-    public final /* synthetic */ usc b0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tsc(usc uscVar, Context context) {
-        super(context, null);
-        this.b0 = uscVar;
-        this.a0 = new Path();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            this.a0.rewind();
-            float O = bm.O(24.0f);
-            RectF rectF = bm.P;
-            rectF.set(0.0f, bm.m, getWidth(), getHeight());
-            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.a0);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class tsc {
+    public static ssc a(Object obj) {
+        d35 d35Var = (d35) obj;
+        ssc sscVar = d35Var.unknownFields;
+        if (sscVar != ssc.f) {
+            return sscVar;
         }
-        super.dispatchDraw(canvas);
-        if (this.W) {
-            canvas.restore();
+        ssc sscVar2 = new ssc(0, new int[8], new Object[8], true);
+        d35Var.unknownFields = sscVar2;
+        return sscVar2;
+    }
+
+    public static boolean b(int i, wg0 wg0Var, Object obj) {
+        ko2 ko2Var = (ko2) wg0Var.d;
+        int i2 = wg0Var.a;
+        int i3 = i2 >>> 3;
+        int i4 = i2 & 7;
+        if (i4 == 0) {
+            wg0Var.B(0);
+            ((ssc) obj).c(i3 << 3, Long.valueOf(ko2Var.n()));
+            return true;
         }
-    }
-
-    @Override // htc
-    public final boolean f(MotionEvent motionEvent) {
-        Object d0 = ((bq6) this.b0).d0();
-        if (d0 instanceof aq6) {
-            return ((aq6) d0).X(motionEvent, false);
+        if (i4 == 1) {
+            wg0Var.B(1);
+            ((ssc) obj).c((i3 << 3) | 1, Long.valueOf(ko2Var.k()));
+            return true;
         }
-        return false;
-    }
-
-    @Override // htc
-    public final boolean g(MotionEvent motionEvent) {
-        Object d0 = ((bq6) this.b0).d0();
-        if (d0 instanceof aq6) {
-            return ((aq6) d0).X(motionEvent, true);
+        if (i4 == 2) {
+            ((ssc) obj).c((i3 << 3) | 2, wg0Var.h());
+            return true;
         }
-        return false;
-    }
-
-    @Override // htc
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override // htc
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override // htc
-    public final void s(View view, View view2, int i, int i2) {
-        this.b0.a0();
-    }
-
-    @Override // android.view.View
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.W == z) {
-            return;
-        }
-        this.W = z;
-        invalidate();
-    }
-
-    @Override // htc
-    public final void t() {
-        om3 om3Var;
-        usc uscVar = this.b0;
-        bq6 bq6Var = (bq6) uscVar;
-        if (bq6Var.J != null) {
-            bq6Var.v0(bq6Var.c.getCurrentPosition(), true);
-            bq6Var.w0(false, 0.0f);
-        }
-        bq6Var.e0();
-        tsc tscVar = bq6Var.c;
-        if (tscVar != null) {
-            int currentPosition = tscVar.getCurrentPosition();
-            bq6Var.j0(true);
-            if (currentPosition != 3) {
-                bq6Var.c0(3);
+        if (i4 != 3) {
+            if (i4 == 4) {
+                return false;
             }
-            Integer num = bq6Var.M;
-            if (num != null && currentPosition == bq6Var.w && (om3Var = bq6Var.N) != null) {
-                om3Var.R4(num.intValue());
-                bq6Var.M = null;
+            if (i4 != 5) {
+                throw r36.b();
             }
+            wg0Var.B(5);
+            ((ssc) obj).c((i3 << 3) | 5, Integer.valueOf(ko2Var.j()));
+            return true;
         }
-        if (bq6Var.y) {
-            bq6Var.y = false;
-            bm.f3(new wp6(bq6Var, (byte) 7));
+        ssc sscVar = new ssc(0, new int[8], new Object[8], true);
+        int i5 = i3 << 3;
+        int i6 = i5 | 4;
+        int i7 = i + 1;
+        if (i7 >= 100) {
+            throw new r36("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
         }
-        uscVar.a0();
-    }
-
-    @Override // htc
-    public final void w(boolean z) {
-        usc uscVar = this.b0;
-        bq6 bq6Var = (bq6) uscVar;
-        boolean z2 = !z;
-        if (bq6Var.J != null) {
-            float positionAnimated = bq6Var.c.getPositionAnimated();
-            bq6Var.w0(z2, positionAnimated);
-            if (!z) {
-                bq6Var.v0(Math.round(positionAnimated), true);
-            }
+        while (wg0Var.c() != Integer.MAX_VALUE && b(i7, wg0Var, sscVar)) {
         }
-        bq6Var.k0();
-        bq6Var.e0();
-        bq6Var.b.invalidate();
-        uscVar.a0();
-        uscVar.checkSystemBarColors();
+        if (i6 != wg0Var.a) {
+            throw new r36("Protocol message end-group tag did not match expected tag.");
+        }
+        if (sscVar.e) {
+            sscVar.e = false;
+        }
+        ((ssc) obj).c(i5 | 3, sscVar);
+        return true;
     }
 }

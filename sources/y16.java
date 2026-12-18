@@ -1,101 +1,102 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.app.Notification;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.hardware.display.DisplayManager;
+import android.view.Display;
+import android.view.ViewConfiguration;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class y16 extends rk6 implements es3, tv5 {
-    public i26 d;
+public abstract class y16 {
+    public static Context a;
+    public static Boolean b;
 
-    @Override // tv5
-    public final av7 b() {
-        return null;
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    @Override // es3
-    public final void dispose() {
-        y16 y16Var;
-        Unsafe unsafe;
-        long j;
-        i26 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof y16) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = cy.a;
-                    j = i26.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, iqd.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof tv5) || ((tv5) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof hj9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    rk6 rk6Var = (rk6) f;
-                    Unsafe unsafe2 = cy.a;
-                    long j3 = rk6.c;
-                    hj9 hj9Var = (hj9) unsafe2.getObjectVolatile(rk6Var, j3);
-                    if (hj9Var == null) {
-                        hj9Var = new hj9(rk6Var);
-                        unsafe2.putObjectVolatile(rk6Var, j3, hj9Var);
-                    }
-                    hj9 hj9Var2 = hj9Var;
-                    while (true) {
-                        Unsafe unsafe3 = cy.a;
-                        long j4 = rk6.a;
-                        y16Var = this;
-                        if (unsafe3.compareAndSwapObject(y16Var, j4, f, hj9Var2)) {
-                            rk6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(y16Var, j4) != f) {
-                            break;
-                        } else {
-                            this = y16Var;
-                        }
-                    }
-                    this = y16Var;
-                }
+    public static boolean b(Context context) {
+        Display.HdrCapabilities hdrCapabilities;
+        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
+        Display display = displayManager != null ? displayManager.getDisplay(0) : null;
+        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
+            return false;
+        }
+        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
+            if (i == 1) {
+                return true;
             }
         }
-    }
-
-    @Override // tv5
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final i26 j() {
-        i26 i26Var = this.d;
-        if (i26Var != null) {
-            return i26Var;
-        }
-        gy5.e("job");
-        throw null;
-    }
-
-    public boolean k() {
         return false;
     }
 
-    public void l(Throwable th) {
-        throw null;
+    public static PackageInfo c() {
+        return WebView.getCurrentWebViewPackage();
     }
 
-    @Override // rk6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + gc3.a(this) + "[job@" + gc3.a(j()) + ']';
+    public static float d(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledHorizontalScrollFactor();
+    }
+
+    public static float e(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledVerticalScrollFactor();
+    }
+
+    public static synchronized boolean f(Context context) {
+        Boolean bool;
+        Boolean bool2;
+        synchronized (y16.class) {
+            Context applicationContext = context.getApplicationContext();
+            Context context2 = a;
+            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
+                return bool2.booleanValue();
+            }
+            b = null;
+            if (iif.a()) {
+                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
+                b = bool;
+            } else {
+                try {
+                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
+                    bool = Boolean.TRUE;
+                    b = bool;
+                } catch (ClassNotFoundException unused) {
+                    bool = Boolean.FALSE;
+                    b = bool;
+                }
+            }
+            a = applicationContext;
+            return bool.booleanValue();
+        }
+    }
+
+    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
+    }
+
+    public static void h(Notification.Builder builder) {
+        builder.setBadgeIconType(0);
+    }
+
+    public static void i(Notification.Builder builder, int i) {
+        builder.setGroupAlertBehavior(i);
+    }
+
+    public static void j(Notification.Builder builder) {
+        builder.setSettingsText(null);
+    }
+
+    public static void k(Notification.Builder builder, String str) {
+        builder.setShortcutId(str);
+    }
+
+    public static void l(Notification.Builder builder, long j) {
+        builder.setTimeoutAfter(j);
     }
 }

@@ -3,57 +3,32 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class syb extends View {
-    public static final /* synthetic */ int c = 0;
-    public final Paint a;
-    public int[] b;
+public final class syb extends s48 {
+    public final /* synthetic */ tyb C0;
 
-    public syb(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public syb(tyb tybVar, Context context) {
+        super(13, null, context);
+        this.C0 = tybVar;
     }
 
-    @Override // android.view.View
+    @Override // s48, android.widget.LinearLayout, android.view.View
     public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = bm.M(5.0f);
-        float M2 = bm.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
-            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle(sin, cos, M, paint);
-            d += 1.0471975511965976d;
+        int v0 = j6c.v0(null, j6c.d5, false);
+        tyb tybVar = this.C0;
+        Paint paint = tybVar.e;
+        if (v0 != tybVar.a) {
+            tybVar.a = v0;
+            setTextColor(v0);
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(ki6.M0(2131751974, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), TLObject.FLAG_30));
+        super.onDraw(canvas);
+        float M = cm.M(31.0f);
+        paint.setColor(j6c.v0(null, j6c.b7, false));
+        canvas.drawLine(cm.M(2.0f), M, getMeasuredWidth() - cm.M(2.0f), M, paint);
+        float measuredHeight = getMeasuredHeight() - cm.M(31.0f);
+        canvas.drawLine(cm.M(2.0f), measuredHeight, getMeasuredWidth() - cm.M(2.0f), measuredHeight, paint);
     }
 }

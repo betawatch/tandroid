@@ -8,7 +8,7 @@ import android.util.Log;
 import android.view.View;
 import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class a implements View.OnClickListener {
     public final /* synthetic */ SearchView a;
@@ -20,42 +20,42 @@ public final class a implements View.OnClickListener {
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         SearchView searchView = this.a;
-        SearchView.SearchAutoComplete searchAutoComplete = searchView.G;
-        if (view == searchView.K) {
+        SearchView.SearchAutoComplete searchAutoComplete = searchView.J;
+        if (view == searchView.N) {
             searchView.v(false);
             searchAutoComplete.requestFocus();
             searchAutoComplete.setImeVisibility(true);
-            View.OnClickListener onClickListener = searchView.f0;
+            View.OnClickListener onClickListener = searchView.i0;
             if (onClickListener != null) {
                 onClickListener.onClick(searchView);
                 return;
             }
             return;
         }
-        if (view == searchView.M) {
+        if (view == searchView.P) {
             searchView.l();
             return;
         }
-        if (view == searchView.L) {
+        if (view == searchView.O) {
             searchView.p();
             return;
         }
-        if (view != searchView.N) {
+        if (view != searchView.Q) {
             if (view == searchAutoComplete) {
                 searchView.k();
                 return;
             }
             return;
         }
-        SearchableInfo searchableInfo = searchView.s0;
+        SearchableInfo searchableInfo = searchView.v0;
         if (searchableInfo != null) {
             try {
                 if (!searchableInfo.getVoiceSearchLaunchWebSearch()) {
                     if (searchableInfo.getVoiceSearchLaunchRecognizer()) {
-                        searchView.getContext().startActivity(searchView.j(searchView.c0, searchableInfo));
+                        searchView.getContext().startActivity(searchView.j(searchView.f0, searchableInfo));
                     }
                 } else {
-                    Intent intent = new Intent(searchView.b0);
+                    Intent intent = new Intent(searchView.e0);
                     ComponentName searchActivity = searchableInfo.getSearchActivity();
                     intent.putExtra("calling_package", searchActivity == null ? null : searchActivity.flattenToShortString());
                     searchView.getContext().startActivity(intent);

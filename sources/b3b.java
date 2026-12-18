@@ -1,57 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class b3b implements a31 {
-    public final int[] a = new int[2];
-    public final /* synthetic */ my0 b;
-    public final /* synthetic */ v4b c;
+public final class b3b {
+    public static final b3b a;
+    public static final b3b b;
+    public static final /* synthetic */ b3b[] c;
 
-    public b3b(v4b v4bVar, my0 my0Var) {
-        this.c = v4bVar;
-        this.b = my0Var;
+    static {
+        b3b b3bVar = new b3b("GLASS", 0);
+        a = b3bVar;
+        b3b b3bVar2 = new b3b("ACCENT", 1);
+        b = b3bVar2;
+        c = new b3b[]{b3bVar, b3bVar2};
     }
 
-    @Override // a31
-    public final boolean a() {
-        return true;
+    public static b3b valueOf(String str) {
+        return (b3b) Enum.valueOf(b3b.class, str);
     }
 
-    @Override // a31
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // a31
-    public final int e(int i) {
-        my0 my0Var = this.b;
-        int[] iArr = this.a;
-        my0Var.getLocationInWindow(iArr);
-        int height = (my0Var.getHeight() + iArr[1]) - my0Var.getPaddingBottom();
-        g3b g3bVar = this.c.P1;
-        g3bVar.getLocationInWindow(iArr);
-        return bm.M(4.0f) + (height - ((int) (g3bVar.b() + iArr[1])));
-    }
-
-    @Override // a31
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // a31
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // a31
-    public final void b(float f) {
-    }
-
-    @Override // a31
-    public final void c(e41 e41Var) {
-    }
-
-    @Override // a31
-    public final void g(e41 e41Var) {
+    public static b3b[] values() {
+        return (b3b[]) c.clone();
     }
 }

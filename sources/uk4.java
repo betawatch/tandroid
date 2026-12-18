@@ -1,175 +1,320 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class uk4 extends bg9 {
-    public final Context r;
-    public final byte s;
-    public final /* synthetic */ zk4 w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class uk4 implements gn2 {
+    public final File a;
+    public final spa b;
+    public final c36 c;
+    public final qk4 d;
+    public final AtomicBoolean e;
+    public final lw7 f;
+
+    public uk4(File file, spa spaVar, c36 c36Var, qk4 qk4Var) {
+        spaVar.getClass();
+        c36Var.getClass();
+        this.a = file;
+        this.b = spaVar;
+        this.c = c36Var;
+        this.d = qk4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new lw7();
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(7:5|6|(1:(3:9|10|11)(2:42|43))(2:44|(7:46|47|48|49|50|51|(1:53)(1:54))(2:58|59))|12|13|14|(2:(1:17)|18)(2:20|21)))|60|6|(0)(0)|12|13|14|(0)(0)|(2:(0)|(1:40))) */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
+    
+        r8 = th;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007b A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(yb3 yb3Var, w03 w03Var) {
+        sk4 sk4Var;
+        int i;
+        boolean e;
+        Throwable th;
+        ak4 ak4Var;
+        uk4 uk4Var;
+        boolean z;
+        if (w03Var instanceof sk4) {
+            sk4Var = (sk4) w03Var;
+            int i2 = sk4Var.f;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                sk4Var.f = i2 - TLObject.FLAG_31;
+                Object obj = sk4Var.d;
+                i = sk4Var.f;
+                if (i != 0) {
+                    wjf.b(obj);
+                    if (this.e.get()) {
+                        wzb.b("StorageConnection has already been disposed.");
+                        return null;
+                    }
+                    e = this.f.e();
+                    try {
+                        ak4 ak4Var2 = new ak4(this.a, this.b);
+                        try {
+                            Object valueOf = Boolean.valueOf(e);
+                            sk4Var.a = this;
+                            sk4Var.b = ak4Var2;
+                            sk4Var.c = e;
+                            sk4Var.f = 1;
+                            Object a = yb3Var.a(ak4Var2, valueOf, sk4Var);
+                            Object obj2 = r13.a;
+                            if (a == obj2) {
+                                return obj2;
+                            }
+                            uk4Var = this;
+                            z = e;
+                            obj = a;
+                            ak4Var = ak4Var2;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            ak4Var = ak4Var2;
+                            ak4Var.close();
+                            throw th;
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (e) {
+                            this.f.f(null);
+                        }
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    z = sk4Var.c;
+                    ak4Var = sk4Var.b;
+                    uk4Var = sk4Var.a;
+                    try {
+                        wjf.b(obj);
+                    } catch (Throwable th4) {
+                        e = z;
+                        this = uk4Var;
+                        th = th4;
+                        try {
+                            ak4Var.close();
+                            throw th;
+                        } catch (Throwable th5) {
+                            v6f.a(th, th5);
+                            throw th;
+                        }
+                    }
+                }
+                ak4Var.close();
+                th = null;
+                if (th != null) {
+                    if (z) {
+                        uk4Var.f.f(null);
+                    }
+                    return obj;
+                }
+                try {
+                    throw th;
+                } catch (Throwable th6) {
+                    th = th6;
+                    e = z;
+                    this = uk4Var;
+                    if (e) {
+                    }
+                    throw th;
+                }
+            }
+        }
+        sk4Var = new sk4(this, w03Var);
+        Object obj3 = sk4Var.d;
+        i = sk4Var.f;
+        if (i != 0) {
+        }
+        ak4Var.close();
+        th = null;
+        if (th != null) {
+        }
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public uk4(zk4 zk4Var, Context context, int i) {
-        this.w = zk4Var;
-        this.r = context;
-        this.s = i;
-    }
-
-    @Override // of9
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override // of9
-    public final void G(gg9 gg9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override // bg9
-    public final int M(int i) {
-        zk4 zk4Var = this.w;
-        ArrayList arrayList = zk4Var.n;
-        if (i < arrayList.size()) {
-            return ((ArrayList) zk4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
-        }
-        return 1;
-    }
-
-    @Override // bg9
-    public final int P(int i, int i2) {
-        if (i >= this.w.n.size()) {
-            return 2;
-        }
-        if (i != 0 && i2 == 0) {
-            return 0;
-        }
-        byte b = this.s;
-        return (b == 2 || b == 4) ? 3 : 1;
-    }
-
-    @Override // bg9
-    public final int R() {
-        zk4 zk4Var = this.w;
-        ArrayList arrayList = zk4Var.n;
-        int i = 0;
-        if (arrayList.isEmpty()) {
-            return 0;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !zk4Var.O) {
-            i = 1;
-        }
-        return size + i;
-    }
-
-    @Override // bg9
-    public final View T(int i, View view) {
-        ArrayList arrayList = this.w.n;
-        if (view == null) {
-            view = new yb5(this.r, null);
-            view.setBackgroundColor(gyb.v0(null, gyb.Y6, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            ((yb5) view).setText(ki6.e0(((db7) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override // bg9
-    public final boolean V(int i, int i2, hh9 hh9Var) {
-        return i == 0 || i2 != 0;
-    }
-
-    @Override // bg9
-    public final void W(int i, int i2, hh9 hh9Var) {
-        boolean z;
-        zk4 zk4Var = this.w;
-        ArrayList arrayList = zk4Var.n;
-        int i3 = hh9Var.f;
-        View view = hh9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) zk4Var.r.get((String) arrayList.get(i));
-            int i4 = hh9Var.f;
-            boolean z2 = false;
-            if (i4 == 0) {
-                ((yb5) view).setText(ki6.e0(((db7) arrayList2.get(0)).k.date, false));
-                return;
-            }
-            if (i4 != 1) {
-                if (i4 == 3) {
-                    if (i != 0) {
-                        i2--;
+    /* JADX WARN: Removed duplicated region for block: B:18:0x00cd A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0111 A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TRY_LEAVE, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0025  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(oc3 oc3Var, w03 w03Var) {
+        tk4 tk4Var;
+        int i;
+        r13 r13Var;
+        File file;
+        jw7 jw7Var;
+        l05 l05Var;
+        fl4 fl4Var;
+        Throwable th;
+        fl4 fl4Var2;
+        uk4 uk4Var;
+        File file2;
+        try {
+            try {
+                try {
+                    try {
+                        if (w03Var instanceof tk4) {
+                            tk4Var = (tk4) w03Var;
+                            int i2 = tk4Var.h;
+                            if ((i2 & TLObject.FLAG_31) != 0) {
+                                tk4Var.h = i2 - TLObject.FLAG_31;
+                                Object obj = tk4Var.e;
+                                i = tk4Var.h;
+                                r13Var = r13.a;
+                                if (i != 0) {
+                                    wjf.b(obj);
+                                    if (this.e.get()) {
+                                        wzb.b("StorageConnection has already been disposed.");
+                                        return null;
+                                    }
+                                    File file3 = this.a;
+                                    File parentFile = file3.getCanonicalFile().getParentFile();
+                                    if (parentFile != null) {
+                                        parentFile.mkdirs();
+                                        if (!parentFile.isDirectory()) {
+                                            wg.e(file3, "Unable to create parent directories of ");
+                                            return null;
+                                        }
+                                    }
+                                    tk4Var.a = this;
+                                    tk4Var.b = oc3Var;
+                                    lw7 lw7Var = this.f;
+                                    tk4Var.c = lw7Var;
+                                    tk4Var.h = 1;
+                                    if (lw7Var.d(tk4Var) != r13Var) {
+                                        jw7Var = lw7Var;
+                                        l05Var = oc3Var;
+                                    }
+                                    return r13Var;
+                                }
+                                if (i != 1) {
+                                    if (i != 2) {
+                                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                                        return null;
+                                    }
+                                    fl4Var2 = tk4Var.d;
+                                    file2 = (File) tk4Var.c;
+                                    jw7Var = (jw7) tk4Var.b;
+                                    uk4Var = tk4Var.a;
+                                    try {
+                                        wjf.b(obj);
+                                        try {
+                                            fl4Var2.close();
+                                            th = null;
+                                        } catch (Throwable th2) {
+                                            th = th2;
+                                        }
+                                        if (th == null) {
+                                            throw th;
+                                        }
+                                        if (file2.exists()) {
+                                            File file4 = uk4Var.a;
+                                            if (!(Build.VERSION.SDK_INT >= 26 ? a20.g(file2, file4) : file2.renameTo(file4))) {
+                                                throw new IOException("Unable to rename " + file2 + " to " + uk4Var.a + ". This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.");
+                                            }
+                                        }
+                                        ((lw7) jw7Var).f(null);
+                                        return fsc.a;
+                                    } catch (Throwable th3) {
+                                        th = th3;
+                                        try {
+                                            fl4Var2.close();
+                                        } catch (Throwable th4) {
+                                            v6f.a(th, th4);
+                                        }
+                                        throw th;
+                                    }
+                                }
+                                jw7 jw7Var2 = (jw7) tk4Var.c;
+                                l05 l05Var2 = (l05) tk4Var.b;
+                                uk4 uk4Var2 = tk4Var.a;
+                                wjf.b(obj);
+                                jw7Var = jw7Var2;
+                                this = uk4Var2;
+                                l05Var = l05Var2;
+                                file = new File(this.a.getAbsolutePath() + ".tmp");
+                                spa spaVar = this.b;
+                                spaVar.getClass();
+                                fl4Var = new fl4(file, spaVar);
+                                tk4Var.a = this;
+                                tk4Var.b = jw7Var;
+                                tk4Var.c = file;
+                                tk4Var.d = fl4Var;
+                                tk4Var.h = 2;
+                                if (l05Var.invoke(fl4Var, tk4Var) != r13Var) {
+                                    uk4Var = this;
+                                    file2 = file;
+                                    fl4Var2 = fl4Var;
+                                    fl4Var2.close();
+                                    th = null;
+                                    if (th == null) {
+                                    }
+                                }
+                                return r13Var;
+                            }
+                        }
+                        tk4Var.a = this;
+                        tk4Var.b = jw7Var;
+                        tk4Var.c = file;
+                        tk4Var.d = fl4Var;
+                        tk4Var.h = 2;
+                        if (l05Var.invoke(fl4Var, tk4Var) != r13Var) {
+                        }
+                        return r13Var;
+                    } catch (Throwable th5) {
+                        th = th5;
+                        fl4Var2 = fl4Var;
+                        fl4Var2.close();
+                        throw th;
                     }
-                    hoa hoaVar = (hoa) view;
-                    db7 db7Var = (db7) arrayList2.get(i2);
-                    boolean z3 = hoaVar.getMessage() != null && hoaVar.getMessage().f1() == db7Var.f1();
-                    if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && zk4Var.N)) {
-                        z2 = true;
+                    spa spaVar2 = this.b;
+                    spaVar2.getClass();
+                    fl4Var = new fl4(file, spaVar2);
+                } catch (IOException e) {
+                    e = e;
+                    if (file.exists()) {
+                        file.delete();
                     }
-                    hoaVar.f(db7Var, z2);
-                    hoaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, hoaVar, db7Var, z3, (byte) 3));
-                    return;
+                    throw e;
                 }
-                return;
+                file = new File(this.a.getAbsolutePath() + ".tmp");
+            } catch (Throwable th6) {
+                ((lw7) jw7Var).f(null);
+                throw th6;
             }
             if (i != 0) {
-                i2--;
             }
-            loa loaVar = (loa) view;
-            db7 db7Var2 = (db7) arrayList2.get(i2);
-            if (loaVar.getMessage() == null || loaVar.getMessage().f1() != db7Var2.f1()) {
-                z = false;
-            } else {
-                z = false;
-                z2 = true;
-            }
-            if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && zk4Var.N)) {
-                z = true;
-            }
-            loaVar.c(db7Var2, z);
-            loaVar.getViewTreeObserver().addOnPreDrawListener(new f52(this, loaVar, db7Var2, z2, (byte) 2));
+        } catch (IOException e2) {
+            e = e2;
+            file = oc3Var;
         }
+        tk4Var = new tk4(this, w03Var);
+        Object obj2 = tk4Var.e;
+        i = tk4Var.h;
+        r13Var = r13.a;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        FrameLayout yb5Var;
-        FrameLayout frameLayout;
-        Context context = this.r;
-        if (i == 0) {
-            yb5Var = new yb5(context, null);
-        } else {
-            if (i != 1) {
-                if (i != 2) {
-                    frameLayout = new tk4(this, context);
-                } else {
-                    ro4 ro4Var = new ro4(context, null);
-                    byte b = this.s;
-                    if (b == 2 || b == 4) {
-                        ro4Var.setViewType(4);
-                    } else {
-                        ro4Var.setViewType(3);
-                    }
-                    ro4Var.setIsSingleCell(true);
-                    frameLayout = ro4Var;
-                }
-                return g37.h(frameLayout, frameLayout, -1, -2);
-            }
-            yb5Var = new loa(2, null, context);
-        }
-        frameLayout = yb5Var;
-        return g37.h(frameLayout, frameLayout, -1, -2);
+    @Override // gn2
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

@@ -1,43 +1,30 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w6d implements uf9 {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class w6d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ AudioManager b;
 
-    public /* synthetic */ w6d(Object obj, byte b) {
+    public /* synthetic */ w6d(AudioManager audioManager, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = audioManager;
     }
 
-    @Override // uf9
-    public final void c(int i, View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        AudioManager audioManager = this.b;
         switch (b) {
             case 0:
-                ((WallpapersListActivity) obj).E0(i);
+                VoIPService.lambda$onDestroy$95(audioManager);
                 break;
             default:
-                g7d g7dVar = (g7d) obj;
-                String M0 = ki6.M0(2131753724, null);
-                StringBuilder m = o40.m(M0, " ");
-                String[] strArr = WallpapersListActivity.k0;
-                m.append(ki6.M0(WallpapersListActivity.l0[i], strArr[i]));
-                SpannableString spannableString = new SpannableString(m.toString());
-                spannableString.setSpan(new ForegroundColorSpan(gyb.v0(null, gyb.v8, false)), M0.length(), spannableString.length(), 33);
-                WallpapersListActivity wallpapersListActivity = g7dVar.F;
-                wallpapersListActivity.K.setSearchFieldCaption(spannableString);
-                wallpapersListActivity.K.setSearchFieldHint(null);
-                wallpapersListActivity.K.P("", true);
-                g7dVar.n = strArr[i];
-                g7dVar.E("", true);
+                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
                 break;
         }
     }

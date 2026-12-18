@@ -1,31 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public class cg6 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class cg6 extends jic {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        jic.h(new cg6());
+    public cg6(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        ((dg6) view).set((ig6) kicVar.H);
+    public static cg6 a(int i, int i2) {
+        return new cg6(i, i2, -1, null, null);
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        dg6 dg6Var = new dg6(i, context, false);
-        dg6Var.setLayoutParams(new tg9(-2, -2));
-        return dg6Var;
-    }
-
-    @Override // jic
-    public final boolean e(kic kicVar, kic kicVar2) {
-        return kicVar.H == kicVar2.H;
+    public static cg6 b(int i, int i2, String str) {
+        return new cg6(i, -1, i2, null, str);
     }
 }

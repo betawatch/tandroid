@@ -1,126 +1,167 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Bitmap;
+import android.util.SparseArray;
+import android.view.Surface;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class v3b extends View implements zxb {
-    public final i4b a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class v3b implements dzc {
+    public final Context a;
+    public final ryc b;
+    public final rp2 c;
+    public final czc d;
+    public final Executor e;
+    public final boolean f;
+    public tyc g;
+    public dyb h;
+    public uz5 i;
+    public boolean j;
+    public volatile boolean k;
+    public int l;
 
-    public v3b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        hzb hzbVar = izb.a;
-        i4b i4bVar = new i4b(this, starGift, 60, 0.27f);
-        this.a = i4bVar;
-        i4bVar.L = (byte) 3;
-        ad0 ad0Var = new ad0((cyb) null);
-        ad0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(bm.M(30.0f));
-        imageReceiver.U(tLObject, ad0Var, null);
-        paint.setColor(gyb.v0(null, gyb.y6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -bm.M(8.0f));
-        path.lineTo(bm.M(6.166f), 0.0f);
-        path.lineTo(0.0f, bm.M(8.0f));
+    public v3b(Context context, ryc rycVar, rp2 rp2Var, czc czcVar, Executor executor, boolean z) {
+        this.a = context;
+        this.b = rycVar;
+        this.c = rp2Var;
+        this.d = czcVar;
+        this.e = executor;
+        xu4 xu4Var = uz5.b;
+        this.i = hp9.e;
+        this.f = z;
+        this.l = -1;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
-        int height = (getHeight() / 2) - bm.M(30.0f);
-        int M = bm.M(60.0f) + width;
-        int M2 = bm.M(60.0f) + height;
-        i4b i4bVar = this.a;
-        i4bVar.setBounds(width, height, M, M2);
-        i4bVar.draw(canvas);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (bm.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        float M3 = bm.M(60.0f);
-        float M4 = bm.M(60.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(bm.M(96.0f) + width, height, M3, M4);
-        imageReceiver.h(canvas, null);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_30));
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        Paint paint = this.d;
-        try {
-            int i = gyb.y6;
-            paint.setColor(gyb.v0(null, i, false));
-            paint.setColor(gyb.v0(null, i, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+    @Override // dzc
+    public final void d() {
+        tyc tycVar = this.g;
+        tycVar.getClass();
+        wi3 wi3Var = (wi3) tycVar;
+        yq9 yq9Var = wi3Var.v;
+        if (yq9Var == null) {
+            nhc.i("Replaying when enableReplayableCache is set to false");
+        } else {
+            if (yq9Var.j == 0) {
+                return;
+            }
+            wi3Var.g.f(new oi3(wi3Var, (byte) 0), true);
         }
     }
 
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // dzc
+    public final boolean f(int i) {
+        this.g.getClass();
+        return ((wi3) this.g).g();
     }
 
-    public v3b(Context context, TL_stars.StarGift starGift) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        hzb hzbVar = izb.a;
-        i4b i4bVar = new i4b(this, starGift, 60, 0.27f);
-        this.a = i4bVar;
-        i4bVar.L = (byte) 3;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(bm.M(30.0f));
-        imageReceiver.g0(oia.a(60, "fragment"));
-        paint.setColor(gyb.v0(null, gyb.y6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.M(2.33f));
-        path.rewind();
-        path.moveTo(0.0f, -bm.M(8.0f));
-        path.lineTo(bm.M(6.166f), 0.0f);
-        path.lineTo(0.0f, bm.M(8.0f));
+    @Override // dzc
+    public final void flush() {
+        this.g.getClass();
+        ((wi3) this.g).e();
+    }
+
+    @Override // dzc
+    public final int g(int i) {
+        this.g.getClass();
+        pu2 pu2Var = (pu2) ((wi3) this.g).f.j;
+        if (pu2Var != null) {
+            return pu2Var.g();
+        }
+        return 0;
+    }
+
+    @Override // dzc
+    public final void h(List list) {
+        this.i = uz5.q(list);
+    }
+
+    @Override // dzc
+    public final void i(int i) {
+        nif.q(this.g == null && !this.j);
+        nif.p("This VideoGraph supports only one input.", this.l == -1);
+        this.l = i;
+        tyc a = this.b.a(this.a, this.c, this.f, new mk2(this));
+        this.g = a;
+        dyb dybVar = this.h;
+        if (dybVar != null) {
+            ((wi3) a).j(dybVar);
+        }
+    }
+
+    @Override // dzc
+    public final Surface j(int i) {
+        this.g.getClass();
+        SparseArray sparseArray = (SparseArray) ((wi3) this.g).f.h;
+        String str = ovc.a;
+        nif.q(sparseArray.indexOfKey(1) >= 0);
+        return ((s16) sparseArray.get(1)).a.f();
+    }
+
+    @Override // dzc
+    public final void k(long j) {
+        this.g.getClass();
+        wi3 wi3Var = (wi3) this.g;
+        nif.p("Calling this method is not allowed when renderFramesAutomatically is enabled", !wi3Var.j);
+        wi3Var.g.g(new hi3(wi3Var, j, (byte) 1));
+    }
+
+    @Override // dzc
+    public final void l(int i, int i2, ew4 ew4Var, List list, long j) {
+        this.g.getClass();
+        tyc tycVar = this.g;
+        sz5 sz5Var = new sz5(4);
+        sz5Var.d(list);
+        sz5Var.d(this.i);
+        ((wi3) tycVar).h(i2, j, ew4Var, sz5Var.g());
+    }
+
+    @Override // dzc
+    public final void m(jsf jsfVar) {
+        nif.e("SingleInputVideoGraph does not use VideoCompositor, and therefore cannot apply VideoCompositorSettings", jsfVar.equals(jsf.e));
+    }
+
+    @Override // dzc
+    public final boolean n(int i, Bitmap bitmap, gx2 gx2Var) {
+        this.g.getClass();
+        return ((wi3) this.g).f(bitmap, gx2Var);
+    }
+
+    @Override // dzc
+    public final boolean o() {
+        return this.k;
+    }
+
+    @Override // dzc
+    public final void p(dyb dybVar) {
+        this.h = dybVar;
+        tyc tycVar = this.g;
+        if (tycVar != null) {
+            ((wi3) tycVar).j(dybVar);
+        }
+    }
+
+    @Override // dzc
+    public final void q(int i) {
+        this.g.getClass();
+        ((wi3) this.g).k();
+    }
+
+    @Override // dzc
+    public final void release() {
+        if (this.j) {
+            return;
+        }
+        tyc tycVar = this.g;
+        if (tycVar != null) {
+            ((wi3) tycVar).i();
+        }
+        this.j = true;
+    }
+
+    @Override // dzc
+    public final void e() {
     }
 }

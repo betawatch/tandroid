@@ -1,58 +1,77 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ij6 implements hra {
-    public final /* synthetic */ qj6 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ij6 extends BaseAdapter {
+    public int a = -1;
+    public final /* synthetic */ jj6 b;
 
-    public ij6(qj6 qj6Var) {
-        this.a = qj6Var;
+    public ij6(jj6 jj6Var) {
+        this.b = jj6Var;
+        a();
     }
 
-    @Override // hra
-    public final void W() {
-        qj6 qj6Var = this.a;
-        jj6 jj6Var = qj6Var.R0;
-        int Y = jj6Var == null ? 0 : jj6Var.Y(8);
-        qj6Var.S0.setText(ki6.G(Y, "LocationStories", new Object[0]));
-        gj6 gj6Var = qj6Var.Q;
-        boolean z = Y > 0;
-        if (gj6Var.a0 != z) {
-            gj6Var.a0 = z;
-            gj6Var.f();
-            qj6Var.R.B0(0, bm.M(200.0f), null);
+    public final void a() {
+        de7 de7Var = this.b.c;
+        he7 he7Var = de7Var.v;
+        if (he7Var != null) {
+            de7Var.i();
+            ArrayList arrayList = de7Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((he7) arrayList.get(i)) == he7Var) {
+                    this.a = i;
+                    return;
+                }
+            }
         }
+        this.a = -1;
     }
 
-    @Override // hra
-    public final boolean Y() {
-        return false;
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final he7 getItem(int i) {
+        de7 de7Var = this.b.c;
+        de7Var.i();
+        ArrayList arrayList = de7Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (he7) arrayList.get(i);
     }
 
-    @Override // hra
-    public final gg9 d() {
-        return this.a.R;
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        de7 de7Var = this.b.c;
+        de7Var.i();
+        int size = de7Var.j.size();
+        return this.a < 0 ? size : size - 1;
     }
 
-    @Override // hra
-    public final TLRPC.Chat f() {
-        return null;
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
     }
 
-    @Override // hra
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
+        }
+        ((ze7) view).a(getItem(i));
+        return view;
     }
 
-    @Override // hra
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // hra
-    public final void K() {
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

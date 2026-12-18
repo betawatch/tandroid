@@ -12,7 +12,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityNodeProvider;
 import android.widget.Button;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public abstract class m4 extends AccessibilityNodeProvider {
     public final o4 a;
@@ -61,7 +61,7 @@ public abstract class m4 extends AccessibilityNodeProvider {
                 text = staticLayout.getText();
             }
             text = null;
-        } else if (o4Var2.S) {
+        } else if (o4Var2.V) {
             StaticLayout staticLayout2 = o4Var2.h;
             if (staticLayout2 != null) {
                 text = staticLayout2.getText();
@@ -85,9 +85,9 @@ public abstract class m4 extends AccessibilityNodeProvider {
         obtain2.setParent(o4Var);
         Rect rect = this.c;
         if (i == 0) {
-            rect.set(o4Var2.N);
+            rect.set(o4Var2.Q);
         } else if (i == 1) {
-            rect.set(o4Var2.O);
+            rect.set(o4Var2.R);
         } else {
             rect.setEmpty();
         }
@@ -110,14 +110,14 @@ public abstract class m4 extends AccessibilityNodeProvider {
         if (i2 != 16) {
             return false;
         }
-        n4 n4Var = ((l4) this).g.R;
+        n4 n4Var = ((l4) this).g.U;
         if (n4Var != null) {
             if (i == 0) {
-                ((yuc) n4Var).a();
+                ((g5d) n4Var).a();
                 return true;
             }
             if (i == 1) {
-                ((yuc) n4Var).b();
+                ((g5d) n4Var).b();
             }
         }
         return true;

@@ -1,129 +1,72 @@
 // default package
 
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class p1c {
-    public static final /* synthetic */ long b = cy.a.objectFieldOffset(p1c.class.getDeclaredField("_size$volatile"));
-    private volatile /* synthetic */ int _size$volatile;
-    public b84[] a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class p1c extends TextView {
+    public final q1c a;
+    public boolean b;
+    public boolean c;
 
-    public final void a(b84 b84Var) {
-        b84Var.d((c84) this);
-        b84[] b84VarArr = this.a;
-        if (b84VarArr == null) {
-            b84VarArr = new b84[4];
-            this.a = b84VarArr;
-        } else if (b() >= b84VarArr.length) {
-            b84VarArr = (b84[]) Arrays.copyOf(b84VarArr, b() << 1);
-            this.a = b84VarArr;
-        }
-        int b2 = b();
-        cy.a.putIntVolatile(this, b, b2 + 1);
-        b84VarArr[b2] = b84Var;
-        b84Var.b = b2;
-        e(b2);
+    public p1c(q1c q1cVar, String str) {
+        super(q1cVar.getContext());
+        this.a = q1cVar;
+        f6c f6cVar = q1cVar.a;
+        setPadding(cm.M(12.66f), cm.M(9.33f), cm.M(12.66f), cm.M(9.33f));
+        m7c.X(this, j6c.A6, f6cVar);
+        setTypeface(cm.o());
+        setTextSize(1, 14.0f);
+        setText(str);
     }
 
-    public final int b() {
-        return cy.a.getIntVolatile(this, b);
-    }
-
-    public final void c(b84 b84Var) {
-        synchronized (this) {
-            if (b84Var.b() != null) {
-                d(b84Var.b);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.b;
+        q1c q1cVar = this.a;
+        if (z || this.c) {
+            canvas2 = canvas;
+            float M = cm.M(10.0f);
+            float[] fArr = q1cVar.c;
+            float f = q1cVar.h;
+            float f2 = this.b ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            fArr[3] = 0.0f;
+            fArr[2] = 0.0f;
+            fArr[5] = 0.0f;
+            fArr[4] = 0.0f;
+            if (!this.c) {
+                M = 0.0f;
             }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = q1cVar.b;
+            path.rewind();
+            RectF rectF = cm.P;
+            rectF.set(f, f, getWidth() + f, ((this.c ? -1 : 1) * f) + getHeight());
+            path2 = q1cVar.b;
+            path2.addRoundRect(rectF, q1cVar.c, Path.Direction.CW);
+            path3 = q1cVar.b;
+            canvas2.drawPath(path3, q1cVar.d);
+            path4 = q1cVar.b;
+            canvas2.drawPath(path4, q1cVar.e);
+        } else {
+            float f3 = q1cVar.h;
+            float f4 = q1cVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f3, f3, getWidth() + f4, getHeight() + f4, q1cVar.d);
+            float f5 = q1cVar.h;
+            canvas2.drawRect(f5, f5, getWidth() + f4, getHeight() + f4, q1cVar.e);
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0061, code lost:
-    
-        if (r5.compareTo(r6) >= 0) goto L15;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final b84 d(int i) {
-        Object[] objArr = this.a;
-        objArr.getClass();
-        cy.a.putIntVolatile(this, b, b() - 1);
-        if (i < b()) {
-            f(i, b());
-            int i2 = (i - 1) / 2;
-            if (i > 0) {
-                b84 b84Var = objArr[i];
-                b84Var.getClass();
-                Object obj = objArr[i2];
-                obj.getClass();
-                if (b84Var.compareTo(obj) < 0) {
-                    f(i, i2);
-                    e(i2);
-                }
-            }
-            while (true) {
-                int i3 = i << 1;
-                int i4 = i3 + 1;
-                if (i4 >= b()) {
-                    break;
-                }
-                Object[] objArr2 = this.a;
-                objArr2.getClass();
-                int i5 = i3 + 2;
-                if (i5 < b()) {
-                    Comparable comparable = objArr2[i5];
-                    comparable.getClass();
-                    Object obj2 = objArr2[i4];
-                    obj2.getClass();
-                }
-                i5 = i4;
-                Comparable comparable2 = objArr2[i];
-                comparable2.getClass();
-                Comparable comparable3 = objArr2[i5];
-                comparable3.getClass();
-                if (comparable2.compareTo(comparable3) <= 0) {
-                    break;
-                }
-                f(i, i5);
-                i = i5;
-            }
-        }
-        b84 b84Var2 = objArr[b()];
-        b84Var2.getClass();
-        b84Var2.d(null);
-        b84Var2.b = -1;
-        objArr[b()] = null;
-        return b84Var2;
-    }
-
-    public final void e(int i) {
-        while (i > 0) {
-            b84[] b84VarArr = this.a;
-            b84VarArr.getClass();
-            int i2 = (i - 1) / 2;
-            b84 b84Var = b84VarArr[i2];
-            b84Var.getClass();
-            b84 b84Var2 = b84VarArr[i];
-            b84Var2.getClass();
-            if (b84Var.compareTo(b84Var2) <= 0) {
-                return;
-            }
-            f(i, i2);
-            i = i2;
-        }
-    }
-
-    public final void f(int i, int i2) {
-        b84[] b84VarArr = this.a;
-        b84VarArr.getClass();
-        b84 b84Var = b84VarArr[i2];
-        b84Var.getClass();
-        b84 b84Var2 = b84VarArr[i];
-        b84Var2.getClass();
-        b84VarArr[i] = b84Var;
-        b84VarArr[i2] = b84Var2;
-        b84Var.b = i;
-        b84Var2.b = i2;
+        super.onDraw(canvas2);
     }
 }

@@ -1,226 +1,326 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Intro;
-import org.telegram.messenger.beta.R;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
+import java.io.InterruptedIOException;
+import java.io.RandomAccessFile;
+import java.net.HttpURLConnection;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.net.URL;
+import java.net.UnknownHostException;
+import java.util.List;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ky5 extends ur3 {
-    public static final /* synthetic */ int E = 0;
-    public final SurfaceTexture a;
-    public EGL10 b;
-    public EGLDisplay c;
-    public EGLConfig d;
-    public EGLContext e;
-    public EGLSurface f;
-    public boolean h;
-    public final int[] n;
-    public float r;
-    public long s;
-    public final j95 w;
-    public final ex3 x;
-    public final /* synthetic */ ly5 y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ky5 extends AsyncTask {
+    public final dy5 a;
+    public RandomAccessFile b;
+    public long c;
+    public long d;
+    public boolean e;
+    public final String f;
+    public HttpURLConnection g;
+    public final /* synthetic */ py5 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ky5(ly5 ly5Var, SurfaceTexture surfaceTexture) {
-        super("EGLThread", true);
-        this.y = ly5Var;
-        this.n = new int[24];
-        this.w = new j95((byte) 14);
-        this.x = new ex3(this, (byte) 17);
-        this.a = surfaceTexture;
+    public ky5(py5 py5Var, dy5 dy5Var, String str) {
+        this.h = py5Var;
+        this.e = true;
+        this.a = dy5Var;
+        this.c = 0L;
+        this.f = str;
     }
 
-    public final void a(int i, int i2, int i3, boolean z) {
-        Drawable drawable = this.y.getParentActivity().getResources().getDrawable(i);
-        if (drawable instanceof BitmapDrawable) {
-            int[] iArr = this.n;
-            if (z) {
-                GLES20.glDeleteTextures(1, iArr, i2);
-                GLES20.glGenTextures(1, iArr, i2);
-            }
-            Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-            GLES20.glBindTexture(3553, iArr[i2]);
-            GLES20.glTexParameteri(3553, 10241, 9729);
-            GLES20.glTexParameteri(3553, 10240, 9729);
-            GLES20.glTexParameteri(3553, 10242, 33071);
-            GLES20.glTexParameteri(3553, 10243, 33071);
-            if (i3 == 0) {
-                GLUtils.texImage2D(3553, 0, bitmap, 0);
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.d;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
                 return;
             }
-            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint(5);
-            paint.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-            GLUtils.texImage2D(3553, 0, createBitmap, 0);
-            createBitmap.recycle();
         }
+        this.d = elapsedRealtime;
+        Utilities.d.b(new jy5(this, j, j2, (byte) 0));
     }
 
-    public final void b(gz4 gz4Var, int i, boolean z) {
-        int[] iArr = this.n;
-        if (z) {
-            GLES20.glDeleteTextures(1, iArr, i);
-            GLES20.glGenTextures(1, iArr, i);
-        }
-        Bitmap bitmap = (Bitmap) gz4Var.n(null);
-        GLES20.glBindTexture(3553, iArr[i]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLUtils.texImage2D(3553, 0, bitmap, 0);
-        bitmap.recycle();
-    }
-
-    public final void c() {
-        int[] iArr = this.n;
-        Intro.setPowerfulTextures(iArr[17], iArr[18], iArr[16], iArr[15]);
-    }
-
-    public final void d() {
-        int[] iArr = this.n;
-        Intro.setTelegramTextures(iArr[22], iArr[21], iArr[23]);
-    }
-
-    public final void finish() {
-        if (this.f != null) {
-            EGL10 egl10 = this.b;
-            EGLDisplay eGLDisplay = this.c;
-            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
-            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
-            this.b.eglDestroySurface(this.c, this.f);
-            this.f = null;
-        }
-        EGLContext eGLContext = this.e;
-        if (eGLContext != null) {
-            this.b.eglDestroyContext(this.c, eGLContext);
-            this.e = null;
-        }
-        EGLDisplay eGLDisplay2 = this.c;
-        if (eGLDisplay2 != null) {
-            this.b.eglTerminate(eGLDisplay2);
-            this.c = null;
-        }
-    }
-
-    @Override // ur3, java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        this.b = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
-        this.c = eglGetDisplay;
-        boolean z = false;
-        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-            if (o21.a) {
-                o40.x(this.b, new StringBuilder("eglGetDisplay failed "));
-            }
-            finish();
-        } else if (this.b.eglInitialize(eglGetDisplay, new int[2])) {
-            int[] iArr = new int[1];
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            ly5 ly5Var = this.y;
-            if (!this.b.eglChooseConfig(this.c, d64.k(ly5Var.getParentActivity()).h() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12326, 0, 12338, 1, 12337, 2, 12344}, eGLConfigArr, 1, iArr)) {
-                if (o21.a) {
-                    o40.x(this.b, new StringBuilder("eglChooseConfig failed "));
+    /* JADX WARN: Can't wrap try/catch for region: R(17:0|1|(7:99|100|(1:145)|104|(1:106)|107|(15:109|111|112|4|(6:34|35|(1:43)|45|(3:49|50|(1:58))|(4:63|64|65|(4:68|69|(3:71|(3:73|74|75)(1:77)|76)(3:78|79|(4:81|82|(1:84)|86))|66)))|6|7|(1:9)|11|12|(1:14)|(2:26|27)|(1:22)|23|24))|3|4|(0)|6|7|(0)|11|12|(0)|(0)|(3:18|20|22)|23|24|(1:(0))) */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x018b, code lost:
+    
+        r2 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x018c, code lost:
+    
+        pj4.g(r2, true);
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0193 A[Catch: all -> 0x0196, TRY_LEAVE, TryCatch #3 {all -> 0x0196, blocks: (B:12:0x018f, B:14:0x0193), top: B:11:0x018f }] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x01a2  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0198 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00eb A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0185 A[Catch: all -> 0x018b, TRY_LEAVE, TryCatch #5 {all -> 0x018b, blocks: (B:7:0x0181, B:9:0x0185), top: B:6:0x0181 }] */
+    @Override // android.os.AsyncTask
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object doInBackground(Object[] objArr) {
+        InputStream inputStream;
+        boolean z;
+        InputStream inputStream2;
+        int i;
+        vid vidVar;
+        HttpURLConnection httpURLConnection;
+        List<String> list;
+        String str;
+        int responseCode;
+        File file;
+        HttpURLConnection httpURLConnection2;
+        RandomAccessFile randomAccessFile;
+        boolean isCancelled = isCancelled();
+        dy5 dy5Var = this.a;
+        boolean z2 = false;
+        z2 = false;
+        z2 = false;
+        z2 = false;
+        z2 = false;
+        z2 = false;
+        if (!isCancelled) {
+            try {
+                String str2 = dy5Var.i.g;
+                if ((str2.startsWith("https://static-maps") || str2.startsWith("https://maps.googleapis")) && (((i = ep7.s1(dy5Var.o).k3) == 3 || i == 4) && (vidVar = (vid) this.h.A.get(str2)) != null)) {
+                    TLRPC.TL_upload_getWebFile tL_upload_getWebFile = new TLRPC.TL_upload_getWebFile();
+                    tL_upload_getWebFile.location = vidVar.b;
+                    tL_upload_getWebFile.offset = 0;
+                    tL_upload_getWebFile.limit = 0;
+                    ConnectionsManager.getInstance(dy5Var.o).sendRequest(tL_upload_getWebFile, new hi2(z2 ? (byte) 1 : (byte) 0));
                 }
-                finish();
-            } else if (iArr[0] > 0) {
-                EGLConfig eGLConfig = eGLConfigArr[0];
-                this.d = eGLConfig;
-                EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 2, 12344});
-                this.e = eglCreateContext;
-                if (eglCreateContext == null) {
-                    if (o21.a) {
-                        o40.x(this.b, new StringBuilder("eglCreateContext failed "));
-                    }
-                    finish();
-                } else {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (surfaceTexture != null) {
-                        EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, this.d, surfaceTexture, null);
-                        this.f = eglCreateWindowSurface;
-                        if (eglCreateWindowSurface == null || eglCreateWindowSurface == EGL10.EGL_NO_SURFACE) {
-                            if (o21.a) {
-                                o40.x(this.b, new StringBuilder("createWindowSurface failed "));
-                            }
-                            finish();
-                        } else if (this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.e)) {
-                            int[] iArr2 = this.n;
-                            GLES20.glGenTextures(23, iArr2, 0);
-                            a(R.drawable.intro_fast_arrow_shadow, 0, 0, false);
-                            a(R.drawable.intro_fast_arrow, 1, 0, false);
-                            a(R.drawable.intro_fast_body, 2, 0, false);
-                            a(R.drawable.intro_fast_spiral, 3, 0, false);
-                            a(R.drawable.intro_ic_bubble_dot, 4, 0, false);
-                            a(R.drawable.intro_ic_bubble, 5, 0, false);
-                            a(R.drawable.intro_ic_cam_lens, 6, 0, false);
-                            a(R.drawable.intro_ic_cam, 7, 0, false);
-                            a(R.drawable.intro_ic_pencil, 8, 0, false);
-                            a(R.drawable.intro_ic_pin, 9, 0, false);
-                            a(R.drawable.intro_ic_smile_eye, 10, 0, false);
-                            a(R.drawable.intro_ic_smile, 11, 0, false);
-                            a(R.drawable.intro_ic_videocam, 12, 0, false);
-                            a(R.drawable.intro_knot_down, 13, 0, false);
-                            a(R.drawable.intro_knot_up, 14, 0, false);
-                            a(R.drawable.intro_powerful_infinity_white, 15, 0, false);
-                            a(R.drawable.intro_powerful_infinity, 16, 0, false);
-                            a(R.drawable.intro_powerful_mask, 17, gyb.v0(null, gyb.X5, false), false);
-                            a(R.drawable.intro_powerful_star, 18, 0, false);
-                            a(R.drawable.intro_private_door, 19, 0, false);
-                            a(R.drawable.intro_private_screw, 20, 0, false);
-                            a(R.drawable.intro_tg_plane, 21, 0, false);
-                            b(new j95((byte) 15), 22, false);
-                            b(this.w, 23, false);
-                            d();
-                            c();
-                            Intro.setPrivateTextures(iArr2[19], iArr2[20]);
-                            Intro.setFreeTextures(iArr2[14], iArr2[13]);
-                            Intro.setFastTextures(iArr2[2], iArr2[3], iArr2[1], iArr2[0]);
-                            Intro.setIcTextures(iArr2[4], iArr2[5], iArr2[6], iArr2[7], iArr2[8], iArr2[9], iArr2[10], iArr2[11], iArr2[12]);
-                            Intro.onSurfaceCreated();
-                            ly5Var.K = System.currentTimeMillis() - 1000;
-                            z = true;
-                        } else {
-                            if (o21.a) {
-                                o40.x(this.b, new StringBuilder("eglMakeCurrent failed "));
-                            }
-                            finish();
+                String str3 = this.f;
+                if (str3 != null) {
+                    str2 = str3;
+                }
+                HttpURLConnection httpURLConnection3 = (HttpURLConnection) new URL(str2).openConnection();
+                this.g = httpURLConnection3;
+                httpURLConnection3.addRequestProperty("User-Agent", "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A5297c Safari/602.1");
+                this.g.setConnectTimeout(5000);
+                this.g.setReadTimeout(5000);
+                this.g.setInstanceFollowRedirects(true);
+            } catch (Throwable th) {
+                th = th;
+                inputStream = null;
+            }
+            if (!isCancelled()) {
+                this.g.connect();
+                inputStream2 = this.g.getInputStream();
+                try {
+                    this.b = new RandomAccessFile(dy5Var.q, "rws");
+                } catch (Throwable th2) {
+                    inputStream = inputStream2;
+                    th = th2;
+                    if (th instanceof SocketTimeoutException) {
+                        if (a.r()) {
+                            this.e = false;
                         }
-                    } else {
-                        finish();
+                    } else if (th instanceof UnknownHostException) {
+                        this.e = false;
+                    } else if (th instanceof SocketException) {
+                        if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
+                            this.e = false;
+                        }
+                    } else if (th instanceof FileNotFoundException) {
+                        this.e = false;
+                    } else if (!(th instanceof InterruptedIOException)) {
+                        z = true;
+                        pj4.g(th, z);
+                        inputStream2 = inputStream;
+                        if (!isCancelled()) {
+                        }
+                        randomAccessFile = this.b;
+                        if (randomAccessFile != null) {
+                        }
+                        httpURLConnection2 = this.g;
+                        if (httpURLConnection2 != null) {
+                        }
+                        if (inputStream2 != null) {
+                        }
+                        if (z2) {
+                        }
+                        return Boolean.valueOf(z2);
+                    }
+                    z = false;
+                    pj4.g(th, z);
+                    inputStream2 = inputStream;
+                    if (!isCancelled()) {
+                    }
+                    randomAccessFile = this.b;
+                    if (randomAccessFile != null) {
+                    }
+                    httpURLConnection2 = this.g;
+                    if (httpURLConnection2 != null) {
+                    }
+                    if (inputStream2 != null) {
+                    }
+                    if (z2) {
+                    }
+                    return Boolean.valueOf(z2);
+                }
+                if (!isCancelled()) {
+                    try {
+                        HttpURLConnection httpURLConnection4 = this.g;
+                        if (httpURLConnection4 != null && (responseCode = httpURLConnection4.getResponseCode()) != 200 && responseCode != 202 && responseCode != 304) {
+                            this.e = false;
+                        }
+                    } catch (Exception e) {
+                        pj4.g(e, false);
+                    }
+                    if (this.c == 0 && (httpURLConnection = this.g) != null) {
+                        try {
+                            Map<String, List<String>> headerFields = httpURLConnection.getHeaderFields();
+                            if (headerFields != null && (list = headerFields.get("content-Length")) != null && !list.isEmpty() && (str = list.get(0)) != null) {
+                                this.c = Utilities.z(str).intValue();
+                            }
+                        } catch (Exception e2) {
+                            pj4.g(e2, true);
+                        }
+                    }
+                    if (inputStream2 != null) {
+                        try {
+                            byte[] bArr = new byte[TLObject.FLAG_13];
+                            int i2 = 0;
+                            while (!isCancelled()) {
+                                try {
+                                    int read = inputStream2.read(bArr);
+                                    if (read > 0) {
+                                        i2 += read;
+                                        this.b.write(bArr, 0, read);
+                                        long j = this.c;
+                                        if (j != 0) {
+                                            a(i2, j);
+                                        }
+                                    } else if (read == -1) {
+                                        try {
+                                            long j2 = this.c;
+                                            if (j2 != 0) {
+                                                a(j2, j2);
+                                            }
+                                            z2 = true;
+                                        } catch (Exception e3) {
+                                            e = e3;
+                                            z2 = true;
+                                            pj4.g(e, true);
+                                            randomAccessFile = this.b;
+                                            if (randomAccessFile != null) {
+                                            }
+                                            httpURLConnection2 = this.g;
+                                            if (httpURLConnection2 != null) {
+                                            }
+                                            if (inputStream2 != null) {
+                                            }
+                                            if (z2) {
+                                            }
+                                            return Boolean.valueOf(z2);
+                                        } catch (Throwable th3) {
+                                            th = th3;
+                                            z2 = true;
+                                            pj4.g(th, true);
+                                            randomAccessFile = this.b;
+                                            if (randomAccessFile != null) {
+                                            }
+                                            httpURLConnection2 = this.g;
+                                            if (httpURLConnection2 != null) {
+                                            }
+                                            if (inputStream2 != null) {
+                                            }
+                                            if (z2) {
+                                            }
+                                            return Boolean.valueOf(z2);
+                                        }
+                                    }
+                                } catch (Exception e4) {
+                                    e = e4;
+                                }
+                            }
+                        } catch (Throwable th4) {
+                            th = th4;
+                        }
                     }
                 }
-            } else {
-                if (o21.a) {
-                    cg4.d("eglConfig not initialized");
+                randomAccessFile = this.b;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                    this.b = null;
                 }
-                finish();
+                httpURLConnection2 = this.g;
+                if (httpURLConnection2 != null) {
+                    httpURLConnection2.disconnect();
+                }
+                if (inputStream2 != null) {
+                    try {
+                        inputStream2.close();
+                    } catch (Throwable th5) {
+                        pj4.g(th5, true);
+                    }
+                }
+                if (z2 && (file = dy5Var.q) != null && !file.renameTo(dy5Var.p)) {
+                    dy5Var.p = dy5Var.q;
+                }
+                return Boolean.valueOf(z2);
             }
-        } else {
-            if (o21.a) {
-                o40.x(this.b, new StringBuilder("eglInitialize failed "));
-            }
-            finish();
         }
-        this.h = z;
-        super.run();
+        inputStream2 = null;
+        if (!isCancelled()) {
+        }
+        randomAccessFile = this.b;
+        if (randomAccessFile != null) {
+        }
+        httpURLConnection2 = this.g;
+        if (httpURLConnection2 != null) {
+        }
+        if (inputStream2 != null) {
+        }
+        if (z2) {
+            dy5Var.p = dy5Var.q;
+        }
+        return Boolean.valueOf(z2);
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onCancelled() {
+        this.h.s.c(new hy5(this, (byte) 0), this.a.a ? 1L : 0L);
+        Utilities.d.b(new hy5(this, (byte) 1));
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Boolean bool = (Boolean) obj;
+        byte b = 0;
+        if (bool.booleanValue() || !this.e) {
+            py5 py5Var = this.h;
+            dy5 dy5Var = this.a;
+            String str = dy5Var.e;
+            File file = dy5Var.p;
+            ThreadLocal threadLocal = py5.I;
+            py5Var.s.b(new wy2(py5Var, str, 0, file, (byte) 1));
+        } else {
+            py5 py5Var2 = this.h;
+            String str2 = this.a.e;
+            ThreadLocal threadLocal2 = py5.I;
+            py5Var2.s.b(new tx5(py5Var2, str2, b));
+        }
+        Utilities.d.b(new iy5(this, bool, b));
+        this.h.s.c(new hy5(this, (byte) 2), this.a.a ? 1L : 0L);
+    }
+
+    public ky5(py5 py5Var, dy5 dy5Var, long j) {
+        this.h = py5Var;
+        this.e = true;
+        this.a = dy5Var;
+        this.c = j;
     }
 }

@@ -1,23 +1,28 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class yve {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = h16.a;
-            if (num == null || num.intValue() >= 19) {
-                th.addSuppressed(th2);
-                return;
-            }
-            Method method = co8.a;
-            if (method != null) {
-                method.invoke(th, th2);
-            }
-        }
+public final class yve extends c4 implements eu9 {
+    public static final Parcelable.Creator<yve> CREATOR = new roe(20);
+    public final Status a;
+
+    public yve(Status status) {
+        this.a = status;
+    }
+
+    @Override // eu9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 1, this.a, i);
+        hkf.s(parcel, r);
     }
 }

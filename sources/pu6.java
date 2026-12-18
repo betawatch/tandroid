@@ -1,55 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ru6 b;
-    public final /* synthetic */ int c;
+import java.io.File;
+import java.io.FileInputStream;
 
-    public /* synthetic */ pu6(ru6 ru6Var, int i, byte b) {
-        this.a = b;
-        this.b = ru6Var;
-        this.c = i;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class pu6 extends FileInputStream {
+    public final long a;
+
+    public pu6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j <= 0 || skip(j) == j) {
+            return;
+        }
+        cq4.i("BoundedInputStream failed to skip");
+        throw null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ru6 ru6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    ru6Var.b.o(i);
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    ru6Var.b.o(i);
-                    break;
-                } catch (Exception e2) {
-                    cg4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    ru6Var.b.o(i);
-                    break;
-                } catch (Exception e3) {
-                    cg4.g(e3, true);
-                    return;
-                }
-            default:
-                try {
-                    ru6Var.b.o(i);
-                    break;
-                } catch (Exception e4) {
-                    cg4.g(e4, true);
-                }
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
+        }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
+        }
+        return super.read();
     }
 }

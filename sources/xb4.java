@@ -1,97 +1,74 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayDeque;
+import android.media.MediaCodec;
+import android.media.metrics.LogSessionId;
+import j$.util.Objects;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class xb4 implements Application.ActivityLifecycleCallbacks {
-    public final ArrayDeque a = new ArrayDeque(10);
+public final class xb4 extends yb4 {
+    public final p97 Z;
+    public final LogSessionId a0;
+    public boolean b0;
 
-    public final void a(Intent intent) {
-        ArrayDeque arrayDeque = this.a;
-        Bundle bundle = null;
-        try {
-            Bundle extras = intent.getExtras();
-            if (extras != null) {
-                String string = extras.getString("google.message_id");
-                if (string == null) {
-                    string = extras.getString("message_id");
+    public xb4(p97 p97Var, mk2 mk2Var, my myVar, LogSessionId logSessionId) {
+        super(1, mk2Var, myVar);
+        this.Z = p97Var;
+        this.a0 = logSessionId;
+    }
+
+    @Override // yb4
+    public final boolean L() {
+        xd3 b = this.O.b();
+        if (b != null) {
+            if (!this.b0) {
+                if (this.P.e()) {
+                    ByteBuffer byteBuffer = b.c;
+                    byteBuffer.getClass();
+                    byteBuffer.limit(0);
+                    b.addFlag(4);
+                    this.Q = this.O.g();
+                    return false;
                 }
-                if (!TextUtils.isEmpty(string)) {
-                    if (arrayDeque.contains(string)) {
-                        return;
-                    } else {
-                        arrayDeque.add(string);
-                    }
-                }
-                bundle = extras.getBundle("gcm.n.analytics_data");
-            }
-        } catch (RuntimeException e) {
-            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
-        }
-        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
-            if (bundle != null) {
-                if ("1".equals(bundle.getString("google.c.a.tc"))) {
-                    if (jm4.c().b(lk.class) != null) {
-                        rfc.e();
-                        return;
-                    } else {
-                        if (Log.isLoggable("FirebaseMessaging", 3)) {
-                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
-                        }
-                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
-                    }
-                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
+                ByteBuffer d = this.P.d();
+                if (d != null) {
+                    b.c(d.limit());
+                    b.c.put(d).flip();
+                    we3 we3Var = this.P;
+                    MediaCodec.BufferInfo bufferInfo = we3Var.g(false) ? we3Var.a : null;
+                    bufferInfo.getClass();
+                    b.e = bufferInfo.presentationTimeUs;
+                    b.setFlags(bufferInfo.flags);
+                    this.P.j();
+                    this.b0 = true;
                 }
             }
-            f5f.c("_no", bundle);
+            if (this.O.g()) {
+                this.b0 = false;
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        Intent intent = activity.getIntent();
-        if (intent == null) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT <= 25) {
-            new Handler(Looper.getMainLooper()).post(new a34(this, intent, (byte) 12));
-        } else {
-            a(intent);
-        }
+    @Override // yb4
+    public final void M(ew4 ew4Var) {
+        nif.f(!U(ew4Var));
+        LogSessionId logSessionId = this.a0;
+        p97 p97Var = this.Z;
+        we3 b = ((f63) p97Var.b).b(ud.d(ew4Var), ew4Var, null, false, logSessionId);
+        p97Var.c = b.c();
+        this.P = b;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
+    @Override // yb4
+    public final boolean U(ew4 ew4Var) {
+        return Objects.equals(ew4Var.t, "audio/raw") && ovc.P(ew4Var.Q);
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    @Override // qi0
+    public final String i() {
+        return "ExoAssetLoaderAudioRenderer";
     }
 }

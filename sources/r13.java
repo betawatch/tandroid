@@ -1,6 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class r13 {
+public final class r13 {
+    public static final r13 a;
+    public static final /* synthetic */ r13[] b;
+
+    static {
+        r13 r13Var = new r13("COROUTINE_SUSPENDED", 0);
+        a = r13Var;
+        b = new r13[]{r13Var, new r13("UNDECIDED", 1), new r13("RESUMED", 2)};
+    }
+
+    public static r13 valueOf(String str) {
+        return (r13) Enum.valueOf(r13.class, str);
+    }
+
+    public static r13[] values() {
+        return (r13[]) b.clone();
+    }
 }

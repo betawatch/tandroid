@@ -1,49 +1,26 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public enum tw5 {
+    c(-15431455, "BLUE"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class tw5 implements uw5 {
-    public final InputContentInfo a;
+    public final int a;
+    public final int b;
 
-    public tw5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
-
-    @Override // uw5
-    public final Uri e() {
-        return this.a.getContentUri();
-    }
-
-    @Override // uw5
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    @Override // uw5
-    public final void h() {
-        this.a.requestPermission();
-    }
-
-    @Override // uw5
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
-
-    @Override // uw5
-    public final Object j() {
-        return this.a;
-    }
-
-    @Override // uw5
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public tw5(Object obj) {
-        this.a = (InputContentInfo) obj;
+    tw5(int i, String str) {
+        this.a = r2;
+        this.b = i;
     }
 }

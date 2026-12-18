@@ -3,37 +3,37 @@ package android.support.v4.media.session;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class MediaSessionCompat$Token implements Parcelable {
-    public static final Parcelable.Creator<MediaSessionCompat$Token> CREATOR = new t37(3);
+    public static final Parcelable.Creator<MediaSessionCompat$Token> CREATOR = new k97(3);
     public final Parcelable b;
-    public ar5 c;
+    public sv5 c;
     public final Object a = new Object();
-    public noc d = null;
+    public mxc d = null;
 
     public MediaSessionCompat$Token(Parcelable parcelable, d dVar) {
         this.b = parcelable;
         this.c = dVar;
     }
 
-    public final ar5 a() {
-        ar5 ar5Var;
+    public final sv5 a() {
+        sv5 sv5Var;
         synchronized (this.a) {
-            ar5Var = this.c;
+            sv5Var = this.c;
         }
-        return ar5Var;
+        return sv5Var;
     }
 
-    public final void b(ar5 ar5Var) {
+    public final void b(sv5 sv5Var) {
         synchronized (this.a) {
-            this.c = ar5Var;
+            this.c = sv5Var;
         }
     }
 
-    public final void c(noc nocVar) {
+    public final void c(mxc mxcVar) {
         synchronized (this.a) {
-            this.d = nocVar;
+            this.d = mxcVar;
         }
     }
 

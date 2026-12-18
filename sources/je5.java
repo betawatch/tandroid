@@ -1,10 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class je5 extends ry7 {
-    @Override // ry7
-    public final CharSequence d(int i) {
-        return ki6.G(i, "Minutes", new Object[0]);
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class je5 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ le5 a;
+
+    public je5(le5 le5Var) {
+        this.a = le5Var;
+    }
+
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        le5 le5Var = this.a;
+        if (!le5Var.f() || le5Var.f) {
+            return;
+        }
+        if (i == 10 || i == 5) {
+            le5Var.c("AUTH_CANCELED");
+        } else {
+            le5Var.a();
+        }
+    }
+
+    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        this.a.c(null);
     }
 }

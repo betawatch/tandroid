@@ -1,39 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wv6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy6 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int[] e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ wv6(sy6 sy6Var, long j, long j2, int[] iArr, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = j;
-        this.d = j2;
-        this.e = iArr;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class wv6 implements sh6 {
+    public final /* synthetic */ fw6 a;
+
+    public wv6(fw6 fw6Var) {
+        this.a = fw6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int[] iArr = this.e;
-        long j = this.d;
-        long j2 = this.c;
-        sy6 sy6Var = this.b;
-        switch (b) {
-            case 0:
-                sy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
-                break;
-            case 1:
-                sy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
-                break;
-            default:
-                sy6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
-                break;
+    @Override // sh6
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        this.a.q0(tL_chatInviteExported);
+    }
+
+    @Override // sh6
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        fw6 fw6Var = this.a;
+        ArrayList arrayList = fw6Var.m0;
+        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
+            fw6Var.m0(tL_chatInviteExported2);
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
+                    if (!tL_chatInviteExported2.revoked) {
+                        arrayList.set(i, tL_chatInviteExported2);
+                        fw6Var.v0(true);
+                        return;
+                    } else {
+                        xv6 s0 = fw6Var.s0();
+                        arrayList.remove(i);
+                        fw6Var.n0.add(0, tL_chatInviteExported2);
+                        fw6Var.u0(s0);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // sh6
+    public final void c(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
+            cm.g3(new ps6((Object) this, (Object) tLObject, (byte) 9), 200L);
         }
     }
 }

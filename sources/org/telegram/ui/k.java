@@ -3,40 +3,40 @@ package org.telegram.ui;
 import android.app.Activity;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class k extends rsc {
-    public final /* synthetic */ mw x0;
+public final class k extends z2d {
+    public final /* synthetic */ ow A0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k(mw mwVar, Activity activity) {
+    public k(ow owVar, Activity activity) {
         super(activity);
-        this.x0 = mwVar;
+        this.A0 = owVar;
     }
 
-    @Override // rsc, android.view.ViewGroup
+    @Override // z2d, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        o oVar = this.x0.E;
+        o oVar = this.A0.H;
         if (motionEvent.getActionMasked() == 0) {
-            oVar.g0.requestDisallowInterceptTouchEvent(true);
+            oVar.j0.requestDisallowInterceptTouchEvent(true);
         } else if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            oVar.g0.requestDisallowInterceptTouchEvent(false);
+            oVar.j0.requestDisallowInterceptTouchEvent(false);
         }
         oVar.h();
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // rsc, android.view.View
+    @Override // z2d, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        o oVar = this.x0.E;
+        o oVar = this.A0.H;
         if (motionEvent.getActionMasked() == 0) {
-            oVar.g0.requestDisallowInterceptTouchEvent(true);
+            oVar.j0.requestDisallowInterceptTouchEvent(true);
         }
         boolean onTouchEvent = super.onTouchEvent(motionEvent);
         if (motionEvent.getActionMasked() != 1 && motionEvent.getActionMasked() != 3) {
             return onTouchEvent;
         }
-        oVar.g0.requestDisallowInterceptTouchEvent(false);
+        oVar.j0.requestDisallowInterceptTouchEvent(false);
         return onTouchEvent;
     }
 }

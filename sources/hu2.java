@@ -1,93 +1,146 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.window.OnBackInvokedDispatcher;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hu2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public class hu2 extends Dialog implements ef6, kaa {
+    public gf6 a;
+    public final ty b;
+    public final q68 c;
 
-    public /* synthetic */ hu2(gw1 gw1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
-        this.a = (byte) 2;
-        this.c = gw1Var;
-        this.d = fileLocationArr;
-        this.e = str;
-        this.f = fileLocationArr2;
-        this.b = j;
+    public hu2(Context context, int i) {
+        super(context, i);
+        this.b = new ty(this);
+        this.c = new q68(new og2(this, (byte) 12));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
-                break;
-            case 1:
-                oj7 oj7Var = (oj7) obj4;
-                TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
-                ja2 ja2Var = (ja2) obj2;
-                ka2 ka2Var = (ka2) obj;
-                oj7Var.getClass();
-                if (tLObject == null) {
-                    bm.f3(new df7(ka2Var, tL_error, (byte) 10));
-                    break;
-                } else {
-                    oj7Var.Z3((TLRPC.Updates) tLObject, false);
-                    long j = this.b;
-                    TLRPC.ChatFull N0 = oj7Var.N0(j);
-                    if (N0 != null) {
-                        if (N0 instanceof TLRPC.TL_chatFull) {
-                            N0.flags |= 262144;
-                        }
-                        if (N0 instanceof TLRPC.TL_channelFull) {
-                            N0.flags |= TLObject.FLAG_30;
-                        }
-                        N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
-                        oj7Var.getMessagesStorage().S1(N0, false);
-                    }
-                    bm.f3(new kw6((Object) oj7Var, (Object) ja2Var, j, (byte) 4));
-                    break;
-                }
-            case 2:
-                bm.f3(new bw6(tL_error, (gw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
-                break;
-            default:
-                bm.f3(new vn1(obj4, (Object) tLObject, this.b, obj3, obj2, obj, (byte) 6));
-                break;
+    public static final void b(hu2 hu2Var) {
+        super.onBackPressed();
+    }
+
+    public final void a() {
+        Window window = getWindow();
+        window.getClass();
+        View decorView = window.getDecorView();
+        decorView.getClass();
+        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
+        Window window2 = getWindow();
+        window2.getClass();
+        View decorView2 = window2.getDecorView();
+        decorView2.getClass();
+        decorView2.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
+        Window window3 = getWindow();
+        window3.getClass();
+        View decorView3 = window3.getDecorView();
+        decorView3.getClass();
+        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
+    }
+
+    @Override // android.app.Dialog
+    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.addContentView(view, layoutParams);
+    }
+
+    @Override // kaa
+    public final pp g() {
+        return (pp) this.b.d;
+    }
+
+    @Override // ef6
+    public final gf6 m() {
+        gf6 gf6Var = this.a;
+        if (gf6Var != null) {
+            return gf6Var;
         }
+        gf6 gf6Var2 = new gf6(this);
+        this.a = gf6Var2;
+        return gf6Var2;
     }
 
-    public /* synthetic */ hu2(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    @Override // android.app.Dialog
+    public final void onBackPressed() {
+        this.c.a();
     }
 
-    public /* synthetic */ hu2(ConferenceCall conferenceCall, TL_phone.getGroupCallChainBlocks getgroupcallchainblocks, long j, AtomicBoolean atomicBoolean, AtomicInteger atomicInteger) {
-        this.a = (byte) 0;
-        this.c = conferenceCall;
-        this.d = getgroupcallchainblocks;
-        this.b = j;
-        this.e = atomicBoolean;
-        this.f = atomicInteger;
+    @Override // android.app.Dialog
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        if (Build.VERSION.SDK_INT >= 33) {
+            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
+            onBackInvokedDispatcher.getClass();
+            q68 q68Var = this.c;
+            q68Var.getClass();
+            q68Var.e = onBackInvokedDispatcher;
+            q68Var.b(q68Var.g);
+        }
+        this.b.g(bundle);
+        gf6 gf6Var = this.a;
+        if (gf6Var == null) {
+            gf6Var = new gf6(this);
+            this.a = gf6Var;
+        }
+        gf6Var.e(ue6.ON_CREATE);
+    }
+
+    @Override // android.app.Dialog
+    public final Bundle onSaveInstanceState() {
+        Bundle onSaveInstanceState = super.onSaveInstanceState();
+        onSaveInstanceState.getClass();
+        this.b.h(onSaveInstanceState);
+        return onSaveInstanceState;
+    }
+
+    @Override // android.app.Dialog
+    public final void onStart() {
+        super.onStart();
+        gf6 gf6Var = this.a;
+        if (gf6Var == null) {
+            gf6Var = new gf6(this);
+            this.a = gf6Var;
+        }
+        gf6Var.e(ue6.ON_RESUME);
+    }
+
+    @Override // android.app.Dialog
+    public void onStop() {
+        gf6 gf6Var = this.a;
+        if (gf6Var == null) {
+            gf6Var = new gf6(this);
+            this.a = gf6Var;
+        }
+        gf6Var.e(ue6.ON_DESTROY);
+        this.a = null;
+        super.onStop();
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(View view) {
+        view.getClass();
+        a();
+        super.setContentView(view);
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(int i) {
+        a();
+        super.setContentView(i);
+    }
+
+    @Override // android.app.Dialog
+    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        view.getClass();
+        a();
+        super.setContentView(view, layoutParams);
     }
 }

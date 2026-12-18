@@ -1,39 +1,86 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f51 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g51 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class f51 extends Binder {
+    public final uz5 a;
 
-    public /* synthetic */ f51(g51 g51Var, byte b) {
-        this.a = b;
-        this.b = g51Var;
+    public f51(List list) {
+        this.a = uz5.q(list);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        g51 g51Var = this.b;
-        switch (b) {
-            case 0:
-                g51Var.b();
-                break;
-            case 1:
-                TL_account.disablePeerConnectedBot disablepeerconnectedbot = new TL_account.disablePeerConnectedBot();
-                int i = g51Var.a;
-                disablepeerconnectedbot.peer = oj7.s1(i).j1(g51Var.s);
-                ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
-                oj7.s1(i).Z3.edit().remove("dialog_botid" + g51Var.s).remove("dialog_boturl" + g51Var.s).remove("dialog_botflags" + g51Var.s).apply();
-                uv7.f(i).k(82, Long.valueOf(g51Var.s));
-                h51.a(i).f = false;
-                break;
-            default:
-                v11.u(g51Var.getContext(), g51Var.y);
-                break;
+    public static uz5 a(IBinder iBinder) {
+        int readInt;
+        if (iBinder instanceof f51) {
+            return ((f51) iBinder).a;
         }
+        sz5 p = uz5.p();
+        int i = 0;
+        int i2 = 1;
+        while (i2 != 0) {
+            Parcel obtain = Parcel.obtain();
+            Parcel obtain2 = Parcel.obtain();
+            try {
+                obtain.writeInt(i);
+                try {
+                    iBinder.transact(1, obtain, obtain2, 0);
+                    while (true) {
+                        readInt = obtain2.readInt();
+                        if (readInt == 1) {
+                            Bundle readBundle = obtain2.readBundle();
+                            readBundle.getClass();
+                            p.c(readBundle);
+                            i++;
+                        }
+                    }
+                    obtain2.recycle();
+                    obtain.recycle();
+                    i2 = readInt;
+                } catch (RemoteException e) {
+                    throw new RuntimeException(e);
+                }
+            } catch (Throwable th) {
+                obtain2.recycle();
+                obtain.recycle();
+                throw th;
+            }
+        }
+        return p.g();
+    }
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        int i3 = 0;
+        if (parcel2 == null) {
+            return false;
+        }
+        uz5 uz5Var = this.a;
+        int size = uz5Var.size();
+        int readInt = parcel.readInt();
+        while (true) {
+            if (readInt < size) {
+                if (parcel2.dataSize() >= r71.a) {
+                    i3 = 2;
+                    break;
+                }
+                parcel2.writeInt(1);
+                parcel2.writeBundle((Bundle) uz5Var.get(readInt));
+                readInt++;
+            } else {
+                break;
+            }
+        }
+        parcel2.writeInt(i3);
+        return true;
     }
 }

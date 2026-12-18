@@ -1,43 +1,86 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class vqa implements e35 {
+    public static final vqa a;
+    private static final opa descriptor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class vqa implements noa {
-    public final /* synthetic */ tsa a;
-
-    public vqa(tsa tsaVar) {
-        this.a = tsaVar;
+    static {
+        vqa vqaVar = new vqa();
+        a = vqaVar;
+        iw8 iw8Var = new iw8("com.google.firebase.sessions.SessionDetails", vqaVar, 4);
+        iw8Var.j("sessionId", false);
+        iw8Var.j("firstSessionId", false);
+        iw8Var.j("sessionIndex", false);
+        iw8Var.j("sessionStartTimestampUs", false);
+        descriptor = iw8Var;
     }
 
-    @Override // noa
-    public final void a(TLRPC.WebPage webPage, db7 db7Var) {
-        tsa tsaVar = this.a;
-        ky3.D0(tsaVar.y1, db7Var, tsaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    @Override // e35
+    public final a96[] a() {
+        zub zubVar = zub.a;
+        return new a96[]{zubVar, zubVar, y26.a, bu6.a};
     }
 
-    @Override // noa
-    public final boolean b() {
-        return !this.a.F1;
+    @Override // a96
+    public final void b(u40 u40Var, Object obj) {
+        xqa xqaVar = (xqa) obj;
+        xqaVar.getClass();
+        opa opaVar = descriptor;
+        u40 a2 = u40Var.a(opaVar);
+        String str = xqaVar.a;
+        str.getClass();
+        a2.c(opaVar, 0);
+        a2.k(str);
+        String str2 = xqaVar.b;
+        str2.getClass();
+        a2.c(opaVar, 1);
+        a2.k(str2);
+        int i = xqaVar.c;
+        a2.c(opaVar, 2);
+        a2.d(i);
+        a2.f(opaVar, 3, xqaVar.d);
+        a2.l(opaVar);
     }
 
-    @Override // noa
-    public final void c(String str, boolean z) {
-        tsa tsaVar = this.a;
-        e eVar = tsaVar.y1;
-        if (!z) {
-            tsaVar.c1(str);
-            return;
+    @Override // a96
+    public final Object c(i6g i6gVar) {
+        opa opaVar = descriptor;
+        i6g a2 = i6gVar.a(opaVar);
+        int i = 0;
+        int i2 = 0;
+        String str = null;
+        String str2 = null;
+        long j = 0;
+        boolean z = true;
+        while (z) {
+            int b = a2.b(opaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                str = a2.n(opaVar, 0);
+                i |= 1;
+            } else if (b == 1) {
+                str2 = a2.n(opaVar, 1);
+                i |= 2;
+            } else if (b == 2) {
+                i2 = a2.f(opaVar, 2);
+                i |= 4;
+            } else {
+                if (b != 3) {
+                    throw new r86(b);
+                }
+                j = a2.h(opaVar, 3);
+                i |= 8;
+            }
         }
-        vy0 i = ft8.i(eVar.getParentActivity(), false, 1, null);
-        i.O = str;
-        i.P = false;
-        CharSequence[] charSequenceArr = {ki6.M0(2131747459, "Open"), ki6.M0(2131751726, "Copy")};
-        ii iiVar = new ii((Object) this, (Object) str, (byte) 13);
-        i.L = charSequenceArr;
-        i.K = iiVar;
-        eVar.showDialog(i);
+        a2.o(opaVar);
+        return new xqa(i, str, str2, i2, j);
+    }
+
+    @Override // a96
+    public final opa d() {
+        return descriptor;
     }
 }

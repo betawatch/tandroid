@@ -1,15 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class aud {
-    public static final yb4 a;
-    public static final yb4[] b;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        yb4 yb4Var = new yb4("auth_api_credentials_begin_sign_in", 9L);
-        yb4 yb4Var2 = new yb4("auth_api_credentials_sign_out", 2L);
-        a = yb4Var2;
-        b = new yb4[]{yb4Var, yb4Var2, new yb4("auth_api_credentials_authorize", 1L), new yb4("auth_api_credentials_revoke_access", 1L), new yb4("auth_api_credentials_save_password", 4L), new yb4("auth_api_credentials_get_sign_in_intent", 6L), new yb4("auth_api_credentials_save_account_linking_token", 3L), new yb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class aud extends ta5 {
+    public static final bp m = new bp("Auth.Api.Identity.SignIn.API", new g36(8), new zo());
+    public final String l;
+
+    public aud(Context context, uud uudVar) {
+        super(context, m, uudVar, sa5.c);
+        this.l = cud.a();
+    }
+
+    public static g2b f(Intent intent) {
+        Status status = Status.h;
+        if (intent == null) {
+            throw new cp(status);
+        }
+        Parcelable.Creator<Status> creator = Status.CREATOR;
+        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+        Status status2 = (Status) (byteArrayExtra == null ? null : jkf.a(byteArrayExtra, creator));
+        if (status2 == null) {
+            throw new cp(Status.r);
+        }
+        if (!status2.b()) {
+            throw new cp(status2);
+        }
+        Parcelable.Creator<g2b> creator2 = g2b.CREATOR;
+        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+        g2b g2bVar = (g2b) (byteArrayExtra2 != null ? jkf.a(byteArrayExtra2, creator2) : null);
+        if (g2bVar != null) {
+            return g2bVar;
+        }
+        throw new cp(status);
     }
 }

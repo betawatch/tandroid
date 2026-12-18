@@ -1,32 +1,27 @@
 // default package
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class l83 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
+public final class l83 {
+    public static final g71 c = new g71(new p51(2), jx7.b);
+    public static final l83 d;
+    public static final String e;
+    public static final String f;
+    public final hp9 a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public l83(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
+    static {
+        xu4 xu4Var = uz5.b;
+        d = new l83(0L, hp9.e);
+        String str = ovc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new ty2((Object) this, (Object) runnable, (byte) 22));
-        Locale locale = Locale.ROOT;
-        newThread.setName(this.b + " Thread #" + this.a.getAndIncrement());
-        return newThread;
+    public l83(long j, List list) {
+        this.a = uz5.x(c, list);
+        this.b = j;
     }
 }

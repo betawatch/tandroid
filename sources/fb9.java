@@ -1,181 +1,112 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class fb9 extends gb9 {
-    public volatile RLottieNative V0;
-    public boolean W0;
-    public boolean X0;
-    public volatile boolean Y0;
-    public boolean Z0;
-    public final int a1;
-    public int b1;
+public final class fb9 extends h3d {
+    public boolean a;
+    public final /* synthetic */ pxa b;
 
-    public fb9(String str, int i, int i2) {
-        super(i, i2);
-        String y2;
-        this.a1 = -1;
-        this.K = (byte) 1;
-        if ("🎲".equals(str)) {
-            y2 = bm.y2(null, R.raw.diceloop);
-            this.a1 = 60;
-        } else {
-            y2 = "🎯".equals(str) ? bm.y2(null, R.raw.dartloop) : null;
-        }
-        getPaint().setFlags(2);
-        if (TextUtils.isEmpty(y2)) {
-            return;
-        }
-        this.n0 = RLottieNative.b(y2, this.e, null, null);
+    public fb9(pxa pxaVar) {
+        this.b = pxaVar;
     }
 
-    @Override // gb9
-    public void d() {
-        byte b = this.K;
-        if (b != 1) {
-            if (b == 2) {
-                int i = this.b0 + 1;
-                if (i < this.b1) {
-                    this.b0 = i;
-                    return;
-                } else {
-                    this.O = true;
-                    this.N++;
-                    return;
-                }
-            }
-            return;
-        }
-        int i2 = this.b0 + 1;
-        int i3 = this.a1;
-        if (i3 == -1) {
-            i3 = this.e[0];
-        }
-        if (i2 < i3) {
-            this.b0 = i2;
-            return;
-        }
-        this.b0 = 0;
-        this.O = false;
-        if (this.V0 != null) {
-            this.K = (byte) 2;
-        }
-        if (this.E) {
-            this.y = null;
-            this.E = false;
-        }
-    }
-
-    @Override // gb9
-    public int e() {
-        if (this.m0) {
-            return 3;
-        }
-        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
-    }
-
-    @Override // gb9
-    public void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null && this.n0 != null) {
-                z(true);
+    @Override // h3d
+    public final void a(ArrayList arrayList) {
+        pxa pxaVar = this.b;
+        o3d o3dVar = pxaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
             }
         }
-        if (this.n0 == null && this.V0 == null && this.C0 == null) {
-            A();
-            return;
-        }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        if (this.l0) {
-            E();
+        int f = f(o3dVar.getCurrentPosition());
+        pxaVar.c.e(arrayList2);
+        if (f >= 0) {
+            int i2 = i(f);
+            o3dVar.g(0.0f, i2, i2);
         }
     }
 
-    @Override // gb9
-    public final boolean s() {
-        return this.Z0;
+    @Override // h3d
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        return (this.a && i == e() - 1) ? false : true;
     }
 
-    @Override // gb9
-    public final boolean v() {
-        return false;
+    @Override // h3d
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
     }
 
-    @Override // gb9
-    public int x(Bitmap bitmap, boolean z) {
-        RLottieNative rLottieNative;
-        byte b = this.K;
-        if (b == 1) {
-            rLottieNative = this.n0;
-        } else if (b == 2) {
-            rLottieNative = this.V0;
-            if (this.Y0) {
-                this.b0 = this.b1 - 1;
-            }
-        } else {
-            rLottieNative = this.n0;
-        }
-        return rLottieNative.c(this.b0, bitmap, z) < 0 ? 2 : 1;
+    @Override // h3d
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
     }
 
-    @Override // gb9
-    public void y(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (this.Z0 || this.W0) {
-            this.X0 = true;
-            return;
+    @Override // h3d
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
         }
-        if (this.Q != null || this.y0) {
-            this.W = true;
-            return;
+        if (this.a && i == e() - 1) {
+            return -1;
         }
-        z(z);
-        ol0 ol0Var = this.C0;
-        if (ol0Var != null) {
-            RandomAccessFile randomAccessFile = ol0Var.s;
-            if (randomAccessFile != null) {
-                try {
-                    randomAccessFile.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-                ol0Var.s = null;
-            }
-            ol0Var.r = true;
-            this.C0 = null;
-        }
-        A();
+        return ((pnb) this.b.c.h.get(i - 1)).a;
     }
 
-    @Override // gb9
-    public final void z(boolean z) {
-        RLottieNative rLottieNative = this.n0;
-        RLottieNative rLottieNative2 = this.V0;
-        this.n0 = null;
-        this.V0 = null;
-        if (rLottieNative == null && rLottieNative2 == null) {
-            return;
+    @Override // h3d
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return on6.M0(2131744310, null);
         }
-        zz8 zz8Var = new zz8((Object) rLottieNative, (Object) rLottieNative2, (byte) 25);
-        if (z) {
-            vr3.a(zz8Var);
-        } else {
-            Utilities.e.b(zz8Var);
+        if (!this.a || i != e() - 1) {
+            return ((pnb) this.b.c.h.get(i - 1)).b;
         }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+        spannableStringBuilder.append((CharSequence) on6.M0(2131744331, null));
+        mq2 mq2Var = new mq2(R.drawable.poll_add_plus, 0);
+        mq2Var.K = 0.8f;
+        spannableStringBuilder.setSpan(mq2Var, 0, 1, 33);
+        return spannableStringBuilder;
+    }
+
+    @Override // h3d
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override // h3d
+    public final void b(View view, int i, int i2) {
     }
 }

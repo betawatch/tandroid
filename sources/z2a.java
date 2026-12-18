@@ -1,43 +1,39 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class z2a implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d3a b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class z2a extends c4 {
+    public static final Parcelable.Creator<z2a> CREATOR = new evd(17);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final int e;
 
-    public /* synthetic */ z2a(d3a d3aVar, byte b) {
-        this.a = b;
-        this.b = d3aVar;
+    public z2a(int i, int i2, int i3, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = i2;
+        this.e = i3;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        d3a d3aVar = this.b;
-        switch (b) {
-            case 0:
-                c3a c3aVar = (c3a) obj;
-                d3aVar.I = null;
-                d3aVar.F = c3aVar;
-                d3aVar.E = c3aVar != null;
-                d3aVar.a();
-                d3aVar.invalidate();
-                ikb ikbVar = d3aVar.b;
-                if (ikbVar != null) {
-                    ikbVar.run();
-                    break;
-                }
-                break;
-            default:
-                e eVar = (e) obj;
-                c3a c3aVar2 = d3aVar.F;
-                if (c3aVar2 != null || eVar == null) {
-                    c3aVar2.c(eVar);
-                    break;
-                }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        hkf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        hkf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        hkf.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        hkf.s(parcel, r);
     }
 }

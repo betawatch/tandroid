@@ -1,31 +1,29 @@
 // default package
 
-import android.os.CancellationSignal;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class z43 implements vv4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class z43 extends c4 {
+    public static final Parcelable.Creator<z43> CREATOR = new g51((byte) 12);
+    public final String a;
+    public final Bundle b;
 
-    public /* synthetic */ z43(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public z43(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = str;
+        this.b = bundle;
     }
 
-    @Override // vv4
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        qjc qjcVar = qjc.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((CancellationSignal) obj2).cancel();
-                break;
-            default:
-                ((jc1) obj2).resumeWith(qjcVar);
-                break;
-        }
-        return qjcVar;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.b(parcel, 2, this.b);
+        hkf.s(parcel, r);
     }
 }

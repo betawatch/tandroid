@@ -1,62 +1,110 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ow3 implements View.OnFocusChangeListener {
+public final /* synthetic */ class ow3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ sr7 b;
+    public final /* synthetic */ pw3 c;
 
-    public /* synthetic */ ow3(KeyEvent.Callback callback, byte b) {
+    public /* synthetic */ ow3(sr7 sr7Var, pw3 pw3Var, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = sr7Var;
+        this.c = pw3Var;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        int i = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        pw3 pw3Var = this.c;
+        sr7 sr7Var = this.b;
         switch (b) {
             case 0:
-                pw3 pw3Var = (pw3) callback;
-                pw3Var.n = z;
-                if (pw3Var.h) {
-                    pw3Var.c();
-                    break;
+                try {
+                    try {
+                        sQLiteDatabase2 = sr7Var.b;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase2 != null) {
+                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
+                        pw3Var.b(nativeByteBuffer);
+                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
+                        pw3Var.b(nativeByteBuffer2);
+                        sQLitePreparedStatement.bindLong(1, pw3Var.a);
+                        sQLitePreparedStatement.bindLong(2, pw3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
+                        if (pw3Var.G) {
+                            i = 1;
+                        } else if (pw3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer2.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
                 }
-                break;
-            case 1:
-                ax3 ax3Var = (ax3) callback;
-                ax3Var.s = z;
-                if (ax3Var.n) {
-                    ax3Var.c();
-                }
-                ax3Var.a(z);
-                break;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    break;
-                }
-                break;
             default:
-                if (z) {
-                    taa taaVar = (taa) callback;
-                    taaVar.Z1 = true;
-                    qb6 qb6Var = (qb6) taaVar.j1.getLayoutManager();
-                    sb6 sb6Var = new sb6(taaVar.getContext(), 2);
-                    sb6Var.a = 1;
-                    sb6Var.p = (a.getCurrentActionBarHeight() + bm.m) - bm.M(1.0f);
-                    qb6Var.v0(sb6Var);
-                    break;
+                try {
+                    try {
+                        sQLiteDatabase = sr7Var.b;
+                    } catch (Exception e2) {
+                        pj4.g(e2, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase != null) {
+                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
+                        pw3Var.b(nativeByteBuffer3);
+                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
+                        pw3Var.b(nativeByteBuffer4);
+                        sQLitePreparedStatement.bindLong(1, pw3Var.a);
+                        sQLitePreparedStatement.bindLong(2, pw3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
+                        if (pw3Var.G) {
+                            i = 1;
+                        } else if (pw3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer4.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th2;
                 }
-                break;
         }
     }
 }

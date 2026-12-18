@@ -1,684 +1,119 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ShortcutInfo;
-import android.content.pm.ShortcutManager;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.drawable.Icon;
-import android.media.MediaRoute2Info;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.ext.SdkExtensions;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.Surface;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.inputmethod.EditorInfo;
-import androidx.core.graphics.drawable.IconCompat;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public abstract class zta {
-    public static volatile wta a;
-    public static volatile ArrayList b;
+    public static final Map a;
 
-    public static void A(Context context, ArrayList arrayList) {
-        List q = q(arrayList);
-        int i = Build.VERSION.SDK_INT;
-        if (i <= 29) {
-            c(context, q);
-        }
-        if (i >= 25) {
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = (ArrayList) q;
-            int size = arrayList3.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                arrayList2.add(((uta) obj).c());
-            }
-            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).updateShortcuts(arrayList2)) {
-                return;
-            }
-        }
-        k(context).a(q);
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw g37.l(it);
-        }
-    }
-
-    public static void a(Context context, ArrayList arrayList) {
-        List q = q(arrayList);
-        int i = Build.VERSION.SDK_INT;
-        if (i <= 29) {
-            c(context, q);
-        }
-        if (i >= 25) {
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = (ArrayList) q;
-            int size = arrayList3.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                arrayList2.add(((uta) obj).c());
-            }
-            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).addDynamicShortcuts(arrayList2)) {
-                return;
-            }
-        }
-        k(context).a(q);
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw g37.l(it);
-        }
-    }
-
-    public static boolean b(Context context, uta utaVar) {
-        Bitmap decodeStream;
-        IconCompat c;
-        IconCompat iconCompat = utaVar.h;
-        if (iconCompat == null) {
-            return false;
-        }
-        int i = iconCompat.a;
-        if (i != 6 && i != 4) {
-            return true;
-        }
-        InputStream k = iconCompat.k(context);
-        if (k == null || (decodeStream = BitmapFactory.decodeStream(k)) == null) {
-            return false;
-        }
-        if (i == 6) {
-            c = new IconCompat(5);
-            c.b = decodeStream;
-        } else {
-            c = IconCompat.c(decodeStream);
-        }
-        utaVar.h = c;
-        return true;
-    }
-
-    public static void c(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            uta utaVar = (uta) obj;
-            if (!b(context, utaVar)) {
-                list.remove(utaVar);
-            }
-        }
-    }
-
-    public static Icon d(Uri uri) {
-        return Icon.createWithAdaptiveBitmapContentUri(uri);
-    }
-
-    public static void e(WindowManager.LayoutParams layoutParams) {
-        layoutParams.setFitInsetsTypes(0);
-    }
-
-    public static List f(Context context) {
-        if (Build.VERSION.SDK_INT < 25) {
-            try {
-                return k(context).b();
-            } catch (Exception unused) {
-                return new ArrayList();
-            }
-        }
-        List<ShortcutInfo> dynamicShortcuts = mja.a(context.getSystemService(mja.c())).getDynamicShortcuts();
-        ArrayList arrayList = new ArrayList(dynamicShortcuts.size());
-        Iterator<ShortcutInfo> it = dynamicShortcuts.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new tta(context, it.next()).a());
-        }
-        return arrayList;
-    }
-
-    public static void g(int i) {
-        SdkExtensions.getExtensionVersion(i);
-    }
-
-    public static int h(Context context) {
-        context.getClass();
-        if (Build.VERSION.SDK_INT >= 25) {
-            return mja.a(context.getSystemService(mja.c())).getMaxShortcutCountPerActivity();
-        }
-        return 5;
-    }
-
-    public static ArrayList i(List list) {
-        if (list == null) {
-            return new ArrayList();
-        }
-        ArrayList arrayList = new ArrayList();
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            MediaRoute2Info mediaRoute2Info = (MediaRoute2Info) it.next();
-            if (mediaRoute2Info != null) {
-                arrayList.add(mediaRoute2Info.getId());
-            }
-        }
-        return arrayList;
-    }
-
-    public static List j(Context context) {
-        Bundle bundle;
-        String string;
-        if (b == null) {
-            ArrayList arrayList = new ArrayList();
-            PackageManager packageManager = context.getPackageManager();
-            Intent intent = new Intent("androidx.core.content.pm.SHORTCUT_LISTENER");
-            intent.setPackage(context.getPackageName());
-            Iterator<ResolveInfo> it = packageManager.queryIntentActivities(intent, 128).iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                if (activityInfo != null && (bundle = activityInfo.metaData) != null && (string = bundle.getString("androidx.core.content.pm.shortcut_listener_impl")) != null) {
-                    try {
-                        if (Class.forName(string, false, zta.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context) != null) {
-                            throw new ClassCastException();
-                        }
-                        arrayList.add(null);
-                    } catch (Exception unused) {
-                        continue;
-                    }
-                }
-            }
-            if (b == null) {
-                b = arrayList;
-            }
-        }
-        return b;
-    }
-
-    public static wta k(Context context) {
-        if (a == null) {
-            try {
-                a = (wta) Class.forName("androidx.sharetarget.ShortcutInfoCompatSaverImpl", false, zta.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context);
-            } catch (Exception unused) {
-            }
-            if (a == null) {
-                a = new vta();
-            }
-        }
-        return a;
-    }
-
-    public static List l(Context context) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            return uta.a(context, ((ShortcutManager) context.getSystemService(ShortcutManager.class)).getShortcuts(4));
-        }
-        if (i < 25) {
-            return Collections.EMPTY_LIST;
-        }
-        ShortcutManager shortcutManager = (ShortcutManager) context.getSystemService(ShortcutManager.class);
-        ArrayList arrayList = new ArrayList();
-        arrayList.addAll(shortcutManager.getPinnedShortcuts());
-        return uta.a(context, arrayList);
-    }
-
-    public static CharSequence m(AccessibilityNodeInfo accessibilityNodeInfo) {
-        return accessibilityNodeInfo.getStateDescription();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x00d6, code lost:
-    
-        if (r0.next() != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0117, code lost:
-    
-        java.util.Collections.singletonList(r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x011a, code lost:
-    
-        throw null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0113, code lost:
-    
-        rfc.e();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0116, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0111, code lost:
-    
-        if (r0.next() != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x00ee, code lost:
-    
-        if (r1.next() != null) goto L55;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void n(Context context, uta utaVar) {
-        context.getClass();
-        utaVar.getClass();
-        int i = Build.VERSION.SDK_INT;
-        int h = h(context);
-        if (h != 0) {
-            if (i <= 29) {
-                b(context, utaVar);
-            }
-            int i2 = -1;
-            if (i >= 30) {
-                ((ShortcutManager) context.getSystemService(ShortcutManager.class)).pushDynamicShortcut(utaVar.c());
-            } else if (i >= 25) {
-                ShortcutManager shortcutManager = (ShortcutManager) context.getSystemService(ShortcutManager.class);
-                if (shortcutManager.isRateLimitingActive()) {
-                    return;
-                }
-                List<ShortcutInfo> dynamicShortcuts = shortcutManager.getDynamicShortcuts();
-                if (dynamicShortcuts.size() >= h) {
-                    int i3 = -1;
-                    String str = null;
-                    for (ShortcutInfo shortcutInfo : dynamicShortcuts) {
-                        if (shortcutInfo.getRank() > i3) {
-                            str = shortcutInfo.getId();
-                            i3 = shortcutInfo.getRank();
-                        }
-                    }
-                    shortcutManager.removeDynamicShortcuts(Arrays.asList(str));
-                }
-                shortcutManager.addDynamicShortcuts(Arrays.asList(utaVar.c()));
-            }
-            wta k = k(context);
-            try {
-                List<uta> b2 = k.b();
-                if (b2.size() >= h) {
-                    String str2 = null;
-                    for (uta utaVar2 : b2) {
-                        int i4 = utaVar2.m;
-                        if (i4 > i2) {
-                            str2 = utaVar2.b;
-                            i2 = i4;
-                        }
-                    }
-                    k.d(Arrays.asList(str2));
-                }
-                k.a(Arrays.asList(utaVar));
-                Iterator it = ((ArrayList) j(context)).iterator();
-                if (it.hasNext()) {
-                }
-            } catch (Exception unused) {
-                Iterator it2 = ((ArrayList) j(context)).iterator();
-                if (it2.hasNext()) {
-                }
-            } catch (Throwable th) {
-                Iterator it3 = ((ArrayList) j(context)).iterator();
-                if (!it3.hasNext()) {
-                    r(context, utaVar.b);
-                    throw th;
-                }
-            }
-            r(context, utaVar.b);
-        }
-    }
-
-    public static void o(Context context) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            mja.a(context.getSystemService(mja.c())).removeAllDynamicShortcuts();
-        }
-        k(context).c();
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw g37.l(it);
-        }
-    }
-
-    public static void p(Context context, ArrayList arrayList) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).removeDynamicShortcuts(arrayList);
-        }
-        k(context).d(arrayList);
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            throw g37.l(it);
-        }
-    }
-
-    public static List q(ArrayList arrayList) {
-        if (Build.VERSION.SDK_INT > 32) {
-            return arrayList;
-        }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((uta) obj).getClass();
-        }
-        return arrayList2;
-    }
-
-    public static void r(Context context, String str) {
-        context.getClass();
-        str.getClass();
-        if (Build.VERSION.SDK_INT >= 25) {
-            mja.a(context.getSystemService(mja.c())).reportShortcutUsed(str);
-        }
-        Iterator it = ((ArrayList) j(context)).iterator();
-        if (it.hasNext()) {
-            if (it.next() != null) {
-                rfc.e();
-            } else {
-                Collections.singletonList(str);
-                throw null;
-            }
-        }
-    }
-
-    public static void s(Context context, uta utaVar, IntentSender intentSender) {
-        boolean z;
-        Bitmap bitmap;
-        Object obj;
-        Resources resources;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).requestPinShortcut(utaVar.c(), intentSender);
-            return;
-        }
-        if (i >= 26) {
-            z = ((ShortcutManager) context.getSystemService(ShortcutManager.class)).isRequestPinShortcutSupported();
-        } else {
-            if (td.b(context, "com.android.launcher.permission.INSTALL_SHORTCUT") == 0) {
-                Iterator<ResolveInfo> it = context.getPackageManager().queryBroadcastReceivers(new Intent("com.android.launcher.action.INSTALL_SHORTCUT"), 0).iterator();
-                while (it.hasNext()) {
-                    String str = it.next().activityInfo.permission;
-                    if (TextUtils.isEmpty(str) || "com.android.launcher.permission.INSTALL_SHORTCUT".equals(str)) {
-                        z = true;
-                        break;
-                    }
-                }
-            }
-            z = false;
-        }
-        if (z) {
-            Intent intent = new Intent("com.android.launcher.action.INSTALL_SHORTCUT");
-            Intent[] intentArr = utaVar.c;
-            intent.putExtra("android.intent.extra.shortcut.INTENT", intentArr[intentArr.length - 1]).putExtra("android.intent.extra.shortcut.NAME", utaVar.e.toString());
-            IconCompat iconCompat = utaVar.h;
-            if (iconCompat != null) {
-                Context context2 = utaVar.a;
-                if (iconCompat.a == 2 && (obj = iconCompat.b) != null) {
-                    String str2 = (String) obj;
-                    if (str2.contains(":")) {
-                        String str3 = str2.split(":", -1)[1];
-                        String str4 = str3.split("/", -1)[0];
-                        String str5 = str3.split("/", -1)[1];
-                        String str6 = str2.split(":", -1)[0];
-                        if ("0_resource_name_obfuscated".equals(str5)) {
-                            Log.i("IconCompat", "Found obfuscated resource, not trying to update resource id for it");
-                        } else {
-                            String h = iconCompat.h();
-                            if ("android".equals(h)) {
-                                resources = Resources.getSystem();
-                            } else {
-                                PackageManager packageManager = context2.getPackageManager();
-                                try {
-                                    ApplicationInfo applicationInfo = packageManager.getApplicationInfo(h, TLObject.FLAG_13);
-                                    if (applicationInfo != null) {
-                                        resources = packageManager.getResourcesForApplication(applicationInfo);
-                                    }
-                                } catch (PackageManager.NameNotFoundException e) {
-                                    Log.e("IconCompat", "Unable to find pkg=" + h + " for icon", e);
-                                }
-                                resources = null;
-                            }
-                            int identifier = resources.getIdentifier(str5, str4, str6);
-                            if (iconCompat.e != identifier) {
-                                Log.i("IconCompat", "Id has changed for " + h + " " + str2);
-                                iconCompat.e = identifier;
-                            }
-                        }
-                    }
-                }
-                int i2 = iconCompat.a;
-                if (i2 == 1) {
-                    bitmap = (Bitmap) iconCompat.b;
-                } else if (i2 == 2) {
-                    try {
-                        intent.putExtra("android.intent.extra.shortcut.ICON_RESOURCE", Intent.ShortcutIconResource.fromContext(context2.createPackageContext(iconCompat.h(), 0), iconCompat.e));
-                    } catch (PackageManager.NameNotFoundException e2) {
-                        throw new IllegalArgumentException("Can't find package " + iconCompat.b, e2);
-                    }
-                } else {
-                    if (i2 != 5) {
-                        ji6.j("Icon type not supported for intent shortcuts");
-                        return;
-                    }
-                    bitmap = IconCompat.b((Bitmap) iconCompat.b, true);
-                }
-                intent.putExtra("android.intent.extra.shortcut.ICON", bitmap);
-            }
-            if (intentSender == null) {
-                context.sendBroadcast(intent);
-            } else {
-                context.sendOrderedBroadcast(intent, null, new uk(intentSender, (byte) 12), null, -1, null, null);
-            }
-        }
-    }
-
-    public static void t(Window window) {
-        View decorView = window.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 256);
-        window.setDecorFitsSystemWindows(false);
-    }
-
-    public static void u(Window window) {
-        window.setDecorFitsSystemWindows(false);
-    }
-
-    public static void v(EditorInfo editorInfo, CharSequence charSequence) {
-        editorInfo.setInitialSurroundingSubText(charSequence, 0);
-    }
-
-    public static void w(AccessibilityNodeInfo accessibilityNodeInfo, CharSequence charSequence) {
-        accessibilityNodeInfo.setStateDescription(charSequence);
-    }
-
-    public static void x(Surface surface, float f) {
-        try {
-            surface.setFrameRate(f, f == 0.0f ? 0 : 1);
-        } catch (IllegalStateException e) {
-            nqd.d("VideoFrameReleaseHelper", "Failed to call Surface.setFrameRate", e);
-        }
-    }
-
-    public static boolean y(View view, c1 c1Var) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        WindowInsetsController windowInsetsController = view.getWindowInsetsController();
-        if (rootWindowInsets == null || windowInsetsController == null || !rootWindowInsets.isVisible(WindowInsets.Type.ime())) {
-            return false;
-        }
-        view.setWindowInsetsAnimationCallback(new ud(view, c1Var));
-        windowInsetsController.hide(WindowInsets.Type.ime());
-        return true;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00e9  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x011a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static l17 z(MediaRoute2Info mediaRoute2Info) {
-        int i;
-        CharSequence description;
-        Uri iconUri;
-        Bundle extras;
-        Bundle bundle;
-        ArrayList parcelableArrayList;
-        if (mediaRoute2Info != null) {
-            k17 k17Var = new k17(mediaRoute2Info.getId(), mediaRoute2Info.getName().toString());
-            int connectionState = mediaRoute2Info.getConnectionState();
-            Bundle bundle2 = k17Var.a;
-            bundle2.putInt("connectionState", connectionState);
-            bundle2.putInt("volumeHandling", mediaRoute2Info.getVolumeHandling());
-            bundle2.putInt("volumeMax", mediaRoute2Info.getVolumeMax());
-            bundle2.putInt("volume", mediaRoute2Info.getVolume());
-            Bundle extras2 = mediaRoute2Info.getExtras();
-            if (extras2 == null) {
-                bundle2.putBundle("extras", null);
-            } else {
-                bundle2.putBundle("extras", new Bundle(extras2));
-            }
-            bundle2.putBoolean("enabled", true);
-            bundle2.putBoolean("canDisconnect", false);
-            if (Build.VERSION.SDK_INT >= 34) {
-                bundle2.putStringArrayList("deduplicationIds", new ArrayList<>(q27.b(mediaRoute2Info)));
-                int c = q27.c(mediaRoute2Info);
-                i = 2;
-                if (c == 2) {
-                    i = 12;
-                } else if (c == 3) {
-                    i = 13;
-                } else if (c == 4) {
-                    i = 14;
-                } else if (c == 22) {
-                    i = 20;
-                } else if (c == 23) {
-                    i = 21;
-                } else if (c == 26) {
-                    i = 22;
-                } else if (c == 29) {
-                    i = 24;
-                } else if (c != 2000) {
-                    switch (c) {
-                        case 8:
-                            i = 3;
-                            break;
-                        case 9:
-                            i = 16;
-                            break;
-                        case 10:
-                            i = 23;
-                            break;
-                        case 11:
-                            i = 17;
-                            break;
-                        case 12:
-                            i = 18;
-                            break;
-                        case 13:
-                            i = 19;
-                            break;
-                        default:
-                            switch (c) {
-                                case 1001:
-                                    i = 1;
-                                    break;
-                                case 1003:
-                                    i = 4;
-                                    break;
-                                case 1004:
-                                    i = 5;
-                                    break;
-                                case 1005:
-                                    i = 6;
-                                    break;
-                                case 1006:
-                                    i = 7;
-                                    break;
-                                case 1007:
-                                    i = 8;
-                                    break;
-                                case 1008:
-                                    i = 9;
-                                    break;
-                                case 1009:
-                                    i = 10;
-                                    break;
-                                case 1010:
-                                    i = 11;
-                                    break;
-                            }
-                    }
-                } else {
-                    i = 1000;
-                }
-                description = mediaRoute2Info.getDescription();
-                if (description != null) {
-                    bundle2.putString("status", description.toString());
-                }
-                iconUri = mediaRoute2Info.getIconUri();
-                if (iconUri != null) {
-                    bundle2.putString("iconUri", iconUri.toString());
-                }
-                extras = mediaRoute2Info.getExtras();
-                if (extras != null && extras.containsKey("androidx.mediarouter.media.KEY_EXTRAS") && extras.containsKey("androidx.mediarouter.media.KEY_DEVICE_TYPE") && extras.containsKey("androidx.mediarouter.media.KEY_CONTROL_FILTERS")) {
-                    bundle = extras.getBundle("androidx.mediarouter.media.KEY_EXTRAS");
-                    if (bundle != null) {
-                        bundle2.putBundle("extras", null);
-                    } else {
-                        bundle2.putBundle("extras", new Bundle(bundle));
-                    }
-                    if (i == 0) {
-                        i = extras.getInt("androidx.mediarouter.media.KEY_DEVICE_TYPE", 0);
-                    }
-                    bundle2.putInt("deviceType", i);
-                    bundle2.putInt("playbackType", extras.getInt("androidx.mediarouter.media.KEY_PLAYBACK_TYPE", 1));
-                    parcelableArrayList = extras.getParcelableArrayList("androidx.mediarouter.media.KEY_CONTROL_FILTERS");
-                    if (parcelableArrayList != null) {
-                        k17Var.a(parcelableArrayList);
-                    }
-                    return k17Var.b();
-                }
-            }
-            i = 0;
-            description = mediaRoute2Info.getDescription();
-            if (description != null) {
-            }
-            iconUri = mediaRoute2Info.getIconUri();
-            if (iconUri != null) {
-            }
-            extras = mediaRoute2Info.getExtras();
-            if (extras != null) {
-                bundle = extras.getBundle("androidx.mediarouter.media.KEY_EXTRAS");
-                if (bundle != null) {
-                }
-                if (i == 0) {
-                }
-                bundle2.putInt("deviceType", i);
-                bundle2.putInt("playbackType", extras.getInt("androidx.mediarouter.media.KEY_PLAYBACK_TYPE", 1));
-                parcelableArrayList = extras.getParcelableArrayList("androidx.mediarouter.media.KEY_CONTROL_FILTERS");
-                if (parcelableArrayList != null) {
-                }
-                return k17Var.b();
-            }
-        }
-        return null;
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;attribute float alpha;varying vec2 varTexcoord;varying float varIntensity;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;   varIntensity = alpha;}");
+        hashMap2.put("fragment", "precision highp float;varying vec2 varTexcoord;varying float varIntensity;uniform sampler2D texture;void main (void) {   gl_FragColor = vec4(1, 1, 1, varIntensity * texture2D(texture, varTexcoord.st, 0.0).r);}");
+        hashMap2.put("attributes", new String[]{"inPosition", "inTexcoord", "alpha"});
+        hashMap2.put("uniforms", new String[]{"mvpMatrix", "texture"});
+        hashMap.put("brush", DesugarCollections.unmodifiableMap(hashMap2));
+        HashMap hashMap3 = new HashMap();
+        hashMap3.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap3.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;void main (void) {   gl_FragColor = texture2D(texture, varTexcoord.st, 0.0);   gl_FragColor.rgb *= gl_FragColor.a;}");
+        hashMap3.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap3.put("uniforms", new String[]{"mvpMatrix", "texture", "alpha"});
+        hashMap.put("blit", DesugarCollections.unmodifiableMap(hashMap3));
+        HashMap hashMap4 = new HashMap();
+        hashMap4.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap4.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform float preview;void main (void) {   gl_FragColor = texture2D(texture, varTexcoord.st, 0.0) * (preview + (1.0 - preview) * texture2D(mask, varTexcoord.st, 0.0).a);   gl_FragColor.rgb *= gl_FragColor.a;}");
+        hashMap4.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap4.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "alpha", "preview"});
+        hashMap.put("maskingBlit", DesugarCollections.unmodifiableMap(hashMap4));
+        HashMap hashMap5 = new HashMap();
+        hashMap5.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap5.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D otexture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (color.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha));   gl_FragColor.a = outAlpha;}");
+        hashMap5.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap5.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
+        hashMap.put("blitWithMask", DesugarCollections.unmodifiableMap(hashMap5));
+        HashMap hashMap6 = new HashMap();
+        hashMap6.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap6.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D otexture;uniform sampler2D mask;uniform vec4 color;uniform float preview;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor = texture2D(otexture, varTexcoord.st, 0.0) * (preview + (1.0 - preview) * outAlpha);   gl_FragColor.rgb *= gl_FragColor.a;}");
+        hashMap6.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap6.put("uniforms", new String[]{"mvpMatrix", "otexture", "texture", "mask", "color", "preview"});
+        hashMap.put("blitWithMask_masking", DesugarCollections.unmodifiableMap(hashMap6));
+        HashMap hashMap7 = new HashMap();
+        hashMap7.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap7.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main(void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (color.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;}");
+        hashMap7.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap7.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
+        hashMap.put("compositeWithMask", DesugarCollections.unmodifiableMap(hashMap7));
+        HashMap hashMap8 = new HashMap();
+        hashMap8.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap8.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform sampler2D blured;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   vec4 blurColor = texture2D(blured, varTexcoord.st, 0.0);   gl_FragColor.rgb = (blurColor.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;   gl_FragColor.rgb *= gl_FragColor.a;}");
+        hashMap8.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap8.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "blured", "color"});
+        hashMap.put("blitWithMaskBlurer", DesugarCollections.unmodifiableMap(hashMap8));
+        HashMap hashMap9 = new HashMap();
+        hashMap9.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap9.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform sampler2D blured;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   vec4 blurColor = texture2D(blured, varTexcoord.st, 0.0);   gl_FragColor.rgb = (blurColor.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;}");
+        hashMap9.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap9.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "blured", "color"});
+        hashMap.put("compositeWithMaskBlurer", DesugarCollections.unmodifiableMap(hashMap9));
+        HashMap hashMap10 = new HashMap();
+        hashMap10.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap10.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D blured;uniform float eraser;uniform float flipy;uniform sampler2D mask;void main (void) {   vec2 uv = vec2(varTexcoord.x, flipy > 0. ? 1. - varTexcoord.y : varTexcoord.y);   vec4 dst = texture2D(texture, uv, 0.0);   vec4 blurColor = texture2D(blured, uv, 0.0);   gl_FragColor = dst.a <= 0. ? vec4(0.) : vec4(blurColor.rgb, 1.) * dst.a;   if (eraser > 0.) {       vec4 maskColor = texture2D(mask, uv, 0.0);       if (maskColor.a > 0.) {           gl_FragColor.rgba *= (1. - maskColor.a);       }   }}");
+        hashMap10.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap10.put("uniforms", new String[]{"mvpMatrix", "texture", "blured", "eraser", "mask", "flipy"});
+        hashMap.put("videoBlur", DesugarCollections.unmodifiableMap(hashMap10));
+        HashMap hashMap11 = new HashMap();
+        hashMap11.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;attribute float alpha;varying vec2 varTexcoord;varying float varIntensity;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;   varIntensity = alpha;}");
+        hashMap11.put("fragment", "precision highp float;varying vec2 varTexcoord;varying float varIntensity;uniform sampler2D texture;void main (void) {   vec4 f = texture2D(texture, varTexcoord.st, 0.0);   gl_FragColor = vec4(f.r * varIntensity, f.g, f.b, 0.0);}");
+        hashMap11.put("attributes", new String[]{"inPosition", "inTexcoord", "alpha"});
+        hashMap11.put("uniforms", new String[]{"mvpMatrix", "texture"});
+        hashMap.put("brushLight", DesugarCollections.unmodifiableMap(hashMap11));
+        HashMap hashMap12 = new HashMap();
+        hashMap12.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap12.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   vec3 maskColor = texture2D(mask, varTexcoord.st, 0.0).rgb;   float srcAlpha = clamp(0.78 * maskColor.r + maskColor.b + maskColor.g, 0.0, 1.0);   vec3 borderColor = mix(color.rgb, vec3(1.0, 1.0, 1.0), 0.86);   vec3 finalColor = mix(color.rgb, borderColor, maskColor.g);   finalColor = mix(finalColor.rgb, vec3(1.0, 1.0, 1.0), maskColor.b);   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (finalColor * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;   gl_FragColor.rgb *= gl_FragColor.a;}");
+        hashMap12.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap12.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
+        hashMap.put("blitWithMaskLight", DesugarCollections.unmodifiableMap(hashMap12));
+        HashMap hashMap13 = new HashMap();
+        hashMap13.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap13.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main(void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   vec3 maskColor = texture2D(mask, varTexcoord.st, 0.0).rgb;   float srcAlpha = clamp(0.78 * maskColor.r + maskColor.b + maskColor.g, 0.0, 1.0);   vec3 borderColor = mix(color.rgb, vec3(1.0, 1.0, 1.0), 0.86);   vec3 finalColor = mix(color.rgb, borderColor, maskColor.g);   finalColor = mix(finalColor.rgb, vec3(1.0, 1.0, 1.0), maskColor.b);   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (finalColor * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;}");
+        hashMap13.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap13.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
+        hashMap.put("compositeWithMaskLight", DesugarCollections.unmodifiableMap(hashMap13));
+        HashMap hashMap14 = new HashMap();
+        hashMap14.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap14.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = dst.a * (1. - srcAlpha);   gl_FragColor.rgb = dst.rgb;   gl_FragColor.a = outAlpha;   gl_FragColor.rgb *= gl_FragColor.a;}");
+        hashMap14.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap14.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
+        hashMap.put("blitWithMaskEraser", DesugarCollections.unmodifiableMap(hashMap14));
+        HashMap hashMap15 = new HashMap();
+        hashMap15.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap15.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D otexture;uniform sampler2D mask;uniform vec4 color;uniform float preview;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = dst.a * (1. - srcAlpha);   gl_FragColor = texture2D(otexture, varTexcoord.st, 0.0) * (preview + (1.0 - preview) * outAlpha);   gl_FragColor.rgb *= gl_FragColor.a;}");
+        hashMap15.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap15.put("uniforms", new String[]{"mvpMatrix", "texture", "otexture", "preview", "mask", "color"});
+        hashMap.put("blitWithMaskEraser_masking", DesugarCollections.unmodifiableMap(hashMap15));
+        HashMap hashMap16 = new HashMap();
+        hashMap16.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap16.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   gl_FragColor = vec4(dst.rgb, dst.a * (1.0 - srcAlpha));   if (gl_FragColor.a <= 0.) gl_FragColor.rgb = vec3(0.);}");
+        hashMap16.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap16.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
+        hashMap.put("compositeWithMaskEraser", DesugarCollections.unmodifiableMap(hashMap16));
+        HashMap hashMap17 = new HashMap();
+        hashMap17.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap17.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;void main (void) {   gl_FragColor = texture2D(texture, varTexcoord.st, 0.0);}");
+        hashMap17.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap17.put("uniforms", new String[]{"mvpMatrix", "texture"});
+        hashMap.put("nonPremultipliedBlit", DesugarCollections.unmodifiableMap(hashMap17));
+        HashMap hashMap18 = new HashMap();
+        hashMap18.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
+        hashMap18.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform bool composite;uniform int type;uniform vec4 color;uniform vec2 resolution;uniform vec2 center;uniform vec2 radius;uniform float thickness;uniform float rounding;uniform float rotation;uniform float arrowTriangleLength;uniform vec2 middle;uniform bool fill;uniform bool clear;float sdTriangle( in vec2 p, in vec2 p0, in vec2 p1, in vec2 p2 ) {   vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2, v0 = p - p0, v1 = p - p1, v2 = p - p2;   vec2 pq0 = v0 - e0*clamp( dot(v0,e0)/dot(e0,e0), 0.0, 1.0 ), pq1 = v1 - e1*clamp( dot(v1,e1)/dot(e1,e1), 0.0, 1.0 ), pq2 = v2 - e2*clamp( dot(v2,e2)/dot(e2,e2), 0.0, 1.0 );   float s = e0.x * e2.y - e0.y * e2.x;   vec2 d = min( min( vec2( dot( pq0, pq0 ), s*(v0.x*e0.y-v0.y*e0.x) ),                      vec2( dot( pq1, pq1 ), s*(v1.x*e1.y-v1.y*e1.x) )),                      vec2( dot( pq2, pq2 ), s*(v2.x*e2.y-v2.y*e2.x) ));   return -sqrt(d.x) * sign(d.y);}float sdBezier(vec2 A, vec2 B, vec2 C, vec2 P) {    vec2 a=B-A,b=A-B*2.+C,c=a*2.,d=A-P;    vec3 k=vec3(3.*dot(a,b),2.*dot(a,a)+dot(d,b),dot(d,a))/dot(b,b);    float p=k.y-k.x*k.x/3., p3=p*p*p, q=k.x*(2.*k.x*k.x-9.*k.y)/27.+k.z, D=q*q+4.*p3/27.;    if (D >= 0.) {        float z=sqrt(D);        vec2 x=(vec2(z,-z)-q)/2., uv=sign(x)*pow(abs(x),vec2(1./3.));        float r=clamp(uv.x+uv.y-k.x/3.,0.,1.);        return length(d+(c+b*r)*r);    } else {        float v=acos(-sqrt(-27./p3)*q/2.)/3., m=cos(v), n=sin(v)*1.73205;        vec3 t=clamp(vec3(m+m,-n-m,n-m)*sqrt(-p/3.)-k.x/3.,0.,1.);        return min(min(length(d+(c+b*t.x)*t.x),length(d+(c+b*t.y)*t.y)),length(d+(c+b*t.z)*t.z));    }}vec4 blendOver(vec4 a, vec4 b) {    float alpha = b.a + a.a * (1. - b.a);    if (alpha <= 0.) return vec4(0.);    return vec4((b.rgb * b.a + a.rgb * a.a * (1. - b.a)) / alpha, alpha);}void main (void) {   vec4 dst = clear ? vec4(0.) : texture2D(texture, varTexcoord.st, 0.0);   vec2 p = varTexcoord.st * resolution - center;   float sdf;   vec2 pp = p;   p *= mat2(cos(rotation), -sin(rotation), sin(rotation), cos(rotation));   if (type == 0) {       sdf = length(p) - min(radius.x, radius.y);   } else if (type == 1 || type == 3) {       vec2 q = abs(p) - abs(radius) + rounding;       sdf = min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - rounding;   } else if (type == 2) {       float n = 5.;       float an = 3.141593 / float(n);       vec2  acs = vec2(cos(an), sin(an)), ecs = vec2(cos(1.), sin(1.));       float bn = mod(atan(p.x, -p.y), 2.0 * an) - an;       p = length(p) * vec2(cos(bn), abs(sin(bn)));       p -= min(radius.x, radius.y) * acs;       p += ecs*clamp( -dot(p, ecs), 0.0, min(radius.x, radius.y) * acs.y / ecs.y);       sdf = length(p) * sign(p.x);   } else if (type == 4) {       p += center;       sdf = sdBezier(center, middle, radius, p) - thickness;       vec2 ba = center - middle;       float a = atan(ba.y, ba.x), g = 30. / 180. * 3.14, ar = sin(g) * arrowTriangleLength;       vec2 ac = center + vec2(cos(a),sin(a)) * ar / 2.;       sdf = min(sdf, max(0., sdTriangle(p, ac, ac+vec2(cos(a+3.14-g), sin(a+3.14-g))*ar, ac+vec2(cos(a+3.14+g), sin(a+3.14+g))*ar)));       sdf += thickness;   }   if (type == 3) {       vec2 c = middle-center;       float a = atan(c.x, -c.y), r = min(radius.x, radius.y) / 2.;       float k = rounding/2., bsdf = sdTriangle(pp+center, center-vec2(cos(a),sin(a))*r, center-vec2(cos(a-3.14),sin(a-3.14))*r, middle);       float h = max(k-abs(sdf-bsdf), 0.)/k;       sdf = min(sdf,bsdf)-h*h*h*k*(1.0/6.0);   }   if (fill && sdf < 0.) {       sdf = 0.;   }   vec4 c = vec4(color.rgb, color.a * (1. - clamp((abs(sdf) - thickness), 0., 2.) / 2.));   gl_FragColor = blendOver(dst, c);   if (!composite) {       gl_FragColor.rgb *= gl_FragColor.a;   }}");
+        hashMap18.put("attributes", new String[]{"inPosition", "inTexcoord"});
+        hashMap18.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "clear", "color", TeXSymbolParser.TYPE_ATTR, "color", "resolution", "center", "radius", "thickness", "rounding", "fill", "rotation", "middle", "arrowTriangleLength", "composite"});
+        hashMap.put("shape", DesugarCollections.unmodifiableMap(hashMap18));
+        a = DesugarCollections.unmodifiableMap(hashMap);
     }
 }

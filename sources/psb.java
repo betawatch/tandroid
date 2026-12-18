@@ -1,30 +1,44 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class psb {
-    public static final psb a;
-    public static final psb b;
-    public static final psb c;
-    public static final /* synthetic */ psb[] d;
+import org.telegram.messenger.camera.CameraController;
 
-    static {
-        psb psbVar = new psb("LEFT", 0);
-        a = psbVar;
-        psb psbVar2 = new psb("CENTER", 1);
-        b = psbVar2;
-        psb psbVar3 = new psb("RIGHT", 2);
-        c = psbVar3;
-        d = new psb[]{psbVar, psbVar2, psbVar3};
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class psb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rsb b;
+
+    public /* synthetic */ psb(rsb rsbVar, byte b) {
+        this.a = b;
+        this.b = rsbVar;
     }
 
-    public static psb valueOf(String str) {
-        return (psb) Enum.valueOf(psb.class, str);
-    }
-
-    public static psb[] values() {
-        return (psb[]) d.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rsb rsbVar = this.b;
+        switch (b) {
+            case 0:
+                qtb qtbVar = rsbVar.a;
+                le1 le1Var = qtbVar.G0;
+                if (le1Var != null) {
+                    le1Var.h(false);
+                }
+                if (qtbVar.U1 && qtbVar.V1 && qtbVar.F0 != null) {
+                    qtbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(qtbVar.F0.getCameraSessionRecording(), false, false);
+                    break;
+                }
+                break;
+            case 1:
+                rsbVar.a.J(1, true);
+                break;
+            case 2:
+                rsbVar.a.J(1, true);
+                break;
+            default:
+                rsbVar.a.J(1, true);
+                break;
+        }
     }
 }

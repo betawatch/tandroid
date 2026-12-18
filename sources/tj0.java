@@ -1,29 +1,35 @@
 // default package
 
-import java.util.Arrays;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tj0 extends js5 {
-    public final byte[] b;
+public final /* synthetic */ class tj0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yj0 b;
 
-    public tj0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public /* synthetic */ tj0(yj0 yj0Var, byte b) {
+        this.a = b;
+        this.b = yj0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yj0 yj0Var = this.b;
+        switch (b) {
+            case 0:
+                yj0Var.getClass();
+                try {
+                    yj0Var.o(Collections.singletonList(yj0.k), new uj0(yj0Var, (byte) 0));
+                    break;
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return;
+                }
+            default:
+                yj0Var.q();
+                break;
         }
-        if (obj == null || tj0.class != obj.getClass()) {
-            return false;
-        }
-        tj0 tj0Var = (tj0) obj;
-        return this.a.equals(tj0Var.a) && Arrays.equals(this.b, tj0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + zu2.h(527, 31, this.a);
     }
 }

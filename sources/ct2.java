@@ -1,146 +1,39 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.window.OnBackInvokedDispatcher;
-import org.telegram.messenger.beta.R;
+import java.io.Serializable;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class ct2 extends Dialog implements aa6, v2a {
-    public ca6 a;
-    public final oy b;
-    public final g08 c;
+public final class ct2 extends f98 implements Serializable {
+    public final Comparator a;
 
-    public ct2(Context context, int i) {
-        super(context, i);
-        this.b = new oy(this);
-        this.c = new g08(new pe2(this, (byte) 13));
+    public ct2(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
-    public static final void b(ct2 ct2Var) {
-        super.onBackPressed();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
-    public final void a() {
-        Window window = getWindow();
-        window.getClass();
-        View decorView = window.getDecorView();
-        decorView.getClass();
-        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
-        Window window2 = getWindow();
-        window2.getClass();
-        View decorView2 = window2.getDecorView();
-        decorView2.getClass();
-        decorView2.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
-        Window window3 = getWindow();
-        window3.getClass();
-        View decorView3 = window3.getDecorView();
-        decorView3.getClass();
-        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
-    }
-
-    @Override // android.app.Dialog
-    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.addContentView(view, layoutParams);
-    }
-
-    @Override // v2a
-    public final op g() {
-        return (op) this.b.d;
-    }
-
-    @Override // aa6
-    public final ca6 m() {
-        ca6 ca6Var = this.a;
-        if (ca6Var != null) {
-            return ca6Var;
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        ca6 ca6Var2 = new ca6(this);
-        this.a = ca6Var2;
-        return ca6Var2;
-    }
-
-    @Override // android.app.Dialog
-    public final void onBackPressed() {
-        this.c.a();
-    }
-
-    @Override // android.app.Dialog
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        if (Build.VERSION.SDK_INT >= 33) {
-            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
-            onBackInvokedDispatcher.getClass();
-            g08 g08Var = this.c;
-            g08Var.getClass();
-            g08Var.e = onBackInvokedDispatcher;
-            g08Var.b(g08Var.g);
+        if (obj instanceof ct2) {
+            return this.a.equals(((ct2) obj).a);
         }
-        this.b.g(bundle);
-        ca6 ca6Var = this.a;
-        if (ca6Var == null) {
-            ca6Var = new ca6(this);
-            this.a = ca6Var;
-        }
-        ca6Var.e(q96.ON_CREATE);
+        return false;
     }
 
-    @Override // android.app.Dialog
-    public final Bundle onSaveInstanceState() {
-        Bundle onSaveInstanceState = super.onSaveInstanceState();
-        onSaveInstanceState.getClass();
-        this.b.h(onSaveInstanceState);
-        return onSaveInstanceState;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // android.app.Dialog
-    public final void onStart() {
-        super.onStart();
-        ca6 ca6Var = this.a;
-        if (ca6Var == null) {
-            ca6Var = new ca6(this);
-            this.a = ca6Var;
-        }
-        ca6Var.e(q96.ON_RESUME);
-    }
-
-    @Override // android.app.Dialog
-    public void onStop() {
-        ca6 ca6Var = this.a;
-        if (ca6Var == null) {
-            ca6Var = new ca6(this);
-            this.a = ca6Var;
-        }
-        ca6Var.e(q96.ON_DESTROY);
-        this.a = null;
-        super.onStop();
-    }
-
-    @Override // android.app.Dialog
-    public void setContentView(View view) {
-        view.getClass();
-        a();
-        super.setContentView(view);
-    }
-
-    @Override // android.app.Dialog
-    public void setContentView(int i) {
-        a();
-        super.setContentView(i);
-    }
-
-    @Override // android.app.Dialog
-    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.setContentView(view, layoutParams);
+    public final String toString() {
+        return this.a.toString();
     }
 }

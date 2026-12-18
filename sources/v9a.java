@@ -1,39 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class v9a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x9a b;
+public final class v9a extends ko {
+    public boolean s;
+    public final hn w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public /* synthetic */ v9a(x9a x9aVar, byte b) {
-        this.a = b;
-        this.b = x9aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v9a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new hn(this);
+        getDrawable().K = true;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        x9a x9aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                x9aVar.J = null;
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                x9aVar.J = null;
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                x9aVar.O = 0.0f;
-                x9aVar.J = null;
-                x9aVar.N = false;
-                x9aVar.d(true, false);
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        hn hnVar = this.w;
+        hnVar.e(false, f);
+        int i = j6c.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(lq2.f(hnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(j6c.h6)));
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.e(z2, z ? 1.0f : 0.0f);
+            invalidate();
         }
     }
 }

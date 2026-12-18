@@ -1,41 +1,19 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class mve implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class mve implements j58 {
+    public static final mve a = new mve();
+
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
     }
 
-    public static mve d(byte... bArr) {
-        bArr.getClass();
-        bwe bweVar = new bwe(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return wif.a(bweVar);
-        } finally {
-            try {
-                bweVar.close();
-            } catch (IOException unused) {
-            }
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final mve b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (mve) cls.cast(this);
-        }
-        throw new cve(jo4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        throw null;
     }
 }

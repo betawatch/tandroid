@@ -1,45 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qh5 extends FrameLayout {
-    public final /* synthetic */ ue5 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qh5 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ r18 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ TLObject g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qh5(ue5 ue5Var, Context context) {
-        super(context);
-        this.a = ue5Var;
+    public /* synthetic */ qh5(rk5 rk5Var, long j, ee[] eeVarArr, TLRPC.User user, boolean z, TL_phone.inviteToGroupCall invitetogroupcall) {
+        this.d = rk5Var;
+        this.b = j;
+        this.e = eeVarArr;
+        this.f = user;
+        this.c = z;
+        this.g = invitetogroupcall;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.y0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
-        ue5 ue5Var = this.a;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ue5Var.i1.getLayoutParams();
-        if (z) {
-            int M = bm.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = bm.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        TLObject tLObject2 = this.g;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        r18 r18Var = this.d;
+        switch (b) {
+            case 0:
+                rk5 rk5Var = (rk5) r18Var;
+                ee[] eeVarArr = (ee[]) obj2;
+                TLRPC.User user = (TLRPC.User) obj;
+                TL_phone.inviteToGroupCall invitetogroupcall = (TL_phone.inviteToGroupCall) tLObject2;
+                long j = this.b;
+                if (tLObject == null) {
+                    cm.f3(new ru0(rk5Var, eeVarArr, this.c, tL_error, j, invitetogroupcall));
+                    break;
+                } else {
+                    ep7.s1(rk5Var.m1.a).Z3((TLRPC.Updates) tLObject, false);
+                    cm.f3(new jm7((Object) rk5Var, j, (Object) eeVarArr, (Object) user, (byte) 11));
+                    break;
+                }
+            default:
+                ep7 ep7Var = (ep7) r18Var;
+                m21 m21Var = (m21) obj2;
+                e eVar = (e) obj;
+                TLRPC.TL_channels_editBanned tL_channels_editBanned = (TLRPC.TL_channels_editBanned) tLObject2;
+                if (tL_error != null) {
+                    cm.f3(new bn7((Object) ep7Var, (Object) tL_error, (Object) eVar, (Object) tL_channels_editBanned, this.c, (byte) 0));
+                    break;
+                } else {
+                    ep7Var.Z3((TLRPC.Updates) tLObject, false);
+                    cm.g3(new bk7(ep7Var, this.b, (byte) 16), 1000L);
+                    if (m21Var != null) {
+                        cm.f3(m21Var);
+                        break;
+                    }
+                }
+                break;
         }
-        int E = ft8.E(200.0f, View.MeasureSpec.getSize(i), 2);
-        ue5Var.h1.setPadding(E, 0, E, 0);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(370.0f), TLObject.FLAG_30));
-        measureChildWithMargins(ue5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), TLObject.FLAG_30), 0);
+    }
+
+    public /* synthetic */ qh5(ep7 ep7Var, long j, m21 m21Var, e eVar, TLRPC.TL_channels_editBanned tL_channels_editBanned, boolean z) {
+        this.d = ep7Var;
+        this.b = j;
+        this.e = m21Var;
+        this.f = eVar;
+        this.g = tL_channels_editBanned;
+        this.c = z;
     }
 }

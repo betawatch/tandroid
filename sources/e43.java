@@ -1,39 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e43 implements Runnable {
+public final /* synthetic */ class e43 extends x05 implements vz4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k43 b;
 
-    public /* synthetic */ e43(k43 k43Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e43(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
         this.a = b;
-        this.b = k43Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vz4
+    public final Object invoke() {
         byte b = this.a;
-        k43 k43Var = this.b;
+        fsc fscVar = fsc.a;
         switch (b) {
             case 0:
-                a53 a53Var = k43Var.f;
-                if (a53Var != null) {
-                    a53Var.M(new n33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
-                }
+                ((f43) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                break;
+            case 1:
+                ((f43) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                break;
+            case 2:
+                ((f43) this.receiver).getClass();
+                break;
+            case 3:
+                ((q68) this.receiver).c();
+                break;
             default:
-                a53 a53Var2 = k43Var.f;
-                if (a53Var2 != null) {
-                    a53Var2.M(new n33("No provider data returned.", (byte) 2));
-                    return;
-                } else {
-                    gy5.e("callback");
-                    throw null;
-                }
+                ((q68) this.receiver).c();
+                break;
         }
+        return fscVar;
     }
 }

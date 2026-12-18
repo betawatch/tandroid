@@ -1,75 +1,98 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
 import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uy2 implements yz7, ld9 {
-    public final /* synthetic */ iz2 a;
+public final /* synthetic */ class uy2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ uy2(iz2 iz2Var) {
-        this.a = iz2Var;
+    public /* synthetic */ uy2(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 
-    @Override // ld9
-    public final void m(View view, ae9 ae9Var, boolean z, boolean z2) {
-        if (ae9Var != null) {
-            iz2 iz2Var = this.a;
-            z73 reactionsWindow = iz2Var.P.getReactionsWindow();
-            boolean contains = iz2Var.o.contains(ae9Var.f);
-            ArrayList arrayList = iz2Var.o;
-            if (!contains) {
-                arrayList.add(ae9Var.f);
-                if (iz2Var.o.size() > 7) {
-                    iz2Var.o.remove(0);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                gz2 gz2Var = (gz2) obj;
+                ArrayList arrayList = gz2Var.x;
+                if (tL_error == null) {
+                    TLRPC.contacts_Contacts contacts_contacts = (TLRPC.contacts_Contacts) tLObject;
+                    int i = 0;
+                    if (j != 0 && (contacts_contacts instanceof TLRPC.TL_contacts_contactsNotModified)) {
+                        gz2Var.h = true;
+                        if (!arrayList.isEmpty() && gz2Var.r) {
+                            gz2Var.c(arrayList, null, null, null);
+                            arrayList.clear();
+                        }
+                        gz2Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
+                        gz2Var.getUserConfig().u(false);
+                        cm.f3(new ly2(gz2Var, (byte) 7));
+                        if (g31.a) {
+                            pj4.b("load contacts don't change");
+                            break;
+                        }
+                    } else {
+                        gz2Var.getUserConfig().h = contacts_contacts.saved_count;
+                        gz2Var.getUserConfig().u(false);
+                        cm.f3(new wy2(gz2Var, contacts_contacts.users, i, contacts_contacts.contacts, (byte) 0));
+                        break;
+                    }
                 }
-            } else if (arrayList.size() <= 1) {
-                return;
-            } else {
-                iz2Var.o.remove(ae9Var.f);
-            }
-            iz2Var.P.setSelectedEmojis(iz2Var.o);
-            if (reactionsWindow != null) {
-                v73 v73Var = reactionsWindow.m;
-                iz2Var.P.m(null, null, false);
-                if (v73Var != null) {
-                    v73Var.setSelectedReactions(iz2Var.o);
-                    v73Var.setRecentReactions(iz2Var.P.W);
+                break;
+            case 1:
+                vo6 vo6Var = (vo6) obj;
+                if (tLObject != null) {
+                    cm.f3(new xn6((Object) vo6Var, (Object) tLObject, this.b, (byte) 0));
+                    break;
                 }
-                reactionsWindow.d();
-            }
+                break;
+            case 2:
+                jp6 jp6Var = (jp6) obj;
+                if (tL_error == null) {
+                    cm.f3(new ei2(jp6Var, this.b, tLObject, (byte) 1));
+                    break;
+                }
+                break;
+            case 3:
+                cm.f3(new xn6(obj, (Object) tLObject, this.b, (byte) 29));
+                break;
+            case 4:
+                lea leaVar = (lea) obj;
+                if (j != 0) {
+                    leaVar.getMessagesStorage().u1(j);
+                    break;
+                }
+                break;
+            case 5:
+                noa noaVar = (noa) obj;
+                if (tL_error == null) {
+                    noaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    noaVar.getMessagesStorage().u1(j);
+                    break;
+                }
+                break;
+            case 6:
+                cm.f3(new exa((vnb) obj, this.b, tLObject, (byte) 5));
+                break;
+            default:
+                khc khcVar = (khc) obj;
+                khcVar.getClass();
+                cm.f3(new exa(khcVar, this.b, tLObject, (byte) 12));
+                break;
         }
-    }
-
-    @Override // ld9
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // ld9
-    public final boolean o() {
-        return false;
-    }
-
-    @Override // yz7
-    public final rdd r1(View view, rdd rddVar) {
-        this.a.q = bm.I0(rddVar, false);
-        return rddVar;
-    }
-
-    @Override // ld9
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // ld9
-    public final void u() {
-    }
-
-    @Override // ld9
-    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,93 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class xx0 extends zw0 {
-    public final /* synthetic */ byte U0;
-    public final /* synthetic */ Object V0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xx0 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ty0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xx0(Object obj, Context context, cyb cybVar, int i, byte b) {
-        super(i, cybVar, context, true);
-        this.U0 = b;
-        this.V0 = obj;
+    public /* synthetic */ xx0(ty0 ty0Var, byte b) {
+        this.a = b;
+        this.b = ty0Var;
     }
 
-    @Override // zw0
-    public final void B(boolean z, String str) {
-        switch (this.U0) {
-            case 0:
-                fy0 fy0Var = (fy0) this.V0;
-                Paint paint = fy0Var.R;
-                if (z) {
-                    fy0Var.j();
-                    fy0Var.Z0.a(fy0Var.o() ? fy0Var.x0.e : wlc.r(oj7.s1(fy0Var.I).X1(Long.valueOf(fy0Var.J))), str);
-                    fy0Var.Z0.b(bm.B(paint.getColor()) <= 0.721f, false);
-                    fy0Var.Z0.setBackgroundColor(paint.getColor());
-                    fy0Var.Y0 = str;
-                }
-                zw zwVar = fy0Var.Z0;
-                fy0Var.X0 = z;
-                bm.W3(zwVar, z, 1.0f, true, false);
-                invalidate();
-                break;
-        }
-    }
-
-    @Override // zw0
-    public final void H(uw0 uw0Var) {
-        byte b = this.U0;
-        Object obj = this.V0;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ty0 ty0Var = this.b;
         switch (b) {
             case 0:
-                fy0 fy0Var = (fy0) obj;
-                fy0Var.x.setWebView(uw0Var);
-                ft0 ft0Var = fy0Var.D0;
-                if (ft0Var != null) {
-                    ft0Var.k = uw0Var;
+                ix0 webView = ty0Var.H.getWebView();
+                if (webView != null) {
+                    webView.reload();
+                    break;
                 }
-                fy0Var.o0.setWebView(uw0Var);
-                fy0Var.K();
                 break;
             default:
-                ((w32) obj).U.setWebView(uw0Var);
+                ty0Var.w();
                 break;
-        }
-    }
-
-    @Override // zw0
-    public final void I(uw0 uw0Var) {
-        switch (this.U0) {
-            case 0:
-                fy0 fy0Var = (fy0) this.V0;
-                ft0 ft0Var = fy0Var.D0;
-                if (ft0Var != null && ft0Var.k == uw0Var) {
-                    ft0Var.k = null;
-                    ft0Var.b();
-                }
-                fy0Var.o0.setWebView(null);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.U0) {
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    w32 w32Var = (w32) this.V0;
-                    if (!w32Var.c0) {
-                        w32Var.c0 = true;
-                        w32Var.J.O();
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

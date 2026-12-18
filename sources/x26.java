@@ -1,50 +1,57 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class x26 extends gw1 {
-    public boolean Yd;
-    public final /* synthetic */ boolean Zd;
-    public final /* synthetic */ long ae;
-    public final /* synthetic */ y26 be;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class x26 implements Iterable {
+    public static final x26 d = new x26(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x26(y26 y26Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.be = y26Var;
-        this.Zd = z;
-        this.ae = j;
-        this.Yd = false;
+    public x26(int i, int i2, int i3) {
+        if (i3 == 0) {
+            nn6.k("Step must be non-zero.");
+            throw null;
+        }
+        if (i3 == Integer.MIN_VALUE) {
+            nn6.k("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        this.a = i;
+        this.b = xif.a(i, i2, i3);
+        this.c = i3;
     }
 
-    public final void Id(long j, TLRPC.Chat chat) {
-        if (bm.F1(getParentActivity())) {
-            ztb.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, chat.admin_rights != null, chat.creator, this.be.H0);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof x26)) {
+            return false;
         }
+        if (isEmpty() && ((x26) obj).isEmpty()) {
+            return true;
+        }
+        x26 x26Var = (x26) obj;
+        return this.a == x26Var.a && this.b == x26Var.b;
     }
 
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Yd || !this.Zd) {
-            return;
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
         }
-        this.Yd = true;
-        oj7 messagesController = getMessagesController();
-        long j = this.ae;
-        TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-        if (bf2.h(M0)) {
-            e41 K = m41.b0(this).K(R.raw.contact_check, ki6.M0(2131748792, null), ki6.M0(2131748791, null), new bh2(this, j, M0, (byte) 25));
-            K.s = false;
-            K.k(true);
-        } else {
-            e41 Q = m41.b0(this).Q(R.raw.contact_check, 36, ki6.M0(2131748792, null));
-            Q.s = false;
-            Q.k(true);
-        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        return this.a > this.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new w26(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

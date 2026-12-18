@@ -1,65 +1,76 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.hardware.fingerprint.FingerprintManager;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class tp4 extends ViewGroup {
-    public final /* synthetic */ up4 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class tp4 extends FingerprintManager.AuthenticationCallback {
+    public final /* synthetic */ sud a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tp4(up4 up4Var, Activity activity) {
-        super(activity);
-        this.a = up4Var;
+    public tp4(sud sudVar) {
+        this.a = sudVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        up4 up4Var = this.a;
-        boolean z = up4Var.d;
-        if (z && gyb.e3 != null) {
-            int M = z ? bm.M(3.0f) : 0;
-            gyb.e3.setAlpha(uv7.d4);
-            gyb.e3.setBounds(M - bm.M(2.0f), M - bm.M(1.0f), bm.M(2.0f) + (up4Var.A - M), bm.M(2.0f) + (up4Var.B - M));
-            gyb.e3.draw(canvas);
-            Paint paint = gyb.Q1;
-            if (paint != null) {
-                paint.setColor(gyb.v0(null, gyb.la, false));
-                canvas.drawCircle(up4Var.A / 2.0f, up4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - bm.M(0.5f), gyb.Q1);
-            }
-        }
-        super.dispatchDraw(canvas);
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        ((p60) this.a.b).c.a(i, charSequence);
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.a.d) {
-            super.draw(canvas);
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationFailed() {
+        WeakReference weakReference = ((p60) this.a.b).c.a;
+        if (weakReference.get() == null || !((hl0) weakReference.get()).l) {
             return;
         }
-        canvas.save();
-        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
-        super.draw(canvas);
-        canvas.restore();
+        hl0 hl0Var = (hl0) weakReference.get();
+        ew7 ew7Var = hl0Var.s;
+        if (ew7Var == null) {
+            ew7Var = new ew7();
+            hl0Var.s = ew7Var;
+        }
+        hl0.f(ew7Var, Boolean.TRUE);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        up4 up4Var = this.a;
-        int M = up4Var.d ? bm.M(3.0f) : 0;
-        up4Var.k.layout(M, M, up4Var.A - M, up4Var.B - M);
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        WeakReference weakReference = ((p60) this.a.b).c.a;
+        if (weakReference.get() != null) {
+            hl0 hl0Var = (hl0) weakReference.get();
+            ew7 ew7Var = hl0Var.r;
+            if (ew7Var == null) {
+                ew7Var = new ew7();
+                hl0Var.r = ew7Var;
+            }
+            hl0.f(ew7Var, charSequence);
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        up4 up4Var = this.a;
-        int M = (up4Var.d ? bm.M(3.0f) : 0) << 1;
-        up4Var.k.measure(View.MeasureSpec.makeMeasureSpec(up4Var.A - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(up4Var.B - M, TLObject.FLAG_30));
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        sud sudVar = this.a;
+        re3 f = up4.f(up4.b(authenticationResult));
+        sudVar.getClass();
+        cl0 cl0Var = null;
+        if (f != null) {
+            Cipher cipher = (Cipher) f.c;
+            if (cipher != null) {
+                cl0Var = new cl0(cipher);
+            } else {
+                Signature signature = (Signature) f.b;
+                if (signature != null) {
+                    cl0Var = new cl0(signature);
+                } else {
+                    Mac mac = (Mac) f.d;
+                    if (mac != null) {
+                        cl0Var = new cl0(mac);
+                    }
+                }
+            }
+        }
+        ((p60) sudVar.b).c.b(new bl0(cl0Var, 2));
     }
 }

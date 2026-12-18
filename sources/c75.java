@@ -1,31 +1,41 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class c75 extends c4 {
-    public static final Parcelable.Creator<c75> CREATOR = new t37((byte) 27);
-    public final int a;
-    public final int b;
-    public final Bundle c;
+public final /* synthetic */ class c75 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public c75(int i, int i2, Bundle bundle) {
-        this.a = i;
-        this.b = i2;
-        this.c = bundle;
+    public /* synthetic */ c75(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q9f.b(parcel, 3, this.c);
-        q9f.s(parcel, r);
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                vh0 vh0Var = new vh0();
+                vh0Var.a = true;
+                eVar.showAsSheet((e) obj, vh0Var);
+                break;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.i3(l.longValue()), true);
+                        break;
+                    } else {
+                        cm.f3(new us6((byte) 17));
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

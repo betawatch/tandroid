@@ -1,6 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class otf {
+public final class otf implements ytf {
+    public final ArrayList a;
+
+    public otf(Context context, htf htfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        htfVar.getClass();
+        arrayList.add(new ruf(context, htfVar));
+    }
+
+    @Override // ytf
+    public final void a(ty tyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((ytf) obj).a(tyVar);
+        }
+    }
 }

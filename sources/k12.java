@@ -1,49 +1,179 @@
 // default package
 
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k12 implements zmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class k12 extends FrameLayout {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public /* synthetic */ k12(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public k12(Activity activity, boolean z) {
+        super(activity);
+        this.b = false;
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, zdf.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, zdf.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(2, 16.0f);
+        textView.setGravity(3);
+        m7c.X(textView, j6c.A6, null);
+        linearLayout.addView(textView, zdf.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(2, 13.0f);
+        textView2.setGravity(3);
+        m7c.X(textView2, j6c.s6, null);
+        linearLayout.addView(textView2, zdf.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
+        setPadding(0, cm.M(4.0f), 0, cm.M(4.0f));
+        if (z) {
+            Switch r3 = new Switch(activity, null);
+            this.f = r3;
+            r3.setDrawIconType(1);
+            addView(r3, zdf.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+        }
     }
 
-    @Override // zmc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                b32 b32Var = (b32) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                b22 b22Var = b32Var.Y1;
-                b22Var.setText(charSequence);
-                b22Var.A(charSequence.length(), charSequence.length());
-                b32Var.H0();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                b32 b32Var2 = (b32) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                y12 y12Var = b32Var2.N1;
-                y12Var.setText(charSequence2);
-                y12Var.A(charSequence2.length(), charSequence2.length());
-                b32Var2.H0();
+                super.dispatchDraw(canvas);
+                if (this.b) {
+                    canvas.drawRect(cm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), j6c.h0);
+                    break;
+                }
                 break;
             default:
-                hd1 hd1Var = (hd1) callback;
-                xc1 xc1Var = hd1Var.f;
-                xc1Var.setText((CharSequence) obj);
-                xc1Var.l();
-                xc1Var.m(true);
-                vc1 vc1Var = hd1Var.d0;
-                bm.r(vc1Var);
-                vc1Var.run();
+                super.dispatchDraw(canvas);
                 break;
         }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                if (!(view instanceof t3b) || !this.b) {
+                    return super.drawChild(canvas, view, j);
+                }
+                t3b t3bVar = (t3b) view;
+                canvas.save();
+                canvas.scale(0.8f, 0.8f);
+                canvas.translate(-cm.M(12.0f), cm.M(6.0f));
+                int color = t3bVar.getTextPaint().getColor();
+                t3bVar.getTextPaint().setColor(-1);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                t3bVar.getTextPaint().setColor(color);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = (Drawable) this.f;
+                RectF rectF = (RectF) this.d;
+                if (this.b) {
+                    canvas.save();
+                    int M = cm.M(26.0f);
+                    canvas.translate(cm.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
+                    float f = M;
+                    rectF.set(-cm.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
+                    float f2 = f / 2.0f;
+                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
+                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - cm.M(6.0f)) - drawable.getIntrinsicWidth(), cm.M(5.0f));
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                Switch r0 = (Switch) this.f;
+                if (r0 != null) {
+                    accessibilityNodeInfo.setClassName("android.widget.Switch");
+                    accessibilityNodeInfo.setCheckable(true);
+                    accessibilityNodeInfo.setChecked(r0.h);
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((Object) ((TextView) this.d).getText());
+                    sb.append("\n");
+                    sb.append((Object) ((TextView) this.e).getText());
+                    sb.append("\n");
+                    sb.append(on6.M0(r0.h ? 2131747498 : 2131747500, null));
+                    accessibilityNodeInfo.setText(sb.toString());
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    public k12(Activity activity) {
+        super(activity);
+        this.d = new RectF();
+        this.e = new Paint(1);
+        this.b = false;
+        t3b t3bVar = new t3b(activity);
+        this.c = t3bVar;
+        addView(t3bVar, zdf.c(-1.0f, -1));
+        setWillNotDraw(false);
+        Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
+        this.f = drawable;
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        setClipToPadding(false);
+        setClipChildren(false);
+        nkf.a(this);
     }
 }

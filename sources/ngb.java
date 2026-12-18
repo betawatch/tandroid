@@ -1,51 +1,43 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ngb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pgb b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ngb extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ ngb(pgb pgbVar, long j, int i, byte b) {
-        this.a = b;
-        this.b = pgbVar;
-        this.c = j;
-        this.d = i;
+    static {
+        yqc.h(new ngb());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        pgb pgbVar = this.b;
-        switch (b) {
-            case 0:
-                cm7 cm7Var = pgbVar.b;
-                SQLiteDatabase sQLiteDatabase = cm7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    break;
-                } catch (Throwable th) {
-                    cm7Var.p(th, true);
-                    return;
-                }
-            default:
-                cm7 cm7Var2 = pgbVar.b;
-                SQLiteDatabase sQLiteDatabase2 = cm7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    break;
-                } catch (Throwable th2) {
-                    cm7Var2.p(th2, true);
-                }
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ogb ogbVar = (ogb) view;
+        ImageView imageView = ogbVar.b;
+        ko koVar = ogbVar.a;
+        int i = ogbVar.c;
+        int i2 = zqcVar.d;
+        boolean z2 = i == i2;
+        ogbVar.c = i2;
+        koVar.c(zqcVar.m, z2, true);
+        j6c.t0(zqcVar.r ? j6c.i6 : j6c.A6);
+        m7c.U(koVar, zqcVar.r ? j6c.i6 : j6c.A6, null);
+        m7c.s(imageView, zqcVar.r ? j6c.i6 : j6c.A6, null, PorterDuff.Mode.SRC_IN);
+        if (z2) {
+            imageView.animate().rotation(zqcVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(i83.h);
+        } else {
+            imageView.setRotation(zqcVar.f ? 0.0f : 180.0f);
         }
+        ogbVar.d = z;
+        ogbVar.setWillNotDraw(!z);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new ogb(context);
     }
 }

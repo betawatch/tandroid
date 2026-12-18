@@ -1,33 +1,16 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ob1 {
+    public final vt8 a;
+    public final byte b;
+    public final byte c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ob1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraController b;
-    public final /* synthetic */ CameraSession c;
-
-    public /* synthetic */ ob1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
-        switch (b) {
-            case 0:
-                cameraController.lambda$stopPreview$8(cameraSession);
-                break;
-            default:
-                cameraController.lambda$startPreview$7(cameraSession);
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public ob1(vt8 vt8Var, int i, int i2) {
+        this.a = vt8Var;
+        this.b = i;
+        this.c = i2;
     }
 }

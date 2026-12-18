@@ -1,225 +1,597 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.content.SharedPreferences;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.util.LongSparseArray;
+import j$.util.Objects;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ki2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ li2 b;
+public final class ki2 extends kh0 {
+    public static volatile iu3 s = new iu3("chatThemeQueue");
+    public static final ki2[] w = new ki2[4];
+    public final HashMap a;
+    public ArrayList b;
+    public volatile long c;
+    public volatile long d;
+    public final HashMap e;
+    public final ji2 f;
+    public final LongSparseArray h;
+    public final HashMap n;
+    public final HashMap r;
 
-    public /* synthetic */ ki2(li2 li2Var, byte b) {
-        this.a = b;
-        this.b = li2Var;
+    public ki2(int i) {
+        super(i);
+        this.a = new HashMap();
+        this.e = new HashMap();
+        this.f = new ji2();
+        this.h = new LongSparseArray();
+        this.n = new HashMap();
+        this.r = new HashMap();
+        i();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0152  */
-    @Override // java.lang.Runnable
+    public static ki2 e(int i) {
+        ki2 ki2Var;
+        ki2[] ki2VarArr = w;
+        ki2 ki2Var2 = ki2VarArr[i];
+        if (ki2Var2 != null) {
+            return ki2Var2;
+        }
+        synchronized (ki2.class) {
+            ki2Var = ki2VarArr[i];
+            if (ki2Var == null) {
+                ki2Var = new ki2(i);
+                ki2VarArr[i] = ki2Var;
+            }
+        }
+        return ki2Var;
+    }
+
+    public static String h(TLRPC.WallPaper wallPaper) {
+        if (wallPaper == null) {
+            return null;
+        }
+        TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+        return (wallPaperSettings == null || TextUtils.isEmpty(wallPaperSettings.emoticon)) ? "" : wallPaper.settings.emoticon;
+    }
+
+    public static void l(String str) {
+        new ImageReceiver(null).c0(qy5.b(l47.d0(ztc.w0).V(str)), "50_50", null, null, null, 0);
+        m14.k(str);
+    }
+
+    public static boolean t(TLRPC.WallPaper wallPaper, TLRPC.WallPaper wallPaper2) {
+        if (wallPaper == null && wallPaper2 == null) {
+            return true;
+        }
+        if ((wallPaper instanceof TLRPC.TL_wallPaper) && (wallPaper2 instanceof TLRPC.TL_wallPaper)) {
+            return wallPaper.id == wallPaper2.id;
+        }
+        if ((wallPaper instanceof TLRPC.TL_wallPaperNoFile) && (wallPaper2 instanceof TLRPC.TL_wallPaperNoFile)) {
+            if (wallPaper.settings != null && wallPaper2.settings != null) {
+                return TextUtils.equals(h(wallPaper), h(wallPaper2));
+            }
+            if (wallPaper.id == wallPaper2.id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void a(long j, boolean z, boolean z2) {
+        TLRPC.TL_messages_setChatWallPaper tL_messages_setChatWallPaper = new TLRPC.TL_messages_setChatWallPaper();
+        int i = this.currentAccount;
+        byte b = 0;
+        if (j >= 0) {
+            tL_messages_setChatWallPaper.peer = ep7.n1(ep7.s1(i).X1(Long.valueOf(j)));
+            tL_messages_setChatWallPaper.revert = z2;
+            if (!z2) {
+                TLRPC.UserFull Y1 = getMessagesController().Y1(j);
+                if (Y1 != null) {
+                    Y1.wallpaper = null;
+                    Y1.flags &= -16777217;
+                    getMessagesStorage().p2(Y1, false);
+                }
+                p(j, null);
+                if (z) {
+                    v18.f(this.currentAccount).k(v18.G0, Long.valueOf(j), Y1);
+                }
+            }
+        } else {
+            long j2 = -j;
+            tL_messages_setChatWallPaper.peer = ep7.l1(ep7.s1(i).M0(Long.valueOf(j2)));
+            TLRPC.ChatFull N0 = getMessagesController().N0(j2);
+            if (N0 != null) {
+                N0.wallpaper = null;
+                N0.flags2 &= -129;
+                getMessagesStorage().S1(N0, false);
+            }
+            p(j, null);
+            if (z) {
+                v18 f = v18.f(this.currentAccount);
+                Boolean bool = Boolean.FALSE;
+                f.k(v18.V, N0, 0, bool, bool);
+            }
+        }
+        getConnectionsManager().sendRequest(tL_messages_setChatWallPaper, new hi2(b));
+    }
+
+    public final ArrayList b() {
+        SharedPreferences f = f();
+        int i = f.getInt("count", 0);
+        ArrayList arrayList = new ArrayList(i);
+        for (int i2 = 0; i2 < i; i2++) {
+            SerializedData serializedData = new SerializedData(Utilities.v(f.getString("theme_" + i2, "")));
+            try {
+                TLRPC.TL_theme TLdeserialize = TLRPC.Theme.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                if (TLdeserialize != null) {
+                    arrayList.add(new a54(this.currentAccount, TLdeserialize));
+                }
+            } catch (Throwable th) {
+                pj4.g(th, true);
+            }
+        }
+        return arrayList;
+    }
+
+    public final TLRPC.WallPaper c(long j) {
+        if (j >= 0) {
+            TLRPC.UserFull Y1 = getMessagesController().Y1(j);
+            if (Y1 != null) {
+                return Y1.wallpaper;
+            }
+        } else {
+            TLRPC.ChatFull N0 = getMessagesController().N0(-j);
+            if (N0 != null) {
+                return N0.wallpaper;
+            }
+        }
+        String string = a.b.getSharedPreferences("chatthemeconfig_emoji", 0).getString("chatWallpaper_" + this.currentAccount + "_" + j, null);
+        if (string != null) {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            try {
+                return TLRPC.WallPaper.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+            } catch (Throwable th) {
+                pj4.g(th, true);
+            }
+        }
+        return null;
+    }
+
+    public final ArrayList d(int i) {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        boolean hasFlag = TLObject.hasFlag(i, 1);
+        boolean hasFlag2 = TLObject.hasFlag(i, 2);
+        boolean hasFlag3 = TLObject.hasFlag(i, 4);
+        ArrayList arrayList3 = new ArrayList();
+        if (hasFlag3 && (arrayList2 = (ArrayList) this.f.d) != null) {
+            arrayList3.addAll(arrayList2);
+        }
+        if (hasFlag2 && (arrayList = this.b) != null) {
+            arrayList3.addAll(arrayList);
+        }
+        int i2 = 0;
+        if (hasFlag && (arrayList3.isEmpty() || !((a54) arrayList3.get(0)).a)) {
+            a54 a54Var = new a54(this.currentAccount);
+            a54Var.e = "❌";
+            a54Var.c = r7c.d("❌");
+            a54Var.d = TLRPC.ChatTheme.ofEmoticon("❌");
+            a54Var.a = true;
+            z44 z44Var = new z44();
+            z44Var.a = a54.d(true);
+            ArrayList arrayList4 = a54Var.f;
+            arrayList4.add(z44Var);
+            z44 z44Var2 = new z44();
+            z44Var2.a = a54.d(false);
+            arrayList4.add(z44Var2);
+            arrayList3.add(0, a54Var);
+        }
+        int size = arrayList3.size();
+        while (i2 < size) {
+            Object obj = arrayList3.get(i2);
+            i2++;
+            ((a54) obj).k();
+        }
+        return arrayList3;
+    }
+
+    public final SharedPreferences f() {
+        return fr1.l(new StringBuilder("chatthemeconfig_"), this.currentAccount, a.b, 0);
+    }
+
+    public final a54 g(r7c r7cVar) {
+        if (r7cVar == null) {
+            return null;
+        }
+        String str = r7cVar.b;
+        if (!TextUtils.isEmpty(str)) {
+            return (a54) this.e.get(str);
+        }
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            a54 a54Var = (a54) obj;
+            if (r7cVar.equals(a54Var.c)) {
+                return a54Var;
+            }
+        }
+        return null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void i() {
+        SharedPreferences f = f();
+        this.c = 0L;
+        this.d = 0L;
+        long e = getUserConfig().e();
+        if (e != 0 && f.getLong("userId", 0L) != e) {
+            f.edit().clear().apply();
+        }
+        try {
+            this.c = f.getLong("hash", 0L);
+            this.d = f.getLong("lastReload", 0L);
+        } catch (Exception e2) {
+            pj4.g(e2, true);
+        }
+        this.b = b();
+        sr7 messagesStorage = getMessagesStorage();
+        int i = 0;
+        di2 di2Var = new di2(this, 0 == true ? 1 : 0);
+        messagesStorage.getClass();
+        messagesStorage.J(new kg7(messagesStorage, di2Var, (byte) 27));
+        l("❌");
+        if (this.b.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            l(((a54) obj).e);
+        }
+    }
+
+    public final void j(boolean z) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            a54 a54Var = (a54) obj;
+            if (a54Var.h(z ? 1 : 0) != 0) {
+                TLRPC.WallPaper j = a54Var.j(z ? 1 : 0);
+                if (!((j == null || j.document == null) ? true : j.pattern ? xgd.b(tt5.c(vgd.b(j))).exists() : fpf.a(fpf.c(j.id)).exists())) {
+                    a54Var.n(z ? 1 : 0, null);
+                }
+            }
+        }
+    }
+
+    public final void k(boolean z) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            a54 a54Var = (a54) obj;
+            long h = a54Var.h(z ? 1 : 0);
+            if (h != 0 && !this.a.containsKey(Long.valueOf(h))) {
+                a54Var.p(z ? 1 : 0, new wf1((Object) this, (byte) 23));
+            }
+        }
+    }
+
+    public final void m(TL_update.TL_updatePeerWallpaper tL_updatePeerWallpaper) {
+        byte b = 0;
+        if (!(tL_updatePeerWallpaper.peer instanceof TLRPC.TL_peerUser)) {
+            TLRPC.ChatFull N0 = getMessagesController().N0(-gl3.n(tL_updatePeerWallpaper.peer));
+            if (N0 == null || t(N0.wallpaper, tL_updatePeerWallpaper.wallpaper)) {
+                return;
+            }
+            long j = -N0.id;
+            if ((tL_updatePeerWallpaper.flags & 1) != 0) {
+                N0.wallpaper = tL_updatePeerWallpaper.wallpaper;
+                N0.flags2 |= 128;
+            } else {
+                N0.wallpaper = null;
+                N0.flags2 &= -129;
+            }
+            getMessagesStorage().S1(N0, false);
+            p(j, N0.wallpaper);
+            cm.f3(new fi2(this, N0, b));
+            return;
+        }
+        TLRPC.UserFull Y1 = getMessagesController().Y1(tL_updatePeerWallpaper.peer.user_id);
+        if (Y1 == null || t(Y1.wallpaper, tL_updatePeerWallpaper.wallpaper)) {
+            return;
+        }
+        long j2 = Y1.id;
+        if ((tL_updatePeerWallpaper.flags & 1) != 0) {
+            Y1.wallpaper_overridden = tL_updatePeerWallpaper.wallpaper_overridden;
+            Y1.wallpaper = tL_updatePeerWallpaper.wallpaper;
+            Y1.flags |= 16777216;
+        } else {
+            Y1.wallpaper_overridden = false;
+            Y1.wallpaper = null;
+            Y1.flags &= -16777217;
+        }
+        getMessagesStorage().p2(Y1, false);
+        p(j2, Y1.wallpaper);
+        cm.f3(new ei2((Object) this, j2, (Object) Y1, (byte) 0));
+    }
+
+    public final void n(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLRPC.TL_chatThemeUniqueGift) chatTheme;
+            String str = tL_chatThemeUniqueGift.gift.slug;
+            HashMap hashMap = this.e;
+            if (hashMap.containsKey(str)) {
+                return;
+            }
+            a54 a54Var = new a54(this.currentAccount, tL_chatThemeUniqueGift);
+            a54Var.k();
+            hashMap.put(tL_chatThemeUniqueGift.gift.slug, a54Var);
+            sr7 messagesStorage = getMessagesStorage();
+            messagesStorage.getClass();
+            messagesStorage.J(new dq7(messagesStorage, Collections.singletonList(chatTheme), (byte) 7));
+        }
+    }
+
+    public final void o(ResultCallback resultCallback, boolean z) {
+        if (this.c == 0 || this.d == 0) {
+            i();
+        }
+        byte b = 0;
+        boolean z2 = System.currentTimeMillis() - this.d > 7200000;
+        ArrayList arrayList = this.b;
+        if (arrayList == null || arrayList.isEmpty() || z2) {
+            TL_account.getChatThemes getchatthemes = new TL_account.getChatThemes();
+            getchatthemes.hash = this.c;
+            ConnectionsManager connectionsManager = getConnectionsManager();
+            iu3 iu3Var = s;
+            Objects.requireNonNull(iu3Var);
+            connectionsManager.sendRequestTyped(getchatthemes, new zh2(iu3Var, b), new ci2(this, resultCallback, z, b));
+        }
+        ArrayList arrayList2 = this.b;
+        if (arrayList2 == null || arrayList2.isEmpty()) {
+            return;
+        }
+        resultCallback.onComplete(d((z ? 1 : 0) | 2));
+    }
+
+    public final void p(long j, TLRPC.WallPaper wallPaper) {
+        if (wallPaper == null) {
+            a.b.getSharedPreferences("chatthemeconfig_emoji", 0).edit().remove("chatWallpaper_" + this.currentAccount + "_" + j).apply();
+            return;
+        }
+        if (wallPaper.document == null) {
+            return;
+        }
+        SerializedData serializedData = new SerializedData(wallPaper.getObjectSize());
+        wallPaper.serializeToStream(serializedData);
+        String f = Utilities.f(serializedData.toByteArray());
+        a.b.getSharedPreferences("chatthemeconfig_emoji", 0).edit().putString("chatWallpaper_" + this.currentAccount + "_" + j, f).apply();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00a4  */
+    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        db7 messageObject;
-        TL_wallet.walletTransaction wallettransaction;
-        ki2 ki2Var;
-        byte b = this.a;
-        li2 li2Var = this.b;
-        switch (b) {
-            case 0:
-                if (li2Var.l0() && (messageObject = li2Var.getMessageObject()) != null && messageObject.k != null) {
-                    c D = c.D(li2Var.getCurrentAccount());
-                    TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageObject.k.action;
-                    byte b2 = 1;
-                    boolean z = messageObject.Q3() && messageObject.k.send_state == 2;
-                    boolean z2 = messageObject.Q3() && messageObject.k.send_state == 1;
-                    li2Var.playSoundEffect(0);
-                    TLRPC.Message message = messageObject.k;
-                    if (message != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
-                            TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer2 = (TLRPC.TL_messageActionGramTransfer) messageAction;
-                            if (!TextUtils.isEmpty(tL_messageActionGramTransfer2.transaction_id) && D.n != null) {
-                                for (int i = 0; i < D.n.c.size(); i++) {
-                                    wallettransaction = (TL_wallet.walletTransaction) D.n.c.get(i);
-                                    if (TextUtils.equals(wallettransaction.id, tL_messageActionGramTransfer2.transaction_id)) {
-                                        if (wallettransaction == null) {
-                                            if ((!z2 && !TextUtils.isEmpty(tL_messageActionGramTransfer.transaction_id)) || tL_messageActionGramTransfer.comment_encrypted_preparing) {
-                                                wallettransaction = new TL_wallet.walletTransaction();
-                                                wallettransaction.id = tL_messageActionGramTransfer.transaction_id;
-                                                wallettransaction.failed = z;
-                                                wallettransaction.pending = z2;
-                                                wallettransaction.incoming = !messageObject.Q3();
-                                                wallettransaction.comment = tL_messageActionGramTransfer.comment;
-                                                wallettransaction.comment_encrypted = tL_messageActionGramTransfer.comment_encrypted;
-                                                wallettransaction.comment_encrypted_preparing = tL_messageActionGramTransfer.comment_encrypted_preparing;
-                                                wallettransaction.amount = tL_messageActionGramTransfer.amount;
-                                                if (TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name) || !wlc.C(db7.B0(messageObject.k))) {
-                                                    TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
-                                                    wallettransaction.peer = wallettransactionpeeruser;
-                                                    wallettransactionpeeruser.address = tL_messageActionGramTransfer.peer_address;
-                                                    wallettransactionpeeruser.user_id = db7.B0(messageObject.k);
-                                                } else {
-                                                    TL_wallet.walletTransactionPeerOnramp wallettransactionpeeronramp = new TL_wallet.walletTransactionPeerOnramp();
-                                                    wallettransactionpeeronramp.provider_name = tL_messageActionGramTransfer.onramp_provider_name;
-                                                    wallettransactionpeeronramp.address = tL_messageActionGramTransfer.peer_address;
-                                                    wallettransaction.peer = wallettransactionpeeronramp;
-                                                }
-                                                wallettransaction.preview = true;
-                                                wallettransaction.date = messageObject.k.date;
-                                            }
-                                        }
-                                        ki2Var = new ki2(li2Var, b2);
-                                        if (!messageObject.Q3() || !oj7.s1(li2Var.getCurrentAccount()).x3.contains("WALLET_FIRST_INCOMING_TRANSFER")) {
-                                            m1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
-                                            break;
-                                        } else {
-                                            oj7.s1(li2Var.getCurrentAccount()).w4(0L, "WALLET_FIRST_INCOMING_TRANSFER");
-                                            Context context = li2Var.getContext();
-                                            int currentAccount = li2Var.getCurrentAccount();
-                                            cyb resourcesProvider = li2Var.getResourcesProvider();
-                                            vy0 g = ss9.g(1, resourcesProvider, context, false);
-                                            FrameLayout frameLayout = new FrameLayout(context);
-                                            int M = bm.M(16.0f);
-                                            int i2 = gyb.b5;
-                                            Drawable Y = gyb.Y(M, gyb.u0(i2, resourcesProvider));
-                                            ezb M2 = izb.M(i2);
-                                            frameLayout.setBackground(Y);
-                                            izb.j(frameLayout, Y, M2, null, resourcesProvider);
-                                            frameLayout.setPadding(bm.M(36.0f), 0, bm.M(36.0f), bm.M(14.0f));
-                                            LinearLayout linearLayout = new LinearLayout(context);
-                                            linearLayout.setOrientation(1);
-                                            linearLayout.setGravity(1);
-                                            frameLayout.addView(linearLayout, l3f.c(-2.0f, -1));
-                                            linearLayout.addView(new t2d(uv7.E1, context, false), l3f.t(uv7.E1, uv7.E1, 1, 0, 0, 0, -8));
-                                            TextView textView = new TextView(context);
-                                            textView.setText(ki6.M0(2131742668, null));
-                                            izb.X(textView, gyb.d5, resourcesProvider);
-                                            textView.setTextSize(1, 17.0f);
-                                            textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
-                                            textView.setGravity(17);
-                                            TextView m = ft8.m(linearLayout, textView, l3f.t(-1, -2, 1, 0, 0, 0, 6), context);
-                                            TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
-                                            double d = oj7.s1(currentAccount).n4.k.i;
-                                            m.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ki6.M0(2131742667, null) : ki6.a0(null, null, 2131742666, c.w(1000000000L, false), String.format(ki6.D0().y, "%.2f", Double.valueOf(d))));
-                                            izb.X(m, gyb.l5, resourcesProvider);
-                                            m.setTextSize(1, 14.0f);
-                                            m.setGravity(17);
-                                            m.setLineSpacing(bm.M(1.0f), 1.0f);
-                                            linearLayout.addView(m, l3f.t(-1, -2, 1, 0, 0, 0, 24));
-                                            f1d f1dVar = new f1d(context, resourcesProvider);
-                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ki6.M0(2131742665, null));
-                                            ip2 ip2Var = new ip2(R.drawable.mini_attach, 2);
-                                            ip2Var.c(bm.M(14.0f));
-                                            int indexOf = spannableStringBuilder.toString().indexOf("📎");
-                                            spannableStringBuilder.setSpan(ip2Var, indexOf, indexOf + 2, 33);
-                                            int indexOf2 = spannableStringBuilder.toString().indexOf("→");
-                                            spannableStringBuilder.setSpan(new ip2(R.drawable.wallet_intro_arrow, 2), indexOf2, indexOf2 + 1, 33);
-                                            f1dVar.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
-                                            f1dVar.a(R.drawable.wallet_intro_telegram, ki6.M0(2131742555, null), spannableStringBuilder);
-                                            ImageView imageView = f1dVar.b;
-                                            int i3 = gyb.h6;
-                                            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                                            izb.s(imageView, i3, resourcesProvider, mode);
-                                            linearLayout.addView(f1dVar, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-                                            f1d f1dVar2 = new f1d(context, resourcesProvider);
-                                            f1dVar2.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
-                                            f1dVar2.a(R.drawable.wallet_intro_trade, ki6.M0(2131742459, null), ki6.M0(2131742663, null));
-                                            izb.s(f1dVar2.b, i3, resourcesProvider, mode);
-                                            linearLayout.addView(f1dVar2, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-                                            f1d f1dVar3 = new f1d(context, resourcesProvider);
-                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ki6.M0(2131742664, null));
-                                            ip2 ip2Var2 = new ip2(R.drawable.wallet_intro_chats, 2);
-                                            int indexOf3 = spannableStringBuilder2.toString().indexOf("💬");
-                                            spannableStringBuilder2.setSpan(ip2Var2, indexOf3, indexOf3 + 2, 33);
-                                            int indexOf4 = spannableStringBuilder2.toString().indexOf("⋮");
-                                            spannableStringBuilder2.setSpan(new ip2(R.drawable.wallet_intro_options, 2), indexOf4, indexOf4 + 1, 33);
-                                            int indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→");
-                                            while (indexOf5 >= 0) {
-                                                int i4 = indexOf5 + 1;
-                                                spannableStringBuilder2.setSpan(new ip2(R.drawable.wallet_intro_arrow, 2), indexOf5, i4, 33);
-                                                indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→", i4);
-                                            }
-                                            f1dVar3.setPadding(bm.M(0.0f), bm.M(8.0f), bm.M(0.0f), bm.M(8.0f));
-                                            f1dVar3.a(R.drawable.wallet_intro_store, ki6.M0(2131742479, null), spannableStringBuilder2);
-                                            izb.s(f1dVar3.b, gyb.h6, resourcesProvider, PorterDuff.Mode.SRC_IN);
-                                            linearLayout.addView(f1dVar3, l3f.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
-                                            o61 i5 = n4c.i(24, resourcesProvider, context, true);
-                                            i5.setText(ki6.M0(2131742653, null));
-                                            linearLayout.addView(i5, l3f.t(-1, 48, 1, 0, 0, 0, 0));
-                                            v9f.b(i5, 0.02f, 1.1f);
-                                            g.N = frameLayout;
-                                            vy0[] vy0VarArr = {g};
-                                            vy0VarArr[0].n0(true);
-                                            vy0VarArr[0].G();
-                                            i5.setOnClickListener(new g5(vy0VarArr, (byte) 9));
-                                            vy0VarArr[0].show();
-                                            vy0VarArr[0].n(new ip1(li2Var, wallettransaction2, ki2Var, (byte) 20));
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                            if (messageObject.k.random_id != 0) {
-                                ArrayList arrayList = D.p;
-                                int size = arrayList.size();
-                                int i6 = 0;
-                                while (i6 < size) {
-                                    Object obj = arrayList.get(i6);
-                                    i6++;
-                                    wallettransaction = (TL_wallet.walletTransaction) obj;
-                                    ArrayList arrayList2 = arrayList;
-                                    if (wallettransaction.random_id != messageObject.k.random_id) {
-                                        arrayList = arrayList2;
-                                    } else {
-                                        if (wallettransaction == null) {
-                                        }
-                                        ki2Var = new ki2(li2Var, b2);
-                                        if (!messageObject.Q3()) {
-                                        }
-                                        m1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    wallettransaction = null;
-                    if (wallettransaction == null) {
-                    }
-                    ki2Var = new ki2(li2Var, b2);
-                    if (!messageObject.Q3()) {
-                    }
-                    m1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), wallettransaction, null, null, null, ki2Var, li2Var.getResourcesProvider());
-                }
-                break;
-            case 1:
-                e v = li2Var.getDelegate() != null ? li2Var.getDelegate().v() : null;
-                if (v == null) {
-                    v = LaunchActivity.S();
-                }
-                if (v != null) {
-                    v.presentFragment(new m1d());
-                    break;
-                }
-                break;
-            default:
-                li2Var.invalidate();
-                break;
+    public final void q(long j, r7c r7cVar, TLRPC.ChatTheme chatTheme, boolean z) {
+        String str;
+        String str2;
+        TLRPC.Tl_inputChatThemeEmpty tl_inputChatThemeEmpty;
+        LongSparseArray longSparseArray = this.h;
+        if (r7c.a((r7c) longSparseArray.get(j), r7cVar)) {
+            return;
         }
+        if (r7cVar == null) {
+            longSparseArray.delete(j);
+            str = null;
+        } else {
+            longSparseArray.put(j, r7cVar);
+            str = r7cVar.b;
+        }
+        r(j, str);
+        if (j >= 0) {
+            TLRPC.UserFull Y1 = getMessagesController().Y1(j);
+            if (Y1 != null && (r7cVar == null || r7cVar.b() || chatTheme != null)) {
+                Y1.theme = chatTheme;
+                getMessagesStorage().p2(Y1, true);
+            }
+        } else {
+            TLRPC.ChatFull N0 = getMessagesController().N0(-j);
+            if (N0 != null) {
+                N0.theme_emoticon = r7cVar != null ? r7cVar.a : null;
+                getMessagesStorage().S1(N0, true);
+            }
+        }
+        SharedPreferences.Editor edit = a.b.getSharedPreferences("chatthemeconfig_emoji", 0).edit();
+        String str3 = "chatTheme_" + this.currentAccount + "_" + j;
+        if (r7cVar != null) {
+            String str4 = r7cVar.a;
+            String str5 = r7cVar.b;
+            if (str5 != null) {
+                str2 = "gift_".concat(str5);
+            } else if (str4 != null) {
+                str2 = "emoticon_".concat(str4);
+            }
+            edit.putString(str3, str2).apply();
+            if (z) {
+                return;
+            }
+            TLRPC.TL_messages_setChatTheme tL_messages_setChatTheme = new TLRPC.TL_messages_setChatTheme();
+            if (r7cVar != null) {
+                String str6 = r7cVar.a;
+                if (TextUtils.isEmpty(str6)) {
+                    String str7 = r7cVar.b;
+                    if (!TextUtils.isEmpty(str7)) {
+                        TLRPC.Tl_inputChatThemeUniqueGift tl_inputChatThemeUniqueGift = new TLRPC.Tl_inputChatThemeUniqueGift();
+                        tl_inputChatThemeUniqueGift.slug = str7;
+                        tl_inputChatThemeEmpty = tl_inputChatThemeUniqueGift;
+                    }
+                } else {
+                    TLRPC.Tl_inputChatTheme tl_inputChatTheme = new TLRPC.Tl_inputChatTheme();
+                    tl_inputChatTheme.emoticon = str6;
+                    tl_inputChatThemeEmpty = tl_inputChatTheme;
+                }
+                tL_messages_setChatTheme.theme = tl_inputChatThemeEmpty;
+                tL_messages_setChatTheme.peer = getMessagesController().j1(j);
+                getConnectionsManager().sendRequestTyped(tL_messages_setChatTheme, null, new ob2(this, (byte) 2));
+                return;
+            }
+            tl_inputChatThemeEmpty = new TLRPC.Tl_inputChatThemeEmpty();
+            tL_messages_setChatTheme.theme = tl_inputChatThemeEmpty;
+            tL_messages_setChatTheme.peer = getMessagesController().j1(j);
+            getConnectionsManager().sendRequestTyped(tL_messages_setChatTheme, null, new ob2(this, (byte) 2));
+            return;
+        }
+        str2 = null;
+        edit.putString(str3, str2).apply();
+        if (z) {
+        }
+    }
+
+    public final void r(long j, String str) {
+        boolean isEmpty = TextUtils.isEmpty(str);
+        HashMap hashMap = this.r;
+        HashMap hashMap2 = this.n;
+        if (isEmpty) {
+            String str2 = (String) hashMap2.remove(Long.valueOf(j));
+            if (str2 != null) {
+                hashMap.remove(str2);
+                return;
+            }
+            return;
+        }
+        if (j == 0) {
+            Long l = (Long) hashMap.remove(str);
+            if (l != null) {
+                hashMap2.remove(l);
+                return;
+            }
+            return;
+        }
+        String str3 = (String) hashMap2.put(Long.valueOf(j), str);
+        Long l2 = (Long) hashMap.put(str, Long.valueOf(j));
+        if (str3 != null && !TextUtils.equals(str, str3)) {
+            hashMap.remove(str3);
+        }
+        if (l2 == null || l2.longValue() == j) {
+            return;
+        }
+        hashMap2.remove(l2);
+    }
+
+    public final int s(long j, String str, e6c e6cVar, ug7 ug7Var, vc vcVar) {
+        boolean z;
+        TLRPC.ChatFull N0;
+        TLRPC.UserFull userFull;
+        String str2;
+        TLRPC.TL_messages_setChatWallPaper tL_messages_setChatWallPaper = new TLRPC.TL_messages_setChatWallPaper();
+        int i = this.currentAccount;
+        if (j >= 0) {
+            tL_messages_setChatWallPaper.peer = ep7.n1(ep7.s1(i).X1(Long.valueOf(j)));
+        } else {
+            tL_messages_setChatWallPaper.peer = ep7.l1(ep7.s1(i).M0(Long.valueOf(-j)));
+        }
+        tL_messages_setChatWallPaper.for_both = e6cVar.o;
+        if (ug7Var == null || !(ug7Var.k.action instanceof TLRPC.TL_messageActionSetChatWallPaper)) {
+            tL_messages_setChatWallPaper.flags |= 1;
+            tL_messages_setChatWallPaper.wallpaper = ep7.r1(e6cVar);
+            z = true;
+        } else {
+            tL_messages_setChatWallPaper.flags |= 2;
+            tL_messages_setChatWallPaper.id = ug7Var.f1();
+            int i2 = this.currentAccount;
+            TLRPC.WallPaper wallPaper = null;
+            if (j >= 0) {
+                userFull = ep7.s1(i2).Y1(j);
+                N0 = null;
+            } else {
+                N0 = ep7.s1(i2).N0(-j);
+                userFull = null;
+            }
+            TLRPC.TL_messageActionSetChatWallPaper tL_messageActionSetChatWallPaper = (TLRPC.TL_messageActionSetChatWallPaper) ug7Var.k.action;
+            TLRPC.TL_wallPaper tL_wallPaper = new TLRPC.TL_wallPaper();
+            TLRPC.WallPaper wallPaper2 = tL_messageActionSetChatWallPaper.wallpaper;
+            tL_wallPaper.id = wallPaper2.id;
+            tL_wallPaper.document = wallPaper2.document;
+            TLRPC.TL_wallPaperSettings tL_wallPaperSettings = new TLRPC.TL_wallPaperSettings();
+            tL_wallPaper.settings = tL_wallPaperSettings;
+            tL_wallPaperSettings.intensity = (int) (e6cVar.k * 100.0f);
+            tL_wallPaperSettings.motion = e6cVar.j;
+            tL_wallPaperSettings.blur = e6cVar.i;
+            tL_wallPaperSettings.background_color = e6cVar.d;
+            tL_wallPaperSettings.second_background_color = e6cVar.e;
+            tL_wallPaperSettings.third_background_color = e6cVar.f;
+            tL_wallPaperSettings.fourth_background_color = e6cVar.g;
+            tL_wallPaperSettings.rotation = e6cVar.h;
+            tL_wallPaper.uploadingImage = str;
+            if (userFull != null) {
+                wallPaper = userFull.wallpaper;
+            } else if (N0 != null) {
+                wallPaper = N0.wallpaper;
+            }
+            if (wallPaper != null && (str2 = wallPaper.uploadingImage) != null && str2.equals(str)) {
+                tL_wallPaper.stripedThumb = wallPaper.stripedThumb;
+            }
+            tL_wallPaper.settings.flags |= v18.F1;
+            TLRPC.TL_wallPaper tL_wallPaper2 = new TLRPC.TL_wallPaper();
+            TLRPC.WallPaper wallPaper3 = tL_messageActionSetChatWallPaper.wallpaper;
+            tL_wallPaper2.pattern = wallPaper3.pattern;
+            tL_wallPaper2.id = wallPaper3.id;
+            tL_wallPaper2.document = wallPaper3.document;
+            int i3 = wallPaper3.flags;
+            tL_wallPaper2.creator = wallPaper3.creator;
+            tL_wallPaper2.dark = wallPaper3.dark;
+            tL_wallPaper2.isDefault = wallPaper3.isDefault;
+            tL_wallPaper2.slug = wallPaper3.slug;
+            TLRPC.ChatFull chatFull = N0;
+            tL_wallPaper2.access_hash = wallPaper3.access_hash;
+            tL_wallPaper2.stripedThumb = wallPaper3.stripedThumb;
+            tL_wallPaper2.settings = tL_wallPaper.settings;
+            tL_wallPaper2.flags = i3 | 4;
+            z = false;
+            if (userFull != null) {
+                userFull.wallpaper = tL_wallPaper2;
+                userFull.flags |= 16777216;
+                getMessagesStorage().p2(userFull, false);
+                v18.f(this.currentAccount).k(v18.G0, Long.valueOf(j), userFull);
+            } else if (chatFull != null) {
+                chatFull.wallpaper = tL_wallPaper2;
+                chatFull.flags2 |= 128;
+                getMessagesStorage().S1(chatFull, false);
+                v18 f = v18.f(this.currentAccount);
+                Boolean bool = Boolean.FALSE;
+                f.k(v18.V, chatFull, 0, bool, bool);
+            }
+        }
+        tL_messages_setChatWallPaper.flags |= 4;
+        tL_messages_setChatWallPaper.settings = ep7.d2(e6cVar);
+        return ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_setChatWallPaper, new ou0(this, j, z, str, vcVar));
     }
 }

@@ -1,192 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
+import android.view.KeyEvent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class z42 extends fg9 {
-    public final /* synthetic */ byte c;
-    public final Context d;
-    public ArrayList e;
-    public final ArrayList f;
-    public Object h;
-    public final /* synthetic */ Object n;
+public final class z42 extends tg5 {
+    public final /* synthetic */ byte Q;
+    public final /* synthetic */ KeyEvent.Callback R;
 
-    public z42(b13 b13Var, Context context, HashMap hashMap) {
-        this.c = (byte) 1;
-        this.n = b13Var;
-        this.f = new ArrayList();
-        this.d = context;
-        Iterator it = hashMap.values().iterator();
-        while (it.hasNext()) {
-            Iterator it2 = ((List) it.next()).iterator();
-            while (it2.hasNext()) {
-                this.f.add((x03) it2.next());
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z42(e25 e25Var) {
+        super(3);
+        this.Q = (byte) 2;
+        this.R = e25Var;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        switch (this.c) {
-            case 0:
-                if (hh9Var.f != 1) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    public final a52 E(int i) {
-        int i2;
-        ArrayList arrayList = (ArrayList) this.h;
-        ArrayList arrayList2 = this.e;
-        int size = arrayList2.size();
-        if (i < size) {
-            return (a52) arrayList2.get(i);
-        }
-        if (!this.f.isEmpty() || arrayList.isEmpty() || i == size || i == size + 1 || (i2 = zu2.i(2, i, arrayList2)) >= arrayList.size()) {
-            return null;
-        }
-        return (a52) arrayList.get(i2);
-    }
-
-    @Override // lg9
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                ArrayList arrayList = (ArrayList) this.h;
-                int size = this.e.size();
-                if (this.f.isEmpty() && !arrayList.isEmpty()) {
-                    size += arrayList.size() + 2;
-                }
-                return size + 1;
+    @Override // ug6
+    public final boolean X0() {
+        switch (this.Q) {
+            case 3:
+                return ((lmb) this.R).P1 != null && on6.a0;
             default:
-                ArrayList arrayList2 = this.e;
-                if (arrayList2 == null) {
-                    return 0;
-                }
-                return arrayList2.size();
+                return super.X0();
         }
     }
 
-    @Override // lg9
-    public final int d(int i) {
-        switch (this.c) {
-            case 0:
-                if (i == b() - 1) {
-                    return 3;
-                }
-                int size = this.e.size();
-                if (i == size) {
-                    return 2;
-                }
-                return i != size + 1 ? 1 : 0;
-            default:
-                return 0;
-        }
-    }
-
-    @Override // lg9
-    public final void f() {
-        switch (this.c) {
-            case 0:
-                super.f();
-                ((h52) this.n).m0();
-                break;
-            default:
-                super.f();
-                break;
-        }
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        byte b = this.c;
-        Object obj = this.n;
-        String str = null;
-        switch (b) {
-            case 0:
-                h52 h52Var = (h52) obj;
-                int i2 = hh9Var.f;
-                View view = hh9Var.a;
-                if (i2 == 0) {
-                    yl5 yl5Var = (yl5) view;
-                    if (!h52Var.q0) {
-                        yl5Var.setText(ki6.M0(2131746010, null));
-                        break;
-                    } else {
-                        yl5Var.setText(ki6.M0(2131746009, null));
-                        break;
-                    }
-                } else if (i2 == 1) {
-                    a52 E = E(i);
-                    loa loaVar = (loa) view;
-                    int i3 = E.a;
-                    if (i3 != 0) {
-                        loaVar.d(E.b, E.c, null, null, i3, i != this.e.size() - 1);
-                    } else {
-                        loaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
-                    }
-                    File file = E.f;
-                    if (file == null) {
-                        loaVar.b(false, !h52Var.j0);
-                        break;
-                    } else {
-                        loaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
-                        break;
-                    }
+    @Override // tg5, ug6, nn9
+    public final void a0(bl2 bl2Var, zn9 zn9Var) {
+        switch (this.Q) {
+            case 2:
+                super.a0(bl2Var, zn9Var);
+                e25 e25Var = (e25) this.R;
+                if (e25Var.b0) {
+                    e25Var.b0 = false;
+                    e25Var.a();
+                    break;
                 }
                 break;
             default:
-                x03 x03Var = (x03) this.e.get(i);
-                ywb ywbVar = (ywb) hh9Var.a;
-                CharSequence m = ry3.m(b13.b0(x03Var), ywbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
-                if (((b13) obj).h) {
-                    str = "+" + x03Var.c;
-                }
-                ywbVar.c(m, str, false, false);
+                super.a0(bl2Var, zn9Var);
                 break;
         }
     }
 
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        View yl5Var;
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
+    @Override // ug6, nn9
+    public final boolean e() {
+        switch (this.Q) {
+            case 1:
+                return !((ChatAttachAlertPhotoLayout) this.R).k1 && super.e();
+            default:
+                return super.e();
+        }
+    }
+
+    @Override // nn9
+    public final void u0(RecyclerView recyclerView, zn9 zn9Var, int i) {
+        switch (this.Q) {
             case 0:
-                cyb cybVar = ((h52) this.n).c;
-                if (i == 0) {
-                    yl5Var = new yl5(context, cybVar);
-                } else if (i == 1) {
-                    yl5Var = new loa(1, cybVar, context);
-                } else if (i != 2) {
-                    yl5Var = new View(context);
-                    yl5Var.setTag(-33024);
+                y42 y42Var = new y42(this, recyclerView.getContext());
+                y42Var.a = i;
+                v0(y42Var);
+                break;
+            case 1:
+                i82 i82Var = new i82(this, recyclerView.getContext());
+                i82Var.a = i;
+                v0(i82Var);
+                break;
+            default:
+                super.u0(recyclerView, zn9Var, i);
+                break;
+        }
+    }
+
+    @Override // tg5, ug6, nn9
+    public final boolean x0() {
+        switch (this.Q) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                return super.x0();
+        }
+    }
+
+    @Override // ug6
+    public final void y0(zn9 zn9Var, int[] iArr) {
+        switch (this.Q) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.R;
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                if (!chatAttachAlertPhotoLayout.C0()) {
+                    super.y0(zn9Var, iArr);
+                    break;
                 } else {
-                    yl5Var = new cma(context, (ss9) null);
+                    int height = chatAttachAlertPhotoLayout.T.getHeight() / 4;
+                    iArr[1] = height;
+                    iArr[0] = height;
+                    break;
                 }
-                return new qf9(yl5Var);
             default:
-                return new qf9(b13.a0(context));
+                super.y0(zn9Var, iArr);
+                break;
         }
     }
 
-    public z42(h52 h52Var, Context context) {
-        this.c = (byte) 0;
-        this.n = h52Var;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.d = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ z42(r32 r32Var, int i, byte b) {
+        super(i);
+        this.Q = b;
+        this.R = r32Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z42(lmb lmbVar) {
+        super(5);
+        this.Q = (byte) 3;
+        this.R = lmbVar;
     }
 }

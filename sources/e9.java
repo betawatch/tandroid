@@ -14,23 +14,23 @@ import androidx.appcompat.widget.ActionMenuView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class e9 implements h97 {
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public b9 J;
-    public b9 K;
-    public yw4 L;
-    public c9 M;
+public final class e9 implements xe7 {
+    public int H;
+    public int I;
+    public int J;
+    public boolean K;
+    public b9 M;
+    public b9 N;
+    public a15 O;
+    public c9 P;
     public final Context a;
     public Context b;
-    public n87 c;
+    public de7 c;
     public final LayoutInflater d;
-    public g97 e;
-    public k97 n;
+    public we7 e;
+    public af7 n;
     public d9 r;
     public Drawable s;
     public boolean w;
@@ -38,8 +38,8 @@ public final class e9 implements h97 {
     public boolean y;
     public final int f = R.layout.abc_action_menu_layout;
     public final int h = R.layout.abc_action_menu_item_layout;
-    public final SparseBooleanArray I = new SparseBooleanArray();
-    public final bw9 N = new bw9((Object) this, (byte) 3);
+    public final SparseBooleanArray L = new SparseBooleanArray();
+    public final y2a Q = new y2a((Object) this, (byte) 3);
 
     public e9(Context context) {
         this.a = context;
@@ -48,25 +48,25 @@ public final class e9 implements h97 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r5v0, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r5v4, types: [j97] */
+    /* JADX WARN: Type inference failed for: r5v4, types: [ze7] */
     /* JADX WARN: Type inference failed for: r5v6 */
     /* JADX WARN: Type inference failed for: r5v7 */
-    public final View a(r87 r87Var, View view, ViewGroup viewGroup) {
-        View actionView = r87Var.getActionView();
-        if (actionView == null || r87Var.e()) {
-            ActionMenuItemView actionMenuItemView = view instanceof j97 ? (j97) view : (j97) this.d.inflate(this.h, viewGroup, false);
-            actionMenuItemView.a(r87Var);
+    public final View a(he7 he7Var, View view, ViewGroup viewGroup) {
+        View actionView = he7Var.getActionView();
+        if (actionView == null || he7Var.e()) {
+            ActionMenuItemView actionMenuItemView = view instanceof ze7 ? (ze7) view : (ze7) this.d.inflate(this.h, viewGroup, false);
+            actionMenuItemView.a(he7Var);
             ActionMenuItemView actionMenuItemView2 = actionMenuItemView;
             actionMenuItemView2.setItemInvoker((ActionMenuView) this.n);
-            c9 c9Var = this.M;
+            c9 c9Var = this.P;
             if (c9Var == null) {
                 c9Var = new c9(this);
-                this.M = c9Var;
+                this.P = c9Var;
             }
             actionMenuItemView2.setPopupCallback(c9Var);
             actionView = actionMenuItemView;
         }
-        actionView.setVisibility(r87Var.C ? 8 : 0);
+        actionView.setVisibility(he7Var.C ? 8 : 0);
         ViewGroup.LayoutParams layoutParams = actionView.getLayoutParams();
         ((ActionMenuView) viewGroup).getClass();
         if (!(layoutParams instanceof g9)) {
@@ -76,19 +76,19 @@ public final class e9 implements h97 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // h97
-    public final boolean b(gob gobVar) {
+    @Override // xe7
+    public final boolean b(gwb gwbVar) {
         boolean z;
-        if (gobVar.hasVisibleItems()) {
-            gob gobVar2 = gobVar;
+        if (gwbVar.hasVisibleItems()) {
+            gwb gwbVar2 = gwbVar;
             while (true) {
-                n87 n87Var = gobVar2.z;
-                if (n87Var == this.c) {
+                de7 de7Var = gwbVar2.z;
+                if (de7Var == this.c) {
                     break;
                 }
-                gobVar2 = (gob) n87Var;
+                gwbVar2 = (gwb) de7Var;
             }
-            r87 r87Var = gobVar2.A;
+            he7 he7Var = gwbVar2.A;
             ViewGroup viewGroup = (ViewGroup) this.n;
             View view = null;
             if (viewGroup != null) {
@@ -99,7 +99,7 @@ public final class e9 implements h97 {
                         break;
                     }
                     View childAt = viewGroup.getChildAt(i);
-                    if ((childAt instanceof j97) && ((j97) childAt).getItemData() == r87Var) {
+                    if ((childAt instanceof ze7) && ((ze7) childAt).getItemData() == he7Var) {
                         view = childAt;
                         break;
                     }
@@ -107,38 +107,38 @@ public final class e9 implements h97 {
                 }
             }
             if (view != null) {
-                int size = gobVar.f.size();
+                int size = gwbVar.f.size();
                 int i2 = 0;
                 while (true) {
                     if (i2 >= size) {
                         z = false;
                         break;
                     }
-                    MenuItem item = gobVar.getItem(i2);
+                    MenuItem item = gwbVar.getItem(i2);
                     if (item.isVisible() && item.getIcon() != null) {
                         z = true;
                         break;
                     }
                     i2++;
                 }
-                b9 b9Var = new b9(this, this.b, gobVar, view);
-                this.K = b9Var;
+                b9 b9Var = new b9(this, this.b, gwbVar, view);
+                this.N = b9Var;
                 b9Var.g = z;
-                x87 x87Var = b9Var.i;
-                if (x87Var != null) {
-                    x87Var.o(z);
+                ne7 ne7Var = b9Var.i;
+                if (ne7Var != null) {
+                    ne7Var.o(z);
                 }
-                b9 b9Var2 = this.K;
+                b9 b9Var2 = this.N;
                 if (!b9Var2.b()) {
                     if (b9Var2.e == null) {
-                        vrb.b("MenuPopupHelper cannot be used without an anchor");
+                        wzb.b("MenuPopupHelper cannot be used without an anchor");
                         return false;
                     }
                     b9Var2.d(0, 0, false, false);
                 }
-                g97 g97Var = this.e;
-                if (g97Var != null) {
-                    g97Var.I(gobVar);
+                we7 we7Var = this.e;
+                if (we7Var != null) {
+                    we7Var.P(gwbVar);
                 }
                 return true;
             }
@@ -146,7 +146,7 @@ public final class e9 implements h97 {
         return false;
     }
 
-    @Override // h97
+    @Override // xe7
     public final boolean c() {
         ArrayList arrayList;
         int i;
@@ -154,17 +154,17 @@ public final class e9 implements h97 {
         boolean z;
         boolean z2;
         boolean z3;
-        n87 n87Var = this.c;
+        de7 de7Var = this.c;
         View view = null;
-        if (n87Var != null) {
-            arrayList = n87Var.l();
+        if (de7Var != null) {
+            arrayList = de7Var.l();
             i = arrayList.size();
         } else {
             arrayList = null;
             i = 0;
         }
-        int i3 = this.G;
-        int i4 = this.F;
+        int i3 = this.J;
+        int i4 = this.I;
         ViewGroup viewGroup = (ViewGroup) this.n;
         int i5 = 0;
         boolean z4 = false;
@@ -176,8 +176,8 @@ public final class e9 implements h97 {
             if (i5 >= i) {
                 break;
             }
-            r87 r87Var = (r87) arrayList.get(i5);
-            int i8 = r87Var.y;
+            he7 he7Var = (he7) arrayList.get(i5);
+            int i8 = he7Var.y;
             if ((i8 & 2) == 2) {
                 i6++;
             } else if ((i8 & 1) == 1) {
@@ -185,7 +185,7 @@ public final class e9 implements h97 {
             } else {
                 z4 = true;
             }
-            if (this.H && r87Var.C) {
+            if (this.K && he7Var.C) {
                 i3 = 0;
             }
             i5++;
@@ -194,17 +194,17 @@ public final class e9 implements h97 {
             i3--;
         }
         int i9 = i3 - i6;
-        SparseBooleanArray sparseBooleanArray = this.I;
+        SparseBooleanArray sparseBooleanArray = this.L;
         sparseBooleanArray.clear();
         int i10 = 0;
         int i11 = 0;
         while (i10 < i) {
-            r87 r87Var2 = (r87) arrayList.get(i10);
-            int i12 = r87Var2.y;
+            he7 he7Var2 = (he7) arrayList.get(i10);
+            int i12 = he7Var2.y;
             boolean z5 = (i12 & 2) == i2 ? z : false;
-            int i13 = r87Var2.b;
+            int i13 = he7Var2.b;
             if (z5) {
-                View a = a(r87Var2, view, viewGroup);
+                View a = a(he7Var2, view, viewGroup);
                 a.measure(0, 0);
                 int measuredWidth = a.getMeasuredWidth();
                 i4 -= measuredWidth;
@@ -214,13 +214,13 @@ public final class e9 implements h97 {
                 if (i13 != 0) {
                     sparseBooleanArray.put(i13, z);
                 }
-                r87Var2.f(z);
+                he7Var2.f(z);
                 z2 = z;
             } else if ((i12 & 1) == z) {
                 boolean z6 = sparseBooleanArray.get(i13);
                 boolean z7 = ((i9 > 0 || z6) && i4 > 0) ? z : false;
                 if (z7) {
-                    View a2 = a(r87Var2, view, viewGroup);
+                    View a2 = a(he7Var2, view, viewGroup);
                     a2.measure(0, 0);
                     int measuredWidth2 = a2.getMeasuredWidth();
                     i4 -= measuredWidth2;
@@ -235,13 +235,13 @@ public final class e9 implements h97 {
                     sparseBooleanArray.put(i13, false);
                     int i14 = 0;
                     while (i14 < i10) {
-                        r87 r87Var3 = (r87) arrayList.get(i14);
-                        if (r87Var3.b == i13) {
+                        he7 he7Var3 = (he7) arrayList.get(i14);
+                        if (he7Var3.b == i13) {
                             z3 = z;
-                            if ((r87Var3.x & 32) == 32) {
+                            if ((he7Var3.x & 32) == 32) {
                                 i9++;
                             }
-                            r87Var3.f(false);
+                            he7Var3.f(false);
                         } else {
                             z3 = z;
                         }
@@ -253,10 +253,10 @@ public final class e9 implements h97 {
                 if (z7) {
                     i9--;
                 }
-                r87Var2.f(z7);
+                he7Var2.f(z7);
             } else {
                 z2 = z;
-                r87Var2.f(false);
+                he7Var2.f(false);
             }
             i10++;
             z = z2;
@@ -268,13 +268,13 @@ public final class e9 implements h97 {
 
     public final boolean d() {
         Object obj;
-        yw4 yw4Var = this.L;
-        if (yw4Var != null && (obj = this.n) != null) {
-            ((View) obj).removeCallbacks(yw4Var);
-            this.L = null;
+        a15 a15Var = this.O;
+        if (a15Var != null && (obj = this.n) != null) {
+            ((View) obj).removeCallbacks(a15Var);
+            this.O = null;
             return true;
         }
-        b9 b9Var = this.J;
+        b9 b9Var = this.M;
         if (b9Var == null) {
             return false;
         }
@@ -284,60 +284,60 @@ public final class e9 implements h97 {
         return true;
     }
 
-    @Override // h97
-    public final void e(n87 n87Var, boolean z) {
-        d();
-        b9 b9Var = this.K;
-        if (b9Var != null && b9Var.b()) {
-            b9Var.i.dismiss();
-        }
-        g97 g97Var = this.e;
-        if (g97Var != null) {
-            g97Var.e(n87Var, z);
-        }
-    }
-
-    public final boolean f() {
-        b9 b9Var = this.J;
-        return b9Var != null && b9Var.b();
-    }
-
-    @Override // h97
-    public final boolean g(r87 r87Var) {
+    @Override // xe7
+    public final boolean e(he7 he7Var) {
         return false;
     }
 
-    @Override // h97
-    public final void h(g97 g97Var) {
+    @Override // xe7
+    public final void f(de7 de7Var, boolean z) {
+        d();
+        b9 b9Var = this.N;
+        if (b9Var != null && b9Var.b()) {
+            b9Var.i.dismiss();
+        }
+        we7 we7Var = this.e;
+        if (we7Var != null) {
+            we7Var.f(de7Var, z);
+        }
+    }
+
+    public final boolean g() {
+        b9 b9Var = this.M;
+        return b9Var != null && b9Var.b();
+    }
+
+    @Override // xe7
+    public final void h(we7 we7Var) {
         throw null;
     }
 
-    @Override // h97
-    public final boolean i(r87 r87Var) {
+    @Override // xe7
+    public final boolean i(he7 he7Var) {
         return false;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // h97
+    @Override // xe7
     public final void j() {
         int i;
         ViewGroup viewGroup = (ViewGroup) this.n;
         ArrayList arrayList = null;
         boolean z = false;
         if (viewGroup != null) {
-            n87 n87Var = this.c;
-            if (n87Var != null) {
-                n87Var.i();
+            de7 de7Var = this.c;
+            if (de7Var != null) {
+                de7Var.i();
                 ArrayList l = this.c.l();
                 int size = l.size();
                 i = 0;
                 for (int i2 = 0; i2 < size; i2++) {
-                    r87 r87Var = (r87) l.get(i2);
-                    if ((r87Var.x & 32) == 32) {
+                    he7 he7Var = (he7) l.get(i2);
+                    if ((he7Var.x & 32) == 32) {
                         View childAt = viewGroup.getChildAt(i);
-                        r87 itemData = childAt instanceof j97 ? ((j97) childAt).getItemData() : null;
-                        View a = a(r87Var, childAt, viewGroup);
-                        if (r87Var != itemData) {
+                        he7 itemData = childAt instanceof ze7 ? ((ze7) childAt).getItemData() : null;
+                        View a = a(he7Var, childAt, viewGroup);
+                        if (he7Var != itemData) {
                             a.setPressed(false);
                             a.jumpDrawablesToCurrentState();
                         }
@@ -363,24 +363,24 @@ public final class e9 implements h97 {
             }
         }
         ((View) this.n).requestLayout();
-        n87 n87Var2 = this.c;
-        if (n87Var2 != null) {
-            n87Var2.i();
-            ArrayList arrayList2 = n87Var2.i;
+        de7 de7Var2 = this.c;
+        if (de7Var2 != null) {
+            de7Var2.i();
+            ArrayList arrayList2 = de7Var2.i;
             int size2 = arrayList2.size();
             for (int i3 = 0; i3 < size2; i3++) {
-                s87 s87Var = ((r87) arrayList2.get(i3)).A;
+                ie7 ie7Var = ((he7) arrayList2.get(i3)).A;
             }
         }
-        n87 n87Var3 = this.c;
-        if (n87Var3 != null) {
-            n87Var3.i();
-            arrayList = n87Var3.j;
+        de7 de7Var3 = this.c;
+        if (de7Var3 != null) {
+            de7Var3.i();
+            arrayList = de7Var3.j;
         }
         if (this.x && arrayList != null) {
             int size3 = arrayList.size();
             if (size3 == 1) {
-                z = !((r87) arrayList.get(0)).C;
+                z = !((he7) arrayList.get(0)).C;
             } else if (size3 > 0) {
                 z = true;
             }
@@ -413,17 +413,17 @@ public final class e9 implements h97 {
         ((ActionMenuView) this.n).setOverflowReserved(this.x);
     }
 
-    @Override // h97
-    public final void k(Context context, n87 n87Var) {
+    @Override // xe7
+    public final void k(Context context, de7 de7Var) {
         this.b = context;
         LayoutInflater.from(context);
-        this.c = n87Var;
+        this.c = de7Var;
         Resources resources = context.getResources();
         if (!this.y) {
             this.x = true;
         }
         int i = 2;
-        this.E = context.getResources().getDisplayMetrics().widthPixels / 2;
+        this.H = context.getResources().getDisplayMetrics().widthPixels / 2;
         Configuration configuration = context.getResources().getConfiguration();
         int i2 = configuration.screenWidthDp;
         int i3 = configuration.screenHeightDp;
@@ -434,8 +434,8 @@ public final class e9 implements h97 {
         } else if (i2 >= 360) {
             i = 3;
         }
-        this.G = i;
-        int i4 = this.E;
+        this.J = i;
+        int i4 = this.H;
         if (this.x) {
             if (this.r == null) {
                 d9 d9Var = new d9(this, this.a);
@@ -451,19 +451,19 @@ public final class e9 implements h97 {
         } else {
             this.r = null;
         }
-        this.F = i4;
+        this.I = i4;
         float f = resources.getDisplayMetrics().density;
     }
 
     public final boolean l() {
-        n87 n87Var;
+        de7 de7Var;
         boolean z = false;
-        if (this.x && !f() && (n87Var = this.c) != null && this.n != null && this.L == null) {
-            n87Var.i();
-            if (!n87Var.j.isEmpty()) {
-                yw4 yw4Var = new yw4(this, new b9(this, this.b, this.c, this.r), z, (byte) 1);
-                this.L = yw4Var;
-                ((View) this.n).post(yw4Var);
+        if (this.x && !g() && (de7Var = this.c) != null && this.n != null && this.O == null) {
+            de7Var.i();
+            if (!de7Var.j.isEmpty()) {
+                a15 a15Var = new a15((Object) this, (Object) new b9(this, this.b, this.c, this.r), z, (byte) 1);
+                this.O = a15Var;
+                ((View) this.n).post(a15Var);
                 return true;
             }
         }

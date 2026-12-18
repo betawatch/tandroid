@@ -5,24 +5,22 @@ import android.util.Log;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class j5 {
-    public final /* synthetic */ byte a;
+    public final String a;
     public final String b;
-    public final String c;
 
-    public j5(vj2 vj2Var) {
-        this.a = (byte) 1;
-        Context context = (Context) vj2Var.b;
-        int e = up2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+    public j5(yk2 yk2Var) {
+        Context context = (Context) yk2Var.b;
+        int e = yq2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
         if (e != 0) {
-            this.b = "Unity";
+            this.a = "Unity";
             String string = context.getResources().getString(e);
-            this.c = string;
-            String j = o40.j("Unity Editor version is: ", string);
+            this.b = string;
+            String i = y40.i("Unity Editor version is: ", string);
             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                Log.v("FirebaseCrashlytics", j, null);
+                Log.v("FirebaseCrashlytics", i, null);
                 return;
             }
             return;
@@ -33,8 +31,8 @@ public final class j5 {
                 if (open != null) {
                     open.close();
                 }
-                this.b = "Flutter";
-                this.c = null;
+                this.a = "Flutter";
+                this.b = null;
                 if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                     Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
                     return;
@@ -43,22 +41,22 @@ public final class j5 {
             } catch (IOException unused) {
             }
         }
+        this.a = null;
         this.b = null;
-        this.c = null;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 3:
-                return this.b + ", " + this.c;
-            default:
-                return super.toString();
+    public j5(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        if (str.length() > 0) {
+            return;
         }
+        nn6.k("userId should not be empty");
+        throw null;
     }
 
-    public /* synthetic */ j5(String str, String str2, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = str2;
+    public /* synthetic */ j5(String str, String str2, boolean z) {
+        this.a = str;
+        this.b = str2;
     }
 }

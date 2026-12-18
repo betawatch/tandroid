@@ -1,144 +1,30 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ue2 implements RequestDelegate {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ue2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ze2 b;
+    public final /* synthetic */ bf2 b;
 
-    public /* synthetic */ ue2(ze2 ze2Var, byte b) {
+    public /* synthetic */ ue2(bf2 bf2Var, byte b) {
         this.a = b;
-        this.b = ze2Var;
+        this.b = bf2Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        final byte b2 = 0;
-        final ze2 ze2Var = this.b;
+        bf2 bf2Var = this.b;
         switch (b) {
             case 0:
-                bm.f3(new Runnable() { // from class: ve2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                long elapsedRealtime = SystemClock.elapsedRealtime();
-                                ze2 ze2Var2 = ze2Var;
-                                ze2Var2.N = elapsedRealtime;
-                                ze2Var2.O = false;
-                                if (tLObject2 != null) {
-                                    TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
-                                    oj7.s1(ze2Var2.C.a).k4(groupparticipants.users, false);
-                                    oj7.s1(ze2Var2.C.a).d4(groupparticipants.chats, false);
-                                    TLRPC.GroupCall groupCall = ze2Var2.b;
-                                    int i = groupCall.participants_count;
-                                    int i2 = groupparticipants.count;
-                                    if (i != i2) {
-                                        groupCall.participants_count = i2;
-                                        if (o21.a) {
-                                            o40.q(ze2Var2.b.participants_count, new StringBuilder("new participants reload count "));
-                                        }
-                                        uv7.f(ze2Var2.C.a).k(uv7.x2, Long.valueOf(ze2Var2.c), Long.valueOf(ze2Var2.b.id), Boolean.FALSE);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_phone.groupCall;
-                                ze2 ze2Var3 = ze2Var;
-                                if (!z) {
-                                    ze2Var3.getClass();
-                                    break;
-                                } else {
-                                    TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
-                                    ze2Var3.b = groupcall.call;
-                                    oj7.s1(ze2Var3.C.a).k4(groupcall.users, false);
-                                    oj7.s1(ze2Var3.C.a).d4(groupcall.chats, false);
-                                    ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
-                                    String str = groupcall.participants_next_offset;
-                                    TLRPC.GroupCall groupCall2 = groupcall.call;
-                                    ze2Var3.n(arrayList, true, "", str, groupCall2.version, groupCall2.participants_count);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 1:
-                ze2Var.getClass();
-                if (tLObject != null) {
-                    oj7.s1(ze2Var.C.a).Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
-            case 2:
-                ze2Var.getClass();
-                if (tLObject != null) {
-                    oj7.s1(ze2Var.C.a).Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
+                bf2Var.W5.O0 = true;
+                bf2Var.invalidate();
                 break;
             default:
-                ze2Var.getClass();
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: ve2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                long elapsedRealtime = SystemClock.elapsedRealtime();
-                                ze2 ze2Var2 = ze2Var;
-                                ze2Var2.N = elapsedRealtime;
-                                ze2Var2.O = false;
-                                if (tLObject2 != null) {
-                                    TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
-                                    oj7.s1(ze2Var2.C.a).k4(groupparticipants.users, false);
-                                    oj7.s1(ze2Var2.C.a).d4(groupparticipants.chats, false);
-                                    TLRPC.GroupCall groupCall = ze2Var2.b;
-                                    int i = groupCall.participants_count;
-                                    int i2 = groupparticipants.count;
-                                    if (i != i2) {
-                                        groupCall.participants_count = i2;
-                                        if (o21.a) {
-                                            o40.q(ze2Var2.b.participants_count, new StringBuilder("new participants reload count "));
-                                        }
-                                        uv7.f(ze2Var2.C.a).k(uv7.x2, Long.valueOf(ze2Var2.c), Long.valueOf(ze2Var2.b.id), Boolean.FALSE);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_phone.groupCall;
-                                ze2 ze2Var3 = ze2Var;
-                                if (!z) {
-                                    ze2Var3.getClass();
-                                    break;
-                                } else {
-                                    TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
-                                    ze2Var3.b = groupcall.call;
-                                    oj7.s1(ze2Var3.C.a).k4(groupcall.users, false);
-                                    oj7.s1(ze2Var3.C.a).d4(groupcall.chats, false);
-                                    ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
-                                    String str = groupcall.participants_next_offset;
-                                    TLRPC.GroupCall groupCall2 = groupcall.call;
-                                    ze2Var3.n(arrayList, true, "", str, groupCall2.version, groupCall2.participants_count);
-                                    break;
-                                }
-                        }
-                    }
-                });
+                bf2Var.setSelectedBackgroundProgress(0.0f);
                 break;
         }
     }

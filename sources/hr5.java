@@ -1,26 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class hr5 {
-    public final fyb a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public fh h;
-    public yv1 i;
-    public yv1 j;
-    public bw1 k;
-    public ew1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import android.content.Context;
 
-    public hr5(fyb fybVar, int i, boolean z, boolean z2) {
-        this.a = fybVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class hr5 extends thb {
+    public final /* synthetic */ yvc[] q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hr5(Context context, y93 y93Var, yvc[] yvcVarArr) {
+        super(context, y93Var);
+        this.q0 = yvcVarArr;
+    }
+
+    @Override // thb
+    public final void e(int i) {
+        this.q0[0].a(Integer.valueOf(i));
     }
 }

@@ -1,24 +1,45 @@
 // default package
 
-import j$.util.function.IntUnaryOperator$-CC;
-import java.util.function.IntUnaryOperator;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u9d implements IntUnaryOperator {
-    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u9d implements ey3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aad b;
+
+    public /* synthetic */ u9d(aad aadVar, byte b) {
+        this.a = b;
+        this.b = aadVar;
     }
 
-    @Override // java.util.function.IntUnaryOperator
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
+    @Override // ey3
+    public final void a(j7b j7bVar, float f, float f2) {
+        byte b = this.a;
+        aad aadVar = this.b;
+        switch (b) {
+            case 0:
+                aadVar.C = f;
+                aadVar.a.invalidate();
+                break;
+            case 1:
+                aadVar.c0 = f;
+                oj2 oj2Var = aadVar.a;
+                oj2Var.invalidate();
+                if (oj2Var.getParent() instanceof View) {
+                    ((View) oj2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                aadVar.a0 = f;
+                oj2 oj2Var2 = aadVar.a;
+                oj2Var2.invalidate();
+                if (oj2Var2.getParent() instanceof View) {
+                    ((View) oj2Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
         }
-        return i + 1;
-    }
-
-    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
     }
 }

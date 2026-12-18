@@ -1,60 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class dyb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class dyb {
+    public final Surface a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
 
-    public dyb(float f, float f2, float f3, float f4) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
-        float M3 = bm.M(f3);
-        float M4 = bm.M(f4);
+    public dyb(Surface surface, int i, int i2, int i3, boolean z) {
+        nif.e("orientationDegrees must be 0, 90, 180, or 270", i3 == 0 || i3 == 90 || i3 == 180 || i3 == 270);
+        this.a = surface;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = bm.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        canvas.drawPath(this.a, gyb.z);
+        if (!(obj instanceof dyb)) {
+            return false;
+        }
+        dyb dybVar = (dyb) obj;
+        return this.b == dybVar.b && this.c == dybVar.c && this.d == dybVar.d && this.e == dybVar.e && this.a.equals(dybVar.a);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public dyb(float f, float f2) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
+    public final int hashCode() {
+        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
     }
 }

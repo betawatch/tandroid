@@ -1,69 +1,64 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import android.text.style.CharacterStyle;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zu1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qv1 b;
+public final class zu1 extends k21 {
+    public final /* synthetic */ byte d = 0;
+    public final /* synthetic */ View e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ zu1(qv1 qv1Var, byte b) {
-        this.a = b;
-        this.b = qv1Var;
+    public zu1(cv1 cv1Var, hn1 hn1Var) {
+        this.f = cv1Var;
+        this.e = hn1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qv1 qv1Var = this.b;
+    @Override // k21
+    public final void c(boolean z) {
+        byte b = this.d;
+        View view = this.e;
         switch (b) {
             case 0:
-                gw1 gw1Var = qv1Var.a;
-                gw1Var.v5 = null;
-                gw1Var.w5 = null;
-                break;
-            case 1:
-                gw1 gw1Var2 = qv1Var.a;
-                new ut8((e) gw1Var2, 8, true).show();
-                gw1Var2.getMessagesController().P3();
-                break;
-            case 2:
-                gw1 gw1Var3 = qv1Var.a;
-                new ut8((e) gw1Var3, 8, true).show();
-                gw1Var3.getMessagesController().P3();
-                break;
-            case 3:
-                gw1 gw1Var4 = qv1Var.a;
-                new ut8((e) gw1Var4, 8, true).show();
-                gw1Var4.getMessagesController().P3();
-                break;
-            case 4:
-                qv1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                break;
-            case 5:
-                gw1 gw1Var5 = qv1Var.a;
-                gw1Var5.v5 = null;
-                gw1Var5.w5 = null;
-                break;
-            case 6:
-                qv1Var.a.a0.n1();
-                break;
-            case 7:
-                qv1Var.a.a0.n1();
-                break;
-            case 8:
-                gw1 gw1Var6 = qv1Var.a;
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.Y0 = true;
-                gw1Var6.presentFragment(themeActivity);
+                if (!z) {
+                    cm.g3(new bl1(this, (hn1) view, (byte) 21), 250L);
+                    break;
+                }
                 break;
             default:
-                gw1 gw1Var7 = qv1Var.a;
-                gw1Var7.showDialog(new ut8((e) gw1Var7, 39, false));
+                if (!z) {
+                    cm.g3(new vf7((mi6) view, (byte) 21), 240L);
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // k21
+    public final void d() {
+        byte b = this.d;
+        Object obj = this.f;
+        View view = this.e;
+        switch (b) {
+            case 0:
+                iv1 iv1Var = ((cv1) obj).a;
+                hn1 hn1Var = (hn1) view;
+                iv1Var.U.Bc = hn1Var.getMessageObject().f1();
+                zw1 zw1Var = iv1Var.U;
+                zw1Var.Cc = 4;
+                zw1Var.Dc = null;
+                hn1Var.getMessageObject().r = true;
+                hn1Var.invalidate();
+                break;
+            default:
+                ((mi6) view).setLoading((CharacterStyle) obj);
+                break;
+        }
+    }
+
+    public zu1(mi6 mi6Var, CharacterStyle characterStyle) {
+        this.e = mi6Var;
+        this.f = characterStyle;
     }
 }

@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n32 implements vd, u32, gz4 {
-    public final /* synthetic */ w32 a;
+public final class n32 implements k4b {
+    public final /* synthetic */ d42 a;
 
-    public /* synthetic */ n32(w32 w32Var) {
-        this.a = w32Var;
+    public n32(d42 d42Var) {
+        this.a = d42Var;
     }
 
-    @Override // u32
-    public final void c(boolean z) {
-        w32 w32Var = this.a;
-        if (w32Var.d0()) {
-            return;
+    @Override // k4b
+    public final void Q(int i, boolean z) {
+        d42 d42Var = this.a;
+        r32 r32Var = d42Var.K1;
+        if (r32Var == d42Var.z1) {
+            r32Var.invalidate();
         }
-        w32Var.U.d(0.0f);
-    }
-
-    @Override // gz4
-    public final Object n(Object obj) {
-        return Boolean.valueOf(this.a.d.y2.getKeyboardHeight() >= bm.M(20.0f));
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        this.a.d.dismiss();
     }
 }

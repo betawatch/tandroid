@@ -1,32 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class lz1 extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ayc b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class lz1 implements ul9, ck {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lz1(Context context, ayc aycVar, byte b) {
-        super(context);
-        this.a = b;
-        this.b = aycVar;
+    public /* synthetic */ lz1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                this.b.setLanguagePillAlpha(f);
-                break;
-            default:
-                super.setAlpha(f);
-                this.b.setPillAlpha(f);
-                break;
+    @Override // ck
+    public final void B(int i, int i2, boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        chatActivityEnterView.H1(z, i, i2, 0L, true);
+        ui7 ui7Var = chatActivityEnterView.P0;
+        if (ui7Var != null) {
+            ui7Var.g();
+            chatActivityEnterView.P0 = null;
         }
+    }
+
+    public final void a(boolean z) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        vc vcVar = chatActivityEnterView.Z1;
+        l lVar = chatActivityEnterView.G2;
+        if (lVar != null) {
+            lVar.invalidate();
+        }
+        if (z) {
+            return;
+        }
+        b9d b9dVar = chatActivityEnterView.V1;
+        if (b9dVar != null) {
+            vl9 vl9Var = chatActivityEnterView.l1;
+            b9dVar.c(Math.round(Math.max(1.0f, (vl9Var.w - vl9Var.s) * vl9Var.r)));
+        }
+        cm.r(vcVar);
+        cm.g3(vcVar, 300L);
     }
 }

@@ -1,66 +1,94 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gq2 extends ul8 {
-    public final /* synthetic */ iq2 a;
+public final class gq2 extends FrameLayout {
+    public final TextView a;
+    public final dq2 b;
+    public final EditTextBoldCursor c;
+    public byte d;
+    public boolean e;
+    public final /* synthetic */ jq2 f;
 
-    public gq2(iq2 iq2Var) {
-        this.a = iq2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gq2(jq2 jq2Var, Context context) {
+        super(context);
+        this.f = jq2Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(cm.o());
+        addView(textView, zdf.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        dq2 dq2Var = new dq2(jq2Var, context);
+        this.b = dq2Var;
+        addView(dq2Var, zdf.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.c = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(j6c.Y(cm.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(on6.M0(2131751313, null), 6);
+        byte b = 2;
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setTypeface(cm.o());
+        editTextBoldCursor.addTextChangedListener(new h00(this));
+        editTextBoldCursor.setOnFocusChangeListener(new qu0(this, b));
+        editTextBoldCursor.setOnEditorActionListener(new hi(b));
+        addView(editTextBoldCursor, zdf.e(72, 36, 85));
     }
 
-    @Override // ul8, am8
-    public final void F() {
-        this.a.x.getImageReceiver().v0(true, true);
-    }
-
-    @Override // ul8, am8
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        TLRPC.FileLocation fileLocation2;
-        TLRPC.ChatPhoto chatPhoto;
-        if (fileLocation != null) {
-            iq2 iq2Var = this.a;
-            TLRPC.Chat M0 = iq2Var.getMessagesController().M0(Long.valueOf(iq2Var.c));
-            if (M0 == null || (chatPhoto = M0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
-                fileLocation2 = null;
-            }
-            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
-                int[] iArr = new int[2];
-                iq2Var.x.getLocationInWindow(iArr);
-                bm8 bm8Var = new bm8();
-                bm8Var.b = iArr[0];
-                bm8Var.c = iArr[1];
-                mf0 mf0Var = iq2Var.x;
-                bm8Var.d = mf0Var;
-                ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-                bm8Var.a = imageReceiver;
-                bm8Var.f = -iq2Var.c;
-                bm8Var.e = imageReceiver.p();
-                bm8Var.g = -1L;
-                bm8Var.h = iq2Var.x.getImageReceiver().z();
-                bm8Var.k = 1.0f;
-                bm8Var.p = true;
-                return bm8Var;
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i) {
+        this.d = i;
+        this.b.c = i;
+        TextView textView = this.a;
+        if (i == 0) {
+            textView.setText(on6.M0(2131747270, null).toUpperCase());
+        } else if (i == 1) {
+            textView.setText(on6.M0(2131747272, null).toUpperCase());
+        } else if (i == 2) {
+            textView.setText(on6.M0(2131747273, null).toUpperCase());
         }
-        return null;
+        b();
     }
 
-    @Override // ul8, am8
-    public final void g(String str, String str2, boolean z) {
-        this.a.G.p(str, str2, z);
+    public final void b() {
+        this.e = true;
+        dq2 dq2Var = this.b;
+        dq2Var.d = lq2.o(dq2Var.e.o1, v18.d4);
+        dq2Var.a();
+        dq2Var.invalidate();
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        int selectionEnd = editTextBoldCursor.getSelectionEnd();
+        byte b = this.d;
+        jq2 jq2Var = this.f;
+        if (b == 0) {
+            editTextBoldCursor.setText(String.valueOf(Color.red(jq2Var.o1)));
+        } else if (b == 1) {
+            editTextBoldCursor.setText(String.valueOf(Color.green(jq2Var.o1)));
+        } else if (b == 2) {
+            editTextBoldCursor.setText(String.valueOf(Color.blue(jq2Var.o1)));
+        }
+        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        this.e = false;
     }
 
-    @Override // ul8, am8
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // ul8, am8
-    public final int x() {
-        return 1;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(52.0f), TLObject.FLAG_30));
     }
 }

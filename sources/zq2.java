@@ -1,176 +1,136 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zq2 implements vmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ qv7 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class zq2 extends k01 {
+    public ksc R1;
+    public boolean S1;
+    public final FrameLayout T1;
+    public final boolean U1;
+    public final boolean V1;
+    public int W1;
 
-    public /* synthetic */ zq2(qv7 qv7Var, boolean z, byte b) {
-        this.a = b;
-        this.c = qv7Var;
-        this.b = z;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x00db  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public zq2(Context context, TLRPC.Chat chat, long j, yvc yvcVar) {
+        super((f6c) null, context, false);
+        cb9 cb9Var;
+        int i;
+        int i2;
+        cb9 cb9Var2;
+        TLRPC.User X1 = ep7.s1(this.a).X1(Long.valueOf(j));
+        TLRPC.Chat M0 = ep7.s1(this.a).M0(Long.valueOf(-j));
+        this.V1 = muc.v(X1);
+        this.U1 = dg2.V(M0);
+        this.E1 = false;
+        this.D1 = cm.M(12.0f);
+        this.n1.setTitle(E0());
+        o0(j6c.U6);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.T1 = frameLayout;
+        frameLayout.setPadding(0, cm.M(3.0f), 0, cm.M(3.0f));
+        frameLayout.setLayoutParams(new on9(-1, -2));
+        cb9 cb9Var3 = new cb9(context, null);
+        if (M0 != null) {
+            cb9Var = cb9Var3;
+            i = -1;
+            cb9Var.x(M0, null, M0.title, on6.H(' ', "Members", M0.participants_count), false, false);
+        } else {
+            cb9Var = cb9Var3;
+            i = -1;
+            if (X1 != null) {
+                i2 = -1;
+                cb9Var2 = cb9Var;
+                cb9Var2.x(X1, null, gl3.l(X1), on6.M0(2131753143, null), false, false);
+                frameLayout.addView(cb9Var2, zdf.c(-2.0f, i2));
+                bn9 bn9Var = this.m1;
+                int i3 = this.v0;
+                bn9Var.setPadding(i3, 0, i3, cm.M(64.0f) + cm.n);
+                this.m1.y1();
+                this.m1.setClipToPadding(false);
+                this.m1.setOnItemClickListener(new t(this, (byte) 15));
+                f71 f71Var = new f71(this.K0, context, true);
+                if (chat == null) {
+                    f71Var.setText(on6.M0(dg2.w(27, chat) ? 2131751933 : 2131751930, null));
+                } else {
+                    f71Var.setText(on6.M0(2131751898, null));
+                }
+                f71Var.f();
+                f71Var.setOnClickListener(new b0(this, yvcVar, chat, (byte) 25));
+                this.b.addView(f71Var, zdf.f(48.0f, -1, 80, cm.M(12.0f) + this.v0, 0, cm.M(12.0f) + this.v0, cm.M(12.0f) + cm.n));
+                this.R1.O(false);
+            }
+        }
+        i2 = i;
+        cb9Var2 = cb9Var;
+        frameLayout.addView(cb9Var2, zdf.c(-2.0f, i2));
+        bn9 bn9Var2 = this.m1;
+        int i32 = this.v0;
+        bn9Var2.setPadding(i32, 0, i32, cm.M(64.0f) + cm.n);
+        this.m1.y1();
+        this.m1.setClipToPadding(false);
+        this.m1.setOnItemClickListener(new t(this, (byte) 15));
+        f71 f71Var2 = new f71(this.K0, context, true);
+        if (chat == null) {
+        }
+        f71Var2.f();
+        f71Var2.setOnClickListener(new b0(this, yvcVar, chat, (byte) 25));
+        this.b.addView(f71Var2, zdf.f(48.0f, -1, 80, cm.M(12.0f) + this.v0, 0, cm.M(12.0f) + this.v0, cm.M(12.0f) + cm.n));
+        this.R1.O(false);
     }
 
-    @Override // vmc
-    public final void a(Object obj, Object obj2) {
-        kwa kwaVar;
-        TLRPC.PhotoSize x;
-        byte b = this.a;
-        int i = 0;
-        boolean z = this.b;
-        qv7 qv7Var = this.c;
-        switch (b) {
-            case 0:
-                ir2 ir2Var = (ir2) qv7Var;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    rr2.f(new m41((FrameLayout) ir2Var.b, ir2Var.H0), 1, z);
-                    ir2Var.j1.E(0);
-                    break;
-                } else {
-                    boolean equals = TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text);
-                    ViewGroup viewGroup = ir2Var.b;
-                    if (!equals) {
-                        ft8.v((FrameLayout) viewGroup, ir2Var.H0, tL_error, false);
-                        break;
-                    } else {
-                        rr2.f(new m41((FrameLayout) viewGroup, ir2Var.H0), 2, z);
-                        ir2Var.j1.E(0);
-                        break;
-                    }
-                }
-            case 1:
-                ProfileActivity profileActivity = (ProfileActivity) qv7Var;
-                Integer num = (Integer) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                RectF rectF = ProfileActivity.s7;
-                if (!profileActivity.c2()) {
-                    if (m41.a(profileActivity)) {
-                        if (num.intValue() == 1) {
-                            m41.l(null, profileActivity, z).j();
-                        } else if (num.intValue() == 2) {
-                            m41.l(si3.s(profileActivity.e1), profileActivity, z).j();
-                        } else if (tL_error2 != null) {
-                            m41.e0(tL_error2);
-                        }
-                    }
-                    d64 d64Var = profileActivity.Y1;
-                    if (d64Var != null) {
-                        d64Var.i();
-                        break;
-                    }
-                }
-                break;
-            default:
-                zlb zlbVar = (zlb) qv7Var;
-                Bitmap bitmap = (Bitmap) obj2;
-                int i2 = zlbVar.c;
-                if (obj != null && zlbVar.q2 == null && !zlbVar.X && zlbVar.I()) {
-                    if (!z) {
-                        zlbVar.i0(false, true);
-                        zlbVar.R0.a(zlbVar.P1);
-                        ye9 ye9Var = zlbVar.P0;
-                        boolean z2 = zlbVar.P1 == 1;
-                        ye9Var.o0 = -1.0f;
-                        ye9Var.p0 = z2;
-                        ye9Var.invalidate();
-                        zlbVar.d(false);
-                        boolean z3 = obj instanceof wu6;
-                        if (!z3) {
-                            if (obj instanceof iib) {
-                                iib iibVar = (iib) obj;
-                                if (iibVar.L == null && !iibVar.v()) {
-                                    zlbVar.f1.c("Failed to load draft");
-                                    oj7.s1(i2).O1().w.b(iibVar);
-                                    break;
-                                } else {
-                                    iibVar.J0 = zlbVar.w0;
-                                    iibVar.K0 = zlbVar.x0;
-                                    zlbVar.P1 = iibVar.K ? 1 : 0;
-                                    iibVar.M0 = bitmap;
-                                    zlbVar.M1 = false;
-                                    zlbVar.B0.n(iibVar);
-                                    zlbVar.L1 = iibVar;
-                                    if (z3) {
-                                        fkb.a(i2, iibVar);
-                                    }
-                                    zlbVar.J(1, true);
-                                }
-                            }
-                        } else {
-                            wu6 wu6Var = (wu6) obj;
-                            if (wu6Var.b && !wu6Var.d()) {
-                                i = 1;
-                            }
-                            zlbVar.P1 = i;
-                            iib l = iib.l(wu6Var);
-                            l.M0 = bitmap;
-                            l.J0 = zlbVar.w0;
-                            l.K0 = zlbVar.x0;
-                            l.z();
-                            zlbVar.M1 = true;
-                            if (zlbVar.B0.i()) {
-                                zlbVar.H1 = null;
-                                l.P = 1.0f;
-                                if (zlbVar.B0.l(l)) {
-                                    zlbVar.L1 = iib.a(zlbVar.B0.getLayout(), zlbVar.B0.getContent());
-                                }
-                                zlbVar.m0(true);
-                            } else {
-                                l.A();
-                                zlbVar.L1 = l;
-                                if (z3) {
-                                    fkb.a(i2, l);
-                                }
-                                zlbVar.J(1, true);
-                            }
-                        }
-                    } else if (zlbVar.L1 != null) {
-                        zlbVar.t();
-                        zlbVar.L1.j = true;
-                        if (obj instanceof wu6) {
-                            dlb dlbVar = zlbVar.w1;
-                            dlbVar.U(dlbVar.b0(((wu6) obj).I, false));
-                        } else if (obj instanceof TLObject) {
-                            dlb dlbVar2 = zlbVar.w1;
-                            TLObject tLObject = (TLObject) obj;
-                            dlbVar2.Q1 = true;
-                            p58 p58Var = dlbVar2.s0;
-                            float f = (!(tLObject instanceof TLRPC.Photo) || (x = xf4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) == null) ? 1.0f : x.w / x.h;
-                            if (f > 1.0f) {
-                                float floor = (float) Math.floor(Math.max(dlbVar2.s1, p58Var.getMeasuredWidth()) * 0.5d);
-                                kwaVar = new kwa(floor, floor / f);
-                            } else {
-                                float floor2 = (float) Math.floor(Math.max(dlbVar2.t1, p58Var.getMeasuredHeight()) * 0.5d);
-                                kwaVar = new kwa(f * floor2, floor2);
-                            }
-                            oi8 oi8Var = new oi8(dlbVar2.getContext(), dlbVar2.V(), kwaVar, tLObject);
-                            oi8Var.setDelegate(dlbVar2);
-                            p58Var.addView(oi8Var);
-                            dlbVar2.W();
-                            dlbVar2.U(oi8Var);
-                        }
-                        zlbVar.d(false);
-                    }
-                    ky4 ky4Var = zlbVar.N0;
-                    if (ky4Var != null) {
-                        zlbVar.m2 = ky4Var.e.d0();
-                        zlbVar.n2 = zlbVar.N0.getSelectedAlbum();
-                        break;
-                    }
-                }
-                break;
+    @Override // k01
+    public final an9 B0(bn9 bn9Var) {
+        ksc kscVar = new ksc(this.m1, getContext(), this.a, 0, false, new ob2(this, (byte) 7), this.K0);
+        this.R1 = kscVar;
+        kscVar.r = false;
+        return kscVar;
+    }
+
+    @Override // k01
+    public final CharSequence E0() {
+        return on6.M0(this.V1 ? 2131751941 : 2131751936, null);
+    }
+
+    public final void T0(yvc yvcVar, boolean z, boolean z2) {
+        if (z2 && !z && !this.V1) {
+            ek.M(getContext(), this.K0, on6.M0(2131751929, null), on6.M0(this.U1 ? 2131751932 : 2131751931, null), on6.M0(2131754479, null), new hm7((Object) this, (Object) yvcVar, z, (byte) 16)).show();
+        } else {
+            yvcVar.a(Boolean.valueOf(z));
+            dismiss();
+        }
+    }
+
+    public final void U0(boolean z) {
+        boolean z2;
+        if (this.S1 != z) {
+            this.S1 = z;
+            int i = this.W1 + 1;
+            bn9 bn9Var = this.m1;
+            View a1 = bn9Var.a1(i);
+            if (a1 instanceof hi9) {
+                ((hi9) a1).a(!z);
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            View a12 = bn9Var.a1(this.W1 + 2);
+            if (a12 instanceof hi9) {
+                ((hi9) a12).a(z);
+            } else {
+                z2 = true;
+            }
+            if (z2) {
+                this.R1.O(true);
+            }
         }
     }
 }

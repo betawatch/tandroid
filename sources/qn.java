@@ -1,90 +1,177 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import java.util.Locale;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ClippingImageView;
+import org.telegram.ui.Components.PollVotesAlert$UserCell;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qn {
-    public static final pn h = new pn("progress", (byte) 0);
-    public final TextPaint c;
-    public ObjectAnimator d;
-    public final yd2 g;
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public float e = 0.0f;
-    public int f = 1;
+public final class qn extends to {
+    public final /* synthetic */ byte b;
 
-    public qn(yd2 yd2Var, TextPaint textPaint) {
-        this.c = textPaint;
-        this.g = yd2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qn(String str, byte b) {
+        super(str, (byte) 0);
+        this.b = b;
     }
 
-    public final int a() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        float f = 0.0f;
-        for (int i = 0; i < size; i++) {
-            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
-        }
-        return (int) Math.ceil(f);
-    }
-
-    public final void b(int i, boolean z) {
-        float f;
-        ArrayList arrayList;
-        int i2 = this.f;
-        ArrayList arrayList2 = this.a;
-        if (i2 != i || arrayList2.isEmpty()) {
-            ObjectAnimator objectAnimator = this.d;
-            if (objectAnimator != null) {
-                objectAnimator.cancel();
-                this.d = null;
-            }
-            ArrayList arrayList3 = this.b;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            arrayList2.clear();
-            Locale locale = Locale.US;
-            String valueOf = String.valueOf(this.f);
-            String valueOf2 = String.valueOf(i);
-            boolean z2 = i > this.f;
-            this.f = i;
-            float f2 = 0.0f;
-            this.e = 0.0f;
-            int i3 = 0;
-            while (i3 < valueOf2.length()) {
-                int i4 = i3 + 1;
-                String substring = valueOf2.substring(i3, i4);
-                String substring2 = (arrayList3.isEmpty() || i3 >= valueOf.length()) ? null : valueOf.substring(i3, i4);
-                if (substring2 == null || !substring2.equals(substring)) {
-                    f = f2;
-                    arrayList = arrayList3;
-                    arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(r14.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
-                } else {
-                    arrayList2.add((StaticLayout) arrayList3.get(i3));
-                    arrayList3.set(i3, null);
-                    f = f2;
-                    arrayList = arrayList3;
+    @Override // to
+    public final void b(Object obj, float f) {
+        switch (this.b) {
+            case 0:
+                rn rnVar = (rn) obj;
+                if (rnVar.e != f) {
+                    rnVar.e = f;
+                    rnVar.g.invalidate();
+                    break;
                 }
-                f2 = f;
-                i3 = i4;
-                arrayList3 = arrayList;
-            }
-            float f3 = f2;
-            ArrayList arrayList4 = arrayList3;
-            if (z && !arrayList4.isEmpty()) {
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, z2 ? -1.0f : 1.0f, f3);
-                this.d = ofFloat;
-                ofFloat.setDuration(150L);
-                this.d.addListener(new h0(this, (byte) 7));
-                this.d.start();
-            }
-            this.g.invalidate();
+                break;
+            case 1:
+                ((ImageReceiver) obj).l1 = f;
+                break;
+            case 2:
+                ((ClippingImageView) obj).setAnimationProgress(f);
+                break;
+            case 3:
+                ((PhotoViewer) obj).setAnimationValue(f);
+                break;
+            case 4:
+                ((yk3) obj).setClipProgress(f);
+                break;
+            case 5:
+                ((a41) obj).setInOutOffset(f);
+                break;
+            case 6:
+                zw1.Td = (int) f;
+                break;
+            case 7:
+                ((bf2) obj).setTimeAlpha(f);
+                break;
+            case 8:
+                ((qg7) obj).d = f;
+                break;
+            case 9:
+                ((x62) obj).b(f);
+                break;
+            case 10:
+                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
+                break;
+            case 11:
+                ((c79) obj).setCrossfadeProgress(f);
+                break;
+            case 12:
+                ih9 ih9Var = (ih9) obj;
+                ih9Var.K = f;
+                ih9Var.c();
+                ih9Var.invalidateSelf();
+                break;
+            case 13:
+                ih9 ih9Var2 = (ih9) obj;
+                ih9Var2.L = f;
+                ih9Var2.invalidateSelf();
+                break;
+            case 14:
+                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
+                break;
+            case 15:
+                ((SecretMediaViewer) obj).setAnimationValue(f);
+                break;
+            case 16:
+                tea teaVar = (tea) obj;
+                if (teaVar.a != f) {
+                    teaVar.a = f;
+                    SecretMediaViewer secretMediaViewer = teaVar.r;
+                    secretMediaViewer.U.setAlpha(f);
+                    if (!teaVar.b) {
+                        if (teaVar.c) {
+                            teaVar.setTranslationY((1.0f - f) * cm.O(24.0f));
+                        }
+                        secretMediaViewer.T.setAlpha(f);
+                        break;
+                    } else {
+                        secretMediaViewer.U.setPivotX(r3.getWidth());
+                        secretMediaViewer.U.setPivotY(r3.getHeight());
+                        float f2 = 1.0f - f;
+                        float f3 = 1.0f - (0.1f * f2);
+                        secretMediaViewer.U.setScaleX(f3);
+                        secretMediaViewer.U.setScaleY(f3);
+                        k0d k0dVar = secretMediaViewer.S;
+                        if (k0dVar.y != f2) {
+                            k0dVar.y = f2;
+                            k0dVar.v.invalidate();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 17:
+                f3c f3cVar = (f3c) obj;
+                f3cVar.setAnimationProgress(f);
+                f3cVar.invalidate();
+                break;
+            case 18:
+                g3c g3cVar = (g3c) obj;
+                g3cVar.setAnimationProgress(f);
+                g3cVar.invalidate();
+                break;
+            case 19:
+                e4c e4cVar = (e4c) obj;
+                e4cVar.setAnimationProgress(f);
+                e4cVar.invalidate();
+                break;
+            default:
+                ((fvc) obj).C0(f);
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(((rn) obj).e);
+            case 1:
+                return Float.valueOf(((ImageReceiver) obj).l1);
+            case 2:
+                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
+            case 3:
+                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
+            case 4:
+                return Float.valueOf(((yk3) obj).getClipProgress());
+            case 5:
+                return Float.valueOf(((a41) obj).inOutOffset);
+            case 6:
+                return Float.valueOf(zw1.Td);
+            case 7:
+                return Float.valueOf(((bf2) obj).getTimeAlpha());
+            case 8:
+                return Float.valueOf(((qg7) obj).d);
+            case 9:
+                return Float.valueOf(((x62) obj).d);
+            case 10:
+                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
+            case 11:
+                return Float.valueOf(((c79) obj).W);
+            case 12:
+                return Float.valueOf(((ih9) obj).K);
+            case 13:
+                return Float.valueOf(((ih9) obj).L);
+            case 14:
+                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
+            case 15:
+                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
+            case 16:
+                return Float.valueOf(((tea) obj).a);
+            case 17:
+                return Float.valueOf(((f3c) obj).s);
+            case 18:
+                return Float.valueOf(((g3c) obj).h);
+            case 19:
+                return Float.valueOf(((e4c) obj).f);
+            default:
+                return Float.valueOf(((fvc) obj).x1);
         }
     }
 }

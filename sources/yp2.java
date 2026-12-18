@@ -1,21 +1,16 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yp2 implements anc, am7 {
-    public final /* synthetic */ bq2 a;
+public final class yp2 extends bu8 {
+    public final /* synthetic */ jq2 H;
 
-    @Override // am7
-    public final void a(String str) {
-        bq2 bq2Var = this.a;
-        bq2Var.getMessagesController().M0(Long.valueOf(-bq2Var.b));
-        bq2Var.showDialog(new vp2(bq2Var.getParentActivity(), null, bq2Var.b, new ux1(bq2Var, str, (byte) 10)));
-    }
-
-    @Override // anc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.c0((kic) obj);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yp2(jq2 jq2Var, Context context, Bitmap bitmap) {
+        super(context, bitmap);
+        this.H = jq2Var;
     }
 }

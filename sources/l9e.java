@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class l9e implements iz7 {
-    public static final l9e a = new l9e();
+public final class l9e implements Runnable {
+    public final tee a;
+    public final zce b;
 
-    static {
-        n4c.y(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, n4c.u(n4c.q(g0e.class, new yyd(1)), 2)), 3)));
+    public l9e(tee teeVar, zce zceVar) {
+        this.a = teeVar;
+        this.b = zceVar;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            zce zceVar = this.b;
+            if (cae.h.f(this.a, this, tee.h(zceVar))) {
+                tee.j(this.a);
+            }
         }
-        throw null;
     }
 }

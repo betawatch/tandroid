@@ -1,34 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class eb7 extends db7 {
-    public final /* synthetic */ byte v3;
-    public final /* synthetic */ hb7 w3;
+public final /* synthetic */ class eb7 implements mb7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mb7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public eb7(hb7 hb7Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.w3 = hb7Var;
-        this.v3 = i2;
+    public /* synthetic */ eb7(mb7 mb7Var, byte b) {
+        this.a = b;
+        this.b = mb7Var;
     }
 
-    @Override // db7
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.v3 == 2) {
-            this.w3.b(this);
+    @Override // mb7
+    public final Object i(w97 w97Var, v87 v87Var, int i) {
+        byte b = this.a;
+        mb7 mb7Var = this.b;
+        switch (b) {
+            case 0:
+                if (w97Var != null) {
+                    throw new ClassCastException();
+                }
+                pb7.e(null, v87Var, i, mb7Var, new rh((Object) v87Var, i, (byte) 15));
+                throw null;
+            default:
+                return pb7.e(w97Var, v87Var, i, mb7Var, new xf(w97Var, v87Var, i, (byte) 9));
         }
-    }
-
-    @Override // db7
-    public final boolean r5() {
-        if (this.w3.k) {
-            return false;
-        }
-        return super.r5();
     }
 }

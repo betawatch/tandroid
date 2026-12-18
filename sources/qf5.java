@@ -1,17 +1,49 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class qf5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ sf5 c;
+    public final /* synthetic */ mx7 d;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qf5 extends fg5 {
-    @Override // fg5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (bm.R1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public /* synthetic */ qf5(boolean[] zArr, sf5 sf5Var, mx7 mx7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = sf5Var;
+        this.d = mx7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mx7 mx7Var = this.d;
+        sf5 sf5Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (!sf5Var.m) {
+                        mx7Var.dismiss();
+                        break;
+                    } else {
+                        cm.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    if (!sf5Var.m) {
+                        mx7Var.dismiss();
+                        break;
+                    } else {
+                        cm.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

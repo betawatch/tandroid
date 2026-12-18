@@ -1,40 +1,38 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i implements Runnable {
+public final /* synthetic */ class i implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m41 b;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public /* synthetic */ i(m41 m41Var, byte b) {
+    public /* synthetic */ i(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = m41Var;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        m41 m41Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                new ut8(42, m41Var.c, m41Var.X()).show();
+                if (i == 3) {
+                    cm.w1(editTextBoldCursor);
+                    break;
+                }
                 break;
             default:
-                if (LaunchActivity.S() != null) {
-                    if (m41Var == null) {
-                        m41Var = m41.b0(LaunchActivity.S());
-                    }
-                    if (m41Var != null) {
-                        e41 I = m41Var.I(R.raw.msg_antispam, ki6.M0(2131745862, null), ki6.M0(2131745825, null));
-                        I.j = 5000;
-                        I.j();
-                        break;
-                    }
+                if (i == 3) {
+                    cm.w1(editTextBoldCursor);
+                    break;
                 }
                 break;
         }
+        return true;
     }
 }

@@ -1,53 +1,27 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class oic extends URLSpan {
-    public final boolean a;
-    public final zwb b;
-    public TLObject c;
-    public String d;
+public final class oic implements ya9 {
+    public final /* synthetic */ TLRPC.TL_forumTopic a;
+    public final /* synthetic */ pic b;
 
-    public oic(String str, zwb zwbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = zwbVar;
+    public oic(pic picVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = picVar;
+        this.a = tL_forumTopic;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public void onClick(View view) {
-        String url = getURL();
-        if (!url.startsWith("@")) {
-            v11.u(view.getContext(), url);
-        } else {
-            v11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-        }
+    @Override // ya9
+    public final void h() {
+        sic sicVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        sicVar.g0(tL_forumTopic.id);
+        cm.g3(new nic((Object) this, (Object) tL_forumTopic, (byte) 0), 300L);
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        zwb zwbVar = this.b;
-        if (zwbVar != null) {
-            zwbVar.a(textPaint);
-        }
-        textPaint.setUnderlineText(i == color && !this.a);
-    }
-
-    public oic(String str, int i) {
-        this(str, (zwb) null);
-        this.a = true;
-    }
-
-    public oic(String str) {
-        this(str, (zwb) null);
+    @Override // ya9
+    public final void g(g48 g48Var) {
     }
 }

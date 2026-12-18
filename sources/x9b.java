@@ -1,221 +1,216 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.content.SharedPreferences;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class x9b {
-    public final byte a;
-    public final ArrayList b;
-    public final Bitmap d;
-    public int e;
-    public int j;
-    public ncc l;
-    public final Paint m;
-    public long n;
-    public long o;
-    public final RectF c = new RectF();
-    public final Paint f = new Paint(3);
-    public final Rect g = new Rect();
-    public float h = 1.0f;
-    public final float i = 1.0f;
-    public boolean k = true;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x9b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ x9b(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public x9b(int i, int i2) {
-        this.a = i;
-        this.j = i2;
-        this.b = new ArrayList(i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            this.b.add(new w9b(this));
-        }
-        int M = bm.M(10.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
-        this.d = createBitmap;
-        Path path = new Path();
-        float f = M >> 1;
-        int i4 = (int) (0.85f * f);
-        path.moveTo(0.0f, f);
-        float f2 = i4;
-        path.lineTo(f2, f2);
-        path.lineTo(f, 0.0f);
-        float f3 = M - i4;
-        path.lineTo(f3, f2);
-        float f4 = M;
-        path.lineTo(f4, f);
-        path.lineTo(f3, f3);
-        path.lineTo(f, f4);
-        path.lineTo(f2, f3);
-        path.lineTo(0.0f, f);
-        path.close();
-        Canvas canvas = new Canvas(createBitmap);
-        Paint paint = new Paint();
-        paint.setColor(gyb.p1(0.75f, -1));
-        canvas.drawPath(path, paint);
-        if (Build.VERSION.SDK_INT < 29) {
-            this.l = null;
-            this.m = null;
-            return;
-        }
-        ncc nccVar = new ncc(i2);
-        this.l = nccVar;
-        float width = createBitmap.getWidth();
-        float height = createBitmap.getHeight();
-        for (int i5 = 0; i5 < nccVar.b; i5++) {
-            ncc.d((float[]) nccVar.d, i5, 0.0f, 0.0f, width, height);
-        }
-        this.m = t4.a(createBitmap);
-    }
-
-    public final void a(Canvas canvas, int i) {
-        b(canvas, i, 1.0f);
-    }
-
-    public final void b(Canvas canvas, int i, float f) {
-        if (bf6.e(131072)) {
-            int i2 = this.j;
-            ArrayList arrayList = this.b;
-            int min = Math.min(i2, arrayList.size());
-            float f2 = 2.0f;
-            if (this.l != null) {
-                Bitmap bitmap = this.d;
-                float width = bitmap.getWidth();
-                float height = bitmap.getHeight();
-                for (int i3 = 0; i3 < min; i3++) {
-                    w9b w9bVar = (w9b) arrayList.get(i3);
-                    float f3 = w9bVar.i * w9bVar.e * f;
-                    float f4 = (width / 2.0f) * f3;
-                    float f5 = (height / 2.0f) * f3;
-                    ncc nccVar = this.l;
-                    float f6 = w9bVar.a;
-                    float f7 = w9bVar.b;
-                    ncc.d((float[]) nccVar.c, i3, f6 - f4, f7 - f5, f6 + f4, f7 + f5);
-                    this.l.s(i3, hp2.o(i, (int) (Utilities.l(w9bVar.h * f) * 255.0f)));
+    /* JADX WARN: Removed duplicated region for block: B:83:0x01ff  */
+    @Override // org.telegram.tgnet.RequestDelegate
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        String str;
+        String str2;
+        String str3;
+        JSONException jSONException;
+        wm1 m0;
+        long[] jArr;
+        byte b = this.a;
+        byte b2 = 4;
+        byte b3 = 21;
+        byte b4 = 12;
+        byte b5 = 1;
+        byte b6 = 28;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                pcb pcbVar = (pcb) obj2;
+                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ep7.s1(pcbVar.a).k4(updates.users, false);
+                    ep7.s1(pcbVar.a).d4(updates.chats, false);
                 }
-                t4.c(canvas, this.l, min, this.m);
-            } else {
-                if (this.e != i) {
-                    this.e = i;
-                    this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+                cm.f3(new r9b((r18) pcbVar, tL_error, tLObject, (Object) inputSavedStarGift, (byte) 2));
+                break;
+            case 1:
+                cm.f3(new eza(tLObject, (e) obj2, (String) obj, b4));
+                break;
+            case 2:
+                cm.f3(new eza(obj2, (Object) tLObject, obj, (byte) 13));
+                break;
+            case 3:
+                cm.f3(new bj1((afb) obj2, tLObject, tL_error, (yvc) obj));
+                break;
+            case 4:
+                ajb ajbVar = (ajb) obj2;
+                qvc qvcVar = (qvc) obj;
+                byte b7 = ajbVar.i;
+                String str4 = null;
+                if (tL_error == null) {
+                    if (tLObject instanceof TL_stats.TL_statsGraph) {
+                        try {
+                            m0 = njb.m0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), b7, ajbVar.m);
+                        } catch (JSONException e) {
+                            jSONException = e;
+                            str3 = null;
+                        }
+                        try {
+                            str4 = ((TL_stats.TL_statsGraph) tLObject).zoom_token;
+                            if (b7 == 4 && (jArr = m0.a) != null && jArr.length > 0) {
+                                long j = jArr[jArr.length - 1];
+                                ajbVar.e = new w7b(m0, j);
+                                ajbVar.c = j;
+                            }
+                            str3 = str4;
+                            str4 = m0;
+                        } catch (JSONException e2) {
+                            jSONException = e2;
+                            str3 = str4;
+                            str4 = m0;
+                            jSONException.printStackTrace();
+                            if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                            }
+                            str2 = str3;
+                            str = str4;
+                            cm.f3(new r9b((Object) ajbVar, (Object) str, (Object) str2, (Object) qvcVar, (byte) 5));
+                            return;
+                        }
+                    } else {
+                        str3 = null;
+                    }
+                    if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                        ajbVar.l = false;
+                        ajbVar.a = true;
+                        ajbVar.b = ((TL_stats.TL_statsGraphError) tLObject).error;
+                    }
+                    str2 = str3;
+                    str = str4;
+                } else {
+                    str = null;
+                    str2 = null;
                 }
-                int i4 = 0;
-                while (i4 < min) {
-                    w9b w9bVar2 = (w9b) arrayList.get(i4);
-                    float f8 = w9bVar2.h * f;
-                    x9b x9bVar = w9bVar2.j;
-                    Paint paint = x9bVar.f;
-                    Rect rect = x9bVar.g;
-                    Bitmap bitmap2 = x9bVar.d;
-                    paint.setAlpha((int) (f8 * 255.0f));
-                    float f9 = f2;
-                    rect.set((int) ds1.i((bitmap2.getWidth() / f2) * w9bVar2.i, w9bVar2.e, f8, w9bVar2.a), (int) ds1.i((bitmap2.getHeight() / f2) * w9bVar2.i, w9bVar2.e, f8, w9bVar2.b), (int) o40.y((bitmap2.getWidth() / f2) * w9bVar2.i, w9bVar2.e, f8, w9bVar2.a), (int) o40.y((bitmap2.getHeight() / f9) * w9bVar2.i, w9bVar2.e, f8, w9bVar2.b));
-                    canvas.drawBitmap(bitmap2, (Rect) null, rect, paint);
-                    i4++;
-                    f2 = f9;
-                }
-            }
-            this.k = false;
-        }
-    }
-
-    public final void c(w9b w9bVar, long j, boolean z) {
-        w9bVar.f = j;
-        sed sedVar = Utilities.c;
-        long X1 = (long) (bm.X1(sedVar.nextFloat(), 500, 2500) * this.i);
-        w9bVar.g = X1;
-        if (z) {
-            w9bVar.f -= (long) (Utilities.l(sedVar.nextFloat()) * X1);
-        }
-        RectF rectF = this.c;
-        w9bVar.a = bm.U1(rectF.left, rectF.right, sedVar.nextFloat());
-        w9bVar.b = bm.U1(rectF.top, rectF.bottom, sedVar.nextFloat());
-        if (this.a == 0) {
-            w9bVar.c = bm.M(bm.U1(-7.0f, -18.0f, sedVar.nextFloat()));
-            w9bVar.d = bm.M(bm.U1(-2.0f, 2.0f, sedVar.nextFloat()));
-        } else {
-            w9bVar.c = rectF.centerX() - w9bVar.a;
-            w9bVar.d = rectF.centerY() - w9bVar.b;
-            float M = bm.M(bm.U1(1.0f, 4.0f, sedVar.nextFloat()));
-            float f = w9bVar.c;
-            float f2 = w9bVar.d;
-            float sqrt = M / ((float) Math.sqrt((f2 * f2) + (f * f)));
-            w9bVar.c *= sqrt;
-            w9bVar.d *= sqrt;
-        }
-        w9bVar.i = bm.U1(0.4f, 1.0f, sedVar.nextFloat());
-        w9bVar.e = bm.U1(0.8f, 1.2f, sedVar.nextFloat()) * 0.7f;
-    }
-
-    public final boolean d() {
-        if (bf6.e(131072)) {
-            long currentTimeMillis = System.currentTimeMillis();
-            float min = (Math.min(this.o - currentTimeMillis, 16L) / 1000.0f) * this.h;
-            int i = 0;
-            while (true) {
-                int i2 = this.j;
-                ArrayList arrayList = this.b;
-                if (i >= Math.min(i2, arrayList.size())) {
+                cm.f3(new r9b((Object) ajbVar, (Object) str, (Object) str2, (Object) qvcVar, (byte) 5));
+                break;
+            case 5:
+                cm.f3(new r9b(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 6));
+                break;
+            case 6:
+                cm.f3(new r9b((r18) obj2, tL_error, tLObject, obj, (byte) 9));
+                break;
+            case 7:
+                cm.f3(new r9b((r18) obj2, tL_error, tLObject, obj, (byte) 8));
+                break;
+            case 8:
+                rmb rmbVar = (rmb) obj2;
+                TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = (TLRPC.TL_messages_searchStickerSets) obj;
+                if (tLObject instanceof TLRPC.TL_messages_foundStickerSets) {
+                    cm.f3(new eza(rmbVar, tL_messages_searchStickerSets, (TLRPC.TL_messages_foundStickerSets) tLObject, b3));
                     break;
                 }
-                w9b w9bVar = (w9b) arrayList.get(i);
-                long j = w9bVar.g;
-                float f = j <= 0 ? 2.0f : (currentTimeMillis - w9bVar.f) / j;
-                if (f > 1.0f) {
-                    c(w9bVar, currentTimeMillis, this.k);
-                    f = 0.0f;
+                break;
+            case 9:
+                cm.f3(new eza(obj2, (Object) tLObject, obj, (byte) 23));
+                break;
+            case 10:
+                cm.f3(new r9b(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 10));
+                break;
+            case 11:
+                cm.f3(new eza((prb) obj2, tLObject, (ep7) obj, b6));
+                break;
+            case 12:
+                cm.f3(new r9b((byte) 13, obj2, obj, (Object) tL_error, tLObject));
+                break;
+            case 13:
+                cm.f3(new hsb((i6c) obj2, tLObject, (i6c) obj, b2));
+                break;
+            case 14:
+                cm.f3(new hsb((o9c) obj2, (String) obj, tL_error, (byte) 6));
+                break;
+            case 15:
+                o9c o9cVar = (o9c) obj2;
+                TL_account.updateTheme updatetheme = (TL_account.updateTheme) obj;
+                o9cVar.getClass();
+                if (!(tLObject instanceof TLRPC.TL_theme)) {
+                    cm.f3(new hsb(o9cVar, tL_error, updatetheme, (byte) 5));
+                    break;
+                } else {
+                    cm.f3(new hob(o9cVar, (TLRPC.TL_theme) tLObject, b3));
+                    break;
                 }
-                w9bVar.a = (w9bVar.c * min) + w9bVar.a;
-                w9bVar.b = (w9bVar.d * min) + w9bVar.b;
-                float f2 = 4.0f * f;
-                w9bVar.h = f2 - (f * f2);
-                i++;
-            }
-            this.o = currentTimeMillis;
-            long j2 = this.n;
-            if (j2 == 0 || j2 - currentTimeMillis >= 66) {
-                this.n = currentTimeMillis;
-                return true;
-            }
+            case 16:
+                cm.f3(new hsb((rbc) obj2, tLObject, (SharedPreferences) obj, (byte) 8));
+                break;
+            case 17:
+                cm.f3(new hsb((hic) obj2, (String) obj, tLObject, b4));
+                break;
+            case 18:
+                cm.f3(new r9b((r18) obj2, tL_error, tLObject, obj, (byte) 17));
+                break;
+            case 19:
+                cm.f3(new r9b(obj2, (Object) tLObject, obj, (Object) tL_error, (byte) 21));
+                break;
+            case 20:
+                mqc mqcVar = (mqc) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (tL_error != null) {
+                    cm.f3(new iqc(mqcVar, tL_error, (byte) 2));
+                    break;
+                } else {
+                    cm.f3(new hqc(mqcVar, bArr, b5));
+                    break;
+                }
+            case 21:
+                cm.g3(new r9b((luc) obj2, (String) obj, tL_error, tLObject), 2L);
+                break;
+            case 22:
+                cm.f3(new hsb((b4d) obj2, tLObject, (TL_stories.TL_stories_getStoriesViews) obj, b6));
+                break;
+            case 23:
+                VoIPPreNotificationService.lambda$acknowledge$3((Context) obj2, (Runnable) obj, tLObject, tL_error);
+                break;
+            case 24:
+                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$67((TL_phone.checkGroupCall) obj, tLObject, tL_error);
+                break;
+            case 25:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                break;
+            case 26:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                break;
+            case 27:
+                cm.f3(new u6d((vgd) obj2, tLObject, (ugd) obj, tL_error, (byte) 8));
+                break;
+            default:
+                cm.f3(new mad((jhd) obj2, (int[]) obj, (byte) 15));
+                break;
         }
-        return false;
-    }
-
-    public final void e() {
-        if (this.a != 2) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            w9b w9bVar = (w9b) arrayList.get(i);
-            if (!this.c.contains((int) w9bVar.a, (int) w9bVar.b)) {
-                c(w9bVar, currentTimeMillis, this.k);
-            }
-            i++;
-        }
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.c.set(i, i2, i3, i4);
-        e();
-    }
-
-    public final void g(RectF rectF) {
-        this.c.set(rectF);
-        e();
     }
 }

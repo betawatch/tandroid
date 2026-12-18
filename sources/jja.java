@@ -1,71 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jja {
-    public static final el6 c = new el6("SessionManager", null);
-    public final lqd a;
-    public final Context b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jja implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nja b;
 
-    public jja(lqd lqdVar, Context context) {
-        this.a = lqdVar;
-        this.b = context;
+    public /* synthetic */ jja(nja njaVar, byte b) {
+        this.a = b;
+        this.b = njaVar;
     }
 
-    public final void a(kja kjaVar) {
-        n7f.e("Must be called from the main thread.");
-        try {
-            lqd lqdVar = this.a;
-            ftd ftdVar = new ftd(kjaVar);
-            Parcel R = lqdVar.R();
-            ewd.d(R, ftdVar);
-            lqdVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", lqd.class.getSimpleName());
-        }
-    }
-
-    public final void b(boolean z) {
-        el6 el6Var = c;
-        n7f.e("Must be called from the main thread.");
-        try {
-            Log.i(el6Var.a, el6Var.d("End session for %s", this.b.getPackageName()));
-            lqd lqdVar = this.a;
-            Parcel R = lqdVar.R();
-            int i = ewd.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            lqdVar.V(R, 6);
-        } catch (RemoteException e) {
-            el6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", lqd.class.getSimpleName());
-        }
-    }
-
-    public final af1 c() {
-        n7f.e("Must be called from the main thread.");
-        dia d = d();
-        if (d == null || !(d instanceof af1)) {
-            return null;
-        }
-        return (af1) d;
-    }
-
-    public final dia d() {
-        n7f.e("Must be called from the main thread.");
-        try {
-            lqd lqdVar = this.a;
-            Parcel T = lqdVar.T(lqdVar.R(), 1);
-            mr5 T2 = kz7.T(T.readStrongBinder());
-            T.recycle();
-            return (dia) kz7.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", lqd.class.getSimpleName());
-            return null;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        nja njaVar = this.b;
+        switch (b) {
+            case 0:
+                njaVar.Y1.clear();
+                njaVar.S1.d.b(true);
+                njaVar.d1(true, false);
+                break;
+            default:
+                njaVar.Y0(false);
+                break;
         }
     }
 }

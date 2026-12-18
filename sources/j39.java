@@ -1,41 +1,45 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class j39 extends jic {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class j39 implements h35, rm9, sn5 {
+    public final /* synthetic */ m39 a;
 
-    static {
-        jic.h(new j39());
+    public /* synthetic */ j39(m39 m39Var) {
+        this.a = m39Var;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        id6 id6Var = (id6) view;
-        id6Var.setGravity(kicVar.A);
-        Object obj = kicVar.I;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            Object obj2 = kicVar.H;
-            izb.X(id6Var, intValue, obj2 instanceof cyb ? (cyb) obj2 : null);
-        } else {
-            hzb hzbVar = izb.a;
-            id6Var.setTag(R.id.theme_bind, null);
-            id6Var.setTextColor((int) kicVar.C);
+    @Override // sn5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
         }
-        id6Var.setTextSize(1, kicVar.B);
-        id6Var.setTypeface(kicVar.r ? bm.o() : null);
-        int i = kicVar.i;
-        id6Var.setPadding(i, 0, i, kicVar.k);
-        id6Var.setText(kicVar.m);
+        this.a.h0();
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new k31(context, null, (byte) 7);
+    @Override // rm9
+    public final boolean d(int i, View view) {
+        m39 m39Var = this.a;
+        if (i < m39Var.r || i >= m39Var.s) {
+            return false;
+        }
+        if (!m39Var.H) {
+            throw null;
+        }
+        m39Var.g0(Long.valueOf(m39Var.getMessagesController().C0.keyAt(i - m39Var.r)), view);
+        return true;
+    }
+
+    @Override // h35
+    public final Object m(Object obj) {
+        if (((Integer) obj).intValue() == this.a.x) {
+            return Integer.valueOf(j6c.p1(0.12f, j6c.v0(null, j6c.j7, false)));
+        }
+        return null;
     }
 }

@@ -1,6 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import j$.util.Objects;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class ab4 {
+public final class ab4 implements cs7 {
+    public static final ew4 g;
+    public static final ew4 h;
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
+    public final byte[] e;
+    public int f;
+
+    static {
+        dw4 dw4Var = new dw4();
+        dw4Var.s = ns7.n("application/id3");
+        g = new ew4(dw4Var);
+        dw4 dw4Var2 = new dw4();
+        dw4Var2.s = ns7.n("application/x-scte35");
+        h = new ew4(dw4Var2);
+    }
+
+    public ab4(String str, String str2, long j, long j2, byte[] bArr) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
+        this.e = bArr;
+    }
+
+    @Override // cs7
+    public final ew4 a() {
+        String str = this.a;
+        str.getClass();
+        switch (str) {
+            case "urn:scte:scte35:2014:bin":
+                return h;
+            case "https://aomedia.org/emsg/ID3":
+            case "https://developer.apple.com/streaming/emsg-id3":
+                return g;
+            default:
+                return null;
+        }
+    }
+
+    @Override // cs7
+    public final byte[] c() {
+        if (a() != null) {
+            return this.e;
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ab4.class != obj.getClass()) {
+            return false;
+        }
+        ab4 ab4Var = (ab4) obj;
+        return this.c == ab4Var.c && this.d == ab4Var.d && Objects.equals(this.a, ab4Var.a) && this.b.equals(ab4Var.b) && Arrays.equals(this.e, ab4Var.e);
+    }
+
+    public final int hashCode() {
+        int i = this.f;
+        if (i != 0) {
+            return i;
+        }
+        String str = this.a;
+        int k = xv2.k((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.b);
+        long j = this.c;
+        int i2 = (k + ((int) (j ^ (j >>> 32)))) * 31;
+        long j2 = this.d;
+        int hashCode = Arrays.hashCode(this.e) + ((i2 + ((int) (j2 ^ (j2 >>> 32)))) * 31);
+        this.f = hashCode;
+        return hashCode;
+    }
+
+    public final String toString() {
+        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
+    }
+
+    @Override // cs7
+    public final void b(m57 m57Var) {
+    }
 }

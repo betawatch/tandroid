@@ -1,59 +1,24 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gx0 implements owa {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class gx0 implements WebView.FindListener {
+    public final /* synthetic */ ix0 a;
 
-    public /* synthetic */ gx0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public gx0(ix0 ix0Var) {
+        this.a = ix0Var;
     }
 
-    @Override // owa
-    public final void M(int i, boolean z) {
-        do6 do6Var;
-        d78 d78Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wx0 wx0Var = ((fy0) obj).x;
-                if (i > bm.M(20.0f)) {
-                    wx0Var.d(wx0Var.getTopActionBarOffsetY() + (-wx0Var.getOffsetY()));
-                    break;
-                }
-                break;
-            case 1:
-                no6 no6Var = (no6) obj;
-                if (i > bm.M(20.0f) && no6Var.t1()) {
-                    bm.w1(no6Var.fragmentView);
-                }
-                if (i <= bm.M(20.0f) && (do6Var = no6Var.U) != null) {
-                    do6Var.run();
-                    no6Var.U = null;
-                    break;
-                }
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= bm.M(20.0f) && (d78Var = passcodeActivity.U) != null) {
-                    d78Var.run();
-                    passcodeActivity.U = null;
-                    break;
-                }
-                break;
-            default:
-                t5d t5dVar = (t5d) obj;
-                if (i <= bm.M(20.0f)) {
-                    i = 0;
-                }
-                t5dVar.n = i;
-                t5dVar.onInsets(t5dVar.r, t5dVar.s, t5dVar.w, t5dVar.x);
-                break;
+    @Override // android.webkit.WebView.FindListener
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        ix0 ix0Var = this.a;
+        ix0Var.K = i;
+        ix0Var.L = i2;
+        Runnable runnable = ix0Var.M;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

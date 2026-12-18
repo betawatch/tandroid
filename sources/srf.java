@@ -1,6 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class srf {
+    public o9e a(tee teeVar) {
+        return (o9e) t9e.d.getAndSet(teeVar, o9e.d);
+    }
+
+    public w9e b(tee teeVar) {
+        return (w9e) t9e.c.getAndSet(teeVar, w9e.c);
+    }
+
+    public void c(w9e w9eVar, w9e w9eVar2) {
+        t9e.b.lazySet(w9eVar, w9eVar2);
+    }
+
+    public void d(w9e w9eVar, Thread thread) {
+        t9e.a.lazySet(w9eVar, thread);
+    }
+
+    public boolean e(tee teeVar, o9e o9eVar, o9e o9eVar2) {
+        return urf.a(t9e.d, teeVar, o9eVar, o9eVar2);
+    }
+
+    public boolean f(cae caeVar, Object obj, Object obj2) {
+        return urf.a(t9e.e, caeVar, obj, obj2);
+    }
+
+    public boolean g(cae caeVar, w9e w9eVar, w9e w9eVar2) {
+        return urf.a(t9e.c, caeVar, w9eVar, w9eVar2);
+    }
 }

@@ -1,205 +1,157 @@
 // default package
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class xh8 extends pwa {
-    public int U;
-    public boolean V;
-    public int W;
-    public final /* synthetic */ ci8 a0;
+public final class xh8 extends WebViewClient {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ p c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xh8(ci8 ci8Var, Context context) {
-        super(context, null);
-        this.a0 = ci8Var;
+    public /* synthetic */ xh8(p pVar, Context context, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = context;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00b8  */
-    @Override // pwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // android.webkit.WebViewClient
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                super.onPageFinished(webView, str);
+                pVar.D0 = false;
+                pVar.V0(true, false);
+                pVar.Y0();
+                break;
+            default:
+                super.onPageFinished(webView, str);
+                pVar.D0 = false;
+                pVar.V0(true, false);
+                pVar.Y0();
+                break;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (cm.N1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.c1, pVar.getParentActivity());
+                        ee eeVar = alertDialog$Builder.a;
+                        eeVar.V = on6.M0(2131752063, null);
+                        eeVar.X = cm.Q2(on6.M0(2131752064, null), -1, 0, new p88(this, (byte) 12), null);
+                        alertDialog$Builder.j(on6.M0(2131747437, null), null);
+                        alertDialog$Builder.o();
+                        break;
+                    }
+                } catch (Exception e) {
+                    pj4.g(e, true);
+                    return false;
+                }
+                break;
+            default:
+                try {
+                    if (cm.N1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.c1, pVar.getParentActivity());
+                        ee eeVar2 = alertDialog$Builder2.a;
+                        eeVar2.V = on6.M0(2131752063, null);
+                        eeVar2.X = cm.Q2(on6.M0(2131752064, null), -1, 0, new p88(this, (byte) 14), null);
+                        alertDialog$Builder2.j(on6.M0(2131747437, null), null);
+                        alertDialog$Builder2.o();
+                        break;
+                    }
+                } catch (Exception e2) {
+                    pj4.g(e2, true);
+                    return false;
+                }
+                break;
+        }
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0081, code lost:
+    
+        r8 = super.shouldOverrideUrlLoading(r13, r14);
+     */
+    @Override // android.webkit.WebViewClient
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        mx3 mx3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int i11 = this.U;
-        int i12 = i3 - i;
-        ci8 ci8Var = this.a0;
-        if (i11 != i12) {
-            this.U = i12;
-            t82 t82Var = ci8Var.M;
-            if (t82Var != null) {
-                t82Var.f();
-            }
-            o8 o8Var = ci8Var.n0;
-            if (o8Var != null && o8Var.isShowing()) {
-                ci8Var.n0.d(true);
-            }
-        }
-        int childCount = getChildCount();
-        int emojiPadding = (ci8Var.e0 == null || ci8Var.a0.getParent() != this || bm.M(20.0f) < 0 || bm.E || bm.R1()) ? 0 : ci8Var.e0.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i14 = layoutParams.gravity;
-                if (i14 == -1) {
-                    i14 = 51;
-                }
-                int i15 = i14 & uv7.w1;
-                int i16 = i14 & 7;
-                if (i16 == 1) {
-                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i16 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i15 == 16) {
-                        if (i15 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i15 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = ((i4 - emojiPadding) - i2) - measuredHeight3;
-                            i9 = layoutParams.bottomMargin;
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z = true;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        pVar.p0();
+                    } else if (!p.l1.contains(parse2.getScheme())) {
+                        if (p.k1.contains(parse2.getScheme())) {
+                            return false;
                         }
-                        mx3Var = ci8Var.e0;
-                        if (mx3Var != null && mx3Var.n(childAt)) {
-                            if (bm.R1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), v18.n3);
                             }
-                            i10 = measuredHeight - measuredHeight2;
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            ee eeVar = alertDialog$Builder.a;
+                            eeVar.V = pVar.t0;
+                            eeVar.X = on6.M0(2131747035, null);
+                            alertDialog$Builder.j(on6.M0(2131747437, null), null);
+                            alertDialog$Builder.o();
                         }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
                     }
-                    i10 = i8 - i9;
-                    mx3Var = ci8Var.e0;
-                    if (mx3Var != null) {
-                        if (bm.R1()) {
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                pVar.H = !str.equals(pVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                    z = super.shouldOverrideUrlLoading(webView, str);
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    pVar.p0();
+                } else if (!p.l1.contains(parse.getScheme())) {
+                    if (!p.k1.contains(parse.getScheme())) {
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), v18.n3);
+                            }
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            ee eeVar2 = alertDialog$Builder2.a;
+                            eeVar2.V = pVar.t0;
+                            eeVar2.X = on6.M0(2131747035, null);
+                            alertDialog$Builder2.j(on6.M0(2131747437, null), null);
+                            alertDialog$Builder2.o();
                         }
-                        i10 = measuredHeight - measuredHeight2;
                     }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                } else {
-                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
+                    z = super.shouldOverrideUrlLoading(webView, str);
                 }
-                i7 = i5 - i6;
-                if (i15 == 16) {
-                }
-                i10 = i8 - i9;
-                mx3Var = ci8Var.e0;
-                if (mx3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-            }
+                return z;
         }
-        K();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        mx3 mx3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean R1 = bm.R1();
-        ci8 ci8Var = this.a0;
-        if (R1) {
-            ci8Var.h0 = (byte) 4;
-        } else {
-            Point point = bm.q;
-            if (point.x > point.y) {
-                ci8Var.h0 = (byte) 4;
-            } else {
-                ci8Var.h0 = (byte) 3;
-            }
-        }
-        this.V = true;
-        int M = ((size2 - bm.M(4.0f)) - bm.M(4.0f)) / ci8Var.h0;
-        ci8Var.S = M;
-        if (this.W != M) {
-            this.W = M;
-            bm.f3(new j28(this, (byte) 23));
-        }
-        boolean z = ci8Var.Z;
-        yh8 yh8Var = ci8Var.N;
-        if (z) {
-            yh8Var.x1(1);
-        } else {
-            yh8Var.x1(Math.max(1, ((ci8Var.h0 - 1) * bm.M(2.0f)) + (ci8Var.S * ci8Var.h0)));
-        }
-        this.V = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int J = J();
-        if (bm.M(20.0f) >= 0 && !bm.E && ci8Var.e0 != null && ci8Var.a0.getParent() == this) {
-            size4 -= ci8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (J > bm.M(20.0f) && (mx3Var = ci8Var.e0) != null) {
-            this.V = true;
-            mx3Var.k();
-            this.V = false;
-        }
-        mx3 mx3Var2 = ci8Var.e0;
-        if (mx3Var2 != null && mx3Var2.e) {
-            ci8Var.fragmentView.setTranslationY(0.0f);
-            ci8Var.L.setTranslationY(0.0f);
-            ci8Var.O.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                mx3 mx3Var3 = ci8Var.e0;
-                if (mx3Var3 == null || !mx3Var3.n(childAt)) {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
-                } else if (!bm.E && !bm.R1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                } else if (bm.R1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(bm.R1() ? 200.0f : 320.0f), getPaddingTop() + (i3 - bm.m)), TLObject.FLAG_30));
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - bm.m), TLObject.FLAG_30));
-                }
-            }
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.V) {
-            return;
-        }
-        super.requestLayout();
     }
 }

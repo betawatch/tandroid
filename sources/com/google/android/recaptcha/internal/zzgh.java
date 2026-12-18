@@ -7,15 +7,15 @@ import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class zzgh {
     private zzvu zza;
-    private final z86 zzb;
+    private final de6 zzb;
 
     public zzgh() {
         int i = zzby.zza;
-        this.zzb = m3f.b(zzgg.zza);
+        this.zzb = aef.b(zzgg.zza);
     }
 
     private final Application zzb() {

@@ -1,13 +1,13 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-final /* synthetic */ class zzfw extends vw4 implements vv4 {
+final /* synthetic */ class zzfw extends x05 implements xz4 {
     public zzfw(Object obj) {
         super(1, obj, zzgb.class, "isRetriable", "isRetriable(Ljava/lang/Exception;)Z", 0);
     }
 
-    @Override // vv4
+    @Override // xz4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
         return Boolean.valueOf(zzgb.zzo((zzgb) this.receiver, (Exception) obj));
     }

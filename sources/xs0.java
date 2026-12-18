@@ -1,146 +1,66 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.utils.twidget.z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class xs0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xs0 extends c0b {
+    public final /* synthetic */ dt0 v3;
 
-    public xs0(FirebaseMessaging firebaseMessaging, long j) {
-        this.a = (byte) 1;
-        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new uy7("firebase-iid-executor"));
-        this.d = firebaseMessaging;
-        this.b = j;
-        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
-        this.c = newWakeLock;
-        newWakeLock.setReferenceCounted(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xs0(dt0 dt0Var, Context context) {
+        super(context, null);
+        this.v3 = dt0Var;
     }
 
-    public final boolean a() {
-        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
-        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
-        return activeNetworkInfo != null && activeNetworkInfo.isConnected();
-    }
-
-    public final boolean b() {
-        try {
-            if (((FirebaseMessaging) this.d).a() == null) {
-                Log.e("FirebaseMessaging", "Token retrieval failed: null");
-                return false;
-            }
-            if (!Log.isLoggable("FirebaseMessaging", 3)) {
-                return true;
-            }
-            Log.d("FirebaseMessaging", "Token successfully retrieved");
-            return true;
-        } catch (IOException e) {
-            String message = e.getMessage();
-            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
-                if (e.getMessage() != null) {
-                    throw e;
+    @Override // c0b, bn9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        int i;
+        super.dispatchDraw(canvas);
+        dt0 dt0Var = this.v3;
+        zg5 zg5Var = dt0Var.h;
+        at0 at0Var = dt0Var.I;
+        int i2 = 0;
+        at0Var.setVisibility(dt0Var.n.b() > 0 ? 0 : 8);
+        if (zg5Var == null || !zg5Var.g()) {
+            int i3 = 0;
+            while (i2 < getChildCount()) {
+                int bottom = getChildAt(i2).getBottom() - getPaddingTop();
+                if (bottom > i3) {
+                    i3 = bottom;
                 }
-                Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
-                return false;
+                i2++;
             }
-            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
-            return false;
-        } catch (SecurityException unused) {
-            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
-            return false;
+            f = i3;
+        } else {
+            bh5 bh5Var = zg5Var.c;
+            int c = bh5Var.c(0);
+            if (c < 1) {
+                i = 0;
+            } else {
+                i = ((((bh5Var.q(c) ? 1 : 0) + (((bh5Var.k ? 1 : 0) + bh5Var.l) + (bh5Var.j ? 1 : 0))) + c) - 1) / c;
+            }
+            float a = ((i * bh5Var.F) + bh5Var.a(0)) - (i > 0 ? bh5Var.D : 0.0f);
+            int c2 = bh5Var.c(1);
+            if (c2 >= 1) {
+                i2 = ((((bh5Var.q(c2) ? 1 : 0) + (((bh5Var.k ? 1 : 0) + bh5Var.l) + (bh5Var.j ? 1 : 0))) + c2) - 1) / c2;
+            }
+            f = ((((((i2 * bh5Var.F) + bh5Var.a(1)) - (i2 > 0 ? bh5Var.D : 0.0f)) - a) * bh5Var.G) + a) - getPaddingTop();
         }
+        at0Var.setTranslationY(f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                zs0 zs0Var = (zs0) this.e;
-                if (zs0Var.y == ((AnimatorSet) this.c)) {
-                    at0 at0Var = zs0Var.d;
-                    xbd xbdVar = at0Var.w;
-                    if (xbdVar != null && !xbdVar.e()) {
-                        z zVar = at0Var.w.e;
-                        if ((zVar == null ? null : zVar.U) == null && System.currentTimeMillis() - this.b < 250) {
-                            bm.g3(this, 16L);
-                            return;
-                        }
-                    }
-                    ((ly6) this.d).run();
-                    return;
-                }
-                return;
-            default:
-                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-                cia E = cia.E();
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
-                if (E.K(firebaseMessaging.b)) {
-                    wakeLock.acquire();
-                }
-                try {
-                    try {
-                        synchronized (firebaseMessaging) {
-                            firebaseMessaging.k = true;
-                        }
-                        if (!firebaseMessaging.i.e()) {
-                            firebaseMessaging.f(false);
-                            if (!cia.E().K(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else if (!cia.E().H(firebaseMessaging.b) || a()) {
-                            if (b()) {
-                                firebaseMessaging.f(false);
-                            } else {
-                                firebaseMessaging.i(this.b);
-                            }
-                            if (!cia.E().K(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else {
-                            xqb xqbVar = new xqb();
-                            xqbVar.c = this;
-                            xqbVar.a();
-                            if (!cia.E().K(firebaseMessaging.b)) {
-                                return;
-                            }
-                        }
-                    } catch (IOException e) {
-                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
-                        firebaseMessaging.f(false);
-                        if (!cia.E().K(firebaseMessaging.b)) {
-                            return;
-                        }
-                    }
-                    wakeLock.release();
-                    return;
-                } catch (Throwable th) {
-                    if (cia.E().K(firebaseMessaging.b)) {
-                        wakeLock.release();
-                    }
-                    throw th;
-                }
+    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        dt0 dt0Var = this.v3;
+        zg5 zg5Var = dt0Var.h;
+        if (zg5Var != null && getMeasuredWidth() > 0 && View.MeasureSpec.getSize(i) != getMeasuredWidth()) {
+            zg5Var.c();
         }
-    }
-
-    public xs0(zs0 zs0Var, AnimatorSet animatorSet, long j, ly6 ly6Var) {
-        this.a = (byte) 0;
-        this.e = zs0Var;
-        this.c = animatorSet;
-        this.b = j;
-        this.d = ly6Var;
+        dt0Var.d(View.MeasureSpec.getSize(i));
+        super.onMeasure(i, i2);
     }
 }

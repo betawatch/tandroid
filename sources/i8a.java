@@ -1,54 +1,21 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class i8a extends du2 implements cv7 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(i8a.class, "cleanedAndPointers$volatile");
-    public static final /* synthetic */ long f = cy.a.objectFieldOffset(i8a.class.getDeclaredField("cleanedAndPointers$volatile"));
-    private volatile /* synthetic */ int cleanedAndPointers$volatile;
-    public final long d;
+public final class i8a {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    public i8a(long j, i8a i8aVar, int i) {
-        super(i8aVar);
-        this.d = j;
-        this.cleanedAndPointers$volatile = i << 16;
+    static {
+        String str = ovc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override // du2
-    public final boolean d() {
-        return cy.a.getIntVolatile(this, f) == g() && c() != null;
-    }
-
-    public final boolean f() {
-        return e.addAndGet(this, -65536) == g() && c() != null;
-    }
-
-    public abstract int g();
-
-    public abstract void h(int i, d03 d03Var);
-
-    public final void i() {
-        if (e.incrementAndGet(this) == g()) {
-            e();
-        }
-    }
-
-    public final boolean j() {
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
-                return false;
-            }
-            i8a i8aVar = this;
-            if (unsafe.compareAndSwapInt(i8aVar, j, intVolatile, intVolatile + 65536)) {
-                return true;
-            }
-            this = i8aVar;
-        }
+    public i8a(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

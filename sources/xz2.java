@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class xz2 {
-    public final byte a;
-    public final String b;
+    public final wz2 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xz2(int i) {
-        this.a = i;
-        this.b = null;
+    public xz2(wz2 wz2Var) {
+        this.a = wz2Var;
     }
 
-    public xz2(String str) {
-        this.a = (byte) 1;
-        this.b = str;
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -1,35 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public abstract class in9 {
-    public final float a;
-    public final float b;
+    public abstract void a();
 
-    public in9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
     }
 
-    public static float a(in9 in9Var, in9 in9Var2) {
-        return p4f.a(in9Var.a, in9Var.b, in9Var2.a, in9Var2.b);
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof in9) {
-            in9 in9Var = (in9) obj;
-            if (this.a == in9Var.a && this.b == in9Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+    public void e(int i, int i2) {
     }
 }

@@ -1,65 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
+import java.io.File;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qk4 extends View implements zxb {
-    public final io a;
-    public rm0 b;
-    public String c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qk4 extends va6 implements vz4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Object c;
 
-    public qk4(Activity activity) {
-        super(activity);
-        io ioVar = new io(true, false, false);
-        this.a = ioVar;
-        ioVar.u(-1);
-        ioVar.b = 17;
-        ioVar.x(bm.o());
-        ioVar.w(bm.M(14.0f));
-        ioVar.setCallback(this);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qk4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        io ioVar = this.a;
-        int O = (int) (bm.O(30.0f) + ioVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    @Override // vz4
+    public final Object invoke() {
+        switch (this.b) {
+            case 0:
+                Object obj = rk4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    rk4.d.remove(file.getAbsolutePath());
+                }
+                return fsc.a;
+            case 1:
+                ((op5) this.c).dispose();
+                return fsc.a;
+            case 2:
+                File file2 = (File) ((mz8) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if ((lastIndexOf != -1 ? name.substring(lastIndexOf + 1, name.length()) : "").equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
+                }
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+            default:
+                return a3e.c((n2d) this.c);
         }
-        ioVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.updateColors();
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

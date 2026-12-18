@@ -1,120 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class os1 extends j87 {
-    public boolean W;
-    public final /* synthetic */ gw1 a0;
+public final /* synthetic */ class os1 implements lr7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public os1(gw1 gw1Var, Context context, long j, long j2, gw1 gw1Var2, cyb cybVar) {
-        super(context, j, j2, gw1Var2, cybVar);
-        this.a0 = gw1Var;
-        this.W = true;
+    public /* synthetic */ os1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
-    @Override // j87
-    public final boolean a() {
-        gw1 gw1Var = this.a0;
-        return gw1Var.T.getVisibility() != 0 || gw1Var.C3;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // j87
-    public final void j() {
-        this.a0.bd();
-    }
-
-    @Override // j87
-    public final void k(TLRPC.BotInlineResult botInlineResult) {
-        gw1 gw1Var = this.a0;
-        if (gw1Var.getParentActivity() == null || botInlineResult.content == null) {
-            return;
-        }
-        if (!botInlineResult.type.equals(MediaStreamTrack.VIDEO_TRACK_KIND) && !botInlineResult.type.equals("web_player_video")) {
-            gw1Var.La(0, botInlineResult.content.url, null, null, false);
-            return;
-        }
-        int[] h1 = db7.h1(botInlineResult);
-        sq1 sq1Var = gw1Var.lb;
-        String str = botInlineResult.title;
-        if (str == null) {
-            str = "";
-        }
-        String str2 = str;
-        String str3 = botInlineResult.description;
-        String str4 = botInlineResult.content.url;
-        ky3.D0(gw1Var, null, sq1Var, str2, str3, str4, str4, h1[0], h1[1], -1, gw1Var.U7());
-    }
-
-    @Override // j87
-    public final void l(boolean z) {
-        String M0;
-        gw1 gw1Var = this.a0;
-        ws1 ws1Var = gw1Var.a0;
-        if (ws1Var != null) {
-            z77 adapter = getAdapter();
-            TLRPC.User user = adapter.x0;
-            if (user != null) {
-                M0 = user.bot_inline_placeholder;
-            } else {
-                String str = adapter.r0;
-                M0 = (str == null || !str.equals("gif")) ? null : ki6.M0(2131745404, null);
-            }
-            ws1Var.setCaption(M0);
-            iy1 iy1Var = gw1Var.a0.E2;
-            if (iy1Var != null) {
-                if (!z) {
-                    iy1Var.e = false;
-                    return;
+    @Override // lr7
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                zw1 zw1Var = ((qs1) obj).b;
+                if (i > 0 && zw1Var.getParentActivity() != null) {
+                    d51.b0(zw1Var).m(this.b ? c51.K : c51.M, i, 0, 0, zw1Var.Ka).j();
+                    break;
                 }
-                iy1Var.e = true;
-                iy1Var.b = System.currentTimeMillis();
-                iy1Var.invalidateSelf();
-            }
-        }
-    }
-
-    @Override // j87
-    public final void m() {
-        gw1 gw1Var = this.a0;
-        if (gw1Var.r5 && ((getAdapter().S == null || gw1Var.s5 || gw1Var.t5) && gw1Var.h != null && getAdapter().S != null)) {
-            SharedPreferences e1 = oj7.e1();
-            if (!e1.getBoolean("secretbot", false)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.Ga, gw1Var.getParentActivity());
-                String M0 = ki6.M0(R.string.AppName, null);
-                de deVar = alertDialog$Builder.a;
-                deVar.S = M0;
-                deVar.U = ki6.M0(2131745334, null);
-                alertDialog$Builder.j(ki6.M0(2131747473, null), null);
-                gw1Var.showDialog(deVar);
-                e1.edit().putBoolean("secretbot", true).commit();
-            }
-        }
-        gw1Var.bd();
-    }
-
-    @Override // j87
-    public final void n(boolean z) {
-        if (this.W != z) {
-            gw1 gw1Var = this.a0;
-            bm.S3(gw1Var.s1, !gw1Var.isInPreviewMode() && z, false);
-            this.W = z;
+                break;
+            default:
+                ps1 ps1Var = (ps1) obj;
+                zw1 zw1Var2 = ps1Var.b.b;
+                if (i < 50) {
+                    zw1Var2.La(zw1Var2.v4, true);
+                    break;
+                } else {
+                    TLRPC.Chat chat = zw1Var2.e;
+                    TLRPC.User user = zw1Var2.f;
+                    boolean z = this.b;
+                    ek.r(zw1Var2, true, chat, user, false, false, false, z, new wf1(ps1Var, z));
+                    break;
+                }
         }
     }
 }

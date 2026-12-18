@@ -1,271 +1,29 @@
 // default package
 
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.BatteryManager;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.CallReceiver;
-import org.telegram.messenger.KeepAliveJob;
-import org.telegram.messenger.LocationSharingService;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.support.JobIntentService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.webrtc.EglBase10Impl;
-import org.webrtc.EglBase14Impl;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class fp3 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ mp3 b;
 
-    public /* synthetic */ fp3(byte b) {
+    public /* synthetic */ fp3(mp3 mp3Var, byte b) {
         this.a = b;
+        this.b = mp3Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:133:0x01d2  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x01d7  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        byte b = 0;
-        switch (this.a) {
+        byte b = this.a;
+        mp3 mp3Var = this.b;
+        switch (b) {
             case 0:
-                jp3[] jp3VarArr = DictationAsr.a;
-                ArrayList arrayList = new ArrayList(DictationAsr.h);
-                int size = arrayList.size();
-                while (b < size) {
-                    ((Runnable) arrayList.get(b)).run();
-                    b++;
+                for (ap3 ap3Var : mp3Var.V.i0) {
+                    ((ug6) ap3Var.a.getLayoutManager()).u = false;
                 }
-                return;
-            case 1:
-                DictationLid.c();
-                return;
-            case 2:
-                return;
-            case 3:
-                EglBase10Impl.EglConnection.lambda$new$1();
-                return;
-            case 4:
-                EglBase14Impl.EglConnection.lambda$new$1();
-                return;
-            case 5:
-                uv7.e().k(uv7.n4, new Object[0]);
-                return;
-            case 6:
-                joa.z1 = !joa.z1;
-                a.b.getSharedPreferences("mainconfig", 0).edit().putBoolean("drawActionBarShadow", joa.z1);
-                bm.d0(LaunchActivity.I1.y0.getRootView(), new jn0((byte) 12));
-                return;
-            case 7:
-                String str = "Dark Blue";
-                SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-                String str2 = "Blue";
-                String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                if (gyb.O0(string) == null || gyb.O0(string).o()) {
-                    string = "Blue";
-                }
-                String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                if (gyb.O0(string2) == null || !gyb.O0(string2).o()) {
-                    string2 = "Dark Blue";
-                }
-                fyb fybVar = gyb.I;
-                if (!string.equals(string2)) {
-                    str = string2;
-                } else if (fybVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                    str = string2;
-                    bm.g3(new dp4(gyb.I.o() ? gyb.O0(str) : gyb.O0(str2), b), 200L);
-                    return;
-                }
-                str2 = string;
-                bm.g3(new dp4(gyb.I.o() ? gyb.O0(str) : gyb.O0(str2), b), 200L);
-                return;
-            case 8:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    kh0 kh0Var = new kh0();
-                    kh0Var.a = true;
-                    Q.showAsSheet(new PremiumPreviewFragment(0, "gifts"), kh0Var);
-                    return;
-                }
-                return;
-            case 9:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    e41 I = m41.b0(S).I(R.raw.contact_check, ki6.M0(2131742744, null), ki6.M0(2131742742, null));
-                    I.j = 5000;
-                    I.j();
-                    return;
-                }
-                return;
-            case 10:
-                CopyOnWriteArrayList copyOnWriteArrayList = s95.j;
-                Iterator it = copyOnWriteArrayList.iterator();
-                while (it.hasNext()) {
-                    WeakReference weakReference = (WeakReference) it.next();
-                    Runnable runnable = (Runnable) weakReference.get();
-                    if (runnable == null) {
-                        copyOnWriteArrayList.remove(weakReference);
-                    } else {
-                        runnable.run();
-                    }
-                }
-                return;
-            case 11:
-                xf5 xf5Var = xf5.o5;
-                if (xf5Var != null) {
-                    xf5Var.show();
-                    return;
-                }
-                return;
-            case 12:
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(false, true, false);
-                    return;
-                }
-                return;
-            case 13:
-                uv7.e().k(uv7.G2, new Object[0]);
-                return;
-            case 14:
-                if (VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute()) {
-                    return;
-                }
-                VoIPService.getSharedInstance().setMicMute(false, true, false);
-                return;
-            case 15:
-                ph5.d();
-                return;
-            case 16:
-                return;
-            case 17:
-                KeepAliveJob.a();
-                return;
-            case 18:
-                if (KeepAliveJob.b || KeepAliveJob.a != null) {
-                    return;
-                }
-                try {
-                    if (o21.a) {
-                        cg4.b("starting keep-alive job");
-                    }
-                    synchronized (KeepAliveJob.c) {
-                        KeepAliveJob.b = true;
-                    }
-                    JobIntentService.enqueueWork(a.b, KeepAliveJob.class, 1000, new Intent());
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 19:
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 20:
-                try {
-                    try {
-                        f3f.a();
-                        return;
-                    } catch (Exception e) {
-                        cg4.g(e, false);
-                        return;
-                    }
-                } catch (IllegalStateException unused2) {
-                    cn7.d(a.b);
-                    f3f.a();
-                    return;
-                } catch (Exception e2) {
-                    cg4.g(e2, false);
-                    return;
-                }
-            case 21:
-                String str3 = LaunchActivity.D1;
-                a.F = false;
-                a.H = System.currentTimeMillis();
-                return;
-            case 22:
-                return;
-            case 23:
-                int i = -1;
-                try {
-                    BatteryManager batteryManager = (BatteryManager) a.b.getSystemService("batterymanager");
-                    if (batteryManager != null) {
-                        i = batteryManager.getIntProperty(4);
-                    }
-                } catch (Throwable th) {
-                    cg4.g(th, true);
-                }
-                bf6.l = SystemClock.elapsedRealtime();
-                bf6.m = false;
-                if (i < 0 || i > 100) {
-                    return;
-                }
-                bf6.l = SystemClock.elapsedRealtime();
-                if (bf6.k != i) {
-                    bf6.k = i;
-                    bm.f3(new fp3((byte) 24));
-                    return;
-                }
-                return;
-            case 24:
-                bf6.d(false);
-                return;
-            case 25:
-                uv7.e().k(uv7.C4, new Object[0]);
-                return;
-            case 26:
-                uv7.e().k(uv7.J4, new Object[0]);
-                return;
-            case 27:
-                int i2 = LocationSharingService.d;
-                for (int i3 = 0; i3 < 4; i3++) {
-                    ek6.f(i3).t();
-                }
-                return;
-            case 28:
-                return;
+                break;
             default:
-                CallReceiver.a();
-                return;
+                mp3Var.K();
+                break;
         }
-    }
-
-    public /* synthetic */ fp3(View view, jd6 jd6Var, ClickableSpan clickableSpan, byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ fp3(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
     }
 }

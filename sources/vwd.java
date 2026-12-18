@@ -1,21 +1,12 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class vwd {
-    public static final /* synthetic */ int a = 0;
+public final class vwd extends Exception {
+    public final sw2 a;
 
-    static {
-        vwd.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public vwd(sw2 sw2Var) {
+        mif.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", sw2Var.b());
+        this.a = sw2Var;
     }
 }

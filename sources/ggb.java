@@ -1,36 +1,33 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ggb implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ TextView a;
-    public final /* synthetic */ gmb b;
-    public final /* synthetic */ TextView c;
-    public final /* synthetic */ pn9 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ggb extends ClickableSpan {
+    public final /* synthetic */ jz0[] a;
+    public final /* synthetic */ long b;
 
-    public ggb(pn9 pn9Var, TextView textView, gmb gmbVar, TextView textView2) {
-        this.d = pn9Var;
-        this.a = textView;
-        this.b = gmbVar;
-        this.c = textView2;
+    public ggb(jz0[] jz0VarArr, long j) {
+        this.a = jz0VarArr;
+        this.b = j;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = bm.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        pn9 pn9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(l3f.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(l3f.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            pn9Var.requestLayout();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(zw1.ka(this.b));
         }
-        pn9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

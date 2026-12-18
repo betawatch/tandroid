@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class h2f {
-    public static asc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (asc) newInstance;
-        } catch (IllegalAccessException e) {
-            jy9.d("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            jy9.d("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            jy9.d("Cannot create an instance of ", cls, e3);
-            return null;
-        }
+public final class h2f implements IInterface {
+    public final IBinder a;
+
+    public h2f(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

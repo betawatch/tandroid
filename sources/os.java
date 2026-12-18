@@ -1,68 +1,78 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class os extends gg9 implements qv7 {
-    public ArrayList g3;
-    public qb6 h3;
-    public int i3;
+public final class os extends LinearLayout implements c6c {
+    public static final /* synthetic */ int h = 0;
+    public Paint a;
+    public Paint b;
+    public ns c;
+    public TextView d;
+    public float e;
+    public boolean f;
 
-    public final void G1() {
-        ArrayList arrayList = this.g3;
-        arrayList.clear();
-        arrayList.addAll(Arrays.asList(y86.values()));
-        if (oj7.s1(this.i3).N3()) {
-            int i = 0;
-            while (i < arrayList.size()) {
-                if (((y86) arrayList.get(i)).e) {
-                    arrayList.remove(i);
-                    i--;
-                }
-                i++;
-            }
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int v0 = j6c.v0(null, j6c.A6, false);
+        int i = j6c.C6;
+        textView.setTextColor(lq2.f(f, v0, j6c.v0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(lq2.f(f, lq2.o(j6c.v0(null, j6c.G6, false), 63), j6c.v0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, cm.M(cm.U1(0.5f, 2.0f, f))));
+        invalidate();
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f = z ? 1.0f : 0.0f;
+        float f2 = this.e;
+        if (f == f2 && z2) {
+            return;
         }
-        getAdapter().f();
-        d0();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (i3f.a((y86) arrayList.get(i2))) {
-                this.h3.g1(i2, bm.M(16.0f));
+        if (!z2) {
+            a(f);
+            return;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+        duration.setInterpolator(ry3.e);
+        duration.addUpdateListener(new f0(this, (byte) 7));
+        duration.start();
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = cm.P;
+        ns nsVar = this.c;
+        rectF.set(nsVar.getLeft() + strokeWidth, nsVar.getTop() + strokeWidth, nsVar.getRight() - strokeWidth, nsVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, cm.M(18.0f), cm.M(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, cm.M(18.0f), cm.M(18.0f), paint);
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        try {
+            if (!this.f || this.d == null) {
                 return;
             }
+            a(this.e);
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
     }
 
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == uv7.m5) {
-            G1();
-        }
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        uv7.e().b(this, uv7.m5);
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        uv7.e().n(this, uv7.m5);
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        d0();
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

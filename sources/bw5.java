@@ -1,23 +1,14 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class bw5 extends c4 {
-    public static final Parcelable.Creator<bw5> CREATOR = new lee((byte) 0);
+public final class bw5 implements dw5 {
+    public IBinder a;
 
-    public final boolean equals(Object obj) {
-        return this == obj || (obj instanceof bw5);
-    }
-
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        q9f.s(parcel, q9f.r(parcel, 20293));
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

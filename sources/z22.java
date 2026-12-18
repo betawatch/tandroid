@@ -2,54 +2,67 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class z22 extends View {
-    public final u45 a;
-    public final y22 b;
+public final class z22 extends FrameLayout {
+    private final Path a;
+    public final re3 b;
+    public int c;
+    public final /* synthetic */ d42 d;
 
-    public z22(Context context, b32 b32Var, y22 y22Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z22(d42 d42Var, Context context) {
         super(context);
-        this.b = y22Var;
-        u45 a = oh0.a(b32Var.e, b32Var.I4, b32Var.J4, this);
-        this.a = a;
-        a.setCallback(this);
-        a.setAlpha(0);
-        b32Var.g1.add(a);
-        setVisibility(4);
+        this.d = d42Var;
+        this.a = new Path();
+        this.b = new re3((byte) 12);
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + bm.M(5.33f)));
-        u45 u45Var = this.a;
-        Rect bounds = u45Var.getBounds();
-        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
-            u45Var.setBounds(0, 0, getWidth(), min);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        d42 d42Var = this.d;
+        hn0 hn0Var = d42Var.N1;
+        if (hn0Var != null) {
+            hn0Var.setBounds(0, (int) d42Var.c3, getMeasuredWidth(), getMeasuredHeight());
+            hn0Var.draw(canvas);
         }
-        u45Var.draw(canvas);
+        float M = cm.M(20.0f);
+        int M2 = cm.M(7.0f);
+        int M3 = cm.M(7.0f);
+        RectF rectF = cm.P;
+        float f = M2;
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, v18.d4, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), cm.M(6.0f) + M2);
+        re3 re3Var = this.b;
+        re3Var.n(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - M3) - cm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
+        re3Var.n(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public void setFadeAlpha(float f) {
-        int i = (int) (f * 255.0f);
-        u45 u45Var = this.a;
-        if (u45Var.c != i) {
-            u45Var.setAlpha(i);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = this.c;
+        ImageView imageView = this.d.F0;
+        int top = i5 - imageView.getTop();
+        super.onLayout(z, i, i2, i3, i4);
+        this.c = getHeight();
+        if (imageView.getVisibility() != 0 || getHeight() - imageView.getTop() == top) {
+            return;
         }
-        setVisibility(i > 0 ? 0 : 4);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
+        imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
+        imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(i83.h).start();
     }
 }

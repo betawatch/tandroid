@@ -1,37 +1,39 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jqa extends hoa {
-    public final /* synthetic */ tsa m0;
+public final class jqa implements View.OnClickListener {
+    public final /* synthetic */ zra a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ SessionsActivity c;
+    public final /* synthetic */ kqa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jqa(tsa tsaVar, Context context, cyb cybVar) {
-        super(0, cybVar, context);
-        this.m0 = tsaVar;
+    public jqa(kqa kqaVar, zra zraVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = kqaVar;
+        this.a = zraVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    @Override // hoa
-    public final boolean d(db7 db7Var) {
-        long playlistTopicId;
-        tsa tsaVar = this.m0;
-        isa[] isaVarArr = tsaVar.w1;
-        if (db7.T4(db7Var.k) || db7Var.i4()) {
-            boolean Q = MediaController.y().Q(db7Var);
-            MediaController.y().q0(Q ? isaVarArr[4].a : null, false);
-            return Q;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.l1.getParentActivity());
+        String M0 = on6.M0(2131743724, null);
+        ee eeVar = alertDialog$Builder.a;
+        eeVar.X = M0;
+        eeVar.V = on6.M0(2131754058, null);
+        alertDialog$Builder.j(on6.M0(2131743729, null), new xj8((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.g(on6.M0(2131752564, null), null);
+        this.c.showDialog(eeVar);
+        TextView textView = (TextView) eeVar.d(-1);
+        if (textView != null) {
+            m7c.X(textView, j6c.k7, null);
         }
-        if (!db7Var.K3()) {
-            return false;
-        }
-        MediaController y = MediaController.y();
-        ArrayList arrayList = isaVarArr[4].a;
-        long j = tsaVar.f1;
-        playlistTopicId = tsaVar.getPlaylistTopicId();
-        return y.m0(arrayList, db7Var, j, true, null, playlistTopicId);
     }
 }

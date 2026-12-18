@@ -1,115 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class k5f {
-    public static jp a(v68 v68Var) {
-        int m = v68Var.m();
-        if (v68Var.m() != 1684108385) {
-            nqd.f("MetadataUtil", "Failed to parse cover art attribute");
-            return null;
-        }
-        int m2 = v68Var.m();
-        byte[] bArr = i01.a;
-        int i = m2 & 16777215;
-        String str = i == 13 ? "image/jpeg" : i == 14 ? "image/png" : null;
-        if (str == null) {
-            ft8.q(i, "Unrecognized cover art flags: ", "MetadataUtil");
-            return null;
-        }
-        v68Var.O(4);
-        int i2 = m - 16;
-        byte[] bArr2 = new byte[i2];
-        v68Var.k(0, i2, bArr2);
-        return new jp(3, str, null, bArr2);
-    }
+public final class k5f {
+    public final Long a;
+    public final c7f b;
+    public final Boolean c;
 
-    public static rvb b(int i, v68 v68Var, String str) {
-        int m = v68Var.m();
-        if (v68Var.m() == 1684108385 && m >= 22) {
-            v68Var.O(10);
-            int H = v68Var.H();
-            if (H > 0) {
-                String valueOf = String.valueOf(H);
-                int H2 = v68Var.H();
-                if (H2 > 0) {
-                    valueOf = valueOf + "/" + H2;
-                }
-                return new rvb(str, null, bv5.u(valueOf));
-            }
-        }
-        nqd.f("MetadataUtil", "Failed to parse index/count attribute: ".concat(y06.e(i)));
-        return null;
-    }
-
-    public static int c(v68 v68Var) {
-        int m = v68Var.m();
-        if (v68Var.m() == 1684108385) {
-            v68Var.O(8);
-            int i = m - 16;
-            if (i == 1) {
-                return v68Var.A();
-            }
-            if (i == 2) {
-                return v68Var.H();
-            }
-            if (i == 3) {
-                return v68Var.D();
-            }
-            if (i == 4 && (v68Var.j() & 128) == 0) {
-                return v68Var.E();
-            }
-        }
-        nqd.f("MetadataUtil", "Failed to parse data atom to int");
-        return -1;
-    }
-
-    public static js5 d(int i, String str, v68 v68Var, boolean z, boolean z2) {
-        int c = c(v68Var);
-        if (z2) {
-            c = Math.min(1, c);
-        }
-        if (c >= 0) {
-            return z ? new rvb(str, null, bv5.u(Integer.toString(c))) : new pp2("und", str, Integer.toString(c));
-        }
-        nqd.f("MetadataUtil", "Failed to parse uint8 attribute: ".concat(y06.e(i)));
-        return null;
-    }
-
-    public static rvb e(int i, v68 v68Var, String str) {
-        int m = v68Var.m();
-        if (v68Var.m() == 1684108385) {
-            v68Var.O(8);
-            return new rvb(str, null, bv5.u(v68Var.w(m - 16)));
-        }
-        nqd.f("MetadataUtil", "Failed to parse text attribute: ".concat(y06.e(i)));
-        return null;
-    }
-
-    public static void f(int i, nm7 nm7Var, hs4 hs4Var, nm7 nm7Var2, nm7... nm7VarArr) {
-        if (nm7Var2 == null) {
-            nm7Var2 = new nm7(new lm7[0]);
-        }
-        if (nm7Var != null) {
-            yu5 p = bv5.p();
-            for (lm7 lm7Var : nm7Var.a) {
-                if (ss6.class.isAssignableFrom(lm7Var.getClass())) {
-                    p.c((lm7) ss6.class.cast(lm7Var));
-                }
-            }
-            zu5 listIterator = p.f().listIterator(0);
-            while (listIterator.hasNext()) {
-                ss6 ss6Var = (ss6) listIterator.next();
-                if (!ss6Var.a.equals("com.android.capture.fps") || i == 2) {
-                    nm7Var2 = nm7Var2.a(ss6Var);
-                }
-            }
-        }
-        for (nm7 nm7Var3 : nm7VarArr) {
-            nm7Var2 = nm7Var2.b(nm7Var3);
-        }
-        if (nm7Var2.a.length > 0) {
-            hs4Var.l = nm7Var2;
-        }
+    public /* synthetic */ k5f(r2e r2eVar) {
+        this.a = (Long) r2eVar.b;
+        this.b = (c7f) r2eVar.c;
+        this.c = (Boolean) r2eVar.d;
     }
 }

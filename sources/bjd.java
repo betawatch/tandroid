@@ -1,40 +1,44 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class bjd implements kf8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ lf8 c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bjd implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ djd b;
 
-    public bjd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, lf8 lf8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = lf8Var;
+    public /* synthetic */ bjd(djd djdVar, byte b) {
+        this.a = b;
+        this.b = djdVar;
     }
 
-    @Override // kf8
-    public final void a(Status status) {
-        if (!status.b()) {
-            this.b.setException(d2e.a(status));
-            return;
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        djd djdVar = this.b;
+        fjd fjdVar = (fjd) obj;
+        switch (b) {
+            case 0:
+                djdVar.l = null;
+                djdVar.i = true;
+                TLRPC.TL_webPage tL_webPage = djdVar.j;
+                if (tL_webPage != null) {
+                    fjd.o(tL_webPage);
+                }
+                djdVar.j = fjdVar.c;
+                djdVar.c();
+                break;
+            default:
+                djdVar.l = null;
+                djdVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = djdVar.j;
+                if (tL_webPage2 != null) {
+                    fjd.o(tL_webPage2);
+                }
+                djdVar.j = fjdVar.c;
+                djdVar.c();
+                break;
         }
-        BasePendingResult basePendingResult = this.a;
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        n7f.j("Result has already been consumed.", !basePendingResult.j);
-        try {
-            if (!basePendingResult.d.await(0L, timeUnit)) {
-                basePendingResult.e(Status.n);
-            }
-        } catch (InterruptedException unused) {
-            basePendingResult.e(Status.f);
-        }
-        n7f.j("Result is not ready.", basePendingResult.g());
-        this.b.setResult(this.c.w(basePendingResult.j()));
     }
 }

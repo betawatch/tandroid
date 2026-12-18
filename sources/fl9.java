@@ -1,46 +1,56 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class fl9 {
-    public static final long[] a;
+public final class fl9 extends FrameLayout implements c6c {
+    public final xf0 a;
+    public final jw b;
+    public final Paint c;
+    public TLRPC.Chat d;
+    public final ld0 e;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 != 0) {
-                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-                }
-                int i = available / 8;
-                long[] jArr = new long[i];
-                SerializedData serializedData = new SerializedData(bufferedInputStream);
-                for (int i2 = 0; i2 < i; i2++) {
-                    jArr[i2] = serializedData.readInt64(true);
-                }
-                bufferedInputStream.close();
-                a = jArr;
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            rfc.h("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (o21.a) {
-                cg4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
-        }
+    public fl9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new ld0((f6c) null);
+        xf0 xf0Var = new xf0(getContext());
+        this.a = xf0Var;
+        xf0Var.setRoundRadius(cm.M(30.0f));
+        jw jwVar = new jw(context);
+        Paint paint2 = new Paint(1);
+        jwVar.b = paint2;
+        jwVar.c = jwVar.getContext().getDrawable(R.drawable.mini_boost_remove);
+        int i = j6c.b5;
+        paint2.setColor(j6c.v0(null, i, false));
+        this.b = jwVar;
+        jwVar.setAlpha(0.0f);
+        addView(xf0Var, zdf.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(jwVar, zdf.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(j6c.v0(null, i, false));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - cm.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        this.c.setColor(j6c.v0(null, j6c.b5, false));
+        invalidate();
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

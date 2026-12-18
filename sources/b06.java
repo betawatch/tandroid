@@ -1,25 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class b06 extends y16 {
-    public static final /* synthetic */ long f = cy.a.objectFieldOffset(b06.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final vv4 e;
+public final class b06 extends xsc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ xsc d;
 
-    public b06(vv4 vv4Var) {
-        this.e = vv4Var;
+    public b06(xsc xscVar) {
+        super((byte) 0);
+        this.d = xscVar;
     }
 
-    @Override // y16
-    public final boolean k() {
-        return true;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b > 0 || this.d.hasNext();
     }
 
-    @Override // y16
-    public final void l(Throwable th) {
-        if (cy.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            f58 f58Var = (f58) this.d.next();
+            this.c = f58Var.a;
+            i = f58Var.a();
+            this.b = i;
         }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

@@ -1,71 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Editable;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class wda extends pw3 {
-    public final /* synthetic */ rm0 F;
-    public final /* synthetic */ int G;
-    public final /* synthetic */ bea H;
+public final class wda extends ar3 {
+    public final /* synthetic */ bp3 M0;
+    public final /* synthetic */ Activity N0;
+    public final /* synthetic */ io3 O0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wda(bea beaVar, Context context, pwa pwaVar, String str, int i, cyb cybVar, rm0 rm0Var, int i2) {
-        super(context, pwaVar, str, true, i, cybVar);
-        this.H = beaVar;
-        this.F = rm0Var;
-        this.G = i2;
+    public wda(io3 io3Var, Activity activity, bp3 bp3Var, int i, int i2, pg3 pg3Var, boolean z, bp3 bp3Var2, Activity activity2) {
+        super(activity, bp3Var, i, i2, pg3Var, z);
+        this.O0 = io3Var;
+        this.M0 = bp3Var2;
+        this.N0 = activity2;
     }
 
-    @Override // pw3
-    public final void b(Editable editable) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        bea beaVar = this.H;
-        db7 db7Var = beaVar.d2;
-        TLRPC.MessageAction messageAction = beaVar.c2;
-        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            ((TLRPC.TL_messageActionStarGift) messageAction).message = tL_textWithEntities;
-        } else if (messageAction instanceof TLRPC.TL_messageActionGiftCode) {
-            TLRPC.TL_messageActionGiftCode tL_messageActionGiftCode = (TLRPC.TL_messageActionGiftCode) messageAction;
-            tL_messageActionGiftCode.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            tL_messageActionGiftCode.message = tL_textWithEntities;
-        } else {
-            if (!(messageAction instanceof TLRPC.TL_messageActionGiftPremium)) {
-                return;
-            }
-            TLRPC.TL_messageActionGiftPremium tL_messageActionGiftPremium = (TLRPC.TL_messageActionGiftPremium) messageAction;
-            tL_messageActionGiftPremium.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            tL_messageActionGiftPremium.message = tL_textWithEntities;
+    @Override // gn9
+    public final void f() {
+        mca mcaVar;
+        int i = this.F0;
+        super.f();
+        io3 io3Var = this.O0;
+        if (!io3Var.O0 && (mcaVar = io3Var.e0) != null) {
+            mcaVar.B0(0);
+            io3Var.O0 = true;
         }
-        CharSequence[] charSequenceArr = {beaVar.k2.getText()};
-        tL_textWithEntities.entities = sy6.d0(this.G).Y(charSequenceArr, true, true);
-        tL_textWithEntities.text = charSequenceArr[0].toString();
-        db7Var.P5();
-        beaVar.b2.e0(db7Var, true);
-        beaVar.l2.O(true);
-        beaVar.W0(true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(10.0f);
-        int measuredWidth = getMeasuredWidth() - bm.M(10.0f);
-        int measuredHeight = getMeasuredHeight();
-        rm0 rm0Var = this.F;
-        rm0Var.setBounds(M, 0, measuredWidth, measuredHeight);
-        rm0Var.draw(canvas);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // pw3, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(bm.M(16.0f), 0, bm.M(12.0f), 0);
-        super.onMeasure(i, i2);
+        if (b() != 0 || i == 0 || this.H0 > 0) {
+            return;
+        }
+        io3Var.f0.e(false, false);
     }
 }

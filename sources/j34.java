@@ -1,39 +1,50 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.InputFilter;
+import android.text.Spanned;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class j34 extends m14 {
-    public final /* synthetic */ TLRPC.StickerSet M1;
-    public final /* synthetic */ p54 N1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class j34 implements InputFilter {
+    public final TextView a;
+    public i34 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j34(p54 p54Var, e eVar, Context context, cyb cybVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, cybVar, arrayList);
-        this.N1 = p54Var;
-        this.M1 = stickerSet;
+    public j34(TextView textView) {
+        this.a = textView;
     }
 
-    @Override // m14
-    public final void A0(boolean z) {
-        p54 p54Var = this.N1;
-        ArrayList arrayList = p54Var.q1;
-        TLRPC.StickerSet stickerSet = this.M1;
-        if (!z) {
-            arrayList.remove(Long.valueOf(stickerSet.id));
-        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-            arrayList.add(Long.valueOf(stickerSet.id));
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
+    
+        if (r1 != 3) goto L24;
+     */
+    @Override // android.text.InputFilter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        TextView textView = this.a;
+        if (!textView.isInEditMode()) {
+            int b = c34.a().b();
+            if (b != 0) {
+                if (b == 1) {
+                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
+                        if (i != 0 || i2 != charSequence.length()) {
+                            charSequence = charSequence.subSequence(i, i2);
+                        }
+                        return c34.a().e(0, charSequence.length(), charSequence);
+                    }
+                }
+            }
+            c34 a = c34.a();
+            i34 i34Var = this.b;
+            if (i34Var == null) {
+                i34Var = new i34(textView, this);
+                this.b = i34Var;
+            }
+            a.f(i34Var);
+            return charSequence;
         }
-        p54Var.U();
-    }
-
-    @Override // m14, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        this.N1.w2 = false;
-        super.dismiss();
+        return charSequence;
     }
 }

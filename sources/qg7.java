@@ -1,29 +1,14 @@
 // default package
 
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.function.Consumer;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qg7 implements Consumer {
-    public final /* synthetic */ oj7 a;
-    public final /* synthetic */ long b;
-
-    public /* synthetic */ qg7(oj7 oj7Var, long j) {
-        this.a = oj7Var;
-        this.b = j;
-    }
-
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        oj7 oj7Var = this.a;
-        oj7Var.getClass();
-        bm.f3(new he7(oj7Var, (ArrayList) obj, this.b, (byte) 2));
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qg7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
 }

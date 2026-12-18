@@ -1,70 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xq3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cr3 b;
+public enum xq3 {
+    d(2131745359, 2131745358, "All"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF30(2131745350, 2131745349, "Private"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF45(2131745352, 2131745351, "Groups"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2131745357, 2131745356, "Channels");
 
-    public /* synthetic */ xq3(cr3 cr3Var, byte b) {
-        this.a = b;
-        this.b = cr3Var;
-    }
+    public final byte a;
+    public final int b;
+    public final int c;
 
-    public final void a(final float f) {
-        byte b = this.a;
-        final cr3 cr3Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                cr3Var.f.post(new Runnable() { // from class: wq3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        float f2 = f;
-                        cr3 cr3Var2 = cr3Var;
-                        switch (b3) {
-                            case 0:
-                                if (!cr3Var2.i) {
-                                    cr3Var2.d.e(f2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (!cr3Var2.i) {
-                                    cr3Var2.d.e(f2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                cr3Var.f.post(new Runnable() { // from class: wq3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        float f2 = f;
-                        cr3 cr3Var2 = cr3Var;
-                        switch (b32) {
-                            case 0:
-                                if (!cr3Var2.i) {
-                                    cr3Var2.d.e(f2);
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (!cr3Var2.i) {
-                                    cr3Var2.d.e(f2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    xq3(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class qdf implements iz7 {
+public final class qdf implements j58 {
     public static final qdf a = new qdf();
-    public static final se4 b = new se4("width", o40.o(n4c.p(byd.class, new wvd(1))));
-    public static final se4 c = new se4("height", o40.o(n4c.p(byd.class, new wvd(2))));
-    public static final se4 d = new se4("startX", o40.o(n4c.p(byd.class, new wvd(3))));
-    public static final se4 e = new se4("startY", o40.o(n4c.p(byd.class, new wvd(4))));
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        fsf fsfVar = (fsf) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, fsfVar.a);
-        jz7Var.a(c, fsfVar.b);
-        jz7Var.a(d, fsfVar.c);
-        jz7Var.a(e, fsfVar.d);
+    static {
+        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,489 +1,198 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class lf2 extends e implements qv7 {
-    public nb9 E;
-    public final ArrayList F;
-    public TLRPC.Chat a;
-    public TLRPC.ChatFull b;
-    public final long c;
-    public ArrayList d;
-    public FrameLayout e;
-    public gg9 f;
-    public kf2 h;
-    public final ArrayList n;
-    public LinearLayout r;
-    public int s;
-    public byte w;
-    public nb9 x;
-    public nb9 y;
+public final class lf2 {
+    public final zw1 a;
+    public final ArrayList b = new ArrayList(10);
+    public final ArrayList c = new ArrayList(10);
+    public final ArrayList d = new ArrayList(10);
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
 
-    public lf2(Bundle bundle) {
-        super(bundle);
-        this.d = new ArrayList();
-        this.n = new ArrayList();
-        this.s = -1;
-        this.F = new ArrayList();
-        this.c = bundle.getLong("chat_id", 0L);
+    public lf2(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
-    public final void b0(int i, boolean z) {
-        if (this.s != i) {
-            this.s = i;
-            int i2 = 0;
-            while (true) {
-                ArrayList arrayList = this.F;
-                boolean z2 = true;
-                if (i2 >= arrayList.size()) {
-                    break;
-                }
-                nb9 nb9Var = (nb9) arrayList.get(i2);
-                if (i != i2) {
-                    z2 = false;
-                }
-                nb9Var.a(z2, z);
-                i2++;
-            }
-            ArrayList arrayList2 = this.n;
-            if (i == 1) {
-                if (z) {
-                    this.d.clear();
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj = arrayList2.get(i3);
-                        i3++;
-                        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
-                        if (tL_availableReaction.reaction.equals("👍") || tL_availableReaction.reaction.equals("👎")) {
-                            this.d.add(tL_availableReaction.reaction);
-                        }
-                    }
-                    if (this.d.isEmpty() && arrayList2.size() >= 2) {
-                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(0)).reaction);
-                        this.d.add(((TLRPC.TL_availableReaction) arrayList2.get(1)).reaction);
-                    }
-                }
-                kf2 kf2Var = this.h;
-                if (kf2Var != null && z) {
-                    kf2Var.p(2, arrayList2.size() + 1);
-                }
-            } else if (!this.d.isEmpty()) {
-                this.d.clear();
-                kf2 kf2Var2 = this.h;
-                if (kf2Var2 != null && z) {
-                    kf2Var2.q(2, arrayList2.size() + 1);
-                }
-            }
-            kf2 kf2Var3 = this.h;
-            if (kf2Var3 != null && z) {
-                kf2Var3.g(1);
-            }
-            kf2 kf2Var4 = this.h;
-            if (kf2Var4 == null || z) {
-                return;
-            }
-            kf2Var4.f();
+    public final void a(iv1 iv1Var, int i, int i2, long j) {
+        TL_stories.StoryItem storyItem;
+        TLRPC.MessageMedia messageMedia;
+        final lf2 lf2Var = this;
+        ArrayList G = iv1Var.G();
+        zw1 zw1Var = lf2Var.a;
+        if (zw1Var.a8() || i < 0 || i2 < 0) {
+            return;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        final byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(ki6.M0(2131746029, null));
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 27));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.n.addAll(getMediaDataController().n);
-        yl5 yl5Var = new yl5(context);
-        yl5Var.setText(ki6.M0(2131753745, null));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.r = linearLayout;
-        linearLayout.setOrientation(1);
-        this.r.setClickable(true);
-        nb9 nb9Var = new nb9(context, null);
-        this.x = nb9Var;
-        final byte b2 = 0;
-        nb9Var.c(ki6.M0(2131754276, null), false, true);
-        nb9 nb9Var2 = new nb9(context, null);
-        this.y = nb9Var2;
-        nb9Var2.c(ki6.M0(2131744926, null), false, true);
-        nb9 nb9Var3 = new nb9(context, null);
-        this.E = nb9Var3;
-        nb9Var3.c(ki6.M0(2131747821, null), false, false);
-        this.r.addView(yl5Var, l3f.o(-1, -2));
-        this.r.addView(this.x, l3f.o(-1, -2));
-        this.r.addView(this.y, l3f.o(-1, -2));
-        this.r.addView(this.E, l3f.o(-1, -2));
-        ArrayList arrayList = this.F;
+        int i3 = iv1Var.N;
+        int i4 = (i2 - i3) - 10;
+        int i5 = (i - i3) + 10;
+        final byte b = 0;
+        if (i4 < 0) {
+            i4 = 0;
+        }
+        if (i5 > G.size()) {
+            i5 = G.size();
+        }
+        ArrayList arrayList = lf2Var.b;
         arrayList.clear();
-        arrayList.add(this.x);
-        arrayList.add(this.y);
-        arrayList.add(this.E);
-        this.x.setOnClickListener(new View.OnClickListener(this) { // from class: if2
-            public final /* synthetic */ lf2 b;
-
-            {
-                this.b = this;
+        ArrayList arrayList2 = lf2Var.c;
+        arrayList2.clear();
+        ArrayList arrayList3 = lf2Var.d;
+        arrayList3.clear();
+        while (i4 < i5) {
+            ug7 ug7Var = (ug7) G.get(i4);
+            if (zw1Var.p4 != ug7Var && ug7Var.f1() > 0 && ((ug7Var.k.action == null || ug7Var.z()) && j - ug7Var.E > 15000)) {
+                ug7Var.E = j;
+                arrayList.add(ug7Var);
             }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                final lf2 lf2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        final byte b4 = 2;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b5 = b4;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b5) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    case 1:
-                        final byte b5 = 1;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    default:
-                        final byte b6 = 0;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b6;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
+            if (zw1Var.p4 != ug7Var && ug7Var.f1() > 0 && ((ug7Var.u2() || ((messageMedia = ug7Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (ug7Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - ug7Var.F > 30000)) {
+                ug7Var.F = j;
+                arrayList2.add(ug7Var);
+            }
+            int i6 = ug7Var.D;
+            if (i6 == 23 || i6 == 24 || ug7Var.k.replyStory != null) {
+                TL_stories.StoryItem storyItem2 = (i6 == 23 || i6 == 24) ? ug7Var.k.media.storyItem : ug7Var.k.replyStory;
+                if (storyItem2 != null && !(storyItem2 instanceof TL_stories.TL_storyItemDeleted) && j - storyItem2.lastUpdateTime > 300000) {
+                    storyItem2.lastUpdateTime = j;
+                    arrayList3.add(ug7Var);
                 }
             }
-        });
-        this.y.setOnClickListener(new View.OnClickListener(this) { // from class: if2
-            public final /* synthetic */ lf2 b;
-
-            {
-                this.b = this;
+            i4++;
+        }
+        long a = zw1Var.a();
+        if (!arrayList.isEmpty()) {
+            TLRPC.TL_messages_getMessagesReactions tL_messages_getMessagesReactions = new TLRPC.TL_messages_getMessagesReactions();
+            tL_messages_getMessagesReactions.peer = zw1Var.getMessagesController().j1(a);
+            for (int i7 = 0; i7 < arrayList.size(); i7++) {
+                tL_messages_getMessagesReactions.id.add(Integer.valueOf(((ug7) arrayList.get(i7)).f1()));
             }
+            final byte b2 = 1;
+            Integer valueOf = Integer.valueOf(zw1Var.getConnectionsManager().sendRequest(tL_messages_getMessagesReactions, new RequestDelegate(lf2Var) { // from class: kf2
+                public final /* synthetic */ lf2 b;
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                final lf2 lf2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        final byte b4 = 2;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b4;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    case 1:
-                        final byte b5 = 1;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    default:
-                        final byte b6 = 0;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b6;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
+                {
+                    this.b = lf2Var;
                 }
-            }
-        });
-        final byte b3 = 2;
-        this.E.setOnClickListener(new View.OnClickListener(this) { // from class: if2
-            public final /* synthetic */ lf2 b;
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                final lf2 lf2Var = this.b;
-                switch (b32) {
-                    case 0:
-                        final byte b4 = 2;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b4;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    byte b3 = b2;
+                    lf2 lf2Var2 = this.b;
+                    switch (b3) {
+                        case 0:
+                            if (tL_error == null) {
+                                lf2Var2.a.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                                break;
                             }
-                        });
-                        break;
-                    case 1:
-                        final byte b5 = 1;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b5;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                                for (int i8 = 0; i8 < updates.updates.size(); i8++) {
+                                    if (updates.updates.get(i8) instanceof TL_update.TL_updateMessageReactions) {
+                                        ((TL_update.TL_updateMessageReactions) updates.updates.get(i8)).updateUnreadState = false;
+                                    }
                                 }
+                                lf2Var2.a.getMessagesController().Z3(updates, false);
+                                break;
                             }
-                        });
-                        break;
-                    default:
-                        final byte b6 = 0;
-                        bm.f3(new Runnable() { // from class: jf2
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                byte b52 = b6;
-                                lf2 lf2Var2 = lf2Var;
-                                switch (b52) {
-                                    case 0:
-                                        lf2Var2.b0(2, true);
-                                        break;
-                                    case 1:
-                                        lf2Var2.b0(1, true);
-                                        break;
-                                    default:
-                                        lf2Var2.b0(0, true);
-                                        break;
-                                }
-                            }
-                        });
-                        break;
+                            break;
+                    }
                 }
+            }));
+            ArrayList arrayList4 = lf2Var.e;
+            arrayList4.add(valueOf);
+            if (arrayList4.size() > 5) {
+                zw1Var.getConnectionsManager().cancelRequest(((Integer) arrayList4.remove(0)).intValue(), true);
             }
-        });
-        nb9 nb9Var4 = this.x;
-        int i = gyb.X5;
-        int v0 = gyb.v0(null, i, false);
-        int i2 = gyb.c6;
-        izb.R(nb9Var4, gyb.d0(v0, gyb.v0(null, i2, false)), izb.M(i), izb.M(i2), null);
-        izb.R(this.y, gyb.d0(gyb.v0(null, i, false), gyb.v0(null, i2, false)), izb.M(i), izb.M(i2), null);
-        izb.R(this.E, gyb.d0(gyb.v0(null, i, false), gyb.v0(null, i2, false)), izb.M(i), izb.M(i2), null);
-        b0(this.w, false);
-        gg9 gg9Var = new gg9(context, null);
-        this.f = gg9Var;
-        gg9Var.setLayoutManager(new qb6());
-        gg9 gg9Var2 = this.f;
-        kf2 kf2Var = new kf2(this, context);
-        this.h = kf2Var;
-        gg9Var2.setAdapter(kf2Var);
-        this.f.setOnItemClickListener(new u(this, (byte) 11));
-        frameLayout.addView(this.f, l3f.g());
-        this.f.y1();
-        this.f.setSectionsDrawBackground(true);
-        this.e = frameLayout;
-        this.fragmentView = frameLayout;
-        this.h.f();
-        return this.e;
-    }
+        }
+        long a2 = zw1Var.a();
+        boolean isEmpty = arrayList2.isEmpty();
+        ArrayList arrayList5 = lf2Var.f;
+        if (!isEmpty) {
+            TLRPC.TL_messages_getExtendedMedia tL_messages_getExtendedMedia = new TLRPC.TL_messages_getExtendedMedia();
+            tL_messages_getExtendedMedia.peer = zw1Var.getMessagesController().j1(a2);
+            for (int i8 = 0; i8 < arrayList2.size(); i8++) {
+                tL_messages_getExtendedMedia.id.add(Integer.valueOf(((ug7) arrayList2.get(i8)).f1()));
+            }
+            arrayList5.add(Integer.valueOf(zw1Var.getConnectionsManager().sendRequest(tL_messages_getExtendedMedia, new RequestDelegate(lf2Var) { // from class: kf2
+                public final /* synthetic */ lf2 b;
 
-    @Override // qv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i2 == this.currentAccount) {
-            if (i == uv7.a5) {
-                ArrayList arrayList = this.n;
-                arrayList.clear();
-                arrayList.addAll(getMediaDataController().n);
-                this.h.f();
-                return;
+                {
+                    this.b = lf2Var;
+                }
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    byte b3 = b;
+                    lf2 lf2Var2 = this.b;
+                    switch (b3) {
+                        case 0:
+                            if (tL_error == null) {
+                                lf2Var2.a.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                                break;
+                            }
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                                for (int i82 = 0; i82 < updates.updates.size(); i82++) {
+                                    if (updates.updates.get(i82) instanceof TL_update.TL_updateMessageReactions) {
+                                        ((TL_update.TL_updateMessageReactions) updates.updates.get(i82)).updateUnreadState = false;
+                                    }
+                                }
+                                lf2Var2.a.getMessagesController().Z3(updates, false);
+                                break;
+                            }
+                            break;
+                    }
+                }
+            })));
+            if (arrayList5.size() > 10) {
+                zw1Var.getConnectionsManager().cancelRequest(((Integer) arrayList5.remove(0)).intValue(), false);
             }
-            if (i == uv7.A1 && ((Long) objArr[0]).longValue() == (-this.c)) {
-                ir5 ir5Var = this.parentLayout;
-                if (ir5Var == null || ir5Var.getLastFragment() != this) {
-                    removeSelfFromStack();
+        }
+        if (arrayList3.isEmpty()) {
+            return;
+        }
+        int i9 = 0;
+        while (i9 < arrayList3.size()) {
+            TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
+            ug7 ug7Var2 = (ug7) arrayList3.get(i9);
+            new TL_stories.TL_storyItem();
+            int i10 = ug7Var2.D;
+            if (i10 == 23 || i10 == 24) {
+                TLRPC.MessageMedia messageMedia2 = ug7Var2.k.media;
+                TL_stories.StoryItem storyItem3 = messageMedia2.storyItem;
+                storyItem3.dialogId = messageMedia2.user_id;
+                storyItem = storyItem3;
+            } else {
+                TLRPC.Message message = ug7Var2.k;
+                TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
+                if (messageReplyHeader != null) {
+                    storyItem = message.replyStory;
+                    storyItem.dialogId = gl3.n(messageReplyHeader.peer);
                 } else {
-                    finishFragment();
+                    i9++;
+                    lf2Var = this;
                 }
             }
+            long j2 = storyItem.dialogId;
+            tL_stories_getStoriesByID.peer = zw1Var.getMessagesController().j1(j2);
+            tL_stories_getStoriesByID.id.add(Integer.valueOf(storyItem.id));
+            arrayList5.add(Integer.valueOf(zw1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new bh((Object) lf2Var, storyItem.id, (Object) ug7Var2, j2, (byte) 2))));
+            i9++;
+            lf2Var = this;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final gg9 getListViewForSimpleGlass() {
-        return this.f;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return naf.a(new b20(this, (byte) 4), gyb.X5, gyb.A6, gyb.t6, gyb.c6, gyb.U6, gyb.v6, gyb.j7, gyb.Z5, gyb.a6, gyb.I6, gyb.J6, gyb.K6, gyb.L6);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        oj7 messagesController = getMessagesController();
-        long j = this.c;
-        TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-        this.a = M0;
-        if (M0 == null) {
-            TLRPC.Chat Q = cm7.a0(this.currentAccount).Q(j);
-            this.a = Q;
-            if (Q == null) {
-                return false;
-            }
-            getMessagesController().b4(this.a, true);
-            if (this.b == null) {
-                TLRPC.ChatFull H0 = cm7.a0(this.currentAccount).H0(this.c, bf2.T(this.a), new CountDownLatch(1), false, false, 0);
-                this.b = H0;
-                if (H0 == null) {
-                    return false;
-                }
-            }
+        if (arrayList5.size() > 10) {
+            zw1Var.getConnectionsManager().cancelRequest(((Integer) arrayList5.remove(0)).intValue(), false);
         }
-        getNotificationCenter().b(this, uv7.a5);
-        getNotificationCenter().b(this, uv7.A1);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        oj7 messagesController = getMessagesController();
-        int i = this.s;
-        ArrayList arrayList = this.d;
-        messagesController.getClass();
-        TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = new TLRPC.TL_messages_setChatAvailableReactions();
-        long j = this.c;
-        tL_messages_setChatAvailableReactions.peer = messagesController.j1(-j);
-        if (i == 2) {
-            tL_messages_setChatAvailableReactions.available_reactions = new TLRPC.TL_chatReactionsNone();
-        } else if (i == 0) {
-            tL_messages_setChatAvailableReactions.available_reactions = new TLRPC.TL_chatReactionsAll();
-        } else {
-            TLRPC.TL_chatReactionsSome tL_chatReactionsSome = new TLRPC.TL_chatReactionsSome();
-            tL_messages_setChatAvailableReactions.available_reactions = tL_chatReactionsSome;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-                tL_reactionEmoji.emoticon = (String) arrayList.get(i2);
-                tL_chatReactionsSome.reactions.add(tL_reactionEmoji);
-            }
-        }
-        messagesController.getConnectionsManager().sendRequest(tL_messages_setChatAvailableReactions, new gf7(messagesController, j, tL_messages_setChatAvailableReactions, (byte) 5));
-        getNotificationCenter().n(this, uv7.a5);
-        getNotificationCenter().n(this, uv7.A1);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

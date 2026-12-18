@@ -2,31 +2,31 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class m54 extends mf0 {
-    public final /* synthetic */ n54 H;
+public final class m54 extends FrameLayout {
+    public final /* synthetic */ i84 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m54(n54 n54Var, Context context) {
+    public m54(i84 i84Var, Context context) {
         super(context);
-        this.H = n54Var;
+        this.a = i84Var;
     }
 
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        n54 n54Var = this.H;
-        p54 p54Var = n54Var.d;
-        boolean z = n54Var.c;
-        if (z) {
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        i84 i84Var = this.a;
+        p54 p54Var = i84Var.s0;
+        if (view != i84Var.l0) {
+            return super.drawChild(canvas, view, j);
         }
-        if (!sy6.d0(p54Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) || p54Var.t1 == null) {
-            return;
-        }
-        canvas.drawCircle(canvas.getWidth() - bm.M(8.0f), bm.M(14.0f), bm.M(3.0f), p54Var.t1);
+        canvas.save();
+        canvas.clipRect(0.0f, p54Var.getY() + p54Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

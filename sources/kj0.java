@@ -1,47 +1,193 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicInteger b;
-    public final /* synthetic */ AtomicInteger c;
-    public final /* synthetic */ ly6 d;
+public final class kj0 {
+    public static kj0 m;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public String f;
+    public boolean h;
+    public boolean j;
+    public float k;
+    public HttpGetFileTask l;
+    public boolean g = true;
+    public final ij0 i = new ij0(this, (byte) 0);
 
-    public /* synthetic */ kj0(AtomicInteger atomicInteger, AtomicInteger atomicInteger2, ly6 ly6Var, byte b) {
-        this.a = b;
-        this.b = atomicInteger;
-        this.c = atomicInteger2;
-        this.d = ly6Var;
+    public kj0() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
+        this.a = sharedPreferences.getString("version", null);
+        this.b = sharedPreferences.getInt("versionCode", 0);
+        this.c = sharedPreferences.getString("changelog", null);
+        this.d = sharedPreferences.getString("path", null);
+        this.e = sharedPreferences.getLong("lastCheck", 0L);
+        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
+            this.a = null;
+            this.b = 0;
+            this.d = null;
+            this.c = null;
+            this.e = 0L;
+            f();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ly6 ly6Var = this.d;
-        AtomicInteger atomicInteger = this.c;
-        AtomicInteger atomicInteger2 = this.b;
-        switch (b) {
-            case 0:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && ly6Var != null) {
-                    ly6Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && ly6Var != null) {
-                    ly6Var.run();
-                    break;
-                }
-                break;
-            default:
-                if (atomicInteger2.incrementAndGet() == atomicInteger.get() && ly6Var != null) {
-                    ly6Var.run();
-                    break;
-                }
-                break;
+    public static String c() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return "";
         }
+    }
+
+    public static int d() {
+        try {
+            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
+        } catch (Exception e) {
+            pj4.g(e, true);
+            return 0;
+        }
+    }
+
+    public static kj0 e() {
+        kj0 kj0Var = m;
+        if (kj0Var != null) {
+            return kj0Var;
+        }
+        kj0 kj0Var2 = new kj0();
+        m = kj0Var2;
+        return kj0Var2;
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        long j;
+        if (this.h) {
+            return;
+        }
+        if (this.g) {
+            z = true;
+        }
+        if (!z) {
+            long currentTimeMillis = System.currentTimeMillis() - this.e;
+            if (a.x) {
+                j = 86400000;
+            } else {
+                boolean z2 = g31.a;
+                j = 1200000;
+            }
+            if (currentTimeMillis < j) {
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            }
+        }
+        this.h = true;
+        this.g = false;
+        new st5(new x0(this, runnable, (byte) 4)).execute("null");
+    }
+
+    public final void b(boolean z) {
+        if (this.j || !TextUtils.isEmpty(this.d)) {
+            return;
+        }
+        final byte b = 1;
+        this.j = true;
+        this.k = 0.0f;
+        final byte b2 = 0;
+        v18.e().k(v18.W4, new Object[0]);
+        if (!TextUtils.isEmpty(this.f)) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new yvc(this) { // from class: jj0
+                public final /* synthetic */ kj0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // yvc
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    kj0 kj0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            cm.f3(new n40(kj0Var, (File) obj, (byte) 8));
+                            break;
+                        default:
+                            kj0Var.k = ((Float) obj).floatValue();
+                            v18.e().k(v18.W4, new Object[0]);
+                            break;
+                    }
+                }
+            }, new yvc(this) { // from class: jj0
+                public final /* synthetic */ kj0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // yvc
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    kj0 kj0Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            cm.f3(new n40(kj0Var, (File) obj, (byte) 8));
+                            break;
+                        default:
+                            kj0Var.k = ((Float) obj).floatValue();
+                            v18.e().k(v18.W4, new Object[0]);
+                            break;
+                    }
+                }
+            }).setOverrideExtension("apk");
+            this.l = overrideExtension;
+            overrideExtension.execute(this.f);
+        } else if (z) {
+            this.j = false;
+        } else {
+            a(new ij0(this, (byte) 1), true);
+        }
+    }
+
+    public final void f() {
+        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
+        if (TextUtils.isEmpty(this.a)) {
+            edit.remove("version");
+        } else {
+            edit.putString("version", this.a);
+        }
+        if (TextUtils.isEmpty(this.c)) {
+            edit.remove("changelog");
+        } else {
+            edit.putString("changelog", this.c);
+        }
+        int i = this.b;
+        if (i == 0) {
+            edit.remove("versionCode");
+        } else {
+            edit.putInt("versionCode", i);
+        }
+        if (TextUtils.isEmpty(this.d)) {
+            edit.remove("path");
+        } else {
+            edit.putString("path", this.d);
+        }
+        long j = this.e;
+        if (j == 0) {
+            edit.remove("lastCheck");
+        } else {
+            edit.putLong("lastCheck", j);
+        }
+        edit.apply();
     }
 }

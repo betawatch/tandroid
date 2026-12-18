@@ -1,82 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class e9b extends LinearLayout {
-    public final int a;
-    public final cyb b;
-    public final mf0 c;
-    public final yva d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final TextView n;
-    public boolean r;
-    public boolean s;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e9b implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ pcb b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ Object f;
 
-    public e9b(int i, cyb cybVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = cybVar;
-        setOrientation(0);
-        mf0 mf0Var = new mf0(context);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(46.0f));
-        addView(mf0Var, l3f.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, l3f.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
-        yva yvaVar = new yva(context);
-        this.d = yvaVar;
-        int i2 = gyb.A6;
-        izb.W(yvaVar, i2, cybVar);
-        yvaVar.setTextSize(16);
-        yvaVar.setTypeface(bm.o());
-        uv7.i(yvaVar);
-        linearLayout.addView(yvaVar, l3f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        izb.X(textView, i2, cybVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setVisibility(8);
-        TextView m = ft8.m(linearLayout, textView, l3f.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
-        this.f = m;
-        int i3 = gyb.t6;
-        izb.X(m, i3, cybVar);
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        addView(linearLayout2, l3f.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        zu2.s(textView2, i2, cybVar, 1, 16.0f);
-        textView2.setGravity(5);
-        TextView m2 = ft8.m(linearLayout2, textView2, l3f.t(-1, -2, 5, 0, 0, 0, 1), context);
-        this.n = m2;
-        izb.X(m2, i3, cybVar);
-        m2.setTextSize(1, 13.0f);
-        m2.setGravity(5);
-        linearLayout2.addView(m2, l3f.t(-1, -2, 5, 0, 0, 0, 0));
+    public /* synthetic */ e9b(pcb pcbVar, long j, long j2, yvc yvcVar, long j3) {
+        this.b = pcbVar;
+        this.c = j;
+        this.d = j2;
+        this.f = yvcVar;
+        this.e = j3;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), gyb.h0);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                pcb pcbVar = this.b;
+                pcbVar.getClass();
+                cm.f3(new t9b(pcbVar, (ee) obj, tLObject, this.c, this.d, this.e, tL_error));
+                break;
+            default:
+                cm.f3(new t9b(this.b, tLObject, this.c, this.d, (yvc) obj, tL_error, this.e));
+                break;
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.r ? 68.0f : 58.0f), TLObject.FLAG_30));
+    public /* synthetic */ e9b(pcb pcbVar, ee eeVar, long j, long j2, long j3) {
+        this.b = pcbVar;
+        this.f = eeVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

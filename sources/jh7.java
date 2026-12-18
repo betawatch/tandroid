@@ -1,77 +1,81 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jh7 implements vmc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ qv7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class jh7 extends l4c {
+    public final /* synthetic */ ph7 w0;
 
-    public /* synthetic */ jh7(oj7 oj7Var, long j, e eVar, TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights, boolean z) {
-        this.d = oj7Var;
-        this.c = j;
-        this.e = eVar;
-        this.f = tL_messages_editChatDefaultBannedRights;
-        this.b = z;
+    public jh7(ph7 ph7Var) {
+        this.w0 = ph7Var;
+        this.g0 = ph7Var.g0.J;
     }
 
-    @Override // vmc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        Object obj3 = this.f;
-        boolean z = this.b;
-        Object obj4 = this.e;
-        qv7 qv7Var = this.d;
-        switch (b) {
-            case 0:
-                oj7 oj7Var = (oj7) qv7Var;
-                e eVar = (e) obj4;
-                TLRPC.TL_messages_editChatDefaultBannedRights tL_messages_editChatDefaultBannedRights = (TLRPC.TL_messages_editChatDefaultBannedRights) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    dk.c0(oj7Var.currentAccount, tL_error, eVar, tL_messages_editChatDefaultBannedRights, Boolean.valueOf(z));
-                    break;
-                } else {
-                    oj7Var.getClass();
-                    bm.g3(new le7(oj7Var, this.c, (byte) 20), 1000L);
-                    break;
-                }
-            default:
-                x4d x4dVar = (x4d) qv7Var;
-                String str = (String) obj4;
-                c cVar = (c) obj3;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str2 = (String) obj2;
-                if (str2 == null) {
-                    wallettransaction.peer = c.h(x4dVar.f, x4dVar.h, x4dVar.n);
-                    wallettransaction.comment = str;
-                    wallettransaction.comment_encrypted = z;
-                    wallettransaction.date = x4dVar.getConnectionsManager().getCurrentTime();
-                    bm.w1(x4dVar.I);
-                    m1d.M0(x4dVar.getParentActivity(), x4dVar.getCurrentAccount(), wallettransaction, new p4d(x4dVar, cVar, this.c, (byte) 1), new n4d(x4dVar, (byte) 4), x4dVar.o0(), null, x4dVar.getResourceProvider());
-                    bm.g3(new l4d(x4dVar, (byte) 3), 1000L);
-                    break;
-                } else {
-                    x4dVar.e0.setLoading(false);
-                    m41.b0(x4dVar).f0(str2, false);
-                    break;
-                }
+    @Override // w4c
+    public final void H(int i, int i2, ug7 ug7Var) {
+        ow1 ow1Var;
+        ug7 ug7Var2;
+        ph7 ph7Var = this.w0;
+        jh7 jh7Var = ph7Var.e;
+        int i3 = jh7Var.v - jh7Var.u;
+        vh7 vh7Var = ph7Var.g0;
+        if (i3 > ep7.s1(vh7Var.x).q4.X1.f()) {
+            ph7Var.f();
+            return;
+        }
+        yg7 yg7Var = vh7Var.d;
+        yg7Var.e = jh7Var.u;
+        yg7Var.f = jh7Var.v;
+        ug7 a = ph7Var.a(ug7Var);
+        if (a != null && ((ow1Var = vh7Var.d.d) == null || ow1Var.m || (ug7Var2 = ow1Var.a) == null || ug7Var2.f1() != a.f1())) {
+            vh7Var.d.d = ow1.b(i, i2, a);
+        }
+        vh7Var.b();
+        vh7Var.a(true);
+    }
+
+    @Override // w4c
+    public final boolean a() {
+        ug7 a;
+        TLRPC.Message message;
+        ph7 ph7Var = this.w0;
+        if (ph7Var.a == 0 && (a = ph7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
+            return false;
+        }
+        yg7 yg7Var = ph7Var.g0.d;
+        return yg7Var == null || !yg7Var.s;
+    }
+
+    @Override // w4c
+    public final boolean d() {
+        ug7 a;
+        TLRPC.Message message;
+        ph7 ph7Var = this.w0;
+        int i = ph7Var.a;
+        if (i != 0 || ph7Var.g0.d.i) {
+            return false;
+        }
+        return i != 0 || (a = ph7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || h1a.c(ph7Var.a(null));
+    }
+
+    @Override // w4c
+    public final f6c p() {
+        return this.g0;
+    }
+
+    @Override // l4c, w4c
+    public final void v() {
+        super.v();
+        ev evVar = this.w0.f;
+        if (evVar != null) {
+            evVar.invalidate();
         }
     }
 
-    public /* synthetic */ jh7(x4d x4dVar, String str, boolean z, c cVar, long j) {
-        this.d = x4dVar;
-        this.e = str;
-        this.b = z;
-        this.f = cVar;
-        this.c = j;
+    @Override // w4c
+    public final boolean y(ug7 ug7Var) {
+        ph7 ph7Var = this.w0;
+        return ph7Var.a == 0 && !ph7Var.g0.d.i && w();
     }
 }

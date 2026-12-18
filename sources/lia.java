@@ -1,26 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
+import android.os.Build;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class lia implements View.OnClickListener {
-    public final /* synthetic */ j02 a;
-    public final /* synthetic */ TLRPC.TL_authorization b;
-    public final /* synthetic */ nia c;
+public final /* synthetic */ class lia implements y85, x85 {
+    public final /* synthetic */ mia a;
 
-    public lia(nia niaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = niaVar;
-        this.a = j02Var;
-        this.b = tL_authorization;
+    public /* synthetic */ lia(mia miaVar) {
+        this.a = miaVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ((Switch) this.a.f).c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
+    @Override // y85
+    public final int h() {
+        return j6c.u0(j6c.X5, this.a.K0);
+    }
+
+    @Override // x85
+    public final void r(int i) {
+        mia miaVar = this.a;
+        jw3 jw3Var = miaVar.f2;
+        if (Build.VERSION.SDK_INT < 31 || jw3Var == null) {
+            return;
+        }
+        if (dfe.a(i, 4)) {
+            jw3Var.h(miaVar.Y0.e());
+        }
+        jw3Var.e(miaVar.h2, miaVar.b.getWidth(), miaVar.b.getHeight());
     }
 }

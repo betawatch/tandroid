@@ -1,27 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cva implements Runnable {
+public final class cva implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yva b;
+    public final Rect b;
+    public final /* synthetic */ tva c;
 
-    public /* synthetic */ cva(yva yvaVar, byte b) {
+    public cva(tva tvaVar, byte b) {
         this.a = b;
-        this.b = yvaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yva yvaVar = this.b;
         switch (b) {
-            case 0:
-                yvaVar.setVisibility(8);
+            case 1:
+                this.c = tvaVar;
+                this.b = new Rect();
                 break;
             default:
-                yvaVar.setVisibility(8);
+                this.c = tvaVar;
+                this.b = new Rect();
                 break;
         }
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        tva tvaVar = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0 && (o8Var = tvaVar.D2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        tvaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = tvaVar.D2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        tvaVar.D2.d(true);
+                        break;
+                    }
+                }
+                break;
+        }
+        return false;
     }
 }

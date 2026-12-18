@@ -1,178 +1,106 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
+import org.json.JSONTokener;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class gmc extends FrameLayout {
-    public ValueAnimator a;
-    public float b;
-    public boolean c;
-    public Boolean d;
-    public final /* synthetic */ jmc e;
+public final class gmc extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ rvc d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gmc(jmc jmcVar, Context context) {
-        super(context);
-        this.e = jmcVar;
-        this.c = false;
+    public gmc(String str, String str2, String str3, rvc rvcVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = rvcVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        canvas.save();
-        jmc jmcVar = this.e;
-        Drawable drawable = jmcVar.m1;
-        RectF rectF = jmcVar.s1;
-        int M = bm.M(6.0f) + (jmcVar.t1 - jmcVar.r0);
-        int M2 = (jmcVar.t1 - jmcVar.r0) - bm.M(13.0f);
-        int M3 = bm.M(50.0f) + getMeasuredHeight();
-        int i = jmcVar.r0;
-        int i2 = bm.m;
-        int i3 = M2 + i2;
-        int i4 = M + i2;
-        int i5 = (M3 + i) - i2;
-        float translationY = getTranslationY() + i + i3;
-        int i6 = bm.m;
-        if (translationY < (i6 << 1)) {
-            int min = (int) Math.min(i6, ((r8 - i3) - jmcVar.r0) - getTranslationY());
-            i3 -= min;
-            i5 += min;
-            f = 1.0f - Math.min(1.0f, (min << 1) / bm.m);
-        } else {
-            f = 1.0f;
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        String str;
+        rvc rvcVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
         }
-        float translationY2 = getTranslationY() + jmcVar.r0 + i3;
-        float f2 = bm.m;
-        int min2 = translationY2 < f2 ? (int) Math.min(f2, ((r7 - i3) - jmcVar.r0) - getTranslationY()) : 0;
-        drawable.setBounds(0, i3, getMeasuredWidth(), i5);
-        drawable.draw(canvas);
-        if (!jmcVar.I1) {
-            if (f != 1.0f) {
-                gyb.q0.setColor(jmcVar.v1);
-                rectF.set(jmcVar.s0, jmcVar.r0 + i3, getMeasuredWidth() - jmcVar.s0, bm.M(24.0f) + jmcVar.r0 + i3);
-                canvas.drawRoundRect(rectF, bm.M(12.0f) * f, bm.M(12.0f) * f, gyb.q0);
-            }
-            int M4 = bm.M(36.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, i4, (getMeasuredWidth() + M4) / 2, bm.M(4.0f) + i4);
-            gyb.q0.setColor(gyb.v0(null, jmcVar.y1, false));
-            canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), gyb.q0);
-        }
-        if (min2 > 0) {
-            gyb.q0.setColor(jmcVar.v1);
-        }
-        boolean z = min2 > bm.m / 2;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = bm.B(gyb.u0(gyb.b5, jmcVar.H0)) > 0.721f;
-            boolean z3 = bm.B(gyb.s(gyb.u0(gyb.m8, jmcVar.H0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            bm.q3(jmcVar.getWindow(), z2);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            jmc jmcVar = this.e;
-            if (y < jmcVar.t1) {
-                jmcVar.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.G0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i2);
-        this.c = true;
-        jmc jmcVar = this.e;
-        zc9 zc9Var = jmcVar.j1;
-        int i3 = jmcVar.s0;
-        setPadding(i3, bm.m, i3, 0);
-        this.c = false;
-        int paddingTop = size - getPaddingTop();
-        if (jmcVar.d) {
-            M = bm.M(8.0f);
-            jmcVar.n0(false);
-            int i4 = jmcVar.t1;
-            if (i4 != 0) {
-                float f = i4;
-                this.b = f;
-                setTranslationY(f);
-                ValueAnimator valueAnimator = this.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.a.cancel();
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", rmc.Q1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), tm1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, 0.0f);
-                this.a = ofFloat;
-                ofFloat.addUpdateListener(new yjb(this, (byte) 18));
-                this.a.setDuration(250L);
-                this.a.setInterpolator(kb.w);
-                this.a.addListener(new kcb(this, (byte) 22));
-                this.a.start();
-            } else if (this.a != null) {
-                setTranslationY(this.b);
             }
-        } else {
-            M = (paddingTop - ((paddingTop / 5) * 3)) + bm.M(8.0f);
-            jmcVar.p0 = true;
+            bufferedReader.close();
+            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
+            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
+            try {
+                str = jSONArray.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str3 = "";
+            for (int i = 0; i < jSONArray2.length(); i++) {
+                String string = jSONArray2.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
+            }
+            cm.f3(new fmc(rvcVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    cm.f3(new sc5(rvcVar, (byte) 7));
+                    return;
+                }
+            }
+            cm.f3(new lb8((byte) 20, (Object) rvcVar, z));
         }
-        if (zc9Var.getPaddingTop() != M) {
-            this.c = true;
-            zc9Var.setPadding(0, M, 0, 0);
-            this.c = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.e.I && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.c) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
     }
 }

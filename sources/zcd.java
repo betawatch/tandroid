@@ -1,74 +1,21 @@
 // default package
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class zcd extends WindowInsetsAnimation$Callback {
-    public final pcd a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class zcd extends gr3 {
+    public final /* synthetic */ add P;
 
-    public zcd(pcd pcdVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = pcdVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zcd(add addVar, Context context) {
+        super(context);
+        this.P = addVar;
     }
 
-    public final cdd a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        cdd cddVar = (cdd) hashMap.get(windowInsetsAnimation);
-        if (cddVar == null) {
-            cddVar = new cdd(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                cddVar.a = new add(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, cddVar);
-        }
-        return cddVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            cdd a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        rdd h = rdd.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        hza e = this.a.e(a(windowInsetsAnimation), new hza(bounds));
-        e.getClass();
-        pf3.d();
-        return pf3.a(((xw5) e.b).d(), ((xw5) e.c).d());
+    @Override // gr3, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.P.y && super.onTouchEvent(motionEvent);
     }
 }

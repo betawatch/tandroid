@@ -1,62 +1,71 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class d5b extends xb9 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+public final class d5b implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final /* synthetic */ c5b c;
 
-    static {
-        String str = smc.a;
-        d = "1";
-        e = "2";
+    public d5b(c5b c5bVar, Comparable comparable, Object obj) {
+        this.c = c5bVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
-    public d5b(int i, float f) {
-        boolean z = false;
-        o7f.e("maxStars must be a positive integer", i > 0);
-        if (f >= 0.0f && f <= i) {
-            z = true;
-        }
-        o7f.e("starRating is out of range [0, maxStars]", z);
-        this.b = i;
-        this.c = f;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((d5b) obj).a);
     }
 
-    @Override // xb9
-    public final boolean b() {
-        return this.c != -1.0f;
-    }
-
-    @Override // xb9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(xb9.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
+    @Override // java.util.Map.Entry
     public final boolean equals(Object obj) {
-        if (!(obj instanceof d5b)) {
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null ? key == null : comparable.equals(key)) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null ? value == null : obj2.equals(value)) {
+                    }
+                }
+            }
             return false;
         }
-        d5b d5bVar = (d5b) obj;
-        return this.b == d5bVar.b && this.c == d5bVar.c;
+        return true;
     }
 
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+        Comparable comparable = this.a;
+        int hashCode = comparable == null ? 0 : comparable.hashCode();
+        Object obj = this.b;
+        return hashCode ^ (obj != null ? obj.hashCode() : 0);
     }
 
-    public d5b(int i) {
-        o7f.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

@@ -1,34 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wp3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ cnc c;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ wp3(cnc cncVar, String str) {
-        this.c = cncVar;
-        this.b = str;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wp3 implements ViewSwitcher.ViewFactory {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ wp3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.widget.ViewSwitcher.ViewFactory
+    public final View makeView() {
         byte b = this.a;
-        cnc cncVar = this.c;
-        String str = this.b;
+        byte b2 = 1;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                cncVar.a(str);
-                break;
+                TextView textView = new TextView((Context) obj);
+                m7c.X(textView, j6c.a9, null);
+                textView.setTextSize(1, 14.0f);
+                textView.setGravity(17);
+                textView.setLineSpacing(cm.M(2.0f), 1.0f);
+                return textView;
+            case 1:
+                TextView textView2 = new TextView((Context) obj);
+                textView2.setPadding(cm.M(16.0f), cm.M(12.0f), cm.M(16.0f), cm.M(12.0f));
+                textView2.setTextSize(1, 16.0f);
+                m7c.X(textView2, j6c.A6, null);
+                m7c.D(textView2, j6c.B6, null);
+                textView2.setMaxLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity((on6.a0 ? 5 : 3) | 1);
+                return textView2;
+            case 2:
+                TextView textView3 = new TextView((Context) obj);
+                m7c.X(textView3, j6c.x6, null);
+                textView3.setGravity(1);
+                textView3.setLineSpacing(cm.M(2.0f), 1.0f);
+                textView3.setTextSize(1, 15.0f);
+                return textView3;
             default:
-                bm.f3(new zz8((Object) cncVar, (Object) y79.c(str, bm.M(240.0f), r74.c, 0.75f, null), (byte) 20));
-                break;
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return new gs8(photoViewer.I, photoViewer.X1, photoViewer.U, new pp8(photoViewer, (byte) 0), new nt6(photoViewer, b2));
         }
-    }
-
-    public /* synthetic */ wp3(String str, cnc cncVar) {
-        this.b = str;
-        this.c = cncVar;
     }
 }

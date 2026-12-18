@@ -1,67 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q5b implements cnc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ g7b b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ cnc d;
-    public final /* synthetic */ boolean[] e;
-    public final /* synthetic */ cnc f;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-    public /* synthetic */ q5b(g7b g7bVar, int i, cnc cncVar, boolean[] zArr, cnc cncVar2) {
-        this.b = g7bVar;
-        this.c = i;
-        this.d = cncVar;
-        this.e = zArr;
-        this.f = cncVar2;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class q5b extends it8 {
+    public View c;
 
-    @Override // cnc
-    public final void a(Object obj) {
-        byte b = this.a;
-        cnc cncVar = this.f;
-        boolean[] zArr = this.e;
-        cnc cncVar2 = this.d;
-        int i = this.c;
-        g7b g7bVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                if (i > 0) {
-                    g7bVar.P();
-                }
-                if (cncVar2 != null) {
-                    cncVar2.a(bool.booleanValue() ? "paid" : "failed");
-                }
-                if (cncVar != null) {
-                    cncVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
-            default:
-                if (i > 0) {
-                    g7bVar.P();
-                }
-                if (cncVar2 != null) {
-                    cncVar2.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (cncVar != null) {
-                    cncVar.a(bool.booleanValue() ? "paid" : "failed");
-                    break;
-                }
-                break;
+    @Override // it8
+    public final void S1() {
+        View view = this.c;
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController == null) {
+            super.S1();
+            return;
         }
+        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: p5b
+            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
+            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                atomicBoolean.set((i & 8) != 0);
+            }
+        };
+        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        if (!atomicBoolean.get() && view != null) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+        }
+        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        windowInsetsController.hide(WindowInsets.Type.ime());
     }
 
-    public /* synthetic */ q5b(g7b g7bVar, boolean[] zArr, int i, cnc cncVar, cnc cncVar2) {
-        this.b = g7bVar;
-        this.e = zArr;
-        this.c = i;
-        this.d = cncVar;
-        this.f = cncVar2;
+    @Override // it8
+    public final void t2() {
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+        }
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.t2();
     }
 }

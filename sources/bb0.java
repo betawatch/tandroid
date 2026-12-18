@@ -1,53 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class bb0 {
-    public static final bb0 f = new bb0(10485760, uv7.d3, 10000, 81920, 604800000);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+    public db0 a;
+    public String b;
+    public String c;
+    public long d;
+    public byte e;
 
-    public bb0(long j, int i, int i2, int i3, long j2) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = j2;
-        this.e = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final cb0 a() {
+        db0 db0Var;
+        String str;
+        String str2;
+        if (this.e == 1 && (db0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
+            return new cb0(db0Var, str, str2, this.d);
         }
-        if (obj instanceof bb0) {
-            bb0 bb0Var = (bb0) obj;
-            if (this.a == bb0Var.a && this.b == bb0Var.b && this.c == bb0Var.c && this.d == bb0Var.d && this.e == bb0Var.e) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" rolloutVariant");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        long j2 = this.d;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
-        sb.append(this.a);
-        sb.append(", loadBatchSize=");
-        sb.append(this.b);
-        sb.append(", criticalSectionEnterTimeoutMs=");
-        sb.append(this.c);
-        sb.append(", eventCleanUpAge=");
-        sb.append(this.d);
-        sb.append(", maxBlobByteSizePerRow=");
-        return ss9.k(sb, this.e, "}");
+        if (this.b == null) {
+            sb.append(" parameterKey");
+        }
+        if (this.c == null) {
+            sb.append(" parameterValue");
+        }
+        if ((this.e & 1) == 0) {
+            sb.append(" templateVersion");
+        }
+        wzb.b(xv2.o("Missing required properties:", sb));
+        return null;
     }
 }

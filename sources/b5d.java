@@ -1,40 +1,105 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.KeyEvent;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b5d implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f5d b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class b5d extends o7d {
+    private final Path s;
+    public final RectF w;
+    public vp x;
+    public final /* synthetic */ i5d y;
 
-    public /* synthetic */ b5d(f5d f5dVar, byte b) {
-        this.a = b;
-        this.b = f5dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b5d(Activity activity, boolean z, i5d i5dVar) {
+        super(activity);
+        this.y = i5dVar;
+        this.c = new ro((int[]) null);
+        this.a = activity;
+        setSystemUiVisibility(1792);
+        cm.h2(activity);
+        OrientationHelper.cameraRotationDisabled = true;
+        if (!z) {
+            this.e = true;
+        }
+        this.s = new Path();
+        this.w = new RectF();
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        n7 n7Var;
-        byte b = this.a;
-        f5d f5dVar = this.b;
-        switch (b) {
-            case 0:
-                f5dVar.g0((String) obj);
-                break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!f5dVar.isFinished && (n7Var = f5dVar.O) != null) {
-                    if (user != null) {
-                        bm.w1(n7Var);
-                        f5dVar.n0(null, user);
-                        break;
-                    } else {
-                        bm.f3(new c5d(f5dVar, (byte) 1));
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        i5d i5dVar = this.y;
+        if (!i5dVar.H0 || getAlpha() == 0.0f) {
+            super.dispatchDraw(canvas);
+            return;
         }
+        float scaleX = i5dVar.g0.getScaleX() * i5dVar.g0.getWidth();
+        float scaleY = i5dVar.g0.getScaleY() * i5dVar.g0.getHeight();
+        float x = i5dVar.g0.getX() + ((i5dVar.g0.getWidth() - scaleX) / 2.0f);
+        float y = i5dVar.g0.getY() + ((i5dVar.g0.getHeight() - scaleY) / 2.0f);
+        canvas.save();
+        this.s.rewind();
+        RectF rectF = this.w;
+        rectF.set(x, y, scaleX + x, scaleY + y);
+        float M = cm.M(4.0f);
+        this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
+        this.s.close();
+        canvas.clipPath(this.s);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        VoIPServiceState sharedState;
+        i5d i5dVar = this.y;
+        if (i5dVar.J0 || i5dVar.H0) {
+            return false;
+        }
+        int keyCode = keyEvent.getKeyCode();
+        if (keyCode == 4 && keyEvent.getAction() == 1) {
+            i5dVar.g();
+            return true;
+        }
+        if ((keyCode != 25 && keyCode != 24) || i5dVar.s0 != 15 || (sharedState = VoIPService.getSharedState()) == null) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        sharedState.stopRinging();
+        return true;
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (this.y.o1) {
+            return;
+        }
+        super.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (Build.VERSION.SDK_INT < 33 || this.x != null) {
+            return;
+        }
+        this.x = t4.k(this, new t4d(this.y, (byte) 14));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        vp vpVar;
+        if (Build.VERSION.SDK_INT >= 33 && (vpVar = this.x) != null) {
+            t4.m(this, vpVar);
+            this.x = null;
+        }
+        super.onDetachedFromWindow();
     }
 }

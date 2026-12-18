@@ -1,27 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class hl2 implements rwa {
-    public final /* synthetic */ fl2 a;
-    public final /* synthetic */ jl2 b;
+import java.math.RoundingMode;
 
-    public hl2(jl2 jl2Var, fl2 fl2Var) {
-        this.b = jl2Var;
-        this.a = fl2Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class hl2 {
+    public final oe0 a;
+    public final rkc b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public long m;
+    public long[] n;
+    public int[] o;
+
+    public hl2(int i, oe0 oe0Var, rkc rkcVar, boolean z) {
+        int i2 = oe0Var.d;
+        this.a = oe0Var;
+        this.f = z;
+        int a = oe0Var.a();
+        boolean z2 = true;
+        if (a != 1 && a != 2) {
+            z2 = false;
+        }
+        nif.f(z2);
+        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
+        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
+        long j = oe0Var.b * 1000000;
+        long j2 = oe0Var.c;
+        String str = ovc.a;
+        this.e = ovc.g0(i2, j, j2, RoundingMode.DOWN);
+        this.b = rkcVar;
+        this.d = a == 2 ? i3 | 1650720768 : -1;
+        this.m = -1L;
+        this.n = new long[512];
+        this.o = new int[512];
+        this.g = i2;
     }
 
-    @Override // rwa
-    public final void k(int i) {
-        jl2 jl2Var = this.b;
-        jl2Var.p1 = i;
-        jl2Var.z0(true);
+    public final ufa a(int i) {
+        return new ufa((this.e / this.g) * this.o[i], this.n[i]);
     }
 
-    @Override // rwa
-    public final void p() {
-        int measuredHeight = this.b.j1.getMeasuredHeight();
-        fl2 fl2Var = this.a;
-        fl2Var.z(0 - fl2Var.getScrollX(), measuredHeight - fl2Var.getScrollY(), false);
+    public final rfa b(long j) {
+        if (this.l == 0) {
+            ufa ufaVar = new ufa(0L, this.m);
+            return new rfa(ufaVar, ufaVar);
+        }
+        int i = (int) (j / (this.e / this.g));
+        int e = ovc.e(this.o, i, true, true);
+        if (this.o[e] == i) {
+            ufa a = a(e);
+            return new rfa(a, a);
+        }
+        ufa a2 = a(e);
+        int i2 = e + 1;
+        return i2 < this.n.length ? new rfa(a2, a(i2)) : new rfa(a2, a2);
     }
 }

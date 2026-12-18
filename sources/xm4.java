@@ -1,46 +1,22 @@
 // default package
 
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xm4 implements OnSuccessListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FirebaseMessaging b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xm4 extends vm4 {
+    public final /* synthetic */ ym4 I;
 
-    public /* synthetic */ xm4(FirebaseMessaging firebaseMessaging, byte b) {
-        this.a = b;
-        this.b = firebaseMessaging;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xm4(ym4 ym4Var, Context context, e eVar, int i, int i2) {
+        super(context, eVar, i, i2);
+        this.I = ym4Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        boolean z;
-        byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
-        switch (b) {
-            case 0:
-                zac zacVar = (zac) obj;
-                if (!firebaseMessaging.f.z() || zacVar.g.a() == null) {
-                    return;
-                }
-                synchronized (zacVar) {
-                    z = zacVar.f;
-                }
-                if (z) {
-                    return;
-                }
-                zacVar.e(0L);
-                return;
-            default:
-                gm2 gm2Var = (gm2) obj;
-                if (gm2Var != null) {
-                    f5f.b(gm2Var.a);
-                    firebaseMessaging.e();
-                    return;
-                }
-                return;
-        }
+    @Override // vm4
+    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
+        this.I.e.y0(tL_exportedChatlistInvite);
     }
 }

@@ -1,21 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class twa {
-    public int a;
-    public int b;
-    public int[] c = null;
-    public byte d = 1;
-    public wmc e;
+public final /* synthetic */ class twa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hza b;
+    public final /* synthetic */ int c;
 
-    public final int a() {
-        int[] iArr = this.c;
-        return iArr != null ? iArr[iArr.length - 1] : this.b;
+    public /* synthetic */ twa(hza hzaVar, int i, byte b) {
+        this.a = b;
+        this.b = hzaVar;
+        this.c = i;
     }
 
-    public final int b() {
-        int[] iArr = this.c;
-        return iArr != null ? iArr[0] : this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        hza hzaVar = this.b;
+        switch (b) {
+            case 0:
+                hzaVar.h.scrollBy(0, i);
+                break;
+            case 1:
+                hzaVar.h.scrollBy(0, i);
+                break;
+            default:
+                hzaVar.h.scrollBy(0, i);
+                break;
+        }
     }
 }

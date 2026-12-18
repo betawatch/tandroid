@@ -1,28 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class p8f implements y9f {
-    public y9f[] a;
+import java.util.Arrays;
 
-    @Override // y9f
-    public final boolean zza(Class cls) {
-        for (y9f y9fVar : this.a) {
-            if (y9fVar.zza(cls)) {
-                return true;
-            }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class p8f {
+    public static es7 a(tf3 tf3Var, boolean z, boolean z2) {
+        es7 J0 = new ah3((byte) 15).J0(tf3Var, !z ? ax5.b : z2 ? ax5.c : null, 0);
+        if (J0 == null || J0.a.length == 0) {
+            return null;
         }
-        return false;
+        return J0;
     }
 
-    @Override // y9f
-    public final mcf zzb(Class cls) {
-        for (y9f y9fVar : this.a) {
-            if (y9fVar.zza(cls)) {
-                return y9fVar.zzb(cls);
+    public static o97 b(jd8 jd8Var) {
+        jd8Var.O(1);
+        int D = jd8Var.D();
+        long j = jd8Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                break;
             }
+            long u = jd8Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
+            }
+            jArr[i2] = u;
+            jArr2[i2] = jd8Var.u();
+            jd8Var.O(2);
+            i2++;
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        jd8Var.O((int) (j - jd8Var.b));
+        return new o97(jArr, jArr2, false);
     }
 }

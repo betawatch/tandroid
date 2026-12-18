@@ -1,39 +1,15 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.List;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class dn5 extends fi0 {
-    public int h;
-
-    @Override // da4
-    public final void b(long j, long j2, long j3, List list, bt6[] bt6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (a(this.h, elapsedRealtime)) {
-            for (int i = this.b - 1; i >= 0; i--) {
-                if (!a(i, elapsedRealtime)) {
-                    this.h = i;
-                    return;
-                }
-            }
-            vrb.a();
-        }
-    }
-
-    @Override // da4
-    public final int d() {
-        return this.h;
-    }
-
-    @Override // da4
-    public final int o() {
-        return 0;
-    }
-
-    @Override // da4
-    public final Object r() {
-        return null;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class dn5 extends qm {
+    @Override // qm, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(cm.M(-2.0f), cm.M(0.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

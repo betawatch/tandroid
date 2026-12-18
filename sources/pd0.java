@@ -1,130 +1,130 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Spannable;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class pd0 extends ReplacementSpan {
-    public final Paint a;
-    public final ImageReceiver b;
-    public final ad0 c;
-    public float d;
-    public final int e;
-    public View f;
-    public boolean h;
-    public final id n;
-    public float r;
-    public int s;
-    public boolean w;
+public final class pd0 extends FrameLayout {
+    public final xf0 a;
+    public final RadialProgress2 b;
+    public boolean c;
+    public ValueAnimator d;
+    public ValueAnimator e;
+    public final int f;
 
-    public pd0(float f, int i, View view) {
-        this.h = true;
-        this.n = new id(this, (byte) 2);
-        this.s = uv7.d4;
-        this.w = true;
-        this.e = i;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.b = imageReceiver;
-        imageReceiver.K0 = true;
-        this.c = new ad0((cyb) null);
-        imageReceiver.q0(bm.M(f));
-        this.d = f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.66f), 855638016);
-        d(view);
+    public pd0(Context context, f6c f6cVar) {
+        super(context);
+        this.f = cm.M(64.0f);
+        xf0 xf0Var = new xf0(context);
+        this.a = xf0Var;
+        xf0Var.setAspectFit(true);
+        xf0Var.setRoundRadius(cm.M(12.0f));
+        addView(xf0Var, zdf.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, f6cVar);
+        this.b = radialProgress2;
+        radialProgress2.E = 0.0f;
+        radialProgress2.setIcon(10, false, false);
+        radialProgress2.setColors(1107296256, 1107296256, -1, -1);
     }
 
-    public static void a(CharSequence charSequence, evb evbVar) {
-        if (charSequence == null || !(charSequence instanceof Spannable)) {
-            return;
-        }
-        Spannable spannable = (Spannable) charSequence;
-        for (pd0 pd0Var : (pd0[]) spannable.getSpans(0, spannable.length(), pd0.class)) {
-            pd0Var.d(evbVar);
-        }
-    }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.c) {
+            Drawable s = this.a.getImageReceiver().s();
+            boolean z = s instanceof gn;
+            final byte b = 1;
+            RadialProgress2 radialProgress2 = this.b;
+            if (z && ((gn) s).d[4] > 0) {
+                ValueAnimator valueAnimator = this.e;
+                final byte b2 = 0;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    if ((radialProgress2.c ? radialProgress2.j : radialProgress2.i).w < 1.0f) {
+                        radialProgress2.n(true, 1.0f);
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) this.e.getAnimatedValue()).floatValue(), 0.0f);
+                    this.d = ofFloat;
+                    ofFloat.addListener(new g0(this, (byte) 19));
+                    this.d.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: od0
+                        public final /* synthetic */ pd0 b;
 
-    public final void b(TLRPC.Chat chat) {
-        ad0 ad0Var = this.c;
-        ad0Var.p(chat);
-        this.b.U(chat, ad0Var, null);
-    }
+                        {
+                            this.b = this;
+                        }
 
-    public final void c(long j) {
-        int i = this.e;
-        if (j >= 0) {
-            e(oj7.s1(i).X1(Long.valueOf(j)));
-        } else {
-            b(oj7.s1(i).M0(Long.valueOf(-j)));
-        }
-    }
-
-    public final void d(View view) {
-        View view2 = this.f;
-        if (view2 != view) {
-            id idVar = this.n;
-            ImageReceiver imageReceiver = this.b;
-            if (view2 != null) {
-                view2.removeOnAttachStateChangeListener(idVar);
-                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
-                    imageReceiver.K();
+                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                            byte b3 = b2;
+                            pd0 pd0Var = this.b;
+                            switch (b3) {
+                                case 0:
+                                    pd0Var.invalidate();
+                                    break;
+                                default:
+                                    pd0Var.invalidate();
+                                    break;
+                            }
+                        }
+                    });
+                    this.d.setDuration(250L);
+                    this.d.start();
+                } else {
+                    this.c = false;
                 }
+            } else if (this.e == null) {
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.e = ofFloat2;
+                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: od0
+                    public final /* synthetic */ pd0 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                        byte b3 = b;
+                        pd0 pd0Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                pd0Var.invalidate();
+                                break;
+                            default:
+                                pd0Var.invalidate();
+                                break;
+                        }
+                    }
+                });
+                this.e.setStartDelay(250L);
+                this.e.setDuration(250L);
+                this.e.start();
             }
-            View view3 = this.f;
-            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
-                imageReceiver.I();
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                radialProgress2.E = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                radialProgress2.draw(canvas);
+                return;
             }
-            this.f = view;
-            imageReceiver.p0(view);
-            if (view != null) {
-                view.addOnAttachStateChangeListener(idVar);
+            ValueAnimator valueAnimator3 = this.e;
+            if (valueAnimator3 != null) {
+                radialProgress2.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                radialProgress2.draw(canvas);
             }
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        if (this.h) {
-            int i6 = this.s;
-            int alpha = paint.getAlpha();
-            Paint paint2 = this.a;
-            if (i6 != alpha) {
-                int alpha2 = paint.getAlpha();
-                this.s = alpha2;
-                paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.66f), gyb.p1(this.s / 255.0f, 855638016));
-            }
-            canvas.drawCircle((bm.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, bm.M(this.d) / 2.0f, paint2);
-        }
-        float f2 = 0.0f + f;
-        float M = (((i3 + i5) / 2.0f) + this.r) - (bm.M(this.d) / 2.0f);
-        float M2 = bm.M(this.d);
-        float M3 = bm.M(this.d);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(f2, M, M2, M3);
-        imageReceiver.setAlpha(this.w ? paint.getAlpha() / 255.0f : 1.0f);
-        imageReceiver.h(canvas, null);
-    }
-
-    public final void e(TLRPC.User user) {
-        ad0 ad0Var = this.c;
-        ad0Var.q(user);
-        this.b.U(user, ad0Var, null);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.d);
-    }
-
-    public pd0(int i, View view) {
-        this(18.0f, i, view);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth() / 2;
+        int height = getHeight() / 2;
+        int i5 = this.f;
+        this.b.o(width - i5, height - i5, width + i5, height + i5);
     }
 }

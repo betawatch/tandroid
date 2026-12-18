@@ -1,191 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class cr2 extends gr2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ ir2 n;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cr2 implements wvc, qr7 {
+    public final /* synthetic */ gr2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cr2(ir2 ir2Var, Context context, byte b) {
-        super(ir2Var, context);
-        this.h = b;
-        byte b2 = 2;
-        byte b3 = 3;
-        byte b4 = 5;
-        final byte b5 = 0;
-        switch (b) {
-            case 1:
-                this.n = ir2Var;
-                super(ir2Var, context);
-                akc akcVar = new akc(context, ir2Var.a, 0, false, new wq2(ir2Var, b4), new xq2(ir2Var, b4), null, ir2Var.H0);
-                this.d = akcVar;
-                akcVar.y1();
-                akc akcVar2 = this.d;
-                akcVar2.h3.r = false;
-                akcVar2.setClipToPadding(false);
-                this.d.setPadding(0, 0, 0, bm.M(60.0f) + bm.n);
-                this.d.k(new br2(this, b2));
-                this.c.addView(this.d, 0, l3f.c(-1.0f, -1));
-                a aVar = new a(context, ir2Var.H0);
-                this.a = aVar;
-                aVar.setOccupyStatusBar(false);
-                a aVar2 = this.a;
-                int i = gyb.A6;
-                izb.l(aVar2, 5, i, ir2Var.H0);
-                izb.l(this.a, 3, gyb.t8, ir2Var.H0);
-                this.a.setBackButtonImage(R.drawable.ic_ab_back);
-                izb.l(this.a, 1, gyb.s8, ir2Var.H0);
-                this.a.setTitle(ki6.M0(2131751845, null));
-                this.a.getTitleTextView().setTranslationX(-bm.M(18.0f));
-                this.a.setActionBarMenuOnItemClick(new ui2(this, (byte) 6));
-                this.c.addView(this.a, l3f.e(-1, 56, 48));
-                LinearLayout i2 = ss9.i(context, 0);
-                i2.setPadding(bm.M(7.0f), 0, bm.M(7.0f), bm.M(12.0f));
-                o61 o61Var = new o61(ir2Var.H0, context, true);
-                o61Var.e();
-                int i3 = gyb.X5;
-                o61Var.setColor(hp2.f(0.125f, gyb.u0(i3, ir2Var.H0), gyb.u0(i, ir2Var.H0)));
-                o61Var.setText(ki6.M0(2131751859, null));
-                o61Var.f();
-                if (o61Var.getBackground() != null) {
-                    Drawable background = o61Var.getBackground();
-                    cyb cybVar = ir2Var.H0;
-                    o61Var.setBackground(background);
-                    dzb o = izb.o(o61Var, true);
-                    o.d = background;
-                    o.e = null;
-                    o.f = null;
-                    if (background != null) {
-                        czb czbVar = new czb();
-                        o.e = czbVar;
-                        czbVar.c(i3, i, 3, 0.125f, cybVar);
-                        czbVar.g = izb.t(background);
-                    }
-                }
-                o61Var.setOnClickListener(new View.OnClickListener(this) { // from class: hr2
-                    public final /* synthetic */ cr2 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b6 = b5;
-                        cr2 cr2Var = this.b;
-                        switch (b6) {
-                            case 0:
-                                cr2Var.n.C1.f(false, true);
-                                break;
-                            default:
-                                cr2Var.n.C1.f(true, true);
-                                break;
-                        }
-                    }
-                });
-                i2.addView(o61Var, l3f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
-                final byte b6 = 1;
-                o61 o61Var2 = new o61(ir2Var.H0, context, true);
-                o61Var2.setText(ki6.M0(2131751861, null));
-                o61Var2.f();
-                o61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: hr2
-                    public final /* synthetic */ cr2 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b62 = b6;
-                        cr2 cr2Var = this.b;
-                        switch (b62) {
-                            case 0:
-                                cr2Var.n.C1.f(false, true);
-                                break;
-                            default:
-                                cr2Var.n.C1.f(true, true);
-                                break;
-                        }
-                    }
-                });
-                i2.addView(o61Var2, l3f.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
-                this.c.addView(i2, l3f.f(-2.0f, -1, 80, 0, 0, 0, bm.n));
-                a();
-                break;
-            default:
-                this.n = ir2Var;
-                bm.E2(this.b);
-                akc akcVar3 = new akc(context, ir2Var.a, 0, false, new wq2(ir2Var, b3), new xq2(ir2Var, b2), null, ir2Var.H0);
-                this.d = akcVar3;
-                akcVar3.y1();
-                akc akcVar4 = this.d;
-                akcVar4.h3.r = false;
-                akcVar4.setClipToPadding(false);
-                this.d.setPadding(0, 0, 0, bm.M(60.0f) + bm.n);
-                this.c.addView(ir2Var.w1, l3f.g());
-                this.c.addView(this.d, 0, l3f.c(-1.0f, -1));
-                this.c.addView(ir2Var.y1, l3f.g());
-                a aVar3 = new a(context, ir2Var.H0);
-                this.a = aVar3;
-                aVar3.setOccupyStatusBar(false);
-                izb.l(this.a, 5, gyb.A6, ir2Var.H0);
-                izb.l(this.a, 3, gyb.t8, ir2Var.H0);
-                a aVar4 = this.a;
-                boolean z = ir2Var.D1;
-                aVar4.setBackButtonImage(z ? R.drawable.ic_ab_close : R.drawable.ic_ab_back);
-                izb.l(this.a, 1, gyb.s8, ir2Var.H0);
-                this.a.setTitle(ki6.M0(2131751947, null));
-                this.a.getTitleTextView().setTranslationX(-bm.M(18.0f));
-                this.a.setActionBarMenuOnItemClick(new ui2(this, (byte) 4));
-                this.c.addView(this.a, l3f.e(-1, 56, 48));
-                this.c.addView(ir2Var.u1, l3f.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
-                s6 x = this.a.x();
-                x.setGlassMode(true);
-                x.setTranslationX(-bm.M(7.0f));
-                x.a(3, R.drawable.outline_header_search);
-                o61 o61Var3 = new o61(ir2Var.H0, getContext(), true);
-                ir2Var.o1 = o61Var3;
-                o61Var3.f();
-                ir2Var.o1.setText(ki6.M0(2131747473, null));
-                ir2Var.o1.setOnClickListener(new x81(this, (byte) 20));
-                if (z) {
-                    ir2Var.o1.setVisibility(8);
-                }
-                this.c.addView(ir2Var.o1, l3f.f(48.0f, -1, 80, bm.M(12.0f), 0, bm.M(12.0f), bm.M(12.0f) + bm.n));
-                a();
-                break;
-        }
+    @Override // qr7
+    public final void a(String str) {
+        gr2 gr2Var = this.a;
+        gr2Var.getMessagesController().M0(Long.valueOf(-gr2Var.b));
+        gr2Var.showDialog(new zq2(gr2Var.getParentActivity(), null, gr2Var.b, new py1(gr2Var, str, (byte) 10)));
     }
 
-    @Override // gr2
-    public final float b() {
-        switch (this.h) {
-            case 0:
-                return kwe.a(this.n.i1.e) * super.b();
-            default:
-                return super.b();
-        }
-    }
-
-    @Override // gr2
-    public final void c() {
-        switch (this.h) {
-            case 0:
-                super.c();
-                this.n.u1.setTranslationY(Math.max(bm.M(8.0f) + bm.m, b() + bm.M(4.0f)));
-                break;
-            default:
-                super.c();
-                break;
-        }
+    @Override // wvc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.i0((zqc) obj);
     }
 }

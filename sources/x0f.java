@@ -1,81 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class x0f {
-    public static Icon a(IconCompat iconCompat, Context context) {
-        Icon createWithBitmap;
-        switch (iconCompat.a) {
-            case -1:
-                return (Icon) iconCompat.b;
-            case 0:
-            default:
-                ji6.j("Unknown type");
-                return null;
-            case 1:
-                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
-                break;
-            case 2:
-                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
-                break;
-            case 3:
-                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
-                break;
-            case 4:
-                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
-                break;
-            case 5:
-                int i = Build.VERSION.SDK_INT;
-                Object obj = iconCompat.b;
-                if (i < 26) {
-                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
-                    break;
-                } else {
-                    createWithBitmap = q10.b((Bitmap) obj);
-                    break;
-                }
-            case 6:
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 30) {
-                    createWithBitmap = zta.d(iconCompat.j());
-                    break;
-                } else {
-                    if (context == null) {
-                        p32.c(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
-                        return null;
-                    }
-                    InputStream k = iconCompat.k(context);
-                    if (k == null) {
-                        j95.q(iconCompat.j(), "Cannot load adaptive icon from uri: ");
-                        return null;
-                    }
-                    if (i2 < 26) {
-                        createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
-                        break;
-                    } else {
-                        createWithBitmap = q10.b(BitmapFactory.decodeStream(k));
-                        break;
-                    }
-                }
+public final class x0f extends v4g {
+    private static final x0f zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private xze zzi;
+    private int zzj;
+
+    static {
+        x0f x0fVar = new x0f();
+        zzb = x0fVar;
+        v4g.e(x0f.class, x0fVar);
+    }
+
+    @Override // v4g
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        ColorStateList colorStateList = iconCompat.g;
-        if (colorStateList != null) {
-            createWithBitmap.setTintList(colorStateList);
+        if (i2 == 2) {
+            return new s6g(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", ewe.f, "zzg", "zzh", "zzi", "zzj", bt7.f});
         }
-        PorterDuff.Mode mode = iconCompat.h;
-        if (mode != IconCompat.k) {
-            createWithBitmap.setTintMode(mode);
+        if (i2 == 3) {
+            return new x0f();
         }
-        return createWithBitmap;
+        if (i2 == 4) {
+            return new vye(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

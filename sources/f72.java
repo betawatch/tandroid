@@ -2,31 +2,27 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class f72 extends rb6 {
-    public final /* synthetic */ js0 r;
+public final class f72 extends vg6 {
+    public final /* synthetic */ f52 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f72(js0 js0Var, Context context) {
+    public f72(f52 f52Var, Context context) {
         super(context);
-        this.r = js0Var;
+        this.r = f52Var;
     }
 
-    @Override // rb6
+    @Override // vg6
     public final int k(int i, View view) {
-        int topScrollOffset;
         int k = super.k(i, view);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
-        int paddingTop = chatAttachAlertPhotoLayout.Q.getPaddingTop();
-        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-        return k - (paddingTop - topScrollOffset);
+        k72 k72Var = (k72) this.r.V;
+        return k - (k72Var.j0.getPaddingTop() - (k72Var.L0 - k72Var.K0));
     }
 
-    @Override // rb6
+    @Override // vg6
     public final int m(int i) {
-        return super.m(i) << 1;
+        return super.m(i) << 2;
     }
 }

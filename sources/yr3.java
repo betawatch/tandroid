@@ -1,89 +1,109 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.ui.Dictation.DictationAsr;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yr3 extends as3 implements n03, qz2 {
-    public static final /* synthetic */ long n = cy.a.objectFieldOffset(yr3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
-    public final g03 d;
-    public final rz2 e;
-    public Object f;
-    public final Object h;
+public final class yr3 {
+    public final String a;
+    public final String[] b;
+    public volatile String[] c;
+    public volatile String[] d;
+    public volatile long e;
+    public volatile long f;
+    public long g;
+    public boolean h;
+    public int j;
+    public boolean l;
+    public boolean m;
+    public volatile float n;
+    public final Object i = new Object();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList o = new ArrayList();
+    public final HashSet p = new HashSet();
 
-    public yr3(g03 g03Var, rz2 rz2Var) {
-        super(-1);
-        this.d = g03Var;
-        this.e = rz2Var;
-        this.f = zhc.a;
-        this.h = itd.b(rz2Var.getContext());
+    public yr3(String str, String[] strArr, String[] strArr2, long j) {
+        this.a = str;
+        this.b = strArr;
+        this.c = strArr2;
+        this.e = j;
     }
 
-    @Override // n03
-    public final n03 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override // qz2
-    public final d03 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override // as3
-    public final Object i() {
-        Object obj = this.f;
-        this.f = zhc.a;
-        return obj;
-    }
-
-    @Override // qz2
-    public final void resumeWith(Object obj) {
-        Throwable a = fn9.a(obj);
-        Object js2Var = a == null ? obj : new js2(a, false);
-        rz2 rz2Var = this.e;
-        d03 context = rz2Var.getContext();
-        g03 g03Var = this.d;
-        if (g03Var.d(context)) {
-            this.f = js2Var;
-            this.c = 0;
-            g03Var.c(rz2Var.getContext(), this);
-            return;
-        }
-        y74 a2 = o1c.a();
-        if (a2.c >= 4294967296L) {
-            this.f = js2Var;
-            this.c = 0;
-            kt ktVar = a2.e;
-            if (ktVar == null) {
-                ktVar = new kt();
-                a2.e = ktVar;
+    public final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (String str2 : str.split(",")) {
+            if (sb.length() > 0) {
+                sb.append(',');
             }
-            ktVar.addLast(this);
-            return;
+            sb.append(DictationAsr.A0(this, str2));
         }
-        a2.g(true);
-        try {
-            d03 context2 = rz2Var.getContext();
-            Object c = itd.c(context2, this.h);
-            try {
-                rz2Var.resumeWith(obj);
-                while (a2.i()) {
+        return sb.toString();
+    }
+
+    public final String b() {
+        return y40.k(new StringBuilder(), this.a, ".tzf");
+    }
+
+    public final boolean c(String str) {
+        String o = DictationAsr.o(str);
+        for (String str2 : this.b) {
+            if (str2.equals(o)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final String[] d(String str) {
+        String[] strArr = this.c;
+        String[] strArr2 = this.d;
+        ArrayList arrayList = new ArrayList();
+        for (String str2 : strArr2 != null ? strArr2 : strArr) {
+            if (DictationAsr.o(str2).equals(str)) {
+                arrayList.add(str2);
+            }
+        }
+        if (strArr2 != null) {
+            ArrayList arrayList2 = new ArrayList(arrayList.size());
+            for (String str3 : strArr) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str4 = (String) obj;
+                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
+                        arrayList2.add(str4);
+                    }
                 }
-            } finally {
-                itd.a(context2, c);
             }
-        } finally {
-            try {
-            } finally {
+            if (arrayList2.isEmpty()) {
+                String z0 = DictationAsr.z0(arrayList);
+                if (z0 != null) {
+                    arrayList.remove(z0);
+                    arrayList.add(0, z0);
+                }
+            } else {
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    String str5 = (String) obj2;
+                    if (!arrayList2.contains(str5)) {
+                        arrayList2.add(str5);
+                    }
+                }
+                arrayList = arrayList2;
             }
         }
-    }
-
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + gc3.d(this.e) + ']';
-    }
-
-    @Override // as3
-    public final qz2 d() {
-        return this;
+        String[] strArr3 = DictationAsr.d[0];
+        if (DictationAsr.o(strArr3[0]).equals(str)) {
+            Collections.sort(arrayList, new i11(strArr3, (byte) 3));
+        }
+        return (String[]) arrayList.toArray(new String[0]);
     }
 }

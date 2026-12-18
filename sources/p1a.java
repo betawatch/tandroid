@@ -1,65 +1,58 @@
 // default package
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class p1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final Runnable b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class p1a implements u4c {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ TL_iv.pageTableCell e;
 
-    public /* synthetic */ p1a(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public p1a(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    break;
-                } catch (Exception e) {
-                    d4f.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                break;
-            case 3:
-                Deque deque = (Deque) en7.b.get();
-                n7f.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                }
-                break;
-            default:
-                en7.b.set(new ArrayDeque());
-                runnable.run();
-                break;
-        }
+    @Override // u4c, cv7
+    public final Layout a() {
+        return this.a;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
-        }
+    @Override // u4c
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // u4c
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // u4c
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override // u4c
+    public final CharSequence getText() {
+        return k1c.h(this.e);
+    }
+
+    @Override // u4c
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // u4c
+    public final int getY() {
+        return this.c;
     }
 }

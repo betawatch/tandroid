@@ -1,26 +1,29 @@
 // default package
 
-import android.util.LruCache;
+import android.content.Context;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class xqf extends LruCache {
-    public final /* synthetic */ j07 a;
+public final class xqf implements pqf {
+    public final ArrayList a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xqf(j07 j07Var) {
-        super(20);
-        this.a = j07Var;
+    public xqf(Context context, kqf kqfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        kqfVar.getClass();
+        arrayList.add(new trf(context, kqfVar));
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            n7f.h(arrayList);
-            arrayList.add(num);
+    @Override // pqf
+    public final void a(iga igaVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((pqf) obj).a(igaVar);
         }
     }
 }

@@ -1,58 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Timer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class s24 extends gg9 {
-    public boolean g3;
-    public boolean h3;
-    public final /* synthetic */ p54 i3;
+public final class s24 extends p24 {
+    public qj9 i;
+    public qj9 j;
+    public int k;
+    public final hn l;
+    public Timer m;
+    public final xrb n;
+    public final ArrayList o;
+    public final /* synthetic */ t24 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s24(p54 p54Var, Context context) {
-        super(context, null);
-        this.i3 = p54Var;
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        iz2 e = iz2.e();
-        p54 p54Var = this.i3;
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, p54Var.i0, p54Var.h2, this.o2);
-    }
-
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        p54 p54Var = this.i3;
-        if (p54Var.r0 && p54Var.o0.H > 1) {
-            this.g3 = true;
-            p54Var.j0.g1(0, 0);
-            p54Var.p0.setVisibility(0);
-            p54Var.q0.k(0, 0);
-            p54Var.r0 = false;
-            this.g3 = false;
+    public s24(t24 t24Var) {
+        super(t24Var);
+        ArrayList arrayList;
+        this.p = t24Var;
+        this.i = new qj9(t24Var);
+        this.j = new qj9(t24Var);
+        this.l = new hn(t24Var);
+        this.n = new xrb(t24Var);
+        this.o = new ArrayList();
+        this.a = (byte) 3;
+        this.b = cm.M(44.0f);
+        this.c = cm.M(36.0f);
+        v24 v24Var = t24Var.f;
+        int i = v24.B1;
+        ArrayList arrayList2 = l47.d0(v24Var.a).h;
+        int i2 = 0;
+        while (true) {
+            int min = Math.min(arrayList2.size(), 8);
+            arrayList = this.o;
+            if (i2 >= min) {
+                break;
+            }
+            arrayList.add(vk9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
+            i2++;
         }
-        super.onLayout(z, i, i2, i3, i4);
-        p54Var.k(true);
+        Collections.sort(arrayList, new a43((byte) 15));
+        if (!this.o.isEmpty()) {
+            this.i.e((vk9) this.o.get(this.k));
+        }
+        this.l.e(true, 1.0f);
     }
 
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.h3) {
-            return;
+    @Override // p24
+    public final void a(Canvas canvas, float f, float f2) {
+        float M = f2 - cm.M(4.0f);
+        float f3 = (int) f;
+        float f4 = (int) M;
+        float f5 = this.b;
+        float f6 = (int) (f + f5);
+        float f7 = (int) (M + f5);
+        RectF rectF = this.f;
+        rectF.set(f3, f4, f6, f7);
+        float a = this.g.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        int i = (int) rectF.left;
+        int i2 = (int) rectF.top;
+        int i3 = (int) rectF.right;
+        int i4 = (int) rectF.bottom;
+        xrb xrbVar = this.n;
+        xrbVar.setBounds(i, i2, i3, i4);
+        xrbVar.draw(canvas);
+        float M2 = cm.M(30.0f);
+        Rect rect = cm.Q;
+        float f8 = M2 / 2.0f;
+        rect.set((int) (rectF.centerX() - f8), (int) (rectF.centerY() - f8), (int) (rectF.centerX() + f8), (int) (rectF.centerY() + f8));
+        float e = this.l.e(false, 1.0f);
+        this.j.c(rect);
+        this.i.c(rect);
+        if (e == 1.0f) {
+            this.i.a(canvas);
+        } else {
+            canvas.save();
+            float f9 = 1.0f - e;
+            canvas.scale(f9, f9, rectF.centerX(), rectF.top);
+            qj9 qj9Var = this.j;
+            qj9Var.h = f9;
+            qj9Var.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e, e, rectF.centerX(), rectF.bottom);
+            qj9 qj9Var2 = this.i;
+            qj9Var2.h = e;
+            qj9Var2.a(canvas);
+            canvas.restore();
         }
-        this.i3.o0.f();
-        this.h3 = true;
+        canvas.restore();
     }
 
-    @Override // gg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3) {
-            return;
+    @Override // p24
+    public final void b(boolean z) {
+        this.i.b(z);
+        this.j.b(z);
+        Timer timer = this.m;
+        if (timer != null) {
+            timer.cancel();
+            this.m = null;
         }
-        super.requestLayout();
+        if (z) {
+            Timer timer2 = new Timer();
+            this.m = timer2;
+            timer2.schedule(new r24(this, (byte) 0), 2000L, 2000L);
+        }
     }
 }

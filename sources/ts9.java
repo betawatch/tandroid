@@ -1,14 +1,36 @@
 // default package
 
-import android.text.StaticLayout;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ts9 {
-    public StaticLayout a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public float f;
+public final class ts9 extends c8 {
+    public final int e0;
+    public long f0;
+    public rs9 g0;
+
+    public ts9(int i, f6c f6cVar, Context context) {
+        super(0, f6cVar, context, false, false);
+        this.e0 = i;
+        setPadding(cm.M(18.0f), 0, cm.M(18.0f), 0);
+        c(j6c.y8, j6c.z8);
+        setIconColor(-1);
+        this.c.setTranslationX(cm.M(2.0f));
+        this.c.setScaleX(1.2f);
+        this.c.setScaleY(1.2f);
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new jd(this, (byte) 15));
+    }
+
+    @Override // c8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = cm.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    }
 }

@@ -1,95 +1,43 @@
 // default package
 
 import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import android.text.TextUtils;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ia3 {
-    public static final /* synthetic */ int i = 0;
-    public final Uri a;
-    public final byte b;
-    public final byte[] c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final String g;
-    public final byte h;
+public final class ia3 implements nd8 {
+    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
-    static {
-        oz6.a("media3.datasource");
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ia3(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        o7f.f(j >= 0);
-        o7f.f(j >= 0);
-        o7f.f(j2 > 0 || j2 == -1);
-        uri.getClass();
-        this.a = uri;
-        this.b = i2;
-        this.c = (bArr == null || bArr.length == 0) ? null : bArr;
-        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
-        this.e = j;
-        this.f = j2;
-        this.g = str;
-        this.h = i3;
-    }
-
-    public final ha3 a() {
-        ha3 ha3Var = new ha3();
-        ha3Var.a = this.a;
-        ha3Var.b = this.b;
-        ha3Var.c = this.c;
-        ha3Var.d = this.d;
-        ha3Var.e = this.e;
-        ha3Var.f = this.f;
-        ha3Var.g = this.g;
-        ha3Var.h = this.h;
-        return ha3Var;
-    }
-
-    public final ia3 b(long j) {
-        long j2 = this.f;
-        long j3 = j2 != -1 ? j2 - j : -1L;
-        if (j == 0 && j2 == j3) {
-            return this;
-        }
-        return new ia3(this.a, this.b, this.c, this.d, this.e + j, j3, this.g, this.h);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("DataSpec[");
-        byte b = this.b;
-        if (b == 1) {
-            str = "GET";
-        } else if (b == 2) {
-            str = "POST";
-        } else {
-            if (b != 3) {
-                vrb.a();
-                return null;
+    @Override // nd8
+    public final Object b1(Uri uri, mb3 mb3Var) {
+        String readLine = new BufferedReader(new InputStreamReader(mb3Var, StandardCharsets.UTF_8)).readLine();
+        try {
+            Matcher matcher = a.matcher(readLine);
+            if (!matcher.matches()) {
+                throw md8.b("Couldn't parse timestamp: " + readLine, null);
             }
-            str = "HEAD";
+            String group = matcher.group(1);
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+            long time = simpleDateFormat.parse(group).getTime();
+            if (!"Z".equals(matcher.group(2))) {
+                long j = "+".equals(matcher.group(4)) ? 1L : -1L;
+                long parseLong = Long.parseLong(matcher.group(5));
+                String group2 = matcher.group(7);
+                time -= (((parseLong * 60) + (TextUtils.isEmpty(group2) ? 0L : Long.parseLong(group2))) * 60000) * j;
+            }
+            return Long.valueOf(time);
+        } catch (ParseException e) {
+            throw md8.b(null, e);
         }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.e);
-        sb.append(", ");
-        sb.append(this.f);
-        sb.append(", ");
-        sb.append(this.g);
-        sb.append(", ");
-        return ss9.k(sb, this.h, "]");
-    }
-
-    public ia3(long j, Uri uri) {
-        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
     }
 }

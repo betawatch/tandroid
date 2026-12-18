@@ -1,66 +1,54 @@
 // default package
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class sxa extends zp {
+    public final /* synthetic */ qxa c;
+    public final /* synthetic */ m0b d;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class sxa {
-    public final SocketFactory a;
-    public final ua b;
-    public final short c;
-    public final int d;
-    public final short e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public sxa(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = uaVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public sxa(m0b m0bVar, qxa qxaVar) {
+        this.d = m0bVar;
+        this.c = qxaVar;
     }
 
-    public final Socket a(InetAddress[] inetAddressArr) {
-        s9d s9dVar = new s9d();
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        int i = 0;
-        qd qdVar = null;
-        int i2 = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = i2 + this.e;
-                qd qdVar2 = new qd(i4, (byte) 16);
-                arrayList.add(new rxa(s9dVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, qdVar, qdVar2));
-                qdVar = qdVar2;
-                i2 = i4;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0034, code lost:
+    
+        if (r3.getAdapter().d(r9) != 2) goto L11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x001a, code lost:
+    
+        if (r3.d(r9) == 2) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x0036, code lost:
+    
+        r1 = 1;
+     */
+    @Override // zp
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(int i) {
+        qxa qxaVar = this.c;
+        int i2 = qxaVar.s.J;
+        gn9 adapter = qxaVar.h.getAdapter();
+        m0b m0bVar = this.d;
+        g0b g0bVar = m0bVar.n;
+        bza bzaVar = m0bVar.H;
+        if (adapter != g0bVar) {
+            int B1 = m0bVar.B1(qxaVar.h.getAdapter());
+            txa txaVar = qxaVar.h;
+            if (B1 == -1) {
+                if (txaVar.getAdapter() != bzaVar) {
+                    i2 = qxaVar.s.J;
+                } else if (qxaVar.h.getAdapter() == bzaVar && m0bVar.g1[5].a.isEmpty()) {
+                    i2 = qxaVar.s.J;
+                } else {
+                    rxa rxaVar = qxaVar.s;
+                    rxaVar.z1();
+                    i2 = rxaVar.R.get(i);
+                }
             }
         }
-        s9dVar.b = arrayList;
-        s9dVar.a = new CountDownLatch(((ArrayList) s9dVar.b).size());
-        ArrayList arrayList2 = (ArrayList) s9dVar.b;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((rxa) obj).start();
-        }
-        ((CountDownLatch) s9dVar.a).await();
-        Socket socket = (Socket) s9dVar.c;
-        if (socket != null) {
-            return socket;
-        }
-        Exception exc = (Exception) s9dVar.d;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new y9d(44, "No viable interface to connect");
+        return Math.min(i2, qxaVar.s.J);
     }
 }

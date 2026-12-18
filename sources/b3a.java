@@ -1,40 +1,100 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class b3a extends c3a {
-    public final /* synthetic */ TLRPC.Chat b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class b3a extends ujb {
+    public float d;
+    public final Paint f;
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public int e = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b3a(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    public b3a(boolean z) {
+        if (z) {
+            this.f = new Paint(1);
+        }
     }
 
-    @Override // c3a
-    public final String a() {
-        return ki6.M0(2131754814, null);
+    @Override // ujb
+    public final void b(int i) {
+        Paint paint = this.f;
+        if (paint != null) {
+            paint.setColor(i);
+        }
     }
 
-    @Override // c3a
-    public final String b() {
-        return this.b.title;
+    @Override // ujb
+    public final void c(boolean z) {
+        this.a = z;
     }
 
-    @Override // c3a
-    public final void c(e eVar) {
-        eVar.presentFragment(gw1.da(-this.b.id));
+    @Override // ujb
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
     }
 
-    @Override // c3a
-    public final void d(ImageReceiver imageReceiver) {
-        ad0 ad0Var = new ad0((cyb) null);
-        TLRPC.Chat chat = this.b;
-        ad0Var.p(chat);
-        imageReceiver.U(chat, ad0Var, null);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.f;
+        if (paint == null) {
+            paint = j6c.a2;
+        }
+        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
+        canvas.drawCircle(cm.M(6.0f), cm.M(this.a ? 8.0f : 9.0f), cm.M(4.0f), paint);
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = this.d;
+            int i = this.e;
+            float f2 = ((i * j) / 400.0f) + f;
+            this.d = f2;
+            if (i > 0 && f2 >= 1.0f) {
+                this.e = -1;
+                this.d = 1.0f;
+            } else if (i < 0 && f2 <= 0.0f) {
+                this.e = 1;
+                this.d = 0.0f;
+            }
+            a();
+        }
+    }
+
+    @Override // ujb
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cm.M(10.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cm.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

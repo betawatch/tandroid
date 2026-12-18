@@ -1,33 +1,33 @@
 // default package
 
-import java.util.AbstractMap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class dwf extends zmf {
-    public final /* synthetic */ pwf h;
+public final class dwf extends c4 {
+    public static final Parcelable.Creator<dwf> CREATOR = new cqf((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dwf(pwf pwfVar) {
-        super((byte) 2);
-        this.h = pwfVar;
+    public dwf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        pwf pwfVar = this.h;
-        thf.a(i, pwfVar.r ? 1 : 0);
-        Object[] objArr = pwfVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.l(parcel, 1, this.a);
+        hkf.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        hkf.l(parcel, 3, this.c);
+        hkf.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        hkf.s(parcel, r);
     }
 }

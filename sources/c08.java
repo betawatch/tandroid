@@ -1,38 +1,42 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class c08 implements OnBackAnimationCallback {
-    public final /* synthetic */ vv4 a;
-    public final /* synthetic */ vv4 b;
-    public final /* synthetic */ tv4 c;
-    public final /* synthetic */ tv4 d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c08 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e08 b;
+    public final /* synthetic */ long c;
 
-    public c08(vv4 vv4Var, vv4 vv4Var2, tv4 tv4Var, tv4 tv4Var2) {
-        this.a = vv4Var;
-        this.b = vv4Var2;
-        this.c = tv4Var;
-        this.d = tv4Var2;
+    public /* synthetic */ c08(e08 e08Var, long j, byte b) {
+        this.a = b;
+        this.b = e08Var;
+        this.c = j;
     }
 
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new qe0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new qe0(backEvent));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        e08 e08Var = this.b;
+        switch (b) {
+            case 0:
+                e08Var.a.presentFragment(zw1.ka(j));
+                break;
+            case 1:
+                e08Var.a.presentFragment(ProfileActivity.i3(j));
+                break;
+            default:
+                pz7 pz7Var = e08Var.a;
+                Activity parentActivity = pz7Var.getParentActivity();
+                int i = j6c.oj;
+                f6c f6cVar = e08Var.b;
+                w41 v = d51.v(parentActivity, pz7Var, null, 1, this.c, 1, j6c.u0(i, f6cVar), j6c.u0(j6c.qj, f6cVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                break;
+        }
     }
 }

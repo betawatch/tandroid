@@ -1,22 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qn4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
-    public float g;
-    public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final /* synthetic */ rn4 l;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public qn4(rn4 rn4Var) {
-        this.l = rn4Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qn4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wn4 b;
+
+    public /* synthetic */ qn4(wn4 wn4Var, byte b) {
+        this.a = b;
+        this.b = wn4Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wn4 wn4Var = this.b;
+        switch (b) {
+            case 0:
+                if (wn4Var.G0 == animator) {
+                    wn4Var.G0 = null;
+                    break;
+                }
+                break;
+            default:
+                wn4Var.c0 = wn4Var.h0;
+                wn4Var.g0 = wn4Var.k0;
+                wn4Var.d0 = wn4Var.i0;
+                wn4Var.e0 = wn4Var.j0;
+                wn4Var.h0 = -1;
+                wn4Var.i0 = -1;
+                wn4Var.j0 = -1;
+                wn4Var.k0 = -1;
+                break;
+        }
     }
 }

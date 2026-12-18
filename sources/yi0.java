@@ -1,193 +1,142 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.ui.web.HttpGetFileTask;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class yi0 {
-    public static yi0 m;
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public String f;
-    public boolean h;
-    public boolean j;
-    public float k;
-    public HttpGetFileTask l;
-    public boolean g = true;
-    public final wi0 i = new wi0(this, (byte) 0);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class yi0 extends Drawable {
+    public TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final float e;
+    public float f;
+    public float g;
+    public final RectF h;
+    public ValueAnimator i;
 
     public yi0() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("beta", 0);
-        this.a = sharedPreferences.getString("version", null);
-        this.b = sharedPreferences.getInt("versionCode", 0);
-        this.c = sharedPreferences.getString("changelog", null);
-        this.d = sharedPreferences.getString("path", null);
-        this.e = sharedPreferences.getLong("lastCheck", 0L);
-        if (d() >= this.b || !(TextUtils.isEmpty(this.d) || new File(this.d).exists())) {
-            this.a = null;
-            this.b = 0;
-            this.d = null;
-            this.c = null;
-            this.e = 0L;
-            f();
-        }
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = 1.0f;
+        this.f = 0.0f;
+        this.g = 1.0f;
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public static String c() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return "";
-        }
-    }
-
-    public static int d() {
-        try {
-            return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
-        } catch (Exception e) {
-            cg4.g(e, true);
-            return 0;
-        }
-    }
-
-    public static yi0 e() {
-        yi0 yi0Var = m;
-        if (yi0Var != null) {
-            return yi0Var;
-        }
-        yi0 yi0Var2 = new yi0();
-        m = yi0Var2;
-        return yi0Var2;
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        long j;
-        if (this.h) {
-            return;
-        }
-        if (this.g) {
-            z = true;
+    public final void a(boolean z, float f) {
+        float max = Math.max(Math.min(f, 1.0f), 0.0f);
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
         }
         if (!z) {
-            long currentTimeMillis = System.currentTimeMillis() - this.e;
-            if (a.x) {
-                j = 86400000;
-            } else {
-                boolean z2 = o21.a;
-                j = 1200000;
-            }
-            if (currentTimeMillis < j) {
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            }
-        }
-        this.h = true;
-        this.g = false;
-        new ap5(new y0(this, runnable, (byte) 4)).execute("null");
-    }
-
-    public final void b(boolean z) {
-        if (this.j || !TextUtils.isEmpty(this.d)) {
+            this.g = max;
+            invalidateSelf();
             return;
         }
-        final byte b = 1;
-        this.j = true;
-        this.k = 0.0f;
-        final byte b2 = 0;
-        uv7.e().k(uv7.W4, new Object[0]);
-        if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new cnc(this) { // from class: xi0
-                public final /* synthetic */ yi0 b;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.g, max);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new f0(this, (byte) 14));
+        this.i.addListener(new v7(this, max, (byte) 1));
+        this.i.setInterpolator(i83.h);
+        this.i.setDuration(200L);
+        this.i.start();
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override // cnc
-                public final void a(Object obj) {
-                    byte b3 = b2;
-                    yi0 yi0Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
-                            break;
-                        default:
-                            yi0Var.k = ((Float) obj).floatValue();
-                            uv7.e().k(uv7.W4, new Object[0]);
-                            break;
-                    }
-                }
-            }, new cnc(this) { // from class: xi0
-                public final /* synthetic */ yi0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // cnc
-                public final void a(Object obj) {
-                    byte b3 = b;
-                    yi0 yi0Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
-                            break;
-                        default:
-                            yi0Var.k = ((Float) obj).floatValue();
-                            uv7.e().k(uv7.W4, new Object[0]);
-                            break;
-                    }
-                }
-            }).setOverrideExtension("apk");
-            this.l = overrideExtension;
-            overrideExtension.execute(this.f);
-        } else if (z) {
-            this.j = false;
-        } else {
-            a(new wi0(this, (byte) 1), true);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (getBounds() != null) {
+            int i = getBounds().left;
+            int i2 = getBounds().top + ((int) this.f);
+            int width = getBounds().width();
+            int height = getBounds().height();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY() + ((int) this.f);
+            TextPaint textPaint = this.a;
+            Paint paint = this.d;
+            Paint paint2 = this.c;
+            Paint paint3 = this.b;
+            if (textPaint != null) {
+                int color = textPaint.getColor();
+                paint3.setColor(color);
+                paint2.setColor(color);
+                paint.setColor(color);
+            }
+            float f = this.e;
+            if (f != 1.0f) {
+                canvas.save();
+                canvas.scale(f, f, centerX, centerY);
+            }
+            paint3.setStrokeWidth(cm.O(1.1f));
+            float f2 = i;
+            float f3 = width;
+            float O = (((f3 - cm.O(16.33f)) / 2.0f) + f2) - cm.O(1.33f);
+            float f4 = i2;
+            float f5 = height;
+            float O2 = ((f5 - cm.O(10.33f)) / 2.0f) + f4;
+            float O3 = (((cm.O(16.33f) + f3) / 2.0f) + f2) - cm.O(1.33f);
+            float O4 = ((cm.O(10.33f) + f5) / 2.0f) + f4;
+            RectF rectF = this.h;
+            rectF.set(O, O2, O3, O4);
+            canvas.drawRoundRect(rectF, cm.O(2.33f), cm.O(2.33f), paint3);
+            rectF.set((((f3 - cm.O(13.0f)) / 2.0f) + f2) - cm.O(1.66f), ((f5 - cm.O(7.33f)) / 2.0f) + f4, Math.max(cm.O(1.1f), cm.O(13.0f) * this.g) + ((((f3 - cm.O(13.0f)) / 2.0f) + f2) - cm.O(1.66f)), ((cm.O(7.33f) + f5) / 2.0f) + f4);
+            canvas.drawRoundRect(rectF, cm.O(0.83f), cm.O(0.83f), paint);
+            float f6 = centerY;
+            rectF.set((((cm.O(17.5f) + f3) - cm.O(4.66f)) / 2.0f) + f2, f6 - cm.O(2.65f), ((cm.O(4.66f) + (cm.O(17.5f) + f3)) / 2.0f) + f2, cm.O(2.65f) + f6);
+            canvas.drawArc(rectF, -90.0f, 180.0f, false, paint2);
+            if (f != 1.0f) {
+                canvas.restore();
+            }
         }
     }
 
-    public final void f() {
-        SharedPreferences.Editor edit = a.b.getSharedPreferences("beta", 0).edit();
-        if (TextUtils.isEmpty(this.a)) {
-            edit.remove("version");
-        } else {
-            edit.putString("version", this.a);
-        }
-        if (TextUtils.isEmpty(this.c)) {
-            edit.remove("changelog");
-        } else {
-            edit.putString("changelog", this.c);
-        }
-        int i = this.b;
-        if (i == 0) {
-            edit.remove("versionCode");
-        } else {
-            edit.putInt("versionCode", i);
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            edit.remove("path");
-        } else {
-            edit.putString("path", this.d);
-        }
-        long j = this.e;
-        if (j == 0) {
-            edit.remove("lastCheck");
-        } else {
-            edit.putLong("lastCheck", j);
-        }
-        edit.apply();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cm.M(this.e * 24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cm.M(this.e * 24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+        this.d.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+    }
+
+    public yi0(float f, int i) {
+        this();
+        a(false, f);
+        this.b.setColor(-1);
+        this.c.setColor(-1);
+        this.d.setColor(i);
+        this.e = 1.3f;
+        invalidateSelf();
     }
 }

@@ -1,45 +1,26 @@
 // default package
 
-import java.util.Arrays;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class k64 {
-    public final o64 a;
-    public final byte[] b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class k64 extends tg5 {
+    public final /* synthetic */ i84 Q;
 
-    public k64(o64 o64Var, byte[] bArr) {
-        if (o64Var == null) {
-            bbd.f("encoding is null");
-            throw null;
-        }
-        if (bArr == null) {
-            bbd.f("bytes is null");
-            throw null;
-        }
-        this.a = o64Var;
-        this.b = bArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k64(i84 i84Var) {
+        super(8);
+        this.Q = i84Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // nn9
+    public final void u0(RecyclerView recyclerView, zn9 zn9Var, int i) {
+        try {
+            x14 x14Var = new x14((byte) 2, recyclerView.getContext(), this);
+            x14Var.a = i;
+            v0(x14Var);
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        if (!(obj instanceof k64)) {
-            return false;
-        }
-        k64 k64Var = (k64) obj;
-        if (this.a.equals(k64Var.a)) {
-            return Arrays.equals(this.b, k64Var.b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
-    }
-
-    public final String toString() {
-        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
     }
 }

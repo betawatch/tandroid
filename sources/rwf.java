@@ -1,40 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class rwf {
-    public static final el6 a = new el6("MediaSessionUtils", null);
+public final class rwf extends v4g {
+    private static final rwf zzb;
+    private int zzd;
+    private boolean zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private kyf zzi;
+    private int zzj;
+    private boolean zzk;
 
-    public static ArrayList a(z8e z8eVar) {
-        try {
-            Parcel T = z8eVar.T(z8eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(gv7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", z8e.class.getSimpleName()};
-            el6 el6Var = a;
-            Log.e(el6Var.a, el6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    static {
+        rwf rwfVar = new rwf();
+        zzb = rwfVar;
+        v4g.e(rwf.class, rwfVar);
     }
 
-    public static int[] b(z8e z8eVar) {
-        try {
-            Parcel T = z8eVar.T(z8eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", z8e.class.getSimpleName()};
-            el6 el6Var = a;
-            Log.e(el6Var.a, el6Var.d("Unable to call %s on %s.", objArr), e);
+    @Override // v4g
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new s6g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", bt7.n, "zzg", jsf.s, "zzh", c5g.n, "zzi", "zzj", ipf.s, "zzk"});
+        }
+        if (i2 == 3) {
+            return new rwf();
+        }
+        if (i2 == 4) {
+            return new vye(zzb);
+        }
+        if (i2 != 5) {
             return null;
         }
+        return zzb;
     }
 }

@@ -1,18 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jr6 implements fw4 {
-    public final /* synthetic */ xl4 a;
-    public final /* synthetic */ Object b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public jr6(xl4 xl4Var, Object obj) {
-        this.a = xl4Var;
-        this.b = obj;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jr6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kr6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ String d;
+
+    public /* synthetic */ jr6(kr6 kr6Var, String str, String str2, byte b) {
+        this.a = b;
+        this.b = kr6Var;
+        this.c = str;
+        this.d = str2;
     }
 
-    @Override // fw4
-    public final Object apply(Object obj) {
-        return ((fw4) this.a.b).apply(obj);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                cm.f3(new gr6(this.b, tL_error, this.c, this.d, tLObject));
+                break;
+            default:
+                cm.f3(new gr6(this.b, tL_error, tLObject, this.c, this.d));
+                break;
+        }
     }
 }

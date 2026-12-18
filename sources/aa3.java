@@ -1,7 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface aa3 {
-    ca3 createDataSource();
+public final class aa3 implements xn4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public final pa5 i;
+    public final z47 j;
+    public final tb9 k;
+    public final List l;
+    public final uz5 m;
+
+    public aa3(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, tb9 tb9Var, pa5 pa5Var, z47 z47Var, ArrayList arrayList, List list) {
+        uz5 q;
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = z;
+        this.e = j4;
+        this.f = j5;
+        this.g = j6;
+        this.h = j7;
+        this.k = tb9Var;
+        this.i = pa5Var;
+        this.j = z47Var;
+        this.l = arrayList;
+        if (list == null) {
+            xu4 xu4Var = uz5.b;
+            q = hp9.e;
+        } else {
+            q = uz5.q(list);
+        }
+        this.m = q;
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        Uri uri = ((wn6) kcf.c(list)).a;
+    }
+
+    @Override // xn4
+    public final Object a(List list) {
+        int i;
+        long j;
+        LinkedList linkedList = new LinkedList(list);
+        Collections.sort(linkedList);
+        linkedList.add(new rub(-1, -1, -1));
+        ArrayList arrayList = new ArrayList();
+        long j2 = 0;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.l.size()) {
+                break;
+            }
+            rub rubVar = (rub) linkedList.peek();
+            rubVar.getClass();
+            if (rubVar.a != i2) {
+                long c = c(i2);
+                if (c != -9223372036854775807L) {
+                    j2 += c;
+                }
+            } else {
+                em8 b = b(i2);
+                List list2 = b.c;
+                rub rubVar2 = (rub) linkedList.poll();
+                rubVar2.getClass();
+                int i3 = rubVar2.a;
+                ArrayList arrayList2 = new ArrayList();
+                while (true) {
+                    int i4 = rubVar2.b;
+                    ia iaVar = (ia) list2.get(i4);
+                    List list3 = iaVar.c;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (true) {
+                        arrayList3.add((vr9) list3.get(rubVar2.c));
+                        rubVar2 = (rub) linkedList.poll();
+                        rubVar2.getClass();
+                        i = rubVar2.a;
+                        j = j2;
+                        if (i != i3 || rubVar2.b != i4) {
+                            break;
+                        }
+                        j2 = j;
+                    }
+                    arrayList2.add(new ia(iaVar.a, iaVar.b, arrayList3, iaVar.d, iaVar.e, iaVar.f));
+                    if (i != i3) {
+                        break;
+                    }
+                    j2 = j;
+                }
+                linkedList.addFirst(rubVar2);
+                arrayList.add(new em8(b.a, b.b - j, arrayList2, b.d));
+                j2 = j;
+            }
+            i2++;
+        }
+        long j3 = j2;
+        long j4 = this.b;
+        return new aa3(this.a, j4 != -9223372036854775807L ? j4 - j3 : -9223372036854775807L, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
+    }
+
+    public final em8 b(int i) {
+        return (em8) this.l.get(i);
+    }
+
+    public final long c(int i) {
+        long j;
+        long j2;
+        List list = this.l;
+        if (i == list.size() - 1) {
+            j = this.b;
+            if (j == -9223372036854775807L) {
+                return -9223372036854775807L;
+            }
+            j2 = ((em8) list.get(i)).b;
+        } else {
+            j = ((em8) list.get(i + 1)).b;
+            j2 = ((em8) list.get(i)).b;
+        }
+        return j - j2;
+    }
+
+    public final long d(int i) {
+        return ovc.X(c(i));
+    }
 }

@@ -1,96 +1,132 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class it3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lt3 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ db7 d;
+public final /* synthetic */ class it3 implements xs3, sn5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ it3(lt3 lt3Var, TLRPC.Document document, db7 db7Var, byte b) {
-        this.a = b;
-        this.b = lt3Var;
-        this.c = document;
-        this.d = db7Var;
+    public /* synthetic */ it3(int i, Object obj, boolean z) {
+        this.c = obj;
+        this.a = i;
+        this.b = z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
-    @Override // java.lang.Runnable
+    @Override // sn5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) this.c;
+        boolean[] zArr = privacyControlActivity.J;
+        int i = privacyControlActivity.Y;
+        int i2 = this.a;
+        boolean z3 = this.b;
+        int i3 = 0;
+        if (i2 == i) {
+            privacyControlActivity.M = arrayList;
+            zArr[privacyControlActivity.N] = z3 && z2;
+            while (i3 < privacyControlActivity.M.size()) {
+                privacyControlActivity.L.remove(privacyControlActivity.M.get(i3));
+                i3++;
+            }
+        } else {
+            boolean[] zArr2 = privacyControlActivity.I;
+            byte b = privacyControlActivity.N;
+            zArr2[b == 2 ? (char) 0 : (char) 1] = z;
+            zArr[b] = z3 && z2;
+            privacyControlActivity.L = arrayList;
+            while (i3 < privacyControlActivity.L.size()) {
+                privacyControlActivity.M.remove(privacyControlActivity.L.get(i3));
+                i3++;
+            }
+        }
+        privacyControlActivity.W0();
+        privacyControlActivity.a.f();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x012a, code lost:
+    
+        if (r10 >= 1000) goto L69;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x0145, code lost:
+    
+        if (((java.lang.String) r3.c).equals((java.lang.String) r10.c) != false) goto L71;
+     */
+    @Override // xs3
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        byte b;
-        TLRPC.Document F0;
-        TLRPC.Document F02;
-        byte b2 = this.a;
-        db7 db7Var = this.d;
-        TLRPC.Document document = this.c;
-        lt3 lt3Var = this.b;
-        byte b3 = 1;
-        switch (b2) {
-            case 0:
-                ArrayList arrayList = lt3Var.I;
-                ArrayList arrayList2 = lt3Var.H;
-                int i = 0;
-                while (true) {
-                    if (i < arrayList.size()) {
-                        db7 db7Var2 = (db7) arrayList.get(i);
-                        if (db7Var2 == null || (F02 = db7Var2.F0()) == null || F02.id != document.id) {
-                            i++;
-                        } else {
-                            b = 1;
-                        }
-                    } else {
-                        b = 0;
-                    }
+    public final void d(int i, long j, float[] fArr) {
+        String str;
+        qt3 qt3Var = (qt3) this.c;
+        int i2 = this.a;
+        boolean z = this.b;
+        if (qt3Var.i || i2 != qt3Var.s) {
+            return;
+        }
+        if (fArr != null && DictationAsr.O()) {
+            qt3Var.d.f(DictationLid.d, fArr, i);
+        }
+        ys3 n = DictationLid.n(Math.min(0.6f, DictationLid.i(i)), fArr);
+        re3 re3Var = null;
+        boolean z2 = false;
+        if (n != null && n.c) {
+            boolean z3 = qt3Var.u;
+            String str2 = n.a;
+            re3 re3Var2 = qt3Var.m;
+            re3 o0 = z3 ? DictationAsr.o0(str2, re3Var2) : DictationAsr.p0(str2, re3Var2, false);
+            if (o0 != null) {
+                if (n.b >= 0.6f && (str = n.a) != null && !str.equals(ep7.e1().getString("tinylid_lang", null))) {
+                    ep7.e1().edit().putString("tinylid_lang", str).apply();
                 }
-                if (b == 0) {
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        db7 db7Var3 = (db7) arrayList2.get(i2);
-                        if (db7Var3 != null && (F0 = db7Var3.F0()) != null && F0.id == document.id) {
-                            if (b3 == 0) {
-                                arrayList2.add(0, db7Var);
-                                lt3Var.getMessagesStorage().a.b(new gt3(lt3Var, db7Var, (byte) 2));
-                            }
-                            lt3Var.getNotificationCenter().k(uv7.g5, new Object[0]);
-                            break;
-                        }
-                    }
+                qt3Var.n(n.a);
+            }
+            re3Var = o0;
+        } else if (!z && n != null && (!"other".equals(n.a) || n.b < 0.6f)) {
+            re3 m0 = DictationAsr.m0(qt3Var.m, fArr, DictationLid.d);
+            re3Var = (m0 == null || DictationAsr.F() || ((String) m0.c).indexOf(44) < 0) ? m0 : new re3(m0.b, (Object) m0.q(), m0.d, (byte) 4);
+            if (re3Var != null) {
+                qt3Var.n(re3Var.q());
+            }
+        }
+        StringBuilder sb = new StringBuilder("Dictation: tinyasr stop");
+        sb.append(z ? y40.k(new StringBuilder(" (recheck of "), qt3Var.H, ")") : "");
+        sb.append(": tinylid ");
+        sb.append(i);
+        sb.append(" ms speech in ");
+        sb.append(j);
+        sb.append(" ms: ");
+        sb.append(n);
+        sb.append(" → ");
+        sb.append(re3Var != null ? re3Var : "-");
+        pj4.b(sb.toString());
+        if (n != null && "other".equals(n.a) && n.b >= 0.6f) {
+            z2 = true;
+        }
+        if (re3Var != null) {
+            if (qt3Var.u) {
+                yr3 yr3Var = (yr3) re3Var.b;
+                re3 re3Var3 = qt3Var.m;
+                if (yr3Var == ((yr3) re3Var3.b)) {
                 }
-                b3 = b;
-                if (b3 == 0) {
-                }
-                lt3Var.getNotificationCenter().k(uv7.g5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList3 = lt3Var.I;
-                ArrayList arrayList4 = lt3Var.H;
-                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                    if (((db7) arrayList4.get(i3)).F0() != null && ((db7) arrayList4.get(i3)).F0().id == document.id) {
-                        arrayList4.remove(i3);
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= arrayList3.size()) {
-                                arrayList3.add(0, db7Var);
-                                lt3Var.J.put(db7Var.f1(), db7Var);
-                                p1 p1Var = lt3Var.T;
-                                bm.r(p1Var);
-                                bm.g3(p1Var, 60000L);
-                            } else if (((db7) arrayList3.get(i4)).F0() == null || ((db7) arrayList3.get(i4)).F0().id != document.id) {
-                                i4++;
-                            }
-                        }
-                        lt3Var.getNotificationCenter().k(uv7.g5, new Object[0]);
-                        lt3Var.getMessagesStorage().a.b(new gt3(lt3Var, db7Var, b3));
-                        break;
-                    }
-                }
-                break;
+                qt3Var.j(re3Var);
+                return;
+            }
+        }
+        if (qt3Var.u || z2) {
+            qt3Var.e();
+            return;
+        }
+        re3 h = qt3Var.h();
+        if (h == null) {
+            qt3Var.e();
+        } else {
+            qt3Var.n(h.q());
+            qt3Var.j(h);
         }
     }
 }

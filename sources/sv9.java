@@ -1,72 +1,40 @@
 // default package
 
-import java.util.Iterator;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sv9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv9 b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class sv9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final /* synthetic */ tv9 e;
-
-    public sv9(tv9 tv9Var) {
-        this.e = tv9Var;
-        this.c = tv9Var.d;
-        this.d = tv9Var.c;
+    public /* synthetic */ sv9(yv9 yv9Var, byte b) {
+        this.a = b;
+        this.b = yv9Var;
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        tv9 tv9Var = this.e;
-        Object[] objArr = tv9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % tv9Var.b;
-        this.c = i - 1;
-        return true;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        if (b == 0) {
-            return a();
+        yv9 yv9Var = this.b;
+        switch (b) {
+            case 0:
+                yy9 yy9Var = yv9Var.P2;
+                if (yy9Var != null && yv9Var.j2 != null) {
+                    yv9Var.Q2 = true;
+                    yy9Var.b().a.m(false);
+                    try {
+                        yv9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((jx9) yv9Var.j2).a(yv9Var, yv9Var.P2, true);
+                    break;
+                }
+                break;
+            case 1:
+                yv9Var.L();
+                break;
+            default:
+                yv9Var.Q();
+                break;
         }
-        if (b == 1) {
-            return true;
-        }
-        if (b == 2) {
-            return false;
-        }
-        ji6.j("hasNext called when the iterator is in the FAILED state.");
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        }
-        if (b == 2 || !a()) {
-            j95.p();
-            return null;
-        }
-        this.a = (byte) 0;
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

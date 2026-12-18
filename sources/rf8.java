@@ -1,55 +1,73 @@
 // default package
 
-import android.app.Activity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rf8 implements cnc {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class rf8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String[] b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ cnc d;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ lg8 c;
 
-    public /* synthetic */ rf8(String[] strArr, Activity activity, cnc cncVar, byte b) {
+    public /* synthetic */ rf8(lg8 lg8Var, boolean z, byte b) {
         this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = cncVar;
+        this.c = lg8Var;
+        this.b = z;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        boolean z = false;
-        cnc cncVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
+        lg8 lg8Var = this.c;
         switch (b) {
             case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
+                AnimatorSet animatorSet = lg8Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    lg8Var.Q = null;
+                    break;
                 }
-                cncVar.a(Boolean.valueOf(z));
                 break;
             default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        z = true;
-                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                        i2++;
+                AnimatorSet animatorSet2 = lg8Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    lg8Var.Q = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        lg8 lg8Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = lg8Var.Q;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        lg8Var.R.setVisibility(4);
+                        break;
+                    } else {
+                        lg8Var.P.getContentView().setVisibility(4);
+                        break;
                     }
                 }
-                cncVar.a(Boolean.valueOf(z));
+                break;
+            default:
+                AnimatorSet animatorSet2 = lg8Var.Q;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        lg8Var.T.setVisibility(4);
+                        break;
+                    } else {
+                        lg8Var.S.setVisibility(4);
+                        break;
+                    }
+                }
                 break;
         }
     }

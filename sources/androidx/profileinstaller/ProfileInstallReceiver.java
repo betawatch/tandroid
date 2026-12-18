@@ -10,7 +10,7 @@ import android.os.Process;
 import android.util.Log;
 import java.io.File;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public class ProfileInstallReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -19,7 +19,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         if (intent != null) {
             String action = intent.getAction();
             if ("androidx.profileinstaller.action.INSTALL_PROFILE".equals(action)) {
-                gsd.b(context, new tc((byte) 1), new w64(this), true);
+                m2e.b(context, new tc((byte) 1), new hn4(this, (byte) 29), true);
                 return;
             }
             if ("androidx.profileinstaller.action.SKIP_FILE".equals(action)) {
@@ -35,26 +35,26 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                         }
                         return;
                     }
-                    w64 w64Var = new w64(this);
+                    hn4 hn4Var = new hn4(this, (byte) 29);
                     try {
-                        gsd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
-                        w64Var.i(10, null);
+                        m2e.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
+                        hn4Var.n(10, null);
                         return;
                     } catch (PackageManager.NameNotFoundException e) {
-                        w64Var.i(7, e);
+                        hn4Var.n(7, e);
                         return;
                     }
                 }
                 return;
             }
             if ("androidx.profileinstaller.action.SAVE_PROFILE".equals(action)) {
-                w64 w64Var2 = new w64(this);
+                hn4 hn4Var2 = new hn4(this, (byte) 29);
                 if (Build.VERSION.SDK_INT < 24) {
-                    w64Var2.i(13, null);
+                    hn4Var2.n(13, null);
                     return;
                 } else {
                     Process.sendSignal(Process.myPid(), 10);
-                    w64Var2.i(12, null);
+                    hn4Var2.n(12, null);
                     return;
                 }
             }
@@ -62,15 +62,15 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                 return;
             }
             String string2 = extras.getString("EXTRA_BENCHMARK_OPERATION");
-            w64 w64Var3 = new w64(this);
+            hn4 hn4Var3 = new hn4(this, (byte) 29);
             if (!"DROP_SHADER_CACHE".equals(string2)) {
-                w64Var3.i(16, null);
+                hn4Var3.n(16, null);
                 return;
             }
-            if (a4e.a(Build.VERSION.SDK_INT >= 24 ? ui0.h(context) : context.getCodeCacheDir())) {
-                w64Var3.i(14, null);
+            if (see.a(Build.VERSION.SDK_INT >= 24 ? gj0.h(context) : context.getCodeCacheDir())) {
+                hn4Var3.n(14, null);
             } else {
-                w64Var3.i(15, null);
+                hn4Var3.n(15, null);
             }
         }
     }

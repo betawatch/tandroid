@@ -1,57 +1,67 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class v5d extends FrameLayout implements zxb {
-    public final cyb a;
-    public final mf0 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class v5d extends FrameLayout {
+    public String a;
+    public final ImageView b;
     public final TextView c;
-    public final TextView d;
+    public boolean d;
+    public final e4d e;
+    public final RectF f;
 
-    public v5d(Context context, cyb cybVar) {
+    public v5d(Context context, e4d e4dVar, int i) {
         super(context);
-        this.a = cybVar;
-        mf0 mf0Var = new mf0(context);
-        this.b = mf0Var;
-        mf0Var.setRoundRadius(bm.M(10.0f));
-        addView(mf0Var, l3f.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, l3f.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = e4dVar;
+        e4dVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, zdf.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
         TextView textView = new TextView(context);
         this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = ft8.m(linearLayout, textView, l3f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, l3f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        updateColors();
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, zdf.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.t6));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(58.0f), TLObject.FLAG_30));
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        int i = gyb.A6;
-        cyb cybVar = this.a;
-        this.c.setTextColor(gyb.u0(i, cybVar));
-        this.d.setTextColor(gyb.u0(gyb.t6, cybVar));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, width, height);
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        e4d e4dVar = this.e;
+        e4dVar.d(x, y);
+        Paint paint = e4dVar.l;
+        int alpha = (this.d ? paint : e4dVar.b()).getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        (this.d ? paint : e4dVar.b()).setAlpha(v18.d4);
+        canvas.drawRoundRect(rectF, cm.M(16.0f), cm.M(16.0f), this.d ? paint : e4dVar.b());
+        if (!this.d) {
+            paint = e4dVar.b();
+        }
+        paint.setAlpha(alpha);
+        if (e4dVar.e) {
+            int alpha2 = ((Paint) e4dVar.d.a).getAlpha();
+            ((Paint) e4dVar.d.a).setAlpha(v18.d4);
+            canvas.drawRoundRect(rectF, cm.M(16.0f), cm.M(16.0f), (Paint) e4dVar.d.a);
+            ((Paint) e4dVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

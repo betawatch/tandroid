@@ -1,54 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class w21 extends FrameLayout {
-    public final /* synthetic */ x21 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class w21 {
+    private int flags;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w21(x21 x21Var, Context context) {
-        super(context);
-        this.a = x21Var;
+    public final void addFlag(int i) {
+        this.flags |= i;
     }
 
-    @Override // android.view.ViewGroup
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
+    public void clear() {
+        this.flags = 0;
     }
 
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
+    public final void clearFlag(int i) {
+        this.flags &= ~i;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewManager
-    public final void removeView(View view) {
-        x21 x21Var = this.a;
-        super.removeView(view);
-        try {
-            x21Var.dismiss();
-        } catch (Exception unused) {
-        }
-        e41.h(x21Var.a);
+    public final boolean getFlag(int i) {
+        return (this.flags & i) == i;
     }
 
-    public void setTouchable(boolean z) {
-        x21 x21Var = this.a;
-        WindowManager.LayoutParams layoutParams = x21Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (z) {
-            layoutParams.flags = i & (-17);
-        } else {
-            layoutParams.flags = i | 16;
-        }
-        x21Var.getWindow().setAttributes(layoutParams);
+    public final boolean hasSupplementalData() {
+        return getFlag(TLObject.FLAG_28);
+    }
+
+    public final boolean isEndOfStream() {
+        return getFlag(4);
+    }
+
+    public final boolean isFirstSample() {
+        return getFlag(TLObject.FLAG_27);
+    }
+
+    public final boolean isKeyFrame() {
+        return getFlag(1);
+    }
+
+    public final boolean isLastSample() {
+        return getFlag(TLObject.FLAG_29);
+    }
+
+    public final boolean notDependedOn() {
+        return getFlag(67108864);
+    }
+
+    public final void setFlags(int i) {
+        this.flags = i;
     }
 }

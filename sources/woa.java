@@ -1,39 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class woa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tsa b;
-    public final /* synthetic */ int c;
+public final class woa extends LinearLayout {
+    public final k3b a;
+    public final TextView b;
+    public final TextView c;
 
-    public /* synthetic */ woa(tsa tsaVar, int i, byte b) {
-        this.a = b;
-        this.b = tsaVar;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        tsa tsaVar = this.b;
-        switch (b) {
-            case 0:
-                tsaVar.Y0(i, tsaVar.m1, tsaVar.y1);
-                break;
-            case 1:
-                tsaVar.r1(i, false);
-                break;
-            case 2:
-                tsaVar.s1(i);
-                break;
-            case 3:
-                tsaVar.Z0(i, tsaVar.m1, tsaVar.y1);
-                break;
-            default:
-                tsaVar.s1(i);
-                break;
-        }
+    public woa(Context context, f6c f6cVar) {
+        super(context);
+        setLayoutParams(new on9(-1, -2));
+        setOrientation(0);
+        setGravity(16);
+        int M = cm.M(14.0f);
+        int i = M / 2;
+        setPadding(M, i, M, i);
+        k3b k3bVar = new k3b(context);
+        this.a = k3bVar;
+        addView(k3bVar, zdf.c(40.0f, 40));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, zdf.m(1.0f, 0, -1, 12, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i2 = j6c.y8;
+        m7c.X(textView, i2, f6cVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setTag(textView);
+        textView.setMaxLines(1);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        m7c.Y(textView2, m7c.g(i2, v18.m1), f6cVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTag(textView2);
+        textView2.setMaxLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(textView2);
     }
 }

@@ -1,83 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class uyd {
-    public static final /* synthetic */ int a = 0;
+public final class uyd extends yxd {
+    public final transient bzd r;
+    public final transient yyd s;
 
-    static {
-        int i = zyd.D;
+    public uyd(bzd bzdVar, yyd yydVar) {
+        super((byte) 2);
+        this.r = bzdVar;
+        this.s = yydVar;
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = swd.a;
-            return str.length() > 40 ? str.substring(0, 40) : str;
-        } catch (Throwable th) {
-            swd.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
     }
 
-    public static zwe b(int i, int i2, qj0 qj0Var, String str, xze xzeVar) {
-        try {
-            gye s = zye.s();
-            int i3 = qj0Var.a;
-            s.b();
-            zye.r((zye) s.b, i3);
-            String str2 = qj0Var.c;
-            s.b();
-            zye.o((zye) s.b, str2);
-            int i4 = qj0Var.b;
-            if (i4 != 0) {
-                s.b();
-                zye.p((zye) s.b, i4);
-            }
-            if (i != 0) {
-                s.b();
-                zye.q((zye) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                zye.n((zye) s.b, str);
-            }
-            nwe u = zwe.u();
-            u.c(s);
-            u.b();
-            zwe.t((zwe) u.b, i2);
-            if (!xzeVar.equals(xze.b)) {
-                u.b();
-                zwe.p((zwe) u.b, xzeVar);
-            }
-            return (zwe) u.a();
-        } catch (Throwable th) {
-            swd.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
     }
 
-    public static zxe c(int i, xze xzeVar) {
-        try {
-            hxe s = zxe.s();
-            s.b();
-            zxe.r((zxe) s.b, i);
-            if (!xzeVar.equals(xze.b)) {
-                s.b();
-                zxe.o((zxe) s.b, xzeVar);
-            }
-            return (zxe) s.a();
-        } catch (Exception e) {
-            swd.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
-        }
+    @Override // qpd
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

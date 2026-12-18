@@ -1,47 +1,68 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.Set;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ioc extends c4 {
-    public static final Parcelable.Creator<ioc> CREATOR = new t37((byte) 23);
-    public final int a;
-    public final String b;
-    public final int c;
+public final class ioc {
+    public static volatile v93 e;
+    public final cn2 a;
+    public final cn2 b;
+    public final jh3 c;
+    public final vb0 d;
 
-    public ioc(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
+    public ioc(cn2 cn2Var, cn2 cn2Var2, jh3 jh3Var, vb0 vb0Var, zjd zjdVar) {
+        this.a = cn2Var;
+        this.b = cn2Var2;
+        this.c = jh3Var;
+        this.d = vb0Var;
+        ((Executor) zjdVar.b).execute(new m6d(zjdVar, (byte) 29));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static ioc a() {
+        v93 v93Var = e;
+        if (v93Var != null) {
+            return (ioc) v93Var.f.get();
         }
-        if (!(obj instanceof ioc)) {
-            return false;
+        wzb.b("Not initialized!");
+        return null;
+    }
+
+    public static void b(Context context) {
+        if (e == null) {
+            synchronized (ioc.class) {
+                if (e == null) {
+                    zk0 zk0Var = new zk0();
+                    context.getClass();
+                    zk0Var.a = context;
+                    e = zk0Var.a();
+                }
+            }
         }
-        ioc iocVar = (ioc) obj;
-        return this.a == iocVar.a && gy5.a(this.b, iocVar.b) && this.c == iocVar.c;
     }
 
-    public final int hashCode() {
-        return zu2.h(this.a * 31, 31, this.b) + this.c;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.l(parcel, 2, this.b);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        q9f.s(parcel, r);
+    public final goc c(t71 t71Var) {
+        byte[] bytes;
+        Set unmodifiableSet = wz8.B(t71Var) ? DesugarCollections.unmodifiableSet(t71.d) : Collections.singleton(new k94("proto"));
+        p97 a = nc0.a();
+        t71Var.getClass();
+        a.b = "cct";
+        String str = t71Var.a;
+        String str2 = t71Var.b;
+        if (str2 == null && str == null) {
+            bytes = null;
+        } else {
+            if (str2 == null) {
+                str2 = "";
+            }
+            bytes = ny6.n("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
+        }
+        a.c = bytes;
+        return new goc(unmodifiableSet, a.n(), this);
     }
 }

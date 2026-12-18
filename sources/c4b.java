@@ -1,134 +1,64 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class c4b {
-    public final Runnable a;
-    public b4b b;
-    public b4b c;
-    public b4b d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final b4b h;
-    public final b4b i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final gn m;
-    public int n = -1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class c4b extends li0 {
+    public final int I;
+    public final ew4 J;
+    public long K;
+    public boolean L;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c4b(Runnable runnable, ArrayList arrayList, b4b b4bVar, b4b b4bVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = b4bVar;
-        this.i = b4bVar2;
-        this.j = f;
-        this.k = i;
-        gn gnVar = new gn(runnable, 300L, f73.h);
-        this.m = gnVar;
-        gnVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = b4bVar;
-        this.c = d(false);
-        this.d = d(false);
+    public c4b(ib3 ib3Var, ob3 ob3Var, ew4 ew4Var, int i, Object obj, long j, long j2, long j3, int i2, ew4 ew4Var2) {
+        super(ib3Var, ob3Var, ew4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.I = i2;
+        this.J = ew4Var2;
     }
 
+    @Override // nm6
     public final void a() {
-        this.h.a();
-        this.i.a();
+        sjb sjbVar = this.r;
+        yk2 yk2Var = this.y;
+        yk2Var.getClass();
+        int i = 0;
+        for (m9a m9aVar : (m9a[]) yk2Var.c) {
+            if (m9aVar.I != 0) {
+                m9aVar.I = 0L;
+                m9aVar.C = true;
+            }
+        }
+        rkc d0 = yk2Var.d0(this.I);
+        d0.g(this.J);
+        try {
+            long open = sjbVar.open(this.b.b(this.K));
+            if (open != -1) {
+                open += this.K;
+            }
+            tf3 tf3Var = new tf3(sjbVar, this.K, open);
+            while (true) {
+                long j = this.K;
+                if (i == -1) {
+                    d0.a(this.h, 1, (int) j, 0, null);
+                    o3f.a(sjbVar);
+                    this.L = true;
+                    return;
+                }
+                this.K = j + i;
+                i = d0.f(tf3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
+            }
+        } catch (Throwable th) {
+            o3f.a(sjbVar);
+            throw th;
+        }
     }
 
-    public final boolean b(float f) {
-        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
-    }
-
+    @Override // vy6
     public final boolean c() {
-        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
+        return this.L;
     }
 
-    public final b4b d(boolean z) {
-        ArrayList arrayList;
-        if (z) {
-            b4b b4bVar = this.i;
-            if (b4bVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return b4bVar;
-                }
-                this.l = i - 1;
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            if (i2 != this.n && ((b4b) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((b4b) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
-        }
-        Typeface typeface = bm.a;
-        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
-        this.n = intValue;
-        return (b4b) arrayList.get(intValue);
-    }
-
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
-    }
-
-    public final float f(boolean z, float f) {
-        long j;
-        b4b b4bVar;
-        int i = this.l;
-        byte b = this.k;
-        if (i >= b) {
-            j = 450;
-        } else {
-            j = b == 3 ? 4500 : 2500;
-        }
-        gn gnVar = this.m;
-        gnVar.g = j;
-        float U1 = (f * bm.U1(b == 3 ? 0.75f : 2.0f, 7.5f, gnVar.d(i >= b)) * this.j) + this.f;
-        this.f = U1;
-        b4b b4bVar2 = this.i;
-        if (U1 >= 0.0f) {
-            double d = U1;
-            if (Math.floor(d) + 1.0d > this.e && (b4bVar = this.c) != b4bVar2) {
-                this.b = b4bVar;
-                b4b b4bVar3 = this.d;
-                this.c = b4bVar3;
-                this.d = b4bVar3 == b4bVar2 ? null : d(z);
-                this.e = ((int) Math.floor(d)) + 1;
-            }
-        }
-        return this.c == b4bVar2 ? Math.min(U1, this.e + 0.5f) : U1;
+    @Override // nm6
+    public final void g() {
     }
 }

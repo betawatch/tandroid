@@ -1,223 +1,277 @@
 // default package
 
-import android.util.Pair;
-import java.nio.ByteOrder;
-import java.util.Arrays;
-import java.util.List;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.nio.ByteBuffer;
+import org.webrtc.GlUtil;
+import org.webrtc.Logging;
+import org.webrtc.RendererCommon;
+import org.webrtc.VideoFrame;
+import org.webrtc.YuvHelper;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class k7d implements cb4 {
-    public eb4 a;
-    public hcc b;
-    public byte c;
-    public long d;
-    public i7d e;
-    public int f;
-    public long g;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class k7d {
+    public static final float[] g = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f};
+    public int b;
+    public int c;
+    public VideoFrame e;
+    public final float[] a = new float[6];
+    public final j7d d = new j7d();
+    public final Matrix f = new Matrix();
 
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01c9  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01d6  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x022a  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0240  */
-    @Override // cb4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(db4 db4Var, e31 e31Var) {
-        byte[] bArr;
-        int i;
-        int i2;
-        byte[] bArr2;
-        int F;
+    public final void a(VideoFrame videoFrame, k5d k5dVar, Matrix matrix, int i, int i2, boolean z, boolean z2) {
+        int rotatedWidth;
+        int rotatedHeight;
         int i3;
-        this.b.getClass();
-        String str = smc.a;
-        byte b = this.c;
-        if (b == 0) {
-            o7f.p(((yd3) db4Var).d == 0);
-            int i4 = this.f;
-            if (i4 != -1) {
-                ((yd3) db4Var).l(i4, false);
-                this.c = (byte) 4;
-                return 0;
-            }
-            yd3 yd3Var = (yd3) db4Var;
-            if (!mtd.a(yd3Var)) {
-                throw y68.a("Unsupported or unrecognized wav file type.", null);
-            }
-            yd3Var.l((int) (yd3Var.g() - yd3Var.d), false);
-            this.c = (byte) 1;
-            return 0;
-        }
-        long j = -1;
-        if (b == 1) {
-            v68 v68Var = new v68(8);
-            l7d a = l7d.a((yd3) db4Var, v68Var);
-            if (a.a != 1685272116) {
-                ((yd3) db4Var).f = 0;
-            } else {
-                yd3 yd3Var2 = (yd3) db4Var;
-                yd3Var2.a(8, false);
-                v68Var.N(0);
-                yd3Var2.f(v68Var.a, 0, 8, false);
-                j = v68Var.p();
-                yd3Var2.l(((int) a.b) + 8, false);
-            }
-            this.d = j;
-            this.c = (byte) 2;
-            return 0;
-        }
-        if (b != 2) {
-            if (b != 3) {
-                if (b != 4) {
-                    vrb.a();
-                    return 0;
-                }
-                o7f.p(this.g != -1);
-                long j2 = this.g - ((yd3) db4Var).d;
-                i7d i7dVar = this.e;
-                i7dVar.getClass();
-                return i7dVar.a((yd3) db4Var, j2) ? -1 : 0;
-            }
-            ((yd3) db4Var).f = 0;
-            yd3 yd3Var3 = (yd3) db4Var;
-            l7d b2 = mtd.b(1684108385, yd3Var3, new v68(8));
-            yd3Var3.l(8, false);
-            Pair create = Pair.create(Long.valueOf(yd3Var3.d), Long.valueOf(b2.b));
-            this.f = ((Long) create.first).intValue();
-            long longValue = ((Long) create.second).longValue();
-            long j3 = this.d;
-            if (j3 != -1 && longValue == 4294967295L) {
-                longValue = j3;
-            }
-            long j4 = this.f + longValue;
-            this.g = j4;
-            long j5 = yd3Var3.c;
-            if (j5 != -1 && j4 > j5) {
-                nqd.f("WavExtractor", "Data exceeds input length: " + this.g + ", " + j5);
-                this.g = j5;
-            }
-            i7d i7dVar2 = this.e;
-            i7dVar2.getClass();
-            i7dVar2.c(this.f, this.g);
-            this.c = (byte) 4;
-            return 0;
-        }
-        v68 v68Var2 = new v68(16);
-        long j6 = mtd.b(1718449184, (yd3) db4Var, v68Var2).b;
-        o7f.p(j6 >= 16);
-        yd3 yd3Var4 = (yd3) db4Var;
-        yd3Var4.f(v68Var2.a, 0, 16, false);
-        v68Var2.N(0);
-        int t = v68Var2.t();
-        int t2 = v68Var2.t();
-        int s = v68Var2.s();
-        v68Var2.s();
-        int t3 = v68Var2.t();
-        int t4 = v68Var2.t();
-        int i5 = ((int) j6) - 16;
-        if (i5 > 0) {
-            bArr = new byte[i5];
-            yd3Var4.f(bArr, 0, i5, false);
-            if (t == 65534 && i5 == 24) {
-                v68 v68Var3 = new v68(bArr);
-                v68Var3.t();
-                int t5 = v68Var3.t();
-                if (t5 != 0 && t5 != t4) {
-                    throw y68.d("validBits ( " + t5 + ")  != bitsPerSample( " + t4 + ") are not supported");
-                }
-                int s2 = v68Var3.s();
-                if ((s2 >> 18) != 0 || (s2 != 0 && Integer.bitCount(s2) != t2)) {
-                    throw y68.d("Channel mask " + s2 + " is invalid or does not match channel count " + t2);
-                }
-                int t6 = v68Var3.t();
-                byte[] bArr3 = new byte[14];
-                v68Var3.k(0, 14, bArr3);
-                if (!Arrays.equals(bArr3, mtd.a) && !Arrays.equals(bArr3, mtd.b)) {
-                    throw y68.d("invalid wav format extension guid");
-                }
-                i2 = s2;
-                bArr2 = bArr;
-                i = t6;
-                yd3Var4.l((int) (yd3Var4.g() - yd3Var4.d), false);
-                hx9 hx9Var = new hx9(i, t2, s, t3, t4, i2, bArr2);
-                if (i != 17) {
-                    this.e = new h7d(this.a, this.b, hx9Var);
-                } else if (i == 6) {
-                    this.e = new j7d(this.a, this.b, hx9Var, "audio/g711-alaw", -1);
-                } else if (i == 7) {
-                    this.e = new j7d(this.a, this.b, hx9Var, "audio/g711-mlaw", -1);
-                } else {
-                    if (i != 1) {
-                        if (i == 3) {
-                            F = smc.C(t4, ByteOrder.LITTLE_ENDIAN);
-                            i3 = F;
-                            if (i3 == 0) {
-                            }
-                        } else if (i != 65534) {
-                            i3 = 0;
-                            if (i3 == 0) {
-                                throw y68.d("Unsupported WAV format type: " + i);
-                            }
-                            this.e = new j7d(this.a, this.b, hx9Var, "audio/raw", i3);
-                        }
-                    }
-                    F = smc.F(t4, ByteOrder.LITTLE_ENDIAN);
-                    i3 = F;
-                    if (i3 == 0) {
-                    }
-                }
-                this.c = (byte) 3;
-                return 0;
-            }
+        int i4;
+        int i5;
+        int i6;
+        ByteBuffer byteBuffer;
+        ByteBuffer byteBuffer2;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        if (z) {
+            rotatedWidth = videoFrame.getRotatedHeight();
+            rotatedHeight = videoFrame.getRotatedWidth();
         } else {
-            bArr = smc.b;
+            rotatedWidth = videoFrame.getRotatedWidth();
+            rotatedHeight = videoFrame.getRotatedHeight();
         }
-        i = t;
-        i2 = 0;
-        bArr2 = bArr;
-        yd3Var4.l((int) (yd3Var4.g() - yd3Var4.d), false);
-        hx9 hx9Var2 = new hx9(i, t2, s, t3, t4, i2, bArr2);
-        if (i != 17) {
+        float[] fArr = g;
+        float[] fArr2 = this.a;
+        matrix.mapPoints(fArr2, fArr);
+        for (int i11 = 0; i11 < 3; i11++) {
+            int i12 = i11 << 1;
+            fArr2[i12] = fArr2[i12] * rotatedWidth;
+            int i13 = i12 + 1;
+            fArr2[i13] = fArr2[i13] * rotatedHeight;
         }
-        this.c = (byte) 3;
-        return 0;
-    }
-
-    @Override // cb4
-    public final boolean c(db4 db4Var) {
-        return mtd.a((yd3) db4Var);
-    }
-
-    @Override // cb4
-    public final void d(long j, long j2) {
-        this.c = j == 0 ? (byte) 0 : (byte) 4;
-        i7d i7dVar = this.e;
-        if (i7dVar != null) {
-            i7dVar.b(j2);
+        this.b = (int) Math.round(Math.hypot(fArr2[2] - fArr2[0], fArr2[3] - fArr2[1]));
+        int round = (int) Math.round(Math.hypot(fArr2[4] - fArr2[0], fArr2[5] - fArr2[1]));
+        this.c = round;
+        if (this.b <= 0 || round <= 0) {
+            Logging.w("VoIPVideoFrameDrawer", "Illegal frame size: " + this.b + "x" + this.c);
+            return;
         }
-    }
-
-    @Override // cb4
-    public final List e() {
-        zu5 zu5Var = bv5.b;
-        return li9.e;
-    }
-
-    @Override // cb4
-    public final void f(eb4 eb4Var) {
-        this.a = eb4Var;
-        this.b = eb4Var.m0(0, 1);
-        eb4Var.C();
-    }
-
-    @Override // cb4
-    public final cb4 a() {
-        return this;
-    }
-
-    @Override // cb4
-    public final void release() {
+        boolean z3 = videoFrame.getBuffer() instanceof VideoFrame.TextureBuffer;
+        Matrix matrix2 = this.f;
+        matrix2.reset();
+        matrix2.preTranslate(0.5f, 0.5f);
+        if (!z3) {
+            matrix2.preScale(1.0f, -1.0f);
+        }
+        matrix2.preRotate(videoFrame.getRotation());
+        matrix2.preTranslate(-0.5f, -0.5f);
+        matrix2.preConcat(matrix);
+        if (z3) {
+            this.e = null;
+            VideoFrame.TextureBuffer textureBuffer = (VideoFrame.TextureBuffer) videoFrame.getBuffer();
+            int rotatedWidth2 = videoFrame.getRotatedWidth();
+            int rotatedHeight2 = videoFrame.getRotatedHeight();
+            Matrix matrix3 = new Matrix(textureBuffer.getTransformMatrix());
+            matrix3.preConcat(matrix2);
+            float[] convertMatrixFromAndroidGraphicsMatrix = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix3);
+            int i14 = i7d.a[textureBuffer.getType().ordinal()];
+            if (i14 != 1) {
+                if (i14 != 2) {
+                    cq4.i("Unknown texture type.");
+                    return;
+                }
+                int textureId = textureBuffer.getTextureId();
+                textureBuffer.getWidth();
+                textureBuffer.getHeight();
+                k5dVar.c(1, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, textureId);
+                GLES20.glViewport(0, 0, i, i2);
+                GLES20.glDrawArrays(5, 0, 4);
+                GLES20.glBindTexture(3553, 0);
+                return;
+            }
+            int textureId2 = textureBuffer.getTextureId();
+            int width = textureBuffer.getWidth();
+            int height = textureBuffer.getHeight();
+            int[] iArr = k5dVar.f;
+            if (!z2) {
+                k5dVar.c(0, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(36197, textureId2);
+                GLES20.glViewport(0, 0, i, i2);
+                GLES20.glDrawArrays(5, 0, 4);
+                GLES20.glBindTexture(36197, 0);
+                return;
+            }
+            k5dVar.b(width, height, 1);
+            k5dVar.k = convertMatrixFromAndroidGraphicsMatrix;
+            float f = k5dVar.l;
+            int i15 = (int) (width / f);
+            int i16 = (int) (height / f);
+            GLES20.glViewport(0, 0, i15, i16);
+            k5dVar.c(0, k5dVar.h, rotatedWidth2, rotatedHeight2, 0);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(36197, textureId2);
+            GLES20.glBindFramebuffer(36160, k5dVar.g[1]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[1], 0);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindTexture(36197, 0);
+            GLES20.glBindFramebuffer(36160, 0);
+            if (rotatedWidth2 != width) {
+                i16 = i15;
+                i15 = i16;
+            }
+            k5dVar.b(width, height, 0);
+            float[] fArr3 = k5dVar.h;
+            if (rotatedWidth2 != width) {
+                i8 = i15;
+                i7 = i16;
+            } else {
+                i7 = i15;
+                i8 = i16;
+            }
+            k5dVar.c(1, fArr3, i7, i8, 1);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr[1]);
+            GLES20.glBindFramebuffer(36160, k5dVar.g[0]);
+            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
+            GLES20.glDrawArrays(5, 0, 4);
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glViewport(0, 0, i, i2);
+            if (rotatedWidth2 != width) {
+                i10 = i15;
+                i9 = i16;
+            } else {
+                i9 = i15;
+                i10 = i16;
+            }
+            k5dVar.c(1, convertMatrixFromAndroidGraphicsMatrix, i9, i10, 2);
+            GLES20.glActiveTexture(33984);
+            GLES20.glBindTexture(3553, iArr[0]);
+            GLES20.glDrawArrays(5, 0, 4);
+            return;
+        }
+        VideoFrame videoFrame2 = this.e;
+        j7d j7dVar = this.d;
+        if (videoFrame != videoFrame2) {
+            this.e = videoFrame;
+            VideoFrame.I420Buffer i420 = videoFrame.getBuffer().toI420();
+            int[] iArr2 = {i420.getStrideY(), i420.getStrideU(), i420.getStrideV()};
+            ByteBuffer[] byteBufferArr = {i420.getDataY(), i420.getDataU(), i420.getDataV()};
+            int width2 = i420.getWidth();
+            int height2 = i420.getHeight();
+            int i17 = width2 / 2;
+            int[] iArr3 = {width2, i17, i17};
+            int i18 = height2 / 2;
+            int[] iArr4 = {height2, i18, i18};
+            int i19 = 0;
+            for (int i20 = 0; i20 < 3; i20++) {
+                int i21 = iArr2[i20];
+                int i22 = iArr3[i20];
+                if (i21 > i22) {
+                    i19 = Math.max(i19, i22 * iArr4[i20]);
+                }
+            }
+            if (i19 > 0 && ((byteBuffer2 = j7dVar.a) == null || byteBuffer2.capacity() < i19)) {
+                j7dVar.a = ByteBuffer.allocateDirect(i19);
+            }
+            if (j7dVar.b == null) {
+                j7dVar.b = new int[3];
+                for (int i23 = 0; i23 < 3; i23++) {
+                    j7dVar.b[i23] = GlUtil.generateTexture(3553);
+                }
+            }
+            for (int i24 = 0; i24 < 3; i24++) {
+                GLES20.glActiveTexture(i24 + 33984);
+                GLES20.glBindTexture(3553, j7dVar.b[i24]);
+                int i25 = iArr2[i24];
+                int i26 = iArr3[i24];
+                if (i25 == i26) {
+                    byteBuffer = byteBufferArr[i24];
+                } else {
+                    YuvHelper.copyPlane(byteBufferArr[i24], i25, j7dVar.a, i26, i26, iArr4[i24]);
+                    byteBuffer = j7dVar.a;
+                }
+                GLES20.glTexImage2D(3553, 0, 6409, iArr3[i24], iArr4[i24], 0, 6409, 5121, byteBuffer);
+            }
+            i420.release();
+        }
+        int[] iArr5 = j7dVar.b;
+        int width3 = videoFrame.getBuffer().getWidth();
+        int height3 = videoFrame.getBuffer().getHeight();
+        int rotatedWidth3 = videoFrame.getRotatedWidth();
+        int rotatedHeight3 = videoFrame.getRotatedHeight();
+        float[] convertMatrixFromAndroidGraphicsMatrix2 = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix2);
+        int[] iArr6 = k5dVar.f;
+        if (!z2 || width3 <= 0 || height3 <= 0) {
+            k5dVar.c(2, convertMatrixFromAndroidGraphicsMatrix2, rotatedWidth3, rotatedHeight3, 0);
+            for (int i27 = 0; i27 < 3; i27++) {
+                GLES20.glActiveTexture(i27 + 33984);
+                GLES20.glBindTexture(3553, iArr5[i27]);
+            }
+            GLES20.glViewport(0, 0, i, i2);
+            GLES20.glDrawArrays(5, 0, 4);
+            for (int i28 = 0; i28 < 3; i28++) {
+                GLES20.glActiveTexture(i28 + 33984);
+                GLES20.glBindTexture(3553, 0);
+            }
+            return;
+        }
+        k5dVar.k = convertMatrixFromAndroidGraphicsMatrix2;
+        k5dVar.b(width3, height3, 1);
+        float f2 = k5dVar.l;
+        int i29 = (int) (width3 / f2);
+        int i30 = (int) (height3 / f2);
+        GLES20.glViewport(0, 0, i29, i30);
+        k5dVar.c(2, k5dVar.h, rotatedWidth3, rotatedHeight3, 0);
+        for (int i31 = 0; i31 < 3; i31++) {
+            GLES20.glActiveTexture(i31 + 33984);
+            GLES20.glBindTexture(3553, iArr5[i31]);
+        }
+        int i32 = 3553;
+        GLES20.glBindFramebuffer(36160, k5dVar.g[1]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[1], 0);
+        GLES20.glDrawArrays(5, 0, 4);
+        int i33 = 0;
+        while (i33 < 3) {
+            GLES20.glActiveTexture(i33 + 33984);
+            GLES20.glBindTexture(i32, 0);
+            i33++;
+            i32 = 3553;
+        }
+        GLES20.glBindFramebuffer(36160, 0);
+        if (rotatedWidth3 != width3) {
+            i30 = i29;
+            i29 = i30;
+        }
+        k5dVar.b(width3, height3, 0);
+        float[] fArr4 = k5dVar.h;
+        if (rotatedWidth3 != width3) {
+            i4 = i29;
+            i3 = i30;
+        } else {
+            i3 = i29;
+            i4 = i30;
+        }
+        k5dVar.c(1, fArr4, i3, i4, 1);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr6[1]);
+        GLES20.glBindFramebuffer(36160, k5dVar.g[0]);
+        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[0], 0);
+        GLES20.glDrawArrays(5, 0, 4);
+        GLES20.glBindFramebuffer(36160, 0);
+        GLES20.glViewport(0, 0, i, i2);
+        if (rotatedWidth3 != width3) {
+            i6 = i29;
+            i5 = i30;
+        } else {
+            i5 = i29;
+            i6 = i30;
+        }
+        k5dVar.c(1, convertMatrixFromAndroidGraphicsMatrix2, i5, i6, 2);
+        GLES20.glActiveTexture(33984);
+        GLES20.glBindTexture(3553, iArr6[0]);
+        GLES20.glDrawArrays(5, 0, 4);
     }
 }

@@ -1,32 +1,59 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class dq8 extends wp8 {
-    public final TLRPC.MessageMedia b;
+public final class dq8 implements sn8 {
+    public final /* synthetic */ PhotoViewer a;
 
-    public dq8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.q0(bm.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
-        }
-        int min = Math.min(2, (int) Math.ceil(bm.p));
-        int i = p8d.i;
-        imageReceiver.a0(vt5.p(p8d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
+    public /* synthetic */ dq8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // wp8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    public final void a() {
+        ppb ppbVar;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.s7 == null) {
+            return;
+        }
+        d0d d0dVar = photoViewer.o7;
+        boolean z = false;
+        boolean z2 = (d0dVar == null || (ppbVar = d0dVar.b) == null || ppbVar.f == null) ? false : true;
+        if (z2 && d0dVar.d) {
+            z = true;
+        }
+        photoViewer.s0.Q(v18.J1, z2);
+        photoViewer.t7.a(z, true);
+        photoViewer.s7.setSubtext(on6.M0(z ? 2131743108 : 2131743109, null));
+    }
+
+    public final void b(boolean z) {
+        boolean z2 = !z;
+        Drawable[] drawableArr = PhotoViewer.i9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.Z0.isClickable() != z2) {
+            photoViewer.Z0.setClickable(z2);
+            photoViewer.Z0.setVisibility(0);
+            photoViewer.Z0.clearAnimation();
+            photoViewer.Z0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(i83.f).setDuration(150L).withEndAction(new lb8((byte) 2, (Object) photoViewer, z2));
+        }
+    }
+
+    public final void c() {
+        PhotoViewer photoViewer = this.a;
+        b0d b0dVar = photoViewer.J2;
+        if (b0dVar == null) {
+            return;
+        }
+        b0dVar.o0((long) (b0dVar.U() * photoViewer.G8));
+        photoViewer.J2.f0();
+        photoViewer.c8.setProgress(photoViewer.G8);
+        photoViewer.m();
+        pr8 pr8Var = new pr8(this, (byte) 0);
+        photoViewer.L2 = pr8Var;
+        cm.g3(pr8Var, 860L);
     }
 }

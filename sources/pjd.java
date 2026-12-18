@@ -1,43 +1,295 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import android.os.AsyncTask;
+import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class pjd implements Runnable {
-    public static final vi0 c = new vi0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final dcb b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class pjd extends AsyncTask {
+    public final /* synthetic */ byte a;
+    public String b;
+    public final String[] c;
+    public final /* synthetic */ vjd d;
 
-    public pjd(String str) {
-        n7f.f(str);
-        this.a = str;
-        this.b = new dcb(null, (byte) 0);
+    public pjd(vjd vjdVar, String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = vjdVar;
+                this.c = new String[4];
+                this.b = str;
+                break;
+            case 2:
+                this.d = vjdVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            case 3:
+                this.d = vjdVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            case 4:
+                this.d = vjdVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            default:
+                this.d = vjdVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        vi0 vi0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(vi0Var.b, vi0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            vi0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(vi0Var.b, vi0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(vi0Var.b, vi0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        vjd vjdVar = this.d;
+        String[] strArr = this.c;
+        switch (b) {
+            case 0:
+                Locale locale = Locale.US;
+                String str = "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b;
+                vjdVar.getClass();
+                String c = vjd.c(this, str, null, true);
+                if (!isCancelled()) {
+                    try {
+                        Matcher matcher = vjd.v0.matcher(c);
+                        if (matcher.find()) {
+                            JSONArray jSONArray = new JSONArray(matcher.group(1));
+                            for (int i = 0; i < jSONArray.length(); i++) {
+                                JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+                                if (jSONArray2.length() != 0) {
+                                    JSONObject jSONObject = jSONArray2.getJSONObject(0);
+                                    if (jSONObject.has("file")) {
+                                        strArr[0] = jSONObject.getString("file");
+                                        strArr[1] = "other";
+                                    }
+                                }
+                            }
+                        }
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                Locale locale2 = Locale.US;
+                String str2 = "https://coub.com/api/v2/coubs/" + this.b + ".json";
+                vjdVar.getClass();
+                String c2 = vjd.c(this, str2, null, true);
+                if (!isCancelled()) {
+                    try {
+                        JSONObject jSONObject2 = new JSONObject(c2).getJSONObject("file_versions").getJSONObject("mobile");
+                        String string = jSONObject2.getString(MediaStreamTrack.VIDEO_TRACK_KIND);
+                        String string2 = jSONObject2.getJSONArray(MediaStreamTrack.AUDIO_TRACK_KIND).getString(0);
+                        if (string != null && string2 != null) {
+                            strArr[0] = string;
+                            strArr[1] = "other";
+                            strArr[2] = string2;
+                            strArr[3] = "other";
+                        }
+                    } catch (Exception e2) {
+                        pj4.g(e2, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                String str3 = this.b;
+                vjdVar.getClass();
+                String c3 = vjd.c(this, str3, null, false);
+                if (!isCancelled()) {
+                    try {
+                        Matcher matcher2 = vjd.w0.matcher(c3);
+                        if (matcher2.find()) {
+                            strArr[0] = new JSONObject(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
+                            strArr[1] = "other";
+                        }
+                    } catch (Exception e3) {
+                        pj4.g(e3, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                HashMap hashMap = new HashMap();
+                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
+                int indexOf = this.b.indexOf(38);
+                if (indexOf > 0) {
+                    this.b = this.b.substring(0, indexOf);
+                }
+                Locale locale3 = Locale.US;
+                String str4 = "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all";
+                vjdVar.getClass();
+                String c4 = vjd.c(this, str4, hashMap, false);
+                if (!isCancelled()) {
+                    try {
+                        new JSONObject(c4).getJSONObject("stream");
+                        JSONObject jSONObject3 = new JSONObject(vjd.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
+                        String encode = URLEncoder.encode(jSONObject3.getString("sig"), "UTF-8");
+                        String encode2 = URLEncoder.encode(jSONObject3.getString("token"), "UTF-8");
+                        URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
+                        String str5 = "allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2;
+                        strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + this.b + ".m3u8?" + str5;
+                        strArr[1] = "hls";
+                    } catch (Exception e4) {
+                        pj4.g(e4, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            default:
+                Locale locale4 = Locale.US;
+                String str6 = "https://player.vimeo.com/video/" + this.b + "/config";
+                vjdVar.getClass();
+                String c5 = vjd.c(this, str6, null, true);
+                if (!isCancelled()) {
+                    try {
+                        JSONObject jSONObject4 = new JSONObject(c5).getJSONObject("request").getJSONObject("files");
+                        if (jSONObject4.has("hls")) {
+                            JSONObject jSONObject5 = jSONObject4.getJSONObject("hls");
+                            try {
+                                strArr[0] = jSONObject5.getString("url");
+                            } catch (Exception unused) {
+                                strArr[0] = jSONObject5.getJSONObject("cdns").getJSONObject(jSONObject5.getString("default_cdn")).getString("url");
+                            }
+                            strArr[1] = "hls";
+                        } else if (jSONObject4.has("progressive")) {
+                            strArr[1] = "other";
+                            strArr[0] = jSONObject4.getJSONArray("progressive").getJSONObject(0).getString("url");
+                        }
+                    } catch (Exception e5) {
+                        pj4.g(e5, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
         }
-        this.b.a(status);
+        return strArr[0];
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        String[] strArr = this.c;
+        vjd vjdVar = this.d;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (str == null) {
+                    if (!isCancelled()) {
+                        vjdVar.h();
+                        break;
+                    }
+                } else {
+                    vjdVar.x = true;
+                    vjdVar.y = str;
+                    vjdVar.H = strArr[1];
+                    if (vjdVar.s) {
+                        vjdVar.i();
+                    }
+                    vjdVar.j(false, true);
+                    vjdVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            case 1:
+                String str2 = (String) obj;
+                if (str2 == null) {
+                    if (!isCancelled()) {
+                        vjdVar.h();
+                        break;
+                    }
+                } else {
+                    vjdVar.x = true;
+                    vjdVar.y = str2;
+                    vjdVar.H = strArr[1];
+                    vjdVar.I = strArr[2];
+                    vjdVar.J = strArr[3];
+                    if (vjdVar.s) {
+                        vjdVar.i();
+                    }
+                    vjdVar.j(false, true);
+                    vjdVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            case 2:
+                String str3 = (String) obj;
+                if (str3 == null) {
+                    if (!isCancelled()) {
+                        vjdVar.h();
+                        break;
+                    }
+                } else {
+                    vjdVar.x = true;
+                    vjdVar.y = str3;
+                    vjdVar.H = strArr[1];
+                    if (vjdVar.s) {
+                        vjdVar.i();
+                    }
+                    vjdVar.j(false, true);
+                    vjdVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            case 3:
+                String str4 = (String) obj;
+                if (str4 == null) {
+                    if (!isCancelled()) {
+                        vjdVar.h();
+                        break;
+                    }
+                } else {
+                    vjdVar.x = true;
+                    vjdVar.y = str4;
+                    vjdVar.H = strArr[1];
+                    if (vjdVar.s) {
+                        vjdVar.i();
+                    }
+                    vjdVar.j(false, true);
+                    vjdVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            default:
+                String str5 = (String) obj;
+                if (str5 == null) {
+                    if (!isCancelled()) {
+                        vjdVar.h();
+                        break;
+                    }
+                } else {
+                    vjdVar.x = true;
+                    vjdVar.y = str5;
+                    vjdVar.H = strArr[1];
+                    if (vjdVar.s) {
+                        vjdVar.i();
+                    }
+                    vjdVar.j(false, true);
+                    vjdVar.j0.d(true, true);
+                    break;
+                }
+                break;
+        }
     }
 }

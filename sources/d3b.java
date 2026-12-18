@@ -1,48 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class d3b extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v4b b;
+public final /* synthetic */ class d3b implements ui6, o7 {
+    public final /* synthetic */ f3b a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d3b(v4b v4bVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = v4bVar;
+    public /* synthetic */ d3b(f3b f3bVar) {
+        this.a = f3bVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        v4b v4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (v4bVar.W2.c(0)) {
-                    break;
-                }
-                break;
-            case 1:
-                if (v4bVar.W2.c(1)) {
-                    break;
-                }
-                break;
-            case 2:
-                if (v4bVar.W2.c(2)) {
-                    break;
-                }
-                break;
-            default:
-                if (v4bVar.W2.c(3)) {
-                    break;
-                }
-                break;
+    @Override // ui6
+    public final void L() {
+        f3b f3bVar = this.a;
+        f3bVar.d();
+        f3bVar.a.invalidate();
+    }
+
+    @Override // o7
+    public final void g(int i) {
+        d6 d6Var = this.a.a.n0;
+        if (d6Var != null) {
+            d6Var.b(i);
         }
-        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // ui6
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // ui6
+    public final boolean k(float f) {
+        return false;
+    }
+
+    @Override // ui6
+    public final void c() {
+    }
+
+    @Override // ui6
+    public final void q() {
+    }
+
+    @Override // ui6
+    public final void i(boolean z) {
     }
 }

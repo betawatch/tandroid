@@ -1,40 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class g9a extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Integer b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public interface g9a {
+    Surface a();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ g9a(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
-    }
+    xd3 b();
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    break;
-                }
-                break;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    break;
-                }
-                break;
-        }
-    }
+    int d();
+
+    int e(Bitmap bitmap, gx2 gx2Var);
+
+    void f();
+
+    boolean g();
+
+    boolean h(long j);
 }

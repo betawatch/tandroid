@@ -1,25 +1,65 @@
 // default package
 
 import android.app.Activity;
+import android.graphics.drawable.Drawable;
 import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class vp {
-    public static OnBackInvokedDispatcher a(Activity activity) {
-        return activity.getOnBackInvokedDispatcher();
+public final /* synthetic */ class vp implements OnBackInvokedCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ vp(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static OnBackInvokedCallback b(Object obj, bq bqVar) {
-        Objects.requireNonNull(bqVar);
-        up upVar = new up(bqVar, (byte) 0);
-        vg.a(obj).registerOnBackInvokedCallback(1000000, upVar);
-        return upVar;
-    }
-
-    public static void c(Object obj, Object obj2) {
-        vg.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    public final void onBackInvoked() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((cq) obj).r();
+                break;
+            case 1:
+                ((vz4) obj).invoke();
+                break;
+            case 2:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                Activity activity = photoViewer.H;
+                if (!(activity instanceof LaunchActivity)) {
+                    if (photoViewer.V0()) {
+                        photoViewer.A(true, false);
+                        break;
+                    }
+                } else {
+                    ((LaunchActivity) activity).onBackPressed();
+                    break;
+                }
+                break;
+            case 3:
+                ((qtb) obj).L();
+                break;
+            case 4:
+                kub kubVar = (kub) obj;
+                LaunchActivity launchActivity = LaunchActivity.L1;
+                if (launchActivity == null) {
+                    kubVar.p();
+                    break;
+                } else {
+                    launchActivity.onBackPressed();
+                    break;
+                }
+            case 5:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ((t4d) obj).run();
+                break;
+        }
     }
 }

@@ -1,70 +1,191 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class hs2 {
-    public final Object a;
-    public final fc1 b;
-    public final lw4 c;
-    public final Object d;
-    public final Throwable e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class hs2 extends ls2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ ns2 n;
 
-    public /* synthetic */ hs2(Object obj, fc1 fc1Var, lw4 lw4Var, CancellationException cancellationException, int i) {
-        this(obj, (i & 2) != 0 ? null : fc1Var, (i & 4) != 0 ? null : lw4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
-    }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hs2(ns2 ns2Var, Context context, byte b) {
+        super(ns2Var, context);
+        this.h = b;
+        byte b2 = 2;
+        byte b3 = 3;
+        byte b4 = 5;
+        final byte b5 = 0;
+        switch (b) {
+            case 1:
+                this.n = ns2Var;
+                super(ns2Var, context);
+                qsc qscVar = new qsc(context, ns2Var.a, 0, false, new bs2(ns2Var, b4), new cs2(ns2Var, b4), null, ns2Var.K0);
+                this.d = qscVar;
+                qscVar.y1();
+                qsc qscVar2 = this.d;
+                qscVar2.k3.r = false;
+                qscVar2.setClipToPadding(false);
+                this.d.setPadding(0, 0, 0, cm.M(60.0f) + cm.n);
+                this.d.l(new gs2(this, b2));
+                this.c.addView(this.d, 0, zdf.c(-1.0f, -1));
+                a aVar = new a(context, ns2Var.K0);
+                this.a = aVar;
+                aVar.setOccupyStatusBar(false);
+                a aVar2 = this.a;
+                int i = j6c.A6;
+                m7c.l(aVar2, 5, i, ns2Var.K0);
+                m7c.l(this.a, 3, j6c.t8, ns2Var.K0);
+                this.a.setBackButtonImage(R.drawable.ic_ab_back);
+                m7c.l(this.a, 1, j6c.s8, ns2Var.K0);
+                this.a.setTitle(on6.M0(2131751845, null));
+                this.a.getTitleTextView().setTranslationX(-cm.M(18.0f));
+                this.a.setActionBarMenuOnItemClick(new xj2(this, (byte) 6));
+                this.c.addView(this.a, zdf.e(-1, 56, 48));
+                LinearLayout k = le9.k(context, 0);
+                k.setPadding(cm.M(7.0f), 0, cm.M(7.0f), cm.M(12.0f));
+                f71 f71Var = new f71(ns2Var.K0, context, true);
+                f71Var.e();
+                int i2 = j6c.X5;
+                f71Var.setColor(lq2.f(0.125f, j6c.u0(i2, ns2Var.K0), j6c.u0(i, ns2Var.K0)));
+                f71Var.setText(on6.M0(2131751859, null));
+                f71Var.f();
+                if (f71Var.getBackground() != null) {
+                    Drawable background = f71Var.getBackground();
+                    f6c f6cVar = ns2Var.K0;
+                    f71Var.setBackground(background);
+                    h7c o = m7c.o(f71Var, true);
+                    o.d = background;
+                    o.e = null;
+                    o.f = null;
+                    if (background != null) {
+                        g7c g7cVar = new g7c();
+                        o.e = g7cVar;
+                        g7cVar.c(i2, i, 3, 0.125f, f6cVar);
+                        g7cVar.g = m7c.t(background);
+                    }
+                }
+                f71Var.setOnClickListener(new View.OnClickListener(this) { // from class: ms2
+                    public final /* synthetic */ hs2 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v2, types: [java.lang.Throwable] */
-    public static hs2 a(hs2 hs2Var, fc1 fc1Var, CancellationException cancellationException, int i) {
-        Object obj = hs2Var.a;
-        if ((i & 2) != 0) {
-            fc1Var = hs2Var.b;
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b6 = b5;
+                        hs2 hs2Var = this.b;
+                        switch (b6) {
+                            case 0:
+                                hs2Var.n.F1.f(false, true);
+                                break;
+                            default:
+                                hs2Var.n.F1.f(true, true);
+                                break;
+                        }
+                    }
+                });
+                k.addView(f71Var, zdf.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                final byte b6 = 1;
+                f71 f71Var2 = new f71(ns2Var.K0, context, true);
+                f71Var2.setText(on6.M0(2131751861, null));
+                f71Var2.f();
+                f71Var2.setOnClickListener(new View.OnClickListener(this) { // from class: ms2
+                    public final /* synthetic */ hs2 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b62 = b6;
+                        hs2 hs2Var = this.b;
+                        switch (b62) {
+                            case 0:
+                                hs2Var.n.F1.f(false, true);
+                                break;
+                            default:
+                                hs2Var.n.F1.f(true, true);
+                                break;
+                        }
+                    }
+                });
+                k.addView(f71Var2, zdf.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+                this.c.addView(k, zdf.f(-2.0f, -1, 80, 0, 0, 0, cm.n));
+                a();
+                break;
+            default:
+                this.n = ns2Var;
+                cm.E2(this.b);
+                qsc qscVar3 = new qsc(context, ns2Var.a, 0, false, new bs2(ns2Var, b3), new cs2(ns2Var, b2), null, ns2Var.K0);
+                this.d = qscVar3;
+                qscVar3.y1();
+                qsc qscVar4 = this.d;
+                qscVar4.k3.r = false;
+                qscVar4.setClipToPadding(false);
+                this.d.setPadding(0, 0, 0, cm.M(60.0f) + cm.n);
+                this.c.addView(ns2Var.z1, zdf.g());
+                this.c.addView(this.d, 0, zdf.c(-1.0f, -1));
+                this.c.addView(ns2Var.B1, zdf.g());
+                a aVar3 = new a(context, ns2Var.K0);
+                this.a = aVar3;
+                aVar3.setOccupyStatusBar(false);
+                m7c.l(this.a, 5, j6c.A6, ns2Var.K0);
+                m7c.l(this.a, 3, j6c.t8, ns2Var.K0);
+                a aVar4 = this.a;
+                boolean z = ns2Var.G1;
+                aVar4.setBackButtonImage(z ? R.drawable.ic_ab_close : R.drawable.ic_ab_back);
+                m7c.l(this.a, 1, j6c.s8, ns2Var.K0);
+                this.a.setTitle(on6.M0(2131751947, null));
+                this.a.getTitleTextView().setTranslationX(-cm.M(18.0f));
+                this.a.setActionBarMenuOnItemClick(new xj2(this, (byte) 4));
+                this.c.addView(this.a, zdf.e(-1, 56, 48));
+                this.c.addView(ns2Var.x1, zdf.d(-1, 40.0f, 48, 11.0f, 0.0f, 11.0f, 0.0f));
+                s6 w = this.a.w();
+                w.setGlassMode(true);
+                w.setTranslationX(-cm.M(7.0f));
+                w.a(3, R.drawable.outline_header_search);
+                f71 f71Var3 = new f71(ns2Var.K0, getContext(), true);
+                ns2Var.r1 = f71Var3;
+                f71Var3.f();
+                ns2Var.r1.setText(on6.M0(2131747437, null));
+                ns2Var.r1.setOnClickListener(new o91(this, (byte) 20));
+                if (z) {
+                    ns2Var.r1.setVisibility(8);
+                }
+                this.c.addView(ns2Var.r1, zdf.f(48.0f, -1, 80, cm.M(12.0f), 0, cm.M(12.0f), cm.M(12.0f) + cm.n));
+                a();
+                break;
         }
-        fc1 fc1Var2 = fc1Var;
-        lw4 lw4Var = hs2Var.c;
-        Object obj2 = hs2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = hs2Var.e;
+    }
+
+    @Override // ls2
+    public final float b() {
+        switch (this.h) {
+            case 0:
+                return l7f.a(this.n.l1.e) * super.b();
+            default:
+                return super.b();
         }
-        return new hs2(obj, fc1Var2, lw4Var, obj2, cancellationException2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ls2
+    public final void c() {
+        switch (this.h) {
+            case 0:
+                super.c();
+                this.n.x1.setTranslationY(Math.max(cm.M(8.0f) + cm.m, b() + cm.M(4.0f)));
+                break;
+            default:
+                super.c();
+                break;
         }
-        if (!(obj instanceof hs2)) {
-            return false;
-        }
-        hs2 hs2Var = (hs2) obj;
-        return gy5.a(this.a, hs2Var.a) && gy5.a(this.b, hs2Var.b) && gy5.a(this.c, hs2Var.c) && gy5.a(this.d, hs2Var.d) && gy5.a(this.e, hs2Var.e);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        fc1 fc1Var = this.b;
-        int hashCode2 = (hashCode + (fc1Var == null ? 0 : fc1Var.hashCode())) * 31;
-        lw4 lw4Var = this.c;
-        int hashCode3 = (hashCode2 + (lw4Var == null ? 0 : lw4Var.hashCode())) * 31;
-        Object obj2 = this.d;
-        int hashCode4 = (hashCode3 + (obj2 == null ? 0 : obj2.hashCode())) * 31;
-        Throwable th = this.e;
-        return hashCode4 + (th != null ? th.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
-    }
-
-    public hs2(Object obj, fc1 fc1Var, lw4 lw4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = fc1Var;
-        this.c = lw4Var;
-        this.d = obj2;
-        this.e = th;
     }
 }

@@ -1,35 +1,37 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class iy6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ zg0 d;
+public final class iy6 implements Comparable {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public /* synthetic */ iy6(zg0 zg0Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = zg0Var;
-        this.b = z;
-        this.c = j;
+    public iy6(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        zg0 zg0Var = this.d;
-        switch (b) {
-            case 0:
-                bm.f3(new v71(zg0Var, (Object) tLObject, this.b, this.c, (byte) 4));
-                break;
-            default:
-                bm.f3(new v71(zg0Var, (Object) tLObject, this.b, this.c, (byte) 6));
-                break;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((iy6) obj).a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof iy6)) {
+            return false;
+        }
+        iy6 iy6Var = (iy6) obj;
+        return this.a == iy6Var.a && this.b == iy6Var.b && this.c == iy6Var.c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
     }
 }

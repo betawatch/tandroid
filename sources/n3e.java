@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class n3e implements iz7 {
-    public static final n3e a = new n3e();
+public abstract class n3e {
+    public static final Object a = new Object();
 
-    static {
-        n4c.y(n4c.o(fod.class, n4c.s(n4c.o(fod.class, n4c.s(n4c.o(fod.class, new ymd(1)), 2)), 3)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final Object a(z5b z5bVar, int i) {
+        Object obj;
+        z5bVar.getClass();
+        int a2 = fw3.a(z5bVar.c, i, z5bVar.a);
+        if (a2 < 0 || (obj = z5bVar.b[a2]) == a) {
+            return null;
         }
-        throw null;
+        return obj;
     }
 }

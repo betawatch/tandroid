@@ -1,33 +1,69 @@
 // default package
 
-import android.util.SparseArray;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ls2 {
-    public static final ls2 a;
-    public static final /* synthetic */ ls2[] b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class ls2 extends FrameLayout {
+    public a a;
+    public final s12 b;
+    public final FrameLayout c;
+    public qsc d;
+    public boolean e;
+    public final /* synthetic */ ns2 f;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    ls2 EF0;
-
-    static {
-        ls2 ls2Var = new ls2("NOT_SET", 0);
-        ls2 ls2Var2 = new ls2("EVENT_OVERRIDE", 1);
-        a = ls2Var2;
-        b = new ls2[]{ls2Var, ls2Var2};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, ls2Var);
-        sparseArray.put(5, ls2Var2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ls2(ns2 ns2Var, Context context) {
+        super(context);
+        this.f = ns2Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setPadding(0, 0, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, zdf.e(-1, -1, v18.D1));
+        s12 s12Var = new s12(getContext());
+        this.b = s12Var;
+        s12Var.setupColorKey(j6c.U6);
+        s12Var.setFadeZoneBottom(cm.M(72.0f) + cm.n);
+        s12Var.setFadeHeightBottom(cm.M(24.0f));
+        s12Var.setFadeZoneTop(cm.M(64.0f) + cm.m);
+        s12Var.a.b(-cm.M(20.0f), false);
+        frameLayout.addView(s12Var, zdf.g());
     }
 
-    public static ls2 valueOf(String str) {
-        return (ls2) Enum.valueOf(ls2.class, str);
+    public final void a() {
+        this.d.l(new gs2(this, (byte) 1));
+        ks2 ks2Var = new ks2(this);
+        ks2Var.n(350L);
+        ks2Var.o(i83.h);
+        ks2Var.C = false;
+        ks2Var.m = false;
+        this.d.setItemAnimator(ks2Var);
     }
 
-    public static ls2[] values() {
-        return (ls2[]) b.clone();
+    public float b() {
+        float f = cm.q.y;
+        for (int i = 0; i < this.d.getChildCount(); i++) {
+            View childAt = this.d.getChildAt(i);
+            co9 W = this.d.W(childAt);
+            if (W != null) {
+                zqc G = this.d.k3.G(W.b());
+                if (G != null && G.d != 99) {
+                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
+                }
+            }
+        }
+        return f;
+    }
+
+    public void c() {
+        float b = b();
+        a aVar = this.a;
+        if (aVar != null) {
+            aVar.setTranslationY(Math.max(cm.m, b));
+        }
     }
 }

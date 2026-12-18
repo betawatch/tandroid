@@ -1,56 +1,78 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Handler;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class e74 extends AnimatorListenerAdapter {
+public final class e74 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h74 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ e74(h74 h74Var, byte b) {
+    public /* synthetic */ e74(Object obj, byte b) {
         this.a = b;
-        this.b = h74Var;
+        this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         byte b = this.a;
-        h74 h74Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (animator == h74Var.c0) {
-                    h74Var.c0 = null;
+                i84 i84Var = ((i74) obj).J;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        i84Var.f = false;
+                        break;
+                    }
+                } else {
+                    i84Var.f = true;
                     break;
                 }
                 break;
             case 1:
-                if (animator == h74Var.d0) {
-                    h74Var.d0 = null;
+                i84 i84Var2 = ((w74) obj).K;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        i84Var2.f = false;
+                        break;
+                    }
+                } else {
+                    i84Var2.f = true;
                     break;
                 }
                 break;
             case 2:
-                if (animator == h74Var.R) {
-                    h74Var.R = null;
-                    h74Var.Q = 0.0f;
-                    break;
-                }
-                break;
-            case 3:
-                if (animator == h74Var.S) {
-                    h74Var.S = null;
+                i84 i84Var3 = ((d84) obj).U;
+                if (motionEvent.getAction() != 0) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        i84Var3.f = false;
+                        break;
+                    }
+                } else {
+                    i84Var3.f = true;
                     break;
                 }
                 break;
             default:
-                if (!h74Var.n0) {
-                    bm.E2(h74Var.J);
-                    h74Var.J = null;
+                pj6 pj6Var = (pj6) obj;
+                nj6 nj6Var = pj6Var.K;
+                Handler handler = pj6Var.O;
+                oq oqVar = pj6Var.S;
+                int action = motionEvent.getAction();
+                int x = (int) motionEvent.getX();
+                int y = (int) motionEvent.getY();
+                if (action == 0 && oqVar != null && oqVar.isShowing() && x >= 0 && x < oqVar.getWidth() && y >= 0 && y < oqVar.getHeight()) {
+                    handler.postDelayed(nj6Var, 250L);
+                    break;
+                } else if (action == 1) {
+                    handler.removeCallbacks(nj6Var);
                     break;
                 }
                 break;
         }
+        return false;
     }
 }

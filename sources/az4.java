@@ -1,58 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class az4 implements Cloneable {
-    public final cz4 a;
-    public cz4 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public az4(cz4 cz4Var) {
-        this.a = cz4Var;
-        if (cz4Var.g()) {
-            ji6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = cz4Var.i();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class az4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bz4 b;
+
+    public /* synthetic */ az4(bz4 bz4Var, byte b) {
+        this.a = b;
+        this.b = bz4Var;
     }
 
-    public final cz4 a() {
-        cz4 b = b();
-        b.getClass();
-        if (cz4.f(b, true)) {
-            return b;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bz4 bz4Var = this.b;
+        switch (b) {
+            case 0:
+                int[] iArr = bz4Var.M;
+                bz4Var.L = iArr;
+                bz4Var.N = 0.0f;
+                bz4Var.c(iArr, 0);
+                if (bz4Var.isAttachedToWindow()) {
+                    cm.g3(bz4Var.Q, 2000L);
+                    break;
+                }
+                break;
+            default:
+                bz4Var.V = 1.0f;
+                bz4Var.invalidate();
+                break;
         }
-        throw new pjc();
-    }
-
-    public final cz4 b() {
-        boolean g = this.b.g();
-        cz4 cz4Var = this.b;
-        if (!g) {
-            return cz4Var;
-        }
-        cz4Var.getClass();
-        w59 w59Var = w59.c;
-        w59Var.getClass();
-        w59Var.a(cz4Var.getClass()).c(cz4Var);
-        cz4Var.h();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        cz4 i = this.a.i();
-        cz4 cz4Var = this.b;
-        w59 w59Var = w59.c;
-        w59Var.getClass();
-        w59Var.a(i.getClass()).b(i, cz4Var);
-        this.b = i;
-    }
-
-    public final Object clone() {
-        az4 az4Var = (az4) this.a.c(5);
-        az4Var.b = b();
-        return az4Var;
     }
 }

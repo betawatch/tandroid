@@ -1,18 +1,16 @@
 // default package
 
-import android.content.ComponentName;
-import java.util.ArrayDeque;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public final class xw7 {
-    public final ComponentName a;
-    public lr5 c;
-    public boolean b = false;
-    public final ArrayDeque d = new ArrayDeque();
-    public int e = 0;
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    public xw7(ComponentName componentName) {
-        this.a = componentName;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xw7(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

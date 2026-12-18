@@ -1,19 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public enum b5c extends e7c {
-    public b5c() {
-        super("ScriptDataEscapeStartDash", 20);
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class b5c extends MetricAffectingSpan {
+    public final int a;
+    public final a5c b;
+
+    public b5c(a5c a5cVar, int i) {
+        this.b = a5cVar;
+        if (i > 0) {
+            this.a = i;
+        }
     }
 
-    @Override // e7c
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        if (!ul1Var.m('-')) {
-            o4cVar.c = e7c.f;
-        } else {
-            o4cVar.f('-');
-            o4cVar.a(e7c.N);
+    public final void a(TextPaint textPaint) {
+        a5c a5cVar = this.b;
+        if (dfe.a(a5cVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (dfe.a(a5cVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (dfe.a(a5cVar.a, TLObject.FLAG_14)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
+            }
         }
+    }
+
+    public final boolean b() {
+        return (this.b.a & 256) > 0;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

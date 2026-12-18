@@ -1,82 +1,54 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class nvc {
+    public static final lvc a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class nvc extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public wtc n;
-    public TextPaint r;
+    static {
+        a = (ftc.e && ftc.d && !sk.a()) ? new lvc((byte) 1) : new lvc((byte) 0);
+    }
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
         }
-        mvc mvcVar = new mvc(getContext(), this.n, i);
-        mvcVar.a = str2;
-        int M = bm.q.x - bm.M(120.0f);
-        TextView textView = mvcVar.c;
-        StaticLayout c = nab.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
             }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        mvcVar.b.setImageResource(i);
-        hashMap.put(str2, mvcVar);
-        if (this.e) {
-            this.b.add(mvcVar);
-        } else {
-            this.f = true;
-            addView(mvcVar, l3f.t(-2, -2, 1, 4, 0, 0, 4));
-        }
-    }
-
-    public final CharSequence b(String str) {
-        return str == null ? "" : TextUtils.ellipsize(str, this.r, bm.M(300.0f), TextUtils.TruncateAt.END);
-    }
-
-    public final void c(String str) {
-        mvc mvcVar = (mvc) this.a.remove(str);
-        this.n.m.remove(mvcVar);
-        if (mvcVar != null) {
-            if (!this.e) {
-                this.f = true;
-                removeView(mvcVar);
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
             } else {
-                if (this.b.remove(mvcVar)) {
-                    return;
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new mvc(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
                 }
-                this.c.add(mvcVar);
+                i2 += i3;
             }
         }
-    }
-
-    public int getChildsHight() {
-        int childCount = getChildCount();
-        return ss9.x(32.0f, childCount, childCount > 0 ? bm.M(16.0f) : 0);
-    }
-
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
+        if (i2 >= length) {
+            return i2;
+        }
+        hpd.g(i2 + 4294967296L);
+        return 0;
     }
 }

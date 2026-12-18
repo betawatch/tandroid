@@ -1,85 +1,79 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import java.io.File;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i98 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k98 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class i98 extends y10 {
+    public final MediaMetadataRetriever r;
+    public final boolean s;
 
-    public /* synthetic */ i98(k98 k98Var, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 0;
-        this.b = k98Var;
-        this.d = tLObject;
-        this.c = tL_error;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                k98 k98Var = this.b;
-                TLObject tLObject = this.d;
-                TLRPC.TL_error tL_error = this.c;
-                u98 u98Var = k98Var.e;
-                if (tLObject instanceof Vector) {
-                    u98Var.E = new TL_account.authorizationForm();
-                    Vector vector = (Vector) tLObject;
-                    int size = vector.objects.size();
-                    for (int i = 0; i < size; i++) {
-                        u98Var.E.values.add((TLRPC.TL_secureValue) vector.objects.get(i));
-                    }
-                    k98Var.a();
-                    break;
+    public i98(File file) {
+        long j;
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        try {
+            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
+            this.a = "OTHER";
+            try {
+                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
+            } catch (Exception unused) {
+                j = 0;
+            }
+            this.b = j;
+            this.c = c(7);
+            this.d = c(2);
+            this.e = c(13);
+            this.f = c(1);
+            this.g = b(8);
+            this.h = c(6);
+            this.j = b(0);
+            b(10);
+            this.k = b(14);
+            this.m = c(4);
+            byte[] embeddedPicture = this.r.getEmbeddedPicture();
+            if (embeddedPicture != null) {
+                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
+            }
+            if (this.o != null) {
+                float max = Math.max(r5.getWidth(), this.o.getHeight()) / 120.0f;
+                Bitmap bitmap = this.o;
+                if (max > 0.0f) {
+                    this.p = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() / max), (int) (this.o.getHeight() / max), true);
                 } else {
-                    if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                        dk.u0(u98Var.getParentActivity(), ki6.M0(2131743378, null), true);
-                    } else {
-                        u98Var.Q1(ki6.M0(R.string.AppName, null), tL_error.text);
-                    }
-                    u98Var.R1(true, false);
-                    break;
+                    this.p = bitmap;
                 }
-            case 1:
-                k98 k98Var2 = this.b;
-                TLRPC.TL_error tL_error2 = this.c;
-                TLObject tLObject2 = this.d;
-                if (tL_error2 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    k98Var2.e.K = password;
-                    TwoStepVerificationActivity.g0(password);
-                    k98Var2.b();
-                    break;
-                }
-                break;
-            default:
-                k98 k98Var3 = this.b;
-                TLRPC.TL_error tL_error3 = this.c;
-                TLObject tLObject3 = this.d;
-                if (tL_error3 == null) {
-                    TL_account.Password password2 = (TL_account.Password) tLObject3;
-                    k98Var3.e.K = password2;
-                    TwoStepVerificationActivity.g0(password2);
-                    Utilities.e.b(new ij7(k98Var3, k98Var3.b, k98Var3.d, (byte) 28));
-                    break;
-                }
-                break;
+            }
+        } catch (Exception e) {
+            this.s = true;
+            pj4.g(e, true);
+        }
+        try {
+            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
+            if (mediaMetadataRetriever2 != null) {
+                ny6.s(mediaMetadataRetriever2);
+            }
+        } catch (Exception e2) {
+            pj4.g(e2, true);
         }
     }
 
-    public /* synthetic */ i98(k98 k98Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = k98Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    public final short b(int i) {
+        try {
+            return Short.parseShort(this.r.extractMetadata(i));
+        } catch (Exception unused) {
+            return (short) 0;
+        }
+    }
+
+    public final String c(int i) {
+        try {
+            return this.r.extractMetadata(i);
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

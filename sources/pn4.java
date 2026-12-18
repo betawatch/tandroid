@@ -1,26 +1,42 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class pn4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+public final class pn4 extends vg6 {
+    public final /* synthetic */ zi2 r;
 
-    public final void a(h46 h46Var, boolean z) {
-        ra5 ra5Var = (ra5) this.d;
-        if (((h46) this.c) != h46Var) {
-            bm.r(ra5Var);
-            this.c = h46Var;
-            if (z) {
-                ((u3d) this.b).a(h46Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pn4(zi2 zi2Var, Context context) {
+        super(context);
+        this.r = zi2Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((cm.M(21.0f) + r6.getRight()) > ((wn4) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // vg6, yn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, xn9 xn9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - cm.M(21.0f) < 0)) {
+            j += cm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
             }
-            if (h46Var == h46.b || h46Var == h46.c) {
-                bm.g3(ra5Var, this.a);
-            }
+            j -= cm.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(v18.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            xn9Var.b(-j, -k, max, this.j);
         }
     }
 }

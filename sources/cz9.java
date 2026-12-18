@@ -1,28 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cz9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ ez9 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class cz9 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public cz9(ez9 ez9Var) {
-        this.a = ez9Var;
+    static {
+        yqc.h(new cz9());
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        cg4.b("[LivePlayer] connectionState = " + i);
-        ez9 ez9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (ez9Var.G == z2) {
-            return;
-        }
-        ez9Var.G = z2;
-        bm.f3(new qg6(ez9Var, (byte) 3));
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        ((dz9) view).g((mm0) zqcVar.H, (px9) zqcVar.I);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new dz9(context, f6cVar);
+    }
+
+    @Override // yqc
+    public final boolean f() {
+        return false;
     }
 }

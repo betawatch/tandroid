@@ -1,99 +1,26 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class g4f {
-    public static long a(long j, long j2) {
-        long j3 = j + j2;
-        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
-            return j3;
-        }
-        throw new ArithmeticException(g37.p(ft8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static long b(long j, long j2, RoundingMode roundingMode) {
-        roundingMode.getClass();
-        long j3 = j / j2;
-        long j4 = j - (j2 * j3);
-        if (j4 == 0) {
-            return j3;
-        }
-        int i = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (to6.a[roundingMode.ordinal()]) {
-            case 1:
-                l4f.b(j4 == 0);
-                return j3;
-            case 2:
-                return j3;
-            case 3:
-                if (i >= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            case 4:
-                return j3 + i;
-            case 5:
-                if (i <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            case 6:
-            case 7:
-            case 8:
-                long abs = Math.abs(j4);
-                long abs2 = abs - (Math.abs(j2) - abs);
-                if (abs2 == 0) {
-                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
-                        return j3;
-                    }
-                } else if (abs2 <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            default:
-                j95.i();
-                return 0L;
-        }
-    }
-
-    public static long c(long j, long j2) {
-        l4f.a(j, "a");
-        l4f.a(j2, "b");
-        if (j == 0) {
-            return j2;
-        }
-        if (j2 == 0) {
-            return j;
-        }
-        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
-        long j3 = j >> numberOfTrailingZeros;
-        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
-        long j4 = j2 >> numberOfTrailingZeros2;
-        while (j3 != j4) {
-            long j5 = j3 - j4;
-            long j6 = (j5 >> 63) & j5;
-            long j7 = (j5 - j6) - j6;
-            j4 += j6;
-            j3 = j7 >> Long.numberOfTrailingZeros(j7);
-        }
-        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
-    }
-
-    public static long d(long j, long j2) {
-        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
-        if (numberOfLeadingZeros > 65) {
-            return j * j2;
-        }
-        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
-        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
-            long j4 = j * j2;
-            if (j == 0 || j4 / j == j2) {
-                return j4;
+    public static final Object a(long j, v03 v03Var) {
+        if (j > 0) {
+            ad1 ad1Var = new ad1(1, wbf.a(v03Var));
+            ad1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(ad1Var.e).b(j, ad1Var);
+            }
+            Object q = ad1Var.q();
+            if (q == r13.a) {
+                return q;
             }
         }
-        return j3;
+        return fsc.a;
+    }
+
+    public static final fj3 b(i13 i13Var) {
+        g13 g13Var = i13Var.get(uq5.a);
+        fj3 fj3Var = g13Var instanceof fj3 ? (fj3) g13Var : null;
+        return fj3Var == null ? rf3.a : fj3Var;
     }
 }

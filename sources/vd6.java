@@ -1,10 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class vd6 extends rl0 {
-    @Override // up6
-    public void a(n1e n1eVar) {
-        n1eVar.k(this);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vd6 extends jr4 {
+    @Override // jr4
+    public final void b() {
+        setVisibility(8);
+    }
+
+    @Override // jr4
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
     }
 }

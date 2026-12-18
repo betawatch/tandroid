@@ -3,15 +3,14 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.Components.p;
+import org.telegram.ui.Components.q;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class a8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -30,7 +29,7 @@ public final class a8 extends AnimatorListenerAdapter {
         Object obj = this.c;
         switch (b) {
             case 1:
-                AnimatorSet[] animatorSetArr = ((de) obj).G;
+                AnimatorSet[] animatorSetArr = ((ee) obj).J;
                 boolean z = this.b;
                 AnimatorSet animatorSet = animatorSetArr[z ? 1 : 0];
                 if (animatorSet != null && animatorSet.equals(animator)) {
@@ -39,44 +38,44 @@ public final class a8 extends AnimatorListenerAdapter {
                 }
                 break;
             case 5:
-                cm0 cm0Var = (cm0) obj;
-                AnimatorSet animatorSet2 = cm0Var.h;
+                sm0 sm0Var = (sm0) obj;
+                AnimatorSet animatorSet2 = sm0Var.h;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    cm0Var.h = null;
+                    sm0Var.h = null;
                     break;
                 }
+                break;
+            case 12:
+                ((mk1) obj).n = null;
                 break;
             case 13:
-                ((sj1) obj).n = null;
-                break;
-            case 14:
-                gw1 gw1Var = (gw1) obj;
-                AnimatorSet animatorSet3 = gw1Var.W0;
+                zw1 zw1Var = (zw1) obj;
+                AnimatorSet animatorSet3 = zw1Var.Z0;
                 if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    gw1Var.W0 = null;
+                    zw1Var.Z0 = null;
                     break;
                 }
                 break;
+            case 14:
+                ((d42) obj).s2 = null;
+                break;
             case 15:
-                ((b32) obj).p2 = null;
+                ((ic2) obj).h = null;
                 break;
             case 16:
-                ((fb2) obj).h = null;
-                break;
-            case 17:
                 this.b = true;
                 break;
+            case 22:
+                ((nr2) obj).y = null;
+                break;
             case 23:
-                ((iq2) obj).y = null;
+                ((yx2) obj).x = null;
                 break;
             case 24:
-                ((tw2) obj).x = null;
-                break;
-            case 25:
-                mz2 mz2Var = (mz2) obj;
-                AnimatorSet animatorSet4 = mz2Var.T;
+                r03 r03Var = (r03) obj;
+                AnimatorSet animatorSet4 = r03Var.W;
                 if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    mz2Var.T = null;
+                    r03Var.W = null;
                     break;
                 }
                 break;
@@ -89,8 +88,7 @@ public final class a8 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         float f;
-        View m;
-        oj1 oj1Var;
+        ik1 ik1Var;
         RadialProgressView radialProgressView;
         RadialProgressView radialProgressView2;
         RadialProgressView radialProgressView3;
@@ -100,11 +98,11 @@ public final class a8 extends AnimatorListenerAdapter {
             case 0:
                 c8 c8Var = (c8) obj;
                 f = this.b ? 1.0f : 0.0f;
-                c8Var.setTextColor(hp2.f(f, -1, -9194260));
-                c8Var.setIconColor(hp2.f(f, -1, -9194260));
+                c8Var.setTextColor(lq2.f(f, -1, -9194260));
+                c8Var.setIconColor(lq2.f(f, -1, -9194260));
                 break;
             case 1:
-                AnimatorSet[] animatorSetArr = ((de) obj).G;
+                AnimatorSet[] animatorSetArr = ((ee) obj).J;
                 boolean z = this.b;
                 AnimatorSet animatorSet = animatorSetArr[z ? 1 : 0];
                 if (animatorSet != null && animatorSet.equals(animator)) {
@@ -116,319 +114,291 @@ public final class a8 extends AnimatorListenerAdapter {
                 o oVar = (o) obj;
                 boolean z2 = this.b;
                 f = z2 ? 1.0f : 0.0f;
-                oVar.a1 = f;
-                oVar.r0.setTranslationY(((1.0f - f) * bm.M(51.0f)) + oVar.q0);
+                oVar.d1 = f;
+                oVar.u0.setTranslationY(((1.0f - f) * cm.M(51.0f)) + oVar.t0);
                 if (!z2) {
-                    oVar.r0.setVisibility(8);
+                    oVar.u0.setVisibility(8);
                     break;
                 }
                 break;
             case 3:
-                ((j30) obj).a[this.b ? 1 : 0].setVisibility(8);
+                ((t30) obj).a[this.b ? 1 : 0].setVisibility(8);
                 break;
             case 4:
-                md0 md0Var = (md0) obj;
+                xd0 xd0Var = (xd0) obj;
                 if (!this.b) {
-                    md0Var.setVisibility(4);
-                    wl4 wl4Var = ((cd0) md0Var).H;
-                    if (wl4Var.a) {
-                        wl4Var.a = false;
-                        if (((cd0) wl4Var.d).getParent() != null) {
-                            ((WindowManager) wl4Var.c).removeView((cd0) wl4Var.d);
+                    xd0Var.setVisibility(4);
+                    pp4 pp4Var = ((nd0) xd0Var).K;
+                    if (pp4Var.a) {
+                        pp4Var.a = false;
+                        if (((nd0) pp4Var.d).getParent() != null) {
+                            ((WindowManager) pp4Var.c).removeView((nd0) pp4Var.d);
                         }
-                        cd0 cd0Var = (cd0) wl4Var.d;
-                        cd0Var.F = true;
-                        jd0 jd0Var = cd0Var.E;
-                        if (jd0Var != null) {
-                            if (jd0Var.g) {
-                                jd0Var.g = false;
-                                jd0Var.b.n(jd0Var.a, jd0Var.e);
+                        nd0 nd0Var = (nd0) pp4Var.d;
+                        nd0Var.I = true;
+                        ud0 ud0Var = nd0Var.H;
+                        if (ud0Var != null) {
+                            if (ud0Var.g) {
+                                ud0Var.g = false;
+                                ud0Var.b.n(ud0Var.a, ud0Var.e);
                             }
-                            cd0Var.E = null;
+                            nd0Var.H = null;
                         }
-                        wl4Var.d = null;
-                        ((ViewGroup) wl4Var.b).requestDisallowInterceptTouchEvent(false);
-                        wl4Var.b = null;
-                        wl4Var.c = null;
+                        pp4Var.d = null;
+                        ((ViewGroup) pp4Var.b).requestDisallowInterceptTouchEvent(false);
+                        pp4Var.b = null;
+                        pp4Var.c = null;
                         break;
                     }
                 }
                 break;
             case 5:
-                cm0 cm0Var = (cm0) obj;
-                AnimatorSet animatorSet2 = cm0Var.h;
+                sm0 sm0Var = (sm0) obj;
+                AnimatorSet animatorSet2 = sm0Var.h;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!this.b) {
-                        cm0Var.c.setVisibility(4);
+                        sm0Var.c.setVisibility(4);
                         break;
                     } else {
-                        cm0Var.b.setVisibility(4);
+                        sm0Var.b.setVisibility(4);
                         break;
                     }
                 }
                 break;
             case 6:
-                ts0 ts0Var = (ts0) obj;
+                ht0 ht0Var = (ht0) obj;
                 boolean z3 = this.b;
-                ts0Var.x = z3 ? 1.0f : 0.0f;
-                ts0Var.r.setTranslationY(bm.M(z3 ? 0.0f : -42.0f));
-                ts0Var.n.setTranslationY(bm.M(z3 ? 42.0f : 0.0f));
+                ht0Var.x = z3 ? 1.0f : 0.0f;
+                ht0Var.r.setTranslationY(cm.M(z3 ? 0.0f : -42.0f));
+                ht0Var.n.setTranslationY(cm.M(z3 ? 42.0f : 0.0f));
                 break;
             case 7:
-                ps0 ps0Var = (ps0) obj;
-                yjc yjcVar = ps0Var.h;
-                hs0 hs0Var = ps0Var.f;
-                ks0 ks0Var = ps0Var.w;
-                ps0Var.b = false;
-                boolean z4 = this.b;
-                if (z4) {
-                    int i = ps0Var.e;
-                    ps0Var.d = i;
-                    ps0Var.a0.E = i;
-                    joa.E(i);
-                }
-                int b2 = ks0Var.b();
-                if (z4) {
-                    yjcVar.x1(ps0Var.d);
-                    hs0Var.d0();
-                    if (ks0Var.b() == b2) {
-                        bm.Y3(hs0Var);
-                    } else {
-                        ks0Var.f();
-                    }
-                }
-                ps0Var.r.setVisibility(8);
-                int i2 = ps0Var.T;
-                if (i2 >= 0) {
-                    if (z4 && (m = ps0Var.s.m(i2)) != null) {
-                        ps0Var.U = m.getTop();
-                    }
-                    yjcVar.g1(ps0Var.T, (-hs0Var.getPaddingTop()) + ps0Var.U);
-                }
-                super.onAnimationEnd(animator);
+                ty0 ty0Var = (ty0) obj;
+                ty0Var.V0 = this.b ? 1.0f : 0.0f;
+                ty0Var.h();
                 break;
             case 8:
-                fy0 fy0Var = (fy0) obj;
-                fy0Var.S0 = this.b ? 1.0f : 0.0f;
-                fy0Var.h();
+                v61 v61Var = (v61) obj;
+                if (animator == v61Var.g) {
+                    v61Var.g = null;
+                    v61Var.j = this.b ? 1.0f : 0.0f;
+                    v61Var.b();
+                    break;
+                }
                 break;
             case 9:
-                e61 e61Var = (e61) obj;
-                if (animator == e61Var.g) {
-                    e61Var.g = null;
-                    e61Var.j = this.b ? 1.0f : 0.0f;
-                    e61Var.b();
-                    break;
-                }
+                f71 f71Var = (f71) obj;
+                f71Var.T = this.b ? 1.0f : 0.0f;
+                f71Var.invalidate();
                 break;
             case 10:
-                o61 o61Var = (o61) obj;
-                o61Var.Q = this.b ? 1.0f : 0.0f;
-                o61Var.invalidate();
+                ud1 ud1Var = (ud1) obj;
+                boolean z4 = this.b;
+                if (!z4) {
+                    ud1Var.r.setVisibility(8);
+                    qd1 qd1Var = ud1Var.Q;
+                    if (qd1Var != null) {
+                        qd1Var.setVisibility(8);
+                    }
+                }
+                if (z4) {
+                    ud1Var.f.getEditText().setAllowDrawCursor(true);
+                }
+                ud1Var.c(z4);
                 break;
             case 11:
-                dd1 dd1Var = (dd1) obj;
-                boolean z5 = this.b;
-                if (!z5) {
-                    dd1Var.r.setVisibility(8);
-                    zc1 zc1Var = dd1Var.N;
-                    if (zc1Var != null) {
-                        zc1Var.setVisibility(8);
-                    }
-                }
-                if (z5) {
-                    dd1Var.f.getEditText().setAllowDrawCursor(true);
-                }
-                dd1Var.c(z5);
+                ((yg1) obj).d.setVisibility(this.b ? 0 : 8);
                 break;
             case 12:
-                ((eg1) obj).d.setVisibility(this.b ? 0 : 8);
+                mk1 mk1Var = (mk1) obj;
+                if (mk1Var.n != null && (ik1Var = mk1Var.h) != null) {
+                    if (this.b) {
+                        ik1Var.setVisibility(4);
+                    } else {
+                        mk1Var.r.setVisibility(4);
+                    }
+                    mk1Var.n = null;
+                    break;
+                }
                 break;
             case 13:
-                sj1 sj1Var = (sj1) obj;
-                if (sj1Var.n != null && (oj1Var = sj1Var.h) != null) {
-                    if (this.b) {
-                        oj1Var.setVisibility(4);
+                zw1 zw1Var = (zw1) obj;
+                AnimatorSet animatorSet3 = zw1Var.Z0;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    if (!this.b) {
+                        zw1Var.M0.setVisibility(4);
+                        break;
                     } else {
-                        sj1Var.r.setVisibility(4);
+                        (zw1Var.I0 ? zw1Var.J0 : zw1Var.H0).setVisibility(4);
+                        break;
                     }
-                    sj1Var.n = null;
-                    break;
                 }
                 break;
             case 14:
-                gw1 gw1Var = (gw1) obj;
-                AnimatorSet animatorSet3 = gw1Var.W0;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    if (!this.b) {
-                        gw1Var.J0.setVisibility(4);
-                        break;
-                    } else {
-                        (gw1Var.F0 ? gw1Var.G0 : gw1Var.E0).setVisibility(4);
+                d42 d42Var = (d42) obj;
+                if (d42Var.s2 != null && this.b && d42Var.e2) {
+                    r32 r32Var = d42Var.K1;
+                    if (r32Var == null || r32Var.X()) {
+                        d42Var.E2.setVisibility(4);
                         break;
                     }
                 }
                 break;
             case 15:
-                b32 b32Var = (b32) obj;
-                if (b32Var.p2 != null && this.b && b32Var.b2) {
-                    p22 p22Var = b32Var.H1;
-                    if (p22Var == null || p22Var.Y()) {
-                        b32Var.B2.setVisibility(4);
-                        break;
+                ic2 ic2Var = (ic2) obj;
+                if (ic2Var.h != null && (radialProgressView = ic2Var.n) != null) {
+                    if (!this.b) {
+                        radialProgressView.setVisibility(4);
+                        ic2Var.f.setVisibility(4);
                     }
+                    ic2Var.h = null;
+                    break;
                 }
                 break;
             case 16:
-                fb2 fb2Var = (fb2) obj;
-                if (fb2Var.h != null && (radialProgressView = fb2Var.n) != null) {
-                    if (!this.b) {
-                        radialProgressView.setVisibility(4);
-                        fb2Var.f.setVisibility(4);
-                    }
-                    fb2Var.h = null;
+                cd2 cd2Var = (cd2) obj;
+                if (!this.b) {
+                    xf0 xf0Var = cd2Var.h;
+                    cd2Var.h = cd2Var.n;
+                    cd2Var.n = xf0Var;
+                    xf0Var.setVisibility(8);
+                    cd2Var.n.setAlpha(0.0f);
+                    cd2Var.h.setVisibility(0);
+                    cd2Var.h.setAlpha(1.0f);
                     break;
                 }
                 break;
             case 17:
-                zb2 zb2Var = (zb2) obj;
-                if (!this.b) {
-                    mf0 mf0Var = zb2Var.h;
-                    zb2Var.h = zb2Var.n;
-                    zb2Var.n = mf0Var;
-                    mf0Var.setVisibility(8);
-                    zb2Var.n.setAlpha(0.0f);
-                    zb2Var.h.setVisibility(0);
-                    zb2Var.h.setAlpha(1.0f);
-                    break;
-                }
-                break;
-            case 18:
-                yd2 yd2Var = (yd2) obj;
-                fe2 fe2Var = yd2Var.Ab;
-                int b3 = fe2Var.b();
-                int i3 = yd2Var.Ib;
-                if (i3 == b3) {
-                    yd2Var.Lb = false;
-                    fe2Var.b2 = i3;
+                bf2 bf2Var = (bf2) obj;
+                if2 if2Var = bf2Var.Hb;
+                int b2 = if2Var.b();
+                int i = bf2Var.Pb;
+                if (i == b2) {
+                    bf2Var.Sb = false;
+                    if2Var.b2 = i;
                     break;
                 } else {
-                    yd2Var.B0(i3, b3, this.b);
+                    bf2Var.B0(i, b2, this.b);
                     break;
                 }
-            case 19:
-                boolean z6 = this.b;
-                ag2 ag2Var = (ag2) obj;
-                if (animator == ag2Var.e) {
-                    f = z6 ? 1.0f : 0.0f;
-                    ag2Var.d = f;
-                    ag2Var.setShown(f);
-                    if (!z6) {
-                        ag2Var.setVisibility(8);
+            case 18:
+                boolean z5 = this.b;
+                dh2 dh2Var = (dh2) obj;
+                if (animator == dh2Var.e) {
+                    f = z5 ? 1.0f : 0.0f;
+                    dh2Var.d = f;
+                    dh2Var.setShown(f);
+                    if (!z5) {
+                        dh2Var.setVisibility(8);
                     }
-                    ag2Var.a(true);
+                    dh2Var.a(true);
                     break;
                 }
+                break;
+            case 19:
+                yh2 yh2Var = (yh2) obj;
+                yh2Var.Y1 = this.b ? 1.0f : 0.0f;
+                yh2Var.B1.setTranslationY((-cm.M(7.0f)) * yh2Var.Y1);
                 break;
             case 20:
-                vg2 vg2Var = (vg2) obj;
-                vg2Var.V1 = this.b ? 1.0f : 0.0f;
-                vg2Var.y1.setTranslationY((-bm.M(7.0f)) * vg2Var.V1);
+                to2 to2Var = (to2) obj;
+                gx gxVar = to2Var.a;
+                boolean z6 = this.b;
+                to2Var.d = z6 ? 1.0f : 0.0f;
+                gxVar.invalidate();
+                gxVar.setVisibility(z6 ? 0 : 8);
                 break;
             case 21:
-                qn2 qn2Var = (qn2) obj;
-                ex exVar = qn2Var.a;
-                boolean z7 = this.b;
-                qn2Var.d = z7 ? 1.0f : 0.0f;
-                exVar.invalidate();
-                exVar.setVisibility(z7 ? 0 : 8);
+                if (!this.b) {
+                    ((q) obj).L.setVisibility(8);
+                    break;
+                }
                 break;
             case 22:
-                if (!this.b) {
-                    ((p) obj).I.setVisibility(8);
+                nr2 nr2Var = (nr2) obj;
+                if (nr2Var.y != null && (radialProgressView2 = nr2Var.H) != null) {
+                    if (!this.b) {
+                        radialProgressView2.setVisibility(4);
+                        nr2Var.w.setVisibility(4);
+                    }
+                    nr2Var.y = null;
                     break;
                 }
                 break;
             case 23:
-                iq2 iq2Var = (iq2) obj;
-                if (iq2Var.y != null && (radialProgressView2 = iq2Var.E) != null) {
+                yx2 yx2Var = (yx2) obj;
+                if (yx2Var.x != null && (radialProgressView3 = yx2Var.s) != null) {
                     if (!this.b) {
-                        radialProgressView2.setVisibility(4);
-                        iq2Var.w.setVisibility(4);
+                        radialProgressView3.setVisibility(4);
+                        yx2Var.w.setVisibility(4);
                     }
-                    iq2Var.y = null;
+                    yx2Var.x = null;
                     break;
                 }
                 break;
             case 24:
-                tw2 tw2Var = (tw2) obj;
-                if (tw2Var.x != null && (radialProgressView3 = tw2Var.s) != null) {
+                r03 r03Var = (r03) obj;
+                AnimatorSet animatorSet4 = r03Var.W;
+                if (animatorSet4 != null && animatorSet4.equals(animator)) {
+                    r03Var.W = null;
                     if (!this.b) {
-                        radialProgressView3.setVisibility(4);
-                        tw2Var.w.setVisibility(4);
+                        r03Var.setBackgroundColor(0);
+                        break;
                     }
-                    tw2Var.x = null;
-                    break;
                 }
                 break;
             case 25:
-                mz2 mz2Var = (mz2) obj;
-                AnimatorSet animatorSet4 = mz2Var.T;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    mz2Var.T = null;
-                    if (!this.b) {
-                        mz2Var.setBackgroundColor(0);
-                        break;
-                    }
-                }
-                break;
-            case 26:
                 if (this.b) {
-                    ((w63) obj).d(false, false, true, false);
+                    ((z73) obj).d(false, false, true, false);
                     break;
                 }
                 break;
-            case 27:
-                z73 z73Var = (z73) obj;
-                md9 md9Var = z73Var.n;
-                z73Var.k();
-                z73Var.l();
-                boolean z8 = this.b;
-                z73Var.a(z8);
-                z73Var.m.invalidateOutline();
-                z73Var.j = z8 ? 1.0f : 0.0f;
-                if (z8) {
-                    z73Var.k = true;
-                    z73Var.a.invalidate();
+            case 26:
+                c93 c93Var = (c93) obj;
+                hk9 hk9Var = c93Var.n;
+                c93Var.k();
+                c93Var.l();
+                boolean z7 = this.b;
+                c93Var.a(z7);
+                c93Var.m.invalidateOutline();
+                c93Var.j = z7 ? 1.0f : 0.0f;
+                if (z7) {
+                    c93Var.k = true;
+                    c93Var.a.invalidate();
                 }
-                md9Var.setCustomEmojiEnterProgress(Utilities.i(z73Var.j, 1.0f, 0.0f));
-                if (!z8) {
-                    md9Var.setImportantForAccessibility(0);
-                    md9Var.setSkipDraw(false);
-                    z73Var.f();
+                hk9Var.setCustomEmojiEnterProgress(Utilities.i(c93Var.j, 1.0f, 0.0f));
+                if (!z7) {
+                    hk9Var.setImportantForAccessibility(0);
+                    hk9Var.setSkipDraw(false);
+                    c93Var.f();
                     Runtime.getRuntime().gc();
-                    byte b4 = z73Var.z;
-                    md9Var.setCustomEmojiReactionsBackground((b4 == 4 || b4 == 5) ? false : true);
+                    byte b3 = c93Var.z;
+                    hk9Var.setCustomEmojiReactionsBackground((b3 == 4 || b3 == 5) ? false : true);
                 }
-                z73Var.D = false;
+                c93Var.D = false;
+                break;
+            case 27:
+                zl3 zl3Var = (zl3) obj;
+                zl3Var.h0 = this.b ? 1.0f : 0.0f;
+                zl3Var.b();
                 break;
             case 28:
-                lj3 lj3Var = (lj3) obj;
-                lj3Var.e0 = this.b ? 1.0f : 0.0f;
-                lj3Var.b();
-                break;
-            default:
-                v14 v14Var = (v14) obj;
-                y14 y14Var = v14Var.O;
-                if (y14Var.U && !v14Var.h) {
-                    if (!this.b && !v14Var.n) {
-                        v14Var.setBackground(null);
+                q44 q44Var = (q44) obj;
+                t44 t44Var = q44Var.R;
+                if (t44Var.a0 && !q44Var.h) {
+                    if (!this.b && !q44Var.n) {
+                        q44Var.setBackground(null);
                         break;
-                    } else if (v14Var.getBackground() == null) {
-                        v14Var.setBackground(gyb.V(y14Var.k(), 8, 8));
+                    } else if (q44Var.getBackground() == null) {
+                        q44Var.setBackground(j6c.V(t44Var.k(), 8, 8));
                         break;
                     }
                 }
+                break;
+            default:
+                vm4 vm4Var = (vm4) obj;
+                vm4Var.s = this.b ? 1.0f : 0.0f;
+                vm4Var.invalidate();
                 break;
         }
     }
@@ -436,10 +406,10 @@ public final class a8 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
-            case 28:
+            case 27:
                 super.onAnimationStart(animator);
                 try {
-                    ((lj3) this.c).performHapticFeedback(3);
+                    ((zl3) this.c).performHapticFeedback(3);
                     break;
                 } catch (Exception unused) {
                     return;
@@ -457,8 +427,8 @@ public final class a8 extends AnimatorListenerAdapter {
         this.b = i;
     }
 
-    public a8(zb2 zb2Var) {
-        this.a = (byte) 17;
-        this.c = zb2Var;
+    public a8(cd2 cd2Var) {
+        this.a = (byte) 16;
+        this.c = cd2Var;
     }
 }

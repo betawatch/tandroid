@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class lve implements iz7 {
-    public static final lve a = new lve();
+public abstract class lve {
+    public static final Object a;
 
     static {
-        n4c.y(n4c.p(byd.class, new wvd(1)));
-    }
-
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

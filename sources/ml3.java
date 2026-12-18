@@ -1,156 +1,97 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
+import android.graphics.Canvas;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ml3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ om3 c;
+public final class ml3 extends FrameLayout {
+    public int a;
+    public TextView b;
+    public TextView c;
+    public RadioButton d;
+    public boolean e;
+    public int f;
 
-    public /* synthetic */ ml3(om3 om3Var, boolean z, byte b) {
-        this.a = b;
-        this.c = om3Var;
-        this.b = z;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                om3 om3Var = this.c;
-                om3Var.r3.e();
-                if (om3Var.y1 == animator) {
-                    nm3[] nm3VarArr = om3Var.f0;
-                    if (this.b) {
-                        nm3VarArr[0].a.h1();
-                    } else {
-                        km3 km3Var = nm3VarArr[0].a;
-                        if (km3Var.h1) {
-                            km3Var.h1 = false;
-                            km3Var.Q0(false);
-                        }
-                    }
-                    om3Var.y1 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    public final void a(boolean z, boolean z2) {
+        RadioButton radioButton = this.d;
+        TextView textView = this.c;
+        setEnabled(z);
+        TextView textView2 = this.b;
+        if (z2) {
+            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
+            textView.animate().alpha(z ? 1.0f : 0.5f).start();
+            radioButton.animate().alpha(z ? 1.0f : 0.5f).start();
+        } else {
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        t7 t7Var;
-        byte b = this.a;
-        int i2 = 0;
-        boolean z = this.b;
-        om3 om3Var = this.c;
-        switch (b) {
-            case 0:
-                om3Var.r3.e();
-                if (om3Var.y1 == animator) {
-                    om3Var.V4(false, true);
-                    if (z) {
-                        om3Var.f0[0].a.h1();
-                        dl3 dl3Var = om3Var.F0;
-                        if (dl3Var != null) {
-                            dl3Var.setVisibility(8);
-                        }
-                        om3Var.t3 = true;
-                        Activity parentActivity = om3Var.getParentActivity();
-                        i = ((e) om3Var).classGuid;
-                        bm.Y2(parentActivity, i);
-                        om3Var.k0.setVisibility(8);
-                        gl3 gl3Var = om3Var.H3;
-                        if (gl3Var != null) {
-                            gl3Var.setVisibility(8);
-                        }
-                    } else {
-                        om3Var.u3 = false;
-                        vl3 vl3Var = om3Var.D0;
-                        if (vl3Var != null) {
-                            vl3Var.setVisibility(8);
-                        }
-                        bm3 bm3Var = om3Var.Y;
-                        if (bm3Var != null) {
-                            bm3Var.d();
-                        }
-                        vl3 vl3Var2 = om3Var.D0;
-                        if (vl3Var2 != null) {
-                            vl3Var2.D0.clear();
-                            vl3Var2.L();
-                        }
-                        km3 km3Var = om3Var.f0[0].a;
-                        if (km3Var.h1) {
-                            km3Var.h1 = false;
-                            km3Var.Q0(false);
-                        }
-                        om3Var.t3 = false;
-                        gl3 gl3Var2 = om3Var.H3;
-                        if (gl3Var2 != null) {
-                            gl3Var2.setVisibility(0);
-                        }
-                    }
-                    View view = om3Var.fragmentView;
-                    if (view != null) {
-                        view.requestLayout();
-                    }
-                    om3Var.Y4(z ? 1.0f : 0.0f);
-                    om3Var.f0[0].a.setVerticalScrollBarEnabled(true);
-                    vl3 vl3Var3 = om3Var.D0;
-                    if (vl3Var3 != null) {
-                        vl3Var3.setBackground(null);
-                    }
-                    om3Var.y1 = null;
-                    break;
-                }
-                break;
-            case 1:
-                om3Var.V3 = null;
-                if (!z && (t7Var = om3Var.n0) != null) {
-                    t7Var.setVisibility(8);
-                    break;
-                }
-                break;
-            default:
-                om3Var.J = null;
-                om3Var.L = z;
-                if (!z && !om3Var.M) {
-                    om3Var.F0.setVisibility(8);
-                }
-                if (z) {
-                    om3Var.A3 = -bm.M(81.0f);
-                    om3Var.X4(-om3Var.r3());
-                } else {
-                    om3Var.X4(0.0f);
-                    om3Var.A3 = bm.M(81.0f);
-                }
-                while (true) {
-                    nm3[] nm3VarArr = om3Var.f0;
-                    if (i2 >= nm3VarArr.length) {
-                        View view2 = om3Var.fragmentView;
-                        if (view2 != null) {
-                            view2.requestLayout();
-                            break;
-                        }
-                    } else {
-                        nm3 nm3Var = nm3VarArr[i2];
-                        if (nm3Var != null) {
-                            nm3Var.a.requestLayout();
-                        }
-                        i2++;
-                    }
-                }
-                break;
+    public final void b() {
+        FrameLayout.LayoutParams d;
+        FrameLayout.LayoutParams d2;
+        TextView textView = this.b;
+        TextView textView2 = this.c;
+        int visibility = textView2.getVisibility();
+        boolean z = on6.a0;
+        if (visibility == 0) {
+            d = zdf.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? this.f : 61.0f, 0.0f, z ? 61.0f : this.f, 0.0f);
+        } else {
+            d = zdf.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 61.0f : this.f, 0.0f, z ? this.f : 61.0f, 0.0f);
         }
+        textView.setLayoutParams(d);
+        RadioButton radioButton = this.d;
+        int visibility2 = textView2.getVisibility();
+        boolean z2 = on6.a0;
+        if (visibility2 == 0) {
+            d2 = zdf.d(22, 22.0f, (z2 ? 5 : 3) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        } else {
+            d2 = zdf.d(22, 22.0f, (z2 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        }
+        radioButton.setLayoutParams(d2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(cm.M(on6.a0 ? 0.0f : this.f), getHeight() - 1, getMeasuredWidth() - cm.M(on6.a0 ? this.f : 0.0f), getHeight() - 1, j6c.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(50.0f) + (this.e ? 1 : 0));
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        int i3 = this.f + 61;
+        TextView textView = this.c;
+        int M = measuredWidth - cm.M(i3 + (textView.getVisibility() == 0 ? 12 : 0));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(cm.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cm.M(22.0f), TLObject.FLAG_30));
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+            M = wz8.C(12.0f, textView.getMeasuredWidth(), M);
+        }
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setHorizontalPadding(int i) {
+        TextView textView = this.c;
+        if (this.f != i) {
+            this.f = i;
+            float f = i;
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = cm.M(f);
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = cm.M(f);
+            b();
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
     }
 }

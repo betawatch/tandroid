@@ -1,39 +1,62 @@
 // default package
 
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.a;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ld5 implements Runnable {
-    public final /* synthetic */ xf5 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ld5 implements rvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a b;
 
-    public ld5(xf5 xf5Var) {
-        this.a = xf5Var;
+    public /* synthetic */ ld5(a aVar, byte b) {
+        this.a = b;
+        this.b = aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xf5 xf5Var = this.a;
-        yva yvaVar = xf5Var.J1;
-        ff5 ff5Var = xf5Var.K1;
-        if (ff5Var == null || xf5Var.I) {
-            return;
-        }
-        ze2 ze2Var = xf5Var.P2;
-        int i = ze2Var != null ? ze2Var.b.schedule_date : xf5Var.Y3;
-        if (i != 0) {
-            int currentTime = i - ConnectionsManager.getInstance(xf5Var.j1.a).getCurrentTime();
-            if (currentTime >= 86400) {
-                ff5Var.l(ki6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
-            } else {
-                ff5Var.l(bm.k0(Math.abs(currentTime)), false);
-                if (currentTime < 0 && yvaVar.getTag() == null) {
-                    yvaVar.setTag(1);
-                    yvaVar.l(ki6.M0(2131742995, null), false);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v3, types: [org.telegram.tgnet.TLRPC$TL_error] */
+    @Override // rvc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        a aVar = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
+                String str = (String) obj2;
+                c cVar = aVar.d;
+                if (importedWalletProof != null) {
+                    TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
+                    disablebackup.new_public_key = aVar.c;
+                    TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
+                    disablebackup.proof = walletownershipproof;
+                    walletownershipproof.signature = importedWalletProof.signature;
+                    walletownershipproof.timestamp = importedWalletProof.timestamp;
+                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new tc((byte) 0), new ld5(aVar, (byte) 1));
+                    break;
+                } else {
+                    c.m("disable backup: failed to prove challenge: ".concat(str != null ? str : "NULL_ERROR"));
+                    break;
                 }
-            }
-            xf5Var.L1.l(ki6.W(3, i, true), false);
-            bm.g3(xf5Var.k4, 1000L);
+            default:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                ?? r5 = (TLRPC.TL_error) obj2;
+                c cVar2 = aVar.d;
+                if (walletState != null) {
+                    cVar2.D0(walletState);
+                    cVar2.c0();
+                    cm.g3(new ur3((byte) 9), 1000L);
+                    break;
+                } else {
+                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
+                    sb.append((Object) (r5 != 0 ? r5 : "NULL_ERROR"));
+                    c.m(sb.toString());
+                    break;
+                }
         }
     }
 }

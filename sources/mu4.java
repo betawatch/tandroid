@@ -1,7 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public interface mu4 {
-    void a();
+public final class mu4 extends w03 {
+    public mo9 a;
+    public /* synthetic */ Object b;
+    public int c;
+
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return y8f.a(null, null, this);
+    }
 }

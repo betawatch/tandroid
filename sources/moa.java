@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class moa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ooa b;
-
-    public /* synthetic */ moa(ooa ooaVar, byte b) {
-        this.a = b;
-        this.b = ooaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        ooa ooaVar = this.b;
-        switch (b) {
-            case 0:
-                ooaVar.post(new moa(ooaVar, b2));
-                break;
-            default:
-                ooaVar.c0.N0 = true;
-                ooaVar.I.clear();
-                ooaVar.J.clear();
-                ooaVar.K.clear();
-                ooaVar.invalidate();
-                break;
-        }
-    }
+public final class moa {
+    public long A;
+    public int B;
+    public Uri a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public TLRPC.Photo g;
+    public int h;
+    public ArrayList i;
+    public ArrayList j;
+    public byc k;
+    public t07 l;
+    public TLRPC.BotInlineResult m;
+    public HashMap n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public TLRPC.VideoSize v;
+    public long w;
+    public boolean x;
+    public p07 y;
+    public long z;
 }

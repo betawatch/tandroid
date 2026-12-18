@@ -1,46 +1,50 @@
 // default package
 
-import android.view.KeyEvent;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mx1 implements ur0, vd, ww3, m8 {
-    public final /* synthetic */ ChatActivityEnterView a;
+public abstract class mx1 extends FrameLayout {
+    public ld a;
+    public kx1 b;
+    public boolean c;
 
-    public /* synthetic */ mx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
-    }
-
-    @Override // ww3
-    public final void e() {
-        int i = ChatActivityEnterView.U7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F0.f();
-        e02 e02Var = chatActivityEnterView.O3;
-        if (e02Var != null) {
-            e02Var.T0(chatActivityEnterView.F0.getTextToUse());
+    public final void a(kx1 kx1Var, FrameLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = kx1Var;
+            kx1Var.setVisibility(8);
+            addView(kx1Var, layoutParams);
         }
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView;
-        vy1 vy1Var;
-        int i = ChatActivityEnterView.U7;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (vy1Var = (chatActivityEnterView = this.a).O0) != null && vy1Var.isShowing()) {
-            chatActivityEnterView.O0.dismiss();
+    public final void b(ld ldVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = ldVar;
+            addView(ldVar, layoutParams);
         }
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        int i2 = ChatActivityEnterView.U7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.U();
-        az1 az1Var = chatActivityEnterView.F0;
-        if (az1Var != null) {
-            az1Var.setText("");
+    public kx1 getEditView() {
+        return this.b;
+    }
+
+    public View getReplyView() {
+        return this.a;
+    }
+
+    public void setEditMode(boolean z) {
+        this.c = z;
+        this.a.setVisibility(z ? 8 : 0);
+        this.b.setVisibility(z ? 0 : 8);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
         }
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

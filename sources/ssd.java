@@ -1,231 +1,43 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ssd implements ServiceConnection {
-    public final fj0 a;
-    public final etd b;
-    public final etd c;
-    public final int d;
-    public final /* synthetic */ ej0 e;
+public final class ssd extends yo9 {
+    public final Context a;
+    public final /* synthetic */ ua5 b;
 
-    public ssd(ej0 ej0Var, fj0 fj0Var, int i) {
-        this.e = ej0Var;
-        kqd kqdVar = ej0Var.B;
-        this.b = new etd(kqdVar);
-        this.c = new etd(kqdVar);
-        this.a = fj0Var;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ssd(ua5 ua5Var, Context context) {
+        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
+        this.b = ua5Var;
+        this.a = context.getApplicationContext();
     }
 
-    public final Long a(boolean z) {
-        if (z) {
-            etd etdVar = this.b;
-            if (etdVar.b) {
-                long a = etdVar.a.a();
-                if (!etdVar.b) {
-                    vrb.b("This stopwatch is already stopped.");
-                    return null;
-                }
-                etdVar.b = false;
-                long j = (a - etdVar.d) + etdVar.c;
-                etdVar.c = j;
-                return Long.valueOf(j / 1000000);
-            }
-        } else {
-            etd etdVar2 = this.c;
-            if (etdVar2.b) {
-                long a2 = etdVar2.a.a();
-                if (etdVar2.b) {
-                    etdVar2.b = false;
-                    long j2 = (a2 - etdVar2.d) + etdVar2.c;
-                    etdVar2.c = j2;
-                    return Long.valueOf(j2 / 1000000);
-                }
-                vrb.b("This stopwatch is already stopped.");
-            }
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
         }
-        return null;
-    }
-
-    public final void b(qj0 qj0Var, int i, String str, boolean z) {
-        try {
-            gye s = zye.s();
-            int i2 = qj0Var.a;
-            s.b();
-            zye.r((zye) s.b, i2);
-            String str2 = qj0Var.c;
-            s.b();
-            zye.o((zye) s.b, str2);
-            s.b();
-            zye.q((zye) s.b, i);
-            if (str != null) {
-                s.b();
-                zye.n((zye) s.b, str);
-            }
-            Long a = a(z);
-            ej0 ej0Var = this.e;
-            if (!z) {
-                i5f p = t5f.p();
-                p.b();
-                t5f.n((t5f) p.b, (zye) s.a());
-                if (a != null) {
-                    long longValue = a.longValue();
-                    p.b();
-                    t5f.o((t5f) p.b, longValue);
-                }
-                ej0Var.h.H((t5f) p.a());
-                return;
-            }
-            p6f r = x6f.r();
-            int i3 = this.d;
-            r.c(i3 > 0);
-            r.d(i3);
-            if (a != null) {
-                long longValue2 = a.longValue();
-                r.b();
-                x6f.p((x6f) r.b, longValue2);
-            }
-            nwe u = zwe.u();
-            u.c(s);
-            u.b();
-            zwe.t((zwe) u.b, 6);
-            u.d(r);
-            ej0Var.h((zwe) u.a());
-        } catch (Throwable th) {
-            swd.i("BillingClient", "Unable to log.", th);
-        }
-    }
-
-    public final void c(qj0 qj0Var) {
-        ej0 ej0Var = this.e;
-        synchronized (ej0Var.a) {
-            if (ej0Var.b == 3) {
-                return;
-            }
-            try {
-                this.a.a(qj0Var);
-            } catch (Throwable th) {
-                swd.i("BillingClient", "Exception while calling onBillingSetupFinished.", th);
-            }
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        swd.h("BillingClient", "Billing service died.");
-        try {
-            ej0 ej0Var = this.e;
-            boolean q = ej0.q(ej0Var);
-            ugc ugcVar = ej0Var.h;
-            if (q) {
-                nwe u = zwe.u();
-                u.b();
-                zwe.t((zwe) u.b, 6);
-                gye s = zye.s();
-                s.b();
-                zye.q((zye) s.b, uv7.u1);
-                u.c(s);
-                p6f r = x6f.r();
-                int i = this.d;
-                r.c(i > 0);
-                r.d(i);
-                u.d(r);
-                ugcVar.B((zwe) u.a());
-            } else {
-                ugcVar.G(pze.n());
-            }
-        } catch (Throwable th) {
-            swd.i("BillingClient", "Unable to log.", th);
-        }
-        ej0 ej0Var2 = this.e;
-        synchronized (ej0Var2.a) {
-            if (ej0Var2.b == 3 || ej0Var2.b == 0) {
-                return;
-            }
-            ej0Var2.k(0);
-            ej0Var2.m();
-            try {
-                this.a.b();
-            } catch (Throwable th2) {
-                swd.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
-            }
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        bod qndVar;
-        swd.g("BillingClient", "Billing service connected.");
-        ej0 ej0Var = this.e;
-        synchronized (ej0Var.a) {
-            if (ej0Var.b == 3) {
-                return;
-            }
-            int i = aod.b;
-            if (iBinder == null) {
-                qndVar = null;
-            } else {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.android.vending.billing.IInAppBillingService");
-                qndVar = queryLocalInterface instanceof bod ? (bod) queryLocalInterface : new qnd(iBinder, "com.android.vending.billing.IInAppBillingService", (byte) 10);
-            }
-            ej0Var.i = qndVar;
-            if (ej0.f(new ln7(this, (byte) 3), 30000L, new dua(this, (byte) 29), ej0Var.r(), ej0Var.e()) == null) {
-                int i2 = this.d;
-                qj0 u = ej0Var.u();
-                ej0Var.j(25, i2, u);
-                c(u);
-            }
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        swd.h("BillingClient", "Billing service disconnected.");
-        try {
-            ej0 ej0Var = this.e;
-            boolean q = ej0.q(ej0Var);
-            ugc ugcVar = ej0Var.h;
-            if (q) {
-                nwe u = zwe.u();
-                u.b();
-                zwe.t((zwe) u.b, 6);
-                gye s = zye.s();
-                s.b();
-                zye.q((zye) s.b, uv7.t1);
-                u.c(s);
-                p6f r = x6f.r();
-                int i = this.d;
-                r.c(i > 0);
-                r.d(i);
-                u.d(r);
-                ugcVar.B((zwe) u.a());
-            } else {
-                ugcVar.I(i6f.n());
-            }
-        } catch (Throwable th) {
-            swd.i("BillingClient", "Unable to log.", th);
-        }
-        etd etdVar = this.c;
-        etdVar.c = 0L;
-        etdVar.b = false;
-        etdVar.a();
-        ej0 ej0Var2 = this.e;
-        synchronized (ej0Var2.a) {
-            if (ej0Var2.b == 3) {
-                return;
-            }
-            ej0Var2.k(0);
-            try {
-                this.a.b();
-            } catch (Throwable th2) {
-                swd.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
-            }
+        int i2 = va5.a;
+        ua5 ua5Var = this.b;
+        Context context = this.a;
+        int c = ua5Var.c(context, i2);
+        int i3 = ob5.e;
+        if (c == 1 || c == 2 || c == 3 || c == 9) {
+            Intent a = ua5Var.a(c, context, "n");
+            ua5Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
         }
     }
 }

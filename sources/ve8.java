@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ve8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dkb b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ve8 implements v03 {
+    public final /* synthetic */ pp1 a;
 
-    public /* synthetic */ ve8(dkb dkbVar, byte b) {
-        this.a = b;
-        this.b = dkbVar;
+    public ve8(pp1 pp1Var) {
+        this.a = pp1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dkb dkbVar = this.b;
-        switch (b) {
-            case 0:
-                dkbVar.dismiss();
-                break;
-            case 1:
-                dkbVar.dismiss();
-                break;
-            default:
-                dkbVar.onBackPressed();
-                break;
+    @Override // v03
+    public final i13 getContext() {
+        return o84.a;
+    }
+
+    @Override // v03
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof cu9;
+        pp1 pp1Var = this.a;
+        if (z) {
+            pp1Var.a(null, ((cu9) obj).a);
+        } else {
+            pp1Var.a(obj, null);
         }
     }
 }

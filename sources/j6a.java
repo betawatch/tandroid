@@ -1,16 +1,21 @@
 // default package
 
-import org.telegram.ui.Components.NumberTextView;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class j6a extends NumberTextView {
-    public static final /* synthetic */ int x = 0;
-    public int w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class j6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ NativeInstance b;
 
-    @Override // org.telegram.ui.Components.NumberTextView
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
+    public /* synthetic */ j6a(NativeInstance nativeInstance, byte b) {
+        this.a = b;
+        this.b = nativeInstance;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

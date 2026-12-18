@@ -1,38 +1,59 @@
 // default package
 
+import android.graphics.Point;
+import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dn3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ en3 b;
+public final class dn3 implements bo5, sm9 {
+    public final /* synthetic */ bp3 a;
 
-    public /* synthetic */ dn3(en3 en3Var, byte b) {
-        this.a = b;
-        this.b = en3Var;
+    public /* synthetic */ dn3(bp3 bp3Var) {
+        this.a = bp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        en3 en3Var = this.b;
-        switch (b) {
-            case 0:
-                en3Var.c = false;
-                en3Var.b.run();
-                ArrayList arrayList = en3Var.h;
-                if (arrayList.isEmpty() || System.currentTimeMillis() - en3Var.f > 3600000) {
-                    arrayList.clear();
-                    en3Var.e = false;
-                    en3Var.g = null;
-                    en3Var.a();
-                    break;
-                }
-                break;
-            default:
-                en3Var.i = false;
-                break;
+    @Override // bo5
+    public final void a(co5 co5Var, long j) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(rr7.a(-j, 0L));
+        bp3 bp3Var = this.a;
+        vo3 vo3Var = bp3Var.H2;
+        if (bp3Var.G2) {
+            bp3Var.removeSelfFromStack();
+        }
+        vo3Var.t(bp3Var, arrayList, null, true, bp3Var.O2, bp3Var.P2, bp3Var.Q2, null);
+    }
+
+    @Override // sm9
+    public final void e() {
+        Point point = cm.q;
+        if (point.x > point.y) {
+            this.a.finishPreviewFragment();
+        }
+    }
+
+    @Override // sm9
+    public final boolean f(float f, float f2, int i, View view) {
+        boolean z = view instanceof cb9;
+        bp3 bp3Var = this.a;
+        if (z) {
+            cb9 cb9Var = (cb9) view;
+            if (cb9Var.r0) {
+                bp3Var.q5(cb9Var.getDialogId(), view);
+                return true;
+            }
+        }
+        io3 io3Var = bp3Var.G0;
+        mca mcaVar = io3Var.e0;
+        return bp3Var.L4(view, i, f, io3Var.h0);
+    }
+
+    @Override // sm9
+    public final void j(float f) {
+        Point point = cm.q;
+        if (point.x > point.y) {
+            this.a.movePreviewFragment(f);
         }
     }
 }

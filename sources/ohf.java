@@ -1,278 +1,163 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public abstract class ohf {
-    public static int a(byte[] bArr, int i, ks6 ks6Var) {
-        int f = f(bArr, i, ks6Var);
-        int i2 = ks6Var.b;
-        if (i2 < 0) {
-            bbd.i("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            return 0;
-        }
-        if (i2 > bArr.length - f) {
-            bbd.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-            return 0;
-        }
-        if (i2 == 0) {
-            ks6Var.d = uae.c;
-            return f;
-        }
-        ks6Var.d = uae.l(f, i2, bArr);
-        return f + i2;
-    }
-
-    public static int b(byte[] bArr, int i) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public static int c(vqe vqeVar, int i, byte[] bArr, int i2, int i3, vie vieVar, ks6 ks6Var) {
-        xhe zze = vqeVar.zze();
-        vqe vqeVar2 = vqeVar;
-        byte[] bArr2 = bArr;
-        int i4 = i3;
-        ks6 ks6Var2 = ks6Var;
-        int k = k(zze, vqeVar2, bArr2, i2, i4, ks6Var2);
-        vqeVar2.zzf(zze);
-        ks6Var2.d = zze;
-        vieVar.add(zze);
-        while (k < i4) {
-            ks6 ks6Var3 = ks6Var2;
-            int i5 = i4;
-            int f = f(bArr2, k, ks6Var3);
-            if (i != ks6Var3.b) {
-                break;
+    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
+        String b;
+        do {
+            b = b(bufferedInputStream, arrayList);
+            if (b == null) {
+                nn6.o("Unexpected EOF in header");
+                return null;
             }
-            byte[] bArr3 = bArr2;
-            vqe vqeVar3 = vqeVar2;
-            xhe zze2 = vqeVar3.zze();
-            k = k(zze2, vqeVar3, bArr3, f, i5, ks6Var3);
-            vqeVar2 = vqeVar3;
-            bArr2 = bArr3;
-            i4 = i5;
-            ks6Var2 = ks6Var3;
-            vqeVar2.zzf(zze2);
-            ks6Var2.d = zze2;
-            vieVar.add(zze2);
-        }
-        return k;
+        } while (b.startsWith("#"));
+        return b;
     }
 
-    public static int d(byte[] bArr, int i, vie vieVar, ks6 ks6Var) {
-        cie cieVar = (cie) vieVar;
-        int f = f(bArr, i, ks6Var);
-        int i2 = ks6Var.b + f;
-        while (f < i2) {
-            f = f(bArr, f, ks6Var);
-            cieVar.j(ks6Var.b);
-        }
-        if (f == i2) {
-            return f;
-        }
-        bbd.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-        return 0;
-    }
-
-    public static int e(int i, byte[] bArr, int i2, int i3, cue cueVar, ks6 ks6Var) {
-        if ((i >>> 3) == 0) {
-            bbd.i("Protocol message contained an invalid tag (zero).");
-            return 0;
-        }
-        int i4 = i & 7;
-        if (i4 == 0) {
-            int i5 = i(bArr, i2, ks6Var);
-            cueVar.c(i, Long.valueOf(ks6Var.a));
-            return i5;
-        }
-        if (i4 == 1) {
-            cueVar.c(i, Long.valueOf(l(i2, bArr)));
-            return i2 + 8;
-        }
-        if (i4 == 2) {
-            int f = f(bArr, i2, ks6Var);
-            int i6 = ks6Var.b;
-            if (i6 < 0) {
-                bbd.i("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-                return 0;
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0082, code lost:
+    
+        return r0.toString();
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String b(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
+        StringBuilder sb = new StringBuilder();
+        while (true) {
+            bufferedInputStream.mark(1);
+            int read = bufferedInputStream.read();
+            if (read == -1) {
+                if (sb.length() == 0) {
+                    return null;
+                }
+                return sb.toString();
             }
-            if (i6 > bArr.length - f) {
-                bbd.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-                return 0;
-            }
-            if (i6 == 0) {
-                cueVar.c(i, uae.c);
+            if (Character.isWhitespace(read)) {
+                if (sb.length() > 0) {
+                    return sb.toString();
+                }
+            } else if (read == 35) {
+                StringBuilder sb2 = new StringBuilder();
+                while (true) {
+                    int read2 = bufferedInputStream.read();
+                    if (read2 == -1 || read2 == 10) {
+                        break;
+                    }
+                    if (read2 != 13) {
+                        sb2.append((char) read2);
+                    }
+                }
+                arrayList.add(sb2.toString());
+                if (sb.length() > 0) {
+                    return sb.toString();
+                }
             } else {
-                cueVar.c(i, uae.l(f, i6, bArr));
+                sb.append((char) read);
+                while (true) {
+                    bufferedInputStream.mark(1);
+                    int read3 = bufferedInputStream.read();
+                    if (read3 == -1 || Character.isWhitespace(read3)) {
+                        break;
+                    }
+                    if (read3 == 35) {
+                        bufferedInputStream.reset();
+                        return sb.toString();
+                    }
+                    sb.append((char) read3);
+                }
             }
-            return f + i6;
         }
-        if (i4 != 3) {
-            if (i4 == 5) {
-                cueVar.c(i, Integer.valueOf(b(bArr, i2)));
-                return i2 + 4;
+    }
+
+    public static int c(String str, String str2) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            if (parseInt > 0) {
+                return parseInt;
             }
-            bbd.i("Protocol message contained an invalid tag (zero).");
-            return 0;
+            throw new IOException("Invalid " + str2 + ": " + parseInt);
+        } catch (NumberFormatException e) {
+            throw new IOException(ny6.n("Invalid ", str2, ": ", str), e);
         }
-        int i7 = (i & (-8)) | 4;
-        cue b = cue.b();
-        int i8 = ks6Var.c + 1;
-        ks6Var.c = i8;
-        if (i8 >= 100) {
-            bbd.i("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
+    }
+
+    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
+        String b = b(bufferedInputStream, arrayList);
+        if (!"P5".equals(b)) {
+            nn6.o(y40.i("Not a binary PGM (P5), got: ", b));
+            return null;
         }
-        int i9 = 0;
-        while (true) {
-            if (i2 >= i3) {
-                break;
+        int c = c(a(bufferedInputStream, arrayList), "width");
+        int c2 = c(a(bufferedInputStream, arrayList), "height");
+        int c3 = c(a(bufferedInputStream, arrayList), "maxval");
+        if (c3 != 255) {
+            nn6.o(le9.l(c3, "Only 8-bit PGM supported (maxval=255), got: "));
+            return null;
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
+        int rowBytes = createBitmap.getRowBytes();
+        byte[] bArr = new byte[rowBytes * c2];
+        ByteBuffer wrap = ByteBuffer.wrap(bArr);
+        byte[] bArr2 = new byte[c];
+        int i = 0;
+        for (int i2 = 0; i2 < c2; i2++) {
+            int i3 = 0;
+            while (i3 < c) {
+                int read = bufferedInputStream.read(bArr2, i3, c - i3);
+                if (read < 0) {
+                    nn6.o("Unexpected EOF");
+                    return null;
+                }
+                i3 += read;
             }
-            int f2 = f(bArr, i2, ks6Var);
-            int i10 = ks6Var.b;
-            if (i10 == i7) {
-                i9 = i10;
-                i2 = f2;
-                break;
+            System.arraycopy(bArr2, 0, bArr, i, c);
+            i += rowBytes;
+        }
+        createBitmap.copyPixelsFromBuffer(wrap);
+        return createBitmap;
+    }
+
+    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
+        if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
+            nn6.k("Only Bitmap.Config.ALPHA_8 is supported");
+            return;
+        }
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
+        if (list != null && !list.isEmpty()) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                String str = (String) it.next();
+                gZIPOutputStream.write(ny6.m("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
             }
-            i2 = e(i10, bArr, f2, i3, b, ks6Var);
-            i9 = i10;
         }
-        ks6Var.c--;
-        if (i2 > i3 || i9 != i7) {
-            bbd.i("Failed to parse the message.");
-            return 0;
+        Charset charset = StandardCharsets.US_ASCII;
+        gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
+        gZIPOutputStream.write("255\n".getBytes(charset));
+        int rowBytes = bitmap.getRowBytes();
+        byte[] bArr = new byte[rowBytes * height];
+        bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
+        int i = 0;
+        int i2 = 0;
+        while (i < height) {
+            gZIPOutputStream.write(bArr, i2, width);
+            i++;
+            i2 += rowBytes;
         }
-        cueVar.c(i, b);
-        return i2;
-    }
-
-    public static int f(byte[] bArr, int i, ks6 ks6Var) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b < 0) {
-            return g(b, bArr, i2, ks6Var);
-        }
-        ks6Var.b = b;
-        return i2;
-    }
-
-    public static int g(int i, byte[] bArr, int i2, ks6 ks6Var) {
-        byte b = bArr[i2];
-        int i3 = i2 + 1;
-        int i4 = i & uv7.K1;
-        if (b >= 0) {
-            ks6Var.b = i4 | (b << 7);
-            return i3;
-        }
-        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i3];
-        if (b2 >= 0) {
-            ks6Var.b = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            ks6Var.b = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            ks6Var.b = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                ks6Var.b = i11;
-                return i12;
-            }
-            i10 = i12;
-        }
-    }
-
-    public static int h(int i, byte[] bArr, int i2, int i3, vie vieVar, ks6 ks6Var) {
-        cie cieVar = (cie) vieVar;
-        int f = f(bArr, i2, ks6Var);
-        cieVar.j(ks6Var.b);
-        while (f < i3) {
-            int f2 = f(bArr, f, ks6Var);
-            if (i != ks6Var.b) {
-                break;
-            }
-            f = f(bArr, f2, ks6Var);
-            cieVar.j(ks6Var.b);
-        }
-        return f;
-    }
-
-    public static int i(byte[] bArr, int i, ks6 ks6Var) {
-        long j = bArr[i];
-        int i2 = i + 1;
-        if (j >= 0) {
-            ks6Var.a = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b = bArr[i2];
-        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (r10 & Byte.MAX_VALUE) << i4;
-            b = bArr[i3];
-            i3 = i5;
-        }
-        ks6Var.a = j2;
-        return i3;
-    }
-
-    public static int j(Object obj, vqe vqeVar, byte[] bArr, int i, int i2, int i3, ks6 ks6Var) {
-        fpe fpeVar = (fpe) vqeVar;
-        int i4 = ks6Var.c + 1;
-        ks6Var.c = i4;
-        if (i4 >= 100) {
-            bbd.i("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        int o = fpeVar.o(obj, bArr, i, i2, i3, ks6Var);
-        ks6Var.c--;
-        ks6Var.d = obj;
-        return o;
-    }
-
-    public static int k(Object obj, vqe vqeVar, byte[] bArr, int i, int i2, ks6 ks6Var) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = g(i4, bArr, i3, ks6Var);
-            i4 = ks6Var.b;
-        }
-        int i5 = i3;
-        if (i4 < 0 || i4 > i2 - i5) {
-            bbd.i("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-            return 0;
-        }
-        int i6 = ks6Var.c + 1;
-        ks6Var.c = i6;
-        if (i6 >= 100) {
-            bbd.i("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            return 0;
-        }
-        int i7 = i5 + i4;
-        vqeVar.a(obj, bArr, i5, i7, ks6Var);
-        ks6Var.c--;
-        ks6Var.d = obj;
-        return i7;
-    }
-
-    public static long l(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 }

@@ -1,48 +1,19 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class eve {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = cv3.d;
-        int i2 = ev3.a;
-        return j2;
+public final class eve implements j58 {
+    public static final eve a = new eve();
+
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = cv3.d;
-        int i2 = ev3.a;
-        return j2;
-    }
-
-    public static final long c(int i, gv3 gv3Var) {
-        if (gv3Var.compareTo(gv3.d) > 0) {
-            return d(i, gv3Var);
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return b(TimeUnit.NANOSECONDS.convert(i, gv3Var.a));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
-    
-        if (r5 > 4611686018427387903L) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long d(long j, gv3 gv3Var) {
-        TimeUnit timeUnit = gv3Var.a;
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
-        if ((-convert) <= j && j <= convert) {
-            return b(timeUnit2.convert(j, timeUnit));
-        }
-        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
-        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
-        convert2 = j2;
-        return a(convert2);
+        throw null;
     }
 }

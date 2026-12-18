@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class f0f implements iz7 {
-    public static final f0f a = new f0f();
-
-    static {
-        n4c.y(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, n4c.t(n4c.p(byd.class, new wvd(1)), 2)), 3)), 4)), 5)), 6)));
+public abstract class f0f {
+    public static g13 a(g13 g13Var, h13 h13Var) {
+        h13Var.getClass();
+        if (j36.a(g13Var.getKey(), h13Var)) {
+            return g13Var;
+        }
+        return null;
     }
 
-    @Override // m64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static i13 b(g13 g13Var, h13 h13Var) {
+        h13Var.getClass();
+        return j36.a(g13Var.getKey(), h13Var) ? o84.a : g13Var;
+    }
+
+    public static i13 c(g13 g13Var, i13 i13Var) {
+        i13Var.getClass();
+        return i13Var == o84.a ? g13Var : (i13) i13Var.fold(g13Var, new nq2((byte) 1));
     }
 }

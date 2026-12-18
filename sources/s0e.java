@@ -1,25 +1,18 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class s0e extends u2f {
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ a2e c;
+public final class s0e {
+    public final /* synthetic */ byte a;
 
-    public s0e(TaskCompletionSource taskCompletionSource, a2e a2eVar) {
-        this.b = taskCompletionSource;
-        this.c = a2eVar;
-    }
-
-    @Override // a8f
-    public final void t(rle rleVar) {
-        hbf.a(rleVar.a, null, this.b);
-    }
-
-    @Override // a8f
-    public final void zze() {
-        this.c.T();
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
     }
 }

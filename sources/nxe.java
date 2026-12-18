@@ -1,49 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nxe extends c4 {
-    public static final Parcelable.Creator<nxe> CREATOR = new lxe((byte) 11);
-    public final byte a;
-    public final byte b;
-    public final String c;
+public final class nxe implements j58 {
+    public static final nxe a = new nxe();
 
-    public nxe(byte b, byte b2, String str) {
-        this.a = b;
-        this.b = b2;
-        this.c = str;
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (obj == null || nxe.class != obj.getClass()) {
-            return false;
-        }
-        nxe nxeVar = (nxe) obj;
-        return this.a == nxeVar.a && this.b == nxeVar.b && this.c.equals(nxeVar.c);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return o40.l(zu2.n("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q9f.l(parcel, 4, this.c);
-        q9f.s(parcel, r);
+        throw null;
     }
 }

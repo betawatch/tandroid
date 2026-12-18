@@ -1,60 +1,45 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gv extends lg9 {
-    public final /* synthetic */ jv c;
+public final class gv extends ug5 {
+    public final /* synthetic */ lv S;
 
-    public gv(jv jvVar) {
-        this.c = jvVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gv(lv lvVar) {
+        super(true);
+        this.S = lvVar;
     }
 
-    @Override // lg9
-    public final int b() {
-        TL_iv.pageBlockCollage pageblockcollage = this.c.s;
-        if (pageblockcollage == null) {
-            return 0;
-        }
-        return pageblockcollage.items.size();
+    @Override // tg5, ug6, nn9
+    public final boolean x0() {
+        return false;
     }
 
-    @Override // lg9
-    public final int d(int i) {
-        ArrayList<TL_iv.PageBlock> arrayList = this.c.s.items;
-        return arrayList.get((arrayList.size() - i) - 1) instanceof TL_iv.pageBlockPhoto ? 0 : 1;
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        jv jvVar = this.c;
-        iv ivVar = jvVar.w;
-        ArrayList<TL_iv.PageBlock> arrayList = jvVar.s.items;
+    @Override // ug5
+    public final boolean z1(int i) {
+        byte b;
+        lv lvVar = this.S;
+        ArrayList<TL_iv.PageBlock> arrayList = lvVar.s.items;
         TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
-        int i2 = hh9Var.f;
-        View view = hh9Var.a;
-        if (i2 == 0) {
-            zv zvVar = (zv) view;
-            zvVar.S = (va7) ivVar.b.get(pageBlock);
-            zvVar.a((TL_iv.pageBlockPhoto) pageBlock, jvVar.x.F.cached_page, false, true);
-        } else {
-            uw uwVar = (uw) view;
-            uwVar.U = (va7) ivVar.b.get(pageBlock);
-            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
-            uwVar.b(pageblockvideo, (vw) jvVar.y.E.f(pageblockvideo.video_id), false, true);
+        kv kvVar = lvVar.w;
+        mg7 mg7Var = (mg7) kvVar.b.get(pageBlock);
+        if (mg7Var.a != mg7Var.b && (b = mg7Var.c) == mg7Var.d && b != 0) {
+            int size = kvVar.a.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                mg7 mg7Var2 = (mg7) kvVar.a.get(i2);
+                if (mg7Var2 != mg7Var) {
+                    byte b2 = mg7Var2.c;
+                    byte b3 = mg7Var.c;
+                    if (b2 <= b3 && mg7Var2.d >= b3) {
+                        return true;
+                    }
+                }
+            }
         }
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        jv jvVar = this.c;
-        ay ayVar = jvVar.x;
-        o oVar = jvVar.y;
-        return new qf9(i != 0 ? new uw(jvVar.getContext(), oVar, ayVar, 2) : new zv(jvVar.getContext(), oVar, ayVar, 2));
+        return false;
     }
 }

@@ -1,114 +1,64 @@
 // default package
 
-import java.util.HashSet;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class or2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+public final class or2 extends k01 {
+    public final fk2 R1;
+    public ksc S1;
 
-    public /* synthetic */ or2(qv7 qv7Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = qv7Var;
-        this.b = z;
-        this.c = j;
+    public or2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super((f6c) null, context, false);
+        this.D1 = cm.M(30.0f);
+        bn9 bn9Var = this.m1;
+        int i = this.v0;
+        bn9Var.setPadding(i, 0, i, cm.M(130.0f) + cm.n);
+        this.m1.setClipToPadding(false);
+        f71 f71Var = new f71(this.K0, context, true);
+        f71Var.setText(on6.M0(2131752564, null));
+        f71Var.e();
+        f71Var.f();
+        f71Var.setOnClickListener(new o91(this, (byte) 19));
+        boolean V = dg2.V(chat);
+        f71 f71Var2 = new f71(this.K0, context, true);
+        f71Var2.setText(on6.M0(V ? 2131751883 : 2131751881, null));
+        f71Var2.f();
+        f71Var2.setOnClickListener(new wd1((Object) this, (Object) runnable, (byte) 23));
+        fk2 fk2Var = new fk2(context, (byte) 3);
+        TextView textView = (TextView) fk2Var.d;
+        TextView textView2 = (TextView) fk2Var.c;
+        this.R1 = fk2Var;
+        fk2Var.setPadding(cm.M(20.0f), 0, cm.M(20.0f), cm.M(17.0f));
+        ((xf0) fk2Var.b).g(chat, new ld0(chat));
+        textView2.setText(gl3.l(chat));
+        int i2 = j6c.A6;
+        m7c.X(textView2, i2, this.K0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new mq2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) on6.M0(V ? 2131751884 : 2131751882, null));
+        m7c.X(textView, i2, this.K0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(f71Var2, zdf.f(48.0f, -1, 80, cm.M(12.0f) + this.v0, 0, cm.M(12.0f) + this.v0, cm.M(70.0f) + cm.n));
+        this.b.addView(f71Var, zdf.f(48.0f, -1, 80, cm.M(12.0f) + this.v0, 0, cm.M(12.0f) + this.v0, cm.M(12.0f) + cm.n));
+        this.S1.O(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 0;
-        boolean z = this.b;
-        long j = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                qr2 qr2Var = (qr2) obj;
-                qr2Var.i = null;
-                qr2Var.g.l(j);
-                for (int size = qr2Var.j.size() - 1; size >= 0; size--) {
-                    if (si3.n(((TL_communities.CommunityPeerRequest) qr2Var.j.get(size)).peer) == j) {
-                        qr2Var.j.remove(size);
-                    }
-                }
-                qr2Var.a();
-                pr2 pr2Var = qr2Var.h;
-                if (pr2Var != null) {
-                    pr2Var.Y0();
-                }
-                oj7 s1 = oj7.s1(qr2Var.d);
-                long j2 = qr2Var.e;
-                nr2 nr2Var = new nr2(qr2Var, b2);
-                TL_communities.TL_communities_togglePeerLinkRequestApproval tL_communities_togglePeerLinkRequestApproval = new TL_communities.TL_communities_togglePeerLinkRequestApproval();
-                tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
-                tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
-                tL_communities_togglePeerLinkRequestApproval.reject = !z;
-                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new tc(b3), new b05((Object) s1, j2, (Object) nr2Var, (byte) 3));
-                break;
-            case 1:
-                HashSet hashSet = ((sx7) obj).y;
-                if (z) {
-                    hashSet.add(Long.valueOf(j));
-                    break;
-                } else {
-                    hashSet.remove(Long.valueOf(j));
-                    break;
-                }
-            case 2:
-                dab dabVar = (dab) obj;
-                dabVar.v1 = j;
-                dabVar.u1 = j;
-                if (z) {
-                    ig6 ig6Var = dabVar.w1;
-                    ig6Var.c = j;
-                    dabVar.x1.set(ig6Var);
-                }
-                dabVar.C0();
-                dabVar.z1.a(true, true);
-                cab cabVar = dabVar.t1;
-                if (cabVar != null) {
-                    cabVar.setMyPrivacy(dabVar.u1);
-                    break;
-                }
-                break;
-            case 3:
-                xjb xjbVar = (xjb) obj;
-                dkb dkbVar = xjbVar.a0;
-                if (z) {
-                    int i = dkb.T1;
-                    oj7.s1(dkbVar.a).c3(Long.valueOf(j), new d24(xjbVar, j, b2), uv7.d3);
-                    break;
-                } else {
-                    int i2 = dkb.T1;
-                    oj7.s1(dkbVar.a).e3(0, j, true);
-                    break;
-                }
-            default:
-                d9c d9cVar = (d9c) obj;
-                d9cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                d9cVar.a.l(j);
-                d9cVar.b.l(j);
-                d9cVar.d.delete(j);
-                d9cVar.s.l(j);
-                TLRPC.Chat M0 = d9cVar.getMessagesController().M0(Long.valueOf(j));
-                if (M0 != null && (M0.forum || M0.monoforum)) {
-                    d9cVar.n(0, j, z);
-                }
-                d9cVar.y(j, true);
-                break;
-        }
+    @Override // k01
+    public final an9 B0(bn9 bn9Var) {
+        ksc kscVar = new ksc(this.m1, getContext(), this.a, 0, true, new ob2(this, (byte) 8), this.K0);
+        this.S1 = kscVar;
+        kscVar.r = false;
+        return kscVar;
     }
 
-    public /* synthetic */ or2(Object obj, long j, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = z;
+    @Override // k01
+    public final CharSequence E0() {
+        return null;
     }
 }

@@ -1,100 +1,96 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jh2 extends FrameLayout implements zxb {
-    public final TextView a;
-    public final ImageView b;
-    public final FrameLayout c;
-    public final cyb d;
-    public int e;
+public final /* synthetic */ class jh2 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yh2 b;
 
-    public jh2(Context context, cyb cybVar) {
-        super(context);
-        this.d = cybVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setBackgroundResource(R.drawable.newmsg_divider);
-        Drawable background = frameLayout.getBackground();
-        int i = gyb.rf;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        izb.x(frameLayout, background, i, cybVar, mode);
-        addView(frameLayout, l3f.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setImageResource(R.drawable.ic_ab_new);
-        imageView.setColorFilter(new PorterDuffColorFilter(a(gyb.pf), mode));
-        imageView.setPadding(0, bm.M(2.0f), 0, 0);
-        frameLayout.addView(imageView, l3f.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setPadding(0, 0, 0, bm.M(1.0f));
-        textView.setTextSize(1, 14.0f);
-        izb.X(textView, gyb.g1(cybVar) ? gyb.za : gyb.qf, cybVar);
-        textView.setTypeface(bm.o());
-        addView(textView, l3f.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
-        if (gyb.g1(cybVar)) {
-            int i2 = gyb.ya;
-            izb.B(frameLayout, gyb.Y(0, a(i2)), izb.M(i2), cybVar);
-            imageView.setVisibility(8);
+    public /* synthetic */ jh2(yh2 yh2Var, byte b) {
+        this.a = b;
+        this.b = yh2Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        yh2 yh2Var = this.b;
+        switch (b) {
+            case 0:
+                d42 d42Var = yh2Var.Q1;
+                r32 r32Var = d42Var.K1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = d42Var.s1;
+                ko koVar = yh2Var.S1;
+                if (r32Var != chatAttachAlertPhotoLayout) {
+                    koVar.setText(on6.M0(2131745135, null));
+                    d42 d42Var2 = yh2Var.Q1;
+                    d42Var2.d1(d42Var2.s1);
+                    break;
+                } else {
+                    koVar.setText(on6.M0(2131752097, null));
+                    d42 d42Var3 = yh2Var.Q1;
+                    if (d42Var3.A1 == null) {
+                        r32[] r32VarArr = d42Var3.I1;
+                        Context context = d42Var3.getContext();
+                        f6c f6cVar = d42Var3.a;
+                        b52 b52Var = new b52(d42Var3, f6cVar, context);
+                        b52Var.N = cm.M(80.0f);
+                        b52Var.Q = (byte) 3;
+                        ev evVar = new ev(b52Var, context, f6cVar, (byte) 7);
+                        b52Var.M = evVar;
+                        i01 i01Var = new i01(b52Var, context);
+                        b52Var.P = i01Var;
+                        evVar.setAdapter(i01Var);
+                        evVar.setClipToPadding(false);
+                        evVar.setItemAnimator(null);
+                        evVar.setLayoutAnimation(null);
+                        evVar.setVerticalScrollBarEnabled(false);
+                        m7c.l(evVar, 21, j6c.u5, f6cVar);
+                        b52Var.addView(evVar, zdf.c(-1.0f, -1));
+                        b52Var.a(evVar);
+                        evVar.setOnScrollListener(new x(b52Var, (byte) 18));
+                        z42 z42Var = new z42(b52Var, b52Var.N, b2);
+                        b52Var.O = z42Var;
+                        z42Var.O = new ws0(b52Var, (byte) 2);
+                        evVar.setLayoutManager(z42Var);
+                        d42Var3.A1 = b52Var;
+                        r32VarArr[13] = b52Var;
+                        b52Var.setDelegate(new fx(d42Var3, (byte) 4));
+                    }
+                    d42Var3.d1(d42Var3.A1);
+                    b52 b52Var2 = yh2Var.Q1.A1;
+                    boolean z = yh2Var.F1;
+                    i01 i01Var2 = b52Var2.P;
+                    ((ArrayList) i01Var2.e).clear();
+                    WallpapersListActivity.I0((ArrayList) i01Var2.e, z);
+                    i01Var2.f();
+                    break;
+                }
+            case 1:
+                if (!yh2Var.E0()) {
+                    yh2Var.dismiss();
+                    break;
+                } else {
+                    yh2Var.I0(true);
+                    yh2Var.P0(true);
+                    break;
+                }
+            case 2:
+                if (yh2Var.L1 == null) {
+                    yh2Var.K0(!yh2Var.F1);
+                    break;
+                }
+                break;
+            default:
+                yh2Var.y0(false);
+                break;
         }
-    }
-
-    public final int a(int i) {
-        cyb cybVar = this.d;
-        Integer valueOf = cybVar != null ? Integer.valueOf(cybVar.i(i)) : null;
-        return valueOf != null ? valueOf.intValue() : gyb.v0(null, i, false);
-    }
-
-    public FrameLayout getBackgroundLayout() {
-        return this.c;
-    }
-
-    public ImageView getImageView() {
-        return this.b;
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
-    }
-
-    public void setText(String str) {
-        this.a.setText(str);
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        try {
-            int a = a(gyb.pf);
-            ImageView imageView = this.b;
-            if (imageView != null && a != this.e) {
-                this.e = a;
-                imageView.setColorFilter(new PorterDuffColorFilter(a, PorterDuff.Mode.MULTIPLY));
-            }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

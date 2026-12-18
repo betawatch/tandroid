@@ -2,64 +2,64 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.play.core.integrity.StandardIntegrityException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-final class zzbe extends fqb implements jw4 {
+final class zzbe extends gyb implements l05 {
     Object zza;
     int zzb;
     final /* synthetic */ zzbo zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbe(zzbo zzboVar, qz2 qz2Var) {
-        super(2, qz2Var);
+    public zzbe(zzbo zzboVar, v03 v03Var) {
+        super(2, v03Var);
         this.zzc = zzboVar;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new zzbe(this.zzc, qz2Var);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        return new zzbe(this.zzc, v03Var);
     }
 
-    @Override // jw4
+    @Override // l05
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbe) create((l03) obj, (qz2) obj2)).invokeSuspend(qjc.a);
+        return ((zzbe) create((q13) obj, (v03) obj2)).invokeSuspend(fsc.a);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r9v29, types: [java.lang.Object, qjc] */
-    @Override // yg0
+    /* JADX WARN: Type inference failed for: r9v29, types: [fsc, java.lang.Object] */
+    @Override // jh0
     public final Object invokeSuspend(Object obj) {
         zzcd zzcdVar;
-        rh9 rh9Var;
+        mo9 mo9Var;
         try {
             if (this.zzb != 0) {
-                rh9Var = (rh9) this.zza;
-                e9f.b(obj);
+                mo9Var = (mo9) this.zza;
+                wjf.b(obj);
             } else {
-                e9f.b(obj);
-                rh9Var = new rh9();
-                zzbd zzbdVar = new zzbd(this.zzc, rh9Var, null);
-                this.zza = rh9Var;
+                wjf.b(obj);
+                mo9Var = new mo9();
+                zzbd zzbdVar = new zzbd(this.zzc, mo9Var, null);
+                this.zza = mo9Var;
                 this.zzb = 1;
-                Object a = ubf.a(60000L, zzbdVar, this);
-                m03 m03Var = m03.a;
-                if (a == m03Var) {
-                    return m03Var;
+                Object a = jnf.a(60000L, zzbdVar, this);
+                r13 r13Var = r13.a;
+                if (a == r13Var) {
+                    return r13Var;
                 }
             }
-            this = qjc.a;
+            this = fsc.a;
             return this;
         } catch (Exception e) {
             zzbo zzboVar = this.zzc;
-            fs2 zzf = zzboVar.zzf();
-            Throwable th = (Throwable) rh9Var.a;
+            kt2 zzf = zzboVar.zzf();
+            Throwable th = (Throwable) mo9Var.a;
             if (th == null) {
                 th = e;
             }
-            ((gs2) zzf).P(th);
+            ((lt2) zzf).P(th);
             zzboVar.zzc = zzbp.zza;
             zzce zzceVar = zzce.zzb;
-            Throwable th2 = (Throwable) rh9Var.a;
+            Throwable th2 = (Throwable) mo9Var.a;
             if (th2 == null) {
                 th2 = e;
             }

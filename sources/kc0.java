@@ -1,110 +1,91 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
 import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kc0 extends vy0 {
-    public final /* synthetic */ byte h1 = 1;
-    public e i1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class kc0 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kc0(xc0 xc0Var, Activity activity) {
-        super(activity, true);
-        this.i1 = xc0Var;
-    }
-
-    @Override // vy0
-    public final boolean A() {
-        switch (this.h1) {
-            case 1:
-                return false;
-            default:
-                return super.A();
+    public kc0(int i, int i2, int i3, long j, long j2, boolean z) {
+        String str = Build.MODEL;
+        String str2 = Build.MANUFACTURER;
+        String str3 = Build.PRODUCT;
+        this.a = i;
+        if (str == null) {
+            ild.c("Null model");
+            throw null;
         }
-    }
-
-    @Override // vy0
-    public final boolean B() {
-        switch (this.h1) {
-            case 1:
-                return false;
-            default:
-                return super.B();
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+        this.e = z;
+        this.f = i3;
+        if (str2 == null) {
+            ild.c("Null manufacturer");
+            throw null;
         }
-    }
-
-    @Override // vy0
-    public final void F() {
-        switch (this.h1) {
-            case 0:
-                super.F();
-                xc0 xc0Var = (xc0) this.i1;
-                bm.Y2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
-                xc0Var.R = null;
-                break;
-            default:
-                super.F();
-                break;
-        }
-    }
-
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        switch (this.h1) {
-            case 0:
-                super.dismiss();
-                xc0 xc0Var = (xc0) this.i1;
-                xc0Var.J.G1(xc0Var.e0);
-                xc0Var.f = true;
-                xc0Var.fragmentView.invalidate();
-                xc0Var.e.animate().setListener(new h0(this, (byte) 17)).alpha(0.0f).setDuration(200L).start();
-                break;
-            default:
-                super.dismiss();
-                FilesMigrationService.e = null;
-                break;
-        }
-    }
-
-    public final void y0() {
-        Activity parentActivity = ((om3) this.i1).getParentActivity();
-        boolean z = false;
-        boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
-        int i = Build.VERSION.SDK_INT;
-        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
-            z = true;
-        }
-        if (z && z2) {
-            boolean z3 = FilesMigrationService.c;
-            a.b.startService(new Intent(a.b, (Class<?>) FilesMigrationService.class));
-            dismiss();
+        if (str3 != null) {
             return;
         }
-        ArrayList arrayList = new ArrayList();
-        if (!z) {
-            if (i >= 33) {
-                arrayList.add("android.permission.READ_MEDIA_IMAGES");
-                arrayList.add("android.permission.READ_MEDIA_VIDEO");
-                arrayList.add("android.permission.READ_MEDIA_AUDIO");
-            } else {
-                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
-            }
-        }
-        if (!z2) {
-            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
-        }
-        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+        ild.c("Null modelClass");
+        throw null;
     }
 
-    public /* synthetic */ kc0(Context context, boolean z) {
-        super(context, z);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof kc0)) {
+            return false;
+        }
+        kc0 kc0Var = (kc0) obj;
+        if (this.a != kc0Var.a) {
+            return false;
+        }
+        String str = Build.MODEL;
+        if (!str.equals(str) || this.b != kc0Var.b || this.c != kc0Var.c || this.d != kc0Var.d || this.e != kc0Var.e || this.f != kc0Var.f) {
+            return false;
+        }
+        String str2 = Build.MANUFACTURER;
+        if (!str2.equals(str2)) {
+            return false;
+        }
+        String str3 = Build.PRODUCT;
+        return str3.equals(str3);
+    }
+
+    public final int hashCode() {
+        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003;
+        long j = this.c;
+        int i = (hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        long j2 = this.d;
+        return ((((((((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ (this.e ? 1231 : 1237)) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(Build.MODEL);
+        sb.append(", availableProcessors=");
+        sb.append(this.b);
+        sb.append(", totalRam=");
+        sb.append(this.c);
+        sb.append(", diskSpace=");
+        sb.append(this.d);
+        sb.append(", isEmulator=");
+        sb.append(this.e);
+        sb.append(", state=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(Build.MANUFACTURER);
+        sb.append(", modelClass=");
+        return y40.k(sb, Build.PRODUCT, "}");
     }
 }

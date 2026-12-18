@@ -1,28 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ab1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cb1 b;
+import android.view.View;
+import java.io.Serializable;
 
-    public /* synthetic */ ab1(cb1 cb1Var, byte b) {
-        this.a = b;
-        this.b = cb1Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ab1 implements wvc, xvc, i68 {
+    public final /* synthetic */ nb1 a;
+
+    public /* synthetic */ ab1(nb1 nb1Var) {
+        this.a = nb1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cb1 cb1Var = this.b;
-        switch (b) {
-            case 0:
-                cb1Var.x = false;
-                cb1Var.c();
-                break;
-            default:
-                cb1Var.a.setVisibility(4);
-                break;
+    @Override // i68
+    public final cod J0(View view, cod codVar) {
+        return this.a.onInsetsInternal(view, codVar);
+    }
+
+    @Override // xvc
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        Object obj = zqcVar.H;
+        if (obj instanceof kb1) {
+            this.a.h0(((kb1) obj).c, (jb1) view);
+            z = true;
+        } else {
+            z = false;
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // wvc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.q0((zqc) obj, (View) obj2);
     }
 }

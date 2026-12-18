@@ -1,68 +1,29 @@
 // default package
 
-import android.graphics.PointF;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jj9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public double g;
-    public int h;
-    public int i;
-    public ByteBuffer j;
+public final class jj9 extends sn9 {
+    public final /* synthetic */ ug6 a;
+    public final /* synthetic */ pj9 b;
 
-    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
-        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
-            d();
-            return false;
-        }
-        if (i != -1) {
-            this.j.position(i * 20);
-        }
-        this.j.putFloat(pointF.x);
-        this.j.putFloat(pointF.y);
-        this.j.putFloat(f);
-        this.j.putFloat(f2);
-        this.j.putFloat(f3);
-        return true;
+    public jj9(pj9 pj9Var, ug6 ug6Var) {
+        this.b = pj9Var;
+        this.a = ug6Var;
     }
 
-    public final void b(int i) {
-        int i2 = this.h + i;
-        if (i2 > this.i || this.j == null) {
-            d();
+    @Override // sn9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int loadCount;
+        pj9 pj9Var = this.b;
+        if (pj9Var.x && pj9Var.y && !pj9Var.w) {
+            int M0 = this.a.M0();
+            int b = pj9Var.f.b() - 1;
+            loadCount = pj9Var.getLoadCount();
+            if (M0 >= b - loadCount) {
+                pj9Var.c();
+            }
         }
-        this.h = i2;
-    }
-
-    public final void c() {
-        this.h = 0;
-        if (this.j != null) {
-            return;
-        }
-        this.i = 256;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
-    }
-
-    public final void d() {
-        if (this.j != null) {
-            this.j = null;
-        }
-        int max = Math.max(this.i << 1, 256);
-        this.i = max;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
-        this.j = allocateDirect;
-        allocateDirect.order(ByteOrder.nativeOrder());
-        this.j.position(0);
     }
 }

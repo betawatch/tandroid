@@ -1,38 +1,26 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class hhd extends c4 {
-    public static final Parcelable.Creator<hhd> CREATOR = new vgd((byte) 4);
-    public final int a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final boolean e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class hhd implements dhd {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public hhd(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = j;
-        this.d = i2;
-        this.e = z;
+    public hhd(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.l(parcel, 2, this.b);
-        q9f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        q9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        q9f.s(parcel, r);
+    @Override // dhd
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        f9c f9cVar = new f9c(new mhd(file, file, ""), bitmap, false);
+        f9cVar.p1(0L);
+        this.a.presentFragment(f9cVar, z);
+    }
+
+    @Override // dhd
+    public final void a() {
     }
 }

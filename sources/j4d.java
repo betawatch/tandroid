@@ -1,91 +1,142 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.GlUtil;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class j4d implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class j4d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ m4d b;
 
-    public /* synthetic */ j4d(Object obj, byte b) {
+    public /* synthetic */ j4d(m4d m4dVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = m4dVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        EGLSurface eGLSurface;
         byte b = this.a;
-        Object obj = this.b;
+        m4d m4dVar = this.b;
         switch (b) {
             case 0:
-                ((x4d) obj).z0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                w4d w4dVar = (w4d) obj;
-                w4dVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w4dVar.c();
-                break;
-            case 2:
-                j5d j5dVar = (j5d) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                RectF rectF = j5dVar.n;
-                RectF rectF2 = j5dVar.o;
-                if (!j5dVar.s) {
-                    j5dVar.e();
-                    float interpolation = j5dVar.k.getInterpolation(Math.min(1.0f, floatValue * 2.0f));
-                    b32 b32Var = j5dVar.a;
-                    if (b32Var != null) {
-                        b32Var.V0(interpolation);
-                    } else {
-                        j5dVar.c.setTranslationY(r4.getHeight() * interpolation);
+                synchronized (m4dVar.y) {
+                    VideoFrame videoFrame = m4dVar.H;
+                    if (videoFrame == null) {
+                        return;
                     }
-                    if (j5dVar.p != null && !rectF2.isEmpty()) {
-                        t2d pendingDiamond = j5dVar.p.getPendingDiamond();
-                        if (pendingDiamond != null) {
-                            vcc vccVar = j5dVar.p;
-                            TL_wallet.walletTransaction wallettransaction = j5dVar.f;
-                            TL_wallet.walletTransaction wallettransaction2 = vccVar.W;
-                            if (wallettransaction2 != null && tcc.j(wallettransaction2, wallettransaction) && pendingDiamond.isAttachedToWindow()) {
-                                rectF2.set(j5dVar.d(pendingDiamond));
+                    m4dVar.H = null;
+                    h4d h4dVar = m4dVar.r;
+                    if (h4dVar == null || !h4dVar.hasSurface()) {
+                        m4dVar.c("Dropping frame - No surface");
+                        return;
+                    }
+                    synchronized (m4dVar.f) {
+                        long j = m4dVar.n;
+                        if (j != Long.MAX_VALUE) {
+                            if (j > 0) {
+                                long nanoTime = System.nanoTime();
+                                long j2 = m4dVar.h;
+                                if (nanoTime >= j2) {
+                                    long j3 = j2 + m4dVar.n;
+                                    m4dVar.h = j3;
+                                    m4dVar.h = Math.max(j3, nanoTime);
+                                }
                             }
+                            z = true;
                         }
-                        float f = 1.0f - floatValue;
-                        float centerX = ((rectF2.centerX() - rectF.centerX()) * 0.35f) + rectF.centerX();
-                        float min = Math.min(rectF.centerY(), rectF2.centerY()) - bm.M(150.0f);
-                        float f2 = f * f;
-                        float f3 = f * 2.0f * floatValue;
-                        float f4 = floatValue * floatValue;
-                        float centerX2 = (rectF2.centerX() * f4) + (centerX * f3) + (rectF.centerX() * f2);
-                        float centerY = (rectF2.centerY() * f4) + (f3 * min) + (rectF.centerY() * f2);
-                        j5dVar.c(centerX2, centerY, ((rectF2.width() - rectF.width()) * floatValue) + rectF.width());
-                        if (floatValue < 0.92f) {
-                            j5dVar.j.g(centerX2, centerY);
-                        }
-                        j5dVar.h.invalidate();
-                        break;
+                        z = false;
                     }
+                    System.nanoTime();
+                    boolean z2 = Math.abs(m4dVar.L) == 90 || Math.abs(m4dVar.L) == 270;
+                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
+                    synchronized (m4dVar.I) {
+                        f = m4dVar.J;
+                        if (f == 0.0f) {
+                            f = rotatedHeight;
+                        }
+                    }
+                    if (rotatedHeight > f) {
+                        f3 = f / rotatedHeight;
+                        f2 = 1.0f;
+                    } else {
+                        f2 = rotatedHeight / f;
+                        f3 = 1.0f;
+                    }
+                    m4dVar.x.reset();
+                    m4dVar.x.preTranslate(0.5f, 0.5f);
+                    m4dVar.x.preRotate(m4dVar.L);
+                    m4dVar.x.preScale(m4dVar.K ? -1.0f : 1.0f, 1.0f);
+                    m4dVar.x.preScale(f3, f2);
+                    m4dVar.x.preTranslate(-0.5f, -0.5f);
+                    if (z) {
+                        try {
+                            try {
+                                m4dVar.s.a(videoFrame, m4dVar.w, m4dVar.x, m4dVar.r.surfaceWidth(), m4dVar.r.surfaceHeight(), z2, false);
+                                h4d h4dVar2 = m4dVar.r;
+                                EGLSurface eGLSurface2 = h4dVar2.e;
+                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+                                    h4dVar2.c(eGLSurface2);
+                                    m4dVar.s.a(videoFrame, m4dVar.w, m4dVar.x, m4dVar.r.surfaceWidth(), m4dVar.r.surfaceHeight(), z2, true);
+                                    m4dVar.r.e(true);
+                                    m4dVar.r.makeCurrent();
+                                }
+                                System.nanoTime();
+                                m4dVar.r.e(false);
+                                if (!m4dVar.a) {
+                                    m4dVar.a = true;
+                                    cm.f3(new stb((k5c) m4dVar, (byte) 12));
+                                }
+                            } catch (GlUtil.GlOutOfMemoryException e) {
+                                Logging.e("VoIPEglRenderer", m4dVar.b + "Error while drawing frame", e);
+                                m4dVar.w.d();
+                                k7d k7dVar = m4dVar.s;
+                                j7d j7dVar = k7dVar.d;
+                                j7dVar.a = null;
+                                int[] iArr = j7dVar.b;
+                                if (iArr != null) {
+                                    GLES20.glDeleteTextures(3, iArr, 0);
+                                    j7dVar.b = null;
+                                }
+                                k7dVar.e = null;
+                                m4dVar.M.release();
+                            }
+                        } finally {
+                            videoFrame.release();
+                        }
+                    }
+                    m4dVar.d(z);
+                    return;
                 }
-                break;
-            case 3:
-                i8d i8dVar = (i8d) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i8dVar.V = floatValue2;
-                i8dVar.W.setAlpha(floatValue2);
-                i8dVar.invalidate();
-                break;
             default:
-                tu tuVar = (tu) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tuVar.b0 = floatValue3;
-                tuVar.j(floatValue3);
-                tuVar.c0.setAlpha(tuVar.b0);
-                tuVar.S.setTranslationX(bm.M(56.0f) * tuVar.b0);
-                tuVar.P.setTranslationX(bm.M(112.0f) * tuVar.b0);
-                tuVar.invalidate();
-                break;
+                h4d h4dVar3 = m4dVar.r;
+                if (h4dVar3 != null && h4dVar3.hasSurface()) {
+                    m4dVar.c("clearSurface");
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glClear(TLObject.FLAG_14);
+                    m4dVar.r.e(false);
+                }
+                h4d h4dVar4 = m4dVar.r;
+                if (h4dVar4 == null || (eGLSurface = h4dVar4.e) == EGL14.EGL_NO_SURFACE) {
+                    return;
+                }
+                h4dVar4.c(eGLSurface);
+                m4dVar.c("clearSurface in background");
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                GLES20.glClear(TLObject.FLAG_14);
+                m4dVar.r.e(true);
+                m4dVar.r.makeCurrent();
+                return;
         }
     }
 }

@@ -1,41 +1,20 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qwc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class qwc extends ImageReceiver {
+    public final /* synthetic */ rwc Q1;
 
-    public /* synthetic */ qwc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qwc(rwc rwcVar) {
+        super(null);
+        this.Q1 = rwcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                break;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                break;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                break;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                break;
-        }
+    @Override // org.telegram.messenger.ImageReceiver, zm
+    public final void invalidate() {
+        this.Q1.invalidate();
     }
 }

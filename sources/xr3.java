@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class xr3 implements Runnable {
-    public final boolean a;
-    public final jt5 b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public xr3(int i, jt5 jt5Var) {
-        this.a = i;
-        this.b = jt5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.b.run();
-    }
+public interface xr3 {
+    void a(String str, int[] iArr, boolean z);
 }

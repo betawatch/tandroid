@@ -1,34 +1,29 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt0 implements cnc {
-    public final /* synthetic */ de a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TLRPC.TL_messages_preparedInlineMessage e;
-    public final /* synthetic */ cyb f;
-    public final /* synthetic */ kv0 g;
-    public final /* synthetic */ p h;
+public final class kt0 {
+    public final /* synthetic */ nt0 a;
 
-    public /* synthetic */ kt0(de deVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, cyb cybVar, kv0 kv0Var, p pVar) {
-        this.a = deVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = cybVar;
-        this.g = kv0Var;
-        this.h = pVar;
+    public kt0(nt0 nt0Var) {
+        this.a = nt0Var;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new ut0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    public final void a() {
+        b95 b95Var;
+        nt0 nt0Var = this.a;
+        it0 it0Var = nt0Var.n;
+        b95Var = ((e) nt0Var).glassEngine;
+        b95Var.g();
+        gfa gfaVar = nt0Var.c;
+        if (gfaVar != null) {
+            gfaVar.invalidate();
+        }
+        if (nt0Var.s == null) {
+            cm.r(it0Var);
+            cm.g3(it0Var, 300L);
+        }
     }
 }

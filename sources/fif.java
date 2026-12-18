@@ -1,113 +1,161 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class fif {
-    public static void a(String str, Object obj, StringBuffer stringBuffer, StringBuffer stringBuffer2) {
-        if (obj != null) {
-            if (!(obj instanceof gke)) {
-                String b = b(str);
-                stringBuffer2.append(stringBuffer);
-                stringBuffer2.append(b);
-                stringBuffer2.append(": ");
-                if (obj instanceof String) {
-                    String str2 = (String) obj;
-                    if (!str2.startsWith("http") && str2.length() > 200) {
-                        str2 = str2.substring(0, uv7.d3).concat("[...]");
-                    }
-                    int length = str2.length();
-                    StringBuilder sb = new StringBuilder(length);
-                    for (int i = 0; i < length; i++) {
-                        char charAt = str2.charAt(i);
-                        if (charAt < ' ' || charAt > '~' || charAt == '\"' || charAt == '\'') {
-                            sb.append(String.format("\\u%04x", Integer.valueOf(charAt)));
-                        } else {
-                            sb.append(charAt);
-                        }
-                    }
-                    String sb2 = sb.toString();
-                    stringBuffer2.append("\"");
-                    stringBuffer2.append(sb2);
-                    stringBuffer2.append("\"");
-                } else if (obj instanceof byte[]) {
-                    stringBuffer2.append('\"');
-                    for (byte b2 : (byte[]) obj) {
-                        int i2 = b2 & 255;
-                        if (i2 == 92 || i2 == 34) {
-                            stringBuffer2.append('\\');
-                        } else if (i2 < 32 || i2 >= 127) {
-                            stringBuffer2.append(String.format("\\%03o", Integer.valueOf(i2)));
-                        }
-                        stringBuffer2.append((char) i2);
-                    }
-                    stringBuffer2.append('\"');
-                } else {
-                    stringBuffer2.append(obj);
-                }
-                stringBuffer2.append("\n");
-                return;
-            }
-            int length2 = stringBuffer.length();
-            if (str != null) {
-                stringBuffer2.append(stringBuffer);
-                stringBuffer2.append(b(str));
-                stringBuffer2.append(" <\n");
-                stringBuffer.append("  ");
-            }
-            Class<?> cls = obj.getClass();
-            for (Field field : cls.getFields()) {
-                int modifiers = field.getModifiers();
-                String name = field.getName();
-                if (!"cachedSize".equals(name) && (modifiers & 1) == 1 && (modifiers & 8) != 8 && !name.startsWith("_") && !name.endsWith("_")) {
-                    Class<?> type = field.getType();
-                    Object obj2 = field.get(obj);
-                    if (!type.isArray() || type.getComponentType() == Byte.TYPE) {
-                        a(name, obj2, stringBuffer, stringBuffer2);
-                    } else {
-                        int length3 = obj2 == null ? 0 : Array.getLength(obj2);
-                        for (int i3 = 0; i3 < length3; i3++) {
-                            a(name, Array.get(obj2, i3), stringBuffer, stringBuffer2);
-                        }
-                    }
-                }
-            }
-            for (Method method : cls.getMethods()) {
-                String name2 = method.getName();
-                if (name2.startsWith("set")) {
-                    String substring = name2.substring(3);
-                    try {
-                        if (((Boolean) cls.getMethod(substring.length() != 0 ? "has".concat(substring) : new String("has"), null).invoke(obj, null)).booleanValue()) {
-                            a(substring, cls.getMethod(substring.length() != 0 ? "get".concat(substring) : new String("get"), null).invoke(obj, null), stringBuffer, stringBuffer2);
-                        }
-                    } catch (NoSuchMethodException unused) {
-                    }
-                }
-            }
-            if (str != null) {
-                stringBuffer.setLength(length2);
-                stringBuffer2.append(stringBuffer);
-                stringBuffer2.append(">\n");
-            }
-        }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class fif {
+    public static final jq6 j = new jq6("ApplicationAnalytics", null);
+    public final hwe a;
+    public final wwd b;
+    public final eqf c;
+    public final SharedPreferences f;
+    public nmf g;
+    public rf1 h;
+    public boolean i;
+    public final yo9 e = new yo9(Looper.getMainLooper(), (byte) 3);
+    public final cee d = new cee((Object) this, (byte) 2);
+
+    public fif(SharedPreferences sharedPreferences, hwe hweVar, wwd wwdVar, Bundle bundle, String str) {
+        this.f = sharedPreferences;
+        this.a = hweVar;
+        this.b = wwdVar;
+        this.c = new eqf(str, bundle);
     }
 
-    public static String b(String str) {
-        StringBuffer stringBuffer = new StringBuffer();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (i != 0) {
-                if (Character.isUpperCase(charAt)) {
-                    stringBuffer.append('_');
-                }
-                stringBuffer.append(charAt);
-            }
-            charAt = Character.toLowerCase(charAt);
-            stringBuffer.append(charAt);
+    public static void a(fif fifVar, int i) {
+        j.b("log session ended with error = %d", Integer.valueOf(i));
+        fifVar.c();
+        fifVar.a.a(fifVar.c.a(fifVar.g, i), v18.E3);
+        fifVar.e.removeCallbacks(fifVar.d);
+        if (fifVar.i) {
+            return;
         }
-        return stringBuffer.toString();
+        fifVar.g = null;
+    }
+
+    public static void b(fif fifVar) {
+        nmf nmfVar = fifVar.g;
+        SharedPreferences sharedPreferences = fifVar.f;
+        nmfVar.getClass();
+        if (sharedPreferences == null) {
+            return;
+        }
+        nmf.k.b("Save the ApplicationAnalyticsSession to SharedPreferences %s", sharedPreferences);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putString("application_id", nmfVar.b);
+        edit.putString("receiver_metrics_id", nmfVar.c);
+        edit.putLong("analytics_session_id", nmfVar.d);
+        edit.putInt("event_sequence_number", nmfVar.e);
+        edit.putString("receiver_session_id", nmfVar.f);
+        edit.putInt("device_capabilities", nmfVar.g);
+        edit.putString("device_model_name", nmfVar.h);
+        edit.putInt("analytics_session_start_type", nmfVar.j);
+        edit.putBoolean("is_output_switcher_enabled", nmfVar.i);
+        edit.apply();
+    }
+
+    public final void c() {
+        CastDevice castDevice;
+        nmf nmfVar;
+        if (!f()) {
+            jq6 jq6Var = j;
+            Log.w(jq6Var.a, jq6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
+            d();
+            return;
+        }
+        rf1 rf1Var = this.h;
+        if (rf1Var != null) {
+            mif.e("Must be called from the main thread.");
+            castDevice = rf1Var.k;
+        } else {
+            castDevice = null;
+        }
+        if (castDevice != null) {
+            String str = castDevice.x;
+            if (!TextUtils.equals(this.g.c, str) && (nmfVar = this.g) != null) {
+                nmfVar.c = str;
+                nmfVar.g = castDevice.r;
+                nmfVar.h = castDevice.e;
+            }
+        }
+        mif.h(this.g);
+    }
+
+    public final void d() {
+        CastDevice castDevice;
+        nmf nmfVar;
+        j.b("Create a new ApplicationAnalyticsSession based on CastSession", new Object[0]);
+        nmf nmfVar2 = new nmf(this.b);
+        nmf.l++;
+        this.g = nmfVar2;
+        rf1 rf1Var = this.h;
+        nmfVar2.i = rf1Var != null && rf1Var.g.f;
+        jq6 jq6Var = nf1.l;
+        mif.e("Must be called from the main thread.");
+        nf1 nf1Var = nf1.n;
+        mif.h(nf1Var);
+        mif.e("Must be called from the main thread.");
+        nmfVar2.b = nf1Var.e.a;
+        rf1 rf1Var2 = this.h;
+        if (rf1Var2 == null) {
+            castDevice = null;
+        } else {
+            mif.e("Must be called from the main thread.");
+            castDevice = rf1Var2.k;
+        }
+        if (castDevice != null && (nmfVar = this.g) != null) {
+            nmfVar.c = castDevice.x;
+            nmfVar.g = castDevice.r;
+            nmfVar.h = castDevice.e;
+        }
+        nmf nmfVar3 = this.g;
+        mif.h(nmfVar3);
+        rf1 rf1Var3 = this.h;
+        nmfVar3.j = rf1Var3 != null ? rf1Var3.e() : 0;
+        mif.h(this.g);
+    }
+
+    public final void e() {
+        this.e.postDelayed(this.d, 300000L);
+    }
+
+    public final boolean f() {
+        String str;
+        jq6 jq6Var = j;
+        if (this.g == null) {
+            jq6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
+            return false;
+        }
+        jq6 jq6Var2 = nf1.l;
+        mif.e("Must be called from the main thread.");
+        nf1 nf1Var = nf1.n;
+        mif.h(nf1Var);
+        mif.e("Must be called from the main thread.");
+        String str2 = nf1Var.e.a;
+        if (str2 == null || (str = this.g.b) == null || !TextUtils.equals(str, str2)) {
+            jq6Var.b("The analytics session doesn't match the application ID %s", str2);
+            return false;
+        }
+        mif.h(this.g);
+        return true;
+    }
+
+    public final boolean g(String str) {
+        String str2;
+        if (!f()) {
+            return false;
+        }
+        mif.h(this.g);
+        if (str != null && (str2 = this.g.f) != null && TextUtils.equals(str2, str)) {
+            return true;
+        }
+        j.b("The analytics session doesn't match the receiver session ID %s.", str);
+        return false;
     }
 }

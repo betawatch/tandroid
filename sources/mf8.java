@@ -1,151 +1,82 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class mf8 extends z9d {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public qd d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class mf8 extends js8 {
+    public final /* synthetic */ lg8 a;
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] a(byte[] bArr) {
-        boolean i0;
-        boolean z;
-        int i;
-        int i2;
-        qd qdVar = new qd(bArr.length + 1, (byte) 3);
-        qdVar.n0(bArr);
-        int[] iArr = new int[1];
-        boolean[] zArr = new boolean[1];
-        do {
-            i0 = qdVar.i0(iArr[0]);
-            int i3 = iArr[0];
-            iArr[0] = i3 + 1;
-            if (i0) {
-                int i4 = i3 / 8;
-                ((ByteBuffer) qdVar.c).put(i4, (byte) (qdVar.e0(i4) & (~(1 << (i3 % 8)))));
-            }
-            int o0 = qdVar.o0(iArr, 2);
-            if (o0 == 0) {
-                int i5 = ((iArr[0] + 7) & (-8)) / 8;
-                int e0 = (qdVar.e0(i5) & 255) + ((qdVar.e0(i5 + 1) & 255) << 8);
-                iArr[0] = ((i5 + 4) + e0) << 3;
-                if (e0 == 0) {
-                    z = true;
-                    i = qdVar.b;
-                    i2 = iArr[0];
-                    if (i <= i2 / 8) {
-                        i0 = true;
-                    }
-                    if (i0 && z) {
-                        zArr[0] = true;
-                    }
-                }
-            } else if (o0 == 1) {
-                zn4 zn4Var = zn4.e;
-                un4 un4Var = un4.e;
-                while (true) {
-                    int p = zn4Var.p(qdVar, iArr);
-                    if (p == 256) {
-                        break;
-                    }
-                    if (p < 0 || p > 255) {
-                        qg3.e(qdVar, iArr, p);
-                        qg3.c(qdVar, iArr, un4Var);
-                    }
-                }
-            } else {
-                if (o0 != 2) {
-                    throw new e50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", mf8.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                }
-                ir[] irVarArr = new ir[2];
-                qg3.d(qdVar, iArr, irVarArr);
-                ir irVar = irVarArr[0];
-                ir irVar2 = irVarArr[1];
-                while (true) {
-                    int p2 = irVar.p(qdVar, iArr);
-                    if (p2 == 256) {
-                        break;
-                    }
-                    if (p2 < 0 || p2 > 255) {
-                        qg3.e(qdVar, iArr, p2);
-                        qg3.c(qdVar, iArr, irVar2);
-                    }
-                }
-            }
-            z = false;
-            i = qdVar.b;
-            i2 = iArr[0];
-            if (i <= i2 / 8) {
-            }
-            if (i0) {
-                zArr[0] = true;
-            }
-        } while (!i0);
-        if (zArr[0]) {
-            return qdVar.r0(0, ft8.g(i2, 1, 8, -3));
-        }
-        int i6 = i2 % 8;
-        if (i6 == 0 || i6 == 6 || i6 == 7) {
-            qdVar.m0(0);
-        }
-        int i7 = iArr[0];
-        iArr[0] = i7 + 3;
-        return qdVar.r0(0, ((i7 + 2) / 8) + 1);
+    public mf8(lg8 lg8Var) {
+        this.a = lg8Var;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i != 32768 && bArr.length >= i) {
-            return bArr;
+    @Override // js8, ps8
+    public final void A(int i) {
+        lg8 lg8Var = this.a;
+        byte b = lg8Var.W0;
+        dfa dfaVar = b == 1 ? lg8Var.n1 : b == 4 ? (dfa) lg8Var.o1.get(i) : b == 2 ? lg8Var.p1 : b == 3 ? lg8Var.q1 : (dfa) lg8Var.m1.get(i);
+        jg8 jg8Var = (jg8) lg8Var.r1.remove(dfaVar);
+        if (jg8Var == null) {
+            return;
         }
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            Deflater deflater = new Deflater(-1, true);
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr, 0, bArr.length);
-            deflaterOutputStream.close();
-            deflater.end();
-            return a(byteArrayOutputStream.toByteArray());
-        } catch (Exception e2) {
-            throw new y9d(42, o40.j("Failed to compress the message: ", e2.getMessage()), e2);
+        String o1 = lg8.o1(dfaVar);
+        byte b2 = lg8Var.W0;
+        String str = null;
+        if (b2 == 1) {
+            lg8Var.n1 = null;
+            str = y40.i("selfie", o1);
+        } else if (b2 == 4) {
+            str = y40.i("translation", o1);
+        } else if (b2 == 2) {
+            lg8Var.p1 = null;
+            str = y40.i("front", o1);
+        } else if (b2 == 3) {
+            lg8Var.q1 = null;
+            str = y40.i("reverse", o1);
+        } else if (b2 == 0) {
+            str = y40.i("files", o1);
         }
+        if (str != null) {
+            HashMap hashMap = lg8Var.B1;
+            if (hashMap != null) {
+                hashMap.remove(str);
+            }
+            HashMap hashMap2 = lg8Var.C1;
+            if (hashMap2 != null) {
+                hashMap2.remove(str);
+            }
+        }
+        lg8Var.e2(lg8Var.W0);
+        lg8Var.m0.removeView(jg8Var);
     }
 
-    public final byte[] c(byte[] bArr) {
-        qd qdVar = new qd(bArr.length + 4, (byte) 3);
-        qdVar.n0(bArr);
-        qdVar.n0(e);
-        qd qdVar2 = this.d;
-        if (qdVar2 == null) {
-            qdVar2 = new qd(0, (byte) 3);
-            this.d = qdVar2;
+    @Override // js8, ps8
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        if (i < 0) {
+            return null;
         }
-        int i = qdVar2.b;
-        try {
-            pg3.a(qdVar, qdVar2);
-            qd qdVar3 = this.d;
-            byte[] r0 = qdVar3.r0(i, qdVar3.b);
-            qd qdVar4 = this.d;
-            if (((ByteBuffer) qdVar4.c).capacity() > 0) {
-                int i2 = qdVar4.b;
-                byte[] r02 = qdVar4.r0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(r02);
-                qdVar4.c = wrap;
-                wrap.position(r02.length);
-                qdVar4.b = r02.length;
-            }
-            return r0;
-        } catch (Exception e2) {
-            throw new y9d(43, o40.j("Failed to decompress the message: ", e2.getMessage()), e2);
+        lg8 lg8Var = this.a;
+        if (i >= lg8Var.m0.getChildCount()) {
+            return null;
         }
+        jg8 jg8Var = (jg8) lg8Var.m0.getChildAt(i);
+        int[] iArr = new int[2];
+        jg8Var.c.getLocationInWindow(iArr);
+        qs8 qs8Var = new qs8();
+        qs8Var.b = iArr[0];
+        qs8Var.c = iArr[1];
+        qs8Var.d = lg8Var.m0;
+        ImageReceiver imageReceiver = jg8Var.c.getImageReceiver();
+        qs8Var.a = imageReceiver;
+        qs8Var.e = imageReceiver.o();
+        return qs8Var;
+    }
+
+    @Override // js8, ps8
+    public final String c0() {
+        return this.a.W0 == 1 ? on6.a0("PassportDeleteSelfieAlert", null, 2131747187, new Object[0]) : on6.a0("PassportDeleteScanAlert", null, 2131747189, new Object[0]);
     }
 }

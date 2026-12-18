@@ -1,46 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class gr1 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ md9 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ ae9 n;
-    public final /* synthetic */ db7 r;
-    public final /* synthetic */ gw1 s;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zw1 b;
 
-    public gr1(gw1 gw1Var, boolean z, boolean z2, int i, boolean z3, md9 md9Var, float f, float f2, ae9 ae9Var, db7 db7Var) {
-        this.s = gw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = md9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = ae9Var;
-        this.r = db7Var;
+    public /* synthetic */ gr1(zw1 zw1Var, byte b) {
+        this.a = b;
+        this.b = zw1Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        if (this.a) {
-            return;
-        }
-        gw1 gw1Var = this.s;
-        if (gw1Var.jd != null) {
-            gw1Var.jd = null;
-            if (this.b) {
-                gw1Var.y6(new fr1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-            } else {
-                gw1Var.y6(new hk1(this, this.r, (byte) 19));
-            }
-            gw1Var.L5(true);
+        f22 f22Var;
+        FrameLayout frameLayout;
+        byte b = this.a;
+        zw1 zw1Var = this.b;
+        switch (b) {
+            case 0:
+                if (zw1Var.g3 == this && (f22Var = zw1Var.e1) != null && (frameLayout = zw1Var.f3) != null) {
+                    f22Var.j(frameLayout, false, true);
+                    break;
+                }
+                break;
+            default:
+                AnimatorSet animatorSet = zw1Var.Ba;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    zw1Var.Ba.start();
+                    break;
+                }
+                break;
         }
     }
 }

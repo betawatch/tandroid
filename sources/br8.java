@@ -1,31 +1,113 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PointF;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class br8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v06 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class br8 extends yn9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public /* synthetic */ br8(v06 v06Var, byte b) {
-        this.a = b;
-        this.b = v06Var;
+    public br8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        v06 v06Var = this.b;
-        switch (b) {
-            case 0:
-                e41.e();
-                v06Var.s();
-                break;
-            default:
-                e41.e();
-                v06Var.s();
-                break;
+    @Override // yn9
+    public final PointF a(int i) {
+        nn9 nn9Var = this.c;
+        if (nn9Var instanceof ug6) {
+            return ((ug6) nn9Var).D0(i);
         }
+        return null;
+    }
+
+    @Override // yn9
+    public final void d(int i, int i2, xn9 xn9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                xn9Var.d = this.a;
+                h();
+            } else {
+                yn9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                xn9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
+        }
+    }
+
+    @Override // yn9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
+    
+        if (r4 >= 0) goto L13;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    @Override // yn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, xn9 xn9Var) {
+        int i;
+        int ceil;
+        nn9 nn9Var = this.c;
+        if (nn9Var != null && nn9Var.d()) {
+            on9 on9Var = (on9) view.getLayoutParams();
+            int w = nn9.w(view) - ((ViewGroup.MarginLayoutParams) on9Var).leftMargin;
+            int x = nn9.x(view) + ((ViewGroup.MarginLayoutParams) on9Var).rightMargin;
+            int C = nn9Var.C();
+            int D = nn9Var.m - nn9Var.D();
+            if (w <= C || x >= D) {
+                int i2 = x - w;
+                int i3 = (D - C) - i2;
+                int i4 = i2 + i3;
+                i = i3 - w;
+                if (i <= 0) {
+                    i = i4 - x;
+                }
+                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+                if (Math.max(v18.J2, ceil) <= 0) {
+                    xn9Var.b(-i, 0, Math.max(400, ceil), this.j);
+                    return;
+                }
+                return;
+            }
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (Math.max(v18.J2, ceil) <= 0) {
+        }
+    }
+
+    @Override // yn9
+    public final void e() {
     }
 }

@@ -1,78 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class hy0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final rsc f;
-    public final int h;
-    public int n;
-    public int r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class hy0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ ty0 d;
 
-    public hy0(Context context, rsc rscVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = rscVar;
-        this.h = i;
+    public hy0(ty0 ty0Var, boolean z, float f, float f2) {
+        this.d = ty0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        bm.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((gyb.v0(null, i, false) & 16777215) | (-1275068416));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        ty0 ty0Var = this.d;
+        ly0 ly0Var = ty0Var.H;
+        qy0 qy0Var = ty0Var.b0;
+        ky0 ky0Var = ty0Var.x;
+        ty0Var.m0 = false;
+        boolean z = this.a;
+        if (z) {
+            ky0Var.setForceOffsetY(-cm.M(24.0f));
+            ky0Var.setTopActionBarOffsetY(-cm.M(24.0f));
+            ky0Var.setSwipeOffsetY(0.0f);
+            f = ty0Var.l0;
         } else {
-            paint.setColor(gyb.A0().o() ? -11184811 : -4473925);
+            ty0Var.I();
+            ty0Var.L();
+            float M = cm.M(24.0f);
+            float f2 = this.b;
+            ky0Var.setForceOffsetY(f2 - M);
+            ky0Var.setTopActionBarOffsetY(f2 - cm.M(24.0f));
+            ky0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - ty0Var.l0;
         }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
-                break;
-            }
-            if (i2 != this.d) {
-                rectF.set(bm.M(11.0f) * i2, 0.0f, bm.M(5.0f) + r5, bm.M(5.0f));
-                canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
-            }
-            i2++;
+        ty0Var.k0 = f;
+        qy0Var.setAlpha(1.0f - f);
+        qy0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ty0Var.k0);
+        ty0Var.r0.setAlpha(ty0Var.k0);
+        if (z) {
+            qy0Var.setVisibility(8);
         }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(gyb.v0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = bm.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, bm.M(5.0f) + M, bm.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (bm.M(11.0f) * this.b) + bm.M(5.0f) + M, bm.M(5.0f));
-        } else {
-            rectF.set(g37.z(1.0f, this.b, bm.M(11.0f), M), 0.0f, bm.M(5.0f) + M, bm.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
-    }
-
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+        ky0Var.setSwipeOffsetAnimationDisallowed(false);
+        ky0Var.setTranslationX(cm.U1(this.c, 0.0f, ty0Var.l0));
+        ty0Var.q0.setTranslationX(0.0f);
+        ty0Var.f.invalidate();
+        ly0Var.setViewPortHeightOffset(0.0f);
+        ly0Var.l(true, true);
+        ty0Var.H();
     }
 }

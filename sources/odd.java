@@ -1,115 +1,81 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import j$.util.Objects;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class odd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zdd b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class odd {
-    public static final rdd b;
-    public final rdd a;
-
-    static {
-        int i = Build.VERSION.SDK_INT;
-        b = (i >= 34 ? new gdd() : i >= 30 ? new fdd() : i >= 29 ? new edd() : new ddd()).b().a.a().a.b().a.c();
+    public /* synthetic */ odd(zdd zddVar, byte b) {
+        this.a = b;
+        this.b = zddVar;
     }
 
-    public odd(rdd rddVar) {
-        this.a = rddVar;
-    }
-
-    public rdd a() {
-        return this.a;
-    }
-
-    public rdd b() {
-        return this.a;
-    }
-
-    public rdd c() {
-        return this.a;
-    }
-
-    public cs3 e() {
-        return null;
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        mdd j;
+        byte b = this.a;
+        zdd zddVar = this.b;
+        switch (b) {
+            case 0:
+                zddVar.w0 = false;
+                zddVar.k0 = null;
+                zddVar.h0();
+                break;
+            case 1:
+                zddVar.R();
+                break;
+            case 2:
+                ydd yddVar = zddVar.k0;
+                if (yddVar != null && !zddVar.q0) {
+                    if (!zddVar.y0) {
+                        if (zddVar.t0 && (j = zddVar.j(yddVar)) != null) {
+                            zddVar.T(j);
+                            break;
+                        }
+                    } else {
+                        zddVar.r0 = true;
+                        zddVar.l0 = yddVar;
+                        zddVar.F0 = Float.NaN;
+                        zddVar.I0 = Float.NaN;
+                        zddVar.G0 = 0.0f;
+                        zddVar.P0 = false;
+                        zddVar.H0 = yddVar.i.b;
+                        yddVar.q.a(0.0f);
+                        ydd yddVar2 = zddVar.k0;
+                        xdd xddVar = yddVar2.l;
+                        xddVar.d = 260.0f;
+                        xddVar.e = 0.58f;
+                        xddVar.b = 1.0f;
+                        long j2 = zddVar.R0 + 1;
+                        zddVar.R0 = j2;
+                        yddVar2.I = j2;
+                        im imVar = yddVar2.c;
+                        imVar.y0 = true;
+                        imVar.v0(false);
+                        zddVar.performHapticFeedback(0);
+                        zddVar.h0();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (zddVar.u0 && zddVar.k0 != null) {
+                    zddVar.u0 = false;
+                    zddVar.t0 = true;
+                    zddVar.removeCallbacks(zddVar.F1);
+                    ((to6) zddVar.d.b).R();
+                    zddVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    zddVar.performHapticFeedback(4);
+                    mdd j3 = zddVar.j(zddVar.k0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    zddVar.h0();
+                    break;
+                }
+                break;
         }
-        if (!(obj instanceof odd)) {
-            return false;
-        }
-        odd oddVar = (odd) obj;
-        return o() == oddVar.o() && n() == oddVar.n() && Objects.equals(k(), oddVar.k()) && Objects.equals(i(), oddVar.i()) && Objects.equals(e(), oddVar.e());
-    }
-
-    public xw5 f(int i) {
-        return xw5.e;
-    }
-
-    public xw5 g(int i) {
-        if ((i & 8) == 0) {
-            return xw5.e;
-        }
-        ji6.j("Unable to query the maximum insets for IME");
-        return null;
-    }
-
-    public xw5 h() {
-        return k();
-    }
-
-    public int hashCode() {
-        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
-    }
-
-    public xw5 i() {
-        return xw5.e;
-    }
-
-    public xw5 j() {
-        return k();
-    }
-
-    public xw5 k() {
-        return xw5.e;
-    }
-
-    public xw5 l() {
-        return k();
-    }
-
-    public rdd m(int i, int i2, int i3, int i4) {
-        return b;
-    }
-
-    public boolean n() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p(int i) {
-        return true;
-    }
-
-    public void d(View view) {
-    }
-
-    public void q(xw5[] xw5VarArr) {
-    }
-
-    public void r(rdd rddVar) {
-    }
-
-    public void s(xw5 xw5Var) {
-    }
-
-    public void t(int i) {
     }
 }

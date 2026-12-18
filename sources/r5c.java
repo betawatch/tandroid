@@ -1,59 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public enum r5c extends e7c {
-    public r5c() {
-        super("AfterAttributeName", 35);
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.TextureView;
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class r5c extends TextureView {
+    public static Boolean f;
+    public p5c a;
+    public final po b;
+    public final ArrayList c;
+    public Runnable d;
+    public boolean e;
+
+    public r5c(Context context, Runnable runnable) {
+        super(context);
+        this.b = new po(this, (byte) 1);
+        this.c = new ArrayList();
+        this.d = runnable;
+        setOpaque(false);
+        setSurfaceTextureListener(new m36(this, (byte) 5));
     }
 
-    @Override // e7c
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        q5c q5cVar = e7c.Y;
-        if (d == 0) {
-            o4cVar.m(this);
-            o4cVar.i.u((char) 65533);
-            o4cVar.c = q5cVar;
+    public static void b(Runnable runnable) {
+        if (runnable == null) {
             return;
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    o4cVar.c = e7c.f0;
-                    return;
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            cm.f3(runnable);
+        } else {
+            runnable.run();
+        }
+    }
+
+    public static boolean c() {
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(ep7.e1().getBoolean("nothanos", false));
+            f = bool;
+        }
+        return bool == null || !bool.booleanValue();
+    }
+
+    public final void a(View view) {
+        int i = 0;
+        int i2 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            q5c q5cVar = (q5c) arrayList.get(i2);
+            if (q5cVar.a == view) {
+                Runnable runnable = q5cVar.d;
+                if (runnable != null) {
+                    b(runnable);
+                    q5cVar.d = null;
                 }
-                z4c z4cVar = e7c.a;
-                if (d == 65535) {
-                    o4cVar.l(this);
-                    o4cVar.c = z4cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case uv7.w0 /* 60 */:
-                        break;
-                    case uv7.x0 /* 61 */:
-                        o4cVar.c = e7c.a0;
-                        break;
-                    case uv7.y0 /* 62 */:
-                        o4cVar.k();
-                        o4cVar.c = z4cVar;
-                        break;
-                    default:
-                        o4cVar.i.A();
-                        ul1Var.q();
-                        o4cVar.c = q5cVar;
-                        break;
-                }
+                arrayList.remove(i2);
+                i2--;
+                z = true;
+            }
+            i2++;
+        }
+        if (z) {
+            return;
+        }
+        p5c p5cVar = this.a;
+        ArrayList arrayList2 = p5cVar.a0;
+        if (p5cVar.b.get()) {
+            Handler handler = p5cVar.getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(5, view));
                 return;
             }
-            o4cVar.m(this);
-            o4cVar.i.A();
-            o4cVar.i.u(d);
-            o4cVar.c = q5cVar;
+            while (i < arrayList2.size()) {
+                o5c o5cVar = (o5c) arrayList2.get(i);
+                if (o5cVar.a.contains(view)) {
+                    Runnable runnable2 = o5cVar.f;
+                    if (runnable2 != null) {
+                        b(runnable2);
+                        o5cVar.f = null;
+                    }
+                    arrayList2.remove(i);
+                    i--;
+                }
+                i++;
+            }
         }
     }
 }

@@ -1,37 +1,37 @@
 // default package
 
-import android.util.Log;
+import android.view.animation.Interpolator;
 
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mnd extends dmd {
-    public final /* synthetic */ byte i;
+public abstract class mnd {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mnd(en9 en9Var, String str, Object obj, byte b) {
-        super(en9Var, str, obj);
-        this.i = b;
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public mnd(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override // dmd
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (kxf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (kxf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        return interpolator != null ? interpolator.getInterpolation(f) : f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

@@ -1,44 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fs1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gs1 b;
+public final class fs1 extends k21 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ bf2 f;
+    public final /* synthetic */ zw1 g;
 
-    public /* synthetic */ fs1(gs1 gs1Var, byte b) {
-        this.a = b;
-        this.b = gs1Var;
+    public /* synthetic */ fs1(zw1 zw1Var, int i, bf2 bf2Var, byte b) {
+        this.d = b;
+        this.g = zw1Var;
+        this.e = i;
+        this.f = bf2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gs1 gs1Var = this.b;
-        switch (b) {
+    @Override // k21
+    public final void c(boolean z) {
+        switch (this.d) {
             case 0:
-                gs1Var.W = null;
-                gw1 gw1Var = gs1Var.X;
-                if (gw1Var.ja != -1) {
-                    gw1Var.getNotificationCenter().j(gw1Var.ja);
-                    gw1Var.ja = -1;
+                if (!z) {
+                    cm.g3(new ce((Object) this, this.e, (byte) 16), 240L);
+                    break;
                 }
-                if (o21.a) {
-                    cg4.b("chatItemAnimator enable notifications");
+                break;
+            case 1:
+                if (!z) {
+                    cm.g3(new ce((Object) this, this.e, (byte) 19), 240L);
                     break;
                 }
                 break;
             default:
-                gs1Var.W = null;
-                gw1 gw1Var2 = gs1Var.X;
-                if (gw1Var2.ja != -1) {
-                    gw1Var2.getNotificationCenter().j(gw1Var2.ja);
-                    gw1Var2.ja = -1;
-                }
-                if (o21.a) {
-                    cg4.b("chatItemAnimator enable notifications");
+                if (!z) {
+                    cm.g3(new ce((Object) this, this.e, (byte) 20), 240L);
                     break;
                 }
+                break;
+        }
+    }
+
+    @Override // k21
+    public final void d() {
+        byte b = this.d;
+        bf2 bf2Var = this.f;
+        int i = this.e;
+        zw1 zw1Var = this.g;
+        switch (b) {
+            case 0:
+                zw1Var.Bc = i;
+                zw1Var.Cc = 6;
+                bf2Var.invalidate();
+                break;
+            case 1:
+                zw1Var.Bc = i;
+                zw1Var.Cc = 5;
+                zw1Var.Ec = null;
+                bf2Var.invalidate();
+                break;
+            default:
+                zw1Var.Bc = i;
+                zw1Var.Cc = 7;
+                bf2Var.invalidate();
                 break;
         }
     }

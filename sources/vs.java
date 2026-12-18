@@ -1,79 +1,20 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class vs extends c4 {
-    public static final Parcelable.Creator<vs> CREATOR = new dwd(27);
-    public final String a;
-    public final String b;
-    public final ArrayList c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final Boolean n;
-    public final Boolean r;
-
-    public vs(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
-        this.a = str;
-        this.b = str2;
-        this.c = arrayList;
-        this.d = str3;
-        this.e = uri;
-        this.f = str4;
-        this.h = str5;
-        this.n = bool;
-        this.r = bool2;
+public final class vs extends ConnectivityManager.NetworkCallback {
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
+        a.r = -1;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vs)) {
-            return false;
-        }
-        vs vsVar = (vs) obj;
-        return ef1.d(this.a, vsVar.a) && ef1.d(this.b, vsVar.b) && ef1.d(this.c, vsVar.c) && ef1.d(this.d, vsVar.d) && ef1.d(this.e, vsVar.e) && ef1.d(this.f, vsVar.f) && ef1.d(this.h, vsVar.h);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
-    }
-
-    public final String toString() {
-        ArrayList arrayList = this.c;
-        int size = arrayList == null ? 0 : arrayList.size();
-        String valueOf = String.valueOf(this.e);
-        StringBuilder l = n4c.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        l.append(size);
-        l.append(", senderAppIdentifier: ");
-        l.append(this.d);
-        l.append(", senderAppLaunchUrl: ");
-        g37.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
-        l.append(this.h);
-        return l.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.l(parcel, 2, this.a);
-        q9f.l(parcel, 3, this.b);
-        q9f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        q9f.l(parcel, 6, this.d);
-        q9f.k(parcel, 7, this.e, i);
-        q9f.l(parcel, 8, this.f);
-        q9f.l(parcel, 9, this.h);
-        q9f.a(parcel, 10, this.n);
-        q9f.a(parcel, 11, this.r);
-        q9f.s(parcel, r);
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onCapabilitiesChanged(Network network, NetworkCapabilities networkCapabilities) {
+        a.r = -1;
     }
 }

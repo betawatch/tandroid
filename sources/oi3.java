@@ -1,45 +1,94 @@
 // default package
 
-import android.app.Dialog;
-import android.view.View;
+import android.opengl.EGLDisplay;
+import java.util.ArrayList;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class oi3 extends qye {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ et4 b;
+public final /* synthetic */ class oi3 implements oyc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wi3 b;
 
-    public oi3(pi3 pi3Var, oi3 oi3Var) {
-        this.b = pi3Var;
+    public /* synthetic */ oi3(wi3 wi3Var, byte b) {
+        this.a = b;
+        this.b = wi3Var;
     }
 
-    @Override // qye
-    public final View b(int i) {
+    @Override // oyc
+    public final void run() {
         byte b = this.a;
-        et4 et4Var = this.b;
+        wi3 wi3Var = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((pi3) et4Var).w0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
+                mp4 mp4Var = wi3Var.k;
+                yq9 yq9Var = wi3Var.v;
+                String str = ovc.a;
+                boolean z = yq9Var.j == 0;
+                pac[] pacVarArr = yq9Var.i;
+                long j = z ? -9223372036854775807L : pacVarArr[0].b;
+                ConcurrentLinkedQueue concurrentLinkedQueue = mp4Var.k;
+                mp4Var.A = j;
+                for (int i = 0; i < concurrentLinkedQueue.size(); i++) {
+                    mp4Var.u.g0(((pac) concurrentLinkedQueue.remove()).a);
                 }
-                return null;
+                if (yq9Var.j != 0) {
+                    pac pacVar = pacVarArr[0];
+                    yq9Var.c.Z0(pacVar.a, pacVar.b);
+                    if (yq9Var.j > 1) {
+                        pac pacVar2 = pacVarArr[1];
+                        yq9Var.c.Z0(pacVar2.a, pacVar2.b);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                wi3Var.c();
+                return;
+            case 2:
+                EGLDisplay eGLDisplay = wi3Var.e;
+                e85 e85Var = wi3Var.c;
+                boolean z2 = wi3Var.d;
+                ArrayList arrayList = wi3Var.l;
+                try {
+                    try {
+                        wi3Var.f.c();
+                        yq9 yq9Var2 = wi3Var.v;
+                        if (yq9Var2 != null) {
+                            yq9Var2.release();
+                        }
+                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                            ((k85) arrayList.get(i2)).release();
+                        }
+                        wi3Var.k.release();
+                    } catch (Exception e) {
+                        v0e.e("DefaultFrameProcessor", "Error releasing shader program", e);
+                    }
+                    if (z2) {
+                        try {
+                            e85Var.A(eGLDisplay);
+                            return;
+                        } catch (n85 e2) {
+                            v0e.e("DefaultFrameProcessor", "Error releasing GL objects", e2);
+                            return;
+                        }
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (z2) {
+                        try {
+                            e85Var.A(eGLDisplay);
+                        } catch (n85 e3) {
+                            v0e.e("DefaultFrameProcessor", "Error releasing GL objects", e3);
+                        }
+                    }
+                    throw th;
+                }
             default:
-                throw new IllegalStateException("Fragment " + et4Var + " does not have a view");
+                int i3 = wi3.z;
+                wi3Var.c();
+                return;
         }
-    }
-
-    @Override // qye
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((pi3) this.b).A0;
-            default:
-                return false;
-        }
-    }
-
-    public oi3(et4 et4Var) {
-        this.b = et4Var;
     }
 }

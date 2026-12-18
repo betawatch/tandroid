@@ -1,45 +1,43 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class v81 extends u81 {
-    public final ArrayList f;
-    public final /* synthetic */ j91 h;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class v81 extends View implements c6c {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public hn d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v81(j91 j91Var, int i) {
-        super(i);
-        this.h = j91Var;
-        this.f = new ArrayList();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = cm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cm.M(3.0f), cm.M(3.0f), this.a);
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return !(this instanceof e91);
-    }
-
-    @Override // u81
-    public void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        p81 p81Var = this.h.h;
-        if (p81Var != null) {
-            byte b = this.d;
-            ArrayList arrayList3 = b == 1 ? p81Var.d : b == 2 ? p81Var.e : b == 3 ? p81Var.f : b == 5 ? p81Var.g : b == 4 ? p81Var.h : null;
-            if (arrayList3 != null) {
-                for (int i = 0; i < arrayList3.size(); i++) {
-                    o81 o81Var = (o81) arrayList3.get(i);
-                    c91 c91Var = new c91(2, true);
-                    c91Var.d = o81Var;
-                    arrayList2.add(c91Var);
-                }
-            }
+    @Override // c6c
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = j6c.H6;
+            paint.setColor(j6c.v0(null, i, false));
+            this.b.setColor(j6c.p1(0.2f, j6c.v0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        E(arrayList, arrayList2);
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

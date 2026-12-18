@@ -1,140 +1,251 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.InputSerializedData;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_toncenter;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.TimestampAligner;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vrb implements Vector.TLDeserializer, au5, NativeLifecycleLock.NativeDisposer, vd, fzb, gzb, t56 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class vrb extends View {
+    public int a;
+    public int b;
+    public final Matrix c;
+    public final Paint[] d;
+    public final hn e;
+    public boolean f;
+    public int h;
+    public final Drawable[] n;
+    public final float[] r;
+    public boolean s;
+    public final Paint w;
+    private final Path x;
+    public final v61 y;
 
-    public /* synthetic */ vrb(byte b) {
-        this.a = b;
+    public vrb(Context context) {
+        super(context);
+        this.c = new Matrix();
+        this.d = new Paint[]{new Paint(1), new Paint(1)};
+        this.e = new hn(this, 0L, 260L, i83.h);
+        this.n = new Drawable[2];
+        this.r = new float[2];
+        Paint paint = new Paint(1);
+        this.w = paint;
+        this.x = new Path();
+        this.y = new v61(this, 0.6f, 5.0f);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setColor(-1);
     }
 
-    public static /* synthetic */ void a() {
-        throw new IllegalStateException();
+    public final void a(boolean z, unb unbVar, boolean z2) {
+        srb srbVar;
+        this.s = z;
+        this.f = true;
+        if (unbVar == null || (srbVar = unbVar.c.E0) == null) {
+            this.f = false;
+        } else {
+            int i = srbVar.a;
+            hn hnVar = this.e;
+            if (i == 1) {
+                c(15.0f, R.drawable.msg_stories_closefriends);
+                d(-7808710, -13781445);
+                hnVar.f(z2, !z2);
+            } else if (i == 2) {
+                c(17.33f, R.drawable.msg_folders_private);
+                d(-3905294, -6923014);
+                hnVar.f(z2, !z2);
+            } else if (i == 3) {
+                c(17.33f, R.drawable.msg_folders_groups);
+                d(-18621, -618956);
+                hnVar.f(z2, !z2);
+            } else if (z) {
+                c(17.33f, R.drawable.msg_folders_channels);
+                d(-15292942, -15630089);
+                hnVar.f(z2, !z2);
+            } else {
+                this.f = false;
+            }
+        }
+        setVisibility(this.f ? 0 : 8);
+        invalidate();
     }
 
-    public static /* synthetic */ void b(String str) {
-        throw new IllegalStateException(str);
+    public final void b(boolean z, TL_stories.StoryItem storyItem, boolean z2) {
+        this.s = z;
+        this.f = true;
+        if (storyItem == null) {
+            this.f = false;
+        } else {
+            boolean z3 = storyItem.close_friends;
+            hn hnVar = this.e;
+            if (z3) {
+                c(15.0f, R.drawable.msg_stories_closefriends);
+                d(-7808710, -13781445);
+                hnVar.f(z2, true);
+            } else if (storyItem.contacts) {
+                c(17.33f, R.drawable.msg_folders_private);
+                d(-3905294, -6923014);
+                hnVar.f(z2, true);
+            } else {
+                if (!storyItem.selected_contacts) {
+                    if (z) {
+                        ArrayList<TLRPC.PrivacyRule> arrayList = storyItem.privacy;
+                        if (arrayList != null && !arrayList.isEmpty()) {
+                            c(17.33f, R.drawable.msg_folders_channels);
+                            d(-15292942, -15630089);
+                            hnVar.f(z2, true);
+                        }
+                    } else {
+                        this.f = false;
+                    }
+                }
+                c(17.33f, R.drawable.msg_folders_groups);
+                d(-18621, -618956);
+                hnVar.f(z2, true);
+            }
+        }
+        setVisibility(this.f ? 0 : 8);
+        invalidate();
     }
 
-    public static /* synthetic */ void c(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TL_stories.PeerStories.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TLRPC.TL_recentStory.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TL_stories.StoryViews.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TL_stories.MediaArea.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TL_stories.StoryReaction.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TL_stories.StoryView.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TL_toncenter.onrampProviderInfo.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TL_toncenter.onrampMethodAvailability.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.TL_folderPeer.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.PeerLocated.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TL_wallet.cardSticker.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TL_wallet.holderDc.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TL_wallet.nftAttribute.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TL_wallet.nftItem.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TL_wallet.tonConnectRequest.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TL_wallet.walletUserAddress.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+    public final void c(float f, int i) {
+        if (i == R.drawable.msg_stories_closefriends) {
+            setContentDescription(on6.M0(2131744053, null));
+        } else if (i == R.drawable.msg_folders_private) {
+            setContentDescription(on6.M0(2131744051, null));
+        } else if (i == R.drawable.msg_folders_groups) {
+            setContentDescription(on6.M0(2131744041, null));
+        } else if (i == R.drawable.msg_folders_channels) {
+            setContentDescription(on6.M0(2131744049, null));
+        }
+        Drawable[] drawableArr = this.n;
+        Drawable drawable = drawableArr[0];
+        drawableArr[1] = drawable;
+        float[] fArr = this.r;
+        fArr[1] = fArr[0];
+        if (drawable == null || i != this.h) {
+            Resources resources = getContext().getResources();
+            this.h = i;
+            drawableArr[0] = resources.getDrawable(i).mutate();
+            drawableArr[0].setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            fArr[0] = cm.O(f);
+            invalidate();
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        TimestampAligner.lambda$dispose$1(j);
+    public final void d(int i, int i2) {
+        Paint[] paintArr = this.d;
+        paintArr[1].setShader(paintArr[0].getShader());
+        if (this.a == i && this.b == i2) {
+            return;
+        }
+        float M = cm.M(23.0f);
+        this.a = i;
+        this.b = i2;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.postTranslate(0.0f, cm.M(8.0f));
+        linearGradient.setLocalMatrix(matrix);
+        paintArr[0].setShader(linearGradient);
+        invalidate();
     }
 
-    @Override // gzb
-    public final void e(int i, View view) {
-        vcc vccVar = (vcc) view;
-        ShapeDrawable shapeDrawable = vccVar.j0;
-        if (shapeDrawable != null) {
-            shapeDrawable.getPaint().setColor(i);
-            vccVar.j0.invalidateSelf();
+    public float getCenterX() {
+        return (getWidth() / 2.0f) + getX() + (this.s ? 0 : cm.M(14.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        char c;
+        float f2;
+        if (this.f) {
+            float O = this.s ? 0.0f : cm.O(7.0f);
+            float O2 = this.s ? cm.O(43.0f) : cm.O(23.66f);
+            float O3 = cm.O(23.66f);
+            RectF rectF = cm.P;
+            rectF.set(fr1.x(getWidth(), O2, 2.0f, O), (getHeight() - O3) / 2.0f, nk4.x(getWidth(), O2, 2.0f, O), (getHeight() + O3) / 2.0f);
+            float a = this.y.a(0.075f);
+            canvas.save();
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            float e = this.e.e(false, 0.0f);
+            Paint[] paintArr = this.d;
+            if (e > 0.0f) {
+                paintArr[1].setAlpha(v18.d4);
+                canvas.drawRoundRect(rectF, cm.M(12.0f), cm.M(12.0f), paintArr[1]);
+            }
+            if (e < 1.0f) {
+                paintArr[0].setAlpha((int) ((1.0f - e) * 255.0f));
+                canvas.drawRoundRect(rectF, cm.M(12.0f), cm.M(12.0f), paintArr[0]);
+            }
+            float abs = Math.abs(e - 0.5f) + 0.5f;
+            Drawable[] drawableArr = this.n;
+            Drawable drawable = drawableArr[1];
+            float[] fArr = this.r;
+            if (drawable == null || e <= 0.5f) {
+                f = 0.5f;
+                c = 0;
+                f2 = 12.0f;
+            } else {
+                float O4 = this.s ? cm.O(14.66f) + rectF.left : rectF.centerX();
+                Drawable drawable2 = drawableArr[1];
+                int x = (int) cyb.x(fArr[1], 2.0f, abs, O4);
+                float centerY = rectF.centerY();
+                float f3 = (fArr[1] / 2.0f) * abs;
+                f = 0.5f;
+                c = 0;
+                f2 = 12.0f;
+                drawable2.setBounds(x, (int) (centerY - f3), (int) (f3 + O4), (int) y40.B(fArr[1], 2.0f, abs, rectF.centerY()));
+                drawableArr[1].draw(canvas);
+            }
+            if (drawableArr[c] != null && e <= f) {
+                float O5 = this.s ? cm.O(14.66f) + rectF.left : rectF.centerX();
+                Drawable drawable3 = drawableArr[c];
+                int x2 = (int) cyb.x(fArr[c], 2.0f, abs, O5);
+                float centerY2 = rectF.centerY();
+                float f4 = (fArr[c] / 2.0f) * abs;
+                drawable3.setBounds(x2, (int) (centerY2 - f4), (int) (f4 + O5), (int) y40.B(fArr[c], 2.0f, abs, rectF.centerY()));
+                drawableArr[c].draw(canvas);
+            }
+            if (this.s) {
+                this.x.rewind();
+                this.x.moveTo(rectF.right - cm.O(15.66f), rectF.centerY() - cm.O(1.33f));
+                this.x.lineTo(rectF.right - cm.O(f2), cm.O(2.33f) + rectF.centerY());
+                this.x.lineTo(rectF.right - cm.O(8.16f), rectF.centerY() - cm.O(1.33f));
+                float O6 = cm.O(1.33f);
+                Paint paint = this.w;
+                paint.setStrokeWidth(O6);
+                canvas.drawPath(this.x, paint);
+            }
+            canvas.restore();
         }
     }
 
-    @Override // fzb
-    public final int g(View view) {
-        ShapeDrawable shapeDrawable = ((vcc) view).j0;
-        if (shapeDrawable != null) {
-            return shapeDrawable.getPaint().getColor();
-        }
-        return 0;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cm.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(40.0f), TLObject.FLAG_30));
     }
 
-    @Override // t56
-    public final void k(Exception exc) {
-        cg4.g(exc, true);
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        switch (this.a) {
-            case 23:
-                deVar.dismiss();
-                break;
-            default:
-                deVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // au5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if ((imageReceiver.k0 instanceof oa4) || (imageReceiver.T instanceof oa4) || (imageReceiver.b0 instanceof oa4) || (imageReceiver.n0 instanceof oa4)) {
-            imageReceiver.p1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        }
-    }
-
-    @Override // au5
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override // au5
-    public final void x(int i, Drawable drawable) {
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.y.c(z);
     }
 }

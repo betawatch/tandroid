@@ -1,39 +1,44 @@
 // default package
 
-import java.io.Serializable;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class fn9 implements Serializable {
-    public final Object a;
+public final class fn9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RecyclerView b;
 
-    public static final Throwable a(Object obj) {
-        if (obj instanceof dn9) {
-            return ((dn9) obj).a;
-        }
-        return null;
+    public /* synthetic */ fn9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof fn9) {
-            return gy5.a(this.a, ((fn9) obj).a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.K) {
+                        recyclerView.requestLayout();
+                        break;
+                    } else if (!recyclerView.P) {
+                        recyclerView.s();
+                        break;
+                    } else {
+                        recyclerView.O = true;
+                        break;
+                    }
+                }
+                break;
+            default:
+                ln9 ln9Var = recyclerView.g0;
+                if (ln9Var != null) {
+                    ln9Var.m();
+                }
+                recyclerView.E0 = false;
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
-    }
-
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof dn9) {
-            return ((dn9) obj).toString();
-        }
-        return "Success(" + obj + ')';
     }
 }

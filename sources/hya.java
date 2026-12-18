@@ -1,15 +1,21 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class hya {
-    public boolean a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class hya extends ScrollSlidingTextTabStrip {
+    public final /* synthetic */ m0b u0;
 
-    public abstract void a(ViewGroup viewGroup);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hya(m0b m0bVar, Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.u0 = m0bVar;
+    }
 
-    public abstract void b(qe0 qe0Var, ViewGroup viewGroup);
-
-    public abstract void c(ViewGroup viewGroup);
+    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
+    public final int f(int i) {
+        return this.u0.h1(i);
+    }
 }

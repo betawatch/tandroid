@@ -1,39 +1,34 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
+import android.os.Build;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tz4 {
-    public final List a;
-    public final boolean b;
+public abstract class tz4 implements mw7 {
+    public static final String a;
 
-    public tz4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (list.isEmpty()) {
-            ji6.j("credentialOptions should not be empty");
-            throw null;
+    static {
+        StringBuilder sb = new StringBuilder("android.media:");
+        int i = Build.VERSION.SDK_INT;
+        sb.append(i);
+        a = sb.toString();
+        sz5 sz5Var = new sz5(4);
+        sz5Var.f("video/avc", "video/3gpp", "video/mp4v-es");
+        if (i >= 24) {
+            sz5Var.c("video/hevc");
         }
-        if (list.size() > 1) {
-            List list2 = list;
-            int i = 0;
-            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                Iterator it = list2.iterator();
-                while (it.hasNext()) {
-                    if ((((d53) it.next()) instanceof vz4) && (i = i + 1) < 0) {
-                        throw new ArithmeticException("Count overflow has happened.");
-                    }
-                }
-            }
-            if (i > 0 && i != this.a.size()) {
-                ji6.j("Digital Credential Option cannot be used with other credential option.");
-                throw null;
-            }
-            for (d53 d53Var : this.a) {
-            }
+        if (i >= 33) {
+            sz5Var.c("video/dolby-vision");
         }
+        if (i >= 34) {
+            sz5Var.c("video/av01");
+        }
+        if (i >= 36) {
+            sz5Var.c("video/apv");
+        }
+        sz5Var.g();
+        Object[] objArr = {"audio/mp4a-latm", "audio/3gpp", "audio/amr-wb"};
+        ygf.a(3, objArr);
+        uz5.o(3, objArr);
     }
 }

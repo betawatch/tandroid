@@ -1,62 +1,72 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public final class mld {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final o73 c = new o73(this, (byte) 2);
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
 
-    public mld(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
+    public mld(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
     }
 
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query == null) {
-                return hashMap;
-            }
-            while (query.moveToNext()) {
-                try {
-                    hashMap.put(query.getString(0), query.getString(1));
-                } finally {
-                    query.close();
-                }
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
-        }
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
     }
 
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                throw null;
-            }
+    public static mld b(byte[] bArr) {
+        if (bArr.length < 24 || (bArr.length & 3) != 0) {
+            throw a();
         }
+        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
+            throw a();
+        }
+        int i = order.getInt(8);
+        int i2 = order.getInt(12);
+        long j = order.getInt(16) << 2;
+        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
+            throw a();
+        }
+        int i3 = (int) j;
+        int i4 = order.getInt(i3);
+        int i5 = i3 + 4;
+        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
+            throw a();
+        }
+        int[] iArr = new int[i4];
+        int i6 = i5;
+        int[] iArr2 = new int[i4];
+        for (int i7 = 0; i7 < i4; i7++) {
+            int i8 = i6 + 4;
+            if (i8 > bArr.length) {
+                throw a();
+            }
+            int i9 = order.getInt(i6);
+            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
+                throw a();
+            }
+            iArr[i7] = i8;
+            iArr2[i7] = i9;
+            i6 += ((i9 + 3) & (-4)) + 4;
+        }
+        if (i6 <= bArr.length) {
+            return new mld(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
+        }
+        throw a();
     }
 }

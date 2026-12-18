@@ -1,53 +1,68 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableString;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class c71 {
-    public static final String c;
-    public static final Set d;
-    public static final c71 e;
-    public static final c71 f;
-    public final String a;
-    public final String b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class c71 extends ReplacementSpan {
+    public final f6c a;
+    public final y2c c;
+    public final Runnable d;
+    public v61 e;
+    public Integer f;
+    public int n;
+    public final Paint b = new Paint(1);
+    public float h = 0.15f;
 
-    static {
-        String a = raf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
-        c = a;
-        String a2 = raf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = raf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new o64("proto"), new o64("json"))));
-        e = new c71(a, null);
-        f = new c71(a2, a3);
+    public c71(String str, Runnable runnable, f6c f6cVar) {
+        this.a = f6cVar;
+        this.d = runnable;
+        this.c = new y2c(str, 12.0f, null);
     }
 
-    public c71(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public static SpannableString b(String str, Runnable runnable, f6c f6cVar, Integer num) {
+        SpannableString spannableString = new SpannableString("btn");
+        c71 c71Var = new c71(str, runnable, f6cVar);
+        spannableString.setSpan(c71Var, 0, spannableString.length(), 33);
+        c71Var.f = num;
+        return spannableString;
     }
 
-    public static c71 a(byte[] bArr) {
-        String str = new String(bArr, Charset.forName("UTF-8"));
-        if (!str.startsWith("1$")) {
-            ji6.j("Version marker missing from extras");
-            return null;
+    public final int a() {
+        return (int) (this.c.c + cm.M(14.0f));
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float O = cm.O(17.0f);
+        float f2 = (i3 + i5) / 2.0f;
+        float f3 = f + this.n;
+        RectF rectF = cm.P;
+        float f4 = O / 2.0f;
+        rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
+        v61 v61Var = this.e;
+        float a = v61Var == null ? 1.0f : v61Var.a(0.025f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Integer num = this.f;
+        int intValue = num != null ? num.intValue() : j6c.u0(j6c.xi, this.a);
+        int p1 = j6c.p1(this.h, intValue);
+        Paint paint2 = this.b;
+        paint2.setColor(p1);
+        canvas.drawRoundRect(rectF, f4, f4, paint2);
+        this.c.c(f3 + cm.M(7.0f), f2, 1.0f, intValue, canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        String[] split = str.substring(2).split("\\Q\\\\E", 2);
-        if (split.length != 2) {
-            ji6.j("Extra is not a valid encoded LegacyFlgDestination");
-            return null;
-        }
-        String str2 = split[0];
-        if (str2.isEmpty()) {
-            ji6.j("Missing endpoint in CCTDestination extras");
-            return null;
-        }
-        String str3 = split[1];
-        return new c71(str2, str3.isEmpty() ? null : str3);
+        return a() + this.n;
     }
 }

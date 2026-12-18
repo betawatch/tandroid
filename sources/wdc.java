@@ -1,80 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class wdc extends jo {
-    public final Paint s;
-    public final fd6 w;
-    public final /* synthetic */ ydc x;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wdc(ydc ydcVar, Context context) {
-        super(context, false, false, false);
-        this.x = ydcVar;
-        this.s = new Paint(1);
-        this.w = new fd6();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum wdc extends lfc {
+    public wdc() {
+        super("BeforeAttributeName", 33);
     }
 
-    @Override // jo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (ki6.a0) {
-            rectF = bm.P;
-            rectF.set(getWidth() - d(), (getHeight() - bm.M(18.0f)) / 2.0f, getWidth(), (bm.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = bm.P;
-            rectF.set(0.0f, (getHeight() - bm.M(18.0f)) / 2.0f, d(), (bm.M(18.0f) + getHeight()) / 2.0f);
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        xdc xdcVar = lfc.b0;
+        if (d == 0) {
+            vccVar.m(this);
+            vccVar.i.A();
+            qm1Var.q();
+            vccVar.c = xdcVar;
+            return;
         }
-        bec becVar = this.x.n;
-        int i = gyb.yj;
-        String[] strArr = bec.N1;
-        int p1 = gyb.p1(0.1175f, gyb.u0(i, becVar.H0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        bec becVar = this.x.n;
-        int action = motionEvent.getAction();
-        fd6 fd6Var = this.w;
-        if (action != 0) {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (motionEvent.getAction() == 1) {
-                    performClick();
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    vccVar.c = lfc.i0;
+                    return;
                 }
-                fd6Var.e(true);
-                invalidate();
+                gdc gdcVar = lfc.a;
+                if (d == 65535) {
+                    vccVar.l(this);
+                    vccVar.c = gdcVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case v18.w0 /* 60 */:
+                    case v18.x0 /* 61 */:
+                        break;
+                    case v18.y0 /* 62 */:
+                        vccVar.k();
+                        vccVar.c = gdcVar;
+                        break;
+                    default:
+                        vccVar.i.A();
+                        qm1Var.q();
+                        vccVar.c = xdcVar;
+                        break;
+                }
+                return;
             }
-            return super.onTouchEvent(motionEvent);
+            vccVar.m(this);
+            vccVar.i.A();
+            vccVar.i.u(d);
+            vccVar.c = xdcVar;
         }
-        String[] strArr = bec.N1;
-        jd6 jd6Var = new jd6(null, becVar.H0, motionEvent.getX(), motionEvent.getY(), 0);
-        jd6Var.d(gyb.p1(0.1175f, gyb.u0(gyb.yj, becVar.H0)));
-        yc6 b = jd6Var.b();
-        if (ki6.a0) {
-            rectF = bm.P;
-            rectF.set(getWidth() - d(), (getHeight() - bm.M(18.0f)) / 2.0f, getWidth(), (bm.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = bm.P;
-            rectF.set(0.0f, (getHeight() - bm.M(18.0f)) / 2.0f, d(), (bm.M(18.0f) + getHeight()) / 2.0f);
-        }
-        b.addRect(rectF, Path.Direction.CW);
-        fd6Var.a(jd6Var, null);
-        invalidate();
-        return true;
     }
 }

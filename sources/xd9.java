@@ -1,47 +1,52 @@
 // default package
 
-import java.util.Comparator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class xd9 implements Comparator {
-    public long a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xd9 extends c4 {
+    public static final Parcelable.Creator<xd9> CREATOR = new evd((byte) 28);
+    public final ae9 a;
+    public final w71 b;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        yd9 yd9Var = (yd9) obj;
-        yd9 yd9Var2 = (yd9) obj2;
-        if (this.a >= 0) {
-            boolean z = yd9Var.l;
-            if (z != yd9Var2.l) {
-                return z ? -1 : 1;
+    public xd9(String str, int i) {
+        mif.h(str);
+        try {
+            this.a = ae9.a(str);
+            try {
+                this.b = w71.a(i);
+            } catch (v71 e) {
+                throw new IllegalArgumentException(e);
             }
-            boolean z2 = yd9Var.P;
-            if (z2 != yd9Var2.P) {
-                return z2 ? -1 : 1;
-            }
-            if (z2 && (i3 = yd9Var.j) != (i4 = yd9Var2.j)) {
-                return i3 - i4;
-            }
-            i = yd9Var.a.lastDrawnPosition;
-            i2 = yd9Var2.a.lastDrawnPosition;
-        } else {
-            boolean z3 = yd9Var.l;
-            if (z3 != yd9Var2.l) {
-                return z3 ? -1 : 1;
-            }
-            int i5 = yd9Var.i;
-            int i6 = yd9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = yd9Var.a.lastDrawnPosition;
-            i2 = yd9Var2.a.lastDrawnPosition;
+        } catch (zd9 e2) {
+            throw new IllegalArgumentException(e2);
         }
-        return i - i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof xd9)) {
+            return false;
+        }
+        xd9 xd9Var = (xd9) obj;
+        return this.a.equals(xd9Var.a) && this.b.equals(xd9Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return y40.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        this.a.getClass();
+        hkf.l(parcel, 2, "public-key");
+        hkf.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        hkf.s(parcel, r);
     }
 }

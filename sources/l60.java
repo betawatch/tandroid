@@ -1,63 +1,75 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.os.Build;
+import android.security.identity.IdentityCredential;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class l60 extends m60 {
-    public static final Parcelable.Creator<l60> CREATOR = new lxe((byte) 25);
-    public final q74 a;
-    public final String b;
-    public final int c;
+public final class l60 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ o60 a;
 
-    public l60(int i, int i2, String str) {
-        try {
-            this.a = q74.a(i);
-            this.b = str;
-            this.c = i2;
-        } catch (p74 e) {
-            throw new IllegalArgumentException(e);
+    public l60(o60 o60Var) {
+        this.a = o60Var;
+    }
+
+    public void onAuthenticationError(int i, CharSequence charSequence) {
+        this.a.a(i, charSequence);
+    }
+
+    public void onAuthenticationFailed() {
+        WeakReference weakReference = ((fl0) this.a).a;
+        if (weakReference.get() == null || !((hl0) weakReference.get()).l) {
+            return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof l60)) {
-            return false;
+        hl0 hl0Var = (hl0) weakReference.get();
+        ew7 ew7Var = hl0Var.s;
+        if (ew7Var == null) {
+            ew7Var = new ew7();
+            hl0Var.s = ew7Var;
         }
-        l60 l60Var = (l60) obj;
-        return l6f.a(this.a, l60Var.a) && l6f.a(this.b, l60Var.b) && l6f.a(Integer.valueOf(this.c), Integer.valueOf(l60Var.c));
+        hl0.f(ew7Var, Boolean.TRUE);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        en9 en9Var = new en9(getClass().getSimpleName(), (byte) 28);
-        String valueOf = String.valueOf((int) this.a.a);
-        osd osdVar = new osd((byte) 27);
-        ((en9) en9Var.d).d = osdVar;
-        en9Var.d = osdVar;
-        osdVar.c = valueOf;
-        osdVar.b = "errorCode";
-        String str = this.b;
-        if (str != null) {
-            en9Var.B(str, "errorMessage");
+    public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        BiometricPrompt.CryptoObject cryptoObject;
+        IdentityCredential b;
+        cl0 cl0Var = null;
+        if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
+            Cipher d = g83.d(cryptoObject);
+            if (d != null) {
+                cl0Var = new cl0(d);
+            } else {
+                Signature f = g83.f(cryptoObject);
+                if (f != null) {
+                    cl0Var = new cl0(f);
+                } else {
+                    Mac e = g83.e(cryptoObject);
+                    if (e != null) {
+                        cl0Var = new cl0(e);
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = h83.b(cryptoObject)) != null) {
+                        cl0Var = new cl0(b);
+                    }
+                }
+            }
         }
-        return en9Var.toString();
+        int i = Build.VERSION.SDK_INT;
+        int i2 = -1;
+        if (i >= 30) {
+            if (authenticationResult != null) {
+                i2 = n60.a(authenticationResult);
+            }
+        } else if (i != 29) {
+            i2 = 2;
+        }
+        this.a.b(new bl0(cl0Var, i2));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        byte b = this.a.a;
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(b);
-        q9f.l(parcel, 3, this.b);
-        q9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        q9f.s(parcel, r);
+    public void onAuthenticationHelp(int i, CharSequence charSequence) {
     }
 }

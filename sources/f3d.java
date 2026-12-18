@@ -1,196 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class f3d extends m35 {
-    public float A0;
-    public boolean B0;
-    public ValueAnimator C0;
-    public TL_wallet.nftItem y0;
-    public r3d z0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class f3d extends o3d {
+    public final /* synthetic */ p3d y0;
 
-    @Override // m35
-    public final void b(r06 r06Var, Canvas canvas, float f, float f2, float f3) {
-        if (this.A0 == 1.0f) {
-            super.b(r06Var, canvas, f, f2, f3);
-            return;
-        }
-        canvas.save();
-        float f4 = this.A0;
-        canvas.scale(f4, f4, f / 2.0f, f2 / 2.0f);
-        super.b(r06Var, canvas, f, f2, f3);
-        canvas.restore();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f3d(p3d p3dVar, Context context, boolean z, int i, f6c f6cVar) {
+        super(i, f6cVar, context, z);
+        this.y0 = p3dVar;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.A0 == 1.0f) {
-            super.draw(canvas);
-            return;
-        }
-        canvas.save();
-        float f = this.A0;
-        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        r3d r3dVar;
-        float f;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        FrameLayout frameLayout = this.d;
-        if (view == frameLayout && (r3dVar = this.z0) != null) {
-            RectF rectF = r3dVar.I;
-            Paint paint = r3dVar.y;
-            q3d q3dVar = r3dVar.l1;
-            if (this == r3dVar.m1 && q3dVar != null && q3dVar.v != null) {
-                paint.setShader(null);
-                paint.setColorFilter(null);
-                float l = Utilities.l(r3dVar.q1.a);
-                float[] E = r3dVar.E(r3dVar.o1 % 2.0f);
-                float f5 = E[0] * l;
-                float f6 = E[1] * l;
-                float f7 = E[2] * l;
-                int left = frameLayout.getLeft();
-                mf0 mf0Var = this.E;
-                float left2 = mf0Var.getLeft() + left + (mf0Var.getWidth() / 2.0f);
-                float height = (mf0Var.getHeight() / 2.0f) + mf0Var.getTop() + frameLayout.getTop();
-                float z = n4c.z(f7, 0.025f, (0.07f * f6) + 1.0f, (mf0Var.getWidth() * uv7.K4) / 268.0f);
-                if (f6 <= 0.01f || q3dVar.w == null) {
-                    f = 0.01f;
-                } else {
-                    float f8 = ((176.0f * z) / 128.0f) / 2.0f;
-                    float M = (bm.M(2.0f) * f6) + height;
-                    f = 0.01f;
-                    rectF.set(left2 - f8, M - f8, left2 + f8, M + f8);
-                    paint.setColor(-16777216);
-                    paint.setAlpha((int) (60.0f * f6));
-                    canvas.drawBitmap(q3dVar.w, (Rect) null, rectF, paint);
-                    paint.setColor(-1);
-                }
-                float l2 = q3dVar.u == null ? 0.0f : Utilities.l(1.4f * f6);
-                float M2 = height - (bm.M(5.0f) * f6);
-                float f9 = f6 * (-5.0f);
-                if (l2 < 0.99f) {
-                    paint.setAlpha(uv7.d4);
-                    f3 = M2;
-                    f4 = f9;
-                    f2 = z;
-                    i = 255;
-                    r3dVar.r(canvas, q3dVar.v, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                } else {
-                    f2 = z;
-                    i = 255;
-                    f3 = M2;
-                    f4 = f9;
-                }
-                if (l2 > f) {
-                    paint.setAlpha((int) (l2 * 255.0f));
-                    r3dVar.r(canvas, q3dVar.u, left2, f3, f2, f5, 1.0f, f4, 0.24f, 0.97f);
-                }
-                paint.setAlpha(i);
-            }
-        }
-        return drawChild;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        OvershootInterpolator overshootInterpolator;
-        float f;
-        long j;
-        super.drawableStateChanged();
-        if (isPressed() == this.B0) {
-            return;
-        }
-        boolean isPressed = isPressed();
-        this.B0 = isPressed;
-        if (isPressed) {
-            f = 0.96f;
-            j = 80;
-            overshootInterpolator = null;
-        } else {
-            overshootInterpolator = new OvershootInterpolator(1.5f);
-            f = 1.0f;
-            j = 350;
-        }
-        m(f, j, overshootInterpolator);
-    }
-
-    public final void m(float f, long j, OvershootInterpolator overshootInterpolator) {
-        ValueAnimator valueAnimator = this.C0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.A0, f);
-        this.C0 = ofFloat;
-        ofFloat.addUpdateListener(new yjb(this, (byte) 27));
-        if (overshootInterpolator != null) {
-            this.C0.setInterpolator(overshootInterpolator);
-        }
-        this.C0.setDuration(j);
-        this.C0.start();
-    }
-
-    public final void n(float f) {
-        this.A0 = f;
-        invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    public final void o() {
-        ValueAnimator valueAnimator = this.C0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.A0 == 1.0f) {
-            return;
-        }
-        setScaleX(getScaleX() * this.A0);
-        setScaleY(getScaleY() * this.A0);
-        n(1.0f);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        r3d r3dVar = this.z0;
-        if (r3dVar != null) {
-            r3dVar.i(this);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        r3d r3dVar = this.z0;
-        if (r3dVar != null) {
-            r3dVar.h.remove(this);
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        do2.W = getMeasuredHeight();
+    @Override // o3d
+    public final void g(float f, int i, int i2) {
+        super.g(f, i, i2);
+        this.y0.z(f <= 0.5f ? i : i2, i < i2);
     }
 }

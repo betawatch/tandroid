@@ -1,41 +1,78 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sc5 implements DialogInterface.OnDismissListener {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sc5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xf5 b;
+    public final /* synthetic */ rvc b;
 
-    public /* synthetic */ sc5(xf5 xf5Var, byte b) {
-        this.a = b;
-        this.b = xf5Var;
+    public /* synthetic */ sc5(c cVar, rvc rvcVar) {
+        this.a = (byte) 0;
+        this.b = rvcVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        xf5 xf5Var = this.b;
+        rvc rvcVar = this.b;
         switch (b) {
             case 0:
-                e S = LaunchActivity.S();
-                if (xf5Var.n2 && (S instanceof gw1)) {
-                    ((gw1) S).fa(true, true);
-                    break;
-                }
+                c.m("getSecretPhrase: password request closed without a result");
+                rvcVar.a(null, "WALLET_SEND_CANCELLED");
                 break;
             case 1:
-                xf5Var.dismiss();
+                rvcVar.a(null, "CANCELLED");
                 break;
             case 2:
-                xf5Var.g2 = null;
+                rvcVar.a(null, "EMPTY");
+                break;
+            case 3:
+                rvcVar.a(Boolean.FALSE, null);
+                break;
+            case 4:
+                rvcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                break;
+            case 5:
+                rvcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                break;
+            case 6:
+                pj4.b("StarsController.buy onCanceled");
+                cm.f3(new sc5(rvcVar, (byte) 3));
+                break;
+            case 7:
+                rvcVar.a(null, Boolean.FALSE);
+                break;
+            case 8:
+                rvcVar.a(null, "Wallet engine is closed");
+                break;
+            case 9:
+                rvcVar.a(null, "NO_WALLET_ENGINE");
+                break;
+            case 10:
+                rvcVar.a(null, "NO_WALLET_ENGINE");
+                break;
+            case 11:
+                rvcVar.a(null, "Recovery phrase is required");
+                break;
+            case 12:
+                rvcVar.a(null, "Transaction hash is required");
+                break;
+            case 13:
+                rvcVar.a(null, "NO_WALLET_ENGINE");
+                break;
+            case 14:
+                rvcVar.a(null, "NO_WALLET_ENGINE");
                 break;
             default:
-                xf5Var.u3 = null;
+                rvcVar.a(null, "NO_WALLET_ENGINE");
                 break;
         }
+    }
+
+    public /* synthetic */ sc5(rvc rvcVar, byte b) {
+        this.a = b;
+        this.b = rvcVar;
     }
 }

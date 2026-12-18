@@ -1,34 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class j47 implements w47 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x47 b;
-    public final /* synthetic */ long c;
+import j$.util.Objects;
 
-    public /* synthetic */ j47(x47 x47Var, long j, byte b) {
-        this.a = b;
-        this.b = x47Var;
-        this.c = j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class j47 {
+    public final boolean a;
+    public final String b;
+    public final String c;
+
+    public j47(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override // w47
-    public final void a(d37 d37Var) {
-        byte b = this.a;
-        long j = this.c;
-        x47 x47Var = this.b;
-        switch (b) {
-            case 0:
-                g47 g47Var = x47Var.j;
-                g47Var.t();
-                g47Var.t.W((int) j);
-                break;
-            default:
-                g47 g47Var2 = x47Var.j;
-                g47Var2.t();
-                g47Var2.t.g(j);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || j47.class != obj.getClass()) {
+            return false;
+        }
+        j47 j47Var = (j47) obj;
+        return this.a == j47Var.a && Objects.equals(this.b, j47Var.b) && Objects.equals(this.c, j47Var.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

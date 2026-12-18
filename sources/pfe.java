@@ -1,371 +1,273 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import sun.misc.Unsafe;
+import android.graphics.Color;
+import org.telegram.tgnet.TLObject;
 
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public abstract class pfe {
-    public static final Logger a = Logger.getLogger(pfe.class.getName());
-    public static final Unsafe b;
-    public static final Class c;
-    public static final mkc d;
-    public static final boolean e;
-    public static final boolean f;
-    public static final long g;
-    public static final boolean h;
-
-    /* JADX WARN: Can't wrap try/catch for region: R(29:0|1|(2:2|3)|4|(24:6|(1:(1:9)(1:(1:69)))(1:70)|10|(3:57|58|(20:60|(1:62)(2:63|64)|14|(18:49|50|(1:52)|54|17|(1:21)|22|23|24|25|26|27|(1:43)(1:31)|(1:35)|36|(1:38)(1:42)|39|40)|16|17|(2:19|21)|22|23|24|25|26|27|(1:29)|43|(2:33|35)|36|(0)(0)|39|40))|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40)|71|10|(0)|12|13|14|(0)|16|17|(0)|22|23|24|25|26|27|(0)|43|(0)|36|(0)(0)|39|40|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x0292, code lost:
-    
-        r0 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0291, code lost:
-    
-        r6 = true;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x027b  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0295  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x02a2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x02b3  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x02b5  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0131 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x006d A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    static {
-        Unsafe unsafe;
-        mkc mkcVar;
-        Class<?> cls;
-        Class<?> cls2;
-        boolean z;
-        Unsafe unsafe2;
-        boolean z2;
-        Field f2;
-        Field field;
-        mkc mkcVar2;
-        mkc mkcVar3;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 3));
-        } catch (Throwable unused) {
-            unsafe = null;
-        }
-        b = unsafe;
-        c = hqd.a;
-        Class<?> cls3 = Long.TYPE;
-        boolean i = i(cls3);
-        Class<?> cls4 = Integer.TYPE;
-        boolean i2 = i(cls4);
-        if (unsafe != null) {
-            if (!hqd.a()) {
-                mkcVar = new ofe(unsafe);
-            } else if (i) {
-                mkcVar = new nfe(unsafe, (byte) 1);
-            } else if (i2) {
-                mkcVar = new nfe(unsafe, (byte) 0);
-            }
-            d = mkcVar;
-            Class<?> cls5 = Byte.TYPE;
-            if (unsafe != null) {
-                try {
-                    cls2 = unsafe.getClass();
-                    cls2.getMethod("objectFieldOffset", Field.class);
-                    cls2.getMethod("getLong", Object.class, cls3);
-                } catch (Throwable th) {
-                    Logger logger = a;
-                    Level level = Level.WARNING;
-                    String valueOf = String.valueOf(th);
-                    cls = cls3;
-                    StringBuilder sb = new StringBuilder(valueOf.length() + 71);
-                    sb.append("platform method missing - proto runtime falling back to safer methods: ");
-                    sb.append(valueOf);
-                    logger.logp(level, "com.google.protobuf.UnsafeUtil", "supportsUnsafeByteBufferOperations", sb.toString());
-                }
-                if (f() != null) {
-                    if (hqd.a()) {
-                        cls = cls3;
-                        z = true;
-                    } else {
-                        cls2.getMethod("getByte", cls3);
-                        cls2.getMethod("putByte", cls3, cls5);
-                        cls2.getMethod("getInt", cls3);
-                        cls2.getMethod("putInt", cls3, cls4);
-                        cls2.getMethod("getLong", cls3);
-                        cls2.getMethod("putLong", cls3, cls3);
-                        cls2.getMethod("copyMemory", cls3, cls3, cls3);
-                        cls2.getMethod("copyMemory", Object.class, cls3, Object.class, cls3, cls3);
-                        cls = cls3;
-                        z = true;
-                    }
-                    e = z;
-                    unsafe2 = b;
-                    if (unsafe2 != null) {
-                        try {
-                            Class<?> cls6 = unsafe2.getClass();
-                            cls6.getMethod("objectFieldOffset", Field.class);
-                            cls6.getMethod("arrayBaseOffset", Class.class);
-                            cls6.getMethod("arrayIndexScale", Class.class);
-                            cls6.getMethod("getInt", Object.class, cls);
-                            cls6.getMethod("putInt", Object.class, cls, cls4);
-                            cls6.getMethod("getLong", Object.class, cls);
-                            cls6.getMethod("putLong", Object.class, cls, cls);
-                            cls6.getMethod("getObject", Object.class, cls);
-                            cls6.getMethod("putObject", Object.class, cls, Object.class);
-                            if (!hqd.a()) {
-                                cls6.getMethod("getByte", Object.class, cls);
-                                cls6.getMethod("putByte", Object.class, cls, cls5);
-                                cls6.getMethod("getBoolean", Object.class, cls);
-                                cls6.getMethod("putBoolean", Object.class, cls, Boolean.TYPE);
-                                cls6.getMethod("getFloat", Object.class, cls);
-                                cls6.getMethod("putFloat", Object.class, cls, Float.TYPE);
-                                cls6.getMethod("getDouble", Object.class, cls);
-                                cls6.getMethod("putDouble", Object.class, cls, Double.TYPE);
-                            }
-                            z2 = true;
-                        } catch (Throwable th2) {
-                            Logger logger2 = a;
-                            Level level2 = Level.WARNING;
-                            String valueOf2 = String.valueOf(th2);
-                            StringBuilder sb2 = new StringBuilder(valueOf2.length() + 71);
-                            sb2.append("platform method missing - proto runtime falling back to safer methods: ");
-                            sb2.append(valueOf2);
-                            logger2.logp(level2, "com.google.protobuf.UnsafeUtil", "supportsUnsafeArrayOperations", sb2.toString());
-                        }
-                        f = z2;
-                        g = g(byte[].class);
-                        g(boolean[].class);
-                        h(boolean[].class);
-                        g(int[].class);
-                        h(int[].class);
-                        g(long[].class);
-                        h(long[].class);
-                        g(float[].class);
-                        h(float[].class);
-                        g(double[].class);
-                        h(double[].class);
-                        g(Object[].class);
-                        h(Object[].class);
-                        f2 = f();
-                        if (f2 != null && (mkcVar3 = d) != null) {
-                            mkcVar3.a.objectFieldOffset(f2);
-                        }
-                        Field field2 = String.class.getDeclaredField("value");
-                        boolean z3 = true;
-                        field2.setAccessible(true);
-                        field = (field2 == null && field2.getType() == char[].class) ? field2 : null;
-                        if (field != null && (mkcVar2 = d) != null) {
-                            mkcVar2.a.objectFieldOffset(field);
-                        }
-                        h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3 : false;
-                    }
-                    z2 = false;
-                    f = z2;
-                    g = g(byte[].class);
-                    g(boolean[].class);
-                    h(boolean[].class);
-                    g(int[].class);
-                    h(int[].class);
-                    g(long[].class);
-                    h(long[].class);
-                    g(float[].class);
-                    h(float[].class);
-                    g(double[].class);
-                    h(double[].class);
-                    g(Object[].class);
-                    h(Object[].class);
-                    f2 = f();
-                    if (f2 != null) {
-                        mkcVar3.a.objectFieldOffset(f2);
-                    }
-                    Field field22 = String.class.getDeclaredField("value");
-                    boolean z32 = true;
-                    field22.setAccessible(true);
-                    if (field22 == null) {
-                    }
-                    if (field != null) {
-                        mkcVar2.a.objectFieldOffset(field);
-                    }
-                    h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z32 : false;
-                }
-            }
-            cls = cls3;
-            z = false;
-            e = z;
-            unsafe2 = b;
-            if (unsafe2 != null) {
-            }
-            z2 = false;
-            f = z2;
-            g = g(byte[].class);
-            g(boolean[].class);
-            h(boolean[].class);
-            g(int[].class);
-            h(int[].class);
-            g(long[].class);
-            h(long[].class);
-            g(float[].class);
-            h(float[].class);
-            g(double[].class);
-            h(double[].class);
-            g(Object[].class);
-            h(Object[].class);
-            f2 = f();
-            if (f2 != null) {
-            }
-            Field field222 = String.class.getDeclaredField("value");
-            boolean z322 = true;
-            field222.setAccessible(true);
-            if (field222 == null) {
-            }
-            if (field != null) {
-            }
-            h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z322 : false;
-        }
-        mkcVar = null;
-        d = mkcVar;
-        Class<?> cls52 = Byte.TYPE;
-        if (unsafe != null) {
-        }
-        cls = cls3;
-        z = false;
-        e = z;
-        unsafe2 = b;
-        if (unsafe2 != null) {
-        }
-        z2 = false;
-        f = z2;
-        g = g(byte[].class);
-        g(boolean[].class);
-        h(boolean[].class);
-        g(int[].class);
-        h(int[].class);
-        g(long[].class);
-        h(long[].class);
-        g(float[].class);
-        h(float[].class);
-        g(double[].class);
-        h(double[].class);
-        g(Object[].class);
-        h(Object[].class);
-        f2 = f();
-        if (f2 != null) {
-        }
-        Field field2222 = String.class.getDeclaredField("value");
-        boolean z3222 = true;
-        field2222.setAccessible(true);
-        if (field2222 == null) {
-        }
-        if (field != null) {
-        }
-        h = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN ? z3222 : false;
+    public static nn0 a(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 28);
+        nn0Var.d(385875968, 402653183);
+        nn0Var.c(385875968, 402653183);
+        nn0Var.b(285212672, 83886079);
+        float O = cm.O(2.0f);
+        float O2 = cm.O(0.33333334f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
     }
 
-    public static byte a(long j, byte[] bArr) {
-        return d.B(g + j, bArr);
+    public static nn0 b(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new on0(f6cVar, (byte) 0);
+        nn0Var.d(-1, 687865855);
+        nn0Var.c(-1, 352321535);
+        nn0Var.b(TLObject.FLAG_29, 0);
+        float O = cm.O(0.5f);
+        float O2 = cm.O(0.5f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
     }
 
-    public static void b(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int j3 = j(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (j3 & (~(uv7.d4 << i))) | ((b2 & 255) << i));
+    public static nn0 c(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 25);
+        float O = cm.O(0.5f);
+        float O2 = cm.O(0.5f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
     }
 
-    public static void c(long j, Object obj, int i) {
-        d.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        d.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (j(j2, obj) & (~(uv7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static Field f() {
-        Field field;
-        Field field2;
-        if (hqd.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-                field2.setAccessible(true);
-            } catch (Throwable unused) {
-                field2 = null;
-            }
-            if (field2 != null) {
-                return field2;
-            }
+    public static boolean d(int i, f6c f6cVar) {
+        boolean a = f6cVar != null ? f6cVar.a() : j6c.I.o();
+        boolean f = hwa.f();
+        if (f && !a && ep7.s1(i).q4.P.f) {
+            f = false;
         }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-            field.setAccessible(true);
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
-    }
-
-    public static int g(Class cls) {
-        if (f) {
-            return d.a.arrayBaseOffset(cls);
-        }
-        return -1;
-    }
-
-    public static void h(Class cls) {
-        if (f) {
-            d.a.arrayIndexScale(cls);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean i(Class cls) {
-        if (!hqd.a()) {
+        if (f && a && ep7.s1(i).q4.Q.f) {
             return false;
         }
-        try {
-            Class cls2 = c;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
+        return f;
+    }
+
+    public static nn0 e(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 14);
+        nn0Var.d(-1, 687865855);
+        nn0Var.c(-1, 352321535);
+        nn0Var.b(TLObject.FLAG_30, 0);
+        float O = cm.O(3.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.5f);
+        float O4 = cm.O(0.5f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static nn0 f(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 16);
+        nn0Var.d(687865855, 687865855);
+        nn0Var.c(352321535, 352321535);
+        nn0Var.b(TLObject.FLAG_29, 0);
+        float O = cm.O(3.3333333f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(1.0f);
+        float O4 = cm.O(0.6666667f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static nn0 g(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 27);
+        nn0Var.d(285212672, 117440511);
+        nn0Var.c(TLObject.FLAG_29, 301989887);
+        nn0Var.b(TLObject.FLAG_29, 83886079);
+        float O = cm.O(2.667f);
+        float O2 = cm.O(0.85f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static nn0 h(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 15);
+        nn0Var.d(1157627903, 0);
+        nn0Var.c(587202559, 0);
+        nn0Var.b(939524096, 0);
+        nn0Var.n = cm.O(3.5f);
+        nn0Var.r = 0.0f;
+        float O = cm.O(0.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 i(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 13);
+        nn0Var.d(687865855, 687865855);
+        nn0Var.c(352321535, 352321535);
+        float O = cm.O(0.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 j(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 29);
+        nn0Var.d(-1, 553648127);
+        nn0Var.c(0, 553648127);
+        nn0Var.b(1207959552, 83886079);
+        nn0Var.n = cm.O(0.6666667f);
+        nn0Var.r = 0.0f;
+        float O = cm.O(0.67f);
+        float O2 = cm.O(0.67f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 k(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 26);
+        nn0Var.d(1157627903, 0);
+        nn0Var.c(587202559, 0);
+        nn0Var.b(637534208, 0);
+        nn0Var.n = cm.O(4.0f);
+        nn0Var.r = 0.0f;
+        float O = cm.O(0.6666667f);
+        float O2 = cm.O(0.6666667f);
+        nn0Var.f = O;
+        nn0Var.h = O2;
+        return nn0Var;
+    }
+
+    public static nn0 l(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 12);
+        nn0Var.d(-1, 553648127);
+        nn0Var.c(-1, 352321535);
+        nn0Var.b(372454195, 0);
+        float O = cm.O(8.0f);
+        float O2 = cm.O(2.3333333f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.55f);
+        float O4 = cm.O(0.55f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
+    }
+
+    public static int m(float f, int i, int i2) {
+        float a = dff.a(f, 0.0f, 1.0f);
+        if (a <= 0.0f) {
+            return 0;
         }
+        if (a >= 1.0f) {
+            return Color.argb(v18.d4, Color.red(i2), Color.green(i2), Color.blue(i2));
+        }
+        int red = Color.red(i);
+        int green = Color.green(i);
+        int blue = Color.blue(i);
+        float f2 = 1.0f - a;
+        return Color.argb(dff.b(Math.round(a * 255.0f), 0, v18.d4), dff.b(Math.round((Color.red(i2) - (red * f2)) / a), 0, v18.d4), dff.b(Math.round((Color.green(i2) - (green * f2)) / a), 0, v18.d4), dff.b(Math.round((Color.blue(i2) - (blue * f2)) / a), 0, v18.d4));
     }
 
-    public static int j(long j, Object obj) {
-        return d.a.getInt(obj, j);
+    public static nn0 n(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 17);
+        nn0Var.d(285212672, 117440511);
+        nn0Var.c(TLObject.FLAG_29, 301989887);
+        nn0Var.b(TLObject.FLAG_29, 83886079);
+        float O = cm.O(2.667f);
+        float O2 = cm.O(0.85f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
     }
 
-    public static long k(long j, Object obj) {
-        return d.a.getLong(obj, j);
+    public static qn0 o(f6c f6cVar) {
+        qn0 qn0Var = new qn0(f6cVar, f6cVar);
+        qn0Var.e = new on0(f6cVar, (byte) 2);
+        qn0Var.d(-1, 553648127);
+        qn0Var.c(-1, 352321535);
+        qn0Var.b(TLObject.FLAG_29, 0);
+        float O = cm.O(0.55f);
+        float O2 = cm.O(0.55f);
+        qn0Var.f = O;
+        qn0Var.h = O2;
+        return qn0Var;
     }
 
-    public static Object l(long j, Object obj) {
-        return d.a.getObject(obj, j);
+    public static nn0 p(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new pn0((byte) 0);
+        nn0Var.d(0, 0);
+        nn0Var.c(0, 0);
+        nn0Var.b(0, 0);
+        nn0Var.n = 0.0f;
+        nn0Var.r = 0.0f;
+        nn0Var.f = 0.0f;
+        nn0Var.h = 0.0f;
+        return nn0Var;
     }
 
-    public static byte m(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    public static nn0 q(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new on0(f6cVar, (byte) 1);
+        nn0Var.d(0, 0);
+        nn0Var.c(0, 0);
+        nn0Var.b(0, 0);
+        nn0Var.n = 0.0f;
+        nn0Var.r = 0.0f;
+        nn0Var.f = 0.0f;
+        nn0Var.h = 0.0f;
+        return nn0Var;
     }
 
-    public static byte n(long j, Object obj) {
-        return (byte) (j((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+    public static nn0 r(f6c f6cVar) {
+        nn0 nn0Var = new nn0(f6cVar);
+        nn0Var.e = new xz((byte) 18);
+        nn0Var.d(285212672, 117440511);
+        nn0Var.c(TLObject.FLAG_29, 301989887);
+        nn0Var.b(TLObject.FLAG_29, 83886079);
+        float O = cm.O(1.75f);
+        float O2 = cm.O(0.6f);
+        nn0Var.n = O;
+        nn0Var.r = O2;
+        float O3 = cm.O(0.4f);
+        float O4 = cm.O(0.4f);
+        nn0Var.f = O3;
+        nn0Var.h = O4;
+        return nn0Var;
     }
 }

@@ -1,34 +1,49 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class uq6 extends wna {
-    public final /* synthetic */ vq6 Q2;
+public final class uq6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ut6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq6(vq6 vq6Var, Context context, String str, String str2, cyb cybVar) {
-        super(context, null, str, false, str2, false, cybVar);
-        this.Q2 = vq6Var;
+    public /* synthetic */ uq6(ut6 ut6Var, byte b) {
+        this.a = b;
+        this.b = ut6Var;
     }
 
-    @Override // wna
-    public final void G0(wo6 wo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        yq6 yq6Var = this.Q2.L;
-        if (z) {
-            if (wo6Var == null || wo6Var.m() != 1) {
-                a0 = ki6.a0(null, null, 2131748908, ki6.G(i, "Chats", new Object[0]));
-            } else {
-                long j = ((TLRPC.Dialog) wo6Var.n(0)).id;
-                a0 = (j == 0 || j == yq6Var.getUserConfig().e()) ? ki6.M0(2131748906, null) : ki6.a0(null, null, 2131748905, yq6Var.getMessagesController().A1(j, true));
-            }
-            e41 Q = m41.b0(yq6Var).Q(R.raw.forward, 36, bm.V2(a0));
-            Q.s = false;
-            Q.k(true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ut6 ut6Var = this.b;
+        switch (b) {
+            case 0:
+                if (ut6Var.d == animator) {
+                    ut6Var.d = null;
+                    break;
+                }
+                break;
+            default:
+                ut6Var.c.setVisibility(8);
+                if (ut6Var.d == animator) {
+                    ut6Var.d = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
     }
 }

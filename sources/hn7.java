@@ -1,47 +1,59 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class hn7 implements Closeable, z96 {
-    public static final s33 e = new s33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final np6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final /* synthetic */ class hn7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ep7 b;
+    public final /* synthetic */ TLRPC.Dialog c;
 
-    public hn7(np6 np6Var, Executor executor) {
-        this.b = np6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) np6Var.b).incrementAndGet();
-        np6Var.a(executor, krd.a, cancellationTokenSource.getToken()).addOnFailureListener(cif.f);
+    public /* synthetic */ hn7(ep7 ep7Var, TLRPC.Dialog dialog, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = dialog;
     }
 
-    public final synchronized Task c(vw5 vw5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new dn7("This detector is already closed!", 14));
-        }
-        if (vw5Var.b < 32 || vw5Var.c < 32) {
-            return Tasks.forException(new dn7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new yta(this, vw5Var), this.c.getToken());
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @p08(q96.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Dialog dialog = this.c;
+        ep7 ep7Var = this.b;
+        switch (b) {
+            case 0:
+                if (g31.a) {
+                    pj4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                }
+                if (ep7Var.getMediaDataController().T(dialog.id, 0L) == null) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) ep7Var.W.f(dialog.id);
+                    if (dialog2 != null) {
+                        if (g31.a) {
+                            StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                            sb.append(dialog.id);
+                            sb.append(" current dialog top message ");
+                            y40.q(dialog2.top_message, sb);
+                        }
+                        if (dialog2.top_message == 0) {
+                            ep7Var.V(3, dialog.id, false);
+                            break;
+                        }
+                    } else {
+                        if (g31.a) {
+                            pj4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                        }
+                        sr7 messagesStorage = ep7Var.getMessagesStorage();
+                        messagesStorage.a.b(new xn6((Object) messagesStorage, dialog.id, (Object) new hn7(ep7Var, dialog, (byte) 2), (byte) 21));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ep7Var.Z0.e(dialog.id);
+                break;
+            default:
+                ep7Var.V(3, dialog.id, false);
+                break;
         }
     }
 }

@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qc8 extends eaa {
-    public final /* synthetic */ tc8 e;
+public final /* synthetic */ class qc8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sc8 b;
+    public final /* synthetic */ ty c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qc8(tc8 tc8Var, pc8 pc8Var) {
-        super(pc8Var);
-        this.e = tc8Var;
+    public /* synthetic */ qc8(sc8 sc8Var, ty tyVar, byte b) {
+        this.a = b;
+        this.b = sc8Var;
+        this.c = tyVar;
     }
 
-    @Override // eaa, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.p0 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ty tyVar = this.c;
+        sc8 sc8Var = this.b;
+        switch (b) {
+            case 0:
+                sc8Var.p(tyVar, true);
+                break;
+            default:
+                sc8Var.f.f(new qc8(sc8Var, tyVar, (byte) 0));
+                break;
+        }
     }
 }

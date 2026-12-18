@@ -1,53 +1,137 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class f21 {
-    private int flags;
+public final class f21 implements l11 {
+    public final HandlerThread a;
+    public final Handler b;
+    public final h21 c;
+    public final w11 d;
+    public final NativeInstance e;
+    public final e21 f;
+    public final Object g = new Object();
+    public boolean h;
+    public final d21 i;
 
-    public final void addFlag(int i) {
-        this.flags |= i;
+    public f21(int i, TLRPC.InputGroupCall inputGroupCall, int i2, NativeInstance nativeInstance, e21 e21Var) {
+        this.e = nativeInstance;
+        this.f = e21Var;
+        HandlerThread handlerThread = new HandlerThread("BroadcastListener");
+        this.a = handlerThread;
+        handlerThread.start();
+        Handler handler = new Handler(handlerThread.getLooper());
+        this.b = handler;
+        this.c = new h21(i, inputGroupCall, i2, false, new b60(handler, (byte) 0), null);
+        this.d = new w11(this, true);
+        this.i = new d21(nativeInstance);
     }
 
-    public void clear() {
-        this.flags = 0;
+    @Override // l11
+    public final void a(String str) {
+        if (g31.a) {
+            pj4.b("[BroadcastListener] ".concat(str));
+        }
     }
 
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
+    @Override // l11
+    public final void c(s11 s11Var) {
+        synchronized (this.g) {
+            if (this.h) {
+                return;
+            }
+            int i = s11Var.d;
+            if (i > 0 && !this.e.deliverListenerAudio(s11Var.a, s11Var.c, i)) {
+                a("segment " + s11Var.a + " was not queued");
+            }
+            ArrayList arrayList = s11Var.f;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                v11 v11Var = (v11) obj;
+                if (!this.i.a(s11Var.a, v11Var)) {
+                    this.e.deliverListenerVideo(s11Var.a, v11Var.d, v11Var.e);
+                }
+            }
+        }
     }
 
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
+    @Override // l11
+    public final void e(c11 c11Var) {
+        this.c.b(c11Var);
     }
 
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
+    @Override // l11
+    public final void f() {
+        boolean z;
+        e21 e21Var = this.f;
+        synchronized (this.g) {
+            z = this.h;
+        }
+        if (z) {
+            return;
+        }
+        e21Var.onRejoinRequested();
     }
 
-    public final boolean isEndOfStream() {
-        return getFlag(4);
+    @Override // l11
+    public final void g(long j, int i, long j2) {
+        synchronized (this.g) {
+            if (this.h) {
+                return;
+            }
+            this.e.playListenerAudio(j, j2 * 1000, i);
+            this.i.d(j, i, j2);
+        }
     }
 
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
+    @Override // l11
+    public final long h() {
+        return System.nanoTime() / 1000000;
     }
 
-    public final boolean isKeyFrame() {
-        return getFlag(1);
+    @Override // l11
+    public final rh i(p11 p11Var, o11 o11Var) {
+        return this.c.a(p11Var, new n(p11Var, o11Var, (byte) 28));
     }
 
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
+    @Override // l11
+    public final k11 j(Runnable runnable, long j) {
+        n40 n40Var = new n40(this, runnable, (byte) 28);
+        this.b.postDelayed(n40Var, Math.max(0L, j));
+        return new n(this, n40Var, (byte) 27);
     }
 
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
+    public final void k() {
+        synchronized (this.g) {
+            this.h = true;
+        }
+        d21 d21Var = this.i;
+        d21Var.f = true;
+        ArrayList arrayList = new ArrayList(d21Var.b.keySet());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            d21Var.e((String) obj);
+        }
+        d21Var.e.clear();
+        this.b.post(new rt0(this, (byte) 10));
     }
 
-    public final void setFlags(int i) {
-        this.flags = i;
+    @Override // l11
+    public final void b(float f) {
+    }
+
+    @Override // l11
+    public final void d(long j) {
     }
 }

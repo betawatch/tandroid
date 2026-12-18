@@ -1,98 +1,85 @@
 // default package
 
-import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class j8a extends o8a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+public final class j8a {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    public j8a(sb9 sb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(sb9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
-    }
-
-    public final long c(long j, long j2) {
-        long e = e(j);
-        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        long e = e(j);
-        long j3 = this.d;
-        if (e == -1) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
+    public final String a(String str, String str2, String str3, boolean z) {
+        int length = str.length();
+        int i = this.a;
+        if (length < i) {
+            return null;
         }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((m8a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        long j3 = this.d;
-        if (e != 0) {
-            if (this.f != null) {
-                long j4 = (e + j3) - 1;
-                long j5 = j3;
-                while (j5 <= j4) {
-                    long j6 = ((j4 - j5) / 2) + j5;
-                    long h = h(j6);
-                    if (h < j) {
-                        j5 = j6 + 1;
-                    } else {
-                        if (h <= j) {
-                            return j6;
-                        }
-                        j4 = j6 - 1;
+        int i2 = 0;
+        Matcher matcher = c.matcher(str.substring(0, i));
+        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            pm8 pm8Var = (pm8) obj;
+            if (parseInt >= pm8Var.a && parseInt <= pm8Var.b && str.length() <= pm8Var.c) {
+                if (z) {
+                    int i4 = pm8Var.d;
+                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
+                        return pm8Var.a(str, str2, str3);
                     }
+                } else if (str3 == null) {
+                    if (str2 == null) {
+                        return pm8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null && (pm8Var.d & 2) != 0) {
+                        return pm8Var.a(str, str2, str3);
+                    }
+                } else {
+                    if ((pm8Var.d & 1) != 0) {
+                        return pm8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null) {
+                        return pm8Var.a(str, str2, str3);
+                    }
+                    continue;
                 }
-                return j5 == j3 ? j5 : j4;
-            }
-            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
-            if (j7 >= j3) {
-                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
             }
         }
-        return j3;
-    }
-
-    public final long h(long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((m8a) arrayList.get((int) j2)).a - this.c : j2 * this.e;
-        String str = smc.a;
-        return smc.b0(j3, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract sb9 i(wk9 wk9Var, long j);
-
-    public boolean j() {
-        return this.f != null;
+        if (z) {
+            return null;
+        }
+        if (str2 != null) {
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                pm8 pm8Var2 = (pm8) obj2;
+                if (parseInt >= pm8Var2.a && parseInt <= pm8Var2.b && str.length() <= pm8Var2.c && (str3 == null || (pm8Var2.d & 1) != 0)) {
+                    return pm8Var2.a(str, str2, str3);
+                }
+            }
+            return null;
+        }
+        if (str3 == null) {
+            return null;
+        }
+        ArrayList arrayList3 = this.b;
+        int size3 = arrayList3.size();
+        while (i2 < size3) {
+            Object obj3 = arrayList3.get(i2);
+            i2++;
+            pm8 pm8Var3 = (pm8) obj3;
+            if (parseInt >= pm8Var3.a && parseInt <= pm8Var3.b && str.length() <= pm8Var3.c && (str2 == null || (pm8Var3.d & 2) != 0)) {
+                return pm8Var3.a(str, str2, str3);
+            }
+        }
+        return null;
     }
 }

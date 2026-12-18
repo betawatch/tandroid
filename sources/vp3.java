@@ -1,102 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.app.Activity;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vp3 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+public abstract class vp3 extends ksc {
+    public final int T;
+    public final int U;
+    public final ArrayList V;
+    public final ArrayList W;
+    public final ArrayList X;
+    public final ArrayList Y;
+    public boolean Z;
+    public boolean a0;
+    public final ArrayList b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public String h0;
+    public final pi3 i0;
 
-    public /* synthetic */ vp3(o61 o61Var, boolean z, int i, c81 c81Var, Runnable runnable, Context context, cyb cybVar) {
-        this.d = o61Var;
-        this.b = z;
-        this.c = i;
-        this.e = c81Var;
-        this.f = runnable;
-        this.h = context;
-        this.n = cybVar;
+    public vp3(bn9 bn9Var, Activity activity, int i, int i2) {
+        super(bn9Var, activity, i, 0, false, null, null);
+        this.V = new ArrayList();
+        this.W = new ArrayList();
+        this.X = new ArrayList();
+        this.Y = new ArrayList();
+        this.b0 = new ArrayList();
+        yda ydaVar = (yda) this;
+        this.i0 = new pi3(ydaVar, (byte) 13);
+        this.w = new ob2(ydaVar, (byte) 20);
+        this.T = i;
+        this.U = i2;
+        O(false);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        boolean z2 = this.b;
-        Object obj5 = this.d;
-        switch (b) {
-            case 0:
-                zp3 zp3Var = (zp3) obj5;
-                String str = (String) obj3;
-                String[] strArr = (String[]) obj2;
-                r15 r15Var = (r15) obj;
-                zp3Var.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                String A0 = DictationAsr.A0((jp3) obj4, str);
-                int length = strArr.length;
-                int i = 0;
-                while (i < length) {
-                    String str2 = strArr[i];
-                    arrayList.add(new m7(zp3Var.h, zp3.R(str2), null, this.c, (z2 && str2.equals(A0)) ? true : z));
-                    arrayList2.add(new g33(zp3Var, str, str2, (byte) 8));
-                    i++;
-                    z = false;
-                }
-                r15Var.h(arrayList, arrayList2);
-                break;
-            default:
-                o61 o61Var = (o61) obj5;
-                c81 c81Var = (c81) obj4;
-                Runnable runnable = (Runnable) obj3;
-                Context context = (Context) obj2;
-                cyb cybVar = (cyb) obj;
-                o61Var.setLoading(true);
-                int i2 = this.c;
-                if (!z2) {
-                    TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
-                    TLRPC.GlobalPrivacySettings globalPrivacySettings = by2.r(i2).Y;
-                    setglobalprivacysettings.settings = globalPrivacySettings;
-                    if (globalPrivacySettings == null) {
-                        globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
-                        setglobalprivacysettings.settings = globalPrivacySettings;
-                    }
-                    globalPrivacySettings.hide_read_marks = false;
-                    ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new ro0(context, cybVar, o61Var, c81Var, runnable, (byte) 9));
-                    break;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0079  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void W(boolean z) {
+        this.c0 = true;
+        int i = this.g0 + 1;
+        this.g0 = i;
+        TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = new TLRPC.TL_messages_searchGlobal();
+        tL_messages_searchGlobal.broadcasts_only = true;
+        int i2 = this.U;
+        if (i2 != 0) {
+            tL_messages_searchGlobal.flags |= 1;
+            tL_messages_searchGlobal.folder_id = i2;
+        }
+        tL_messages_searchGlobal.q = this.h0;
+        tL_messages_searchGlobal.limit = 25;
+        tL_messages_searchGlobal.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        int i3 = this.T;
+        if (z) {
+            ArrayList arrayList = this.V;
+            if (!arrayList.isEmpty()) {
+                ug7 ug7Var = (ug7) y40.g(1, arrayList);
+                tL_messages_searchGlobal.offset_rate = this.f0;
+                tL_messages_searchGlobal.offset_id = ug7Var.f1();
+                if (ug7Var.k.peer_id == null) {
+                    tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
                 } else {
-                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
-                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
-                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new zc5(o61Var, c81Var, runnable, (byte) 13));
-                    break;
+                    tL_messages_searchGlobal.offset_peer = ep7.s1(i3).m1(ug7Var.k.peer_id);
                 }
+                cm.g3(new ou1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
+                if (z) {
+                    this.d0 = true;
+                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+                    tL_contacts_search.limit = 20;
+                    tL_contacts_search.broadcasts = true;
+                    tL_contacts_search.q = this.h0;
+                    ConnectionsManager.getInstance(i3).sendRequestTyped(tL_contacts_search, new tc((byte) 0), new ai2(this, tL_contacts_search, (byte) 11));
+                    return;
+                }
+                return;
+            }
+        }
+        tL_messages_searchGlobal.offset_rate = 0;
+        tL_messages_searchGlobal.offset_id = 0;
+        tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
+        cm.g3(new ou1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
+        if (z) {
         }
     }
 
-    public /* synthetic */ vp3(zp3 zp3Var, jp3 jp3Var, String str, String[] strArr, int i, boolean z, r15 r15Var) {
-        this.d = zp3Var;
-        this.e = jp3Var;
-        this.f = str;
-        this.h = strArr;
-        this.c = i;
-        this.b = z;
-        this.n = r15Var;
+    public final void X() {
+        ArrayList arrayList = new ArrayList();
+        int i = this.T;
+        ArrayList arrayList2 = ep7.s1(i).y;
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            TLRPC.Chat M0 = ep7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
+            if (M0 != null && dg2.V(M0) && dg2.t0(M0) && !dg2.r0(M0)) {
+                arrayList.add(M0);
+                if (arrayList.size() >= 100) {
+                    break;
+                }
+            }
+        }
+        ArrayList arrayList3 = this.b0;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
     }
 }

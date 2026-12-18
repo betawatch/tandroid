@@ -1,39 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class re9 extends jic {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        jic.h(new re9());
-    }
-
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        nc7 nc7Var = (nc7) view;
-        nc7Var.a((TLObject) kicVar.H, kicVar.A, true);
-        nc7Var.setOnClickListener(kicVar.E);
-    }
-
-    @Override // jic
-    public final boolean c(kic kicVar, kic kicVar2) {
-        return kicVar.C == kicVar2.C;
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        nc7 nc7Var = new nc7(context);
-        nc7Var.setBackground(gyb.K0(false));
-        return nc7Var;
-    }
-
-    @Override // jic
-    public final boolean e(kic kicVar, kic kicVar2) {
-        return kicVar.C == kicVar2.C;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class re9 {
+    public Bitmap a;
+    public int b;
+    public final Rect c = new Rect();
+    public int d;
+    public int e;
+    public float f;
+    public boolean[] g;
+    public float[] h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public float[] m;
+    public float[] n;
+    public float[] o;
+    public boolean[] p;
+    public int[] q;
 }

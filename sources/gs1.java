@@ -1,67 +1,239 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gs1 extends cd2 {
-    public Runnable W;
-    public final /* synthetic */ gw1 X;
+public final class gs1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gs1(gw1 gw1Var, gw1 gw1Var2, es1 es1Var, cyb cybVar) {
-        super(gw1Var2, es1Var, cybVar);
-        this.X = gw1Var;
+    public gs1(fe2 fe2Var, co9 co9Var, int i, View view) {
+        this.a = (byte) 1;
+        this.e = fe2Var;
+        this.c = co9Var;
+        this.b = i;
+        this.d = view;
     }
 
-    @Override // ve3
-    public final void F() {
-        gw1 gw1Var = this.X;
-        if (gw1Var.ja == -1) {
-            gw1Var.ja = gw1Var.getNotificationCenter().p(gw1.Vd, gw1Var.ja, false);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                if (this.b != 0) {
+                    ((View) this.d).setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    @Override // cd2, ve3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                zw1 zw1Var = (zw1) obj;
+                zw1Var.j6 = true;
+                ((e) zw1Var).fragmentBeginToShow = true;
+                zw1Var.Ba = null;
+                cm.g3(new fq1(this, (byte) 3), 32L);
+                super.onAnimationEnd(animator);
+                zw1Var.p1.invalidate();
+                zw1Var.p1.setSkipBackgroundDrawing(false);
+                zw1Var.ya = false;
+                zw1 zw1Var2 = (zw1) obj2;
+                zw1Var2.Aa = 0.0f;
+                zw1Var2.fragmentView.invalidate();
+                zw1Var2.D0.invalidate();
+                zw1Var2.za = null;
+                zw1Var.fragmentView.setAlpha(1.0f);
+                ((Runnable) obj3).run();
+                zw1Var.s1.setTranslationY(0.0f);
+                zw1Var2.s1.setTranslationY(0.0f);
+                zw1Var2.s1.getAvatarImageView().setTranslationY(0.0f);
+                zw1Var.s1.getAvatarImageView().setScaleX(1.0f);
+                zw1Var.s1.getAvatarImageView().setScaleY(1.0f);
+                zw1Var.s1.getAvatarImageView().setAlpha(1.0f);
+                zw1Var2.s1.getAvatarImageView().setScaleX(1.0f);
+                zw1Var2.s1.getAvatarImageView().setScaleY(1.0f);
+                zw1Var2.s1.getAvatarImageView().setAlpha(1.0f);
+                f22 f22Var = zw1Var2.e1;
+                if (f22Var != null) {
+                    f22Var.setAlpha(1.0f);
+                    break;
+                }
+                break;
+            case 1:
+                animator.removeAllListeners();
+                fe2 fe2Var = (fe2) obj3;
+                co9 co9Var = (co9) obj2;
+                fe2Var.W(co9Var.a);
+                View view = co9Var.a;
+                if (view instanceof bf2) {
+                    bf2 bf2Var = (bf2) view;
+                    if (bf2Var.Nb) {
+                        bf2Var.Nb = false;
+                        bf2Var.setVisibility(0);
+                    }
+                    pg7 currentMessagesGroup = bf2Var.getCurrentMessagesGroup();
+                    if (currentMessagesGroup != null) {
+                        og7 og7Var = currentMessagesGroup.m;
+                        og7Var.n = 1.0f;
+                        og7Var.h = 0.0f;
+                        og7Var.f = 0.0f;
+                        og7Var.g = 0.0f;
+                        og7Var.e = 0.0f;
+                        og7Var.j = false;
+                    }
+                }
+                if (fe2Var.z.remove(co9Var)) {
+                    fe2Var.v(co9Var);
+                    fe2Var.G();
+                    break;
+                }
+                break;
+            case 2:
+                s55 s55Var = (s55) obj3;
+                s55Var.g0 = null;
+                LinearLayout linearLayout = (LinearLayout) obj2;
+                s55Var.f.removeView(linearLayout);
+                linearLayout.setTranslationX(0.0f);
+                linearLayout.setAlpha(1.0f);
+                LinearLayout linearLayout2 = (LinearLayout) obj;
+                linearLayout2.setTranslationX(0.0f);
+                linearLayout2.setTranslationY(0.0f);
+                linearLayout2.setAlpha(1.0f);
+                s55Var.h.scrollTo(0, this.b);
+                s55Var.H.set(s55Var.i0);
+                s55Var.requestLayout();
+                s55Var.invalidate();
+                break;
+            case 3:
+                ra6 ra6Var = (ra6) obj3;
+                ra6Var.K0 = ra6Var.L0;
+                ra6Var.L0 = -1;
+                ra6Var.J0.invalidate();
+                ViewGroup viewGroup = (ViewGroup) obj2;
+                if (viewGroup != null && ((ViewGroup) obj) != null) {
+                    viewGroup.setVisibility(8);
+                }
+                if (animator == ra6Var.N0) {
+                    ra6Var.N0 = null;
+                    break;
+                }
+                break;
+            default:
+                ic8 ic8Var = (ic8) obj3;
+                ic8Var.C0 = ic8Var.D0;
+                ic8Var.D0 = -1;
+                ic8Var.A0.invalidate();
+                ViewGroup viewGroup2 = (ViewGroup) obj2;
+                if (viewGroup2 != null && ((ViewGroup) obj) != null) {
+                    viewGroup2.setVisibility(8);
+                }
+                if (animator == ic8Var.F0) {
+                    ic8Var.F0 = null;
+                    break;
+                }
+                break;
         }
-        fs1 fs1Var = new fs1(this, (byte) 1);
-        this.W = fs1Var;
-        bm.f3(fs1Var);
     }
 
-    @Override // cd2
-    public final void V() {
-        gw1 gw1Var = this.X;
-        gw1Var.ja = gw1Var.getNotificationCenter().p(gw1.Vd, gw1Var.ja, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-            this.W = null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        int i;
+        ViewGroup viewGroup;
+        ViewGroup viewGroup2;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationStart(animator);
+                i = ((e) ((zw1) obj3)).currentAccount;
+                this.b = v18.f(i).p(null, this.b, true);
+                break;
+            case 1:
+                break;
+            case 2:
+            default:
+                super.onAnimationStart(animator);
+                break;
+            case 3:
+                ra6 ra6Var = (ra6) obj2;
+                lc8 lc8Var = ra6Var.P0;
+                if (((ViewGroup) obj) != null && (viewGroup = (ViewGroup) obj3) != null) {
+                    viewGroup.setVisibility(0);
+                }
+                if (this.b != 2) {
+                    v21 currentBrush = ra6Var.A0.getCurrentBrush();
+                    if (!(currentBrush instanceof p21) && !(currentBrush instanceof r21)) {
+                        lc8Var.b(0.05f, 1.0f);
+                        break;
+                    } else {
+                        lc8Var.b(0.4f, 1.75f);
+                        break;
+                    }
+                } else {
+                    ra6Var.setTextWeightRange(ra6Var.w0);
+                    break;
+                }
+                break;
+            case 4:
+                ic8 ic8Var = (ic8) obj2;
+                lc8 lc8Var2 = ic8Var.H0;
+                if (((ViewGroup) obj) != null && (viewGroup2 = (ViewGroup) obj3) != null) {
+                    viewGroup2.setVisibility(0);
+                }
+                if (this.b != 2) {
+                    v21 currentBrush2 = ic8Var.s0.getCurrentBrush();
+                    if (!(currentBrush2 instanceof p21) && !(currentBrush2 instanceof r21)) {
+                        lc8Var2.b(0.05f, 1.0f);
+                        break;
+                    } else {
+                        lc8Var2.b(0.4f, 1.75f);
+                        break;
+                    }
+                } else {
+                    ic8Var.setTextWeightRange(ic8Var.n0);
+                    break;
+                }
+                break;
         }
-        if (o21.a) {
-            cg4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = gw1Var.a0.getAdjustPanLayoutHelper().h;
-        bm.r(p1Var);
-        p1Var.run();
-        ly1 ly1Var = gw1Var.a0.M4;
-        bm.r(ly1Var);
-        ly1Var.run();
     }
 
-    @Override // cd2, ve3, qg9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            bm.r(runnable);
-        }
-        fs1 fs1Var = new fs1(this, (byte) 0);
-        this.W = fs1Var;
-        bm.f3(fs1Var);
+    public /* synthetic */ gs1(FrameLayout frameLayout, ViewGroup viewGroup, ViewGroup viewGroup2, int i, byte b) {
+        this.a = b;
+        this.e = frameLayout;
+        this.c = viewGroup;
+        this.d = viewGroup2;
+        this.b = i;
+    }
+
+    public gs1(zw1 zw1Var, zw1 zw1Var2, Runnable runnable) {
+        this.a = (byte) 0;
+        this.d = zw1Var;
+        this.c = zw1Var2;
+        this.e = runnable;
+    }
+
+    private final void a(Animator animator) {
     }
 }

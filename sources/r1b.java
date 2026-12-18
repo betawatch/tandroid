@@ -1,38 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r1b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v4b b;
-    public final /* synthetic */ d25 c;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
 
-    public /* synthetic */ r1b(v4b v4bVar, d25 d25Var, byte b) {
-        this.a = b;
-        this.b = v4bVar;
-        this.c = d25Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class r1b implements Callable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ r1b(ys7 ys7Var, q16 q16Var) {
+        this.b = ys7Var;
+        this.c = q16Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
         byte b = this.a;
-        d25 d25Var = this.c;
-        v4b v4bVar = this.b;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                if (d25Var != null) {
-                    d25Var.dismiss();
-                    v4bVar.M0 = true;
-                }
-                v4bVar.dismiss();
-                break;
+                return (t1b) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
             default:
-                if (d25Var != null) {
-                    d25Var.dismiss();
-                    v4bVar.M0 = true;
-                }
-                v4bVar.dismiss();
-                break;
+                int i = jpf.a;
+                jsf.g2();
+                int i2 = fsf.a;
+                jsf.g2();
+                int i3 = jpf.a;
+                return ((ys7) obj2).b.u((q16) obj);
         }
+    }
+
+    public r1b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

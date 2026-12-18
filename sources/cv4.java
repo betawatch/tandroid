@@ -1,189 +1,229 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class cv4 {
-    public static final String[][] a = {new String[]{"Gold", "Light Olive"}, new String[]{"Yellow", "Amber"}, new String[]{"Light Green", "Malachite"}, new String[]{"Green", "Emerald"}, new String[]{"Teal", "Pacific Cyan"}, new String[]{"Blue", "Navy Blue"}, new String[]{"Violet", "Electric Indigo"}, new String[]{"Rose", "Electric Purple"}, new String[]{"Pink", "Mexican Pink"}, new String[]{"Red", "Fire Engine"}, new String[]{"Dark Red", "Burgundy"}, new String[]{"Orange", "Coral Red"}, new String[]{"Silver", "Steel Grey"}, new String[]{"Pine", "Pine Green"}, new String[]{"Brown", "Chocolate"}, new String[]{"Black", "Black"}, new String[]{"Dark Teal", "Indigo Dye"}, new String[]{"Deep Blue", "Neon Blue"}, new String[]{"Deep Violet", "Grape"}};
+public final class cv4 extends an9 {
+    public final /* synthetic */ jv4 c;
 
-    public static void a(Activity activity, int i, String str, TLObject tLObject, TL_fragment.TL_collectibleInfo tL_collectibleInfo, cyb cybVar) {
-        int i2;
-        int i3;
-        String a0;
-        String f;
-        String str2;
-        if (i == 0) {
-            vy0 vy0Var = new vy0(1, cybVar, (Context) activity, false);
-            vy0Var.I(gyb.b5);
-            vy0Var.t0 = false;
-            LinearLayout k = zu2.k(activity, 1);
-            String o = g37.o(oj7.s1(ilc.t0).P2, "/", str, new StringBuilder());
-            bv4 bv4Var = new bv4(activity, str);
-            k.addView(bv4Var, l3f.o(-1, TLRPC.LAYER));
-            ImageView imageView = new ImageView(activity);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setImageResource(R.drawable.ic_ab_other);
-            imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            imageView.setBackground(gyb.c0(553648127, 1, -1));
-            imageView.setContentDescription(ki6.M0(2131754834, null));
-            imageView.setOnClickListener(new hi(vy0Var, imageView, cybVar, activity, tL_collectibleInfo, (byte) 8));
-            bv4Var.addView(imageView, l3f.d(40, 40.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
-            mj0 h = mj0.h();
-            long j = tL_collectibleInfo.amount;
-            String str3 = tL_collectibleInfo.currency;
-            String f2 = mj0.f(str3, h.g(str3), j, true);
-            boolean z = "TON".equals(tL_collectibleInfo.crypto_currency) || "GRAM".equals(tL_collectibleInfo.crypto_currency);
-            long j2 = tL_collectibleInfo.crypto_amount;
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(z ? q5d.f(q5d.d(j2), false) : h.e(j2, tL_collectibleInfo.crypto_currency));
-            if (!TextUtils.isEmpty(f2)) {
-                int length = spannableStringBuilder.length();
-                spannableStringBuilder.append((CharSequence) " ≈").append((CharSequence) f2);
-                spannableStringBuilder.setSpan(new fs4(gyb.t6, cybVar), length, spannableStringBuilder.length(), 33);
-            }
-            ptb ptbVar = new ptb(activity, cybVar);
-            otb[] otbVarArr = new otb[1];
-            ptbVar.g(ki6.M0(2131750465, null), ki6.f0(tL_collectibleInfo.purchase_date), otbVarArr, null);
-            otbVarArr[0].setMinWidth(bm.M(102.33f));
-            ptbVar.g(ki6.M0(2131750470, null), spannableStringBuilder, null, null);
-            k.addView(ptbVar, l3f.k(14.0f, 14.0f, 14.0f, 0.0f, -1, -2));
-            o61 o61Var = new o61(cybVar, activity, true);
-            o61Var.setRoundRadius(24);
-            o61Var.i(ki6.M0(2131750468, null), false, true);
-            o61Var.setOnClickListener(new c0(o, vy0Var, cybVar, (byte) 29));
-            k.addView(o61Var, l3f.k(14.0f, 14.0f, 14.0f, 8.0f, -1, 48));
-            vy0Var.N = k;
-            vy0Var.show();
-            return;
-        }
-        vy0 vy0Var2 = new vy0(1, cybVar, (Context) activity, false);
-        vy0Var2.I(gyb.b5);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        int M = bm.M(80.0f);
-        int i4 = gyb.xi;
-        ShapeDrawable H = gyb.H(M, gyb.u0(i4, cybVar));
-        ezb M2 = izb.M(i4);
-        frameLayout.setBackground(H);
-        izb.j(frameLayout, H, M2, null, cybVar);
-        linearLayout.addView(frameLayout, l3f.t(80, 80, 1, 0, 16, 0, 16));
-        jb9 jb9Var = new jb9(activity);
-        jb9Var.setScaleType(ImageView.ScaleType.CENTER);
-        if (i == 0) {
-            i2 = 70;
-            i3 = R.raw.fragment_username;
-        } else {
-            i2 = 78;
-            i3 = R.raw.fragment;
-        }
-        jb9Var.f(i3, i2, i2, null);
-        jb9Var.d();
-        jb9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        if (i == 0) {
-            jb9Var.setScaleX(0.86f);
-            jb9Var.setScaleY(0.86f);
-        } else {
-            jb9Var.setTranslationY(bm.M(2.0f));
-        }
-        frameLayout.addView(jb9Var, l3f.r(-1, -1, 17));
-        String r = tLObject instanceof TLRPC.User ? wlc.r((TLRPC.User) tLObject) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-        String e = mj0.h().e(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
-        String e2 = mj0.h().e(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
-        if (i == 0) {
-            String a02 = ki6.a0(null, null, 2131750464, o40.j("@", str));
-            a0 = ki6.a0(null, null, 2131750467, ki6.Q(tL_collectibleInfo.purchase_date), e2, TextUtils.isEmpty(e) ? "" : jo4.x("(", e, ")"));
-            f = g37.o(oj7.s1(ilc.t0).P2, "/", str, new StringBuilder());
-            str2 = a02;
-        } else {
-            if (i != 1) {
-                return;
-            }
-            String a03 = ki6.a0(null, null, 2131750471, yf8.g().f("+" + str));
-            a0 = ki6.a0(null, null, 2131750472, ki6.Q(tL_collectibleInfo.purchase_date), e2, TextUtils.isEmpty(e) ? "" : jo4.x("(", e, ")"));
-            f = yf8.g().f("+" + str);
-            str2 = a03;
-        }
-        fh fhVar = f != null ? new fh(f, i, vy0Var2, cybVar) : null;
-        SpannableStringBuilder Q2 = bm.Q2(str2, -1, 0, fhVar, null);
-        SpannableString spannableString = new SpannableString("TON");
-        ip2 ip2Var = new ip2(R.drawable.mini_gram_16, 0);
-        ip2Var.d = false;
-        ip2Var.F = bm.M(13.0f);
-        spannableString.setSpan(ip2Var, 0, spannableString.length(), 33);
-        SpannableStringBuilder J2 = bm.J2(bm.V2(a0), spannableString, "TON");
-        id6 id6Var = new id6(activity, null);
-        id6Var.setTypeface(bm.o());
-        id6Var.setGravity(17);
-        int i5 = gyb.d5;
-        izb.X(id6Var, i5, cybVar);
-        izb.G(id6Var, gyb.i6, cybVar);
-        id6Var.setTextSize(1, 16.0f);
-        id6Var.setText(Q2);
-        linearLayout.addView(id6Var, l3f.t(-1, -2, 1, 42, 0, 42, 0));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        int M3 = bm.M(28.0f);
-        int M4 = bm.M(28.0f);
-        int i6 = gyb.Li;
-        ShapeDrawable Z = gyb.Z(M3, M4, gyb.u0(i6, cybVar));
-        ezb M5 = izb.M(i6);
-        frameLayout2.setBackground(Z);
-        izb.j(frameLayout2, Z, M5, null, cybVar);
-        mf0 mf0Var = new mf0(activity);
-        mf0Var.setRoundRadius(bm.M(28.0f));
-        ad0 ad0Var = new ad0((cyb) null);
-        ad0Var.k(tLObject);
-        mf0Var.g(tLObject, ad0Var);
-        frameLayout2.addView(mf0Var, l3f.e(28, 28, 51));
-        TextView textView = new TextView(activity);
-        izb.X(textView, i5, cybVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setText(ry3.m(r, textView.getPaint().getFontMetricsInt(), false, null, 0));
-        frameLayout2.addView(textView, l3f.d(-2, -2.0f, 19, 37.0f, 0.0f, 10.0f, 0.0f));
-        linearLayout.addView(frameLayout2, l3f.t(-2, 28, 1, 42, 10, 42, 18));
-        TextView textView2 = new TextView(activity);
-        textView2.setGravity(17);
-        izb.X(textView2, i5, cybVar);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setText(J2);
-        linearLayout.addView(textView2, l3f.t(-1, -2, 1, 32, 0, 32, 19));
-        o61 o61Var2 = new o61(cybVar, activity, true);
-        o61Var2.setRoundRadius(24);
-        o61Var2.i(ki6.M0(2131750466, null), false, true);
-        o61Var2.setOnClickListener(new eh3(activity, tL_collectibleInfo, (byte) 16));
-        linearLayout.addView(o61Var2, l3f.k(6.0f, 0.0f, 6.0f, 0.0f, -1, 48));
-        if (fhVar != null) {
-            o61 o61Var3 = new o61(cybVar, activity, true);
-            o61Var3.setRoundRadius(24);
-            o61Var3.e();
-            o61Var3.i(ki6.M0(i == 0 ? 2131750468 : 2131750473, null), false, true);
-            o61Var3.setOnClickListener(new eh3(fhVar, vy0Var2, (byte) 17));
-            linearLayout.addView(o61Var3, l3f.k(6.0f, 6.0f, 6.0f, 0.0f, -1, 48));
-        }
-        vy0Var2.N = linearLayout;
-        vy0Var2.show();
+    public cv4(jv4 jv4Var) {
+        this.c = jv4Var;
     }
 
-    public static int[] b(int i) {
-        int b = we0.b(a[i % 19][1]);
-        int[] iArr = b < 0 ? null : new int[]{we0.b[b], we0.c[b], we0.d[b], we0.e[b]};
-        return iArr != null ? iArr : new int[]{-8614926, -10788903, -12960344, -2301697};
+    @Override // an9
+    public final boolean D(co9 co9Var) {
+        if (co9Var.f != 2) {
+            return false;
+        }
+        int b = co9Var.b();
+        jv4 jv4Var = this.c;
+        return b >= jv4Var.l2 && co9Var.b() <= jv4Var.m2;
+    }
+
+    @Override // gn9
+    public final int b() {
+        return this.c.i2;
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        jv4 jv4Var = this.c;
+        if (i == jv4Var.j2 || i == jv4Var.n2 || i == jv4Var.r2) {
+            return 1;
+        }
+        return (i == jv4Var.k2 || i == jv4Var.o2) ? 3 : 2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x009f  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00f4  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ff  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00f7  */
+    @Override // gn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(co9 co9Var, int i) {
+        ArrayList arrayList;
+        TLRPC.Peer peer;
+        long j;
+        TLRPC.Chat chat;
+        String str;
+        String str2;
+        TLRPC.Chat chat2;
+        CheckBoxBase checkBoxBase;
+        float f;
+        String M0;
+        TLRPC.Chat chat3;
+        jv4 jv4Var = this.c;
+        ArrayList arrayList2 = jv4Var.a2;
+        e eVar = jv4Var.q1;
+        int i2 = co9Var.f;
+        View view = co9Var.a;
+        if (i2 != 2) {
+            if (i2 == 3) {
+                gv4 gv4Var = (gv4) view;
+                if (i == jv4Var.o2) {
+                    gv4Var.b(on6.M0(2131750616, null), false);
+                    gv4Var.a("", null);
+                    return;
+                } else {
+                    jv4Var.s2 = gv4Var;
+                    jv4Var.Y0();
+                    return;
+                }
+            }
+            if (i2 != 1) {
+                if (i2 == 0) {
+                    jv4Var.h2 = (iv4) view;
+                    jv4Var.X0(false);
+                    return;
+                }
+                return;
+            }
+            r3c r3cVar = (r3c) view;
+            r3cVar.setForeground(j6c.W0(jv4Var.getContext(), R.drawable.greydivider, j6c.V6));
+            if (i == jv4Var.r2 || i == jv4Var.j2 || arrayList2 == null || arrayList2.isEmpty()) {
+                r3cVar.setFixedSize(12);
+                r3cVar.setText("");
+                return;
+            }
+            r3cVar.setFixedSize(0);
+            if (jv4Var.V1) {
+                r3cVar.setText(on6.M0(2131750608, null));
+                return;
+            } else {
+                r3cVar.setText(on6.M0(2131750609, null));
+                return;
+            }
+        }
+        fo5 fo5Var = (fo5) view;
+        int i3 = jv4Var.l2;
+        if (i < i3 || i > jv4Var.m2) {
+            int i4 = jv4Var.p2;
+            if (i >= i4 && i <= jv4Var.q2 && (arrayList = jv4Var.d2) != null) {
+                peer = (TLRPC.Peer) arrayList.get(i - i4);
+            }
+            peer = null;
+        } else {
+            if (arrayList2 != null) {
+                peer = (TLRPC.Peer) arrayList2.get(i - i3);
+            }
+            peer = null;
+        }
+        if (peer != null) {
+            if (!(peer instanceof TLRPC.TL_peerUser)) {
+                if (peer instanceof TLRPC.TL_peerChat) {
+                    j = -peer.chat_id;
+                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.chat_id));
+                } else if (peer instanceof TLRPC.TL_peerChannel) {
+                    j = -peer.channel_id;
+                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.channel_id));
+                }
+                str = null;
+                chat = chat3;
+                str2 = str;
+                chat2 = chat;
+                if (chat2 instanceof TLRPC.Chat) {
+                }
+                fo5Var.setTag(Long.valueOf(j));
+                checkBoxBase = fo5Var.getCheckBox().getCheckBoxBase();
+                if (jv4Var.b2.contains(Long.valueOf(j))) {
+                }
+                if (checkBoxBase.h != f) {
+                }
+                fo5Var.c(jv4Var.c2.contains(Long.valueOf(j)), false);
+                fo5Var.d(chat2, str, str2);
+            }
+            j = peer.user_id;
+            TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(peer.user_id));
+            str = muc.r(X1);
+            if (X1 == null || !X1.bot) {
+                str2 = on6.M0(2131750698, null);
+                chat2 = X1;
+            } else {
+                str2 = on6.M0(2131750730, null);
+                chat2 = X1;
+            }
+            if (chat2 instanceof TLRPC.Chat) {
+                TLRPC.Chat chat4 = chat2;
+                String str3 = chat4.title;
+                if (chat4.participants_count != 0) {
+                    boolean V = dg2.V(chat4);
+                    int i5 = chat4.participants_count;
+                    M0 = V ? on6.H(',', "Subscribers", i5) : on6.H(',', "Members", i5);
+                } else {
+                    M0 = dg2.V(chat4) ? on6.M0(2131752282, null) : on6.M0(2131748320, null);
+                }
+                str2 = M0;
+                str = str3;
+            }
+            fo5Var.setTag(Long.valueOf(j));
+            checkBoxBase = fo5Var.getCheckBox().getCheckBoxBase();
+            f = jv4Var.b2.contains(Long.valueOf(j)) ? 0.5f : 1.0f;
+            if (checkBoxBase.h != f) {
+                checkBoxBase.h = f;
+                checkBoxBase.b();
+            }
+            fo5Var.c(jv4Var.c2.contains(Long.valueOf(j)), false);
+            fo5Var.d(chat2, str, str2);
+        }
+        j = 0;
+        chat = null;
+        str = null;
+        str2 = str;
+        chat2 = chat;
+        if (chat2 instanceof TLRPC.Chat) {
+        }
+        fo5Var.setTag(Long.valueOf(j));
+        checkBoxBase = fo5Var.getCheckBox().getCheckBoxBase();
+        if (jv4Var.b2.contains(Long.valueOf(j))) {
+        }
+        if (checkBoxBase.h != f) {
+        }
+        fo5Var.c(jv4Var.c2.contains(Long.valueOf(j)), false);
+        fo5Var.d(chat2, str, str2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v3, types: [android.view.View, gv4] */
+    /* JADX WARN: Type inference failed for: r8v4, types: [android.view.View, fo5] */
+    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View, r3c] */
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        iv4 iv4Var;
+        iv4 iv4Var2;
+        jv4 jv4Var = this.c;
+        if (i == 0) {
+            iv4Var = new iv4(jv4Var, jv4Var.getContext(), (jv4Var.T1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) || jv4Var.U1 != null, jv4Var.Z1, jv4Var.X1, jv4Var.Y1);
+            jv4Var.h2 = iv4Var;
+        } else {
+            iv4Var = null;
+            if (i == 1) {
+                ?? r3cVar = new r3c(jv4Var.getContext());
+                m7c.h(j6c.U6, null, r3cVar);
+                iv4Var2 = r3cVar;
+            } else if (i == 2) {
+                ?? fo5Var = new fo5(jv4Var.getContext(), 1, 0, false);
+                m7c.h(j6c.X5, null, fo5Var);
+                iv4Var2 = fo5Var;
+            } else if (i == 3) {
+                ?? gv4Var = new gv4(jv4Var.getContext());
+                m7c.h(j6c.X5, null, gv4Var);
+                iv4Var2 = gv4Var;
+            }
+            iv4Var = iv4Var2;
+        }
+        return new lm9(iv4Var);
     }
 }

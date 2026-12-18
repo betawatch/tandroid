@@ -1,15 +1,37 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class cd0 extends md0 {
-    public final /* synthetic */ wl4 H;
+public final class cd0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ id0 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cd0(wl4 wl4Var, Context context, cyb cybVar, fd0 fd0Var) {
-        super(context, cybVar, fd0Var);
-        this.H = wl4Var;
+    public cd0(id0 id0Var, float f, float f2, boolean z) {
+        this.d = id0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        z2b z2bVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        id0 id0Var = this.d;
+        id0Var.Q = floatValue;
+        float U1 = cm.U1(this.a, this.b, floatValue);
+        z2bVar = ((e) id0Var).simpleActionBar;
+        z2bVar.setTitlesAlpha(id0Var.Q);
+        if (id0Var.J && !this.c) {
+            id0Var.w0(false, 1.0f - id0Var.Q);
+        }
+        id0Var.r.setTranslationY(U1);
+        id0Var.y.setTranslationY(U1);
+        id0Var.fragmentView.invalidate();
     }
 }

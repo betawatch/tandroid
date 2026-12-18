@@ -1,97 +1,157 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.text.TextUtils;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class je9 extends fg9 {
-    public final /* synthetic */ ne9 c;
+public final class je9 extends FrameLayout {
+    public final /* synthetic */ byte a = 1;
+    public float b;
+    public final ImageView c;
+    public final KeyEvent.Callback d;
 
-    public je9(ne9 ne9Var) {
-        this.c = ne9Var;
+    public je9(Context context) {
+        super(context);
+        this.b = 12.0f;
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, zdf.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTypeface(cm.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        addView(textView, zdf.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return hh9Var.f == 3;
-    }
-
-    @Override // lg9
-    public final int b() {
-        return this.c.P1.size() + 3;
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i != 1) {
-            return i != 2 ? 3 : 2;
-        }
-        return 1;
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        int i2 = hh9Var.f;
-        View view = hh9Var.a;
-        ne9 ne9Var = this.c;
-        if (i2 == 3) {
-            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) ne9Var.P1.get(i - 3);
-            fca fcaVar = (fca) view;
-            fcaVar.setBoost(tL_myBoost);
-            fcaVar.c(ne9Var.O1.contains(tL_myBoost), false);
-            return;
-        }
-        if (i2 == 2) {
-            yl5 yl5Var = (yl5) view;
-            yl5Var.setTextSize(15.0f);
-            yl5Var.setPadding(0, 0, 0, bm.M(2.0f));
-            yl5Var.setText(ki6.M0(2131753282, null));
-            return;
-        }
-        if (i2 == 0) {
-            me9 me9Var = (me9) view;
-            ne9Var.S1 = me9Var;
-            TLRPC.Chat chat = ne9Var.Q1;
-            id6 id6Var = me9Var.e;
-            try {
-                SpannableStringBuilder V2 = bm.V2(ki6.G(xo0.b(), "BoostingReassignBoostTextPluralWithLink", chat == null ? "" : chat.title, "%3$s"));
-                SpannableStringBuilder Q2 = bm.Q2(ki6.M0(2131753307, "BoostingReassignBoostTextLink"), gyb.Rc, 2, new iy0(ne9Var, (byte) 4), null);
-                int indexOf = TextUtils.indexOf(V2, "%3$s");
-                V2.replace(indexOf, indexOf + 4, (CharSequence) Q2);
-                id6Var.setText(V2, TextView.BufferType.EDITABLE);
-                id6Var.post(new mi7(me9Var, indexOf, (byte) 17));
-            } catch (Exception e) {
-                cg4.g(e, true);
-            }
-        }
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = viewGroup.getContext();
-        ne9 ne9Var = this.c;
-        if (i == 0) {
-            me9 me9Var = new me9(context);
-            me9Var.a(ne9Var.O1, ne9Var.Q1);
-            view = me9Var;
-        } else if (i != 1) {
-            view = i != 2 ? i != 3 ? new View(context) : new fca(context, true, false, ne9Var.H0, true) : new yl5(context, 22);
+    public final void a(int i, CharSequence charSequence, boolean z) {
+        ImageView imageView = this.c;
+        if (z) {
+            cm.O3(imageView, i);
         } else {
-            int i2 = gyb.U6;
-            view = new cma(context, gyb.v0(null, i2, false), 0);
-            izb.h(i2, null, view);
+            imageView.setImageResource(i);
         }
-        return g37.h(view, view, -1, -2);
+        ((TextView) this.d).setText(charSequence);
+        requestLayout();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00b0  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00bb  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00c1  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00c4  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00aa  */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        boolean z;
+        int i4;
+        StaticLayout staticLayout;
+        byte b = this.a;
+        ImageView imageView = this.c;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                ei9 ei9Var = ((ke9) callback).p1;
+                float measuredHeight = (r3.o1 / 768.0f) * ((d61) imageView).getMeasuredHeight();
+                if (this.b != measuredHeight) {
+                    this.b = measuredHeight;
+                    ViewGroup.LayoutParams layoutParams = ei9Var.getLayoutParams();
+                    int i5 = (int) measuredHeight;
+                    ei9Var.getLayoutParams().width = i5;
+                    layoutParams.height = i5;
+                    super.onMeasure(i, i2);
+                    break;
+                }
+                break;
+            default:
+                int size = View.MeasureSpec.getSize(i) - cm.M(8.0f);
+                TextView textView = (TextView) callback;
+                CharSequence text = textView.getText();
+                if (size > 0 && !TextUtils.isEmpty(text)) {
+                    FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
+                    TextPaint textPaint = new TextPaint(textView.getPaint());
+                    textPaint.setTextSize(cm.M(this.b));
+                    float measureText = textPaint.measureText(text, 0, text.length());
+                    float f = this.b;
+                    float f2 = size;
+                    if (measureText > f2) {
+                        textPaint.setTextSize(cm.M(f - 1.0f));
+                        String[] split = text.toString().split("\\s+");
+                        int length = split.length;
+                        int i6 = 0;
+                        while (true) {
+                            if (i6 >= length) {
+                                i3 = 2;
+                                staticLayout = new StaticLayout(text, textPaint, size, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                            } else if (textPaint.measureText(split[i6]) > f2) {
+                                staticLayout = null;
+                                i3 = 2;
+                            } else {
+                                i6++;
+                            }
+                        }
+                        if (staticLayout == null || staticLayout.getLineCount() > i3) {
+                            f = Math.max(8.0f, (this.b * f2) / measureText);
+                        } else {
+                            f = this.b - 1.0f;
+                            i4 = i3;
+                            z = true;
+                            textView.setTextSize(z ? 1 : 0, f);
+                            textView.setMaxLines(i4);
+                            textView.setSingleLine(i4 != z ? z ? 1 : 0 : false);
+                            textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
+                            if (i4 == i3) {
+                                z = false;
+                            }
+                            textView.setIncludeFontPadding(z);
+                            layoutParams2.topMargin = cm.M(i4 != i3 ? 29.0f : 35.0f);
+                            ((FrameLayout.LayoutParams) imageView.getLayoutParams()).topMargin = cm.M(i4 == i3 ? 4.0f : 8.0f);
+                        }
+                    } else {
+                        i3 = 2;
+                    }
+                    z = true;
+                    i4 = 1;
+                    textView.setTextSize(z ? 1 : 0, f);
+                    textView.setMaxLines(i4);
+                    textView.setSingleLine(i4 != z ? z ? 1 : 0 : false);
+                    textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
+                    if (i4 == i3) {
+                    }
+                    textView.setIncludeFontPadding(z);
+                    layoutParams2.topMargin = cm.M(i4 != i3 ? 29.0f : 35.0f);
+                    ((FrameLayout.LayoutParams) imageView.getLayoutParams()).topMargin = cm.M(i4 == i3 ? 4.0f : 8.0f);
+                }
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public je9(ke9 ke9Var, Context context, d61 d61Var) {
+        super(context);
+        this.d = ke9Var;
+        this.c = d61Var;
     }
 }

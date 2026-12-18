@@ -1,220 +1,146 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
+import android.animation.LayoutTransition;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.graphics.Canvas;
+import android.graphics.RenderNode;
+import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class uk6 {
-    public static final bl9 e;
-    public static final /* synthetic */ long f;
-    public static final /* synthetic */ long g;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ long _state$volatile;
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final /* synthetic */ AtomicReferenceArray d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class uk6 extends LinearLayout {
+    public final ArrayList a;
+    public RenderNode b;
+    public float c;
+    public xj5 d;
+    public Runnable e;
+    public int f;
+    public final nd6 h;
 
-    static {
-        Unsafe unsafe = cy.a;
-        f = unsafe.objectFieldOffset(uk6.class.getDeclaredField("_next$volatile"));
-        g = unsafe.objectFieldOffset(uk6.class.getDeclaredField("_state$volatile"));
-        e = new bl9("REMOVE_FROZEN", (byte) 1);
+    public uk6(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = new ArrayList();
+        this.h = new nd6(this, (byte) 4);
+        setOrientation(1);
+        setGravity(80);
+        setPadding(cm.M(22.0f), 0, cm.M(22.0f), 0);
+        setClipToPadding(false);
+        LayoutTransition layoutTransition = new LayoutTransition();
+        layoutTransition.enableTransitionType(4);
+        layoutTransition.setDuration(320L);
+        i83 i83Var = i83.h;
+        layoutTransition.setInterpolator(4, i83Var);
+        layoutTransition.setInterpolator(0, i83Var);
+        layoutTransition.setInterpolator(1, i83Var);
+        Property property = View.ALPHA;
+        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat((Property<?, Float>) property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, 0.6f, 1.0f)));
+        layoutTransition.setInterpolator(2, i83Var);
+        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, (Property<Object, Float>) property, 1.0f, 0.0f));
+        layoutTransition.setStartDelay(2, 0L);
+        layoutTransition.setStartDelay(0, 0L);
+        layoutTransition.setStartDelay(3, 0L);
+        layoutTransition.setStartDelay(1, 0L);
+        setLayoutTransition(layoutTransition);
     }
 
-    public uk6(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-        int i2 = i - 1;
-        this.c = i2;
-        this.d = new AtomicReferenceArray(i);
-        if (i2 > 1073741823) {
-            vrb.b("Check failed.");
-            throw null;
+    public final void a(int i, long j, long j2, String str, boolean z) {
+        tk6 tk6Var;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size) {
+                tk6Var = null;
+                break;
+            }
+            Object obj = arrayList.get(i2);
+            i2++;
+            tk6Var = (tk6) obj;
+            if (tk6Var.a == j2) {
+                break;
+            }
         }
-        if ((i & i2) == 0) {
+        if (tk6Var == null) {
+            if (str.trim().isEmpty()) {
+                return;
+            }
+            tk6Var = new tk6(this, getContext(), j2);
+            TLObject b2 = ep7.s1(i).b2(j);
+            String k = b2 instanceof TLRPC.User ? muc.k((TLRPC.User) b2, true) : b2 instanceof TLRPC.Chat ? ((TLRPC.Chat) b2).title : "";
+            ld0 ld0Var = new ld0((f6c) null);
+            ld0Var.o(b2);
+            tk6Var.d.T(b2, ld0Var, null);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k);
+            spannableStringBuilder.setSpan(new wqc(cm.o()), 0, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.append((CharSequence) "  ");
+            tk6Var.x = spannableStringBuilder.length();
+            tk6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
+            arrayList.add(tk6Var);
+            addView(tk6Var, zdf.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
+            while (arrayList.size() > 3) {
+                View view = (tk6) arrayList.get(0);
+                arrayList.remove(view);
+                removeView(view);
+            }
+        }
+        tk6Var.f.e(tk6Var.x, -1, str.trim());
+        tk6Var.b = z;
+        tk6Var.c = SystemClock.uptimeMillis();
+        Runnable runnable = this.h;
+        removeCallbacks(runnable);
+        if (arrayList.isEmpty()) {
             return;
         }
-        vrb.b("Check failed.");
-        throw null;
+        postDelayed(runnable, 500L);
     }
 
-    public final int a(Runnable runnable) {
-        uk6 uk6Var = this;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(uk6Var, j);
-            if ((3458764513820540928L & longVolatile) != 0) {
-                return (longVolatile & 2305843009213693952L) != 0 ? 2 : 1;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float height = getHeight();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
+                height = Math.min(height, childAt.getY() - cm.M(6.0f));
             }
-            int i = (int) (1073741823 & longVolatile);
-            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
-            int i3 = uk6Var.c;
-            if (((i2 + 2) & i3) == (i & i3)) {
-                return 1;
-            }
-            boolean z = uk6Var.b;
-            AtomicReferenceArray atomicReferenceArray = uk6Var.d;
-            if (z || atomicReferenceArray.get(i2 & i3) == null) {
-                if (unsafe.compareAndSwapLong(uk6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
-                    atomicReferenceArray.set(i3 & i2, runnable);
-                    uk6 uk6Var2 = this;
-                    while ((cy.a.getLongVolatile(uk6Var2, j) & 1152921504606846976L) != 0) {
-                        uk6Var2 = uk6Var2.c();
-                        AtomicReferenceArray atomicReferenceArray2 = uk6Var2.d;
-                        int i4 = uk6Var2.c & i2;
-                        Object obj = atomicReferenceArray2.get(i4);
-                        if ((obj instanceof tk6) && ((tk6) obj).a == i2) {
-                            atomicReferenceArray2.set(i4, runnable);
-                        } else {
-                            uk6Var2 = null;
-                        }
-                        if (uk6Var2 == null) {
-                            return 0;
-                        }
-                    }
-                    return 0;
-                }
-                uk6Var = this;
-            } else {
-                int i5 = uk6Var.a;
-                if (i5 < 1024 || ((i2 - i) & 1073741823) > (i5 >> 1)) {
-                    return 1;
-                }
+        }
+        int max = Math.max(0, Math.round(getHeight() - height));
+        if (max != this.f) {
+            this.f = max;
+            Runnable runnable = this.e;
+            if (runnable != null) {
+                post(runnable);
             }
         }
     }
 
-    public final boolean b() {
-        while (true) {
-            long longVolatile = cy.a.getLongVolatile(this, g);
-            if ((longVolatile & 2305843009213693952L) != 0) {
-                return true;
-            }
-            if ((1152921504606846976L & longVolatile) != 0) {
-                return false;
-            }
-            uk6 uk6Var = this;
-            if (cy.a.compareAndSwapLong(uk6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
-                return true;
-            }
-            this = uk6Var;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    public final uk6 c() {
-        long j;
-        Unsafe unsafe;
-        while (true) {
-            Unsafe unsafe2 = cy.a;
-            long j2 = g;
-            long longVolatile = unsafe2.getLongVolatile(this, j2);
-            if ((longVolatile & 1152921504606846976L) != 0) {
-                j = longVolatile;
-                break;
-            }
-            j = 1152921504606846976L | longVolatile;
-            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
-                break;
-            }
-        }
-        while (true) {
-            Unsafe unsafe3 = cy.a;
-            long j3 = f;
-            uk6 uk6Var = (uk6) unsafe3.getObjectVolatile(this, j3);
-            if (uk6Var != null) {
-                return uk6Var;
-            }
-            uk6 uk6Var2 = new uk6(this.a << 1, this.b);
-            int i = (int) (1073741823 & j);
-            int i2 = (int) ((1152921503533105152L & j) >> 30);
-            while (true) {
-                int i3 = this.c;
-                int i4 = i & i3;
-                if (i4 == (i3 & i2)) {
-                    break;
-                }
-                Object obj = this.d.get(i4);
-                if (obj == null) {
-                    obj = new tk6(i);
-                }
-                uk6Var2.d.set(uk6Var2.c & i, obj);
-                i++;
-            }
-            cy.a.putLongVolatile(uk6Var2, g, j & (-1152921504606846977L));
-            do {
-                unsafe = cy.a;
-                if (!unsafe.compareAndSwapObject(this, f, (Object) null, uk6Var2)) {
-                }
-            } while (unsafe.getObjectVolatile(this, j3) == null);
-        }
+    public int getContentHeight() {
+        return this.f;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0043, code lost:
-    
-        return null;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object d() {
-        uk6 uk6Var = this;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(uk6Var, j);
-            if ((longVolatile & 1152921504606846976L) == 0) {
-                int i = (int) (longVolatile & 1073741823);
-                int i2 = uk6Var.c;
-                int i3 = ((int) ((1152921503533105152L & longVolatile) >> 30)) & i2;
-                int i4 = i2 & i;
-                if (i3 == i4) {
-                    break;
-                }
-                AtomicReferenceArray atomicReferenceArray = uk6Var.d;
-                Object obj = atomicReferenceArray.get(i4);
-                boolean z = uk6Var.b;
-                if (obj == null) {
-                    if (z) {
-                        break;
-                    }
-                } else {
-                    if (obj instanceof tk6) {
-                        break;
-                    }
-                    long j2 = (i + 1) & 1073741823;
-                    if (unsafe.compareAndSwapLong(uk6Var, j, longVolatile, (longVolatile & (-1073741824)) | j2)) {
-                        atomicReferenceArray.set(i4, null);
-                        return obj;
-                    }
-                    uk6Var = this;
-                    if (z) {
-                        while (true) {
-                            Unsafe unsafe2 = cy.a;
-                            long j3 = g;
-                            long longVolatile2 = unsafe2.getLongVolatile(uk6Var, j3);
-                            int i5 = (int) (longVolatile2 & 1073741823);
-                            if ((longVolatile2 & 1152921504606846976L) != 0) {
-                                uk6Var = uk6Var.c();
-                            } else {
-                                if (unsafe2.compareAndSwapLong(uk6Var, j3, longVolatile2, (longVolatile2 & (-1073741824)) | j2)) {
-                                    uk6Var.d.set(i5 & uk6Var.c, null);
-                                    uk6Var = null;
-                                } else {
-                                    continue;
-                                }
-                            }
-                            if (uk6Var == null) {
-                                return obj;
-                            }
-                        }
-                    }
-                }
-            } else {
-                return e;
-            }
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.h);
+    }
+
+    public void setOnContentHeightChanged(Runnable runnable) {
+        this.e = runnable;
     }
 }

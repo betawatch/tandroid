@@ -1,57 +1,55 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class ar2 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ir2 b;
+public final class ar2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    public final /* synthetic */ f6c e;
 
-    public /* synthetic */ ar2(ir2 ir2Var, byte b) {
-        this.a = b;
-        this.b = ir2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ar2(Context context, f6c f6cVar) {
+        super(context);
+        this.e = f6cVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        paint2.setColor(-1);
+        paint.setColor(j6c.u0(j6c.X5, f6cVar));
+        paint3.setColor(j6c.u0(j6c.fk, f6cVar));
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        ir2 ir2Var = this.b;
-        switch (b) {
-            case 0:
-                String obj = editable.toString();
-                boolean isEmpty = TextUtils.isEmpty(ir2Var.H1);
-                ir2Var.H1 = obj;
-                ir2Var.v1.h(0L, ir2Var.k1, 0L, 0L, null, false, obj, isEmpty);
-                break;
-            default:
-                ir2Var.I1 = editable.toString();
-                ir2Var.w1.h3.O(true);
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = j6c.X5;
+        f6c f6cVar = this.e;
+        int u0 = j6c.u0(i, f6cVar);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        int u02 = j6c.u0(j6c.fk, f6cVar);
+        Paint paint2 = this.c;
+        paint2.setColor(u02);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+        rectF.inset(cm.M(1.33f), cm.M(1.33f));
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
+        rectF.inset(cm.O(4.67f), cm.O(9.066f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
     }
 }

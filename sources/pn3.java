@@ -1,59 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class pn3 extends AnimatorListenerAdapter {
+public final /* synthetic */ class pn3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hh9 b;
-    public final /* synthetic */ ki3 c;
-    public final /* synthetic */ nk3 d;
+    public final /* synthetic */ qn3 b;
+    public final /* synthetic */ View c;
 
-    public /* synthetic */ pn3(nk3 nk3Var, hh9 hh9Var, ki3 ki3Var, byte b) {
+    public /* synthetic */ pn3(qn3 qn3Var, View view, byte b) {
         this.a = b;
-        this.d = nk3Var;
-        this.b = hh9Var;
-        this.c = ki3Var;
+        this.b = qn3Var;
+        this.c = view;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(boolean z) {
         byte b = this.a;
-        hh9 hh9Var = this.b;
-        nk3 nk3Var = this.d;
-        ki3 ki3Var = this.c;
+        View view = this.c;
+        qn3 qn3Var = this.b;
         switch (b) {
             case 0:
-                animator.removeAllListeners();
-                ki3Var.setClipProgress(0.0f);
-                ki3Var.setElevation(0.0f);
-                nk3Var.d(hh9Var);
-                nk3Var.x.remove(hh9Var);
-                nk3Var.A();
+                if (view instanceof yl3) {
+                    qn3Var.S0.I0.i((yl3) view, false);
+                    if (z) {
+                        cm.g3(new vc((byte) 28), 500L);
+                        break;
+                    }
+                }
                 break;
             default:
-                animator.removeAllListeners();
-                ki3Var.setClipProgress(0.0f);
-                ki3Var.setElevation(0.0f);
-                nk3Var.d(hh9Var);
-                nk3Var.x.remove(hh9Var);
-                nk3Var.A();
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        nk3 nk3Var = this.d;
-        switch (b) {
-            case 0:
-                nk3Var.y();
-                break;
-            default:
-                nk3Var.y();
+                if (view instanceof yl3) {
+                    qn3Var.S0.I0.i((yl3) view, false);
+                    if (z) {
+                        cm.g3(new vc((byte) 28), 500L);
+                        break;
+                    }
+                }
                 break;
         }
     }

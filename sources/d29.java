@@ -1,128 +1,123 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class d29 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e29 b;
+    public final /* synthetic */ f29 b;
 
-    public /* synthetic */ d29(e29 e29Var, byte b) {
+    public /* synthetic */ d29(f29 f29Var, byte b) {
         this.a = b;
-        this.b = e29Var;
+        this.b = f29Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
-    
-        if (r2.getHeight() == r4.b.getHeight()) goto L41;
-     */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        byte b;
-        z39[] z39VarArr;
-        byte b2 = this.a;
-        e29 e29Var = this.b;
-        switch (b2) {
+        byte b = this.a;
+        byte b2 = 0;
+        f29 f29Var = this.b;
+        switch (b) {
             case 0:
-                synchronized (e29Var.b) {
-                    z39[] z39VarArr2 = e29Var.c;
-                    z39 z39Var = z39VarArr2[0];
-                    z39[] z39VarArr3 = e29Var.d;
-                    b = 2;
-                    z39VarArr = new z39[]{z39Var, z39VarArr3[0], z39VarArr2[1], z39VarArr3[1], z39VarArr2[2], z39VarArr3[2]};
+                f29Var.r();
+                break;
+            case 1:
+                f29Var.m(0L);
+                break;
+            case 2:
+                d29 d29Var = f29Var.O;
+                b0d b0dVar = f29Var.e;
+                if (b0dVar != null && f29Var.J != null) {
+                    long S = b0dVar.S();
+                    if (f29Var.getDuration() > 1) {
+                        float duration = S / f29Var.getDuration();
+                        if (!f29Var.J.q1) {
+                            aqb aqbVar = f29Var.d;
+                            if ((duration < aqbVar.Z || duration > aqbVar.a0) && System.currentTimeMillis() - f29Var.N > 500) {
+                                f29Var.N = System.currentTimeMillis();
+                                b0d b0dVar2 = f29Var.e;
+                                S = (long) (f29Var.d.Z * f29Var.getDuration());
+                                b0dVar2.p0(S, false);
+                                f29Var.w(true);
+                                f29Var.y(true);
+                                f29Var.J.setProgress(f29Var.e.S());
+                            }
+                        }
+                        f29Var.w(S < f29Var.M);
+                        f29Var.y(S < f29Var.M);
+                        f29Var.J.setProgress(f29Var.e.S());
+                    } else {
+                        f29Var.J.setProgress(f29Var.e.S());
+                    }
+                    if (f29Var.e.c0()) {
+                        cm.r(d29Var);
+                        cm.g3(d29Var, (long) (1000.0f / cm.r));
+                    }
+                    f29Var.M = S;
+                    break;
                 }
-                boolean z = false;
-                for (int i = 0; i < 6; i += 2) {
-                    z39 z39Var2 = z39VarArr[i];
-                    z39 z39Var3 = z39VarArr[i + 1];
-                    if (z39Var2 != null && !z39Var2.c && z39Var2.f) {
-                        z39Var2.e = true;
-                        if (z39Var3 != null) {
-                            Bitmap bitmap = z39Var3.b;
-                            if (!z39Var3.d) {
-                                if (bitmap.getWidth() == z39Var2.b.getWidth()) {
-                                    break;
-                                }
-                            }
+                break;
+            case 3:
+                d29 d29Var2 = f29Var.P;
+                if (f29Var.H != null && f29Var.e == null && f29Var.y == null && f29Var.J != null && !f29Var.i()) {
+                    long S2 = f29Var.H.S();
+                    aqb aqbVar2 = f29Var.d;
+                    if (aqbVar2 != null) {
+                        float f = S2;
+                        float f2 = aqbVar2.E;
+                        float f3 = aqbVar2.C;
+                        if ((f < f2 * f3 || f > aqbVar2.F * f3) && System.currentTimeMillis() - f29Var.N > 500) {
+                            f29Var.N = System.currentTimeMillis();
+                            b0d b0dVar3 = f29Var.H;
+                            S2 = (long) (f29Var.d.E * r3.C);
+                            b0dVar3.p0(S2, false);
                         }
-                        if (z39Var3 != null) {
-                            z39Var3.a();
-                        }
-                        z39Var3 = new z39();
-                        Bitmap createBitmap = Bitmap.createBitmap(z39Var2.b.getWidth(), z39Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
-                        z39Var3.b = createBitmap;
-                        z39Var3.a = new Canvas(createBitmap);
-                        synchronized (e29Var.b) {
-                            z39[] z39VarArr4 = e29Var.d;
-                            int i2 = 0;
-                            while (true) {
-                                z39[] z39VarArr5 = e29Var.c;
-                                if (i2 >= z39VarArr5.length) {
-                                    i2 = 0;
-                                } else if (z39VarArr5[i2] != z39Var2) {
-                                    i2++;
-                                }
-                            }
-                            z39VarArr4[i2] = z39Var3;
-                        }
-                        Bitmap bitmap2 = z39Var2.b;
-                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / uv7.J2));
-                        synchronized (e29Var.b) {
-                            if (!z39Var3.d) {
-                                z39Var3.f = false;
-                                z39Var3.b.eraseColor(0);
-                            }
-                            z39Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
-                            z39Var3.f = true;
-                            Bitmap bitmap3 = z39Var3.b;
-                            int i3 = 0;
-                            while (true) {
-                                z39[] z39VarArr6 = e29Var.c;
-                                if (i3 >= z39VarArr6.length) {
-                                    i3 = 0;
-                                } else if (z39VarArr6[i3] != z39Var2) {
-                                    i3++;
-                                }
-                            }
-                            e29Var.a(i3, bitmap3);
-                        }
-                        if (!z39Var2.d) {
-                            z39Var2.f = false;
-                            z39Var2.b.eraseColor(0);
-                        }
-                        z39Var2.e = false;
-                        if (!z39Var2.d && z39Var2.c) {
-                            z39Var2.d = true;
-                            z39Var2.b.recycle();
-                        }
-                        z = true;
+                    }
+                    f29Var.J.setProgress(S2);
+                    if (f29Var.H.c0()) {
+                        cm.r(d29Var2);
+                        cm.g3(d29Var2, (long) (1000.0f / cm.r));
+                        break;
                     }
                 }
-                if (z && e29Var.e && e29Var.h != null) {
-                    e29Var.postInvalidateOnAnimation();
+                break;
+            case 4:
+                d29 d29Var3 = f29Var.Q;
+                if (f29Var.y != null && f29Var.e == null && !f29Var.i() && f29Var.J != null) {
+                    long S3 = f29Var.y.S();
+                    aqb aqbVar3 = f29Var.d;
+                    if (aqbVar3 != null) {
+                        float f4 = S3;
+                        float f5 = aqbVar3.s0;
+                        float f6 = aqbVar3.q0;
+                        if ((f4 < f5 * f6 || f4 > aqbVar3.t0 * f6) && System.currentTimeMillis() - f29Var.N > 500) {
+                            f29Var.N = System.currentTimeMillis();
+                            b0d b0dVar4 = f29Var.y;
+                            S3 = (long) (f29Var.d.s0 * r4.q0);
+                            b0dVar4.p0(S3, false);
+                            f29Var.w(true);
+                        }
+                    }
+                    f29Var.J.setProgress(S3);
+                    if (f29Var.y.c0()) {
+                        cm.r(d29Var3);
+                        cm.g3(d29Var3, (long) (1000.0f / cm.r));
+                        break;
+                    }
                 }
-                if (e29Var.e && (e29Var.G || e29Var.I)) {
-                    bm.f3(new d29(e29Var, b));
-                    return;
-                } else {
-                    e29Var.e = false;
-                    return;
-                }
-            case 1:
-                e29Var.I = true;
-                e29Var.postInvalidateOnAnimation();
-                return;
+                break;
             default:
-                e29Var.b();
-                a49.a.postRunnable(e29Var.s);
-                return;
+                xxc xxcVar = f29Var.n;
+                if (xxcVar != null) {
+                    gn4 gn4Var = xxcVar.b;
+                    if (gn4Var != null) {
+                        gn4Var.postRunnable(new en4(gn4Var, b2));
+                    }
+                    xxcVar.a = null;
+                    f29Var.removeView(f29Var.n);
+                    f29Var.n = null;
+                    break;
+                }
+                break;
         }
     }
 }

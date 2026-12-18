@@ -1,38 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class w05 extends xb1 implements v05, y86 {
+    private final int arity;
+    private final int flags;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class w05 extends View {
-    public final /* synthetic */ b15 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w05(b15 b15Var, Context context) {
-        super(context);
-        this.a = b15Var;
+    public w05(int i, Object obj, Class cls, String str, String str2, int i2) {
+        super(obj, cls, str, str2, (i2 & 1) == 1);
+        this.arity = i;
+        this.flags = 0;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int size = View.MeasureSpec.getSize(i);
-        Object obj = b15.N1;
-        b15 b15Var = this.a;
-        ArrayList arrayList = b15Var.j1;
-        cv cvVar = b15Var.q1;
-        int measuredHeight = cvVar.getMeasuredHeight();
-        int i3 = 0;
-        if (measuredHeight > 0) {
-            if (arrayList.isEmpty()) {
-                M = 0;
-            } else {
-                M = bm.M(44.0f) * (arrayList.size() + 1);
-            }
-            i3 = Math.max(0, (((measuredHeight + b15Var.C1) - cvVar.getPaddingTop()) - M) - cvVar.getPaddingBottom());
+    @Override // xb1
+    public w86 computeReflected() {
+        po9.a.getClass();
+        return this;
+    }
+
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        setMeasuredDimension(size, i3);
+        if (obj instanceof w05) {
+            w05 w05Var = (w05) obj;
+            return getName().equals(w05Var.getName()) && getSignature().equals(w05Var.getSignature()) && this.flags == w05Var.flags && this.arity == w05Var.arity && j36.a(getBoundReceiver(), w05Var.getBoundReceiver()) && j36.a(getOwner(), w05Var.getOwner());
+        }
+        if (obj instanceof y86) {
+            return obj.equals(compute());
+        }
+        return false;
+    }
+
+    @Override // v05
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override // xb1
+    public y86 getReflected() {
+        w86 compute = compute();
+        if (compute != this) {
+            return (y86) compute;
+        }
+        throw new u13("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+    }
+
+    public int hashCode() {
+        return getSignature().hashCode() + ((getName().hashCode() + (getOwner() == null ? 0 : getOwner().hashCode() * 31)) * 31);
+    }
+
+    @Override // y86
+    public boolean isExternal() {
+        return getReflected().isExternal();
+    }
+
+    @Override // y86
+    public boolean isInfix() {
+        return getReflected().isInfix();
+    }
+
+    @Override // y86
+    public boolean isInline() {
+        return getReflected().isInline();
+    }
+
+    @Override // y86
+    public boolean isOperator() {
+        return getReflected().isOperator();
+    }
+
+    @Override // y86
+    public boolean isSuspend() {
+        return getReflected().isSuspend();
+    }
+
+    public String toString() {
+        w86 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        if ("<init>".equals(getName())) {
+            return "constructor (Kotlin reflection is not available)";
+        }
+        return "function " + getName() + " (Kotlin reflection is not available)";
     }
 }

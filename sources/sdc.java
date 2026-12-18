@@ -1,23 +1,32 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class sdc extends bec {
-    public final /* synthetic */ oo1 P1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sdc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, oo1 oo1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = oo1Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum sdc extends lfc {
+    public sdc() {
+        super("ScriptDataDoubleEscapedDash", 29);
     }
 
-    @Override // bec, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        char d = qm1Var.d();
+        qdc qdcVar = lfc.V;
+        if (d == 0) {
+            vccVar.m(this);
+            vccVar.f((char) 65533);
+            vccVar.c = qdcVar;
+        } else if (d == '-') {
+            vccVar.f(d);
+            vccVar.c = lfc.X;
+        } else if (d == '<') {
+            vccVar.f(d);
+            vccVar.c = lfc.Y;
+        } else if (d != 65535) {
+            vccVar.f(d);
+            vccVar.c = qdcVar;
+        } else {
+            vccVar.l(this);
+            vccVar.c = lfc.a;
+        }
     }
 }

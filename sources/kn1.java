@@ -1,85 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
-import java.util.ArrayList;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kn1 implements Runnable {
+public final /* synthetic */ class kn1 implements yvc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ qv7 e;
+    public final /* synthetic */ zw1 b;
 
-    public /* synthetic */ kn1(gw1 gw1Var, long j, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = gw1Var;
-        this.d = j;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ kn1(zw1 zw1Var, byte b) {
+        this.a = b;
+        this.b = zw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // yvc
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = 2131751873;
-        long j = this.d;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        qv7 qv7Var = this.e;
+        zw1 zw1Var = this.b;
         switch (b) {
             case 0:
-                ((gw1) qv7Var).Z8(j, z2, z);
+                zw1Var.dc(true, false);
+                if (((Boolean) obj).booleanValue()) {
+                    zw1Var.finishFragment();
+                    break;
+                }
                 break;
             case 1:
-                iq2 iq2Var = (iq2) qv7Var;
-                String M0 = ki6.M0(2131751874, null);
-                if (z2) {
-                    i = 2131751876;
-                } else if (z) {
-                    i = 2131751875;
-                }
-                dk.s0(iq2Var, M0, ki6.M0(i, null), ki6.M0(2131745963, null), true, new cq2(iq2Var, j, (byte) 0));
+                zw1Var.wa((String) obj, false);
                 break;
             case 2:
-                ir2 ir2Var = (ir2) qv7Var;
-                Context context = ir2Var.getContext();
-                cyb cybVar = ir2Var.H0;
-                String M02 = ki6.M0(2131751874, null);
-                if (z2) {
-                    i = 2131751876;
-                } else if (z) {
-                    i = 2131751875;
-                }
-                de M = dk.M(context, cybVar, M02, ki6.M0(i, null), ki6.M0(2131745963, null), new hu((Object) ir2Var, j, (byte) 10));
-                M.show();
-                TextView textView = (TextView) M.d(-1);
-                if (textView != null) {
-                    izb.X(textView, gyb.k7, null);
+            case 10:
+                zw1Var.lc((ij7) obj);
+                break;
+            case 3:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null) {
+                    zw1Var.V1 = tL_premium_boostsStatus;
+                    zw1Var.getMessagesController().G0().b(zw1Var.o6, tL_premium_boostsStatus, new kn1(zw1Var, (byte) 4));
                     break;
                 }
+                break;
+            case 4:
+                zw1Var.W1 = (cj1) obj;
+                break;
+            case 5:
+                View view = (View) obj;
+                if (!(view instanceof bf2)) {
+                    if (!(view instanceof hn1)) {
+                        if (!(view instanceof mi2)) {
+                            if (!(view instanceof nq0)) {
+                                if (view instanceof ds0) {
+                                    view.invalidate();
+                                    break;
+                                }
+                            } else {
+                                view.invalidate();
+                                break;
+                            }
+                        } else {
+                            ((mi2) view).getTextView().setTranslationX(zw1Var.s7() / 2.0f);
+                            break;
+                        }
+                    } else {
+                        hn1 hn1Var = (hn1) view;
+                        hn1Var.H = zw1Var.V7();
+                        hn1Var.L = zw1Var.i8();
+                        int s7 = zw1Var.s7();
+                        if (hn1Var.M != s7) {
+                            hn1Var.M = s7;
+                            hn1Var.invalidate();
+                            break;
+                        }
+                    }
+                } else {
+                    bf2 bf2Var = (bf2) view;
+                    bf2Var.e7 = zw1Var.V7();
+                    bf2Var.f7 = zw1Var.i8();
+                    boolean h8 = zw1Var.h8();
+                    if (bf2Var.g7 != h8) {
+                        bf2Var.g7 = h8;
+                        zw1Var.D0.getClass();
+                        int U = RecyclerView.U(view);
+                        bf2Var.L6 = true;
+                        bf2Var.forceLayout();
+                        if (U >= 0) {
+                            zw1Var.G0.g(U);
+                        }
+                    }
+                    bf2Var.h7 = zw1Var.r7();
+                    int s72 = zw1Var.s7();
+                    if (bf2Var.i7 != s72) {
+                        bf2Var.i7 = s72;
+                        bf2Var.l4();
+                        bf2Var.invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 6:
+                Long l = (Long) obj;
+                ekc ekcVar = zw1Var.j2;
+                if (ekcVar != null) {
+                    ekcVar.k(l.longValue(), true);
+                    break;
+                }
+                break;
+            case 7:
+                if (zw1Var.getParentActivity() != null && zw1Var.fragmentView != null) {
+                    d51.b0(zw1Var).o(c51.h, zw1Var.Ka).j();
+                    break;
+                }
+                break;
+            case 8:
+                zw1Var.i0.c.add(((t7) obj).getIconView());
+                break;
+            case 9:
+                ij7 ij7Var = (ij7) obj;
+                zw1 zw1Var2 = this.b;
+                zw1Var2.B5 = ij7Var;
+                zw1Var2.K5.k.suggested_post = ij7Var.c();
+                zw1Var2.hc(true, null, zw1Var2.K5, null, null, true, 0, null, false, 0L, null, true);
                 break;
             default:
-                oj7 oj7Var = (oj7) qv7Var;
-                ArrayList arrayList = z2 ? oj7Var.o0 : oj7Var.n0;
-                if (!z) {
-                    arrayList.remove(Long.valueOf(j));
-                    break;
-                } else if (!arrayList.contains(Long.valueOf(j))) {
-                    arrayList.add(Long.valueOf(j));
-                    break;
-                }
+                int intValue = ((Integer) obj).intValue();
+                int i = zw1.Td;
+                zw1Var.Xa(intValue);
                 break;
         }
-    }
-
-    public /* synthetic */ kn1(qv7 qv7Var, boolean z, boolean z2, long j, byte b) {
-        this.a = b;
-        this.e = qv7Var;
-        this.b = z;
-        this.c = z2;
-        this.d = j;
     }
 }

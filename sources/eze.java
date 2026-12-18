@@ -1,28 +1,19 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLDisplay;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class eze {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        zu5 zu5Var = bv5.b;
-        throw new a45(str, li9.e);
+public final class eze implements j58 {
+    public static final eze a = new eze();
+
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
     }
 
-    public static boolean b(String str) {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        a("No EGL display.", !eglGetDisplay.equals(EGL14.EGL_NO_DISPLAY));
-        a("Error in eglInitialize.", EGL14.eglInitialize(eglGetDisplay, new int[1], 0, new int[1], 0));
-        int eglGetError = EGL14.eglGetError();
-        if (eglGetError == 12288) {
-            String eglQueryString = EGL14.eglQueryString(eglGetDisplay, 12373);
-            return eglQueryString != null && eglQueryString.contains(str);
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        throw new a45("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), bv5.u(Integer.valueOf(eglGetError)));
+        throw null;
     }
 }

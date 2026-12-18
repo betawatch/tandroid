@@ -1,13 +1,44 @@
 // default package
 
-import android.content.AttributionSource;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class qz {
-    public final AttributionSource a;
+public enum qz implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("platform"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("cross-platform");
 
-    public qz(AttributionSource attributionSource) {
-        this.a = attributionSource;
+    public static final Parcelable.Creator<qz> CREATOR = new ird((byte) 26);
+    public final String a;
+
+    qz(String str) {
+        this.a = str;
+    }
+
+    public static qz a(String str) {
+        for (qz qzVar : values()) {
+            if (str.equals(qzVar.a)) {
+                return qzVar;
+            }
+        }
+        throw new pz(ny6.m("Attachment ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

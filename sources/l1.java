@@ -1,84 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Typeface;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import java.util.concurrent.atomic.AtomicReference;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class l1 extends TextView {
+    public boolean a;
 
-    public /* synthetic */ l1(t1 t1Var, AtomicReference atomicReference, float f, float f2, s1 s1Var) {
-        this.d = t1Var;
-        this.e = atomicReference;
-        this.b = f;
-        this.c = f2;
-        this.f = s1Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        float f = this.c;
-        float f2 = this.b;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                t1 t1Var = (t1) frameLayout;
-                s1 s1Var = (s1) obj;
-                FrameLayout frameLayout2 = t1Var.K;
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                float floatValue = (f3.floatValue() - ((Float) ((AtomicReference) obj2).getAndSet(f3)).floatValue()) * 1000.0f * 8.0f;
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                Typeface typeface = bm.a;
-                float min = Math.min(floatValue, 250.0f);
-                while (true) {
-                    float f4 = s1Var.a;
-                    if (min <= 0.0f) {
-                        float U1 = bm.U1(f2, f, f4);
-                        t1Var.e0 = U1;
-                        if (U1 > 0.8f && frameLayout2.getBackground() == null) {
-                            frameLayout2.setBackground(t1Var.L);
-                        }
-                        t1Var.r.setAlpha(1.0f - t1Var.e0);
-                        t1Var.s.setAlpha((float) Math.pow(1.0f - t1Var.e0, 2.0d));
-                        t1Var.i();
-                        frameLayout2.invalidate();
-                        break;
-                    } else {
-                        float min2 = Math.min(min, 18.0f);
-                        float f5 = s1Var.b;
-                        float f6 = (((((-0.020170001f) * f5) + ((f4 - 1.0f) * (-3.8E-4f))) / 1.0f) * min2) + f5;
-                        s1Var.b = f6;
-                        s1Var.a = (f6 * min2) + f4;
-                        min -= min2;
-                    }
-                }
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) jo4.z(f, f2, floatValue2, f2));
-                ((vc9) obj2).setOutlineProgress(1.0f - floatValue2);
-                ((vc9) obj).setOutlineProgress(floatValue2);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.a) {
+            RectF rectF = cm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, cm.M(4.0f), cm.M(4.0f), j6c.S1);
         }
+        super.onDraw(canvas);
     }
 
-    public /* synthetic */ l1(HorizontalScrollView horizontalScrollView, float f, float f2, vc9 vc9Var, vc9 vc9Var2) {
-        this.d = horizontalScrollView;
-        this.b = f;
-        this.c = f2;
-        this.e = vc9Var;
-        this.f = vc9Var2;
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z = this.a;
+        if (motionEvent.getAction() == 0) {
+            this.a = true;
+        } else if (motionEvent.getAction() != 2) {
+            this.a = false;
+        }
+        if (z != this.a) {
+            invalidate();
+        }
+        return this.a || super.onTouchEvent(motionEvent);
     }
 }

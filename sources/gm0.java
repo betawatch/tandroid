@@ -1,124 +1,203 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.graphics.Path;
+import java.util.Random;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gm0 {
-    public ur3 a;
-    public final boolean b;
-    public final View c;
-    public final n91 d;
-    public Bitmap[] e;
-    public Bitmap[] f;
-    public Bitmap[] g;
-    public Canvas[] h;
-    public Canvas[] i;
-    public Canvas[] j;
-    public boolean k;
-    public float m;
-    public boolean n;
-    public boolean o;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
+public class gm0 {
+    public float a;
+    public float b;
+    private Path c;
+    public final Paint d;
+    public final float[] e;
+    public final float[] f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
+    public final Random m;
+    public final float n;
+    public final float o;
+    public final float p;
+    public final Matrix q;
+    public final int r;
+    public float s;
+    public float t;
     public float u;
-    public final Paint x;
-    public final cyb y;
-    public boolean l = true;
-    public boolean p = true;
-    public fm0 v = new fm0(this);
-    public final Paint w = new Paint(2);
 
-    public gm0(View view, n91 n91Var, cyb cybVar) {
-        Paint paint = new Paint();
-        this.x = paint;
-        this.b = true;
-        this.c = view;
-        this.d = n91Var;
-        this.y = cybVar;
-        paint.setColor(-16777216);
+    public gm0(int i, int i2) {
+        this.c = new Path();
+        this.d = new Paint(1);
+        this.k = new float[4];
+        this.l = new float[4];
+        this.m = new Random();
+        this.p = 1.0f;
+        this.q = new Matrix();
+        this.n = i;
+        this.o = (float) (Math.tan(3.141592653589793d / (r0 * 2.0f)) * 1.3333333333333333d);
+        this.e = new float[i];
+        this.f = new float[i];
+        this.g = new float[i];
+        this.h = new float[i];
+        this.i = new float[i];
+        this.j = new float[i];
+        for (int i3 = 0; i3 < this.n; i3++) {
+            c(this.e, this.f, i3);
+            c(this.g, this.h, i3);
+            this.i[i3] = 0.0f;
+        }
+        this.r = i2;
     }
 
-    public final void a() {
-        Bitmap[] bitmapArr = this.g;
-        if (bitmapArr == null) {
-            bitmapArr = new Bitmap[2];
-            this.g = bitmapArr;
-            this.h = new Canvas[2];
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        int i = this.r;
+        if (i >= 0 && !fk6.e(i)) {
+            return;
         }
-        if (this.e == null) {
-            this.e = new Bitmap[2];
-            this.j = new Canvas[2];
-        }
-        this.v.a = true;
-        this.v = new fm0(this);
-        for (int i = 0; i < 2; i++) {
-            n91 n91Var = this.d;
-            int measuredHeight = n91Var.getMeasuredHeight();
-            int measuredWidth = n91Var.getMeasuredWidth();
-            int M = bm.M(200.0f) + bm.m;
-            this.s = M;
-            if (i != 0) {
-                M = measuredHeight;
+        this.c.reset();
+        int i2 = 0;
+        while (true) {
+            float f3 = i2;
+            float f4 = this.n;
+            if (f3 >= f4) {
+                canvas.save();
+                canvas.drawPath(this.c, paint);
+                canvas.restore();
+                return;
             }
-            Bitmap bitmap = bitmapArr[i];
-            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != n91Var.getMeasuredWidth()) {
-                ur3 ur3Var = this.a;
-                if (ur3Var != null) {
-                    ur3Var.cleanupQueue();
+            float[] fArr = this.i;
+            float f5 = fArr[i2];
+            int i3 = i2 + 1;
+            int i4 = ((float) i3) < f4 ? i3 : 0;
+            float f6 = fArr[i4];
+            float[] fArr2 = this.e;
+            float f7 = 1.0f - f5;
+            float f8 = fArr2[i2] * f7;
+            float[] fArr3 = this.g;
+            float f9 = (fArr3[i2] * f5) + f8;
+            float f10 = 1.0f - f6;
+            float f11 = (fArr3[i4] * f6) + (fArr2[i4] * f10);
+            float[] fArr4 = this.f;
+            float f12 = fArr4[i2] * f7;
+            float[] fArr5 = this.h;
+            float f13 = (fArr5[i2] * f5) + f12;
+            float f14 = (fArr5[i4] * f6) + (fArr4[i4] * f10);
+            float max = (((Math.max(f9, f11) - Math.min(f9, f11)) / 2.0f) + Math.min(f9, f11)) * this.o * this.p;
+            Matrix matrix = this.q;
+            matrix.reset();
+            matrix.setRotate(f13, f, f2);
+            float[] fArr6 = this.k;
+            fArr6[0] = f;
+            float f15 = f2 - f9;
+            fArr6[1] = f15;
+            fArr6[2] = f + max;
+            fArr6[3] = f15;
+            matrix.mapPoints(fArr6);
+            float[] fArr7 = this.l;
+            fArr7[0] = f;
+            float f16 = f2 - f11;
+            fArr7[1] = f16;
+            fArr7[2] = f - max;
+            fArr7[3] = f16;
+            matrix.reset();
+            matrix.setRotate(f14, f, f2);
+            matrix.mapPoints(fArr7);
+            if (i2 == 0) {
+                this.c.moveTo(fArr6[0], fArr6[1]);
+            }
+            this.c.cubicTo(fArr6[2], fArr6[3], fArr7[2], fArr7[3], fArr7[0], fArr7[1]);
+            i2 = i3;
+        }
+    }
+
+    public final void b() {
+        for (int i = 0; i < this.n; i++) {
+            c(this.e, this.f, i);
+            c(this.g, this.h, i);
+            this.i[i] = 0.0f;
+        }
+    }
+
+    public final void c(float[] fArr, float[] fArr2, int i) {
+        float f = this.n;
+        float f2 = this.b;
+        float f3 = this.a;
+        Random random = this.m;
+        fArr[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f2 - f3)) + f3;
+        fArr2[i] = (((random.nextInt() % 100.0f) / 100.0f) * (360.0f / f) * 0.05f) + ((360.0f / f) * i);
+        this.j[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
+    }
+
+    public final void d(boolean z, float f) {
+        this.s = f;
+        int i = this.r;
+        if (i < 0 || fk6.e(i)) {
+            float f2 = this.s;
+            float f3 = this.t;
+            if (z) {
+                float f4 = f2 - f3;
+                if (f2 > f3) {
+                    this.u = f4 / 205.0f;
+                    return;
+                } else {
+                    this.u = f4 / 275.0f;
+                    return;
                 }
-                Bitmap[] bitmapArr2 = this.e;
-                int i2 = (int) (measuredWidth / 15.0f);
-                Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                cyb cybVar = this.y;
-                if (i == 1) {
-                    this.e[i].eraseColor(gyb.u0(gyb.X5, cybVar));
-                }
-                this.j[i] = new Canvas(this.e[i]);
-                if (i == 0) {
-                    measuredHeight = this.s;
-                }
-                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
-                this.h[i] = new Canvas(this.g[i]);
-                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
-                this.j[i].save();
-                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
-                View view = this.c;
-                Drawable background = view.getBackground();
-                if (background == null) {
-                    background = cybVar instanceof ew1 ? ((ew1) cybVar).m() : gyb.q0();
-                }
-                view.setTag(67108867, Integer.valueOf(i));
-                if (i == 0) {
-                    this.j[i].translate(0.0f, -this.u);
-                    view.draw(this.j[i]);
-                }
-                if (i == 1) {
-                    Rect bounds = background.getBounds();
-                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    background.draw(this.j[i]);
-                    background.setBounds(bounds);
-                    view.draw(this.j[i]);
-                }
-                view.setTag(67108867, null);
-                this.j[i].restore();
-                Utilities.stackBlurBitmap(this.e[i], 15);
-                Paint paint = this.w;
-                paint.setAlpha(uv7.d4);
-                if (i == 1) {
-                    this.g[i].eraseColor(gyb.u0(gyb.X5, cybVar));
-                }
-                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
+            }
+            float f5 = f2 - f3;
+            if (f2 > f3) {
+                this.u = f5 / 320.0f;
+            } else {
+                this.u = f5 / 375.0f;
             }
         }
+    }
+
+    public final void e(float f, float f2) {
+        int i = this.r;
+        if (i < 0 || fk6.e(i)) {
+            for (int i2 = 0; i2 < this.n; i2++) {
+                float[] fArr = this.i;
+                float f3 = fArr[i2];
+                float f4 = this.j[i2];
+                float f5 = (f4 * f * 8.2f * f2) + (0.8f * f4) + f3;
+                fArr[i2] = f5;
+                if (f5 >= 1.0f) {
+                    fArr[i2] = 0.0f;
+                    float[] fArr2 = this.g;
+                    this.e[i2] = fArr2[i2];
+                    float[] fArr3 = this.h;
+                    this.f[i2] = fArr3[i2];
+                    c(fArr2, fArr3, i2);
+                }
+            }
+        }
+    }
+
+    public final void f(long j) {
+        float f = this.s;
+        float f2 = this.t;
+        if (f != f2) {
+            float f3 = this.u;
+            float f4 = (j * f3) + f2;
+            this.t = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.t = f;
+                }
+            } else if (f4 < f) {
+                this.t = f;
+            }
+        }
+    }
+
+    public gm0(int i) {
+        this(i, 512);
     }
 }

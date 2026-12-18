@@ -1,8 +1,25 @@
 // default package
 
-import java.util.RandomAccess;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
 /* loaded from: classes.dex */
-public abstract class uce extends x7e implements RandomAccess {
+public abstract class uce {
+    public static final wde a = new wde();
+    public static final xde b = new xde();
+
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) vpe.l(j, obj);
+        if (list instanceof pce) {
+            unmodifiableList = ((pce) list).i();
+        } else if (wde.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        vpe.d(j, obj, unmodifiableList);
+    }
+
+    public abstract void b(x8e x8eVar, x8e x8eVar2, long j);
 }

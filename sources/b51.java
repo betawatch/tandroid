@@ -1,21 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class b51 {
-    public final Object a;
-    public final String b;
+import org.telegram.messenger.beta.R;
 
-    public b51(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public enum b51 {
+    d(R.raw.ic_download, 2, "Box", "Arrow"),
+    e(R.raw.ic_save_to_gallery, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
+    f(R.raw.ic_save_to_music, 2, "Box", "Arrow"),
+    h(R.raw.ic_save_to_gifs, 0, "gif");
 
-    public final String a() {
-        return "[" + this.b + ", " + e51.i(this.a.getClass()) + "]";
-    }
+    public final int a;
+    public final String[] b;
+    public final byte c;
 
-    public final String toString() {
-        return a();
+    /* JADX WARN: Multi-variable type inference failed */
+    b51(int i, int i2, String... strArr) {
+        this.a = i;
+        this.c = i2;
+        this.b = strArr;
     }
 }

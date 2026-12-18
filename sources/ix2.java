@@ -1,103 +1,82 @@
 // default package
 
-import android.content.ContentValues;
+import android.content.ContentResolver;
 import android.net.Uri;
-import org.telegram.messenger.GcmPushListenerService;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.SmsReceiver;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ix2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class ix2 implements nyd {
+    public String a;
 
-    public /* synthetic */ ix2(abd abdVar, String str) {
-        this.a = (byte) 9;
-        this.b = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Uri parse = Uri.parse(this.b);
-                ContentValues contentValues = new ContentValues();
-                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
-                a.b.getContentResolver().update(parse, contentValues, null, null);
-                return;
-            case 1:
-                ee4.h(this.b).d(0L);
-                return;
+    public ix2(String str, byte b) {
+        switch (b) {
             case 2:
-                String str = this.b;
-                try {
-                    cg4.j().a.write(cg4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
-                    cg4.j().a.flush();
-                    return;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return;
-                }
-            case 3:
-                String str2 = this.b;
-                try {
-                    cg4.j().a.write(cg4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
-                    cg4.j().a.flush();
-                    return;
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                    return;
-                }
-            case 4:
-                String str3 = this.b;
-                try {
-                    cg4.j().a.write(cg4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
-                    cg4.j().a.flush();
-                    return;
-                } catch (Exception e3) {
-                    e3.printStackTrace();
-                    if (bm.G1(e3)) {
-                        LaunchActivity.E(1);
-                        return;
-                    }
-                    return;
-                }
-            case 5:
-                String str4 = this.b;
-                int i = GcmPushListenerService.n;
-                if (o21.a) {
-                    cg4.b("Refreshed FCM token: " + str4);
-                }
-                a.v();
-                PushListenerController.sendRegistrationToServer(2, str4);
-                return;
-            case 6:
-                String str5 = this.b;
-                x95 x95Var = mze.b;
-                if (x95Var == null || !str5.equals(x95Var.d)) {
-                    return;
-                }
-                mze.b.c("STORAGE_CANCELED");
-                mze.b.e();
-                return;
-            case 7:
-                String str6 = this.b;
-                int i2 = SmsReceiver.a;
-                uv7.e().k(uv7.l4, str6);
-                return;
-            case 8:
-                bm.g(this.b);
-                return;
+                this.a = str;
+                break;
             default:
-                throw null;
+                str.getClass();
+                this.a = str;
+                break;
         }
     }
 
-    public /* synthetic */ ix2(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public static CharSequence b(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(b(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.a);
+                    sb.append(b(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            tr7.i(e);
+        }
+    }
+
+    @Override // nyd
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = nwd.g.getContentResolver();
+        Uri uri = q7g.a;
+        synchronized (q7g.class) {
+            q7g.c(contentResolver);
+            obj = q7g.k;
+        }
+        HashMap hashMap = q7g.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) q7g.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = q7g.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (q7g.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!q7g.d.matcher(b).matches()) {
+                    Log.w("Gservices", y40.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                q7g.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            q7g.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
     }
 }

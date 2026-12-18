@@ -1,8 +1,8 @@
 package androidx.car.app;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c implements fj9 {
+public final /* synthetic */ class c implements bq9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ CarAppBinder b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class c implements fj9 {
         this.b = carAppBinder;
     }
 
-    @Override // fj9
+    @Override // bq9
     public final Object a() {
         Object lambda$onAppPause$3;
         Object lambda$onAppStart$1;

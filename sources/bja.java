@@ -1,63 +1,188 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.app.Activity;
+import android.content.Context;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class bja {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+public final class bja extends k01 implements r18 {
+    public final int R1;
+    public final reb S1;
+    public final HashSet T1;
+    public final zd4 U1;
+    public final FrameLayout V1;
+    public final f71 W1;
+    public y56 X1;
+    public final y95 Y1;
+    public final y95 Z1;
+    public ksc a2;
+    public u16 b2;
+    public boolean c2;
+    public int d2;
 
-    static {
-        String str = smc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public bja(e eVar, long j, int i, l81 l81Var) {
+        super(r3, eVar, new j01(r4));
+        Activity parentActivity = eVar.getParentActivity();
+        j01 j01Var = new j01();
+        j01Var.f = 2;
+        j01Var.b = 3;
+        j01Var.g = eVar.getResourceProvider();
+        this.T1 = new HashSet();
+        this.b2 = u16.e;
+        Context context = getContext();
+        y95 y95Var = new y95();
+        this.Y1 = y95Var;
+        y95Var.a(j6c.u0(j6c.X5, this.K0));
+        jn0 jn0Var = new jn0(y95Var, y95Var, y95Var);
+        y95 y95Var2 = new y95();
+        this.Z1 = y95Var2;
+        int i2 = j6c.U6;
+        y95Var2.a(j6c.u0(i2, this.K0));
+        jn0 jn0Var2 = new jn0(y95Var2, y95Var2, y95Var2);
+        this.E1 = false;
+        this.D1 = cm.M(12.0f);
+        n0(j6c.u0(i2, this.K0));
+        O0();
+        this.R1 = i;
+        this.S1 = new reb(this.a, j, true);
+        this.n1.setActionBarMenuOnItemClick(new aja(this, this.n1.w().a(1, R.drawable.ic_ab_other), j));
+        f71 f71Var = new f71(this.K0, getContext(), true);
+        this.W1 = f71Var;
+        f71Var.i(on6.M0(2131750175, null), false, true);
+        f71Var.setEnabled(false);
+        f71Var.setStateListAnimator(null);
+        f71Var.f();
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.V1 = frameLayout;
+        int i3 = this.v0;
+        frameLayout.setPadding(i3, 0, i3, 0);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(cm.M(8.0f), cm.M(8.0f), cm.M(8.0f), cm.M(8.0f));
+        frameLayout2.addView(f71Var, zdf.c(-1.0f, -1));
+        frameLayout2.setOnClickListener(new g59(this, l81Var, (byte) 10));
+        hn0 c = jn0Var.c(frameLayout2, null, false);
+        c.q(pfe.j(this.K0));
+        c.s(cm.M(28.0f));
+        c.r(cm.M(5.0f));
+        frameLayout2.setBackground(c);
+        nkf.b(frameLayout2, 0.02f, 1.5f);
+        frameLayout.addView(frameLayout2, zdf.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        rn0 rn0Var = new rn0(jn0Var2.c(frameLayout, null, false));
+        rn0Var.b(cm.M(40.0f), true);
+        rn0Var.K = v18.w3;
+        frameLayout.setBackground(rn0Var);
+        this.b.addView(frameLayout, zdf.e(-1, -2, 80));
+        getContext();
+        zd4 zd4Var = new zd4(3, false);
+        this.U1 = zd4Var;
+        zd4Var.O = new ws0(this, (byte) 16);
+        this.m1.setPadding(cm.M(9.0f) + this.v0, 0, cm.M(9.0f) + this.v0, 0);
+        this.m1.setClipToPadding(false);
+        this.m1.setSelectorType(9);
+        this.m1.setSelectorDrawableColor(0);
+        this.m1.setLayoutManager(zd4Var);
+        this.m1.setOnItemClickListener(new fj9(this, (byte) 6));
+        this.m1.l(new xu7(this, (byte) 20));
+        pg3 pg3Var = new pg3();
+        pg3Var.m = false;
+        pg3Var.C = false;
+        pg3Var.o(i83.h);
+        pg3Var.n(350L);
+        this.m1.setItemAnimator(pg3Var);
+        this.a2.O(true);
+        v18.f(this.a).b(this, v18.J3);
+        T0();
     }
 
-    public bja(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    @Override // k01
+    public final an9 B0(bn9 bn9Var) {
+        ksc kscVar = new ksc(bn9Var, getContext(), this.a, 0, false, new zx8(this, (byte) 20), this.K0);
+        this.a2 = kscVar;
+        kscVar.r = false;
+        return kscVar;
+    }
+
+    @Override // k01
+    public final CharSequence E0() {
+        return on6.M0(2131750174, null);
+    }
+
+    public final void T0() {
+        this.m1.setPadding(cm.M(9.0f) + this.b2.a + this.v0, 0, cm.M(9.0f) + this.b2.c + this.v0, this.b2.d);
+        u16 u16Var = this.b2;
+        int i = u16Var.a;
+        int i2 = this.v0;
+        int i3 = u16Var.c + i2;
+        int i4 = u16Var.d;
+        this.V1.setPadding(i + i2, 0, i3, i4);
+    }
+
+    @Override // jz0
+    public final cod U(cod codVar) {
+        this.b2 = cm.I0(codVar, false);
+        T0();
+        return cod.b;
+    }
+
+    public final boolean U0() {
+        bn9 bn9Var = this.m1;
+        if (bn9Var != null && bn9Var.K) {
+            for (int i = 0; i < bn9Var.getChildCount(); i++) {
+                if (bn9Var.getChildAt(i) instanceof js4) {
+                    return true;
+                }
+            }
         }
-        o7f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
+        return false;
     }
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
+    @Override // r18
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ksc kscVar;
+        if (i != v18.J3 || (kscVar = this.a2) == null) {
+            return;
         }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        kscVar.O(true);
+        if (U0()) {
+            this.S1.a();
         }
-        if (!(obj instanceof bja)) {
-            return false;
+    }
+
+    @Override // jz0, android.app.Dialog, android.content.DialogInterface, uh0
+    public final void dismiss() {
+        v18.f(this.a).n(this, v18.J3);
+        super.dismiss();
+    }
+
+    @Override // jz0
+    public final void k0() {
+        super.k0();
+        try {
+            y95 y95Var = this.Y1;
+            if (y95Var != null) {
+                y95Var.a(j6c.u0(j6c.X5, this.K0));
+            }
+            y95 y95Var2 = this.Z1;
+            if (y95Var2 != null) {
+                y95Var2.a(j6c.u0(j6c.U6, this.K0));
+            }
+            int u0 = j6c.u0(j6c.U6, this.K0);
+            if (this.c2 && u0 == this.d2) {
+                return;
+            }
+            this.c2 = true;
+            this.d2 = u0;
+            n0(u0);
+        } catch (Exception e) {
+            pj4.g(e, true);
         }
-        bja bjaVar = (bja) obj;
-        return this.a == bjaVar.a && Objects.equals(this.b, bjaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public bja(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
     }
 }

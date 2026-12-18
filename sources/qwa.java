@@ -1,66 +1,72 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
 import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class qwa extends pwa {
-    public Activity U;
-    public final Rect V;
-    public int W;
-    public boolean a0;
+public final /* synthetic */ class qwa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m0b b;
 
-    public qwa(Context context, Activity activity) {
-        super(context, null);
-        this.V = new Rect();
-        setActivity(activity);
+    public /* synthetic */ qwa(m0b m0bVar, byte b) {
+        this.a = b;
+        this.b = m0bVar;
     }
 
-    @Override // pwa
-    public int J() {
-        View rootView = getRootView();
-        Rect rect = this.V;
-        getWindowVisibleDisplayFrame(rect);
-        if (this.a0) {
-            return ((rootView.getHeight() - (rect.top != 0 ? bm.m : 0)) - bm.r1(rootView)) - (rect.bottom - rect.top);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        m0b m0bVar = this.b;
+        switch (b) {
+            case 0:
+                int closestTab = m0bVar.getClosestTab();
+                y56 K = y56.K(m0bVar.i1, view);
+                K.Q = false;
+                if (m0bVar.L(closestTab, new it8(K, (byte) 17))) {
+                    if (closestTab == 13 || closestTab == 11) {
+                        K.d0(0.0f, -cm.M(52.0f));
+                    } else {
+                        K.q0 = true;
+                    }
+                    K.s = (short) 0;
+                    K.c0();
+                    break;
+                }
+                break;
+            case 1:
+                g3b g3bVar = m0bVar.h;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = g3bVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+                }
+                if (m0bVar.L(m0bVar.getClosestTab(), new pf9(m0bVar, (byte) 10))) {
+                    g3bVar.U(null, null);
+                    break;
+                }
+                break;
+            case 2:
+                m0bVar.E(true);
+                break;
+            case 3:
+                if (m0bVar.h0.getAlpha() >= 0.1f) {
+                    mxa mxaVar = m0bVar.O;
+                    if (mxaVar != null && mxaVar.h()) {
+                        mxaVar.j();
+                    }
+                    pxa pxaVar = m0bVar.P;
+                    if (pxaVar != null && pxaVar.f) {
+                        m0bVar.v1(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                e eVar = m0bVar.i1;
+                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
+                qtb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                break;
         }
-        int height = (this.U.getWindow().getDecorView().getHeight() - bm.r1(rootView)) - rootView.getBottom();
-        if (height <= Math.max(bm.M(10.0f), bm.m)) {
-            return 0;
-        }
-        return height;
-    }
-
-    @Override // pwa
-    public void K() {
-        if (this.n == null && this.r.isEmpty()) {
-            return;
-        }
-        this.W = J();
-        Point point = bm.q;
-        post(new kc8((byte) 13, (Object) this, point.x > point.y));
-    }
-
-    @Override // pwa
-    public int getKeyboardHeight() {
-        return this.W;
-    }
-
-    @Override // pwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        K();
-    }
-
-    public void setActivity(Activity activity) {
-        this.U = activity;
-    }
-
-    public void setWithoutWindow(boolean z) {
-        this.a0 = z;
     }
 }

@@ -1,35 +1,28 @@
 // default package
 
-import android.support.v4.media.session.MediaSessionCompat$Token;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
 public final class j01 {
-    public final boolean a;
-    public final int b;
+    public boolean a;
+    public int b;
     public boolean c;
     public boolean d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+    public boolean e;
+    public int f;
+    public f6c g;
 
-    public j01(yub yubVar, int i, j01 j01Var, jh3 jh3Var, boolean z) {
-        this.c = true;
-        this.d = false;
-        this.e = yubVar;
-        this.b = i;
-        this.a = z;
-        this.f = j01Var;
-        this.g = jh3Var;
+    public j01(j01 j01Var) {
+        this.a = j01Var.a;
+        this.b = j01Var.b;
+        this.c = j01Var.c;
+        this.d = j01Var.d;
+        this.e = j01Var.e;
+        this.f = j01Var.f;
+        this.g = j01Var.g;
     }
 
-    public j01(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = i;
-        this.f = str;
-        this.g = str2;
-        this.e = mediaSessionCompat$Token;
-        this.c = z2;
-        this.d = z3;
+    public j01() {
+        this.b = 1;
+        this.f = 1;
     }
 }

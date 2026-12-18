@@ -1,132 +1,112 @@
 // default package
 
-import java.io.Serializable;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class yg0 implements qz2, n03, Serializable {
-    private final qz2 completion;
+public abstract class yg0 implements g40 {
+    public c40 b;
+    public c40 c;
+    public c40 d;
+    public c40 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
 
-    public yg0(qz2 qz2Var) {
-        this.completion = qz2Var;
+    public yg0() {
+        ByteBuffer byteBuffer = g40.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        c40 c40Var = c40.e;
+        this.d = c40Var;
+        this.e = c40Var;
+        this.b = c40Var;
+        this.c = c40Var;
     }
 
-    public qz2 create(qz2 qz2Var) {
-        qz2Var.getClass();
-        throw new UnsupportedOperationException("create(Continuation) has not been overridden");
+    public c40 a(c40 c40Var) {
+        if (c40Var.c == 2) {
+            return c40Var.a == -1 ? c40.e : c40Var;
+        }
+        throw new f40(c40Var);
     }
 
-    public n03 getCallerFrame() {
-        qz2 qz2Var = this.completion;
-        if (qz2Var instanceof n03) {
-            return (n03) qz2Var;
-        }
-        return null;
+    @Override // g40
+    public boolean c() {
+        return this.h && this.g == g40.a;
     }
 
-    public final qz2 getCompletion() {
-        return this.completion;
+    @Override // g40
+    public ByteBuffer d() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = g40.a;
+        return byteBuffer;
     }
 
-    public StackTraceElement getStackTraceElement() {
-        int i;
-        String str;
-        Method method;
-        Object invoke;
-        Method method2;
-        Object invoke2;
-        bc3 bc3Var = (bc3) getClass().getAnnotation(bc3.class);
-        String str2 = null;
-        if (bc3Var == null) {
-            return null;
-        }
-        int v = bc3Var.v();
-        if (v > 1) {
-            throw new IllegalStateException(("Debug metadata version mismatch. Expected: 1, got " + v + ". Please update the Kotlin standard library.").toString());
-        }
-        try {
-            Field declaredField = getClass().getDeclaredField("label");
-            declaredField.setAccessible(true);
-            Object obj = declaredField.get(this);
-            Integer num = obj instanceof Integer ? (Integer) obj : null;
-            i = (num != null ? num.intValue() : 0) - 1;
-        } catch (Exception unused) {
-            i = -1;
-        }
-        int i2 = i >= 0 ? bc3Var.l()[i] : -1;
-        qn7 qn7Var = sqd.b;
-        qn7 qn7Var2 = sqd.a;
-        if (qn7Var == null) {
-            try {
-                qn7 qn7Var3 = new qn7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                sqd.b = qn7Var3;
-                qn7Var = qn7Var3;
-            } catch (Exception unused2) {
-                sqd.b = qn7Var2;
-                qn7Var = qn7Var2;
-            }
-        }
-        if (qn7Var != qn7Var2 && (method = qn7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = qn7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-            Method method3 = qn7Var.c;
-            Object invoke3 = method3 != null ? method3.invoke(invoke2, null) : null;
-            if (invoke3 instanceof String) {
-                str2 = (String) invoke3;
-            }
-        }
-        if (str2 == null) {
-            str = bc3Var.c();
+    @Override // g40
+    public final void e(e40 e40Var) {
+        this.g = g40.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        b();
+    }
+
+    @Override // g40
+    public final c40 g(c40 c40Var) {
+        this.d = c40Var;
+        this.e = a(c40Var);
+        return isActive() ? this.e : c40.e;
+    }
+
+    @Override // g40
+    public final void h() {
+        this.h = true;
+        j();
+    }
+
+    @Override // g40
+    public boolean isActive() {
+        return this.e != c40.e;
+    }
+
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
         } else {
-            str = str2 + '/' + bc3Var.c();
+            this.f.clear();
         }
-        return new StackTraceElement(str, bc3Var.m(), bc3Var.f(), i2);
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
     }
 
-    public Object invokeSuspend(Object obj) {
-        e9f.b(obj);
-        return qjc.a;
+    @Override // g40
+    public final void reset() {
+        ByteBuffer byteBuffer = g40.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        c40 c40Var = c40.e;
+        this.d = c40Var;
+        this.e = c40Var;
+        this.b = c40Var;
+        this.c = c40Var;
+        k();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // qz2
-    public final void resumeWith(Object obj) {
-        while (true) {
-            yg0 yg0Var = this;
-            qz2 qz2Var = yg0Var.completion;
-            qz2Var.getClass();
-            try {
-                obj = yg0Var.invokeSuspend(obj);
-                if (obj == m03.a) {
-                    return;
-                }
-            } catch (Throwable th) {
-                obj = new dn9(th);
-            }
-            yg0Var.releaseIntercepted();
-            if (!(qz2Var instanceof yg0)) {
-                qz2Var.resumeWith(obj);
-                return;
-            }
-            this = qz2Var;
-        }
+    public void b() {
     }
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder("Continuation at ");
-        Object stackTraceElement = getStackTraceElement();
-        if (stackTraceElement == null) {
-            stackTraceElement = getClass().getName();
-        }
-        sb.append(stackTraceElement);
-        return sb.toString();
+    public void j() {
     }
 
-    public qz2 create(Object obj, qz2 qz2Var) {
-        qz2Var.getClass();
-        throw new UnsupportedOperationException("create(Any?;Continuation) has not been overridden");
+    public void k() {
     }
 
-    public void releaseIntercepted() {
+    @Override // g40
+    public long i(long j) {
+        return j;
     }
 }

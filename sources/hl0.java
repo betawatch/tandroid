@@ -1,71 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.TLObject;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class hl0 extends sva {
-    public final Context r;
-    public final int s;
+public class hl0 extends h2d {
+    public Executor b;
+    public wee c;
+    public dl0 d;
+    public cl0 e;
+    public p60 f;
+    public o97 g;
+    public gl0 h;
+    public String i;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public ew7 p;
+    public ew7 q;
+    public ew7 r;
+    public ew7 s;
+    public ew7 t;
+    public ew7 v;
+    public ew7 x;
+    public ew7 y;
+    public byte j = 0;
+    public boolean u = true;
+    public int w = 0;
 
-    public hl0(Context context) {
-        super(new nc3[1], new fl0[1]);
-        this.r = context;
-        this.s = -1;
-    }
-
-    @Override // sva
-    public final pc3 g() {
-        return new fl0(this);
-    }
-
-    @Override // ic3
-    public final String getName() {
-        return "BitmapFactoryImageDecoder";
-    }
-
-    @Override // sva
-    public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
-        fl0 fl0Var = (fl0) pc3Var;
-        ByteBuffer byteBuffer = nc3Var.c;
-        byteBuffer.getClass();
-        o7f.p(byteBuffer.hasArray());
-        o7f.f(byteBuffer.arrayOffset() == 0);
-        try {
-            int i = this.s;
-            if (i == -1) {
-                Context context = this.r;
-                if (context != null) {
-                    Point y = smc.y(context);
-                    int i2 = y.x;
-                    int i3 = y.y;
-                    is4 is4Var = nc3Var.a;
-                    if (is4Var != null) {
-                        int i4 = is4Var.V;
-                        if (i4 != -1) {
-                            i2 *= i4;
-                        }
-                        int i5 = is4Var.W;
-                        if (i5 != -1) {
-                            i3 *= i5;
-                        }
-                    }
-                    i = (Math.max(i2, i3) << 1) - 1;
-                } else {
-                    i = TLObject.FLAG_12;
-                }
-            }
-            fl0Var.a = fz.h(byteBuffer.remaining(), i, byteBuffer.array());
-            fl0Var.timeUs = nc3Var.e;
-            return null;
-        } catch (y68 e) {
-            return new rs5("Could not decode image data with BitmapFactory.", e);
-        } catch (IOException e2) {
-            return new rs5(e2);
+    public static void f(ew7 ew7Var, Object obj) {
+        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+            ew7Var.i(obj);
+        } else {
+            ew7Var.g(obj);
         }
+    }
+
+    public final int c() {
+        dl0 dl0Var = this.d;
+        if (dl0Var != null) {
+            return bee.a(dl0Var, this.e);
+        }
+        return 0;
+    }
+
+    public final void d(int i) {
+        ew7 ew7Var = this.x;
+        if (ew7Var == null) {
+            ew7Var = new ew7();
+            this.x = ew7Var;
+        }
+        f(ew7Var, Integer.valueOf(i));
+    }
+
+    public final void e(boolean z) {
+        ew7 ew7Var = this.t;
+        if (ew7Var == null) {
+            ew7Var = new ew7();
+            this.t = ew7Var;
+        }
+        f(ew7Var, Boolean.valueOf(z));
     }
 }

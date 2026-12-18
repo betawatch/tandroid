@@ -1,41 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class mnf extends puf {
-    private static final mnf zzb;
-    private int zzd;
-    private xuf zze = lwf.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
-
-    static {
-        mnf mnfVar = new mnf();
-        zzb = mnfVar;
-        puf.e(mnf.class, mnfVar);
-    }
-
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class mnf {
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
         }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", pmf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case v18.u0 /* 58 */:
+                    case v18.v0 /* 59 */:
+                    case v18.w0 /* 60 */:
+                    case v18.x0 /* 61 */:
+                    case v18.y0 /* 62 */:
+                    case v18.z0 /* 63 */:
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case v18.b1 /* 91 */:
+                            case v18.c1 /* 92 */:
+                            case v18.d1 /* 93 */:
+                                break;
+                            default:
+                        }
+                }
+            }
+            return false;
         }
-        if (i2 == 3) {
-            return new mnf();
-        }
-        if (i2 == 4) {
-            return new poe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return true;
     }
 }

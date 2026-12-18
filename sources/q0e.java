@@ -1,7 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class q0e {
-    public static final yb4[] a = {new yb4("name_ulr_private", 1), new yb4("name_sleep_segment_request", 1), new yb4("get_last_activity_feature_id", 1), new yb4("support_context_feature_id", 1), new yb4("get_current_location", 2), new yb4("get_last_location_with_request", 1), new yb4("set_mock_mode_with_callback", 1), new yb4("set_mock_location_with_callback", 1), new yb4("inject_location_with_callback", 1), new yb4("location_updates_with_callback", 1), new yb4("use_safe_parcelable_in_intents", 1)};
+    public static final cv3 a = new cv3("COMPLETING_ALREADY", (byte) 3);
+    public static final cv3 b = new cv3("COMPLETING_WAITING_CHILDREN", (byte) 3);
+    public static final cv3 c = new cv3("COMPLETING_RETRY", (byte) 3);
+    public static final cv3 d = new cv3("TOO_LATE_TO_CANCEL", (byte) 3);
+    public static final cv3 e = new cv3("SEALED", (byte) 3);
+    public static final k84 f = new k84(false);
+    public static final k84 g = new k84(true);
+
+    public static final Object a(Object obj) {
+        p06 p06Var = obj instanceof p06 ? (p06) obj : null;
+        return p06Var != null ? p06Var.a : obj;
+    }
 }

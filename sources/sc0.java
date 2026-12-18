@@ -1,39 +1,42 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class sc0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+public final /* synthetic */ class sc0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ id0 b;
 
-    public final sc0 a() {
-        sc0 sc0Var = new sc0();
-        sc0Var.c = this.c;
-        sc0Var.d = this.d;
-        sc0Var.e = this.e;
-        sc0Var.f = this.f;
-        sc0Var.b = this.b;
-        return sc0Var;
+    public /* synthetic */ sc0(id0 id0Var, byte b) {
+        this.a = b;
+        this.b = id0Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        id0 id0Var = this.b;
+        switch (b) {
+            case 0:
+                if (!id0Var.W) {
+                    if (id0Var.Q <= 0.0f) {
+                        id0Var.u0(!id0Var.a.w, true, false);
+                        break;
+                    } else {
+                        if (id0Var.P != null) {
+                            id0Var.I = 1.0f;
+                            id0Var.J = true;
+                        }
+                        cm.w1(id0Var.fragmentView);
+                        break;
+                    }
+                }
+                break;
+            default:
+                id0Var.getClass();
+                id0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
+                break;
         }
-        if (!(obj instanceof sc0)) {
-            return false;
-        }
-        sc0 sc0Var = (sc0) obj;
-        return this.c == sc0Var.c && this.d == sc0Var.d && this.e == sc0Var.e && this.f == sc0Var.f;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
     }
 }

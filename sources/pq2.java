@@ -1,79 +1,169 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class pq2 extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public class pq2 extends Drawable implements Drawable.Callback {
+    public Drawable a;
+    public final Drawable b;
+    public final int c;
+    public final int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public int s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    static {
-        jic.h(new pq2());
+    public pq2(Drawable drawable, Drawable drawable2, int i, int i2) {
+        this.a = drawable;
+        this.b = drawable2;
+        this.c = i;
+        this.d = i2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        qq2 qq2Var = (qq2) view;
-        oq2 oq2Var = (oq2) kicVar.H;
-        TLRPC.User user = oq2Var.b;
-        long j = oq2Var.a;
-        nq2 nq2Var = (nq2) kicVar.I;
-        boolean z2 = oq2Var.c;
-        boolean z3 = !kicVar.j;
-        int i = qq2.I;
-        TextView textView = qq2Var.d;
-        qq2Var.F = nq2Var;
-        qq2Var.G = j;
-        qq2Var.H = user.id;
-        int i2 = qq2Var.b;
-        TLRPC.Chat M0 = oj7.s1(i2).M0(Long.valueOf(-j));
-        TLRPC.User X1 = oj7.s1(i2).X1(Long.valueOf(j));
-        qq2Var.f.setText(si3.k(ilc.t0, j));
-        qq2Var.h.setText(bm.P2(ki6.a0(null, null, X1 != null ? 2131751857 : bf2.V(M0) ? 2131751856 : 2131751855, si3.t(user)), gyb.Rl, null, new vc((byte) 10), false));
-        if (X1 != null) {
-            textView.setVisibility(8);
-        } else if (M0 == null || M0.participants_count <= 0) {
-            textView.setVisibility(8);
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
-            spannableStringBuilder.setSpan(qq2Var.s, 0, 1, 33);
-            long j2 = M0.participants_count;
-            spannableStringBuilder.append((CharSequence) (j2 < 1000000 ? ki6.E(j2, ',') : bm.p0((int) j2, 1000000)));
-            textView.setText(spannableStringBuilder);
-            textView.setVisibility(0);
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(this.y, 0.0f);
+        if (this.r) {
+            Rect bounds = getBounds();
+            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
         }
-        TextView textView2 = qq2Var.n;
-        if (z2) {
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(8);
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.draw(canvas);
         }
-        qq2Var.y = z3;
-        mf0 mf0Var = qq2Var.c;
-        if (X1 != null) {
-            mf0Var.g(X1, new ad0(0, X1));
-        } else {
-            mf0Var.g(M0, new ad0(M0));
+        Drawable drawable2 = this.b;
+        if (drawable2 != null) {
+            boolean z = this.x;
+            int i = this.d;
+            int i2 = this.c;
+            if (z) {
+                Rect bounds2 = getBounds();
+                if (i2 != 0) {
+                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
+                } else {
+                    drawable2.setBounds(bounds2);
+                }
+            } else if (this.e != 0) {
+                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
+                int centerY = getBounds().centerY();
+                int i3 = this.f;
+                int i4 = (centerY - (i3 / 2)) + i + this.w;
+                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
+            } else {
+                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
+                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
+                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
+            }
+            drawable2.draw(canvas);
         }
-        qq2Var.e.g(user, new ad0(0, user));
+        canvas.restore();
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        qq2 qq2Var = new qq2(i, cybVar, context);
-        qq2Var.setLayoutParams(new tg9(-1, -2));
-        qq2Var.setClickable(false);
-        return qq2Var;
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        return this.b.getConstantState();
     }
 
-    @Override // jic
-    public final boolean e(kic kicVar, kic kicVar2) {
-        oq2 oq2Var = (oq2) kicVar.H;
-        oq2 oq2Var2 = (oq2) kicVar2.H;
-        return oq2Var.a == oq2Var2.a && si3.d(oq2Var.b) == si3.d(oq2Var2.b);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getMinimumHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getMinimumWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int[] getState() {
+        return this.b.getState();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.b.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.b.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setState(int[] iArr) {
+        this.b.setState(iArr);
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    public pq2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
     }
 }

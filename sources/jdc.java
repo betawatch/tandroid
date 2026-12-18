@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class jdc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public enum jdc extends lfc {
+    public jdc() {
+        super("ScriptDataEscaped", 21);
+    }
+
+    @Override // lfc
+    public final void c(vcc vccVar, qm1 qm1Var) {
+        if (qm1Var.j()) {
+            vccVar.l(this);
+            vccVar.c = lfc.a;
+            return;
+        }
+        char i = qm1Var.i();
+        if (i == 0) {
+            vccVar.m(this);
+            qm1Var.a();
+            vccVar.f((char) 65533);
+        } else if (i == '-') {
+            vccVar.f('-');
+            vccVar.a(lfc.P);
+        } else if (i != '<') {
+            vccVar.h(qm1Var.g('-', '<', 0));
+        } else {
+            vccVar.a(lfc.R);
+        }
+    }
 }

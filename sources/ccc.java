@@ -1,23 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class ccc {
-    public lf3 a;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public boolean k;
-    public bcc m;
-    public boolean o;
-    public long p;
-    public boolean q;
-    public long[] f = new long[0];
-    public int[] g = new int[0];
-    public int[] h = new int[0];
-    public long[] i = new long[0];
-    public boolean[] j = new boolean[0];
-    public boolean[] l = new boolean[0];
-    public final v68 n = new v68();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class ccc extends bf2 {
+    private final Path qe;
+    public final Paint re;
+    public final /* synthetic */ int se;
+    public final /* synthetic */ int te;
+    public final /* synthetic */ int ue;
+    public final /* synthetic */ ecc ve;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ccc(ecc eccVar, Context context, int i, f6c f6cVar, int i2, int i3, int i4) {
+        super(context, i, false, null, f6cVar);
+        this.ve = eccVar;
+        this.se = i2;
+        this.te = i3;
+        this.ue = i4;
+        this.qe = new Path();
+        this.re = new Paint(1);
+    }
+
+    @Override // bf2
+    public final void i1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        super.i1(canvas);
+    }
+
+    @Override // bf2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int f2 = f2(this.se);
+        float X1 = X1(f2);
+        float W1 = W1(f2);
+        RectF rectF = cm.P;
+        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
+        this.qe.rewind();
+        this.qe.addRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.re;
+        paint.setColor(0);
+        paint.setShadowLayer(cm.M(2.0f), 0.0f, cm.M(0.66f), j6c.p1(this.ve.y * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), paint);
+        canvas.clipPath(this.qe);
+        c1(canvas);
+        canvas.restore();
+    }
+
+    @Override // bf2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.te, this.ue);
+    }
+
+    @Override // bf2, android.view.View
+    public final void setPressed(boolean z) {
+    }
 }

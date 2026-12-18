@@ -1,131 +1,131 @@
 // default package
 
-import android.os.Build;
 import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.WorkSource;
-import com.google.android.gms.location.LocationRequest;
-import java.util.ArrayList;
+import android.os.RemoteException;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class f4e extends c4 {
-    public static final Parcelable.Creator<f4e> CREATOR = new dwd((byte) 28);
-    public final LocationRequest a;
+public final /* synthetic */ class f4e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v4e b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x008a  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00b2  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x006a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public f4e(LocationRequest locationRequest, ArrayList arrayList, boolean z, boolean z2, String str, boolean z3, boolean z4, String str2, long j) {
-        x2e x2eVar;
-        long j2;
-        int i = locationRequest.a;
-        long j3 = locationRequest.b;
-        long j4 = locationRequest.c;
-        long j5 = locationRequest.d;
-        long j6 = locationRequest.e;
-        int i2 = locationRequest.f;
-        float f = locationRequest.h;
-        boolean z5 = locationRequest.n;
-        long j7 = locationRequest.r;
-        boolean z6 = z5;
-        int i3 = locationRequest.s;
-        int i4 = locationRequest.w;
-        String str3 = locationRequest.x;
-        boolean z7 = locationRequest.y;
-        WorkSource workSource = locationRequest.E;
-        x2e x2eVar2 = locationRequest.F;
-        if (arrayList == null) {
-            x2eVar = x2eVar2;
-        } else {
-            if (!arrayList.isEmpty()) {
-                workSource = new WorkSource();
-                x2eVar = x2eVar2;
-                j2 = j6;
-                int i5 = 0;
-                for (int size = arrayList.size(); i5 < size; size = size) {
-                    Object obj = arrayList.get(i5);
-                    i5++;
-                    pl2 pl2Var = (pl2) obj;
-                    ked.a(workSource, pl2Var.a, pl2Var.b);
-                }
-                boolean z8 = true;
-                i3 = z ? 1 : i3;
-                i4 = z2 ? 2 : i4;
-                if (str == null) {
-                    if (Build.VERSION.SDK_INT < 30) {
-                        str3 = str;
+    public /* synthetic */ f4e(v4e v4eVar, int i, byte b) {
+        this.a = b;
+        this.b = v4eVar;
+        this.c = i;
+    }
+
+    private final void a() {
+        v4e v4eVar = this.b;
+        c5e c5eVar = v4eVar.c;
+        c5eVar.y = -1;
+        c5eVar.z = -1;
+        c5eVar.u = null;
+        c5eVar.v = null;
+        c5eVar.w = 0.0d;
+        c5eVar.j();
+        c5eVar.x = false;
+        c5eVar.A = null;
+        c5e c5eVar2 = v4eVar.c;
+        c5eVar2.G = (byte) 1;
+        int i = this.c;
+        synchronized (c5eVar2.F) {
+            Iterator it = v4eVar.c.F.iterator();
+            while (it.hasNext()) {
+                myd mydVar = ((tvd) it.next()).a.e;
+                if (mydVar != null) {
+                    try {
+                        sw2 sw2Var = new sw2(i, null, null);
+                        byd bydVar = (byd) mydVar;
+                        Parcel R = bydVar.R();
+                        l6e.c(R, sw2Var);
+                        bydVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        rf1.m.a(e, "Unable to call %s on %s.", "onDisconnected", myd.class.getSimpleName());
                     }
-                } else if (str2 != null && Build.VERSION.SDK_INT < 30) {
-                    str3 = str2;
                 }
-                z7 = z3 ? true : z7;
-                z6 = z4 ? true : z6;
-                if (j != Long.MAX_VALUE) {
-                    if (j != -1 && j < 0) {
-                        z8 = false;
-                    }
-                    n7f.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
-                    j7 = j;
-                }
-                if (j4 != -1) {
-                    j4 = j3;
-                } else if (i != 105) {
-                    j4 = Math.min(j4, j3);
-                }
-                this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), x2eVar);
             }
-            x2eVar = x2eVar2;
-            workSource = null;
         }
-        j2 = j6;
-        boolean z82 = true;
-        if (z) {
-        }
-        if (z2) {
-        }
-        if (str == null) {
-        }
-        if (z3) {
-        }
-        if (z4) {
-        }
-        if (j != Long.MAX_VALUE) {
-        }
-        if (j4 != -1) {
-        }
-        this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), x2eVar);
+        v4eVar.c.h();
+        c5e c5eVar3 = v4eVar.c;
+        vj6 vj6Var = kn4.o(c5eVar3.g, c5eVar3.l, "castDeviceControllerListenerKey").b;
+        mif.i(vj6Var, "Key must not be null");
+        c5eVar3.c(vj6Var, 8415);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof f4e) {
-            return l6f.a(this.a, ((f4e) obj).a);
+    private final void b() {
+        v4e v4eVar = this.b;
+        int i = this.c;
+        c5e c5eVar = v4eVar.c;
+        if (i == 0) {
+            c5eVar.G = (byte) 2;
+            c5eVar.n = true;
+            c5eVar.o = true;
+            synchronized (c5eVar.F) {
+                Iterator it = v4eVar.c.F.iterator();
+                while (it.hasNext()) {
+                    ((tvd) it.next()).a();
+                }
+            }
+            return;
         }
-        return false;
+        c5eVar.G = (byte) 1;
+        synchronized (c5eVar.F) {
+            Iterator it2 = v4eVar.c.F.iterator();
+            while (it2.hasNext()) {
+                myd mydVar = ((tvd) it2.next()).a.e;
+                if (mydVar != null) {
+                    try {
+                        sw2 sw2Var = new sw2(i, null, null);
+                        byd bydVar = (byd) mydVar;
+                        Parcel R = bydVar.R();
+                        l6e.c(R, sw2Var);
+                        bydVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        rf1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", myd.class.getSimpleName());
+                    }
+                }
+            }
+        }
+        v4eVar.c.h();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.k(parcel, 1, this.a, i);
-        q9f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            case 2:
+                this.b.c.E.b(this.c);
+                return;
+            default:
+                v4e v4eVar = this.b;
+                c5e c5eVar = v4eVar.c;
+                c5eVar.G = (byte) 3;
+                int i = this.c;
+                synchronized (c5eVar.F) {
+                    Iterator it = v4eVar.c.F.iterator();
+                    while (it.hasNext()) {
+                        myd mydVar = ((tvd) it.next()).a.e;
+                        if (mydVar != null) {
+                            try {
+                                byd bydVar = (byd) mydVar;
+                                Parcel R = bydVar.R();
+                                R.writeInt(i);
+                                bydVar.V(R, 2);
+                            } catch (RemoteException e) {
+                                rf1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", myd.class.getSimpleName());
+                            }
+                        }
+                    }
+                }
+                return;
+        }
     }
 }

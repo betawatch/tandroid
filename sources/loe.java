@@ -1,22 +1,21 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class loe {
-    public static final Comparator a;
+public final class loe implements j58 {
+    public static final loe a = new loe();
+    public static final fi4 b = new fi4("inferenceCommonLogEvent", y40.o(cyb.m(pyd.class, new ixd(1))));
+    public static final fi4 c = new fi4("options", y40.o(cyb.m(pyd.class, new ixd(2))));
+    public static final fi4 d = new fi4("identifyLanguageResult", y40.o(cyb.m(pyd.class, new ixd(3))));
+    public static final fi4 e = new fi4("identifyPossibleLanguagesResult", y40.o(cyb.m(pyd.class, new ixd(4))));
 
-    static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(loe.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = goe.a;
-        }
-        a = comparator;
+    @Override // g94
+    public final void a(Object obj, Object obj2) {
+        ief iefVar = (ief) obj;
+        k58 k58Var = (k58) obj2;
+        k58Var.a(b, iefVar.a);
+        k58Var.a(c, iefVar.b);
+        k58Var.a(d, iefVar.c);
+        k58Var.a(e, null);
     }
 }

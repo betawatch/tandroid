@@ -1,105 +1,252 @@
 // default package
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import java.util.List;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class mo8 {
-    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
-        builder.addCustomAction(customAction);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class mo8 extends js8 {
+    public final /* synthetic */ so8 a;
+
+    public mo8(so8 so8Var) {
+        this.a = so8Var;
     }
 
-    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
-        return builder.build();
+    @Override // js8, ps8
+    public final int D(int i, byc bycVar) {
+        int i0;
+        boolean z;
+        so8 so8Var = this.a;
+        ArrayList arrayList = so8Var.f;
+        ArrayList arrayList2 = so8Var.c;
+        f07 f07Var = so8Var.N;
+        if (f07Var != null) {
+            if (i >= 0 && i < f07Var.e.size()) {
+                p07 p07Var = (p07) f07Var.e.get(i);
+                i0 = so8Var.i0(-1, p07Var);
+                if (i0 == -1) {
+                    p07Var.s = bycVar;
+                    i0 = arrayList2.indexOf(Integer.valueOf(p07Var.C));
+                    z = true;
+                } else {
+                    p07Var.s = null;
+                    z = false;
+                }
+            }
+            return -1;
+        }
+        if (i >= 0 && i < arrayList.size()) {
+            t07 t07Var = (t07) arrayList.get(i);
+            i0 = so8Var.i0(-1, t07Var);
+            if (i0 == -1) {
+                t07Var.s = bycVar;
+                i0 = arrayList2.indexOf(t07Var.B);
+                z = true;
+            } else {
+                t07Var.s = null;
+                z = false;
+            }
+        }
+        return -1;
+        int childCount = so8Var.O.getChildCount();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= childCount) {
+                break;
+            }
+            View childAt = so8Var.O.getChildAt(i2);
+            if (((Integer) childAt.getTag()).intValue() == i) {
+                ((mn8) childAt).e(so8Var.e ? i0 : -1, z, false);
+            } else {
+                i2++;
+            }
+        }
+        so8Var.u0(z ? 1 : 2);
+        so8Var.w0.q();
+        return i0;
     }
 
-    public static PlaybackState c(PlaybackState.Builder builder) {
-        return builder.build();
+    @Override // js8, ps8
+    public final void F() {
+        so8 so8Var = this.a;
+        int childCount = so8Var.O.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = so8Var.O.getChildAt(i);
+            if (childAt instanceof mn8) {
+                ((mn8) childAt).k(true);
+            }
+        }
     }
 
-    public static PlaybackState.Builder d() {
-        return new PlaybackState.Builder();
+    @Override // js8, ps8
+    public final int G() {
+        return this.a.b.size();
     }
 
-    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
-        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
+    @Override // js8, ps8
+    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
+        so8 so8Var = this.a;
+        ArrayList arrayList = so8Var.f;
+        f07 f07Var = so8Var.N;
+        if (so8Var.b.isEmpty()) {
+            if (f07Var != null) {
+                if (i < 0 || i >= f07Var.e.size()) {
+                    return;
+                }
+                p07 p07Var = (p07) f07Var.e.get(i);
+                p07Var.s = bycVar;
+                so8Var.i0(-1, p07Var);
+            } else {
+                if (i < 0 || i >= arrayList.size()) {
+                    return;
+                }
+                t07 t07Var = (t07) arrayList.get(i);
+                t07Var.s = bycVar;
+                so8Var.i0(-1, t07Var);
+            }
+        }
+        so8Var.q0(i2, z);
     }
 
-    public static String f(PlaybackState.CustomAction customAction) {
-        return customAction.getAction();
+    @Override // js8, ps8
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        so8 so8Var = this.a;
+        mn8 k0 = so8Var.k0(i);
+        if (k0 == null) {
+            return null;
+        }
+        xf0 imageView = k0.getImageView();
+        int[] iArr = new int[2];
+        imageView.getLocationInWindow(iArr);
+        qs8 qs8Var = new qs8();
+        qs8Var.b = iArr[0];
+        qs8Var.c = iArr[1];
+        qs8Var.d = so8Var.O;
+        ImageReceiver imageReceiver = imageView.getImageReceiver();
+        qs8Var.a = imageReceiver;
+        qs8Var.e = imageReceiver.o();
+        qs8Var.k = k0.getScale();
+        k0.k(false);
+        return qs8Var;
     }
 
-    public static long g(PlaybackState playbackState) {
-        return playbackState.getActions();
+    @Override // js8, ps8
+    public final int R(Object obj) {
+        so8 so8Var = this.a;
+        ArrayList arrayList = so8Var.c;
+        HashMap hashMap = so8Var.b;
+        Object valueOf = obj instanceof p07 ? Integer.valueOf(((p07) obj).C) : obj instanceof t07 ? ((t07) obj).B : null;
+        if (valueOf == null || !hashMap.containsKey(valueOf)) {
+            return -1;
+        }
+        hashMap.remove(valueOf);
+        int indexOf = arrayList.indexOf(valueOf);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+        }
+        if (so8Var.e) {
+            so8Var.t0();
+        }
+        return indexOf;
     }
 
-    public static long h(PlaybackState playbackState) {
-        return playbackState.getActiveQueueItemId();
+    @Override // js8, ps8
+    public final void X(int i) {
+        so8 so8Var = this.a;
+        f07 f07Var = so8Var.N;
+        mn8 k0 = so8Var.k0(i);
+        if (k0 != null) {
+            if (f07Var == null) {
+                k0.i((t07) so8Var.f.get(i));
+                return;
+            }
+            xf0 imageView = k0.getImageView();
+            imageView.r();
+            p07 p07Var = (p07) f07Var.e.get(i);
+            String str = p07Var.c;
+            int i2 = p07Var.C;
+            if (str != null) {
+                imageView.p(str, null, j6c.L4);
+                return;
+            }
+            if (p07Var.I == null) {
+                imageView.setImageDrawable(j6c.L4);
+                return;
+            }
+            imageView.s(p07Var.J, p07Var.K, true);
+            if (!p07Var.b || p07Var.d()) {
+                StringBuilder m = le9.m(i2, "thumb://", ":");
+                m.append(p07Var.I);
+                imageView.p(m.toString(), null, j6c.L4);
+            } else {
+                StringBuilder m2 = le9.m(i2, "vthumb://", ":");
+                m2.append(p07Var.I);
+                imageView.p(m2.toString(), null, j6c.L4);
+            }
+        }
     }
 
-    public static long i(PlaybackState playbackState) {
-        return playbackState.getBufferedPosition();
+    @Override // js8, ps8
+    public final void b0(int i) {
+        so8 so8Var = this.a;
+        int childCount = so8Var.O.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = so8Var.O.getChildAt(i2);
+            if (childAt.getTag() != null) {
+                mn8 mn8Var = (mn8) childAt;
+                int intValue = ((Integer) childAt.getTag()).intValue();
+                f07 f07Var = so8Var.N;
+                if (f07Var == null ? !(intValue < 0 || intValue >= so8Var.f.size()) : !(intValue < 0 || intValue >= f07Var.e.size())) {
+                    if (intValue == i) {
+                        mn8Var.k(true);
+                        return;
+                    }
+                }
+            }
+        }
     }
 
-    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
-        return playbackState.getCustomActions();
+    @Override // js8, ps8
+    public final ArrayList d() {
+        return this.a.c;
     }
 
-    public static CharSequence k(PlaybackState playbackState) {
-        return playbackState.getErrorMessage();
+    @Override // js8, ps8
+    public final sy5 k(int i) {
+        mn8 k0 = this.a.k0(i);
+        if (k0 != null) {
+            return k0.getImageView().getImageReceiver().o();
+        }
+        return null;
     }
 
-    public static Bundle l(PlaybackState.CustomAction customAction) {
-        return customAction.getExtras();
+    @Override // js8, ps8
+    public final boolean t() {
+        so8 so8Var = this.a;
+        so8Var.w0.N(0, true, true);
+        so8Var.finishFragment();
+        return true;
     }
 
-    public static int m(PlaybackState.CustomAction customAction) {
-        return customAction.getIcon();
+    @Override // js8, ps8
+    public final HashMap u() {
+        return this.a.b;
     }
 
-    public static long n(PlaybackState playbackState) {
-        return playbackState.getLastPositionUpdateTime();
+    @Override // js8, ps8
+    public final boolean w(int i) {
+        so8 so8Var = this.a;
+        ArrayList arrayList = so8Var.f;
+        HashMap hashMap = so8Var.b;
+        f07 f07Var = so8Var.N;
+        return f07Var != null ? i >= 0 && i < f07Var.e.size() && hashMap.containsKey(Integer.valueOf(((p07) f07Var.e.get(i)).C)) : i >= 0 && i < arrayList.size() && hashMap.containsKey(((t07) arrayList.get(i)).B);
     }
 
-    public static CharSequence o(PlaybackState.CustomAction customAction) {
-        return customAction.getName();
-    }
-
-    public static float p(PlaybackState playbackState) {
-        return playbackState.getPlaybackSpeed();
-    }
-
-    public static long q(PlaybackState playbackState) {
-        return playbackState.getPosition();
-    }
-
-    public static int r(PlaybackState playbackState) {
-        return playbackState.getState();
-    }
-
-    public static void s(PlaybackState.Builder builder, long j) {
-        builder.setActions(j);
-    }
-
-    public static void t(PlaybackState.Builder builder, long j) {
-        builder.setActiveQueueItemId(j);
-    }
-
-    public static void u(PlaybackState.Builder builder, long j) {
-        builder.setBufferedPosition(j);
-    }
-
-    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
-        builder.setErrorMessage(charSequence);
-    }
-
-    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
-        builder.setState(i, j, f, j2);
+    @Override // js8, ps8
+    public final boolean y() {
+        return this.a.I;
     }
 }

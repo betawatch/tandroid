@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface pda {
-    Object a(qz2 qz2Var, Object obj);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class pda extends pg3 {
+    public final /* synthetic */ io3 F;
 
-    Object d(Object obj);
+    public pda(io3 io3Var) {
+        this.F = io3Var;
+    }
+
+    @Override // pg3
+    public final void P(co9 co9Var) {
+        this.F.invalidate();
+    }
 }

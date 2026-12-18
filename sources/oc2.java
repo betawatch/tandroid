@@ -2,99 +2,43 @@
 
 import android.content.Context;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class oc2 extends fg9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public nc2 f;
-    public final /* synthetic */ pc2 h;
+public final class oc2 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ xc2 b;
 
-    public oc2(pc2 pc2Var, Context context) {
-        this.h = pc2Var;
-        this.c = context;
+    public oc2(xc2 xc2Var, Context context) {
+        this.b = xc2Var;
+        this.a = context;
     }
 
-    @Override // lg9
-    public final void A(hh9 hh9Var) {
-        View view = hh9Var.a;
-        if (view instanceof hq6) {
-            ((hq6) view).a();
+    @Override // d6
+    public final void b(int i) {
+        xc2 xc2Var = this.b;
+        if (i == -1) {
+            xc2Var.finishFragment();
+            return;
         }
-    }
-
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return hh9Var.f != 1;
-    }
-
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        pc2 pc2Var = this.h;
-        if (pc2Var.O) {
-            this.d = arrayList;
-            this.e = arrayList2;
-            if (pc2Var.b.getAdapter() == pc2Var.e) {
-                pc2Var.d.c();
-            }
-            super.f();
-        }
-    }
-
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.d.clear();
-            this.e.clear();
-            super.f();
-        } else {
-            tr3 tr3Var = Utilities.g;
-            nc2 nc2Var = new nc2(this, str, (byte) 0);
-            this.f = nc2Var;
-            tr3Var.c(nc2Var, 300L);
-        }
-    }
-
-    @Override // lg9
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // lg9
-    public final void t(hh9 hh9Var, int i) {
-        TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
-        String K = bf2.K(chat, false);
-        CharSequence charSequence = (CharSequence) this.e.get(i);
-        CharSequence charSequence2 = null;
-        if (charSequence != null && !TextUtils.isEmpty(K)) {
-            if (charSequence.toString().startsWith("@" + K)) {
-                charSequence2 = charSequence;
-                charSequence = null;
+        if (i == 1) {
+            c3b c3bVar = xc2Var.r;
+            if (c3bVar == null || !c3bVar.y.f) {
+                String K = dg2.K(xc2Var.b0, false);
+                if (!xc2Var.Z || TextUtils.isEmpty(K)) {
+                    xc2Var.l0();
+                    return;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, xc2Var.getResourceProvider(), this.a);
+                String M0 = on6.M0(xc2Var.e0 ? 2131748384 : 2131748382, null);
+                ee eeVar = alertDialog$Builder.a;
+                eeVar.V = M0;
+                eeVar.X = cm.V2(on6.a0(null, null, xc2Var.e0 ? 2131748385 : 2131748383, ny6.o(xc2Var.getMessagesController().S2, "/", K, new StringBuilder())));
+                alertDialog$Builder.j(on6.M0(2131751730, null), new wf1(this, (byte) 21));
+                alertDialog$Builder.g(on6.M0(2131752564, null), null);
+                xc2Var.showDialog(eeVar);
             }
         }
-        hq6 hq6Var = (hq6) hh9Var.a;
-        hq6Var.setTag(Integer.valueOf(i));
-        hq6Var.c(chat, charSequence, charSequence2, false);
-    }
-
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        hq6 hq6Var = new hq6(this.c, 6, 2, false, null);
-        izb.h(gyb.X5, null, hq6Var);
-        return new qf9(hq6Var);
     }
 }

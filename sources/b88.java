@@ -1,70 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class b88 extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b88 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ v18 b;
+    public final /* synthetic */ r18[] c;
 
-    static {
-        jic.h(new b88());
+    public /* synthetic */ b88(v18 v18Var, r18[] r18VarArr) {
+        this.b = v18Var;
+        this.c = r18VarArr;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        c88 c88Var = (c88) view;
-        TL_account.Passkey passkey = (TL_account.Passkey) kicVar.H;
-        View.OnClickListener onClickListener = kicVar.E;
-        cyb cybVar = c88Var.d;
-        FrameLayout frameLayout = c88Var.e;
-        mf0 mf0Var = c88Var.f;
-        c88Var.w = passkey.id;
-        long j = passkey.software_emoji_id;
-        if (j != 0) {
-            mf0Var.setAnimatedEmojiDrawable(qm.m(c88Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            mf0Var.setColorFilter(null);
-            c88Var.a = false;
-            mf0Var.setScaleX(1.0f);
-            mf0Var.setScaleY(1.0f);
-        } else {
-            int M = bm.M(4.0f);
-            int i = gyb.A6;
-            izb.B(frameLayout, gyb.Y(M, gyb.p1(0.04f, gyb.u0(i, cybVar))), izb.K(0.04f, i), cybVar);
-            c88Var.a();
-            mf0Var.setImageResource(R.drawable.msg2_permissions);
-            mf0Var.setScaleX(0.666f);
-            mf0Var.setScaleY(0.666f);
-            mf0Var.setAnimatedEmojiDrawable(null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r18[] r18VarArr = this.c;
+        v18 v18Var = this.b;
+        switch (b) {
+            case 0:
+                r18 r18Var = r18VarArr[0];
+                if (r18Var != null) {
+                    v18Var.n(r18Var, 1);
+                    r18VarArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                OpusDred.lambda$loadDocument$12(v18Var, r18VarArr);
+                break;
         }
-        boolean isEmpty = TextUtils.isEmpty(passkey.name);
-        TextView textView = c88Var.h;
-        if (isEmpty) {
-            textView.setText(ki6.M0(2131747270, null));
-        } else {
-            textView.setText(passkey.name);
-        }
-        int i2 = passkey.last_usage_date;
-        TextView textView2 = c88Var.n;
-        if (i2 != 0) {
-            textView2.setText(ki6.a0(null, null, 2131747276, ki6.x(i2, false)));
-        } else {
-            textView2.setText(ki6.a0(null, null, 2131747289, ki6.x(passkey.date, false)));
-        }
-        c88Var.r.setOnClickListener(onClickListener);
-        c88Var.s = z;
-        c88Var.setWillNotDraw(!z);
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new c88(i, cybVar, context);
+    public /* synthetic */ b88(r18[] r18VarArr, v18 v18Var) {
+        this.c = r18VarArr;
+        this.b = v18Var;
     }
 }

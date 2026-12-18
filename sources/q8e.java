@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class q8e {
-    public static final j8e a;
-    public static final j8e b;
+public final class q8e implements j58 {
+    public static final q8e a = new q8e();
 
     static {
-        j8e j8eVar = null;
-        try {
-            j8eVar = (j8e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = j8eVar;
-        b = new j8e();
+        throw null;
     }
 }

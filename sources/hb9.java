@@ -1,24 +1,34 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class hb9 extends ImageReceiver {
-    public final /* synthetic */ jb9 K1;
+public final /* synthetic */ class hb9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g69 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hb9(jb9 jb9Var) {
-        super(null);
-        this.K1 = jb9Var;
+    public /* synthetic */ hb9(g69 g69Var, byte b) {
+        this.a = b;
+        this.b = g69Var;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.K1.c();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g69 g69Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ProfileStoriesView.w0;
+                ProfileActivity profileActivity = g69Var.y0;
+                RectF rectF = ProfileActivity.v7;
+                profileActivity.s3(false);
+                break;
+            default:
+                g69Var.invalidate();
+                break;
         }
-        return super.h0(drawable, str, i, z, i2);
     }
 }

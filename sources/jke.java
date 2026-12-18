@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jke implements iz7 {
+public final class jke implements j58 {
     public static final jke a = new jke();
-    public static final se4 b = new se4("maxMs", o40.o(n4c.q(g0e.class, new yyd(1))));
-    public static final se4 c = new se4("minMs", o40.o(n4c.q(g0e.class, new yyd(2))));
-    public static final se4 d = new se4("avgMs", o40.o(n4c.q(g0e.class, new yyd(3))));
-    public static final se4 e = new se4("firstQuartileMs", o40.o(n4c.q(g0e.class, new yyd(4))));
-    public static final se4 f = new se4("medianMs", o40.o(n4c.q(g0e.class, new yyd(5))));
-    public static final se4 g = new se4("thirdQuartileMs", o40.o(n4c.q(g0e.class, new yyd(6))));
 
-    @Override // m64
-    public final void a(Object obj, Object obj2) {
-        n5f n5fVar = (n5f) obj;
-        jz7 jz7Var = (jz7) obj2;
-        jz7Var.a(b, n5fVar.a);
-        jz7Var.a(c, n5fVar.b);
-        jz7Var.a(d, n5fVar.c);
-        jz7Var.a(e, n5fVar.d);
-        jz7Var.a(f, n5fVar.e);
-        jz7Var.a(g, n5fVar.f);
+    static {
+        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

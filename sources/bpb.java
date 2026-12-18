@@ -1,154 +1,135 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.Arrays;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class bpb implements q8 {
-    public final int a;
-    public final da2 b;
-    public final cyb c;
-    public final gb9 d;
-    public TL_account.TL_birthday e;
-    public xub f;
-    public xub[] g;
-    public xub[] h;
-    public boolean i;
-    public xub j;
-    public final RectF k = new RectF();
-    public final Paint l = new Paint(1);
-    public final e61 m;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bpb implements xr3 {
+    public final /* synthetic */ ppb a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ gpb c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ int g;
 
-    public bpb(int i, da2 da2Var, cyb cybVar) {
-        this.a = i;
-        this.b = da2Var;
-        this.c = cybVar;
-        gb9 gb9Var = new gb9(R.raw.cake, bm.M(66.0f), bm.M(66.0f), true, null);
-        this.d = gb9Var;
-        gb9Var.D(false);
-        this.m = new e61(da2Var);
+    public /* synthetic */ bpb(ppb ppbVar, int i, gpb gpbVar, long j, long j2, long j3, int i2) {
+        this.a = ppbVar;
+        this.b = i;
+        this.c = gpbVar;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = i2;
     }
 
-    @Override // q8
-    public final void b(Canvas canvas) {
-        int M = bm.M(66.0f);
-        int width = (int) getWidth();
-        int i = (width - M) / 2;
-        int M2 = bm.M(9.0f) + M;
-        gb9 gb9Var = this.d;
-        gb9Var.setBounds(i, bm.M(9.0f), i + M, M2);
-        gb9Var.draw(canvas);
-        xub xubVar = this.f;
-        float f = width;
-        xubVar.c((f - xubVar.j()) / 2.0f, bm.M(15.0f) + M, 1.0f, -1, canvas);
-        int h = (int) (this.f.h() + bm.M(15.0f) + M + bm.M(17.0f));
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.g.length; i3++) {
-            i2 = (int) (Math.max(this.g[i3].j(), this.h[i3].j()) + bm.M(9.0f) + bm.M(9.0f) + i2);
+    @Override // xr3
+    public final void a(String str, int[] iArr, boolean z) {
+        StringBuilder sb;
+        int i;
+        int i2;
+        String str2 = str;
+        int[] iArr2 = iArr;
+        ppb ppbVar = this.a;
+        if (ppbVar.h) {
+            return;
         }
-        int i4 = (width - i2) / 2;
-        int i5 = 0;
-        int i6 = i4;
-        while (i5 < this.g.length) {
-            float max = Math.max(this.g[i5].j(), this.h[i5].j()) + bm.M(9.0f) + bm.M(9.0f);
-            float f2 = i6;
-            float f3 = (max / 2.0f) + f2;
-            int i7 = (int) (f2 + max);
-            xub xubVar2 = this.g[i5];
-            xubVar2.c(f3 - (xubVar2.j() / 2.0f), h, 0.75f, -1, canvas);
-            xub xubVar3 = this.h[i5];
-            xubVar3.c(f3 - (xubVar3.j() / 2.0f), bm.M(16.0f) + h, 1.0f, -1, canvas);
-            i5++;
-            i6 = i7;
-        }
-        if (this.i) {
-            int M3 = bm.M(38.0f) + h;
-            canvas.save();
-            float j = this.j.j() + bm.M(26.0f);
-            float M4 = bm.M(30.0f);
-            float f4 = M3;
-            RectF rectF = this.k;
-            rectF.set((f - j) / 2.0f, f4, (f + j) / 2.0f, f4 + M4);
-            float a = this.m.a(0.1f);
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            float f5 = M4 / 2.0f;
-            canvas.drawRoundRect(rectF, f5, f5, this.l);
-            this.j.c(bm.M(13.0f) + rectF.left, rectF.centerY(), 1.0f, -1, canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // q8
-    public final void c() {
-        this.d.N(null);
-    }
-
-    @Override // q8
-    public final void d(RectF rectF) {
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-    }
-
-    @Override // q8
-    public final float f(int i) {
-        return bm.M(4.0f);
-    }
-
-    @Override // q8
-    public final boolean g(float f, float f2, MotionEvent motionEvent) {
-        boolean contains = this.k.contains(motionEvent.getX() - f, motionEvent.getY() - f2);
-        int action = motionEvent.getAction();
-        e61 e61Var = this.m;
-        if (action == 0) {
-            e61Var.c(contains);
-        } else if (motionEvent.getAction() != 2) {
-            if (motionEvent.getAction() == 1) {
-                if (e61Var.i) {
-                    dk.l(this.b.getContext(), ki6.M0(2131751631, null), ki6.M0(2131751630, null), this.e, new kp9(this, (byte) 21), null, true, false, this.c).O2();
+        if (this.b == ppbVar.g) {
+            ppbVar.s();
+            gpb gpbVar = this.c;
+            if (str2 == null) {
+                ppbVar.H = null;
+                ppbVar.z = false;
+                if (ppbVar.A) {
+                    gpbVar.c = true;
+                    ppbVar.m();
+                    return;
                 }
-                e61Var.c(false);
-            } else if (motionEvent.getAction() == 3) {
-                e61Var.c(false);
+                ppbVar.y = false;
+                kpb kpbVar = ppbVar.D;
+                if (kpbVar != null) {
+                    kpbVar.r();
+                    return;
+                }
+                return;
+            }
+            ppbVar.A = true;
+            StringBuilder sb2 = new StringBuilder();
+            int[] iArr3 = new int[iArr2 == null ? 0 : iArr2.length];
+            int i3 = 0;
+            int i4 = 0;
+            int i5 = -1;
+            while (iArr2 != null) {
+                int i6 = i3 + 3;
+                if (i6 >= iArr2.length) {
+                    break;
+                }
+                long j = (iArr2[i3 + 2] + iArr2[i6]) / 2;
+                StringBuilder sb3 = sb2;
+                long j2 = this.d;
+                long j3 = j + j2;
+                int i7 = i3;
+                if (j3 >= this.e && j3 < this.f && iArr2[i7] >= 0) {
+                    int i8 = i7 + 1;
+                    if (iArr2[i8] <= str2.length() && iArr2[i7] < iArr2[i8]) {
+                        if (sb3.length() > 0) {
+                            String substring = (i5 != i7 + (-4) || (i = iArr2[i7 + (-3)]) > (i2 = iArr2[i7])) ? " " : str2.substring(i, i2);
+                            sb = sb3;
+                            sb.append(substring);
+                        } else {
+                            sb = sb3;
+                        }
+                        iArr3[i4] = sb.length();
+                        sb.append((CharSequence) str2, iArr2[i7], iArr2[i8]);
+                        iArr3[i4 + 1] = sb.length();
+                        int i9 = i4 + 3;
+                        iArr3[i4 + 2] = (int) (iArr2[r15] + j2);
+                        i4 += 4;
+                        iArr3[i9] = (int) (j2 + iArr[i6]);
+                        i5 = i7;
+                        i3 = i7 + 4;
+                        str2 = str;
+                        iArr2 = iArr;
+                        sb2 = sb;
+                    }
+                }
+                sb = sb3;
+                i3 = i7 + 4;
+                str2 = str;
+                iArr2 = iArr;
+                sb2 = sb;
+            }
+            gpbVar.a = sb2.toString();
+            gpbVar.b = Arrays.copyOf(iArr3, i4);
+            if (z) {
+                gpbVar.c = true;
+                ppbVar.H = null;
+                ppbVar.z = false;
+                ppbVar.l = -1;
+                HashMap hashMap = ppbVar.t;
+                if (ppbVar.p != null) {
+                    jpb jpbVar = new jpb();
+                    int i10 = this.g;
+                    jpbVar.a = i10;
+                    jpbVar.b = ppbVar.l();
+                    Long l = (Long) hashMap.get(Integer.valueOf(i10));
+                    Long l2 = (Long) hashMap.get(Integer.valueOf(i10 + 1));
+                    jpbVar.c = l != null ? l.longValue() : -1L;
+                    jpbVar.d = l2 != null ? l2.longValue() : -1L;
+                    long j4 = ppbVar.u;
+                    jpbVar.e = j4 != Long.MAX_VALUE ? j4 : -1L;
+                    jpbVar.f = gpbVar.a;
+                    jpbVar.g = gpbVar.b;
+                    c0d c0dVar = ppbVar.p;
+                    sr7 sr7Var = c0dVar.a;
+                    sr7Var.a.b(new pf2(sr7Var, c0dVar.b, c0dVar.c, jpbVar, c0dVar.d));
+                }
+            }
+            ppbVar.o();
+            if (z) {
+                ppbVar.m();
             }
         }
-        return e61Var.i;
-    }
-
-    @Override // q8
-    public final float getHeight() {
-        return bm.M(140.0f) + ((int) this.f.h()) + (this.i ? bm.M(40.0f) : 0);
-    }
-
-    @Override // q8
-    public final float getWidth() {
-        return bm.M(174.0f);
-    }
-
-    @Override // q8
-    public final void h() {
-        this.d.N(this.b);
-    }
-
-    @Override // q8
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // q8
-    public final int j() {
-        return bm.M(8.0f);
-    }
-
-    @Override // q8
-    public final void k(Canvas canvas, RectF rectF, Paint paint, Paint paint2) {
-        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
-    }
-
-    @Override // q8
-    public final void e(Canvas canvas) {
     }
 }

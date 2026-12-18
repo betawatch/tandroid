@@ -1,35 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.util.Log;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class nk {
-    public volatile Object a;
-    public final Object b;
-    public volatile Object c;
+public final /* synthetic */ class nk {
+    public final /* synthetic */ ok a;
 
-    public nk(r28 r28Var) {
-        cff cffVar = new cff((byte) 18);
-        cm5 cm5Var = new cm5((byte) 28);
-        this.c = cffVar;
-        this.b = new ArrayList();
-        this.a = cm5Var;
-        r28Var.a(new vg(this));
+    public /* synthetic */ nk(ok okVar) {
+        this.a = okVar;
     }
 
-    public final boolean a() {
-        try {
-            Context context = (Context) this.b;
-            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
-        } catch (Exception e) {
-            swd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
-            return false;
+    public final void a(dr2 dr2Var) {
+        ok okVar = this.a;
+        synchronized (okVar) {
+            ((ArrayList) okVar.b).add(dr2Var);
+            Object obj = okVar.c;
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
+            }
         }
-    }
-
-    public /* synthetic */ nk(Object obj) {
-        this.b = obj;
     }
 }

@@ -1,38 +1,16 @@
 // default package
 
 import android.content.Context;
-import android.util.DisplayMetrics;
-import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class mxa extends rb6 {
-    public final /* synthetic */ i1d r;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class mxa extends ea9 {
+    public final /* synthetic */ m0b e0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mxa(i1d i1dVar, Context context) {
-        super(context);
-        this.r = i1dVar;
-    }
-
-    @Override // rb6, dh9
-    public final void g(View view, ch9 ch9Var) {
-        za zaVar = this.r.a;
-        if (zaVar != null) {
-            sg9 layoutManager = zaVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, sg9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                ch9Var.b(i, i2, m, this.j);
-            }
-        }
-    }
-
-    @Override // rb6
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
+    public mxa(m0b m0bVar, e eVar, Context context, int i, long j, f6c f6cVar, jn0 jn0Var) {
+        super(eVar, context, i, j, f6cVar, jn0Var);
+        this.e0 = m0bVar;
     }
 }

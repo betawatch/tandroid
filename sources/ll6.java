@@ -1,92 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ll6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ no6 b;
-    public final /* synthetic */ TLRPC.auth_SentCode c;
-    public final /* synthetic */ Bundle d;
-    public final /* synthetic */ boolean e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class ll6 extends FrameLayout {
+    public final il6 a;
+    public final xf0 b;
+    public final ld0 c;
+    public final ImageView d;
+    public final jl6 e;
+    public nl6 f;
 
-    public /* synthetic */ ll6(byte b, no6 no6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, boolean z) {
-        this.a = b;
-        this.b = no6Var;
-        this.c = auth_sentcode;
-        this.d = bundle;
-        this.e = z;
+    public ll6(Context context) {
+        super(context);
+        nkf.a(this);
+        il6 il6Var = new il6(this, context);
+        this.a = il6Var;
+        il6Var.setOrientation(0);
+        addView(il6Var, zdf.d(-2, -2.0f, v18.D1, 0.0f, 0.0f, 6.0f, 0.0f));
+        this.c = new ld0((f6c) null);
+        xf0 xf0Var = new xf0(context);
+        this.b = xf0Var;
+        xf0Var.setRoundRadius(cm.M(11.0f));
+        il6Var.addView(xf0Var, zdf.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setVisibility(8);
+        il6Var.addView(imageView, zdf.t(18, 18, 19, 0, 0, 3, 0));
+        jl6 jl6Var = new jl6(context);
+        this.e = jl6Var;
+        jl6Var.setLines(1);
+        jl6Var.setSingleLine();
+        jl6Var.setTextColor(-1);
+        jl6Var.setTextSize(1, 14.0f);
+        jl6Var.setTypeface(cm.o());
+        il6Var.addView(jl6Var, zdf.t(-2, -2, 16, 0, 0, 7, 0));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                final no6 no6Var = this.b;
-                final TLRPC.auth_SentCode auth_sentcode = this.c;
-                final Bundle bundle = this.d;
-                if (!z) {
-                    no6Var.getClass();
-                    cg4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                    no6Var.J1(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
-                    break;
-                } else {
-                    no6Var.z1(false, true);
-                    no6Var.t0 = false;
-                    auth_sentcode.type.verifiedFirebase = true;
-                    final byte b = 0;
-                    final boolean z2 = this.e;
-                    bm.f3(new Runnable() { // from class: ml6
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            switch (b) {
-                                case 0:
-                                    no6Var.r1(bundle, auth_sentcode, z2);
-                                    break;
-                                default:
-                                    no6Var.r1(bundle, auth_sentcode, z2);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
-            default:
-                boolean z3 = tLObject instanceof TLRPC.TL_boolTrue;
-                final no6 no6Var2 = this.b;
-                final TLRPC.auth_SentCode auth_sentcode2 = this.c;
-                final Bundle bundle2 = this.d;
-                if (!z3) {
-                    no6Var2.getClass();
-                    cg4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
-                    no6Var2.J1(bundle2, auth_sentcode2, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
-                    break;
-                } else {
-                    no6Var2.z1(false, true);
-                    no6Var2.t0 = false;
-                    auth_sentcode2.type.verifiedFirebase = true;
-                    final byte b2 = 1;
-                    final boolean z4 = this.e;
-                    bm.f3(new Runnable() { // from class: ml6
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            switch (b2) {
-                                case 0:
-                                    no6Var2.r1(bundle2, auth_sentcode2, z4);
-                                    break;
-                                default:
-                                    no6Var2.r1(bundle2, auth_sentcode2, z4);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
+    public void set(nl6 nl6Var) {
+        this.f = nl6Var;
+        long j = nl6Var.b;
+        int i = ztc.w0;
+        xf0 xf0Var = this.b;
+        ld0 ld0Var = this.c;
+        if (j >= 0) {
+            TLRPC.User X1 = ep7.s1(i).X1(Long.valueOf(nl6Var.b));
+            ld0Var.q(X1);
+            xf0Var.g(X1, ld0Var);
+        } else {
+            TLRPC.Chat M0 = ep7.s1(i).M0(Long.valueOf(-nl6Var.b));
+            ld0Var.p(M0);
+            xf0Var.g(M0, ld0Var);
         }
+        int i2 = nl6Var.e;
+        ImageView imageView = this.d;
+        if (i2 > 0) {
+            imageView.setImageDrawable(new kg1(getContext(), nl6Var.e));
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e.setText(gl3.k(ztc.w0, nl6Var.b));
+        this.a.invalidate();
     }
 }

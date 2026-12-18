@@ -1,22 +1,18 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public abstract class yu1 extends gg9 implements kgb {
-    public final /* synthetic */ gw1 g3;
+public final class yu1 extends js8 {
+    public final /* synthetic */ zw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yu1(gw1 gw1Var, Context context, ew1 ew1Var) {
-        super(context, ew1Var);
-        this.g3 = gw1Var;
+    public yu1(zw1 zw1Var) {
+        this.a = zw1Var;
     }
 
-    @Override // kgb
-    public final void b(int[] iArr) {
-        gw1 gw1Var = this.g3;
-        iArr[0] = ((int) gw1Var.R9) - bm.M(4.0f);
-        iArr[1] = ss9.f(3.0f, gw1Var.A0.getPaddingBottom(), gw1Var.A0.getMeasuredHeight());
+    @Override // js8, ps8
+    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.i7(ug7Var, fileLocation, i, z, false);
     }
 }

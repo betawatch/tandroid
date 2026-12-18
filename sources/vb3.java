@@ -1,137 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class vb3 extends gyb implements l05 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class vb3 extends e {
-    public static final int[][] r = {new int[]{-14899731, -15431455}, new int[]{-11154873, -14175180}, new int[]{-11565578, -13276952}, new int[]{-1007845, -1996271}, new int[]{-765355, -2148011}, new int[]{-3903756, -6335009}, new int[]{-13451058, -14836538}};
-    public static final int[] s = {gyb.Qj, gyb.Rj, gyb.Uj, gyb.Tj, gyb.Sj, gyb.Yj, gyb.Zj};
-    public static final int[] w = {R.drawable.msg_filled_data_videos, R.drawable.msg_filled_data_files, R.drawable.msg_filled_data_photos, R.drawable.msg_filled_data_messages, R.drawable.msg_filled_data_music, R.drawable.msg_filled_data_voice, R.drawable.msg_filled_data_calls};
-    public static final int[] x = {2131748477, 2131748486, 2131748481, 2131748160, 2131748483, 2131748493, 2131752570};
-    public static final int[] y = {2, 5, 4, 1, 7, 3, 0};
-    public htc a;
-    public gtc b;
-    public FrameLayout c;
-    public View d;
-    public final th9 e;
-    public boolean f;
-    public int h;
-    public int n;
-
-    public vb3() {
-        super(null);
-        this.e = new th9(0, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vb3(Object obj, v03 v03Var, byte b) {
+        super(2, v03Var);
+        this.a = b;
+        this.c = obj;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ki6.M0(2131748009, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 11));
-        b6 b6Var = new b6(context, (byte) 10);
-        izb.h(gyb.U6, null, b6Var);
-        htc htcVar = new htc(context, null);
-        this.a = htcVar;
-        htcVar.setAdapter(new yo2(this, (byte) 2));
-        this.c = new FrameLayout(context);
-        this.b = this.a.l(-2, true);
-        b6Var.addView(this.a, l3f.e(-1, -1, uv7.D1));
-        View view = new View(context);
-        this.d = view;
-        b6Var.addView(view, l3f.e(-1, 0, 48));
-        this.d.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        this.c.setTranslationY(oh0.h(this.h) - bm.M(9.66f));
-        this.c.addView(this.b, l3f.c(48.0f, -1));
-        this.c.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-        FrameLayout frameLayout = this.c;
-        rm0 c = getBaseSimpleGlass().c.c(this.c, null, false);
-        c.q(u4e.l(this.resourceProvider));
-        c.r(bm.M(9.66f));
-        c.s(bm.M(18.0f));
-        frameLayout.setBackground(c);
-        oh0 baseSimpleGlass = getBaseSimpleGlass();
-        htc htcVar2 = this.a;
-        eva evaVar = this.simpleActionBar;
-        cyb cybVar = this.resourceProvider;
-        baseSimpleGlass.n = b6Var;
-        baseSimpleGlass.o = htcVar2;
-        baseSimpleGlass.a.c(htcVar2);
-        baseSimpleGlass.l(b6Var, evaVar, cybVar);
-        getBaseSimpleGlass().p = new nh0(this, b6Var, (byte) 4);
-        getBaseSimpleGlass().o = null;
-        b6Var.addView(this.c, l3f.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
-        this.d.setBackground(getBaseSimpleGlass().b(this.d));
-        this.simpleActionBar.setBackground(null);
-        this.fragmentView = b6Var;
-        return b6Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final cyb getResourceProvider() {
-        return null;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return !this.f ? super.isLightStatusBar() : bm.B(gyb.v0(null, gyb.q8, false)) > 0.721f;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        if (motionEvent != null) {
-            if (motionEvent.getY() <= bm.M(48.0f) + a.getCurrentActionBarHeight()) {
-                return true;
-            }
-        }
-        return this.a.getCurrentPosition() == 0;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        this.h = i2;
-        this.n = i4;
-        this.c.setTranslationY(oh0.h(i2) - bm.M(9.66f));
-        this.d.getLayoutParams().height = bm.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
-        Iterator it = this.e.iterator();
-        while (it.hasNext()) {
-            sb3 sb3Var = (sb3) it.next();
-            vb3 vb3Var = sb3Var.x3;
-            oh0.i(sb3Var, vb3Var.h, vb3Var.n, bm.M(42.0f) + a.getCurrentActionBarHeight(), 0);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                return new vb3((pc3) obj2, v03Var, (byte) 0);
+            default:
+                return new vb3((v66) obj2, v03Var, (byte) 1);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationProgress(boolean z, float f) {
-        if (f > 0.5f && !this.f) {
-            this.f = true;
-            uv7.e().k(uv7.w4, new Object[0]);
+    @Override // l05
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fsc fscVar = fsc.a;
+        switch (b) {
+            case 0:
+                return ((vb3) create((eu4) obj, (v03) obj2)).invokeSuspend(fscVar);
+            default:
+                return ((vb3) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
         }
-        super.onTransitionAnimationProgress(z, f);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
-    }
-
-    public final void y0() {
-        View currentView = this.a.getCurrentView();
-        if (currentView instanceof sb3) {
-            sb3 sb3Var = (sb3) currentView;
-            sb3Var.j1(new ob3(sb3Var));
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        r13 r13Var = r13.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    wjf.b(obj);
+                    this.b = true;
+                    if (((pc3) obj2).e(this) == r13Var) {
+                        return r13Var;
+                    }
+                } else {
+                    if (!z) {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    wjf.b(obj);
+                }
+                return fsc.a;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    wjf.b(obj);
+                    du4 data = ((v66) obj2).c.a.getData();
+                    this.b = true;
+                    obj = b9f.b(data, this);
+                    if (obj == r13Var) {
+                        return r13Var;
+                    }
+                } else {
+                    if (!z2) {
+                        wzb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    wjf.b(obj);
+                }
+                fw7 fw7Var = (fw7) obj;
+                return fw7Var != null ? fw7Var.a() : s84.a;
         }
     }
 }

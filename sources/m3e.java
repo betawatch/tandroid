@@ -1,69 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.util.Log;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class m3e extends b65 {
-    public final ova F;
-    public final ova G;
-    public final ova H;
+public final /* synthetic */ class m3e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a4e b;
 
-    public m3e(hh4 hh4Var, i65 i65Var, j65 j65Var, Context context, Looper looper) {
-        super(23, hh4Var, i65Var, j65Var, context, looper);
-        this.F = new ova(0);
-        this.G = new ova(0);
-        this.H = new ova(0);
+    public /* synthetic */ m3e(a4e a4eVar, byte b) {
+        this.a = b;
+        this.b = a4eVar;
     }
 
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a4e a4eVar = this.b;
+        switch (b) {
+            case 0:
+                jq6 jq6Var = a4e.i;
+                Log.i(jq6Var.a, jq6Var.d("transfer with type = %d has timed out", Integer.valueOf(a4eVar.e)));
+                a4eVar.b(101);
+                break;
+            default:
+                pf9 pf9Var = new pf9((Object) a4eVar, (byte) 27);
+                gra graVar = a4eVar.f;
+                mif.h(graVar);
+                graVar.a(pf9Var);
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        return queryLocalInterface instanceof tif ? (tif) queryLocalInterface : new tif(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
-
-    @Override // rh0
-    public final yb4[] f() {
-        return q0e.a;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override // rh0
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
-        }
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
     }
 }

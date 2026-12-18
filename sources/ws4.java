@@ -1,46 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class ws4 implements hcc {
-    public final hcc a;
+import android.app.Activity;
+import android.widget.Toast;
+import org.telegram.ui.ProfileActivity;
 
-    public ws4(hcc hccVar) {
-        this.a = hccVar;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ws4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bt4 b;
+
+    public /* synthetic */ ws4(bt4 bt4Var, byte b) {
+        this.a = b;
+        this.b = bt4Var;
     }
 
-    @Override // hcc
-    public void a(long j, int i, int i2, int i3, gcc gccVar) {
-        this.a.a(j, i, i2, i3, gccVar);
-    }
-
-    @Override // hcc
-    public void b(v68 v68Var, int i, int i2) {
-        this.a.b(v68Var, i, i2);
-    }
-
-    @Override // hcc
-    public int c(u93 u93Var, int i, boolean z) {
-        return this.a.c(u93Var, i, z);
-    }
-
-    @Override // hcc
-    public final void d(long j) {
-        this.a.d(j);
-    }
-
-    @Override // hcc
-    public void e(int i, v68 v68Var) {
-        this.a.e(i, v68Var);
-    }
-
-    @Override // hcc
-    public int f(u93 u93Var, int i, boolean z) {
-        return this.a.f(u93Var, i, z);
-    }
-
-    @Override // hcc
-    public void g(is4 is4Var) {
-        this.a.g(is4Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bt4 bt4Var = this.b;
+        switch (b) {
+            case 0:
+                hwa.J();
+                Toast.makeText(bt4Var.getContext(), on6.M0(hwa.F0 ? 2131751577 : 2131751578, null), 0).show();
+                break;
+            case 1:
+                ProfileActivity.E3((Activity) bt4Var.getContext(), false);
+                break;
+            default:
+                bt4Var.n = true;
+                try {
+                    bt4Var.performHapticFeedback(0);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
+        }
     }
 }

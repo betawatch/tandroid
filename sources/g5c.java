@@ -1,25 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public enum g5c extends e7c {
-    public g5c() {
-        super("ScriptDataEscapedEndTagOpen", 25);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class g5c extends TextView {
+    public boolean a;
+    public final hn b;
+    public final ql2 c;
+
+    public g5c(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new hn(320L, this, i83.h);
+        this.c = new ql2(-1);
     }
 
-    @Override // e7c
-    public final void c(o4c o4cVar, ul1 ul1Var) {
-        if (!ul1Var.o()) {
-            o4cVar.h("</");
-            o4cVar.c = e7c.L;
-            return;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d < 1.0f) {
+            if (d <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, cm.M(6.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        o4cVar.d(false);
-        i4c i4cVar = o4cVar.i;
-        char i = ul1Var.i();
-        i4cVar.getClass();
-        i4cVar.y(String.valueOf(i));
-        o4cVar.h.append(ul1Var.i());
-        o4cVar.a(e7c.Q);
+        if (d > 0.0f) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = width - ((int) ((1.0f - d) * cm.M(6.0f)));
+            ql2 ql2Var = this.c;
+            ql2Var.setAlpha((int) (d * 255.0f));
+            ql2Var.setBounds(M - (ql2Var.getIntrinsicWidth() / 2), height - (ql2Var.getIntrinsicWidth() / 2), (ql2Var.getIntrinsicWidth() / 2) + M, (ql2Var.getIntrinsicHeight() / 2) + height);
+            ql2Var.draw(canvas2);
+            invalidate();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

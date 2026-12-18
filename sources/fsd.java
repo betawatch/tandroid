@@ -1,17 +1,13 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class fsd implements et2, tuf {
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
-    }
+public interface fsd {
+    void e(sw2 sw2Var);
 
-    @Override // et2
-    public final Object H(mo2 mo2Var) {
-        return new bm2((byte) 0);
-    }
+    void g(int i);
+
+    void y(Bundle bundle);
 }

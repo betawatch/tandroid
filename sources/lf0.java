@@ -1,148 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.MediaController;
+import android.R;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class lf0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class lf0 {
+    public static ExecutorService a;
+    public static final int[] b = {R.attr.name, R.attr.tint, R.attr.height, R.attr.width, R.attr.alpha, R.attr.autoMirrored, R.attr.tintMode, R.attr.viewportWidth, R.attr.viewportHeight};
+    public static final int[] c = {R.attr.name, R.attr.pivotX, R.attr.pivotY, R.attr.scaleX, R.attr.scaleY, R.attr.rotation, R.attr.translateX, R.attr.translateY};
+    public static final int[] d = {R.attr.name, R.attr.fillColor, R.attr.pathData, R.attr.strokeColor, R.attr.strokeWidth, R.attr.trimPathStart, R.attr.trimPathEnd, R.attr.trimPathOffset, R.attr.strokeLineCap, R.attr.strokeLineJoin, R.attr.strokeMiterLimit, R.attr.strokeAlpha, R.attr.fillAlpha, R.attr.fillType};
+    public static final int[] e = {R.attr.name, R.attr.pathData, R.attr.fillType};
+    public static final int[] f = {R.attr.drawable};
+    public static final int[] g = {R.attr.name, R.attr.animation};
+    public static final int[] h = {R.attr.interpolator, R.attr.duration, R.attr.startOffset, R.attr.repeatCount, R.attr.repeatMode, R.attr.valueFrom, R.attr.valueTo, R.attr.valueType};
+    public static final int[] i = {R.attr.ordering};
+    public static final int[] j = {R.attr.valueFrom, R.attr.valueTo, R.attr.valueType, R.attr.propertyName};
+    public static final int[] k = {R.attr.value, R.attr.interpolator, R.attr.valueType, R.attr.fraction};
+    public static final int[] l = {R.attr.propertyName, R.attr.pathData, R.attr.propertyXName, R.attr.propertyYName};
 
-    public /* synthetic */ lf0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        View view;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vc0) obj).setRoundRadius(((Integer) valueAnimator.getAnimatedValue()).intValue());
-                break;
-            case 1:
-                ps0 ps0Var = (ps0) obj;
-                ps0Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ps0Var.f.invalidate();
-                break;
-            case 2:
-                gw1 gw1Var = (gw1) obj;
-                gw1Var.Na = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gw1Var.m1.invalidate();
-                break;
-            case 3:
-                vn2 vn2Var = (vn2) obj;
-                vn2Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vn2Var.p.invalidate();
-                break;
-            case 4:
-                om3 om3Var = (om3) obj;
-                om3Var.I0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view2 = om3Var.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                ts3 ts3Var = (ts3) obj;
-                ts3Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ts3Var.I = true;
-                ts3Var.invalidate();
-                break;
-            case 6:
-                zc9 zc9Var = ((yz5) obj).e.j1;
-                int i = zc9Var.D1;
-                if (i != -1 && (view = zc9Var.E1) != null) {
-                    zc9Var.s1(i, view);
-                    zc9Var.invalidate();
-                    break;
-                }
-                break;
-            case 7:
-                ((x06) obj).y = valueAnimator.getAnimatedFraction();
-                break;
-            case 8:
-                MediaController mediaController = (MediaController) obj;
-                mediaController.D1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mediaController.l0();
-                break;
-            case 9:
-                rj7 rj7Var = (rj7) obj;
-                rj7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rj7Var.invalidate();
-                int i2 = 0;
-                while (i2 < 2) {
-                    rj7Var.c[i2].setTranslationX(bm.X1(rj7Var.e, 0, -bm.M(62.0f)));
-                    rj7Var.c[i2].setVisibility(0);
-                    float f = 0.0f;
-                    rj7Var.c[i2].setAlpha(bm.U1(i2 == 0 ? 1.0f : 0.0f, i2 == 1 ? 1.0f : 0.0f, rj7Var.e));
-                    rj7Var.d[i2].setTranslationX(bm.X1(rj7Var.e, 0, -bm.M(62.0f)));
-                    rj7Var.d[i2].setVisibility(0);
-                    TextView textView = rj7Var.d[i2];
-                    float f2 = i2 == 0 ? 1.0f : 0.0f;
-                    if (i2 == 1) {
-                        f = 1.0f;
-                    }
-                    textView.setAlpha(bm.U1(f2, f, rj7Var.e));
-                    i2++;
-                }
-                break;
-            case 10:
-                lt8 lt8Var = (lt8) obj;
-                lt8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lt8Var.e();
-                break;
-            case 11:
-                ((it8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 12:
-                ica icaVar = (ica) obj;
-                icaVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                icaVar.invalidate();
-                break;
-            case 13:
-                wsa wsaVar = (wsa) obj;
-                wsaVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wsaVar.invalidate();
-                break;
-            case 14:
-                zza zzaVar = (zza) obj;
-                zzaVar.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zzaVar.I = true;
-                zzaVar.invalidate();
-                break;
-            case 15:
-                ((a1c) obj).z0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 16:
-                htc htcVar = (htc) obj;
-                View[] viewArr = htcVar.e;
-                if (htcVar.y) {
-                    float abs = 1.0f - (Math.abs(viewArr[0].getTranslationX()) / viewArr[0].getMeasuredWidth());
-                    htcVar.c = abs;
-                    xsc xscVar = htcVar.N;
-                    if (xscVar != null) {
-                        xscVar.g(abs, htcVar.d, htcVar.b);
-                    }
-                }
-                htcVar.x(false);
-                break;
-            default:
-                iuc iucVar = (iuc) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iucVar.K = floatValue;
-                huc hucVar = iucVar.j0;
-                if (hucVar != null) {
-                    ((kuc) hucVar).b.e0.d(iucVar.Q, floatValue);
-                }
-                iucVar.invalidate();
-                break;
+    public static synchronized Executor a() {
+        ExecutorService executorService;
+        synchronized (lf0.class) {
+            executorService = a;
+            if (executorService == null) {
+                String str = ovc.a;
+                executorService = Executors.newSingleThreadExecutor(new hv2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                a = executorService;
+            }
         }
+        return executorService;
     }
 }

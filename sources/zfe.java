@@ -1,56 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class zfe implements Cloneable {
-    public final xhe a;
-    public xhe b;
+public final class zfe implements j58 {
+    public static final zfe a = new zfe();
 
-    public zfe(xhe xheVar) {
-        this.a = xheVar;
-        if (xheVar.m()) {
-            ji6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (xhe) xheVar.d(4);
+    static {
+        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
     }
 
-    public final xhe a() {
-        boolean m = this.b.m();
-        xhe xheVar = this.b;
-        if (m) {
-            xheVar.getClass();
-            dqe.c.a(xheVar.getClass()).zzf(xheVar);
-            xheVar.j();
-            xheVar = this.b;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        xheVar.getClass();
-        if (xhe.c(xheVar, true)) {
-            return xheVar;
-        }
-        throw new pte();
-    }
-
-    public final void b() {
-        if (this.b.m()) {
-            return;
-        }
-        xhe xheVar = (xhe) this.a.d(4);
-        dqe.c.a(xheVar.getClass()).zzg(xheVar, this.b);
-        this.b = xheVar;
-    }
-
-    public final Object clone() {
-        zfe zfeVar = (zfe) this.a.d(5);
-        boolean m = this.b.m();
-        xhe xheVar = this.b;
-        if (m) {
-            xheVar.getClass();
-            dqe.c.a(xheVar.getClass()).zzf(xheVar);
-            xheVar.j();
-            xheVar = this.b;
-        }
-        zfeVar.b = xheVar;
-        return zfeVar;
+        throw null;
     }
 }

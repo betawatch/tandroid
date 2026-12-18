@@ -1,33 +1,95 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mzc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qzc b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class mzc {
+    private final Path[] a;
+    public final RectF[] b = {new RectF(0.0f, 0.0f, 102.6f, 108.9f), new RectF(0.0f, 0.0f, 101.7f, 107.1f)};
+    public final Paint c = new Paint(1);
+    public final Matrix d = new Matrix();
+    public final long e = SystemClock.uptimeMillis();
+    public float f;
+    public float g;
+    public long h;
 
-    public /* synthetic */ mzc(qzc qzcVar, byte b) {
-        this.a = b;
-        this.b = qzcVar;
+    public mzc() {
+        this.a = new Path[]{r7, r8};
+        Path path = new Path();
+        path.moveTo(87.7976f, 11.4416f);
+        path.cubicTo(96.9988f, 20.3084f, 100.844f, 34.3302f, 102.149f, 47.9396f);
+        path.cubicTo(103.453f, 61.549f, 102.08f, 74.6773f, 96.0375f, 84.85f);
+        path.cubicTo(89.9262f, 95.0228f, 79.077f, 102.309f, 67.4038f, 106.02f);
+        path.cubicTo(55.6619f, 109.732f, 43.1647f, 109.938f, 31.7661f, 106.158f);
+        path.cubicTo(20.2989f, 102.446f, 9.99898f, 94.7478f, 4.64304f, 84.5751f);
+        path.cubicTo(-0.644246f, 74.4024f, -0.918907f, 61.824f, 1.34707f, 49.7955f);
+        path.cubicTo(3.61305f, 37.7669f, 8.41967f, 26.2883f, 16.8656f, 17.284f);
+        path.cubicTo(25.3115f, 8.27983f, 37.4654f, 1.75005f, 50.7866f, 0.306629f);
+        path.cubicTo(64.0391f, -1.1368f, 78.5963f, 2.50613f, 87.7976f, 11.4416f);
+        path.close();
+        Path path2 = new Path();
+        path2.moveTo(82.4463f, 12.9378f);
+        path2.cubicTo(92.1931f, 20.7955f, 99.7248f, 31.5682f, 101.37f, 43.1014f);
+        path2.cubicTo(102.953f, 54.6345f, 98.6489f, 66.8647f, 92.5096f, 78.5245f);
+        path2.cubicTo(86.3703f, 90.121f, 78.3956f, 101.211f, 67.7627f, 105.203f);
+        path2.cubicTo(57.0664f, 109.258f, 43.7752f, 106.28f, 31.56f, 101.274f);
+        path2.cubicTo(19.408f, 96.3312f, 8.39532f, 89.3606f, 3.45859f, 79.5384f);
+        path2.cubicTo(-1.47814f, 69.7163f, -0.338896f, 56.9791f, 2.00289f, 44.6222f);
+        path2.cubicTo(4.40796f, 32.2653f, 8.01557f, 20.352f, 15.9903f, 12.1774f);
+        path2.cubicTo(23.965f, 4.06618f, 36.3701f, -0.242897f, 48.5221f, 0.0105778f);
+        path2.cubicTo(60.7373f, 0.264053f, 72.6994f, 5.14345f, 82.4463f, 12.9378f);
+        path2.close();
+        Matrix matrix = new Matrix();
+        float f = cm.p;
+        matrix.setScale(f, f);
+        for (int i = 0; i < 2; i++) {
+            this.a[i].transform(matrix);
+            matrix.mapRect(this.b[i]);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qzc qzcVar = this.b;
-        switch (b) {
-            case 0:
-                li2 li2Var = qzcVar.a;
-                if (li2Var.getParent() instanceof View) {
-                    ((View) li2Var.getParent()).invalidate();
-                    break;
+    public final void a(float f, float f2, float f3, float f4, int i, Canvas canvas) {
+        double d;
+        double d2;
+        if (f4 > 0.0f) {
+            float uptimeMillis = (SystemClock.uptimeMillis() - this.e) / 1000.0f;
+            float f5 = (uptimeMillis % 1.8f) / 0.9f;
+            if (f5 > 1.0f) {
+                f5 = 2.0f - f5;
+            }
+            float max = ((Math.max(0.0f, this.f) * 0.12f) + ((3.0f - (f5 * 2.0f)) * f5 * f5 * 0.06f) + 1.0f) * f3;
+            Paint paint = this.c;
+            paint.setColor(i);
+            paint.setAlpha((int) (f4 * 51.0f));
+            int i2 = 0;
+            while (i2 < 2) {
+                if (i2 == 0) {
+                    d = uptimeMillis;
+                    d2 = 7.0d;
+                } else {
+                    d = -uptimeMillis;
+                    d2 = 9.0d;
                 }
-                break;
-            default:
-                qzcVar.v();
-                break;
+                float f6 = ((float) (((d / d2) % 1.0d) * 360.0d)) + (i2 == 0 ? 180.0f : 0.0f);
+                Matrix matrix = this.d;
+                matrix.reset();
+                RectF[] rectFArr = this.b;
+                matrix.postTranslate((-rectFArr[i2].width()) / 2.0f, (-rectFArr[i2].height()) / 2.0f);
+                matrix.postRotate(f6);
+                matrix.postScale(max, max);
+                matrix.postTranslate(f, (0.45f * max * cm.p) + f2);
+                canvas.save();
+                canvas.concat(matrix);
+                canvas.drawPath(this.a[i2], paint);
+                canvas.restore();
+                i2++;
+            }
         }
     }
 }

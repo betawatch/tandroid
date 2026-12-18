@@ -1,18 +1,18 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* loaded from: classes.dex */
-public final class dlf implements IInterface {
-    public final IBinder a;
-
-    public dlf(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public abstract class dlf {
+    public static ArrayList a(n7c n7cVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new o7c((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, n7cVar, i));
+        }
+        return arrayList;
     }
 }

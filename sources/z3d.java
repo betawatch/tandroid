@@ -1,48 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class z3d extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class z3d {
+    public static final Method a;
+    public static final boolean b;
 
     static {
-        jic.h(new z3d());
+        b = Build.VERSION.SDK_INT >= 27;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (declaredMethod.isAccessible()) {
+                return;
+            }
+            declaredMethod.setAccessible(true);
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+        }
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        a4d a4dVar = (a4d) view;
-        String charSequence = kicVar.m.toString();
-        long j = kicVar.C;
-        int i = kicVar.A;
-        boolean z2 = kicVar.r;
-        TextView textView = a4dVar.c;
-        TextView textView2 = a4dVar.b;
-        textView2.setText(v3d.b0(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) ki6.M0(2131748497, null));
-            spannableStringBuilder.setSpan(new th6(bm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
-        }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(ki6.V(null, null, 2131742583, spannableStringBuilder, ki6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        textView2.setAlpha(z2 ? 0.5f : 1.0f);
-        textView.setAlpha(z2 ? 0.5f : 1.0f);
-        a4dVar.d.setAlpha(z2 ? 0.5f : 1.0f);
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new a4d(context, cybVar);
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = c2d.a;
+        return view.getLayoutDirection() == 1;
     }
 }

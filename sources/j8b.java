@@ -1,46 +1,35 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class j8b extends ul8 {
-    public final /* synthetic */ mf0 a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ long c;
+public final class j8b extends k01 {
+    public tp3 R1;
 
-    public j8b(mf0 mf0Var, LinearLayout linearLayout, long j) {
-        this.a = mf0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public j8b(Context context) {
+        super(context, null, true, false, null);
+        D();
+        this.x1 = true;
+        this.w1 = true;
+        O0();
+        bn9 bn9Var = this.m1;
+        int i = this.v0;
+        bn9Var.setPadding(i, 0, i, 0);
+        this.m1.l(new xu7(this, (byte) 27));
+        this.m1.setOnItemClickListener(new fj9(this, (byte) 11));
     }
 
-    @Override // ul8, am8
-    public final boolean K() {
-        return true;
+    @Override // k01
+    public final an9 B0(bn9 bn9Var) {
+        tp3 tp3Var = new tp3(bn9Var, getContext(), this.a, 0, true, this.K0);
+        this.R1 = tp3Var;
+        tp3Var.r = false;
+        return tp3Var;
     }
 
-    @Override // ul8, am8
-    public final bm8 M(db7 db7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        mf0 mf0Var = this.a;
-        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        mf0Var.getLocationInWindow(iArr);
-        bm8 bm8Var = new bm8();
-        bm8Var.b = iArr[0];
-        bm8Var.c = iArr[1];
-        bm8Var.d = this.b;
-        bm8Var.m = null;
-        bm8Var.a = imageReceiver;
-        if (z) {
-            bm8Var.e = imageReceiver.p();
-        }
-        bm8Var.h = imageReceiver.z();
-        bm8Var.f = this.c;
-        bm8Var.j = 0;
-        bm8Var.i = 0;
-        return bm8Var;
+    @Override // k01
+    public final CharSequence E0() {
+        return on6.M0(2131745425, null);
     }
 }

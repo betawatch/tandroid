@@ -1,11 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class uv5 {
-    public final tv5 a;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-    public uv5(tv5 tv5Var) {
-        this.a = tv5Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class uv5 extends ActionBarLayout {
+    public final /* synthetic */ l0 C1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uv5(Activity activity, l0 l0Var) {
+        super(activity, false);
+        this.C1 = l0Var;
+    }
+
+    @Override // org.telegram.ui.ActionBar.ActionBarLayout, aw5
+    public final jz0 getBottomSheet() {
+        return ((jz0[]) this.C1.b)[0];
     }
 }

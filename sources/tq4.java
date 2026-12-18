@@ -1,18 +1,69 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CancellationException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tq4 extends rz2 {
-    public rh9 a;
-    public /* synthetic */ Object b;
-    public int c;
+public final class tq4 implements e63 {
+    public final /* synthetic */ CancellationToken a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ ps6 c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Runnable[] e;
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return dye.a(null, null, this);
+    public tq4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, ps6 ps6Var, int i, Runnable[] runnableArr) {
+        this.a = cancellationToken;
+        this.b = taskCompletionSource;
+        this.c = ps6Var;
+        this.d = i;
+        this.e = runnableArr;
+    }
+
+    @Override // e63
+    public final void b(Object obj) {
+        s35 s35Var = (s35) obj;
+        if (this.a.isCancellationRequested()) {
+            return;
+        }
+        boolean z = s35Var instanceof y08;
+        TaskCompletionSource taskCompletionSource = this.b;
+        if (z) {
+            taskCompletionSource.trySetException(new Exception("EMPTY"));
+        } else if ((s35Var instanceof p35) || (s35Var instanceof t35)) {
+            taskCompletionSource.trySetException(new CancellationException());
+        } else {
+            taskCompletionSource.trySetException(s35Var);
+        }
+    }
+
+    @Override // e63
+    public final void onResult(Object obj) {
+        v35 v35Var = (v35) obj;
+        TaskCompletionSource taskCompletionSource = this.b;
+        CancellationToken cancellationToken = this.a;
+        if (cancellationToken.isCancellationRequested()) {
+            return;
+        }
+        try {
+            String string = new JSONObject(((Bundle) v35Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+            this.c.run();
+            TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
+            tL_auth_finishFirebasePnvLogin.google_token = string;
+            int i = this.d;
+            vw2 vw2Var = new vw2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new tc((byte) 0), new ai2(cancellationToken, taskCompletionSource, (byte) 12), 8), (byte) 3);
+            Runnable[] runnableArr = this.e;
+            runnableArr[0] = vw2Var;
+            if (cancellationToken.isCancellationRequested()) {
+                runnableArr[0].run();
+            }
+        } catch (Exception e) {
+            taskCompletionSource.trySetException(e);
+        }
     }
 }

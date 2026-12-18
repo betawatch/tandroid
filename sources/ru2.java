@@ -1,46 +1,51 @@
 // default package
 
-import java.util.function.IntSupplier;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes3.dex */
-public final class ru2 extends lu2 {
+public final class ru2 extends pu2 {
     public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+    public boolean e;
+    public final /* synthetic */ byte f;
 
-    public final void u() {
-        this.h = 25;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ru2(byte b) {
+        super((byte) 0);
+        this.f = b;
     }
 
-    public final su2 v(yu2 yu2Var) {
-        IntSupplier pz9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            pz9Var = intSupplier;
-        } else {
-            int i = this.d;
-            r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            pz9Var = new pz9(this.d);
+    public final void u(Canvas canvas, qgd qgdVar, int i, int i2) {
+        r(qgdVar.k, qgdVar);
+        Paint paint = (Paint) this.a;
+        Shader shader = paint.getShader();
+        BitmapShader bitmapShader = ((yta) this.b).d;
+        if (shader != bitmapShader) {
+            paint.setShader(bitmapShader);
         }
-        su2 su2Var = new su2(s(), pz9Var, this.f, this.g, this.h, this.a);
-        q(yu2Var, su2Var);
-        return su2Var;
+        if (!this.e || this.d != i2) {
+            this.e = true;
+            this.d = i2;
+            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+        }
+        paint.setColor(i);
+        c(canvas, qgdVar);
     }
 
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i > i2) {
-            ji6.j(o40.i(i, i2, "range ", ".."));
-        } else {
-            this.f = i;
-            this.g = i2;
+    @Override // chd
+    public final void v(Canvas canvas, qgd qgdVar) {
+        switch (this.f) {
+            case 0:
+                u(canvas, qgdVar, qgdVar.b(), -16777216);
+                break;
+            default:
+                u(canvas, qgdVar, qgdVar.e(), qgdVar.j);
+                break;
         }
     }
 }

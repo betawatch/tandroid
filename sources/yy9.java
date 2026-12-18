@@ -1,25 +1,82 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Editable;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yy9 implements o11, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ ez9 a;
-    public final /* synthetic */ NativeInstance b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class yy9 extends ReplacementSpan {
+    public final TL_iv.textButton a;
+    public b0a b;
+    public View c;
+    public int d = ztc.w0;
+    public f6c e;
 
-    public /* synthetic */ yy9(ez9 ez9Var, NativeInstance nativeInstance) {
-        this.a = ez9Var;
-        this.b = nativeInstance;
+    public yy9(TL_iv.textButton textbutton) {
+        this.a = textbutton;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        bm.f3(new pb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
+    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
+        return (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile);
     }
 
-    @Override // o11
-    public final void onRejoinRequested() {
-        bm.f3(new wy9((Object) this.a, (Object) this.b, (byte) 0));
+    public final void a(int i, f6c f6cVar, View view) {
+        View view2;
+        b0a b0aVar = this.b;
+        if (b0aVar != null && (view2 = this.c) != null) {
+            b0aVar.h = null;
+            b0aVar.a.a.h(view2);
+        }
+        this.c = view;
+        this.d = i;
+        this.e = f6cVar;
+        this.b = null;
+        b();
+    }
+
+    public final b0a b() {
+        if (this.b == null) {
+            int i = this.d;
+            int M = cm.M(240.0f);
+            b0a b0aVar = new b0a(new d1a(i, M, this.e), M, this.a, Boolean.FALSE);
+            this.b = b0aVar;
+            View view = this.c;
+            if (view != null) {
+                b0aVar.a(view);
+            }
+        }
+        return this.b;
+    }
+
+    public final void d(Editable editable) {
+        int spanStart = editable.getSpanStart(this);
+        int spanEnd = editable.getSpanEnd(this);
+        if (spanStart < 0 || spanEnd <= spanStart) {
+            return;
+        }
+        for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
+            if (replacementSpan != this) {
+                int spanStart2 = editable.getSpanStart(replacementSpan);
+                int spanEnd2 = editable.getSpanEnd(replacementSpan);
+                if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
+                    editable.removeSpan(replacementSpan);
+                }
+            }
+        }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

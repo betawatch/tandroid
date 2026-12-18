@@ -1,40 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f12 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class f12 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b32 b;
+    public final /* synthetic */ l b;
+    public final /* synthetic */ pr5 c;
 
-    public /* synthetic */ f12(b32 b32Var, byte b) {
+    public /* synthetic */ f12(l lVar, pr5 pr5Var, byte b) {
         this.a = b;
-        this.b = b32Var;
+        this.b = lVar;
+        this.c = pr5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        b32 b32Var = this.b;
+        pr5 pr5Var = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                b32Var.M1.invalidate();
+                lVar.removeView(pr5Var);
+                if (lVar.b == pr5Var) {
+                    lVar.b = null;
+                    break;
+                }
                 break;
             case 1:
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                b32Var.H();
-                b32Var.b.invalidate();
-                break;
-            case 2:
-                b32Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b32Var.G(b32Var.o3.a);
-                break;
-            case 3:
-                b32Var.w1();
+                lVar.removeView(pr5Var);
+                if (lVar.b == pr5Var) {
+                    lVar.b = null;
+                    break;
+                }
                 break;
             default:
-                b32Var.w1();
+                lVar.removeView(pr5Var);
                 break;
         }
     }

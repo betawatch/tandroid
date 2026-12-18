@@ -1,18 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
 public abstract class ddf {
-    public static long a(v68 v68Var, int i, int i2) {
-        v68Var.N(i);
-        if (v68Var.a() < 5) {
-            return -9223372036854775807L;
+    public static final void a(i13 i13Var) {
+        z66 z66Var = (z66) i13Var.get(bt7.b);
+        if (z66Var != null && !z66Var.isActive()) {
+            throw z66Var.getCancellationException();
         }
-        int m = v68Var.m();
-        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || v68Var.A() < 7 || v68Var.a() < 7 || (v68Var.A() & 16) != 16) {
-            return -9223372036854775807L;
+    }
+
+    public static final z66 b(i13 i13Var) {
+        z66 z66Var = (z66) i13Var.get(bt7.b);
+        if (z66Var != null) {
+            return z66Var;
         }
-        v68Var.k(0, 6, new byte[6]);
-        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
+        wd5.j(i13Var, "Current context doesn't contain Job in it: ");
+        return null;
+    }
+
+    public static final tu3 c(z66 z66Var, boolean z, d76 d76Var) {
+        return z66Var instanceof n76 ? ((n76) z66Var).z(z, d76Var) : z66Var.invokeOnCompletion(d76Var.k(), z, new c76(1, d76Var, d76.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

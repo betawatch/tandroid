@@ -1,41 +1,11 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
+import android.hardware.biometrics.BiometricManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class yk0 extends TLObject {
-    public static final /* synthetic */ int b = 0;
-    public ArrayList a = new ArrayList();
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if (readInt32 != 481674261) {
-            if (z) {
-                throw new RuntimeException(String.format("wrong Vector magic, got %x", Integer.valueOf(readInt32)));
-            }
-        } else {
-            int readInt322 = inputSerializedData.readInt32(z);
-            for (int i = 0; i < readInt322; i++) {
-                this.a.add(TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
-            }
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(TL_account.contactBirthdays.constructor);
-        outputSerializedData.writeInt32(Vector.constructor);
-        int size = this.a.size();
-        outputSerializedData.writeInt32(size);
-        for (int i = 0; i < size; i++) {
-            ((TL_account.TL_contactBirthday) this.a.get(i)).serializeToStream(outputSerializedData);
-        }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class yk0 {
+    public static int a(BiometricManager biometricManager, int i) {
+        return biometricManager.canAuthenticate(i);
     }
 }

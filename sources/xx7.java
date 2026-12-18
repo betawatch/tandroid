@@ -1,146 +1,157 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class xx7 implements re2 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ fy7 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ NotificationsCustomSettingsActivity h;
+public abstract class xx7 extends l4b implements vx7, View.OnLayoutChangeListener {
+    public final mg9 a0;
+    public View b0;
+    public wx7 c0;
+    public hz0 d0;
+    public int e0;
+    public boolean f0;
 
-    public xx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, long j, boolean z, fy7 fy7Var, boolean z2, int i, ArrayList arrayList) {
-        this.h = notificationsCustomSettingsActivity;
-        this.a = j;
-        this.b = z;
-        this.c = fy7Var;
-        this.d = z2;
-        this.e = i;
-        this.f = arrayList;
+    public xx7(Context context) {
+        super(context, null);
+        this.a0 = new mg9((byte) 3);
     }
 
-    public final void a() {
-        eva evaVar;
-        int indexOf;
-        if (this.d) {
+    public final void R() {
+        View view = this.b0;
+        if (view == null || this.c0 == null) {
             return;
         }
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        ArrayList arrayList = notificationsCustomSettingsActivity.x;
-        fy7 fy7Var = this.c;
-        ArrayList arrayList2 = this.f;
-        if (arrayList2 != arrayList && (indexOf = arrayList.indexOf(fy7Var)) >= 0) {
-            notificationsCustomSettingsActivity.x.remove(indexOf);
-            notificationsCustomSettingsActivity.y.remove(Long.valueOf(fy7Var.d));
-        }
-        arrayList2.remove(fy7Var);
-        if (arrayList2 == notificationsCustomSettingsActivity.x) {
-            notificationsCustomSettingsActivity.r0(true);
-            notificationsCustomSettingsActivity.f0();
-        } else {
-            notificationsCustomSettingsActivity.r0(true);
-            notificationsCustomSettingsActivity.d.g(this.e);
-        }
-        evaVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
-        evaVar.x(true);
+        this.e0 = (view.getMeasuredHeight() - this.b0.getPaddingBottom()) - this.c0.getMeasuredHeight();
     }
 
-    public final void b() {
-        eva evaVar;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        if (notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null) != this.b) {
-            a();
+    @Override // ux7
+    public final void k(int i, View view) {
+        this.a0.b = 0;
+        hz0 hz0Var = this.d0;
+        if (hz0Var != null) {
+            hz0Var.onStopNestedScroll(view);
+        }
+    }
+
+    @Override // vx7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        wx7 wx7Var;
+        if (view != this.b0 || (wx7Var = this.c0) == null || ((aa1) wx7Var).getListView() == null) {
             return;
         }
-        SharedPreferences notificationsSettings = notificationsCustomSettingsActivity.getNotificationsSettings();
-        StringBuilder sb = new StringBuilder("custom_");
-        fy7 fy7Var = this.c;
-        sb.append(fy7Var.d);
-        fy7Var.b = notificationsSettings.getBoolean(sb.toString(), false);
-        int i = notificationsSettings.getInt("notify2_" + fy7Var.d, 0);
-        fy7Var.c = i;
-        if (i != 0) {
-            int i2 = notificationsSettings.getInt("notifyuntil_" + fy7Var.d, -1);
-            if (i2 != -1) {
-                fy7Var.a = i2;
+        bn9 listView = ((aa1) this.c0).getListView();
+        if (this.c0.getTop() == this.e0) {
+            iArr[1] = i4;
+            listView.scrollBy(0, i4);
+        }
+    }
+
+    @Override // ux7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return view.isAttachedToWindow() && i == 2;
+    }
+
+    @Override // l4b, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f0 = true;
+        wx7 wx7Var = this.c0;
+        if (wx7Var != null) {
+            wx7Var.addOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // l4b, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f0 = false;
+        wx7 wx7Var = this.c0;
+        if (wx7Var != null) {
+            wx7Var.removeOnLayoutChangeListener(this);
+        }
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        R();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        R();
+    }
+
+    @Override // ux7
+    public final void q(View view, View view2, int i, int i2) {
+        this.a0.b = i;
+    }
+
+    @Override // ux7
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        wx7 wx7Var;
+        if (view != this.b0 || (wx7Var = this.c0) == null || ((aa1) wx7Var).getListView() == null) {
+            return;
+        }
+        int top = this.c0.getTop();
+        if (i2 >= 0) {
+            hz0 hz0Var = this.d0;
+            if (hz0Var != null) {
+                hz0Var.onNestedPreScroll(view, i, i2, iArr);
+                return;
+            }
+            return;
+        }
+        if (top > this.e0) {
+            if (this.d0 == null || this.b0.canScrollVertically(i2)) {
+                return;
+            }
+            this.d0.onNestedScroll(view, 0, 0, i, i2);
+            return;
+        }
+        bn9 listView = ((aa1) this.c0).getListView();
+        int K0 = ((ug6) listView.getLayoutManager()).K0();
+        if (K0 != -1) {
+            co9 N = listView.N(K0);
+            int top2 = N != null ? N.a.getTop() : -1;
+            int paddingTop = listView.getPaddingTop();
+            if (top2 == paddingTop && K0 == 0) {
+                return;
+            }
+            iArr[1] = K0 != 0 ? i2 : Math.max(i2, top2 - paddingTop);
+            listView.scrollBy(0, i2);
+        }
+    }
+
+    public void setBottomSheetContainerView(hz0 hz0Var) {
+        this.d0 = hz0Var;
+    }
+
+    public void setChildLayout(wx7 wx7Var) {
+        if (this.c0 != wx7Var) {
+            this.c0 = wx7Var;
+            if (this.f0 && wx7Var != null) {
+                aa1 aa1Var = (aa1) wx7Var;
+                if (aa1Var.getListView() != null) {
+                    aa1Var.getListView().addOnLayoutChangeListener(this);
+                }
             }
         }
-        if (this.d) {
-            notificationsCustomSettingsActivity.x.add(fy7Var);
-            notificationsCustomSettingsActivity.y.put(Long.valueOf(fy7Var.d), fy7Var);
-            notificationsCustomSettingsActivity.r0(true);
-        } else {
-            notificationsCustomSettingsActivity.a.getAdapter().g(this.e);
-        }
-        evaVar = ((e) notificationsCustomSettingsActivity).simpleActionBar;
-        evaVar.x(true);
+        R();
     }
 
-    @Override // re2
-    public final void k() {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        notificationsCustomSettingsActivity.getNotificationsController().G(this.a, 0L, !notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null));
-        m41.A(notificationsCustomSettingsActivity, notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null), null).j();
-        b();
+    public void setTargetListView(View view) {
+        this.b0 = view;
+        R();
     }
 
-    @Override // re2
-    public final void l() {
-        long j = this.a;
-        if (j != 0) {
-            h49 h49Var = new h49(g37.k(j, "dialog_id"), null);
-            h49Var.s = new xl4(this, (byte) 23);
-            this.h.presentFragment(h49Var);
-        }
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
     }
 
-    @Override // re2
-    public final void p() {
-        int i;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        notificationsCustomSettingsActivity.getClass();
-        String p = sx7.p(this.a, 0L, false);
-        i = ((e) notificationsCustomSettingsActivity).currentAccount;
-        SharedPreferences sharedPreferences = oj7.s1(i).Z3;
-        boolean z = sharedPreferences.getBoolean("sound_enabled_" + p, true);
-        boolean z2 = !z;
-        sharedPreferences.edit().putBoolean("sound_enabled_" + p, z2).apply();
-        if (m41.a(notificationsCustomSettingsActivity)) {
-            m41.S(z ? 1 : 0, notificationsCustomSettingsActivity.getResourceProvider(), notificationsCustomSettingsActivity).j();
-        }
-    }
-
-    @Override // re2
-    public final void t(int i) {
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.h;
-        if (i == 0) {
-            if (notificationsCustomSettingsActivity.getMessagesController().p2(this.a, 0L, null)) {
-                k();
-            }
-            if (m41.a(notificationsCustomSettingsActivity)) {
-                m41.z(notificationsCustomSettingsActivity, 4, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
-            }
-        } else {
-            notificationsCustomSettingsActivity.getNotificationsController().H(this.a, i, 0L);
-            if (m41.a(notificationsCustomSettingsActivity)) {
-                m41.z(notificationsCustomSettingsActivity, 5, i, notificationsCustomSettingsActivity.getResourceProvider()).j();
-            }
-        }
-        b();
-    }
-
-    @Override // re2
-    public final void dismiss() {
-    }
-
-    @Override // re2
-    public final void j() {
+    @Override // ux7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

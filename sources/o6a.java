@@ -1,37 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.Instance;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o6a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v6a b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class o6a implements Instance.OnStateUpdatedListener {
+    public final /* synthetic */ q6a a;
 
-    public /* synthetic */ o6a(v6a v6aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = v6aVar;
-        this.c = encryptedChat;
+    public o6a(q6a q6aVar) {
+        this.a = q6aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        v6a v6aVar = this.b;
-        switch (b) {
-            case 0:
-                v6aVar.getNotificationCenter().k(38, encryptedChat);
-                v6aVar.w(encryptedChat, null);
-                break;
-            case 1:
-                v6aVar.getNotificationCenter().k(38, encryptedChat);
-                v6aVar.w(encryptedChat, null);
-                break;
-            default:
-                v6aVar.getNotificationCenter().k(38, encryptedChat);
-                break;
+    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
+    public final void onStateUpdated(int i, boolean z) {
+        pj4.b("[LivePlayer] connectionState = " + i);
+        q6a q6aVar = this.a;
+        boolean z2 = true;
+        if (i != 3 && i != 1 && i != 2) {
+            z2 = false;
         }
+        if (q6aVar.J == z2) {
+            return;
+        }
+        q6aVar.J = z2;
+        cm.f3(new ul6(q6aVar, (byte) 3));
     }
 }

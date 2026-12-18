@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class kue {
-    public static final void a(jc1 jc1Var, qz2 qz2Var, boolean z) {
-        Object r = jc1Var.r();
-        Throwable f = jc1Var.f(r);
-        Object dn9Var = f != null ? new dn9(f) : jc1Var.g(r);
-        if (!z) {
-            qz2Var.resumeWith(dn9Var);
-            return;
+public final class kue implements j58 {
+    public static final kue a = new kue();
+
+    static {
+        cyb.w(cyb.l(nxd.class, new mwd(1)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        qz2Var.getClass();
-        yr3 yr3Var = (yr3) qz2Var;
-        rz2 rz2Var = yr3Var.e;
-        Object obj = yr3Var.h;
-        d03 context = rz2Var.getContext();
-        Object c = itd.c(context, obj);
-        hjc c2 = c != itd.a ? hpe.c(rz2Var, context, c) : null;
-        try {
-            rz2Var.resumeWith(dn9Var);
-            if (c2 == null || c2.S()) {
-                itd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                itd.a(context, c);
-            }
-            throw th;
-        }
+        throw null;
     }
 }

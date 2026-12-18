@@ -1,36 +1,27 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class by5 {
-    public static final Charset a;
-    public static final byte[] b;
+public final /* synthetic */ class by5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cy5 b;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new fn2(bArr, 0, 0, false).e(0);
-        } catch (oy5 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public /* synthetic */ by5(cy5 cy5Var, byte b) {
+        this.a = b;
+        this.b = cy5Var;
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cy5 cy5Var = this.b;
+        switch (b) {
+            case 0:
+                cy5Var.e.Q(true);
+                break;
+            default:
+                cy5Var.e.Q(true);
+                break;
         }
-        bbd.f(str);
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
     }
 }

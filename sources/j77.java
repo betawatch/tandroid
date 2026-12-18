@@ -1,101 +1,122 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class j77 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ KeyEvent.Callback d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class j77 extends gn9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final /* synthetic */ k77 r;
 
-    public /* synthetic */ j77(KeyEvent.Callback callback, boolean z, float f, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = z;
-        this.c = f;
+    public j77(k77 k77Var) {
+        this.r = k77Var;
+        Context context = k77Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = nff.d(context, R.attr.mediaRouteDefaultIconDrawable);
+        this.f = nff.d(context, R.attr.mediaRouteTvIconDrawable);
+        this.h = nff.d(context, R.attr.mediaRouteSpeakerIconDrawable);
+        this.n = nff.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
+        D();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (!z) {
-                    super/*android.app.Dialog*/.dismiss();
-                    break;
-                }
-                break;
-            default:
-                x3a x3aVar = (x3a) callback;
-                uyb uybVar = x3aVar.e;
-                x3aVar.i0 = null;
-                x3aVar.j0 = z ? 1.0f : 0.0f;
-                for (int i = 0; i < uybVar.getChildCount(); i++) {
-                    uybVar.getChildAt(i).invalidate();
-                }
-                uybVar.invalidate();
-                x3aVar.p();
-                if (!z) {
-                    float childCount = x3aVar.l0 * uybVar.getChildCount();
-                    float scrollX = x3aVar.getScrollX();
-                    float f = this.c;
-                    float childCount2 = (scrollX + f) / (x3aVar.k0 * uybVar.getChildCount());
-                    float measuredWidth = (childCount - x3aVar.getMeasuredWidth()) / childCount;
-                    if (childCount2 > measuredWidth) {
-                        f = 0.0f;
-                        childCount2 = measuredWidth;
-                    }
-                    float f2 = childCount * childCount2;
-                    if (f2 - f < 0.0f) {
-                        f2 = f;
-                    }
-                    x3aVar.m0 = (x3aVar.getScrollX() + f) - f2;
-                    int i2 = (int) (f2 - f);
-                    x3aVar.n0 = i2;
-                    if (i2 < 0) {
-                        x3aVar.n0 = 0;
-                    }
-                    for (int i3 = 0; i3 < uybVar.getChildCount(); i3++) {
-                        View childAt = uybVar.getChildAt(i3);
-                        if (childAt instanceof vdb) {
-                            ((vdb) childAt).setExpanded(false);
-                        }
-                        childAt.getLayoutParams().width = bm.M(33.0f);
-                    }
-                    x3aVar.h0 = false;
-                    x3aVar.getLayoutParams().height = bm.M(36.0f);
-                    uybVar.requestLayout();
-                    break;
-                }
-                break;
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        k77 k77Var = this.r;
+        arrayList.add(new h77(k77Var.n.getString(R.string.mr_chooser_title)));
+        ArrayList arrayList2 = k77Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new h77((h87) obj));
         }
+        f();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                k77 k77Var = ((l77) this.d).E;
-                k77Var.setVisibility(0);
-                if (this.b) {
-                    float f = this.c;
-                    k77Var.setScaleX(f);
-                    k77Var.setScaleY(f);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    @Override // gn9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // gn9
+    public final int d(int i) {
+        return ((h77) this.c.get(i)).b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
+    
+        if (r1 != null) goto L25;
+     */
+    @Override // gn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(co9 co9Var, int i) {
+        Drawable createFromStream;
+        int d = d(i);
+        h77 h77Var = (h77) this.c.get(i);
+        byte b = 1;
+        if (d == 1) {
+            ((g77) co9Var).v.setText(h77Var.a.toString());
+            return;
         }
+        if (d != 2) {
+            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
+            return;
+        }
+        i77 i77Var = (i77) co9Var;
+        h87 h87Var = (h87) h77Var.a;
+        View view = i77Var.v;
+        view.setVisibility(0);
+        i77Var.x.setVisibility(4);
+        view.setOnClickListener(new rh3(i77Var, h87Var, b));
+        i77Var.y.setText(h87Var.d);
+        ImageView imageView = i77Var.w;
+        j77 j77Var = i77Var.z;
+        Uri uri = h87Var.f;
+        if (uri != null) {
+            try {
+                createFromStream = Drawable.createFromStream(j77Var.r.n.getContentResolver().openInputStream(uri), null);
+            } catch (IOException e) {
+                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
+            }
+        }
+        int i2 = h87Var.n;
+        createFromStream = i2 != 1 ? i2 != 2 ? h87Var.e() ? j77Var.n : j77Var.e : j77Var.h : j77Var.f;
+        imageView.setImageDrawable(createFromStream);
+    }
+
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new i77(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
+            }
+            wzb.a();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
+        g77 g77Var = new g77(inflate);
+        g77Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
+        return g77Var;
     }
 }

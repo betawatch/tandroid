@@ -1,134 +1,114 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class za3 extends fqb implements jw4 {
-    public final /* synthetic */ byte a;
-    public byte b;
-    public final /* synthetic */ jb3 c;
+public final class za3 extends gyb implements l05 {
+    public Iterator a;
+    public u0b b;
+    public Object c;
+    public byte d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ List f;
+    public final /* synthetic */ ArrayList h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ za3(jb3 jb3Var, qz2 qz2Var, byte b) {
-        super(2, qz2Var);
-        this.a = b;
-        this.c = jb3Var;
+    public za3(List list, ArrayList arrayList, v03 v03Var) {
+        super(2, v03Var);
+        this.f = list;
+        this.h = arrayList;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        jb3 jb3Var = this.c;
-        switch (b) {
-            case 0:
-                return new za3(jb3Var, qz2Var, (byte) 0);
-            default:
-                return new za3(jb3Var, qz2Var, (byte) 1);
-        }
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        za3 za3Var = new za3(this.f, this.h, v03Var);
+        za3Var.e = obj;
+        return za3Var;
     }
 
-    @Override // jw4
+    @Override // l05
     public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        qjc qjcVar = qjc.a;
-        l03 l03Var = (l03) obj;
-        qz2 qz2Var = (qz2) obj2;
-        switch (b) {
-        }
-        return ((za3) create(l03Var, qz2Var)).invokeSuspend(qjcVar);
+        return ((za3) create(obj, (v03) obj2)).invokeSuspend(fsc.a);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0043, code lost:
-    
-        if (r15 == r3) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:?, code lost:
-    
-        return r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x003a, code lost:
-    
-        if (r4.f(r14) != r3) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00a9, code lost:
-    
-        if (r15.g(r0, r14) == r3) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00ac, code lost:
-    
-        return r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x007d, code lost:
-    
-        if (r15 != r3) goto L36;
-     */
-    @Override // yg0
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0095 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0043  */
+    @Override // jh0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        m03 m03Var = m03.a;
-        jb3 jb3Var = this.c;
-        switch (b) {
-            case 0:
-                byte b2 = this.b;
-                qjc qjcVar = qjc.a;
-                if (b2 == 0) {
-                    e9f.b(obj);
-                    cia ciaVar = jb3Var.i;
-                    this.b = (byte) 1;
-                    Object h = ((gs2) ciaVar.c).h(this);
-                    if (h != m03Var) {
-                        h = qjcVar;
-                        break;
-                    }
-                } else {
-                    if (b2 != 1) {
-                        if (b2 == 2) {
-                            e9f.b(obj);
-                            return qjcVar;
-                        }
-                        vrb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    e9f.b(obj);
+        Iterator it;
+        List list;
+        u0b u0bVar;
+        Iterator it2;
+        Object obj2;
+        byte b = this.d;
+        r13 r13Var = r13.a;
+        if (b == 0) {
+            wjf.b(obj);
+            obj = this.e;
+            it = this.f.iterator();
+            list = this.h;
+        } else if (b == 1) {
+            obj2 = this.c;
+            u0b u0bVar2 = this.b;
+            it2 = this.a;
+            List list2 = (List) this.e;
+            wjf.b(obj);
+            u0bVar = u0bVar2;
+            list = list2;
+            if (!((Boolean) obj).booleanValue()) {
+                list.add(new ya3(u0bVar, null, (byte) 0));
+                this.e = list;
+                this.a = it2;
+                this.b = null;
+                this.c = null;
+                this.d = (byte) 2;
+                obj = u0bVar.b.a(new y0b((SharedPreferences) u0bVar.e.getValue(), u0bVar.f), obj2, this);
+                if (obj != r13Var) {
+                    it = it2;
                 }
-                kq4 d = jb3Var.c().d();
-                boolean z = d instanceof ww4;
-                g21 g21Var = g21.b;
-                kq4 m = z ? ((ww4) d).m(0, g21Var) : new vj1(d, v54.a, 0, g21Var, (byte) 1);
-                ua3 ua3Var = new ua3(jb3Var, (byte) 1);
-                this.b = (byte) 2;
-                break;
-            default:
-                pv2 pv2Var = jb3Var.h;
-                byte b3 = this.b;
-                try {
-                    if (b3 == 0) {
-                        e9f.b(obj);
-                        if (!(pv2Var.Q() instanceof tl4)) {
-                            this.b = (byte) 1;
-                            break;
-                        } else {
-                            return pv2Var.Q();
-                        }
-                    } else {
-                        if (b3 != 1) {
-                            if (b3 == 2) {
-                                e9f.b(obj);
-                                return (hab) obj;
-                            }
-                            vrb.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        e9f.b(obj);
-                    }
-                    this.b = (byte) 2;
-                    obj = jb3Var.g(false, this);
-                    break;
-                } catch (Throwable th) {
-                    return new ee9(-1, th);
+                return r13Var;
+            }
+            obj = obj2;
+            it = it2;
+        } else {
+            if (b != 2) {
+                wzb.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            it = this.a;
+            list = (List) this.e;
+            wjf.b(obj);
+        }
+        if (!it.hasNext()) {
+            u0b u0bVar3 = (u0b) it.next();
+            this.e = list;
+            this.a = it;
+            this.b = u0bVar3;
+            this.c = obj;
+            this.d = (byte) 1;
+            Object a = u0bVar3.a(obj, this);
+            if (a != r13Var) {
+                Iterator it3 = it;
+                obj2 = obj;
+                obj = a;
+                u0bVar = u0bVar3;
+                it2 = it3;
+                if (!((Boolean) obj).booleanValue()) {
                 }
+                if (!it.hasNext()) {
+                    return obj;
+                }
+            }
+            return r13Var;
         }
     }
 }

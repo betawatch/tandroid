@@ -1,49 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yyd implements g0e {
-    public final byte a;
+public final class yyd extends ywd {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public yyd(int i) {
-        this.a = i;
+    public yyd(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return g0e.class;
+    @Override // java.util.List
+    public final Object get(int i) {
+        qwf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof g0e)) {
-            return false;
-        }
-        g0e g0eVar = (g0e) obj;
-        return this.a == g0eVar.zza() && a0e.a.equals(g0eVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (a0e.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + a0e.a + ')';
-    }
-
-    @Override // g0e
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // g0e
-    public final a0e zzb() {
-        return a0e.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.w;
     }
 }

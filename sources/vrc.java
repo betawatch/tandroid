@@ -1,336 +1,127 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.os.Build;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.SparseArray;
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewParent;
-import android.view.WindowInsets;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
-import java.lang.ref.WeakReference;
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class vrc {
-    public static WeakHashMap a = null;
-    public static Field b = null;
-    public static boolean c = false;
-    public static final int[] d = {R.id.accessibility_custom_action_0, R.id.accessibility_custom_action_1, R.id.accessibility_custom_action_2, R.id.accessibility_custom_action_3, R.id.accessibility_custom_action_4, R.id.accessibility_custom_action_5, R.id.accessibility_custom_action_6, R.id.accessibility_custom_action_7, R.id.accessibility_custom_action_8, R.id.accessibility_custom_action_9, R.id.accessibility_custom_action_10, R.id.accessibility_custom_action_11, R.id.accessibility_custom_action_12, R.id.accessibility_custom_action_13, R.id.accessibility_custom_action_14, R.id.accessibility_custom_action_15, R.id.accessibility_custom_action_16, R.id.accessibility_custom_action_17, R.id.accessibility_custom_action_18, R.id.accessibility_custom_action_19, R.id.accessibility_custom_action_20, R.id.accessibility_custom_action_21, R.id.accessibility_custom_action_22, R.id.accessibility_custom_action_23, R.id.accessibility_custom_action_24, R.id.accessibility_custom_action_25, R.id.accessibility_custom_action_26, R.id.accessibility_custom_action_27, R.id.accessibility_custom_action_28, R.id.accessibility_custom_action_29, R.id.accessibility_custom_action_30, R.id.accessibility_custom_action_31};
-    public static final irc e = new irc();
-    public static final krc f = new krc();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vrc extends FrameLayout implements c6c {
+    public final LinearLayout a;
+    public final TextView b;
+    public final TextView c;
+    public final urc d;
+    public final urc e;
+    public int f;
+    public int h;
 
-    public static ltc a(View view) {
-        WeakHashMap weakHashMap = a;
-        if (weakHashMap == null) {
-            weakHashMap = new WeakHashMap();
-            a = weakHashMap;
-        }
-        ltc ltcVar = (ltc) weakHashMap.get(view);
-        if (ltcVar != null) {
-            return ltcVar;
-        }
-        ltc ltcVar2 = new ltc(view);
-        a.put(view, ltcVar2);
-        return ltcVar2;
+    public vrc(Activity activity) {
+        super(activity);
+        setClickable(true);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setGravity(17);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(cm.o());
+        textView.setText(on6.M0(2131743413, null));
+        linearLayout.addView(textView, zdf.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
+        TextView textView2 = new TextView(activity);
+        this.c = textView2;
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setLineSpacing(cm.O(2.0f), 1.0f);
+        linearLayout.addView(textView2, zdf.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(17);
+        linearLayout2.addView(new Space(activity), zdf.p(-2, 1, 17.0f, 1));
+        urc urcVar = new urc(activity);
+        this.d = urcVar;
+        urcVar.setPadding(cm.M(10.0f), cm.M(5.0f), cm.M(10.0f), cm.M(7.0f));
+        urcVar.setTypeface(cm.o());
+        urcVar.setTextSize(1, 14.22f);
+        urcVar.setText(on6.M0(2131743432, null));
+        linearLayout2.addView(urcVar, zdf.o(-2, 30));
+        linearLayout2.addView(new Space(activity), zdf.p(-2, 1, 17.0f, 1));
+        urc urcVar2 = new urc(activity);
+        this.e = urcVar2;
+        urcVar2.setPadding(cm.M(10.0f), cm.M(5.0f), cm.M(10.0f), cm.M(7.0f));
+        urcVar2.setTypeface(cm.o());
+        urcVar2.setTextSize(1, 14.22f);
+        urcVar2.setText(on6.M0(2131743422, null));
+        linearLayout2.addView(urcVar2, zdf.o(-2, 30));
+        linearLayout2.addView(new Space(activity), zdf.p(-2, 1, 17.0f, 1));
+        linearLayout.addView(linearLayout2, zdf.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
+        addView(linearLayout, zdf.e(-1, -1, v18.D1));
+        updateColors();
     }
 
-    public static rdd b(View view, rdd rddVar) {
-        WindowInsets g = rddVar.g();
-        if (g != null) {
-            WindowInsets a2 = Build.VERSION.SDK_INT >= 30 ? src.a(view, g) : lrc.a(view, g);
-            if (!a2.equals(g)) {
-                return rdd.h(view, a2);
-            }
+    public static String a(rrc rrcVar) {
+        if (rrcVar == null) {
+            return "";
         }
-        return rddVar;
+        String str = rrcVar.f;
+        String valueOf = String.valueOf(rrcVar.e);
+        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
+            valueOf = valueOf.concat(", ");
+        }
+        return y40.i(valueOf, str);
     }
 
-    public static boolean c(View view, KeyEvent keyEvent) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return false;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (size <= 0) {
+            size = cm.q.x;
         }
-        ArrayList arrayList = urc.d;
-        urc urcVar = (urc) view.getTag(R.id.tag_unhandled_key_event_manager);
-        if (urcVar == null) {
-            urcVar = new urc();
-            urcVar.a = null;
-            urcVar.b = null;
-            urcVar.c = null;
-            view.setTag(R.id.tag_unhandled_key_event_manager, urcVar);
-        }
-        if (keyEvent.getAction() == 0) {
-            WeakHashMap weakHashMap = urcVar.a;
-            if (weakHashMap != null) {
-                weakHashMap.clear();
-            }
-            ArrayList arrayList2 = urc.d;
-            if (!arrayList2.isEmpty()) {
-                synchronized (arrayList2) {
-                    if (urcVar.a == null) {
-                        urcVar.a = new WeakHashMap();
-                    }
-                    for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                        ArrayList arrayList3 = urc.d;
-                        View view2 = (View) ((WeakReference) arrayList3.get(size)).get();
-                        if (view2 == null) {
-                            arrayList3.remove(size);
-                        } else {
-                            urcVar.a.put(view2, Boolean.TRUE);
-                            for (ViewParent parent = view2.getParent(); parent instanceof View; parent = parent.getParent()) {
-                                urcVar.a.put((View) parent, Boolean.TRUE);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        View a2 = urcVar.a(view);
-        if (keyEvent.getAction() == 0) {
-            int keyCode = keyEvent.getKeyCode();
-            if (a2 != null && !KeyEvent.isModifierKey(keyCode)) {
-                SparseArray sparseArray = urcVar.b;
-                if (sparseArray == null) {
-                    sparseArray = new SparseArray();
-                    urcVar.b = sparseArray;
-                }
-                sparseArray.put(keyCode, new WeakReference(a2));
-            }
-        }
-        return a2 != null;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(cm.q.y, TLObject.FLAG_31);
+        LinearLayout linearLayout = this.a;
+        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
     }
 
-    public static boolean d(View view, KeyEvent keyEvent) {
-        ArrayList arrayList;
-        int size;
-        int indexOfKey;
-        if (Build.VERSION.SDK_INT < 28) {
-            ArrayList arrayList2 = urc.d;
-            urc urcVar = (urc) view.getTag(R.id.tag_unhandled_key_event_manager);
-            WeakReference weakReference = null;
-            if (urcVar == null) {
-                urcVar = new urc();
-                urcVar.a = null;
-                urcVar.b = null;
-                urcVar.c = null;
-                view.setTag(R.id.tag_unhandled_key_event_manager, urcVar);
-            }
-            WeakReference weakReference2 = urcVar.c;
-            if (weakReference2 == null || weakReference2.get() != keyEvent) {
-                urcVar.c = new WeakReference(keyEvent);
-                SparseArray sparseArray = urcVar.b;
-                if (sparseArray == null) {
-                    sparseArray = new SparseArray();
-                    urcVar.b = sparseArray;
-                }
-                if (keyEvent.getAction() == 1 && (indexOfKey = sparseArray.indexOfKey(keyEvent.getKeyCode())) >= 0) {
-                    weakReference = (WeakReference) sparseArray.valueAt(indexOfKey);
-                    sparseArray.removeAt(indexOfKey);
-                }
-                if (weakReference == null) {
-                    weakReference = (WeakReference) sparseArray.get(keyEvent.getKeyCode());
-                }
-                if (weakReference != null) {
-                    View view2 = (View) weakReference.get();
-                    if (view2 == null || !view2.isAttachedToWindow() || (arrayList = (ArrayList) view2.getTag(R.id.tag_unhandled_key_listeners)) == null || (size = arrayList.size() - 1) < 0) {
-                        return true;
-                    }
-                    arrayList.get(size).getClass();
-                    rfc.e();
-                    return false;
-                }
-            }
+    @Override // c6c
+    public final void updateColors() {
+        TextView textView;
+        urc urcVar;
+        urc urcVar2;
+        TextView textView2 = this.b;
+        if (textView2 == null || (textView = this.c) == null || (urcVar = this.d) == null || (urcVar2 = this.e) == null) {
+            return;
         }
-        return false;
+        textView2.setTextColor(j6c.v0(null, j6c.A6, false));
+        textView.setTextColor(j6c.v0(null, j6c.s6, false));
+        int i = j6c.C6;
+        urcVar.setTextColor(j6c.v0(null, i, false));
+        int p1 = j6c.p1(j6c.I.o() ? 0.3f : 0.15f, j6c.v0(null, i, false));
+        if (urcVar.getBackground() == null) {
+            urcVar.setBackground(j6c.c0(p1, 7, cm.M(8.0f)));
+        } else if (p1 != this.f) {
+            j6c.F1(urcVar.getBackground(), p1, true);
+        }
+        int i2 = j6c.k7;
+        urcVar2.setTextColor(j6c.v0(null, i2, false));
+        int p12 = j6c.p1(j6c.I.o() ? 0.3f : 0.15f, j6c.v0(null, i2, false));
+        if (urcVar2.getBackground() == null) {
+            urcVar2.setBackground(j6c.c0(p12, 7, cm.M(8.0f)));
+        } else if (p12 != this.h) {
+            j6c.F1(urcVar2.getBackground(), p12, true);
+        }
+        this.f = p1;
+        this.h = p12;
     }
 
-    public static View.AccessibilityDelegate e(View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return rrc.a(view);
-        }
-        if (c) {
-            return null;
-        }
-        if (b == null) {
-            try {
-                Field declaredField = View.class.getDeclaredField("mAccessibilityDelegate");
-                b = declaredField;
-                declaredField.setAccessible(true);
-            } catch (Throwable unused) {
-                c = true;
-                return null;
-            }
-        }
-        try {
-            Object obj = b.get(view);
-            if (obj instanceof View.AccessibilityDelegate) {
-                return (View.AccessibilityDelegate) obj;
-            }
-            return null;
-        } catch (Throwable unused2) {
-            c = true;
-            return null;
-        }
-    }
-
-    public static ArrayList f(kt7 kt7Var) {
-        ArrayList arrayList = (ArrayList) kt7Var.getTag(R.id.tag_accessibility_actions);
-        if (arrayList != null) {
-            return arrayList;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        kt7Var.setTag(R.id.tag_accessibility_actions, arrayList2);
-        return arrayList2;
-    }
-
-    public static String[] g(hq hqVar) {
-        return Build.VERSION.SDK_INT >= 31 ? trc.a(hqVar) : (String[]) hqVar.getTag(R.id.tag_on_receive_content_mime_types);
-    }
-
-    public static void h(int i, View view) {
-        Object tag;
-        AccessibilityManager accessibilityManager = (AccessibilityManager) view.getContext().getSystemService("accessibility");
-        if (accessibilityManager.isEnabled()) {
-            int i2 = Build.VERSION.SDK_INT;
-            CharSequence charSequence = null;
-            if (i2 >= 28) {
-                tag = qrc.a(view);
-            } else {
-                tag = view.getTag(R.id.tag_accessibility_pane_title);
-                if (!CharSequence.class.isInstance(tag)) {
-                    tag = null;
-                }
-            }
-            boolean z = ((CharSequence) tag) != null && view.isShown() && view.getWindowVisibility() == 0;
-            if (view.getAccessibilityLiveRegion() != 0 || z) {
-                AccessibilityEvent obtain = AccessibilityEvent.obtain();
-                obtain.setEventType(z ? 32 : 2048);
-                obtain.setContentChangeTypes(i);
-                if (z) {
-                    List<CharSequence> text = obtain.getText();
-                    if (i2 >= 28) {
-                        charSequence = qrc.a(view);
-                    } else {
-                        Object tag2 = view.getTag(R.id.tag_accessibility_pane_title);
-                        if (CharSequence.class.isInstance(tag2)) {
-                            charSequence = tag2;
-                        }
-                    }
-                    text.add(charSequence);
-                    if (view.getImportantForAccessibility() == 0) {
-                        view.setImportantForAccessibility(1);
-                    }
-                }
-                view.sendAccessibilityEventUnchecked(obtain);
-                return;
-            }
-            if (i != 32) {
-                if (view.getParent() != null) {
-                    try {
-                        view.getParent().notifySubtreeAccessibilityStateChanged(view, view, i);
-                        return;
-                    } catch (AbstractMethodError e2) {
-                        Log.e("ViewCompat", view.getParent().getClass().getSimpleName().concat(" does not fully implement ViewParent"), e2);
-                        return;
-                    }
-                }
-                return;
-            }
-            AccessibilityEvent obtain2 = AccessibilityEvent.obtain();
-            view.onInitializeAccessibilityEvent(obtain2);
-            obtain2.setEventType(32);
-            obtain2.setContentChangeTypes(i);
-            obtain2.setSource(view);
-            view.onPopulateAccessibilityEvent(obtain2);
-            List<CharSequence> text2 = obtain2.getText();
-            if (i2 >= 28) {
-                charSequence = qrc.a(view);
-            } else {
-                Object tag3 = view.getTag(R.id.tag_accessibility_pane_title);
-                if (CharSequence.class.isInstance(tag3)) {
-                    charSequence = tag3;
-                }
-            }
-            text2.add(charSequence);
-            accessibilityManager.sendAccessibilityEvent(obtain2);
-        }
-    }
-
-    public static rdd i(View view, rdd rddVar) {
-        WindowInsets g = rddVar.g();
-        if (g != null) {
-            WindowInsets b2 = lrc.b(view, g);
-            if (!b2.equals(g)) {
-                return rdd.h(view, b2);
-            }
-        }
-        return rddVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ry2 j(View view, ry2 ry2Var) {
-        if (Log.isLoggable("ViewCompat", 3)) {
-            Log.d("ViewCompat", "performReceiveContent: " + ry2Var + ", view=" + view.getClass().getSimpleName() + "[" + view.getId() + "]");
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            return trc.b(view, ry2Var);
-        }
-        dxb dxbVar = (dxb) view.getTag(R.id.tag_on_receive_content_listener);
-        q08 q08Var = e;
-        if (dxbVar == null) {
-            if (view instanceof q08) {
-                q08Var = (q08) view;
-            }
-            return q08Var.a(ry2Var);
-        }
-        ry2 a2 = dxb.a(view, ry2Var);
-        if (a2 == null) {
-            return null;
-        }
-        if (view instanceof q08) {
-            q08Var = (q08) view;
-        }
-        return q08Var.a(a2);
-    }
-
-    public static void k(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            rrc.b(view, context, iArr, attributeSet, typedArray, i, 0);
-        }
-    }
-
-    public static void l(View view, r4 r4Var) {
-        if (r4Var == null && (e(view) instanceof q4)) {
-            r4Var = new r4();
-        }
-        if (view.getImportantForAccessibility() == 0) {
-            view.setImportantForAccessibility(1);
-        }
-        view.setAccessibilityDelegate(r4Var == null ? null : r4Var.b);
-    }
-
-    public static void m(View view, CharSequence charSequence) {
-        new jrc(R.id.tag_accessibility_pane_title, CharSequence.class, 8, 28, (byte) 1).a(view, charSequence);
-        krc krcVar = f;
-        if (charSequence == null) {
-            krcVar.a.remove(view);
-            view.removeOnAttachStateChangeListener(krcVar);
-            view.getViewTreeObserver().removeOnGlobalLayoutListener(krcVar);
-        } else {
-            krcVar.a.put(view, Boolean.valueOf(view.isShown() && view.getWindowVisibility() == 0));
-            view.addOnAttachStateChangeListener(krcVar);
-            if (view.isAttachedToWindow()) {
-                view.getViewTreeObserver().addOnGlobalLayoutListener(krcVar);
-            }
-        }
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

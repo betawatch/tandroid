@@ -1,109 +1,44 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class go1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
-    public final /* synthetic */ de[] c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ cba b;
 
-    public /* synthetic */ go1(gw1 gw1Var, de[] deVarArr, int i, byte b) {
+    public /* synthetic */ go1(cba cbaVar, byte b) {
         this.a = b;
-        this.b = gw1Var;
-        this.c = deVarArr;
-        this.d = i;
+        this.b = cbaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        final int i = this.d;
-        de[] deVarArr = this.c;
-        final gw1 gw1Var = this.b;
-        final byte b2 = 0;
+        cba cbaVar = this.b;
         switch (b) {
             case 0:
-                de deVar = deVarArr[0];
-                if (deVar != null) {
-                    final byte b3 = 1;
-                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: po1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b3;
-                            int i2 = i;
-                            gw1 gw1Var2 = gw1Var;
-                            switch (b4) {
-                                case 0:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    gw1Var.showDialog(deVarArr[0]);
+                if (!cbaVar.Q) {
+                    cbaVar.Q = true;
+                    cbaVar.a(new go1(cbaVar, (byte) 2), false);
+                    cbaVar.s.invalidate();
                     break;
                 }
                 break;
             case 1:
-                de deVar2 = deVarArr[0];
-                if (deVar2 != null) {
-                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: po1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b2;
-                            int i2 = i;
-                            gw1 gw1Var2 = gw1Var;
-                            switch (b4) {
-                                case 0:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    gw1Var.showDialog(deVarArr[0]);
-                    break;
-                }
+                cbaVar.dismiss();
+                break;
+            case 2:
+                cbaVar.getClass();
+                cm.f3(new go1(cbaVar, (byte) 4));
+                break;
+            case 3:
+                cm.f3(new go1(cbaVar, (byte) 5));
+                break;
+            case 4:
+                cbaVar.c();
                 break;
             default:
-                de deVar3 = deVarArr[0];
-                if (deVar3 != null) {
-                    final byte b4 = 2;
-                    deVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: po1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b42 = b4;
-                            int i2 = i;
-                            gw1 gw1Var2 = gw1Var;
-                            switch (b42) {
-                                case 0:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    gw1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
-                        }
-                    });
-                    gw1Var.showDialog(deVarArr[0]);
-                    break;
-                }
+                cbaVar.b();
                 break;
         }
     }

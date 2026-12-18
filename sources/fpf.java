@@ -1,51 +1,83 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class fpf extends c4 {
-    public static final Parcelable.Creator<fpf> CREATOR = new wff((byte) 19);
-    public final long a;
-    public final kqe b;
-    public final kqe c;
-    public final kqe d;
+public abstract class fpf {
+    public static volatile File a;
 
-    public fpf(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        n7f.h(bArr);
-        kqe o = kqe.o(bArr.length, bArr);
-        n7f.h(bArr2);
-        kqe o2 = kqe.o(bArr2.length, bArr2);
-        n7f.h(bArr3);
-        kqe o3 = kqe.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fpf)) {
-            return false;
+    public static File a(String str) {
+        File file = a;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/image");
+            a = file;
         }
-        fpf fpfVar = (fpf) obj;
-        return this.a == fpfVar.a && l6f.a(this.b, fpfVar.b) && l6f.a(this.c, fpfVar.c) && l6f.a(this.d, fpfVar.d);
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, str);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
+    public static Bitmap b(String str) {
+        File a2 = a(str);
+        Bitmap bitmap = null;
+        if (!a2.exists()) {
+            return null;
+        }
+        try {
+            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+        } catch (Throwable th) {
+            pj4.g(th, true);
+        }
+        if (bitmap == null) {
+            a2.delete();
+        }
+        return bitmap;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        q9f.c(parcel, 2, this.b.p());
-        q9f.c(parcel, 3, this.c.p());
-        q9f.c(parcel, 4, this.d.p());
-        q9f.s(parcel, r);
+    public static String c(long j) {
+        StringBuilder o = wz8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = xgd.a;
+        Point point = cm.q;
+        o.append(Math.min(1440, Math.min(point.x, point.y)));
+        return o.toString();
+    }
+
+    public static void d(String str, Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
+        }
+        File a2 = a(str);
+        File parentFile = a2.getParentFile();
+        StringBuilder l = y40.l(str, ".");
+        l.append(Thread.currentThread().getId());
+        l.append(".tmp");
+        File file = new File(parentFile, l.toString());
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            try {
+                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    if (file.renameTo(a2)) {
+                    }
+                } else {
+                    fileOutputStream.close();
+                }
+            } finally {
+            }
+        } finally {
+            try {
+            } finally {
+            }
+        }
     }
 }

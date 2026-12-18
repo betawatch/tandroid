@@ -1,18 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class gga {
-    public TLObject a;
-    public db7 b;
-    public ArrayList c;
-    public String d;
-    public ArrayList e;
-    public ArrayList f;
-    public fga g;
-    public Object h;
-    public boolean i;
+public final class gga extends hga {
+    public final long d;
+    public final long e;
+
+    public gga(oi9 oi9Var, long j, long j2, long j3, long j4) {
+        super(oi9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+    }
+
+    @Override // hga
+    public final hga a() {
+        return new gga(this.a, this.b, 0L, this.d, this.e);
+    }
 }

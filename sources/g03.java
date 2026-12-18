@@ -1,64 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class g03 extends d2 implements b03 {
-    public static final f03 b = new f03(bm2.b, new e03((byte) 0));
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-    public g03() {
-        super(bm2.b);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class g03 extends o8 {
+    public final /* synthetic */ j03 p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g03(j03 j03Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = j03Var;
     }
 
-    public void c(d03 d03Var, Runnable runnable) {
-        me3.d.c(d03Var, runnable);
-    }
-
-    public boolean d(d03 d03Var) {
-        return !(this instanceof yic);
-    }
-
-    public g03 e(int i) {
-        w3f.a(i);
-        return new fb6(this, i);
-    }
-
-    @Override // d2, d03
-    public final b03 get(c03 c03Var) {
-        b03 b03Var;
-        c03Var.getClass();
-        if (!(c03Var instanceof f03)) {
-            if (bm2.b == c03Var) {
-                return this;
-            }
-            return null;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        n03 n03Var = this.p.a;
+        n03Var.k = null;
+        n03Var.K = false;
+        if (n03Var.R) {
+            n03Var.b();
         }
-        f03 f03Var = (f03) c03Var;
-        c03 c03Var2 = this.a;
-        if ((c03Var2 == f03Var || f03Var.b == c03Var2) && (b03Var = (b03) f03Var.a.invoke(this)) != null) {
-            return b03Var;
-        }
-        return null;
-    }
-
-    @Override // d2, d03
-    public final d03 minusKey(c03 c03Var) {
-        c03Var.getClass();
-        if (c03Var instanceof f03) {
-            f03 f03Var = (f03) c03Var;
-            c03 c03Var2 = this.a;
-            if (c03Var2 != f03Var && f03Var.b != c03Var2) {
-                return this;
+        View view = n03Var.h;
+        if (view != null) {
+            if (view instanceof pkb) {
+                ((pkb) view).setScaled(false);
+            } else if (view instanceof mkb) {
+                ((mkb) view).setScaled(false);
+            } else if (view instanceof r03) {
+                ((r03) view).setScaled(false);
             }
-            if (((b03) f03Var.a.invoke(this)) == null) {
-                return this;
-            }
-        } else if (bm2.b != c03Var) {
-            return this;
+            n03Var.h = null;
         }
-        return v54.a;
-    }
-
-    public String toString() {
-        return getClass().getSimpleName() + '@' + gc3.a(this);
     }
 }

@@ -1,38 +1,55 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class bw8 extends uac {
+    public static final Object j = new Object();
+    public final g57 e;
+    public final boolean f;
+    public final boolean g;
+    public final a57 h;
+    public final long i;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bw8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacyControlActivity b;
-
-    public /* synthetic */ bw8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public bw8(cw8 cw8Var) {
+        this.e = cw8Var.u();
+        this.f = cw8Var.c0();
+        this.g = cw8Var.u0();
+        this.h = cw8Var.P0() ? a57.f : null;
+        this.i = ovc.X(cw8Var.z());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            case 1:
-                privacyControlActivity.H0();
-                break;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
-        }
+    @Override // uac
+    public final int b(Object obj) {
+        return j != obj ? -1 : 0;
+    }
+
+    @Override // uac
+    public final rac f(int i, rac racVar, boolean z) {
+        ha haVar = ha.c;
+        Object obj = j;
+        racVar.h(obj, obj, 0, this.i, 0L, false);
+        return racVar;
+    }
+
+    @Override // uac
+    public final int h() {
+        return 1;
+    }
+
+    @Override // uac
+    public final Object l(int i) {
+        return j;
+    }
+
+    @Override // uac
+    public final tac m(int i, tac tacVar, long j2) {
+        tacVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        tacVar.j = false;
+        return tacVar;
+    }
+
+    @Override // uac
+    public final int o() {
+        return 1;
     }
 }

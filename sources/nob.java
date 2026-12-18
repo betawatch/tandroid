@@ -1,24 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class nob {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class nob extends xl8 {
+    public final /* synthetic */ oob J3;
 
-    public nob(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nob(oob oobVar, Context context, kub kubVar, vl8 vl8Var, y93 y93Var) {
+        super(context, kubVar, vl8Var, y93Var);
+        this.J3 = oobVar;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (wt5.c) {
+            wt5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // xl8
+    public final boolean w0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.J3.f.getCurrentItem();
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (wt5.c) {
+            wt5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

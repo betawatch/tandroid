@@ -1,30 +1,69 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class pv8 {
-    public static final pv8 a;
-    public static final pv8 b;
-    public static final pv8 c;
-    public static final /* synthetic */ pv8[] d;
+public interface pv8 {
+    void A(ykc ykcVar);
 
-    static {
-        pv8 pv8Var = new pv8("DEFAULT", 0);
-        a = pv8Var;
-        pv8 pv8Var2 = new pv8("VERY_LOW", 1);
-        b = pv8Var2;
-        pv8 pv8Var3 = new pv8("HIGHEST", 2);
-        c = pv8Var3;
-        d = new pv8[]{pv8Var, pv8Var2, pv8Var3};
-    }
+    void B(int i, qv8 qv8Var, qv8 qv8Var2);
 
-    public static pv8 valueOf(String str) {
-        return (pv8) Enum.valueOf(pv8.class, str);
-    }
+    void C(o57 o57Var);
 
-    public static pv8[] values() {
-        return (pv8[]) d.clone();
-    }
+    void D(o57 o57Var);
+
+    void E(uac uacVar, int i);
+
+    void F(dc4 dc4Var);
+
+    void G(dc4 dc4Var);
+
+    void H(hp9 hp9Var);
+
+    void I(int i, boolean z);
+
+    void K(bv8 bv8Var);
+
+    void L(nv8 nv8Var);
+
+    void M(es7 es7Var);
+
+    void N(int i, int i2);
+
+    void P(boolean z);
+
+    void b(b1d b1dVar);
+
+    void c(int i);
+
+    void d(ov8 ov8Var);
+
+    void e(boolean z);
+
+    void f(int i);
+
+    void g(int i);
+
+    void h(int i);
+
+    void j(boolean z);
+
+    void l(e10 e10Var);
+
+    void n(wkc wkcVar);
+
+    void onRenderedFirstFrame();
+
+    void p(boolean z);
+
+    void q(int i, boolean z);
+
+    void r(float f);
+
+    void s(int i, g57 g57Var);
+
+    void u(int i);
+
+    void w(boolean z);
+
+    void y(l83 l83Var);
 }

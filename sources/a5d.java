@@ -1,70 +1,23 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a5d implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f5d b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class a5d implements RendererCommon.RendererEvents {
+    public final /* synthetic */ i5d a;
 
-    public /* synthetic */ a5d(f5d f5dVar, byte b) {
-        this.a = b;
-        this.b = f5dVar;
+    public a5d(i5d i5dVar) {
+        this.a = i5dVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        f5d f5dVar = this.b;
-        switch (b) {
-            case 0:
-                if (f5dVar.y != null) {
-                    bm.w1(f5dVar.O);
-                    f5dVar.n0(f5dVar.y, null);
-                    break;
-                }
-                break;
-            case 1:
-                if (f5dVar.y != null) {
-                    bm.w1(f5dVar.O);
-                    f5dVar.n0(f5dVar.y, null);
-                    break;
-                }
-                break;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) f5dVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(f5dVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            f5dVar.O.setText(coerceToText.toString().trim());
-                            n7 n7Var = f5dVar.O;
-                            n7Var.setSelection(n7Var.length());
-                            break;
-                        } else {
-                            f5dVar.T = false;
-                            f5dVar.q0(true);
-                            break;
-                        }
-                    } else {
-                        f5dVar.T = false;
-                        f5dVar.q0(true);
-                        break;
-                    }
-                } else {
-                    f5dVar.T = false;
-                    f5dVar.q0(true);
-                    break;
-                }
-                break;
-            default:
-                f5dVar.j0();
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        cm.f3(new noc(this, (byte) 24));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        cm.f3(new f5b((byte) 14));
     }
 }

@@ -1,73 +1,52 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class gz0 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public String E;
-    public Bitmap F;
-    public boolean G;
-    public String H;
-    public float I;
-    public o J;
-    public ft0 K;
-    public boolean L;
-    public mad a;
-    public uw0 b;
-    public m c;
-    public Object d;
-    public boolean e;
-    public String f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public float k = Float.MAX_VALUE;
-    public boolean l = true;
-    public Bitmap m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public kq w;
-    public String x;
-    public boolean y;
-    public boolean z;
+public final class gz0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hz0 b;
 
-    public final void a() {
-        try {
-            uw0 uw0Var = this.b;
-            if (uw0Var != null) {
-                uw0Var.destroy();
-                this.b = null;
-            }
-            o oVar = this.J;
-            if (oVar != null) {
-                oVar.p();
-            }
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
+    public /* synthetic */ gz0(hz0 hz0Var, byte b) {
+        this.a = b;
+        this.b = hz0Var;
     }
 
-    public String b() {
-        if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? ki6.M0(2131742383, null) : this.E;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        hz0 hz0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = hz0Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    hz0Var.h = null;
+                }
+                v18.e().k(v18.m1, 512);
+                break;
+            case 1:
+                hz0Var.H = 0.0f;
+                jz0 jz0Var = hz0Var.K;
+                jz0Var.b.setTranslationX(0.0f);
+                jz0Var.c.invalidate();
+                break;
+            case 2:
+                jz0 jz0Var2 = hz0Var.K;
+                jz0Var2.P0 = true;
+                jz0Var2.b.setTranslationX(hz0Var.getMeasuredWidth());
+                jz0Var2.dismiss();
+                jz0Var2.c.invalidate();
+                break;
+            default:
+                jz0 jz0Var3 = hz0Var.K;
+                jz0Var3.b.setTranslationY(0.0f);
+                jz0Var3.a0();
+                jz0Var3.i0(jz0Var3.b.getTranslationY());
+                hz0Var.invalidate();
+                break;
         }
-        mad madVar = this.a;
-        return madVar == null ? "" : madVar.g == 6 ? madVar.e : wlc.r(oj7.s1(madVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

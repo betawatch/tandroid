@@ -1,60 +1,107 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class lb4 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ kb4 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ db7 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ de[] e;
-    public final /* synthetic */ View f;
-    public final /* synthetic */ ob4 g;
+public final class lb4 extends kb4 implements fj3 {
+    public final Executor c;
 
-    public lb4(ob4 ob4Var, kb4 kb4Var, int i, db7 db7Var, boolean z, de[] deVarArr, View view) {
-        this.g = ob4Var;
-        this.a = kb4Var;
-        this.b = i;
-        this.c = db7Var;
-        this.d = z;
-        this.e = deVarArr;
-        this.f = view;
+    public lb4(Executor executor) {
+        this.c = executor;
+        if (executor instanceof ScheduledThreadPoolExecutor) {
+            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
+        }
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // fj3
+    public final tu3 a(long j, ibc ibcVar, i13 i13Var) {
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
+        if (scheduledExecutorService != null) {
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(ibcVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                z66 z66Var = (z66) i13Var.get(bt7.b);
+                if (z66Var != null) {
+                    z66Var.cancel(cancellationException);
+                }
+            }
         }
-        kb4 kb4Var = this.a;
-        if (kb4Var.getText().toString().length() > this.b) {
-            bm.C3(kb4Var);
-            return true;
+        return scheduledFuture != null ? new su3(scheduledFuture) : qf3.w.a(j, ibcVar, i13Var);
+    }
+
+    @Override // fj3
+    public final void b(long j, ad1 ad1Var) {
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
+        if (scheduledExecutorService != null) {
+            vbe vbeVar = new vbe(this, ad1Var, (byte) 8);
+            i13 i13Var = ad1Var.e;
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(vbeVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                z66 z66Var = (z66) i13Var.get(bt7.b);
+                if (z66Var != null) {
+                    z66Var.cancel(cancellationException);
+                }
+            }
         }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {kb4Var.getText()};
-        ob4 ob4Var = this.g;
-        tL_textWithEntities.entities = sy6.d0(ob4Var.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        ob4Var.a(this.c, tL_textWithEntities, this.d);
-        de[] deVarArr = this.e;
-        de deVar = deVarArr[0];
-        if (deVar != null) {
-            deVar.dismiss();
+        if (scheduledFuture != null) {
+            ad1Var.v(new vc1(scheduledFuture, (byte) 0));
+        } else {
+            qf3.w.b(j, ad1Var);
         }
-        if (deVarArr[0] == ob4.i) {
-            ob4.i = null;
+    }
+
+    @Override // l13
+    public final void c(i13 i13Var, Runnable runnable) {
+        try {
+            this.c.execute(runnable);
+        } catch (RejectedExecutionException e) {
+            CancellationException cancellationException = new CancellationException("The task was rejected");
+            cancellationException.initCause(e);
+            z66 z66Var = (z66) i13Var.get(bt7.b);
+            if (z66Var != null) {
+                z66Var.cancel(cancellationException);
+            }
+            ih3 ih3Var = qu3.a;
+            gg3.c.c(i13Var, runnable);
         }
-        View view = this.f;
-        if (view != null) {
-            view.requestFocus();
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        Executor executor = this.c;
+        ExecutorService executorService = executor instanceof ExecutorService ? (ExecutorService) executor : null;
+        if (executorService != null) {
+            executorService.shutdown();
         }
-        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof lb4) && ((lb4) obj).c == this.c;
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c);
+    }
+
+    @Override // l13
+    public final String toString() {
+        return this.c.toString();
     }
 }

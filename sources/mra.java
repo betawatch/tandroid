@@ -1,29 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public class mra extends gg9 implements kgb {
-    public int g3;
-    public int h3;
-    public int i3;
-    public int j3;
-    public boolean k3;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-    @Override // kgb
-    public final void b(int[] iArr) {
-        if (this.k3) {
-            iArr[0] = getPaddingTop() - bm.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-        } else {
-            iArr[0] = (getPaddingTop() - bm.M(2.0f)) - this.i3;
-            iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.j3;
-        }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class mra extends c4 {
+    public static final Parcelable.Creator<mra> CREATOR = new rfe((byte) 4);
+    public final l57 a;
+    public String b;
+    public final JSONObject c;
+
+    public mra(l57 l57Var, JSONObject jSONObject) {
+        this.a = l57Var;
+        this.c = jSONObject;
     }
 
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.g3 = i2;
-        this.h3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mra)) {
+            return false;
+        }
+        mra mraVar = (mra) obj;
+        if (t86.a(this.c, mraVar.c)) {
+            return ghf.a(this.a, mraVar.a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.c;
+        this.b = jSONObject == null ? null : jSONObject.toString();
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 2, this.a, i);
+        hkf.l(parcel, 3, this.b);
+        hkf.s(parcel, r);
     }
 }

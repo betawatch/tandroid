@@ -23,129 +23,129 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class LimitPreviewView extends LinearLayout implements zxb {
-    public static final /* synthetic */ int p0 = 0;
-    public ViewGroup E;
-    public xt8 F;
-    public int G;
-    public boolean H;
-    public boolean I;
-    public final sp0 J;
+public class LimitPreviewView extends LinearLayout implements c6c {
+    public static final /* synthetic */ int s0 = 0;
+    public ViewGroup H;
+    public p09 I;
+    public int J;
     public boolean K;
-    public final Paint L;
-    public boolean M;
+    public boolean L;
+    public final iq0 M;
     public boolean N;
-    public final jo O;
-    public final TextView P;
+    public final Paint O;
+    public boolean P;
     public boolean Q;
-    public boolean R;
-    public boolean S;
-    public final cyb T;
+    public final ko R;
+    public final TextView S;
+    public boolean T;
     public boolean U;
     public boolean V;
-    public boolean W;
+    public final f6c W;
     public float a;
     public boolean a0;
     public int b;
-    public int b0;
+    public boolean b0;
     public int c;
-    public float c0;
+    public boolean c0;
     public boolean d;
     public boolean d0;
-    public final ka6 e;
-    public boolean e0;
+    public final of6 e;
+    public int e0;
     public boolean f;
-    public la6 f0;
-    public final am3 g0;
+    public float f0;
+    public boolean g0;
     public float h;
-    public final am3 h0;
-    public boolean i0;
-    public ValueAnimator j0;
-    public boolean k0;
-    public Runnable l0;
-    public boolean m0;
+    public boolean h0;
+    public pf6 i0;
+    public final no3 j0;
+    public final no3 k0;
+    public boolean l0;
+    public ValueAnimator m0;
     public int n;
-    public int n0;
-    public boolean o0;
+    public boolean n0;
+    public Runnable o0;
+    public boolean p0;
+    public int q0;
     public final int r;
+    public boolean r0;
     public float s;
-    public final jo w;
+    public final ko w;
     public final TextView x;
     public float y;
 
-    public LimitPreviewView(Context context, int i, int i2, int i3, float f, cyb cybVar) {
+    public LimitPreviewView(Context context, int i, int i2, int i3, float f, f6c f6cVar) {
         super(context);
         this.s = 1.0f;
-        this.I = true;
-        this.L = new Paint(1);
-        this.e0 = true;
-        this.n0 = -1;
-        this.T = cybVar;
-        this.a = q4f.a(f, 0.1f, 0.9f);
+        this.L = true;
+        this.O = new Paint(1);
+        this.h0 = true;
+        this.q0 = -1;
+        this.W = f6cVar;
+        this.a = dff.a(f, 0.1f, 0.9f);
         this.r = i;
         this.b = i2;
         setOrientation(1);
         setClipChildren(false);
         setClipToPadding(false);
         if (i != 0) {
-            setPadding(0, bm.M(16.0f), 0, 0);
-            ka6 ka6Var = new ka6(this, context);
-            this.e = ka6Var;
+            setPadding(0, cm.M(16.0f), 0, 0);
+            of6 of6Var = new of6(this, context);
+            this.e = of6Var;
             j(i2, false);
-            ka6Var.setPadding(bm.M(19.0f), bm.M(6.0f), bm.M(19.0f), bm.M(14.0f));
-            addView(ka6Var, l3f.p(-2, -2, 0.0f, 3));
+            of6Var.setPadding(cm.M(19.0f), cm.M(6.0f), cm.M(19.0f), cm.M(14.0f));
+            addView(of6Var, zdf.p(-2, -2, 0.0f, 3));
         }
-        am3 am3Var = new am3(this, context, true);
-        this.g0 = am3Var;
-        jo joVar = new jo(context, false, false, false);
-        this.O = joVar;
-        joVar.setTextSize(bm.M(14.0f));
-        joVar.setTypeface(bm.o());
-        joVar.setText(ki6.M0(2131748699, null));
-        joVar.setGravity(16);
+        no3 no3Var = new no3(this, context, true);
+        this.j0 = no3Var;
+        ko koVar = new ko(context, false, false, false);
+        this.R = koVar;
+        koVar.setTextSize(cm.M(14.0f));
+        koVar.setTypeface(cm.o());
+        koVar.setText(on6.M0(2131748663, null));
+        koVar.setGravity(16);
         setDefaultTextColor(false);
         TextView textView = new TextView(context);
         this.x = textView;
-        textView.setTypeface(bm.o());
+        textView.setTypeface(cm.o());
         textView.setText(String.format("%d", Integer.valueOf(i3)));
         textView.setGravity(16);
-        izb.X(textView, gyb.A6, cybVar);
-        if (ki6.a0) {
-            am3Var.addView(joVar, l3f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
-            am3Var.addView(textView, l3f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+        m7c.X(textView, j6c.A6, f6cVar);
+        if (on6.a0) {
+            no3Var.addView(koVar, zdf.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            no3Var.addView(textView, zdf.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
         } else {
-            am3Var.addView(joVar, l3f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
-            am3Var.addView(textView, l3f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            no3Var.addView(koVar, zdf.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            no3Var.addView(textView, zdf.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
         }
-        am3 am3Var2 = new am3(this, context, false);
-        this.h0 = am3Var2;
+        no3 no3Var2 = new no3(this, context, false);
+        this.k0 = no3Var2;
         TextView textView2 = new TextView(context);
-        this.P = textView2;
-        textView2.setTypeface(bm.o());
-        textView2.setText(ki6.M0(2131748697, null));
+        this.S = textView2;
+        textView2.setTypeface(cm.o());
+        textView2.setText(on6.M0(2131748661, null));
         textView2.setGravity(16);
         textView2.setTextColor(-1);
-        jo joVar2 = new jo(context, false, false, false);
-        this.w = joVar2;
-        joVar2.setTextSize(bm.M(14.0f));
-        joVar2.setTypeface(bm.o());
-        joVar2.setText(String.format("%d", Integer.valueOf(i3)));
-        joVar2.setGravity(21);
+        ko koVar2 = new ko(context, false, false, false);
+        this.w = koVar2;
+        koVar2.setTextSize(cm.M(14.0f));
+        koVar2.setTypeface(cm.o());
+        koVar2.setText(String.format("%d", Integer.valueOf(i3)));
+        koVar2.setGravity(21);
         setPremiumCountColor(true);
-        if (ki6.a0) {
-            am3Var2.addView(textView2, l3f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
-            am3Var2.addView(joVar2, l3f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+        if (on6.a0) {
+            no3Var2.addView(textView2, zdf.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            no3Var2.addView(koVar2, zdf.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
         } else {
-            am3Var2.addView(textView2, l3f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
-            am3Var2.addView(joVar2, l3f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            no3Var2.addView(textView2, zdf.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            no3Var2.addView(koVar2, zdf.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
         }
-        sp0 sp0Var = new sp0(this, context, cybVar);
-        this.J = sp0Var;
-        sp0Var.addView(am3Var, l3f.c(30.0f, -1));
-        sp0Var.addView(am3Var2, l3f.c(30.0f, -1));
-        addView(sp0Var, l3f.q(-1, 30, 0.0f, 0, 14, i != 0 ? 12 : 0, 14, 0));
+        iq0 iq0Var = new iq0(this, context, f6cVar);
+        this.M = iq0Var;
+        iq0Var.addView(no3Var, zdf.c(30.0f, -1));
+        iq0Var.addView(no3Var2, zdf.c(30.0f, -1));
+        addView(iq0Var, zdf.q(-1, 30, 0.0f, 0, 14, i != 0 ? 12 : 0, 14, 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -154,102 +154,102 @@ public class LimitPreviewView extends LinearLayout implements zxb {
     }
 
     private void setArrowX(float f) {
-        this.n = f >= 1.0f ? this.J.getMeasuredWidth() : 0;
-        float M = bm.M(14.0f);
+        this.n = f >= 1.0f ? this.M.getMeasuredWidth() : 0;
+        float M = cm.M(14.0f);
         float max = Math.max(this.n, (getMeasuredWidth() - (r0 << 1)) * f) + M;
-        ka6 ka6Var = this.e;
-        ka6Var.setTranslationX(Utilities.i(max - (ka6Var.getMeasuredWidth() / 2.0f), (getMeasuredWidth() - r0) - ka6Var.getMeasuredWidth(), M));
-        if (ka6Var.s != f) {
-            ka6Var.s = f;
-            ka6Var.w = true;
-            ka6Var.invalidate();
+        of6 of6Var = this.e;
+        of6Var.setTranslationX(Utilities.i(max - (of6Var.getMeasuredWidth() / 2.0f), (getMeasuredWidth() - r0) - of6Var.getMeasuredWidth(), M));
+        if (of6Var.s != f) {
+            of6Var.s = f;
+            of6Var.w = true;
+            of6Var.invalidate();
         }
-        ka6Var.setPivotX(ka6Var.getMeasuredWidth() * f);
+        of6Var.setPivotX(of6Var.getMeasuredWidth() * f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setDefaultTextColor(boolean z) {
-        this.o0 = !z;
-        this.O.setTextColor(z ? -1 : gyb.u0(gyb.A6, this.T));
+        this.r0 = !z;
+        this.R.setTextColor(z ? -1 : j6c.u0(j6c.A6, this.W));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setPremiumCountColor(boolean z) {
-        this.m0 = !z;
-        this.w.setTextColor(z ? -1 : gyb.u0(gyb.A6, this.T));
+        this.p0 = !z;
+        this.w.setTextColor(z ? -1 : j6c.u0(j6c.A6, this.W));
     }
 
     private void setRatingPaintColorKey(int i) {
-        this.n0 = i;
-        this.L.setColor(gyb.u0(i, this.T));
+        this.q0 = i;
+        this.O.setColor(j6c.u0(i, this.W));
     }
 
     public final void d(TL_stars.Tl_starsRating tl_starsRating, final TL_stars.Tl_starsRating tl_starsRating2) {
         boolean z;
-        bm.r(this.l0);
-        this.l0 = null;
-        int i = gyb.xi;
+        cm.r(this.o0);
+        this.o0 = null;
+        int i = j6c.xi;
         setRatingPaintColorKey(i);
-        this.M = false;
+        this.P = false;
         int i2 = tl_starsRating.level;
         int i3 = tl_starsRating2.level;
-        sp0 sp0Var = this.J;
-        jo joVar = this.w;
-        jo joVar2 = this.O;
+        iq0 iq0Var = this.M;
+        ko koVar = this.w;
+        ko koVar2 = this.R;
         final byte b = 1;
         if (i2 == i3) {
             if (tl_starsRating2.stars <= 0) {
                 this.a = 0.0f;
-                joVar2.setText("");
-                joVar.setText(ki6.M0(2131744733, null));
-                setRatingPaintColorKey(gyb.fk);
-                this.M = true;
+                koVar2.setText("");
+                koVar.setText(on6.M0(2131744697, null));
+                setRatingPaintColorKey(j6c.fk);
+                this.P = true;
                 z = false;
             } else {
                 z = false;
                 if (tl_starsRating2.next_level_stars == 0) {
                     this.a = 1.0f;
-                    joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(i3 - 1)));
-                    joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating2.level)));
+                    koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(i3 - 1)));
+                    koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating2.level)));
                 } else {
                     long j = tl_starsRating2.current_level_stars;
-                    this.a = q4f.a((r10 - j) / (r5 - j), 0.0f, 1.0f);
-                    joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating2.level)));
-                    joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating2.level + 1)));
+                    this.a = dff.a((r10 - j) / (r5 - j), 0.0f, 1.0f);
+                    koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating2.level)));
+                    koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating2.level + 1)));
                 }
             }
-            this.U = true;
+            this.a0 = true;
             boolean z2 = z;
-            this.V = z2;
-            this.W = z2;
-            this.b0 = this.n;
-            sp0Var.requestLayout();
+            this.b0 = z2;
+            this.c0 = z2;
+            this.e0 = this.n;
+            iq0Var.requestLayout();
             requestLayout();
-            setPremiumCountColor(this.M);
+            setPremiumCountColor(this.P);
             setDefaultTextColor(true);
             i((int) tl_starsRating2.stars, (int) tl_starsRating2.next_level_stars);
             return;
         }
         if (i3 > i2) {
             if (tl_starsRating.stars <= 0) {
-                this.M = true;
+                this.P = true;
             }
             this.a = 1.0f;
-            this.U = true;
-            this.V = false;
-            this.W = true;
-            this.b0 = this.n;
-            sp0Var.requestLayout();
+            this.a0 = true;
+            this.b0 = false;
+            this.c0 = true;
+            this.e0 = this.n;
+            iq0Var.requestLayout();
             requestLayout();
-            setPremiumCountColor(this.M);
+            setPremiumCountColor(this.P);
             setDefaultTextColor(true);
-            ViewPropertyAnimator duration = joVar2.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L);
-            f73 f73Var = f73.h;
-            duration.setInterpolator(f73Var).start();
-            joVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(f73Var).start();
+            ViewPropertyAnimator duration = koVar2.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L);
+            i83 i83Var = i83.h;
+            duration.setInterpolator(i83Var).start();
+            koVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(i83Var).start();
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
             final byte b2 = 0;
-            Runnable runnable = new Runnable(this) { // from class: ga6
+            Runnable runnable = new Runnable(this) { // from class: kf6
                 public final /* synthetic */ LimitPreviewView b;
 
                 {
@@ -263,41 +263,41 @@ public class LimitPreviewView extends LinearLayout implements zxb {
                     LimitPreviewView limitPreviewView = this.b;
                     switch (b3) {
                         case 0:
-                            int i4 = LimitPreviewView.p0;
+                            int i4 = LimitPreviewView.s0;
                             limitPreviewView.f(tl_starsRating3);
                             break;
                         default:
-                            int i5 = LimitPreviewView.p0;
+                            int i5 = LimitPreviewView.s0;
                             limitPreviewView.g(tl_starsRating3);
                             break;
                     }
                 }
             };
-            this.l0 = runnable;
-            bm.g3(runnable, 600L);
+            this.o0 = runnable;
+            cm.g3(runnable, 600L);
             return;
         }
         if (i3 < i2) {
             setRatingPaintColorKey(i);
-            this.M = false;
+            this.P = false;
             if (tl_starsRating.stars <= 0) {
-                this.M = true;
+                this.P = true;
             }
             this.a = 0.0f;
-            this.U = true;
-            this.V = false;
-            this.W = true;
-            this.b0 = this.n;
-            sp0Var.requestLayout();
+            this.a0 = true;
+            this.b0 = false;
+            this.c0 = true;
+            this.e0 = this.n;
+            iq0Var.requestLayout();
             requestLayout();
-            ViewPropertyAnimator duration2 = joVar2.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L);
-            f73 f73Var2 = f73.h;
-            duration2.setInterpolator(f73Var2).start();
-            joVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(f73Var2).start();
-            setPremiumCountColor(this.M);
+            ViewPropertyAnimator duration2 = koVar2.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L);
+            i83 i83Var2 = i83.h;
+            duration2.setInterpolator(i83Var2).start();
+            koVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(i83Var2).start();
+            setPremiumCountColor(this.P);
             setDefaultTextColor(true);
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
-            Runnable runnable2 = new Runnable(this) { // from class: ga6
+            Runnable runnable2 = new Runnable(this) { // from class: kf6
                 public final /* synthetic */ LimitPreviewView b;
 
                 {
@@ -311,24 +311,24 @@ public class LimitPreviewView extends LinearLayout implements zxb {
                     LimitPreviewView limitPreviewView = this.b;
                     switch (b3) {
                         case 0:
-                            int i4 = LimitPreviewView.p0;
+                            int i4 = LimitPreviewView.s0;
                             limitPreviewView.f(tl_starsRating3);
                             break;
                         default:
-                            int i5 = LimitPreviewView.p0;
+                            int i5 = LimitPreviewView.s0;
                             limitPreviewView.g(tl_starsRating3);
                             break;
                     }
                 }
             };
-            this.l0 = runnable2;
-            bm.g3(runnable2, 600L);
+            this.o0 = runnable2;
+            cm.g3(runnable2, 600L);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        if (this.F == null) {
+        if (this.I == null) {
             boolean z = this.f;
             float f = this.h;
             if (z) {
@@ -350,75 +350,75 @@ public class LimitPreviewView extends LinearLayout implements zxb {
     }
 
     public final boolean e() {
-        return this.f0 != null;
+        return this.i0 != null;
     }
 
     public final void f(TL_stars.Tl_starsRating tl_starsRating) {
         boolean z;
-        this.l0 = null;
+        this.o0 = null;
         if (isAttachedToWindow()) {
-            ValueAnimator valueAnimator = this.j0;
+            ValueAnimator valueAnimator = this.m0;
             if (valueAnimator != null) {
                 valueAnimator.cancel();
             }
-            this.M = false;
-            setRatingPaintColorKey(gyb.xi);
+            this.P = false;
+            setRatingPaintColorKey(j6c.xi);
             long j = tl_starsRating.stars;
-            jo joVar = this.w;
-            jo joVar2 = this.O;
+            ko koVar = this.w;
+            ko koVar2 = this.R;
             if (j <= 0) {
                 this.a = 0.0f;
-                joVar2.setText("");
-                joVar.setText(ki6.M0(2131744733, null));
-                setRatingPaintColorKey(gyb.fk);
-                this.M = true;
+                koVar2.setText("");
+                koVar.setText(on6.M0(2131744697, null));
+                setRatingPaintColorKey(j6c.fk);
+                this.P = true;
             } else {
                 if (tl_starsRating.next_level_stars != 0) {
                     long j2 = tl_starsRating.current_level_stars;
                     z = false;
-                    this.a = q4f.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
-                    joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level)));
-                    joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level + 1)));
+                    this.a = dff.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
+                    koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level)));
+                    koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level + 1)));
                     setArrowX(0.0f);
-                    ka6 ka6Var = this.e;
-                    ka6Var.setScaleX(0.6f);
-                    ka6Var.setScaleY(0.6f);
-                    ka6Var.setAlpha(0.0f);
-                    this.U = true;
-                    this.V = true;
-                    this.W = z;
-                    this.b0 = this.n;
-                    this.J.requestLayout();
+                    of6 of6Var = this.e;
+                    of6Var.setScaleX(0.6f);
+                    of6Var.setScaleY(0.6f);
+                    of6Var.setAlpha(0.0f);
+                    this.a0 = true;
+                    this.b0 = true;
+                    this.c0 = z;
+                    this.e0 = this.n;
+                    this.M.requestLayout();
                     requestLayout();
-                    ViewPropertyAnimator duration = joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-                    f73 f73Var = f73.h;
-                    duration.setInterpolator(f73Var).start();
-                    joVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(f73Var).start();
-                    setPremiumCountColor(this.M);
+                    ViewPropertyAnimator duration = koVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
+                    i83 i83Var = i83.h;
+                    duration.setInterpolator(i83Var).start();
+                    koVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(i83Var).start();
+                    setPremiumCountColor(this.P);
                     setDefaultTextColor(true);
                     i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
                 }
                 this.a = 1.0f;
-                joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level - 1)));
-                joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level)));
+                koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level - 1)));
+                koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level)));
             }
             z = false;
             setArrowX(0.0f);
-            ka6 ka6Var2 = this.e;
-            ka6Var2.setScaleX(0.6f);
-            ka6Var2.setScaleY(0.6f);
-            ka6Var2.setAlpha(0.0f);
-            this.U = true;
-            this.V = true;
-            this.W = z;
-            this.b0 = this.n;
-            this.J.requestLayout();
+            of6 of6Var2 = this.e;
+            of6Var2.setScaleX(0.6f);
+            of6Var2.setScaleY(0.6f);
+            of6Var2.setAlpha(0.0f);
+            this.a0 = true;
+            this.b0 = true;
+            this.c0 = z;
+            this.e0 = this.n;
+            this.M.requestLayout();
             requestLayout();
-            ViewPropertyAnimator duration2 = joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-            f73 f73Var2 = f73.h;
-            duration2.setInterpolator(f73Var2).start();
-            joVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(f73Var2).start();
-            setPremiumCountColor(this.M);
+            ViewPropertyAnimator duration2 = koVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
+            i83 i83Var2 = i83.h;
+            duration2.setInterpolator(i83Var2).start();
+            koVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(i83Var2).start();
+            setPremiumCountColor(this.P);
             setDefaultTextColor(true);
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
         }
@@ -426,70 +426,70 @@ public class LimitPreviewView extends LinearLayout implements zxb {
 
     public final void g(TL_stars.Tl_starsRating tl_starsRating) {
         boolean z;
-        this.l0 = null;
+        this.o0 = null;
         if (isAttachedToWindow()) {
-            ValueAnimator valueAnimator = this.j0;
+            ValueAnimator valueAnimator = this.m0;
             if (valueAnimator != null) {
                 valueAnimator.cancel();
             }
-            this.M = false;
-            setRatingPaintColorKey(gyb.xi);
+            this.P = false;
+            setRatingPaintColorKey(j6c.xi);
             long j = tl_starsRating.stars;
-            jo joVar = this.w;
-            jo joVar2 = this.O;
+            ko koVar = this.w;
+            ko koVar2 = this.R;
             if (j <= 0) {
                 this.a = 0.5f;
-                joVar2.setText("");
-                joVar.setText(ki6.M0(2131744733, null));
-                setRatingPaintColorKey(gyb.fk);
-                this.M = true;
+                koVar2.setText("");
+                koVar.setText(on6.M0(2131744697, null));
+                setRatingPaintColorKey(j6c.fk);
+                this.P = true;
             } else {
                 if (tl_starsRating.next_level_stars != 0) {
                     long j2 = tl_starsRating.current_level_stars;
                     z = false;
-                    this.a = q4f.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
-                    joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level)));
-                    joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level + 1)));
+                    this.a = dff.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
+                    koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level)));
+                    koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level + 1)));
                     setArrowX(1.0f);
-                    ka6 ka6Var = this.e;
-                    ka6Var.setScaleX(0.6f);
-                    ka6Var.setScaleY(0.6f);
-                    ka6Var.setAlpha(0.0f);
-                    this.U = true;
-                    this.V = true;
-                    this.W = z;
-                    this.b0 = this.n;
-                    this.J.requestLayout();
+                    of6 of6Var = this.e;
+                    of6Var.setScaleX(0.6f);
+                    of6Var.setScaleY(0.6f);
+                    of6Var.setAlpha(0.0f);
+                    this.a0 = true;
+                    this.b0 = true;
+                    this.c0 = z;
+                    this.e0 = this.n;
+                    this.M.requestLayout();
                     requestLayout();
-                    ViewPropertyAnimator duration = joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-                    f73 f73Var = f73.h;
-                    duration.setInterpolator(f73Var).start();
-                    joVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(f73Var).start();
-                    setPremiumCountColor(this.M);
+                    ViewPropertyAnimator duration = koVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
+                    i83 i83Var = i83.h;
+                    duration.setInterpolator(i83Var).start();
+                    koVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(i83Var).start();
+                    setPremiumCountColor(this.P);
                     setDefaultTextColor(true);
                     i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
                 }
                 this.a = 1.0f;
-                joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level - 1)));
-                joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level)));
+                koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level - 1)));
+                koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level)));
             }
             z = false;
             setArrowX(1.0f);
-            ka6 ka6Var2 = this.e;
-            ka6Var2.setScaleX(0.6f);
-            ka6Var2.setScaleY(0.6f);
-            ka6Var2.setAlpha(0.0f);
-            this.U = true;
-            this.V = true;
-            this.W = z;
-            this.b0 = this.n;
-            this.J.requestLayout();
+            of6 of6Var2 = this.e;
+            of6Var2.setScaleX(0.6f);
+            of6Var2.setScaleY(0.6f);
+            of6Var2.setAlpha(0.0f);
+            this.a0 = true;
+            this.b0 = true;
+            this.c0 = z;
+            this.e0 = this.n;
+            this.M.requestLayout();
             requestLayout();
-            ViewPropertyAnimator duration2 = joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-            f73 f73Var2 = f73.h;
-            duration2.setInterpolator(f73Var2).start();
-            joVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(f73Var2).start();
-            setPremiumCountColor(this.M);
+            ViewPropertyAnimator duration2 = koVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
+            i83 i83Var2 = i83.h;
+            duration2.setInterpolator(i83Var2).start();
+            koVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(i83Var2).start();
+            setPremiumCountColor(this.P);
             setDefaultTextColor(true);
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
         }
@@ -499,25 +499,25 @@ public class LimitPreviewView extends LinearLayout implements zxb {
         int i;
         int i2 = tL_premium_boostsStatus.current_level_boosts;
         int i3 = tL_premium_boostsStatus.boosts;
-        jo joVar = this.O;
-        jo joVar2 = this.w;
+        ko koVar = this.R;
+        ko koVar2 = this.w;
         if ((i2 == i3 && z) || (i = tL_premium_boostsStatus.next_level_boosts) == 0) {
             this.a = 1.0f;
-            joVar.setText(ki6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level - 1)));
-            joVar2.setText(ki6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level)));
+            koVar.setText(on6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level - 1)));
+            koVar2.setText(on6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level)));
         } else {
-            this.a = q4f.a((i3 - i2) / (i - i2), 0.0f, 1.0f);
-            joVar.setText(ki6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level)));
-            joVar2.setText(ki6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level + 1)));
+            this.a = dff.a((i3 - i2) / (i - i2), 0.0f, 1.0f);
+            koVar.setText(on6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level)));
+            koVar2.setText(on6.a0("BoostsLevel", null, 2131753147, Integer.valueOf(tL_premium_boostsStatus.level + 1)));
         }
-        ((FrameLayout.LayoutParams) joVar2.getLayoutParams()).gravity = 5;
+        ((FrameLayout.LayoutParams) koVar2.getLayoutParams()).gravity = 5;
         setType(17);
         this.x.setVisibility(8);
-        this.P.setVisibility(8);
+        this.S.setVisibility(8);
         setPremiumCountColor(false);
         setDefaultTextColor(true);
         j(tL_premium_boostsStatus.boosts, false);
-        this.Q = true;
+        this.T = true;
     }
 
     public final void i(int i, int i2) {
@@ -527,115 +527,115 @@ public class LimitPreviewView extends LinearLayout implements zxb {
             return;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d").setSpan(new ip2(this.r, 0), 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) "d").setSpan(new mq2(this.r, 0), 0, 1, 0);
         byte b = 2;
         spannableStringBuilder.append((CharSequence) " ").setSpan(new RelativeSizeSpan(0.8f), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) (i > 1200 ? ki6.S(null, i) : ki6.E(i, ',')));
+        spannableStringBuilder.append((CharSequence) (i > 1200 ? on6.S(null, i) : on6.E(i, ',')));
         int length = spannableStringBuilder.length();
         spannableStringBuilder.append((CharSequence) "\u200a/\u200a");
-        spannableStringBuilder.append((CharSequence) (i2 > 1200 ? ki6.S(null, i2) : ki6.E(i2, ',')));
-        spannableStringBuilder.setSpan(new ml(b, uv7.z2, z), length, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) (i2 > 1200 ? on6.S(null, i2) : on6.E(i2, ',')));
+        spannableStringBuilder.setSpan(new nl(b, v18.z2, z), length, spannableStringBuilder.length(), 33);
         spannableStringBuilder.setSpan(new RelativeSizeSpan(0.65f), length, spannableStringBuilder.length(), 33);
-        ka6 ka6Var = this.e;
-        ka6Var.f = spannableStringBuilder;
-        ka6Var.requestLayout();
+        of6 of6Var = this.e;
+        of6Var.f = spannableStringBuilder;
+        of6Var.requestLayout();
     }
 
     public final void j(int i, boolean z) {
-        ip2 ip2Var;
+        mq2 mq2Var;
         byte b = 0;
         if (i < 0) {
-            ip2Var = new ip2(R.drawable.warning_sign, 0);
+            mq2Var = new mq2(R.drawable.warning_sign, 0);
         } else {
-            ip2Var = new ip2(this.r, 0);
+            mq2Var = new mq2(this.r, 0);
             float f = this.s;
-            ip2Var.I = f;
-            ip2Var.J = f;
+            mq2Var.L = f;
+            mq2Var.M = f;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         byte b2 = 1;
-        spannableStringBuilder.append((CharSequence) "d").setSpan(ip2Var, 0, 1, 0);
-        if (i >= 0 || !this.i0) {
+        spannableStringBuilder.append((CharSequence) "d").setSpan(mq2Var, 0, 1, 0);
+        if (i >= 0 || !this.l0) {
             spannableStringBuilder.append((CharSequence) " ").setSpan(new RelativeSizeSpan(0.8f), 1, 2, 0);
-            spannableStringBuilder.append((CharSequence) ki6.E(i, ','));
+            spannableStringBuilder.append((CharSequence) on6.E(i, ','));
         }
-        ka6 ka6Var = this.e;
+        of6 of6Var = this.e;
         if (z) {
-            SpannableStringBuilder spannableStringBuilder2 = ka6Var.f;
-            ka6Var.f = spannableStringBuilder;
-            TextPaint textPaint = ka6Var.c;
-            ArrayList arrayList = ka6Var.h;
-            if (ka6Var.d != null) {
+            SpannableStringBuilder spannableStringBuilder2 = of6Var.f;
+            of6Var.f = spannableStringBuilder;
+            TextPaint textPaint = of6Var.c;
+            ArrayList arrayList = of6Var.h;
+            if (of6Var.d != null) {
                 arrayList.clear();
-                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ka6Var.f);
-                int length = ka6Var.f.length() - 1;
+                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(of6Var.f);
+                int length = of6Var.f.length() - 1;
                 int i2 = 0;
                 while (length >= 0) {
                     char charAt = length < spannableStringBuilder2.length() ? spannableStringBuilder2.charAt(length) : ' ';
-                    if (charAt != ka6Var.f.charAt(length) && Character.isDigit(ka6Var.f.charAt(length))) {
-                        ja6 ja6Var = new ja6();
-                        arrayList.add(ja6Var);
-                        ja6Var.e = ka6Var.d.getSecondaryHorizontal(length);
-                        ja6Var.a = true;
+                    if (charAt != of6Var.f.charAt(length) && Character.isDigit(of6Var.f.charAt(length))) {
+                        nf6 nf6Var = new nf6();
+                        arrayList.add(nf6Var);
+                        nf6Var.e = of6Var.d.getSecondaryHorizontal(length);
+                        nf6Var.a = true;
                         if (i2 >= 1) {
                             i2 = 0;
                         }
                         int i3 = i2 + 1;
                         String valueOf = String.valueOf(charAt);
-                        int i4 = (int) ka6Var.e;
+                        int i4 = (int) of6Var.e;
                         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                         StaticLayout staticLayout = new StaticLayout(valueOf, textPaint, i4, alignment, 1.0f, 0.0f, false);
-                        ArrayList arrayList2 = ja6Var.b;
+                        ArrayList arrayList2 = nf6Var.b;
                         arrayList2.add(staticLayout);
-                        arrayList2.add(new StaticLayout(String.valueOf(ka6Var.f.charAt(length)), textPaint, (int) ka6Var.e, alignment, 1.0f, 0.0f, false));
-                        spannableStringBuilder3.setSpan(new w03(b2), length, length + 1, 0);
+                        arrayList2.add(new StaticLayout(String.valueOf(of6Var.f.charAt(length)), textPaint, (int) of6Var.e, alignment, 1.0f, 0.0f, false));
+                        spannableStringBuilder3.setSpan(new b23(b2), length, length + 1, 0);
                         i2 = i3;
                     }
                     length--;
                 }
-                ka6Var.n = new StaticLayout(spannableStringBuilder3, textPaint, bm.M(12.0f) + ((int) ka6Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                of6Var.n = new StaticLayout(spannableStringBuilder3, textPaint, cm.M(12.0f) + ((int) of6Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                 for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    ka6Var.r = true;
-                    ja6 ja6Var2 = (ja6) arrayList.get(i5);
+                    of6Var.r = true;
+                    nf6 nf6Var2 = (nf6) arrayList.get(i5);
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ja6Var2.f = ofFloat;
-                    ofFloat.addUpdateListener(new ha6(ka6Var, ja6Var2, b));
-                    ja6Var2.f.addListener(new ia6(ka6Var, ja6Var2, b2));
-                    ja6Var2.f.setInterpolator(f73.g);
-                    ja6Var2.f.setDuration(250L);
-                    ja6Var2.f.setStartDelay(((arrayList.size() - 1) - i5) * 60);
-                    ja6Var2.f.start();
+                    nf6Var2.f = ofFloat;
+                    ofFloat.addUpdateListener(new lf6(of6Var, nf6Var2, b));
+                    nf6Var2.f.addListener(new mf6(of6Var, nf6Var2, b2));
+                    nf6Var2.f.setInterpolator(i83.g);
+                    nf6Var2.f.setDuration(250L);
+                    nf6Var2.f.setStartDelay(((arrayList.size() - 1) - i5) * 60);
+                    nf6Var2.f.start();
                 }
             }
         } else {
-            ka6Var.f = spannableStringBuilder;
+            of6Var.f = spannableStringBuilder;
         }
-        ka6Var.requestLayout();
+        of6Var.requestLayout();
     }
 
     public final void k(TL_stars.StarGiftUpgradePrice starGiftUpgradePrice, long j, TL_stars.StarGiftUpgradePrice starGiftUpgradePrice2) {
-        this.N = true;
-        setRatingPaintColorKey(gyb.xi);
-        this.a = bm.A1(j, starGiftUpgradePrice.upgrade_stars, starGiftUpgradePrice2.upgrade_stars);
-        this.O.setText(ki6.H(',', "Stars", (int) starGiftUpgradePrice.upgrade_stars));
-        String H = ki6.H(',', "Stars", (int) starGiftUpgradePrice2.upgrade_stars);
-        jo joVar = this.w;
-        joVar.setText(H);
-        ((FrameLayout.LayoutParams) joVar.getLayoutParams()).gravity = 5;
+        this.Q = true;
+        setRatingPaintColorKey(j6c.xi);
+        this.a = cm.A1(j, starGiftUpgradePrice.upgrade_stars, starGiftUpgradePrice2.upgrade_stars);
+        this.R.setText(on6.H(',', "Stars", (int) starGiftUpgradePrice.upgrade_stars));
+        String H = on6.H(',', "Stars", (int) starGiftUpgradePrice2.upgrade_stars);
+        ko koVar = this.w;
+        koVar.setText(H);
+        ((FrameLayout.LayoutParams) koVar.getLayoutParams()).gravity = 5;
         setType(17);
         this.x.setVisibility(8);
-        this.P.setVisibility(8);
-        setPremiumCountColor(this.M);
+        this.S.setVisibility(8);
+        setPremiumCountColor(this.P);
         setDefaultTextColor(true);
         j((int) j, false);
-        this.Q = true;
-        this.R = true;
-        this.S = true;
+        this.T = true;
+        this.U = true;
+        this.V = true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:102:0x02ff  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x02a7  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x02de  */
+    /* JADX WARN: Removed duplicated region for block: B:100:0x02e1  */
+    /* JADX WARN: Removed duplicated region for block: B:103:0x0303  */
+    /* JADX WARN: Removed duplicated region for block: B:97:0x02ab  */
     @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -652,65 +652,66 @@ public class LimitPreviewView extends LinearLayout implements zxb {
         boolean z3;
         TextPaint textPaint;
         super.onLayout(z, i, i2, i3, i4);
-        boolean z4 = this.a0;
+        boolean z4 = this.d0;
         float f7 = 0.5f;
-        ka6 ka6Var = this.e;
-        if (!z4 && !this.U && (this.d || ka6Var == null || !this.I || this.K)) {
-            if (this.Q) {
-                if (this.V || this.W) {
+        of6 of6Var = this.e;
+        if (!z4 && !this.a0 && (this.d || of6Var == null || !this.L || this.N)) {
+            if (this.T) {
+                if (this.b0 || this.c0) {
                     return;
                 }
-                ka6Var.setAlpha(1.0f);
-                ka6Var.setScaleX(1.0f);
-                ka6Var.setScaleY(1.0f);
+                of6Var.setAlpha(1.0f);
+                of6Var.setScaleX(1.0f);
+                of6Var.setScaleY(1.0f);
                 return;
             }
-            if (!this.K) {
-                if (ka6Var != null) {
-                    ka6Var.setAlpha(0.0f);
+            if (!this.N) {
+                if (of6Var != null) {
+                    of6Var.setAlpha(0.0f);
                     return;
                 }
                 return;
             }
-            float measuredWidth2 = (((getMeasuredWidth() - (r0 << 1)) * 0.5f) + bm.M(14.0f)) - (ka6Var.getMeasuredWidth() / 2.0f);
+            float measuredWidth2 = (((getMeasuredWidth() - (r0 << 1)) * 0.5f) + cm.M(14.0f)) - (of6Var.getMeasuredWidth() / 2.0f);
             if (this.d) {
-                ka6Var.setAlpha(1.0f);
-                ka6Var.setScaleX(1.0f);
-                ka6Var.setScaleY(1.0f);
-            } else if (this.I) {
+                of6Var.setAlpha(1.0f);
+                of6Var.setScaleX(1.0f);
+                of6Var.setScaleY(1.0f);
+            } else if (this.L) {
                 this.d = true;
-                ka6Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(new OvershootInterpolator()).start();
+                of6Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(new OvershootInterpolator()).start();
             } else {
-                ka6Var.setAlpha(0.0f);
-                ka6Var.setScaleX(0.0f);
-                ka6Var.setScaleY(0.0f);
+                of6Var.setAlpha(0.0f);
+                of6Var.setScaleX(0.0f);
+                of6Var.setScaleY(0.0f);
             }
-            ka6Var.setTranslationX(measuredWidth2);
+            of6Var.setTranslationX(measuredWidth2);
             return;
         }
-        int M = bm.M(14.0f);
-        boolean z5 = this.U || this.a0;
+        int M = cm.M(14.0f);
+        int i5 = 0;
+        boolean z5 = this.a0 || this.d0;
+        this.d0 = false;
         this.a0 = false;
-        this.U = false;
-        float translationX = z5 ? ka6Var.getTranslationX() : 0.0f;
+        float translationX = z5 ? of6Var.getTranslationX() : 0.0f;
         float f8 = M;
-        int i5 = M << 1;
-        float max = (Math.max(this.n, (getMeasuredWidth() - i5) * this.y) + f8) - (ka6Var.getMeasuredWidth() / 2.0f);
-        if (this.R) {
-            float f9 = ka6Var.s;
-            measuredWidth = Utilities.i(max, (getMeasuredWidth() - M) - ka6Var.getMeasuredWidth(), f8);
-            int i6 = this.n;
-            if (i6 <= 0) {
+        int i6 = M << 1;
+        float max = (Math.max(this.n, (getMeasuredWidth() - i6) * this.y) + f8) - (of6Var.getMeasuredWidth() / 2.0f);
+        if (this.U) {
+            float f9 = of6Var.s;
+            measuredWidth = Utilities.i(max, (getMeasuredWidth() - M) - of6Var.getMeasuredWidth(), f8);
+            int i7 = this.n;
+            if (i7 <= 0) {
                 f4 = measuredWidth;
                 f2 = f9;
                 f3 = 0.0f;
-            } else if (i6 >= getMeasuredWidth() - i5) {
+            } else if (i7 >= getMeasuredWidth() - i6) {
                 f = f9;
                 f4 = measuredWidth;
                 f2 = f;
                 f3 = 1.0f;
             } else {
-                f3 = Utilities.i((this.n - (measuredWidth - f8)) / ka6Var.getMeasuredWidth(), 1.0f, 0.0f);
+                f3 = Utilities.i((this.n - (measuredWidth - f8)) / of6Var.getMeasuredWidth(), 1.0f, 0.0f);
                 f4 = measuredWidth;
                 f2 = f9;
             }
@@ -722,8 +723,8 @@ public class LimitPreviewView extends LinearLayout implements zxb {
                 f8 = max;
                 f = 0.5f;
             }
-            if (f8 > (getMeasuredWidth() - M) - ka6Var.getMeasuredWidth()) {
-                measuredWidth = (getMeasuredWidth() - M) - ka6Var.getMeasuredWidth();
+            if (f8 > (getMeasuredWidth() - M) - of6Var.getMeasuredWidth()) {
+                measuredWidth = (getMeasuredWidth() - M) - of6Var.getMeasuredWidth();
                 f4 = measuredWidth;
                 f2 = f;
                 f3 = 1.0f;
@@ -733,247 +734,244 @@ public class LimitPreviewView extends LinearLayout implements zxb {
                 f4 = f8;
             }
         }
-        final boolean z6 = this.V;
-        final boolean z7 = this.W;
+        final boolean z6 = this.b0;
+        final boolean z7 = this.c0;
         if (!z6 && !z7) {
-            ka6Var.setAlpha(1.0f);
+            of6Var.setAlpha(1.0f);
         }
-        ka6Var.setTranslationX(translationX);
-        ka6Var.setPivotX(ka6Var.getMeasuredWidth() / 2.0f);
-        ka6Var.setPivotY(ka6Var.getMeasuredHeight());
+        of6Var.setTranslationX(translationX);
+        of6Var.setPivotX(of6Var.getMeasuredWidth() / 2.0f);
+        of6Var.setPivotY(of6Var.getMeasuredHeight());
         if (!z5) {
-            ka6Var.setScaleX(0.0f);
-            ka6Var.setScaleY(0.0f);
-            TextPaint textPaint2 = ka6Var.c;
-            ArrayList arrayList = ka6Var.h;
+            of6Var.setScaleX(0.0f);
+            of6Var.setScaleY(0.0f);
+            TextPaint textPaint2 = of6Var.c;
+            ArrayList arrayList = of6Var.h;
             arrayList.clear();
-            LimitPreviewView limitPreviewView = ka6Var.E;
-            if (!limitPreviewView.Q || limitPreviewView.b != 0) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ka6Var.f);
-                int i7 = 0;
+            LimitPreviewView limitPreviewView = of6Var.H;
+            if (!limitPreviewView.T || limitPreviewView.b != 0) {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(of6Var.f);
                 int i8 = 0;
                 boolean z8 = true;
-                while (i7 < ka6Var.f.length()) {
-                    if (Character.isDigit(ka6Var.f.charAt(i7))) {
-                        ja6 ja6Var = new ja6();
-                        arrayList.add(ja6Var);
+                while (i8 < of6Var.f.length()) {
+                    if (Character.isDigit(of6Var.f.charAt(i8))) {
+                        nf6 nf6Var = new nf6();
+                        arrayList.add(nf6Var);
                         f6 = f2;
-                        ja6Var.e = ka6Var.d.getSecondaryHorizontal(i7);
-                        ja6Var.d = z8;
-                        if (i8 >= 1) {
+                        nf6Var.e = of6Var.d.getSecondaryHorizontal(i8);
+                        nf6Var.d = z8;
+                        if (i5 >= 1) {
                             z8 = !z8;
-                            i8 = 0;
+                            i5 = 0;
                         }
-                        i8++;
-                        int charAt = ka6Var.f.charAt(i7) - '0';
-                        if (charAt == 0) {
-                            charAt = 10;
-                        }
+                        i5++;
+                        int charAt = of6Var.f.charAt(i8) - '0';
+                        int i9 = charAt == 0 ? 10 : charAt;
                         z3 = z5;
-                        int i9 = 1;
-                        while (i9 <= charAt) {
-                            int i10 = charAt;
+                        int i10 = 1;
+                        while (i10 <= i9) {
+                            int i11 = i9;
                             TextPaint textPaint3 = textPaint2;
-                            ja6Var.b.add(new StaticLayout(String.valueOf(i9 == 10 ? 0 : i9), textPaint3, (int) ka6Var.e, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
-                            i9++;
+                            nf6Var.b.add(new StaticLayout(String.valueOf(i10 == 10 ? 0 : i10), textPaint3, (int) of6Var.e, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
+                            i10++;
                             textPaint2 = textPaint3;
-                            charAt = i10;
+                            i9 = i11;
                         }
                         textPaint = textPaint2;
-                        spannableStringBuilder.setSpan(new w03((byte) 1), i7, i7 + 1, 0);
+                        spannableStringBuilder.setSpan(new b23((byte) 1), i8, i8 + 1, 0);
                     } else {
                         f6 = f2;
                         z3 = z5;
                         textPaint = textPaint2;
                     }
-                    i7++;
+                    i8++;
                     textPaint2 = textPaint;
                     f2 = f6;
                     z5 = z3;
                 }
                 f5 = f2;
                 z2 = z5;
-                ka6Var.n = new StaticLayout(spannableStringBuilder, textPaint2, bm.M(12.0f) + ((int) ka6Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                for (int i11 = 0; i11 < arrayList.size(); i11++) {
-                    ka6Var.r = true;
-                    ja6 ja6Var2 = (ja6) arrayList.get(i11);
+                of6Var.n = new StaticLayout(spannableStringBuilder, textPaint2, cm.M(12.0f) + ((int) of6Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                for (int i12 = 0; i12 < arrayList.size(); i12++) {
+                    of6Var.r = true;
+                    nf6 nf6Var2 = (nf6) arrayList.get(i12);
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ja6Var2.f = ofFloat;
-                    ofFloat.addUpdateListener(new ha6(ka6Var, ja6Var2, (byte) 1));
-                    ja6Var2.f.addListener(new ia6(ka6Var, ja6Var2, (byte) 0));
-                    ja6Var2.f.setInterpolator(f73.g);
-                    ja6Var2.f.setDuration(750L);
-                    ja6Var2.f.setStartDelay(((arrayList.size() - 1) - i11) * 60);
-                    ja6Var2.f.start();
+                    nf6Var2.f = ofFloat;
+                    ofFloat.addUpdateListener(new lf6(of6Var, nf6Var2, (byte) 1));
+                    nf6Var2.f.addListener(new mf6(of6Var, nf6Var2, (byte) 0));
+                    nf6Var2.f.setInterpolator(i83.g);
+                    nf6Var2.f.setDuration(750L);
+                    nf6Var2.f.setStartDelay(((arrayList.size() - 1) - i12) * 60);
+                    nf6Var2.f.start();
                 }
                 ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.j0 = ofFloat2;
+                this.m0 = ofFloat2;
                 final float f10 = this.n;
                 if (z2) {
-                    this.n = this.b0;
+                    this.n = this.e0;
                 }
-                final boolean z9 = !this.k0;
-                this.k0 = true;
-                final float f11 = f5;
+                final boolean z9 = !this.n0;
+                this.n0 = true;
+                final float f11 = f3;
+                final float f12 = translationX;
+                final float f13 = f5;
                 final boolean z10 = z2;
-                final float f12 = f3;
-                final float f13 = translationX;
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fa6
+                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: jf6
                     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                        int i12 = LimitPreviewView.p0;
+                        int i13 = LimitPreviewView.s0;
                         LimitPreviewView limitPreviewView2 = LimitPreviewView.this;
-                        ka6 ka6Var2 = limitPreviewView2.e;
+                        of6 of6Var2 = limitPreviewView2.e;
                         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                         float min = Math.min(1.0f, floatValue);
                         if (floatValue > 1.0f && z9) {
-                            if (!limitPreviewView2.H) {
-                                limitPreviewView2.H = true;
+                            if (!limitPreviewView2.K) {
+                                limitPreviewView2.K = true;
                                 try {
-                                    ka6Var2.performHapticFeedback(3);
+                                    of6Var2.performHapticFeedback(3);
                                 } catch (Exception unused) {
                                 }
                             }
-                            ka6Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.c0);
-                        } else if (!limitPreviewView2.k0) {
-                            ka6Var2.setRotation(limitPreviewView2.c0);
+                            of6Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.f0);
+                        } else if (!limitPreviewView2.n0) {
+                            of6Var2.setRotation(limitPreviewView2.f0);
                         }
-                        if (valueAnimator == limitPreviewView2.j0) {
-                            ka6Var2.setTranslationX(bm.U1(f13, f4, min));
-                            float U1 = bm.U1(f11, f12, min);
-                            if (ka6Var2.s != U1) {
-                                ka6Var2.s = U1;
-                                ka6Var2.w = true;
-                                ka6Var2.invalidate();
+                        if (valueAnimator == limitPreviewView2.m0) {
+                            of6Var2.setTranslationX(cm.U1(f12, f4, min));
+                            float U1 = cm.U1(f13, f11, min);
+                            if (of6Var2.s != U1) {
+                                of6Var2.s = U1;
+                                of6Var2.w = true;
+                                of6Var2.invalidate();
                             }
-                            ka6Var2.setPivotX(ka6Var2.getMeasuredWidth() * U1);
+                            of6Var2.setPivotX(of6Var2.getMeasuredWidth() * U1);
                         }
                         float min2 = Math.min(1.0f, 2.0f * min);
                         if (z10) {
-                            limitPreviewView2.n = (int) bm.U1(limitPreviewView2.b0, f10, min);
-                            limitPreviewView2.J.invalidate();
+                            limitPreviewView2.n = (int) cm.U1(limitPreviewView2.e0, f10, min);
+                            limitPreviewView2.M.invalidate();
                         } else {
-                            ka6Var2.setScaleX(min2);
-                            ka6Var2.setScaleY(min2);
+                            of6Var2.setScaleX(min2);
+                            of6Var2.setScaleY(min2);
                         }
                         if (z6) {
-                            ka6Var2.setScaleX(bm.U1(0.6f, 1.0f, floatValue));
-                            ka6Var2.setScaleY(bm.U1(0.6f, 1.0f, floatValue));
-                            ka6Var2.setAlpha(floatValue);
+                            of6Var2.setScaleX(cm.U1(0.6f, 1.0f, floatValue));
+                            of6Var2.setScaleY(cm.U1(0.6f, 1.0f, floatValue));
+                            of6Var2.setAlpha(floatValue);
                         } else if (z7) {
                             float f14 = 1.0f - floatValue;
-                            ka6Var2.setScaleX(bm.U1(0.6f, 1.0f, f14));
-                            ka6Var2.setScaleY(bm.U1(0.6f, 1.0f, f14));
-                            ka6Var2.setAlpha(f14);
+                            of6Var2.setScaleX(cm.U1(0.6f, 1.0f, f14));
+                            of6Var2.setScaleY(cm.U1(0.6f, 1.0f, f14));
+                            of6Var2.setAlpha(f14);
                         }
                     }
                 });
-                this.j0.addListener(new gj4((byte) 10, this, z9));
-                this.j0.setInterpolator(new OvershootInterpolator());
-                if (this.a0) {
-                    ValueAnimator valueAnimator = this.j0;
+                this.m0.addListener(new ro4((byte) 9, this, z9));
+                this.m0.setInterpolator(new OvershootInterpolator());
+                if (this.d0) {
+                    ValueAnimator valueAnimator = this.m0;
                     if (z7) {
-                        valueAnimator.setInterpolator(f73.i);
-                        this.j0.setDuration(320L);
+                        valueAnimator.setInterpolator(i83.i);
+                        this.m0.setDuration(320L);
                     } else if (z6) {
-                        valueAnimator.setInterpolator(f73.h);
-                        this.j0.setDuration(500L);
+                        valueAnimator.setInterpolator(i83.h);
+                        this.m0.setDuration(500L);
                     } else {
                         valueAnimator.setDuration(1000L);
-                        this.j0.setStartDelay(200L);
+                        this.m0.setStartDelay(200L);
                     }
                 } else {
                     ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat3.addUpdateListener(new nd4((Object) this, (byte) 27));
+                    ofFloat3.addUpdateListener(new kg4((Object) this, (byte) 28));
                     ofFloat3.setDuration(500L);
                     ofFloat3.start();
-                    this.j0.setDuration(600L);
+                    this.m0.setDuration(600L);
                 }
-                this.j0.start();
+                this.m0.start();
                 this.d = true;
             }
         }
         f5 = f2;
         z2 = z5;
         ValueAnimator ofFloat22 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.j0 = ofFloat22;
+        this.m0 = ofFloat22;
         final float f102 = this.n;
         if (z2) {
         }
-        final boolean z92 = !this.k0;
-        this.k0 = true;
-        final float f112 = f5;
+        final boolean z92 = !this.n0;
+        this.n0 = true;
+        final float f112 = f3;
+        final float f122 = translationX;
+        final float f132 = f5;
         final boolean z102 = z2;
-        final float f122 = f3;
-        final float f132 = translationX;
-        ofFloat22.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fa6
+        ofFloat22.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: jf6
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                int i12 = LimitPreviewView.p0;
+                int i13 = LimitPreviewView.s0;
                 LimitPreviewView limitPreviewView2 = LimitPreviewView.this;
-                ka6 ka6Var2 = limitPreviewView2.e;
+                of6 of6Var2 = limitPreviewView2.e;
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 float min = Math.min(1.0f, floatValue);
                 if (floatValue > 1.0f && z92) {
-                    if (!limitPreviewView2.H) {
-                        limitPreviewView2.H = true;
+                    if (!limitPreviewView2.K) {
+                        limitPreviewView2.K = true;
                         try {
-                            ka6Var2.performHapticFeedback(3);
+                            of6Var2.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
-                    ka6Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.c0);
-                } else if (!limitPreviewView2.k0) {
-                    ka6Var2.setRotation(limitPreviewView2.c0);
+                    of6Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.f0);
+                } else if (!limitPreviewView2.n0) {
+                    of6Var2.setRotation(limitPreviewView2.f0);
                 }
-                if (valueAnimator2 == limitPreviewView2.j0) {
-                    ka6Var2.setTranslationX(bm.U1(f132, f4, min));
-                    float U1 = bm.U1(f112, f122, min);
-                    if (ka6Var2.s != U1) {
-                        ka6Var2.s = U1;
-                        ka6Var2.w = true;
-                        ka6Var2.invalidate();
+                if (valueAnimator2 == limitPreviewView2.m0) {
+                    of6Var2.setTranslationX(cm.U1(f122, f4, min));
+                    float U1 = cm.U1(f132, f112, min);
+                    if (of6Var2.s != U1) {
+                        of6Var2.s = U1;
+                        of6Var2.w = true;
+                        of6Var2.invalidate();
                     }
-                    ka6Var2.setPivotX(ka6Var2.getMeasuredWidth() * U1);
+                    of6Var2.setPivotX(of6Var2.getMeasuredWidth() * U1);
                 }
                 float min2 = Math.min(1.0f, 2.0f * min);
                 if (z102) {
-                    limitPreviewView2.n = (int) bm.U1(limitPreviewView2.b0, f102, min);
-                    limitPreviewView2.J.invalidate();
+                    limitPreviewView2.n = (int) cm.U1(limitPreviewView2.e0, f102, min);
+                    limitPreviewView2.M.invalidate();
                 } else {
-                    ka6Var2.setScaleX(min2);
-                    ka6Var2.setScaleY(min2);
+                    of6Var2.setScaleX(min2);
+                    of6Var2.setScaleY(min2);
                 }
                 if (z6) {
-                    ka6Var2.setScaleX(bm.U1(0.6f, 1.0f, floatValue));
-                    ka6Var2.setScaleY(bm.U1(0.6f, 1.0f, floatValue));
-                    ka6Var2.setAlpha(floatValue);
+                    of6Var2.setScaleX(cm.U1(0.6f, 1.0f, floatValue));
+                    of6Var2.setScaleY(cm.U1(0.6f, 1.0f, floatValue));
+                    of6Var2.setAlpha(floatValue);
                 } else if (z7) {
                     float f14 = 1.0f - floatValue;
-                    ka6Var2.setScaleX(bm.U1(0.6f, 1.0f, f14));
-                    ka6Var2.setScaleY(bm.U1(0.6f, 1.0f, f14));
-                    ka6Var2.setAlpha(f14);
+                    of6Var2.setScaleX(cm.U1(0.6f, 1.0f, f14));
+                    of6Var2.setScaleY(cm.U1(0.6f, 1.0f, f14));
+                    of6Var2.setAlpha(f14);
                 }
             }
         });
-        this.j0.addListener(new gj4((byte) 10, this, z92));
-        this.j0.setInterpolator(new OvershootInterpolator());
-        if (this.a0) {
+        this.m0.addListener(new ro4((byte) 9, this, z92));
+        this.m0.setInterpolator(new OvershootInterpolator());
+        if (this.d0) {
         }
-        this.j0.start();
+        this.m0.start();
         this.d = true;
     }
 
     public void setBagePosition(float f) {
-        this.y = q4f.a(f, 0.1f, 0.9f);
+        this.y = dff.a(f, 0.1f, 0.9f);
     }
 
-    public void setDarkGradientProvider(la6 la6Var) {
-        this.f0 = la6Var;
+    public void setDarkGradientProvider(pf6 pf6Var) {
+        this.i0 = pf6Var;
     }
 
     public void setHideNegativeValues(boolean z) {
-        this.i0 = z;
+        this.l0 = z;
     }
 
     public void setIconScale(float f) {
@@ -981,47 +979,47 @@ public class LimitPreviewView extends LinearLayout implements zxb {
     }
 
     public void setParentViewForGradien(ViewGroup viewGroup) {
-        this.E = viewGroup;
+        this.H = viewGroup;
     }
 
     public void setStarRating(TL_stars.Tl_starsRating tl_starsRating) {
-        this.M = false;
-        setRatingPaintColorKey(gyb.xi);
+        this.P = false;
+        setRatingPaintColorKey(j6c.xi);
         long j = tl_starsRating.current_level_stars;
         long j2 = tl_starsRating.stars;
-        jo joVar = this.O;
-        jo joVar2 = this.w;
+        ko koVar = this.R;
+        ko koVar2 = this.w;
         if (j2 <= 0) {
             this.a = 0.5f;
-            joVar.setText("");
-            joVar2.setText(ki6.M0(2131744733, null));
-            setRatingPaintColorKey(gyb.fk);
-            this.M = true;
+            koVar.setText("");
+            koVar2.setText(on6.M0(2131744697, null));
+            setRatingPaintColorKey(j6c.fk);
+            this.P = true;
         } else {
             if (tl_starsRating.next_level_stars == 0) {
                 this.a = 1.0f;
-                joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level - 1)));
-                joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level)));
+                koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level - 1)));
+                koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level)));
             } else {
-                this.a = q4f.a((j2 - j) / (r12 - j), 0.0f, 1.0f);
-                joVar.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level)));
-                joVar2.setText(ki6.a0(null, null, 2131744734, Integer.valueOf(tl_starsRating.level + 1)));
+                this.a = dff.a((j2 - j) / (r12 - j), 0.0f, 1.0f);
+                koVar.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level)));
+                koVar2.setText(on6.a0(null, null, 2131744698, Integer.valueOf(tl_starsRating.level + 1)));
             }
         }
-        ((FrameLayout.LayoutParams) joVar2.getLayoutParams()).gravity = 5;
+        ((FrameLayout.LayoutParams) koVar2.getLayoutParams()).gravity = 5;
         setType(17);
         this.x.setVisibility(8);
-        this.P.setVisibility(8);
-        setPremiumCountColor(this.M);
+        this.S.setVisibility(8);
+        setPremiumCountColor(this.P);
         setDefaultTextColor(true);
         i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
-        this.Q = true;
-        this.R = true;
-        this.S = true;
+        this.T = true;
+        this.U = true;
+        this.V = true;
     }
 
-    public void setStaticGradinet(xt8 xt8Var) {
-        this.F = xt8Var;
+    public void setStaticGradinet(p09 p09Var) {
+        this.I = p09Var;
     }
 
     public void setStatus(int i, int i2, boolean z) {
@@ -1029,86 +1027,86 @@ public class LimitPreviewView extends LinearLayout implements zxb {
             z = false;
         }
         this.b = i;
-        this.a = q4f.a(i / i2, 0.0f, 1.0f);
+        this.a = dff.a(i / i2, 0.0f, 1.0f);
         if (z) {
-            this.a0 = true;
-            this.b0 = this.n;
-            this.J.requestLayout();
+            this.d0 = true;
+            this.e0 = this.n;
+            this.M.requestLayout();
             requestLayout();
         }
-        jo joVar = this.w;
-        ((FrameLayout.LayoutParams) joVar.getLayoutParams()).gravity = 5;
+        ko koVar = this.w;
+        ((FrameLayout.LayoutParams) koVar.getLayoutParams()).gravity = 5;
         this.x.setVisibility(8);
-        this.P.setVisibility(8);
-        this.O.setText("0");
-        joVar.setText(String.valueOf(i2));
+        this.S.setVisibility(8);
+        this.R.setText("0");
+        koVar.setText(String.valueOf(i2));
         j(i, false);
-        this.Q = true;
-        this.R = true;
+        this.T = true;
+        this.U = true;
     }
 
     public void setType(int i) {
-        jo joVar = this.w;
+        ko koVar = this.w;
         int i2 = this.r;
-        ka6 ka6Var = this.e;
+        of6 of6Var = this.e;
         if (i == 6) {
-            if (ka6Var != null) {
+            if (of6Var != null) {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) "d ").setSpan(new ip2(i2, 0), 0, 1, 0);
-                spannableStringBuilder.append((CharSequence) (ilc.h(ilc.t0).p() ? "4 GB" : "2 GB"));
-                ka6Var.f = spannableStringBuilder;
+                spannableStringBuilder.append((CharSequence) "d ").setSpan(new mq2(i2, 0), 0, 1, 0);
+                spannableStringBuilder.append((CharSequence) (ztc.h(ztc.w0).p() ? "4 GB" : "2 GB"));
+                of6Var.f = spannableStringBuilder;
             }
-            joVar.setText("4 GB");
+            koVar.setText("4 GB");
             return;
         }
         if (i == 11) {
-            if (ka6Var != null) {
+            if (of6Var != null) {
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                spannableStringBuilder2.append((CharSequence) "d").setSpan(new ip2(i2, 0), 0, 1, 0);
-                ka6Var.f = spannableStringBuilder2;
+                spannableStringBuilder2.append((CharSequence) "d").setSpan(new mq2(i2, 0), 0, 1, 0);
+                of6Var.f = spannableStringBuilder2;
             }
-            joVar.setText("");
+            koVar.setText("");
         }
     }
 
-    @Override // zxb
+    @Override // c6c
     public final void updateColors() {
-        jo joVar;
-        jo joVar2;
-        cyb cybVar = this.T;
+        ko koVar;
+        ko koVar2;
+        f6c f6cVar = this.W;
         try {
-            if (this.o0 && (joVar2 = this.O) != null) {
-                joVar2.setTextColor(gyb.u0(gyb.A6, cybVar));
+            if (this.r0 && (koVar2 = this.R) != null) {
+                koVar2.setTextColor(j6c.u0(j6c.A6, f6cVar));
             }
         } catch (Exception e) {
-            cg4.g(e, true);
+            pj4.g(e, true);
         }
         try {
-            if (this.m0 && (joVar = this.w) != null) {
-                joVar.setTextColor(gyb.u0(gyb.A6, cybVar));
+            if (this.p0 && (koVar = this.w) != null) {
+                koVar.setTextColor(j6c.u0(j6c.A6, f6cVar));
             }
-            int i = this.n0;
+            int i = this.q0;
             if (i >= 0) {
-                this.L.setColor(gyb.u0(i, cybVar));
-                sp0 sp0Var = this.J;
-                if (sp0Var != null) {
-                    sp0Var.invalidate();
+                this.O.setColor(j6c.u0(i, f6cVar));
+                iq0 iq0Var = this.M;
+                if (iq0Var != null) {
+                    iq0Var.invalidate();
                 }
-                ka6 ka6Var = this.e;
-                if (ka6Var != null) {
-                    ka6Var.invalidate();
+                of6 of6Var = this.e;
+                if (of6Var != null) {
+                    of6Var.invalidate();
                 }
             }
         } catch (Exception e2) {
-            cg4.g(e2, true);
+            pj4.g(e2, true);
         }
     }
 
-    @Override // zxb
+    @Override // c6c
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public LimitPreviewView(Context context, int i, int i2, int i3, cyb cybVar) {
-        this(context, i, i2, i3, 0.5f, cybVar);
+    public LimitPreviewView(Context context, int i, int i2, int i3, f6c f6cVar) {
+        this(context, i, i2, i3, 0.5f, f6cVar);
     }
 }

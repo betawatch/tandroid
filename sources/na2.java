@@ -1,45 +1,61 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class na2 extends kb {
-    public final /* synthetic */ p7a x;
+public final /* synthetic */ class na2 implements ViewTreeObserver.OnGlobalFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public na2(p7a p7aVar, p7a p7aVar2) {
-        super(p7aVar2);
-        this.x = p7aVar;
+    public /* synthetic */ na2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // kb
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        ra2 ra2Var = (ra2) this.x.c;
-        ir5 parentLayout = ra2Var.getParentLayout();
-        z = ((e) ra2Var).inPreviewMode;
-        if (z || bm.R1()) {
-            return false;
+    @Override // android.view.ViewTreeObserver.OnGlobalFocusChangeListener
+    public final void onGlobalFocusChanged(View view, View view2) {
+        byte b = this.a;
+        boolean z = false;
+        z = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ta2) obj).w0();
+                break;
+            case 1:
+                ui7 ui7Var = (ui7) obj;
+                if (!ui7Var.w0 && (view2 instanceof EditText)) {
+                    cm.w1(ui7Var.V);
+                    cm.g3(new fi7(ui7Var, (EditText) view2, z ? (byte) 1 : (byte) 0), 200L);
+                    break;
+                }
+                break;
+            case 2:
+                ((tw9) obj).J0();
+                break;
+            case 3:
+                ky9 ky9Var = (ky9) obj;
+                if (view2 != null && ky9Var.I(view2) != null) {
+                    z = true;
+                }
+                ky9Var.m3 = z;
+                if (view2 instanceof yv9) {
+                    ky9Var.X3 = (yv9) view2;
+                    break;
+                }
+                break;
+            default:
+                t1a t1aVar = (t1a) obj;
+                t1aVar.z();
+                v1a v1aVar = t1aVar.w;
+                if (v1aVar != null) {
+                    v1aVar.invalidate();
+                    break;
+                }
+                break;
         }
-        z2 = ((e) ra2Var).inBubbleMode;
-        return (z2 || bm.E || parentLayout == null) ? false : true;
-    }
-
-    @Override // kb
-    public final void e(float f, float f2, boolean z) {
-        ra2 ra2Var = (ra2) this.x.c;
-        if (ra2Var.getParentLayout() != null) {
-            boolean z2 = ((ActionBarLayout) ra2Var.getParentLayout()).n;
-        }
-    }
-
-    @Override // kb
-    public final void g(boolean z) {
-        ra2 ra2Var = (ra2) this.x.c;
-        ra2Var.w.setVisibility(0);
-        ra2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new glc((byte) 10, this, z)).start();
     }
 }

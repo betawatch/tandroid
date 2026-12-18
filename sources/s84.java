@@ -1,250 +1,145 @@
 // default package
 
-import android.util.Log;
-import java.io.ByteArrayInputStream;
-import java.io.DataInput;
-import java.io.DataInputStream;
-import java.io.EOFException;
-import java.io.InputStream;
-import java.nio.ByteOrder;
-import org.telegram.tgnet.TLObject;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class s84 extends InputStream implements DataInput {
-    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
-    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
-    public final DataInputStream a;
-    public ByteOrder b;
-    public int c;
-    public byte[] d;
+public final class s84 implements Map, Serializable, j$.util.Map {
+    public static final s84 a = new s84();
 
-    public s84(int i, InputStream inputStream) {
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-        this.b = byteOrder;
-        DataInputStream dataInputStream = new DataInputStream(inputStream);
-        this.a = dataInputStream;
-        dataInputStream.mark(0);
-        this.c = 0;
-        this.b = byteOrder;
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final void a(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int i3 = i - i2;
-            DataInputStream dataInputStream = this.a;
-            int skip = (int) dataInputStream.skip(i3);
-            if (skip <= 0) {
-                if (this.d == null) {
-                    this.d = new byte[TLObject.FLAG_13];
-                }
-                skip = dataInputStream.read(this.d, 0, Math.min(TLObject.FLAG_13, i3));
-                if (skip == -1) {
-                    throw new EOFException(jo4.n(i, "Reached EOF while skipping ", " bytes."));
-                }
-            }
-            i2 += skip;
-        }
-        this.c += i2;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    @Override // java.io.InputStream
-    public final int available() {
-        return this.a.available();
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
     }
 
-    @Override // java.io.InputStream
-    public final void mark(int i) {
-        throw new UnsupportedOperationException("Mark is currently unsupported");
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
     }
 
-    @Override // java.io.InputStream
-    public final int read() {
-        this.c++;
-        return this.a.read();
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return false;
     }
 
-    @Override // java.io.DataInput
-    public final boolean readBoolean() {
-        this.c++;
-        return this.a.readBoolean();
+    @Override // java.util.Map
+    public final /* bridge */ boolean containsValue(Object obj) {
+        return false;
     }
 
-    @Override // java.io.DataInput
-    public final byte readByte() {
-        this.c++;
-        int read = this.a.read();
-        if (read >= 0) {
-            return (byte) read;
-        }
-        throw new EOFException();
+    @Override // java.util.Map
+    public final /* bridge */ Set entrySet() {
+        return u84.a;
     }
 
-    @Override // java.io.DataInput
-    public final char readChar() {
-        this.c += 2;
-        return this.a.readChar();
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return (obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty();
     }
 
-    @Override // java.io.DataInput
-    public final double readDouble() {
-        return Double.longBitsToDouble(readLong());
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
     }
 
-    @Override // java.io.DataInput
-    public final float readFloat() {
-        return Float.intBitsToFloat(readInt());
-    }
-
-    @Override // java.io.DataInput
-    public final void readFully(byte[] bArr) {
-        this.c += bArr.length;
-        this.a.readFully(bArr);
-    }
-
-    @Override // java.io.DataInput
-    public final int readInt() {
-        this.c += 4;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        if ((read | read2 | read3 | read4) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
-        }
-        if (byteOrder == f) {
-            return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
-        }
-        wu3.c(this.b, "Invalid byte order: ");
-        return 0;
-    }
-
-    @Override // java.io.DataInput
-    public final String readLine() {
-        Log.d("ExifInterface", "Currently unsupported");
+    @Override // java.util.Map
+    public final Object get(Object obj) {
         return null;
     }
 
-    @Override // java.io.DataInput
-    public final long readLong() {
-        this.c += 8;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        int read5 = dataInputStream.read();
-        int read6 = dataInputStream.read();
-        int read7 = dataInputStream.read();
-        int read8 = dataInputStream.read();
-        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
-        }
-        if (byteOrder == f) {
-            return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
-        }
-        wu3.c(this.b, "Invalid byte order: ");
-        return 0L;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object getOrDefault(Object obj, Object obj2) {
+        return Map.-CC.$default$getOrDefault(this, obj, obj2);
     }
 
-    @Override // java.io.DataInput
-    public final short readShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (short) ((read2 << 8) + read);
-        }
-        if (byteOrder == f) {
-            return (short) ((read << 8) + read2);
-        }
-        wu3.c(this.b, "Invalid byte order: ");
-        return (short) 0;
-    }
-
-    @Override // java.io.DataInput
-    public final String readUTF() {
-        this.c += 2;
-        return this.a.readUTF();
-    }
-
-    @Override // java.io.DataInput
-    public final int readUnsignedByte() {
-        this.c++;
-        return this.a.readUnsignedByte();
-    }
-
-    @Override // java.io.DataInput
-    public final int readUnsignedShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read2 << 8) + read;
-        }
-        if (byteOrder == f) {
-            return (read << 8) + read2;
-        }
-        wu3.c(this.b, "Invalid byte order: ");
+    @Override // java.util.Map
+    public final int hashCode() {
         return 0;
     }
 
-    @Override // java.io.InputStream
-    public final void reset() {
-        throw new UnsupportedOperationException("Reset is currently unsupported");
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return true;
     }
 
-    @Override // java.io.DataInput
-    public final int skipBytes(int i) {
-        throw new UnsupportedOperationException("skipBytes is currently unsupported");
+    @Override // java.util.Map
+    public final /* bridge */ Set keySet() {
+        return u84.a;
     }
 
-    @Override // java.io.DataInput
-    public final void readFully(byte[] bArr, int i, int i2) {
-        this.c += i2;
-        this.a.readFully(bArr, i, i2);
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        this.c += read;
-        return read;
+    @Override // java.util.Map
+    public final /* bridge */ /* synthetic */ Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public s84(InputStream inputStream) {
-        this(0, inputStream);
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public s84(byte[] bArr) {
-        this(0, r0);
-        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override // java.util.Map
+    public final /* bridge */ Collection values() {
+        return r84.a;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

@@ -1,141 +1,238 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class p58 extends a74 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public final /* synthetic */ dlb y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class p58 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final boolean j;
+    public final int k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final int q;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p58(dlb dlbVar, Context context, xl4 xl4Var) {
-        super(context, xl4Var);
-        this.y = dlbVar;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(bm.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.y.R1) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r8v5 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    public p58(o58 o58Var) {
         int i;
         int i2;
-        Canvas canvas2;
-        int measuredWidth;
-        float measuredWidth2;
-        int measuredHeight;
-        float measuredHeight2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        dlb dlbVar = this.y;
-        h74 h74Var = dlbVar.k0;
-        if (h74Var == null || h74Var.r || !h74Var.n) {
+        boolean z;
+        ?? r8;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
+        byte b;
+        byte b2;
+        byte b3;
+        boolean z5;
+        byte b4 = o58Var.a;
+        ByteBuffer byteBuffer = o58Var.b;
+        boolean z6 = true;
+        nif.f(b4 == 1);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        eg1 eg1Var = new eg1(remaining, bArr);
+        this.g = eg1Var.f(3);
+        eg1Var.m();
+        boolean e2 = eg1Var.e();
+        this.a = e2;
+        if (e2) {
+            i2 = eg1Var.f(5);
+            this.b = false;
+            this.j = false;
+            r8 = 0;
             i = 0;
-            i2 = 0;
         } else {
-            i = h74Var.getStickyX();
-            i2 = dlbVar.k0.getStickyY();
-        }
-        if (i != 0) {
-            this.w = i;
-        }
-        if (i2 != 0) {
-            this.x = i2;
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = g37.w(min, 150.0f, f, 1.0f);
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            this.r = ds1.w(min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = g37.w(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = ds1.w(min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        Paint paint = this.h;
-        if (f3 != 0.0f) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            int i3 = this.x;
-            if (i3 == 1) {
-                measuredHeight = bm.M(64.0f);
-            } else if (i3 == 2) {
-                measuredHeight2 = getMeasuredHeight() / 2.0f;
-                float f4 = measuredHeight2;
-                canvas2 = canvas;
-                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
-            } else {
-                measuredHeight = getMeasuredHeight() - bm.M(64.0f);
-            }
-            measuredHeight2 = measuredHeight;
-            float f42 = measuredHeight2;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f5 = this.r;
-        if (f5 != 0.0f) {
-            paint.setAlpha((int) (f5 * 255.0f));
-            int i4 = this.w;
-            if (i4 == 1) {
-                measuredWidth = bm.M(8.0f);
-            } else {
-                if (i4 == 2) {
-                    measuredWidth2 = getMeasuredWidth() / 2.0f;
-                    float f6 = measuredWidth2;
-                    canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
+            if (eg1Var.e()) {
+                eg1Var.n(64);
+                if (eg1Var.e()) {
+                    int i3 = 0;
+                    while (!eg1Var.e()) {
+                        i3++;
+                    }
+                    if (i3 < 32) {
+                        eg1Var.n(i3);
+                    }
                 }
-                measuredWidth = getMeasuredWidth() - bm.M(8.0f);
+                boolean e3 = eg1Var.e();
+                this.b = e3;
+                if (e3) {
+                    eg1Var.n(47);
+                }
+            } else {
+                this.b = false;
             }
-            measuredWidth2 = measuredWidth;
-            float f62 = measuredWidth2;
-            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
+            this.j = eg1Var.e();
+            int f = eg1Var.f(5);
+            int i4 = 0;
+            int i5 = 0;
+            boolean z7 = false;
+            i = 0;
+            while (i5 <= f) {
+                eg1Var.n(12);
+                if (i5 == 0) {
+                    i4 = eg1Var.f(5);
+                    z = z7;
+                    if (i4 > 7) {
+                        z = eg1Var.e();
+                    }
+                } else {
+                    z = z7;
+                    if (eg1Var.f(5) > 7) {
+                        eg1Var.m();
+                        z = z7;
+                    }
+                }
+                if (this.b) {
+                    eg1Var.m();
+                }
+                if (this.j && eg1Var.e()) {
+                    if (i5 == 0) {
+                        i = eg1Var.f(4);
+                    } else {
+                        eg1Var.n(4);
+                    }
+                }
+                i5++;
+                z7 = z;
+            }
+            i2 = i4;
+            r8 = z7;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        dlb dlbVar = this.y;
-        p58 p58Var = dlbVar.s0;
-        if (dlbVar.s1 <= 0) {
-            dlbVar.s1 = p58Var.getMeasuredWidth();
+        int f2 = eg1Var.f(4);
+        int f3 = eg1Var.f(4);
+        eg1Var.n(f2 + 1);
+        eg1Var.n(f3 + 1);
+        if (this.a) {
+            this.c = false;
+            z2 = false;
+        } else {
+            z2 = eg1Var.e();
+            this.c = z2;
         }
-        if (dlbVar.t1 <= 0) {
-            dlbVar.t1 = p58Var.getMeasuredHeight();
+        if (z2) {
+            eg1Var.n(4);
+            eg1Var.n(3);
         }
-        dlbVar.B0();
+        eg1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            eg1Var.n(4);
+            boolean e4 = eg1Var.e();
+            if (e4) {
+                eg1Var.n(2);
+            }
+            if (eg1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = eg1Var.e();
+                this.d = e;
+            }
+            if (!e) {
+                this.e = true;
+            } else if (eg1Var.e()) {
+                this.e = true;
+            } else {
+                this.e = eg1Var.e();
+            }
+            if (e4) {
+                this.f = eg1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
+        }
+        this.h = i2;
+        this.i = r8;
+        this.k = i;
+        eg1Var.n(3);
+        boolean e5 = eg1Var.e();
+        this.l = e5;
+        if (this.g == 2 && e5) {
+            z3 = eg1Var.e();
+            this.m = z3;
+        } else {
+            this.m = false;
+            z3 = false;
+        }
+        if (this.g != 1) {
+            z4 = eg1Var.e();
+            this.n = z4;
+        } else {
+            this.n = false;
+            z4 = false;
+        }
+        if (eg1Var.e()) {
+            b2 = (byte) eg1Var.f(8);
+            b3 = (byte) eg1Var.f(8);
+            b = (byte) eg1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
+        }
+        if (z4) {
+            eg1Var.m();
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else if (b2 == 1 && b3 == 13 && b == 0) {
+            this.o = false;
+            this.p = false;
+            this.q = 0;
+        } else {
+            eg1Var.m();
+            int i6 = this.g;
+            if (i6 == 0) {
+                this.o = true;
+                this.p = true;
+                z5 = true;
+            } else if (i6 == 1) {
+                this.o = false;
+                this.p = false;
+                z5 = false;
+                z6 = false;
+            } else {
+                if (z3) {
+                    z6 = eg1Var.e();
+                    this.o = z6;
+                    if (z6) {
+                        z5 = eg1Var.e();
+                        this.p = z5;
+                    } else {
+                        this.p = false;
+                    }
+                } else {
+                    this.o = true;
+                    this.p = false;
+                }
+                z5 = false;
+            }
+            if (z6 && z5) {
+                this.q = eg1Var.f(2);
+            } else {
+                this.q = 0;
+            }
+        }
+        eg1Var.m();
     }
 }

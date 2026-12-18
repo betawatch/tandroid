@@ -1,139 +1,110 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.text.Editable;
+import java.io.File;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class t72 {
-    public long i;
-    public p72 k;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public xub u;
-    public long v;
-    public final ca7 x;
-    public final ba7 y;
-    public final /* synthetic */ u72 z;
-    public float a = 0.0f;
-    public int b = 0;
-    public long c = 0;
-    public float d = 0.0f;
-    public float e = 0.0f;
-    public float f = 0.0f;
-    public float g = 0.0f;
-    public final ArrayList h = new ArrayList();
-    public final f73 j = f73.j;
-    public final int l = bm.M(4.0f);
-    public final int m = bm.M(2.0f) / 2;
-    public final RectF t = new RectF();
-    public final Paint w = new Paint(1);
+public final /* synthetic */ class t72 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public t72(u72 u72Var) {
-        this.z = u72Var;
-        cyb cybVar = u72Var.Q.J;
-        Drawable drawable = cybVar != null ? cybVar.getDrawable("drawableMsgOutMedia") : null;
-        this.x = (ca7) (drawable == null ? gyb.P0("drawableMsgOutMedia") : drawable);
-        this.y = new ba7();
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ t72(zx5 zx5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = zx5Var;
+        this.e = file;
+        this.f = str;
+        this.b = i;
+        this.h = obj;
+        this.c = i2;
     }
 
-    public final float a() {
-        float groupHeightUnit;
-        v72 v72Var = this.z.Q;
-        groupHeightUnit = v72Var.getGroupHeightUnit();
-        return v72Var.getPreviewScale() * bm.U1(this.g, this.e, this.j.getInterpolation(Math.min(1.0f, (SystemClock.elapsedRealtime() - this.c) / 200.0f))) * groupHeightUnit;
-    }
-
-    public final void b(p72 p72Var, boolean z) {
-        ArrayList arrayList;
-        this.k = p72Var;
-        if (p72Var == null) {
-            return;
-        }
-        HashMap hashMap = (HashMap) p72Var.g;
-        p72Var.a();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        long j2 = 200;
-        if (j < 200) {
-            float f = j / 200.0f;
-            this.g = bm.U1(this.g, this.e, f);
-            this.f = bm.U1(this.f, this.d, f);
-        } else {
-            this.g = this.e;
-            this.f = this.d;
-        }
-        this.d = p72Var.b / 1000.0f;
-        this.e = p72Var.a;
-        this.c = z ? elapsedRealtime : 0L;
-        this.i = 0L;
-        ArrayList arrayList2 = new ArrayList(hashMap.keySet());
-        int size = arrayList2.size();
-        int i = 0;
-        while (true) {
-            s72 s72Var = null;
-            arrayList = this.h;
-            if (i >= size) {
-                break;
-            }
-            wu6 wu6Var = (wu6) arrayList2.get(i);
-            va7 va7Var = (va7) hashMap.get(wu6Var);
-            long j3 = j2;
-            int i2 = i;
-            this.i = Math.max(this.i, wu6Var.N);
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                if (i3 >= size2) {
-                    break;
-                }
-                s72 s72Var2 = (s72) arrayList.get(i3);
-                if (s72Var2.b == wu6Var) {
-                    s72Var = s72Var2;
-                    break;
-                }
-                i3++;
-            }
-            if (s72Var == null) {
-                s72 s72Var3 = new s72(this);
-                s72Var3.f(wu6Var);
-                s72Var3.d(p72Var, va7Var, z);
-                arrayList.add(s72Var3);
-            } else {
-                s72Var.d(p72Var, va7Var, z);
-            }
-            i = i2 + 1;
-            j2 = j3;
-        }
-        long j4 = j2;
-        int size3 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size3) {
-            s72 s72Var4 = (s72) arrayList.get(i4);
-            if (!hashMap.containsKey(s72Var4.b)) {
-                if (s72Var4.k > 0.0f || s72Var4.h + j4 > elapsedRealtime) {
-                    s72Var4.d(null, null, z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b;
+        wj4 F;
+        byte b2 = this.a;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        switch (b2) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj4;
+                e eVar = (e) obj3;
+                List list = (List) obj2;
+                zw1 zw1Var = (zw1) obj;
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                d42 d42Var = chatAttachAlertPhotoLayout.d;
+                if (!d42Var.J0 || d42Var.K0) {
+                    b = this.c;
                 } else {
-                    eza ezaVar = s72Var4.s;
-                    if (ezaVar != null) {
-                        ezaVar.b(s72Var4.O.z);
-                        s72Var4.s = null;
-                    }
-                    arrayList.remove(i4);
-                    i4--;
-                    size3--;
+                    PhotoViewer.q0().T1(null, eVar, null);
+                    PhotoViewer q0 = PhotoViewer.q0();
+                    q0.h = 0;
+                    q0.n = false;
+                    b = 3;
                 }
-            }
-            i4++;
+                if (d42Var.L0) {
+                    b = 13;
+                }
+                PhotoViewer.q0().o1(list, this.b, b, false, chatAttachAlertPhotoLayout.F1, d42Var.L0 ? null : zw1Var);
+                PhotoViewer.q0().G1(d42Var.U0);
+                if (d42Var.J0 && !d42Var.K0) {
+                    PhotoViewer.q0().S = false;
+                } else if (d42Var.c2 != 0) {
+                    PhotoViewer.q0().S = true;
+                    PhotoViewer.q0().T = d42Var.d2 != null;
+                }
+                if (d42Var.K0) {
+                    PhotoViewer.q0().U(null, null, false, d42Var.N0);
+                }
+                if (ChatAttachAlertPhotoLayout.j0()) {
+                    PhotoViewer q02 = PhotoViewer.q0();
+                    Editable text = d42Var.i0().getText();
+                    q02.z7 = true;
+                    q02.A7 = text;
+                    q02.J1(null, text, false, false);
+                    q02.E2(null);
+                    break;
+                }
+                break;
+            default:
+                zx5 zx5Var = (zx5) obj4;
+                File file = (File) obj3;
+                String str = (String) obj2;
+                zx5Var.getClass();
+                int i = this.b;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = kj4.F(obj)) != null)) {
+                    ug7 ug7Var = obj instanceof ug7 ? (ug7) obj : null;
+                    long j = F.a;
+                    if (kkf.d(j >= 0 ? 1 : dg2.V(ep7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, ug7Var, i)) {
+                        cm.e(file.toString());
+                    }
+                }
+                v18.f(i).k(v18.a2, str, file);
+                py5 py5Var = zx5Var.b;
+                py5Var.s.b(new wy2(py5Var, str, this.c, file, (byte) 1));
+                break;
         }
-        this.z.invalidate();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ t72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, int i, e eVar, List list, int i2, zw1 zw1Var) {
+        this.d = chatAttachAlertPhotoLayout;
+        this.c = i;
+        this.e = eVar;
+        this.f = list;
+        this.b = i2;
+        this.h = zw1Var;
     }
 }

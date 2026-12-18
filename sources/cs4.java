@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class cs4 implements zr4 {
-    public final sr4 a;
-    public final sr4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class cs4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hs4 b;
+    public final /* synthetic */ nx9 c;
 
-    public cs4(sr4 sr4Var, sr4 sr4Var2, int i, int i2, String str) {
-        this.a = sr4Var;
-        this.b = sr4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
+    public /* synthetic */ cs4(hs4 hs4Var, nx9 nx9Var, byte b) {
+        this.a = b;
+        this.b = hs4Var;
+        this.c = nx9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nx9 nx9Var = this.c;
+        hs4 hs4Var = this.b;
+        hs4Var.getClass();
+        switch (b) {
+            case 0:
+                cm.g3(new cs4(hs4Var, nx9Var, (byte) 1), 320L);
+                break;
+            default:
+                nx9Var.a(new gp3(hs4Var, (byte) 9));
+                break;
+        }
     }
 }

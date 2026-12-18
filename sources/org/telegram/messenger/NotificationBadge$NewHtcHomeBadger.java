@@ -4,23 +4,23 @@ import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class NotificationBadge$NewHtcHomeBadger implements iv7 {
-    @Override // iv7
+public class NotificationBadge$NewHtcHomeBadger implements i18 {
+    @Override // i18
     public final void a(int i) {
         Intent intent = new Intent("com.htc.launcher.action.SET_NOTIFICATION");
-        intent.putExtra("com.htc.launcher.extra.COMPONENT", kv7.d.flattenToShortString());
+        intent.putExtra("com.htc.launcher.extra.COMPONENT", l18.d.flattenToShortString());
         intent.putExtra("com.htc.launcher.extra.COUNT", i);
         Intent intent2 = new Intent("com.htc.launcher.action.UPDATE_SHORTCUT");
-        intent2.putExtra("packagename", kv7.d.getPackageName());
+        intent2.putExtra("packagename", l18.d.getPackageName());
         intent2.putExtra("count", i);
-        if (kv7.a(intent) || kv7.a(intent2)) {
-            bm.f3(new il7(intent, intent2, (byte) 20));
+        if (l18.a(intent) || l18.a(intent2)) {
+            cm.f3(new j18(intent, intent2, (byte) 0));
         }
     }
 
-    @Override // iv7
+    @Override // i18
     public final List b() {
         return Arrays.asList("com.htc.launcher");
     }

@@ -1,33 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class u54 extends FrameLayout {
-    public int a;
+public final class u54 extends zp {
+    public final /* synthetic */ i84 c;
 
-    public u54(Context context) {
-        this(context, 8);
+    public u54(i84 i84Var) {
+        this.c = i84Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
-    }
-
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
+    @Override // zp
+    public final int i(int i) {
+        i84 i84Var = this.c;
+        d84 d84Var = i84Var.D0;
+        gn9 adapter = i84Var.H0.getAdapter();
+        a84 a84Var = i84Var.C0;
+        if (adapter != a84Var) {
+            if (i == d84Var.y || !(d84Var.r.get(i) == null || (d84Var.r.get(i) instanceof TLRPC.Document))) {
+                return a84Var.d;
+            }
+            return 1;
         }
-    }
-
-    public u54(Context context, int i) {
-        super(context);
-        this.a = i;
+        if (i == 0) {
+            return a84Var.d;
+        }
+        if (i == a84Var.s || !(a84Var.h.get(i) == null || (a84Var.h.get(i) instanceof TLRPC.Document))) {
+            return a84Var.d;
+        }
+        return 1;
     }
 }

@@ -1,595 +1,878 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.os.Handler;
+import android.os.SystemClock;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public class ve3 extends wva {
-    public static TimeInterpolator E;
-    public f73 o;
-    public final ArrayList p = new ArrayList();
-    public final ArrayList q = new ArrayList();
-    public final ArrayList r = new ArrayList();
-    public final ArrayList s = new ArrayList();
-    public final ArrayList t = new ArrayList();
-    public final ArrayList u = new ArrayList();
-    public final ArrayList v = new ArrayList();
-    public final ArrayList w = new ArrayList();
-    public final ArrayList x = new ArrayList();
-    public final ArrayList y = new ArrayList();
-    public final ArrayList z = new ArrayList();
-    public final ArrayList A = new ArrayList();
-    public final ArrayList B = new ArrayList();
-    public boolean C = true;
-    public byte D = 0;
+public final class ve3 implements olc {
+    public static final hp9 p = uz5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final hp9 q = uz5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final hp9 r = uz5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
+    public static final hp9 s = uz5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+    public static final hp9 t = uz5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+    public static final hp9 u = uz5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
+    public static ve3 v;
+    public final Context a;
+    public final yz5 b;
+    public final y2a c;
+    public final dzb d;
+    public final boolean e;
+    public final v4b f;
+    public int g;
+    public long h;
+    public long i;
+    public long j;
+    public long k;
+    public volatile long l;
+    public long m;
+    public int n;
+    public String o;
 
-    static {
-        boolean z = o21.a;
-    }
-
-    public float A(View view) {
-        return 0.0f;
-    }
-
-    public void B(final te3 te3Var) {
-        final ve3 ve3Var;
-        final te3 te3Var2;
-        hh9 hh9Var = te3Var.a;
-        View view = hh9Var == null ? null : hh9Var.a;
-        hh9 hh9Var2 = te3Var.b;
-        View view2 = hh9Var2 != null ? hh9Var2.a : null;
-        ArrayList arrayList = this.B;
-        if (view != null) {
-            ViewPropertyAnimator startDelay = view.animate().setDuration(this.g).setStartDelay(0L);
-            arrayList.add(te3Var.a);
-            startDelay.translationX(te3Var.e - te3Var.c);
-            startDelay.translationY(te3Var.f - te3Var.d);
-            startDelay.alpha(0.0f);
-            if (A(view) > 0.0f) {
-                startDelay.scaleX(1.0f - A(view)).scaleY(1.0f - A(view));
-            }
-            final byte b = 0;
-            startDelay.setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: oe3
-                public final /* synthetic */ ve3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    te3 te3Var3 = te3Var;
-                    ve3 ve3Var2 = this.b;
-                    switch (b2) {
-                        case 0:
-                            hh9 hh9Var3 = te3Var3.a;
-                            ve3Var2.O();
-                            break;
-                        default:
-                            hh9 hh9Var4 = te3Var3.b;
-                            ve3Var2.O();
-                            break;
-                    }
-                }
-            });
-            ve3Var = this;
-            te3Var2 = te3Var;
-            startDelay.setStartDelay(0L).setInterpolator(this.k).setListener(new se3(ve3Var, te3Var2, startDelay, view, b)).start();
-        } else {
-            ve3Var = this;
-            te3Var2 = te3Var;
-        }
-        if (view2 != null) {
-            ViewPropertyAnimator animate = view2.animate();
-            arrayList.add(te3Var2.b);
-            animate.translationX(0.0f).translationY(0.0f).setDuration(ve3Var.f).setStartDelay(ve3Var.i() - ve3Var.f).setInterpolator(ve3Var.k).alpha(1.0f);
-            if (ve3Var.A(view2) > 0.0f) {
-                animate.scaleX(1.0f).scaleY(1.0f);
-            }
-            final byte b2 = 1;
-            animate.setUpdateListener(new ValueAnimator.AnimatorUpdateListener(ve3Var) { // from class: oe3
-                public final /* synthetic */ ve3 b;
-
-                {
-                    this.b = ve3Var;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    te3 te3Var3 = te3Var2;
-                    ve3 ve3Var2 = this.b;
-                    switch (b22) {
-                        case 0:
-                            hh9 hh9Var3 = te3Var3.a;
-                            ve3Var2.O();
-                            break;
-                        default:
-                            hh9 hh9Var4 = te3Var3.b;
-                            ve3Var2.O();
-                            break;
-                    }
-                }
-            });
-            animate.setListener(new se3(ve3Var, te3Var2, animate, view2, (byte) 1)).start();
-        }
-    }
-
-    public void C(hh9 hh9Var, ue3 ue3Var) {
-        int i = ue3Var.b;
-        int i2 = ue3Var.c;
-        int i3 = ue3Var.d;
-        int i4 = ue3Var.e;
-        View view = hh9Var.a;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        if (i5 != 0) {
-            view.animate().translationX(0.0f);
-        }
-        if (i6 != 0) {
-            view.animate().translationY(0.0f);
-        }
-        ViewPropertyAnimator animate = view.animate();
-        this.z.add(hh9Var);
-        animate.setUpdateListener(new fl(this, hh9Var, (byte) 12));
-        f73 f73Var = this.o;
-        if (f73Var != null) {
-            animate.setInterpolator(f73Var);
-        } else {
-            animate.setInterpolator(this.i);
-        }
-        animate.setDuration(j()).setStartDelay(0L).setListener(new re3(this, hh9Var, i5, view, i6, animate, (byte) 0)).start();
-    }
-
-    public void D(hh9 hh9Var) {
-        View view = hh9Var.a;
-        ViewPropertyAnimator animate = view.animate();
-        this.A.add(hh9Var);
-        if (this.l > 0) {
-            view.bringToFront();
-        }
-        animate.setDuration(this.d).setStartDelay(this.l).setInterpolator(this.j).alpha(0.0f).scaleX(1.0f - A(view)).scaleY(1.0f - A(view));
-        animate.setUpdateListener(new ne3(this, hh9Var, (byte) 0));
-        animate.setListener(new qe3(this, hh9Var, animate, view)).start();
-    }
-
-    public final void E(ArrayList arrayList) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            ((hh9) arrayList.get(size)).a.animate().cancel();
-        }
-    }
-
-    public final void G() {
-        if (k()) {
+    public ve3(Context context, HashMap hashMap) {
+        boolean z;
+        dzb dzbVar = dzb.a;
+        this.a = context == null ? null : context.getApplicationContext();
+        this.b = yz5.b(hashMap);
+        this.c = new y2a((byte) 9);
+        this.f = new v4b();
+        this.d = dzbVar;
+        this.e = true;
+        if (context == null) {
+            this.n = 0;
+            this.l = 1000000L;
             return;
         }
-        e();
-        N();
-        this.w.clear();
-        this.x.clear();
-    }
-
-    public final void H(ArrayList arrayList, hh9 hh9Var) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            te3 te3Var = (te3) arrayList.get(size);
-            if (J(te3Var, hh9Var) && te3Var.a == null && te3Var.b == null) {
-                arrayList.remove(te3Var);
+        uz2 g = uz2.g(context);
+        int h = g.h();
+        this.n = h;
+        this.l = c(h);
+        ue3 ue3Var = new ue3(this);
+        Executor a = lf0.a();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) g.e;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            cy7 cy7Var = (cy7) it.next();
+            if (cy7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(cy7Var);
             }
         }
-    }
-
-    public final void I(te3 te3Var) {
-        hh9 hh9Var = te3Var.a;
-        if (hh9Var != null) {
-            J(te3Var, hh9Var);
+        cy7 cy7Var2 = new cy7(g, ue3Var, a);
+        synchronized (g.f) {
+            ((CopyOnWriteArrayList) g.e).add(cy7Var2);
+            z = g.d;
         }
-        hh9 hh9Var2 = te3Var.b;
-        if (hh9Var2 != null) {
-            J(te3Var, hh9Var2);
+        if (z) {
+            cy7Var2.b.execute(new vf7(cy7Var2, (byte) 13));
         }
     }
 
-    public boolean J(te3 te3Var, hh9 hh9Var) {
-        if (te3Var.b == hh9Var) {
-            te3Var.b = null;
-        } else {
-            if (te3Var.a != hh9Var) {
-                return false;
-            }
-            te3Var.a = null;
-        }
-        View view = hh9Var.a;
-        view.setAlpha(1.0f);
-        if (A(view) > 0.0f) {
-            view.setScaleX(1.0f);
-            view.setScaleY(1.0f);
-        }
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
-        d(hh9Var);
-        return true;
-    }
-
-    public long K(long j, long j2, long j3) {
-        return Math.max(j2, j3) + j;
-    }
-
-    public long L() {
-        return this.d;
-    }
-
-    public final void R(hh9 hh9Var) {
-        if (E == null) {
-            E = new ValueAnimator().getInterpolator();
-        }
-        hh9Var.a.animate().setInterpolator(E);
-        f(hh9Var);
-    }
-
-    @Override // qg9
-    public final boolean c(hh9 hh9Var, List list) {
-        return !list.isEmpty() || t(hh9Var);
-    }
-
-    @Override // qg9
-    public void f(hh9 hh9Var) {
-        View view = hh9Var.a;
-        view.animate().cancel();
-        ArrayList arrayList = this.r;
-        int size = arrayList.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                break;
-            }
-            if (((ue3) arrayList.get(size)).a == hh9Var) {
-                view.setTranslationY(0.0f);
-                view.setTranslationX(0.0f);
-                v(hh9Var);
-                arrayList.remove(size);
+    public static synchronized ve3 d(Context context) {
+        ve3 ve3Var;
+        synchronized (ve3.class) {
+            ve3Var = v;
+            if (ve3Var == null) {
+                Context applicationContext = context == null ? null : context.getApplicationContext();
+                HashMap hashMap = new HashMap(8);
+                hashMap.put(0, 1000000L);
+                hashMap.put(2, -9223372036854775807L);
+                hashMap.put(3, -9223372036854775807L);
+                hashMap.put(4, -9223372036854775807L);
+                hashMap.put(5, -9223372036854775807L);
+                hashMap.put(10, -9223372036854775807L);
+                hashMap.put(9, -9223372036854775807L);
+                hashMap.put(7, -9223372036854775807L);
+                ve3Var = new ve3(applicationContext, hashMap);
+                v = ve3Var;
             }
         }
-        H(this.s, hh9Var);
-        if (this.p.remove(hh9Var)) {
-            view.setAlpha(1.0f);
-            view.setScaleX(1.0f);
-            view.setScaleY(1.0f);
-            d(hh9Var);
-        }
-        if (this.q.remove(hh9Var)) {
-            view.setAlpha(1.0f);
-            view.setScaleX(1.0f);
-            view.setScaleY(1.0f);
-            u(hh9Var);
-        }
-        ArrayList arrayList2 = this.v;
-        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
-            ArrayList arrayList3 = (ArrayList) arrayList2.get(size2);
-            H(arrayList3, hh9Var);
-            if (arrayList3.isEmpty()) {
-                arrayList2.remove(size2);
+        return ve3Var;
+    }
+
+    public final void a(Handler handler, je3 je3Var) {
+        je3Var.getClass();
+        y2a y2aVar = this.c;
+        y2aVar.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) y2aVar.b;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            dg0 dg0Var = (dg0) it.next();
+            if (dg0Var.b == je3Var) {
+                dg0Var.c = true;
+                copyOnWriteArrayList.remove(dg0Var);
             }
         }
-        ArrayList arrayList4 = this.u;
-        for (int size3 = arrayList4.size() - 1; size3 >= 0; size3--) {
-            ArrayList arrayList5 = (ArrayList) arrayList4.get(size3);
-            int size4 = arrayList5.size() - 1;
-            while (true) {
-                if (size4 < 0) {
+        copyOnWriteArrayList.add(new dg0(handler, je3Var));
+    }
+
+    public final synchronized long b() {
+        return this.l;
+    }
+
+    public final long c(int i) {
+        long longValue;
+        Integer valueOf = Integer.valueOf(i);
+        yz5 yz5Var = this.b;
+        Long l = (Long) yz5Var.get(valueOf);
+        int i2 = 0;
+        if (l == null) {
+            l = (Long) yz5Var.get(0);
+        } else if (l.longValue() == -9223372036854775807L) {
+            String str = this.o;
+            if (str == null) {
+                str = "";
+            }
+            switch (str) {
+                case "AD":
+                case "AI":
+                case "BB":
+                case "BQ":
+                case "CW":
+                case "DM":
+                case "KN":
+                case "KY":
+                case "SX":
+                case "VC":
+                    i2 = 73745;
                     break;
-                }
-                if (((ue3) arrayList5.get(size4)).a == hh9Var) {
-                    view.setTranslationY(0.0f);
-                    view.setTranslationX(0.0f);
-                    v(hh9Var);
-                    arrayList5.remove(size4);
-                    if (arrayList5.isEmpty()) {
-                        arrayList4.remove(size3);
+                case "AE":
+                    i2 = 50849;
+                    break;
+                case "AF":
+                case "SZ":
+                    i2 = 76004;
+                    break;
+                case "AG":
+                case "CI":
+                    i2 = 76002;
+                    break;
+                case "AL":
+                    i2 = 74825;
+                    break;
+                case "AM":
+                case "PA":
+                    i2 = 75418;
+                    break;
+                case "AO":
+                    i2 = 75555;
+                    break;
+                case "AQ":
+                case "ER":
+                case "NU":
+                case "SC":
+                case "SH":
+                    i2 = 74900;
+                    break;
+                case "AR":
+                    i2 = 70802;
+                    break;
+                case "AS":
+                    i2 = 75474;
+                    break;
+                case "AT":
+                case "EE":
+                case "HU":
+                case "IS":
+                case "LV":
+                case "MT":
+                case "SE":
+                    i2 = 65536;
+                    break;
+                case "AU":
+                    i2 = 12888;
+                    break;
+                case "AW":
+                    i2 = 75986;
+                    break;
+                case "AX":
+                case "CX":
+                case "LI":
+                case "MS":
+                case "PM":
+                case "SM":
+                case "VA":
+                    i2 = 74896;
+                    break;
+                case "AZ":
+                case "DJ":
+                case "LY":
+                case "SL":
+                    i2 = 75476;
+                    break;
+                case "BA":
+                case "JO":
+                case "TR":
+                    i2 = 74313;
+                    break;
+                case "BD":
+                    i2 = 83146;
+                    break;
+                case "BE":
+                    i2 = 69696;
+                    break;
+                case "BF":
+                case "SD":
+                case "SY":
+                case "TD":
+                    i2 = 76060;
+                    break;
+                case "BG":
+                case "PT":
+                case "SI":
+                    i2 = 69632;
+                    break;
+                case "BH":
+                    i2 = 83545;
+                    break;
+                case "BI":
+                case "GQ":
+                case "HT":
+                case "NE":
+                case "VE":
+                case "YE":
+                    i2 = 76068;
+                    break;
+                case "BJ":
+                    i2 = 75428;
+                    break;
+                case "BL":
+                case "MP":
+                case "PY":
+                    i2 = 74897;
+                    break;
+                case "BM":
+                    i2 = 73744;
+                    break;
+                case "BN":
+                    i2 = 73747;
+                    break;
+                case "BO":
+                    i2 = 76049;
+                    break;
+                case "BR":
+                    i2 = 139849;
+                    break;
+                case "BS":
+                    i2 = 74323;
+                    break;
+                case "BT":
+                    i2 = 78987;
+                    break;
+                case "BW":
+                    i2 = 73811;
+                    break;
+                case "BY":
+                    i2 = 75473;
+                    break;
+                case "BZ":
+                case "CK":
+                    i2 = 74386;
+                    break;
+                case "CA":
+                case "UA":
+                    i2 = 111696;
+                    break;
+                case "CD":
+                case "ML":
+                    i2 = 74907;
+                    break;
+                case "CF":
+                    i2 = 75028;
+                    break;
+                case "CG":
+                case "EG":
+                case "MG":
+                    i2 = 75491;
+                    break;
+                case "CH":
+                    i2 = 65544;
+                    break;
+                case "CL":
+                case "TH":
+                    i2 = 74888;
+                    break;
+                case "CM":
+                case "MR":
+                    i2 = 75996;
+                    break;
+                case "CN":
+                    i2 = 45634;
+                    break;
+                case "CO":
+                    i2 = 74970;
+                    break;
+                case "CR":
+                case "NI":
+                    i2 = 76066;
+                    break;
+                case "CU":
+                case "KI":
+                case "NR":
+                case "TL":
+                    i2 = 76052;
+                    break;
+                case "CV":
+                    i2 = 74266;
+                    break;
+                case "CY":
+                    i2 = 65601;
+                    break;
+                case "CZ":
+                    i2 = 69760;
+                    break;
+                case "DE":
+                    i2 = 42248;
+                    break;
+                case "DK":
+                    i2 = 65664;
+                    break;
+                case "DO":
+                case "LR":
+                    i2 = 76067;
+                    break;
+                case "DZ":
+                case "TJ":
+                    i2 = 76059;
+                    break;
+                case "EC":
+                    i2 = 74393;
+                    break;
+                case "ES":
+                    i2 = TLObject.FLAG_12;
+                    break;
+                case "ET":
+                    i2 = 84252;
+                    break;
+                case "FI":
+                    i2 = 66048;
+                    break;
+                case "FJ":
+                    i2 = 75411;
+                    break;
+                case "FK":
+                case "NF":
+                case "SJ":
+                    i2 = 74899;
+                    break;
+                case "FM":
+                    i2 = 74004;
+                    break;
+                case "FO":
+                    i2 = 73872;
+                    break;
+                case "FR":
+                    i2 = 66121;
+                    break;
+                case "GA":
+                    i2 = 73763;
+                    break;
+                case "GB":
+                    i2 = 74953;
+                    break;
+                case "GD":
+                    i2 = 73746;
+                    break;
+                case "GE":
+                    i2 = 74761;
+                    break;
+                case "GF":
+                    i2 = 75475;
+                    break;
+                case "GG":
+                    i2 = 74320;
+                    break;
+                case "GH":
+                    i2 = 74971;
+                    break;
+                case "GI":
+                case "IM":
+                case "JE":
+                    i2 = 74256;
+                    break;
+                case "GL":
+                case "MC":
+                    i2 = 73873;
+                    break;
+                case "GM":
+                case "SS":
+                    i2 = 75932;
+                    break;
+                case "GN":
+                    i2 = 75043;
+                    break;
+                case "GP":
+                    i2 = 75338;
+                    break;
+                case "GR":
+                    i2 = 69633;
+                    break;
+                case "GT":
+                    i2 = 74378;
+                    break;
+                case "GU":
+                    i2 = 79634;
+                    break;
+                case "GW":
+                    i2 = 74852;
+                    break;
+                case "GY":
+                    i2 = 75339;
+                    break;
+                case "HK":
+                    i2 = 4616;
+                    break;
+                case "HR":
+                case "KW":
+                    i2 = 65537;
+                    break;
+                case "ID":
+                    i2 = 141003;
+                    break;
+                case "IE":
+                    i2 = 70217;
+                    break;
+                case "IL":
+                    i2 = 83601;
+                    break;
+                case "IN":
+                    i2 = 107721;
+                    break;
+                case "IO":
+                    i2 = 73875;
+                    break;
+                case "IQ":
+                    i2 = 74963;
+                    break;
+                case "IR":
+                    i2 = 116436;
+                    break;
+                case "IT":
+                    i2 = 70728;
+                    break;
+                case "JM":
+                    i2 = 74466;
+                    break;
+                case "JP":
+                    i2 = 83608;
+                    break;
+                case "KE":
+                    i2 = 70227;
+                    break;
+                case "KG":
+                    i2 = 74826;
+                    break;
+                case "KH":
+                    i2 = 75009;
+                    break;
+                case "KM":
+                case "VU":
+                    i2 = 74972;
+                    break;
+                case "KR":
+                    i2 = 149648;
+                    break;
+                case "KZ":
+                    i2 = 78986;
+                    break;
+                case "LA":
+                    i2 = 75345;
+                    break;
+                case "LB":
+                    i2 = 74827;
+                    break;
+                case "LC":
+                    i2 = 74322;
+                    break;
+                case "LK":
+                case "MM":
+                    i2 = 83667;
+                    break;
+                case "LS":
+                case "PG":
+                    i2 = 75484;
+                    break;
+                case "LT":
+                    i2 = 66056;
+                    break;
+                case "LU":
+                    i2 = 103620;
+                    break;
+                case "MA":
+                    i2 = 74331;
+                    break;
+                case "MD":
+                    i2 = 73729;
+                    break;
+                case "ME":
+                    i2 = 78338;
+                    break;
+                case "MF":
+                    i2 = 75409;
+                    break;
+                case "MH":
+                case "TM":
+                case "TV":
+                case "WF":
+                    i2 = 75924;
+                    break;
+                case "MK":
+                    i2 = 78337;
+                    break;
+                case "MN":
+                    i2 = 74882;
+                    break;
+                case "MO":
+                    i2 = 47376;
+                    break;
+                case "MQ":
+                    i2 = 75402;
+                    break;
+                case "MU":
+                    i2 = 74763;
+                    break;
+                case "MV":
+                    i2 = 83539;
+                    break;
+                case "MW":
+                    i2 = 74387;
+                    break;
+                case "MX":
+                    i2 = 80162;
+                    break;
+                case "MY":
+                    i2 = 4865;
+                    break;
+                case "MZ":
+                case "WS":
+                    i2 = 74891;
+                    break;
+                case "NA":
+                    i2 = 74979;
+                    break;
+                case "NC":
+                case "YT":
+                    i2 = 75994;
+                    break;
+                case "NG":
+                    i2 = 74403;
+                    break;
+                case "NL":
+                    i2 = 132874;
+                    break;
+                case "NO":
+                    i2 = 65728;
+                    break;
+                case "NP":
+                    i2 = 75538;
+                    break;
+                case "NZ":
+                    i2 = 83008;
+                    break;
+                case "OM":
+                    i2 = 83034;
+                    break;
+                case "PE":
+                    i2 = 80145;
+                    break;
+                case "PF":
+                    i2 = 74450;
+                    break;
+                case "PH":
+                    i2 = 42634;
+                    break;
+                case "PK":
+                    i2 = 75483;
+                    break;
+                case "PL":
+                    i2 = 148609;
+                    break;
+                case "PR":
+                    i2 = 8834;
+                    break;
+                case "PS":
+                    i2 = 75363;
+                    break;
+                case "PW":
+                    i2 = 74514;
+                    break;
+                case "QA":
+                    i2 = 84257;
+                    break;
+                case "RE":
+                    i2 = 71320;
+                    break;
+                case "RO":
+                    i2 = 78400;
+                    break;
+                case "RS":
+                    i2 = 74241;
+                    break;
+                case "RU":
+                    i2 = 111105;
+                    break;
+                case "RW":
+                    i2 = 73883;
+                    break;
+                case "SA":
+                    i2 = 9291;
+                    break;
+                case "SB":
+                case "ZW":
+                    i2 = 75540;
+                    break;
+                case "SG":
+                    i2 = 38618;
+                    break;
+                case "SK":
+                    i2 = 74312;
+                    break;
+                case "SN":
+                    i2 = 74980;
+                    break;
+                case "SO":
+                    i2 = 84178;
+                    break;
+                case "SR":
+                    i2 = 74530;
+                    break;
+                case "ST":
+                    i2 = 74834;
+                    break;
+                case "SV":
+                    i2 = 74394;
+                    break;
+                case "TC":
+                    i2 = 74835;
+                    break;
+                case "TG":
+                    i2 = 73827;
+                    break;
+                case "TN":
+                    i2 = 74315;
+                    break;
+                case "TO":
+                    i2 = 75539;
+                    break;
+                case "TT":
+                    i2 = 73826;
+                    break;
+                case "TW":
+                    break;
+                case "TZ":
+                    i2 = 78499;
+                    break;
+                case "UG":
+                    i2 = 83611;
+                    break;
+                case "US":
+                    i2 = 45842;
+                    break;
+                case "UY":
+                    i2 = 70730;
+                    break;
+                case "UZ":
+                    i2 = 80081;
+                    break;
+                case "VG":
+                    i2 = 139858;
+                    break;
+                case "VI":
+                    i2 = 74832;
+                    break;
+                case "VN":
+                    i2 = 74816;
+                    break;
+                case "XK":
+                    i2 = 74321;
+                    break;
+                case "ZA":
+                    i2 = 70306;
+                    break;
+                case "ZM":
+                    i2 = 75556;
+                    break;
+                default:
+                    i2 = 74898;
+                    break;
+            }
+            if (i != 2) {
+                if (i == 3) {
+                    longValue = ((Long) q.get((i2 >> 3) & 7)).longValue();
+                } else if (i == 4) {
+                    longValue = ((Long) r.get((i2 >> 6) & 7)).longValue();
+                } else if (i == 5) {
+                    longValue = ((Long) s.get((i2 >> 9) & 7)).longValue();
+                } else if (i != 7) {
+                    if (i == 9) {
+                        longValue = ((Long) u.get((i2 >> 15) & 7)).longValue();
+                    } else if (i != 10) {
+                        longValue = 1000000;
+                    } else {
+                        longValue = ((Long) t.get((i2 >> 12) & 7)).longValue();
                     }
-                } else {
-                    size4--;
                 }
+                l = Long.valueOf(longValue);
             }
+            longValue = ((Long) p.get(i2 & 7)).longValue();
+            l = Long.valueOf(longValue);
         }
-        ArrayList arrayList6 = this.t;
-        for (int size5 = arrayList6.size() - 1; size5 >= 0; size5--) {
-            ArrayList arrayList7 = (ArrayList) arrayList6.get(size5);
-            if (arrayList7.remove(hh9Var)) {
-                view.setAlpha(1.0f);
-                if (A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                u(hh9Var);
-                if (arrayList7.isEmpty()) {
-                    arrayList6.remove(size5);
-                }
-            }
+        if (l == null) {
+            l = 1000000L;
         }
-        if (this.A.remove(hh9Var)) {
-            boolean z = o21.a;
-            vrb.b("after animation is cancelled, item should not be in mRemoveAnimations list");
+        return l.longValue();
+    }
+
+    public final void e(long j, int i, long j2) {
+        long j3;
+        int i2;
+        long j4;
+        if (i == 0 && j == 0 && j2 == this.m) {
             return;
         }
-        if (this.y.remove(hh9Var)) {
-            boolean z2 = o21.a;
-            vrb.b("after animation is cancelled, item should not be in mAddAnimations list");
-        } else if (this.B.remove(hh9Var)) {
-            boolean z3 = o21.a;
-            vrb.b("after animation is cancelled, item should not be in mChangeAnimations list");
-        } else if (!this.z.remove(hh9Var)) {
-            G();
-        } else {
-            boolean z4 = o21.a;
-            vrb.b("after animation is cancelled, item should not be in mMoveAnimations list");
-        }
-    }
-
-    @Override // qg9
-    public void g() {
-        ArrayList arrayList = this.r;
-        int size = arrayList.size();
-        while (true) {
-            size--;
-            if (size < 0) {
-                break;
-            }
-            ue3 ue3Var = (ue3) arrayList.get(size);
-            View view = ue3Var.a.a;
-            view.setTranslationY(0.0f);
-            view.setTranslationX(0.0f);
-            v(ue3Var.a);
-            arrayList.remove(size);
-        }
-        ArrayList arrayList2 = this.p;
-        for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
-            d((hh9) arrayList2.get(size2));
-            arrayList2.remove(size2);
-        }
-        ArrayList arrayList3 = this.q;
-        int size3 = arrayList3.size();
-        while (true) {
-            size3--;
-            if (size3 < 0) {
-                break;
-            }
-            hh9 hh9Var = (hh9) arrayList3.get(size3);
-            View view2 = hh9Var.a;
-            view2.setAlpha(1.0f);
-            if (A(view2) > 0.0f) {
-                view2.setScaleX(1.0f);
-                view2.setScaleY(1.0f);
-            }
-            u(hh9Var);
-            arrayList3.remove(size3);
-        }
-        ArrayList arrayList4 = this.s;
-        for (int size4 = arrayList4.size() - 1; size4 >= 0; size4--) {
-            I((te3) arrayList4.get(size4));
-        }
-        arrayList4.clear();
-        if (k()) {
-            ArrayList arrayList5 = this.u;
-            for (int size5 = arrayList5.size() - 1; size5 >= 0; size5--) {
-                ArrayList arrayList6 = (ArrayList) arrayList5.get(size5);
-                for (int size6 = arrayList6.size() - 1; size6 >= 0; size6--) {
-                    ue3 ue3Var2 = (ue3) arrayList6.get(size6);
-                    View view3 = ue3Var2.a.a;
-                    view3.setTranslationY(0.0f);
-                    view3.setTranslationX(0.0f);
-                    v(ue3Var2.a);
-                    arrayList6.remove(size6);
-                    if (arrayList6.isEmpty()) {
-                        arrayList5.remove(arrayList6);
-                    }
-                }
-            }
-            ArrayList arrayList7 = this.t;
-            for (int size7 = arrayList7.size() - 1; size7 >= 0; size7--) {
-                ArrayList arrayList8 = (ArrayList) arrayList7.get(size7);
-                for (int size8 = arrayList8.size() - 1; size8 >= 0; size8--) {
-                    hh9 hh9Var2 = (hh9) arrayList8.get(size8);
-                    View view4 = hh9Var2.a;
-                    view4.setAlpha(1.0f);
-                    if (A(view4) > 0.0f) {
-                        view4.setScaleX(1.0f);
-                        view4.setScaleY(1.0f);
-                    }
-                    u(hh9Var2);
-                    arrayList8.remove(size8);
-                    if (arrayList8.isEmpty()) {
-                        arrayList7.remove(arrayList8);
-                    }
-                }
-            }
-            ArrayList arrayList9 = this.v;
-            for (int size9 = arrayList9.size() - 1; size9 >= 0; size9--) {
-                ArrayList arrayList10 = (ArrayList) arrayList9.get(size9);
-                for (int size10 = arrayList10.size() - 1; size10 >= 0; size10--) {
-                    I((te3) arrayList10.get(size10));
-                    if (arrayList10.isEmpty()) {
-                        arrayList9.remove(arrayList10);
-                    }
-                }
-            }
-            E(this.A);
-            E(this.z);
-            E(this.y);
-            E(this.B);
-            e();
-        }
-    }
-
-    @Override // qg9
-    public final boolean k() {
-        return (this.q.isEmpty() && this.s.isEmpty() && this.r.isEmpty() && this.p.isEmpty() && this.z.isEmpty() && this.A.isEmpty() && this.y.isEmpty() && this.B.isEmpty() && this.u.isEmpty() && this.t.isEmpty() && this.v.isEmpty()) ? false : true;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // qg9
-    public void m() {
-        ArrayList arrayList = this.p;
-        boolean isEmpty = arrayList.isEmpty();
-        ArrayList arrayList2 = this.r;
-        boolean isEmpty2 = arrayList2.isEmpty();
-        ArrayList arrayList3 = this.s;
-        boolean isEmpty3 = arrayList3.isEmpty();
-        ArrayList arrayList4 = this.q;
-        boolean isEmpty4 = arrayList4.isEmpty();
-        if (isEmpty && isEmpty2 && isEmpty4 && isEmpty3) {
-            return;
-        }
-        int size = arrayList.size();
-        byte b = 0;
-        Object[] objArr = 0;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            D((hh9) obj);
-        }
-        arrayList.clear();
-        if (!isEmpty2) {
-            ArrayList arrayList5 = new ArrayList();
-            arrayList5.addAll(arrayList2);
-            this.u.add(arrayList5);
-            arrayList2.clear();
-            pe3 pe3Var = new pe3(this, arrayList5, b);
-            if (!this.C || isEmpty) {
-                pe3Var.run();
+        this.m = j2;
+        Iterator it = ((CopyOnWriteArrayList) this.c.b).iterator();
+        while (it.hasNext()) {
+            dg0 dg0Var = (dg0) it.next();
+            if (dg0Var.c) {
+                j3 = j;
+                i2 = i;
+                j4 = j2;
             } else {
-                View view = ((ue3) arrayList5.get(0)).a.a;
-                long L = L();
-                WeakHashMap weakHashMap = vrc.a;
-                view.postOnAnimationDelayed(pe3Var, L);
+                j3 = j;
+                i2 = i;
+                j4 = j2;
+                dg0Var.a.post(new e50((Object) dg0Var, i2, j3, j4, (byte) 1));
             }
+            i = i2;
+            j = j3;
+            j2 = j4;
         }
-        if (!isEmpty3) {
-            ArrayList arrayList6 = new ArrayList();
-            arrayList6.addAll(arrayList3);
-            this.v.add(arrayList6);
-            arrayList3.clear();
-            yw4 yw4Var = new yw4(this, arrayList6, objArr == true ? 1 : 0, (byte) 6);
-            if (!this.C || isEmpty) {
-                yw4Var.run();
-            } else {
-                View view2 = ((te3) arrayList6.get(0)).a.a;
-                long j = this.d;
-                WeakHashMap weakHashMap2 = vrc.a;
-                view2.postOnAnimationDelayed(yw4Var, j);
+    }
+
+    public final synchronized void f(long j, long j2) {
+        this.d.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.j += (int) (elapsedRealtime - this.h);
+        this.k += j;
+        if (j2 > 0 && j > 0) {
+            this.f.a((j * 8000.0f) / j2, (int) Math.sqrt(j));
+            if (this.j >= 2000 || this.k >= 524288) {
+                this.l = (long) this.f.b();
             }
+            e(j, (int) j2, this.l);
+            this.h = elapsedRealtime;
+            this.i = 0L;
         }
-        if (isEmpty4) {
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x005a, code lost:
+    
+        if (r10.k >= 524288) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x000c, code lost:
+    
+        if ((r11.h & 8) != 8) goto L9;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0015 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0013 A[DONT_GENERATE] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void g(ob3 ob3Var, boolean z) {
+        Throwable th;
+        ve3 ve3Var;
+        boolean z2;
+        ve3 ve3Var2;
+        try {
+            if (z) {
+                if (ob3Var != null) {
+                    try {
+                    } catch (Throwable th2) {
+                        th = th2;
+                        ve3Var = this;
+                        throw th;
+                    }
+                }
+                z2 = true;
+                if (!z2) {
+                    try {
+                        nif.q(this.g > 0);
+                        try {
+                            this.d.getClass();
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            int i = (int) (elapsedRealtime - this.h);
+                            this.j += i;
+                            long j = this.k;
+                            long j2 = this.i;
+                            this.k = j + j2;
+                            if (i > 0) {
+                                this.f.a((j2 * 8000.0f) / i, (int) Math.sqrt(j2));
+                                if (this.j < 2000) {
+                                }
+                                this.l = (long) this.f.b();
+                                ve3Var2 = this;
+                                ve3Var2.e(this.i, i, this.l);
+                                ve3Var2.h = elapsedRealtime;
+                                ve3Var2.i = 0L;
+                            } else {
+                                ve3Var2 = this;
+                            }
+                            ve3Var2.g--;
+                            return;
+                        } catch (Throwable th3) {
+                            ve3Var = this;
+                            th = th3;
+                            throw th;
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
+                        ve3Var = this;
+                        th = th;
+                        throw th;
+                    }
+                }
+            }
+            z2 = false;
+            if (!z2) {
+            }
+        } catch (Throwable th5) {
+            th = th5;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x000b, code lost:
+    
+        if ((r2.h & 8) != 8) goto L9;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0014 A[Catch: all -> 0x002c, TRY_ENTER, TryCatch #0 {, blocks: (B:21:0x0006, B:10:0x0014, B:12:0x0018, B:13:0x0023), top: B:20:0x0006 }] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0012 A[DONT_GENERATE] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void h(ob3 ob3Var, boolean z) {
+        boolean z2;
+        if (z) {
+            if (ob3Var != null) {
+            }
+            z2 = true;
+            if (z2) {
+                return;
+            }
+            if (this.g == 0) {
+                this.d.getClass();
+                this.h = SystemClock.elapsedRealtime();
+            }
+            this.g++;
             return;
         }
-        ArrayList arrayList7 = new ArrayList();
-        arrayList7.addAll(arrayList4);
-        this.t.add(arrayList7);
-        arrayList4.clear();
-        pe3 pe3Var2 = new pe3(this, arrayList7, (byte) 1);
-        if (!this.C || (isEmpty && isEmpty2 && isEmpty3)) {
-            pe3Var2.run();
-            return;
+        z2 = false;
+        if (z2) {
         }
-        long K = K(!isEmpty ? this.d : 0L, !isEmpty2 ? j() : 0L, isEmpty3 ? 0L : i());
-        View view3 = ((hh9) arrayList7.get(0)).a;
-        WeakHashMap weakHashMap3 = vrc.a;
-        view3.postOnAnimationDelayed(pe3Var2, K);
-    }
-
-    @Override // wva
-    public void p(hh9 hh9Var) {
-        R(hh9Var);
-        View view = hh9Var.a;
-        view.setAlpha(0.0f);
-        if (A(view) > 0.0f) {
-            view.setScaleX(1.0f - A(view));
-            view.setScaleY(1.0f - A(view));
-        }
-        this.q.add(hh9Var);
-        F();
-    }
-
-    @Override // wva
-    public boolean q(hh9 hh9Var, hh9 hh9Var2, r99 r99Var, int i, int i2, int i3, int i4) {
-        if (hh9Var == hh9Var2) {
-            return r(hh9Var, r99Var, i, i2, i3, i4);
-        }
-        View view = hh9Var.a;
-        float translationX = view.getTranslationX();
-        float translationY = view.getTranslationY();
-        float alpha = view.getAlpha();
-        R(hh9Var);
-        view.setTranslationX(translationX);
-        view.setTranslationY(translationY);
-        view.setAlpha(alpha);
-        View view2 = hh9Var2.a;
-        R(hh9Var2);
-        view2.setTranslationX(-((int) ((i3 - i) - translationX)));
-        view2.setTranslationY(-((int) ((i4 - i2) - translationY)));
-        view2.setAlpha(0.0f);
-        if (A(view2) > 0.0f) {
-            view2.setScaleX(1.0f - A(view2));
-            view2.setScaleY(1.0f - A(view2));
-        }
-        this.s.add(new te3(hh9Var, hh9Var2, i, i2, i3, i4));
-        F();
-        return true;
-    }
-
-    @Override // wva
-    public boolean r(hh9 hh9Var, r99 r99Var, int i, int i2, int i3, int i4) {
-        View view = hh9Var.a;
-        int translationX = i + ((int) view.getTranslationX());
-        int translationY = i2 + ((int) hh9Var.a.getTranslationY());
-        R(hh9Var);
-        int i5 = i4 - translationY;
-        if (i3 - translationX != 0) {
-            view.setTranslationX(-r10);
-        } else if (i5 == 0) {
-            v(hh9Var);
-            return false;
-        }
-        if (i5 != 0) {
-            view.setTranslationY(-i5);
-        }
-        this.r.add(new ue3(hh9Var, translationX, translationY, i3, i4));
-        F();
-        return true;
-    }
-
-    @Override // wva
-    public void s(hh9 hh9Var, r99 r99Var) {
-        R(hh9Var);
-        this.p.add(hh9Var);
-        F();
-    }
-
-    public void F() {
-    }
-
-    public void M() {
-    }
-
-    public void N() {
-    }
-
-    public void O() {
-    }
-
-    public void Q() {
-    }
-
-    public void P(hh9 hh9Var) {
-    }
-
-    public void z(hh9 hh9Var) {
     }
 }

@@ -1,38 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class c8a {
-    public static final c8a c = new c8a(0, 0);
-    public final long a;
-    public final long b;
+import android.view.Surface;
 
-    public c8a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public interface c8a {
+    void a(int i, int i2);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && c8a.class == obj.getClass()) {
-            c8a c8aVar = (c8a) obj;
-            if (this.a == c8aVar.a && this.b == c8aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
+    boolean b();
 
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return g37.p(sb, this.b, "]");
-    }
+    Surface getSurface();
 }

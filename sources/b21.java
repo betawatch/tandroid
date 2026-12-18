@@ -1,61 +1,43 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import java.util.Iterator;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoSource;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class b21 extends e21 {
-    @Override // e21
-    public final float a() {
-        return 0.7f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class b21 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ b21(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // e21
-    public final int b() {
-        return -13318311;
-    }
-
-    @Override // e21
-    public final float c() {
-        return 0.5f;
-    }
-
-    @Override // e21
-    public final int d() {
-        return R.raw.photo_neon;
-    }
-
-    @Override // e21
-    public final float f() {
-        return 0.2f;
-    }
-
-    @Override // e21
-    public final float g() {
-        return 1.45f;
-    }
-
-    @Override // e21
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskLight";
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                c21 c21Var = (c21) obj;
+                VideoSink incomingVideoSink = c21Var.v.a.getIncomingVideoSink(c21Var.a);
+                if (incomingVideoSink != null) {
+                    incomingVideoSink.onFrame(videoFrame);
+                    break;
+                }
+                break;
+            case 1:
+                Iterator it = ((e8a) obj).a.iterator();
+                while (it.hasNext()) {
+                    ((VideoSink) it.next()).onFrame(videoFrame);
+                }
+                break;
+            default:
+                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
+                break;
         }
-        if (i == 1) {
-            return "compositeWithMaskLight";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brushLight";
-    }
-
-    @Override // e21
-    public final float j() {
-        return 0.07f;
-    }
-
-    @Override // e21
-    public final int k() {
-        return R.drawable.paint_neon_brush;
     }
 }

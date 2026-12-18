@@ -1,105 +1,150 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class e94 {
-    public static final short E;
-    public static final boolean F;
-    public boolean A;
-    public final String B;
-    public boolean C;
-    public final boolean D;
-    public final Context a;
-    public final crb b;
-    public tpb c;
-    public final tpb d;
-    public tpb e;
-    public tpb f;
-    public final j10 g;
-    public final y41 h;
-    public Looper i;
-    public final int j;
-    public final y00 k;
-    public final boolean l;
-    public final boolean m;
-    public final b8a n;
-    public final f4a o;
-    public final short p;
-    public final short q;
-    public final short r;
-    public final ye3 s;
-    public final short t;
-    public final short u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final int y;
-    public final boolean z;
+public final class e94 extends j9a implements ng5 {
+    public static final ByteBuffer q = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
+    public final ew4 e;
+    public final long f;
+    public final AtomicLong g;
+    public final ConcurrentLinkedQueue h;
+    public final ConcurrentLinkedQueue i;
+    public volatile boolean j;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public long n;
+    public xd3 o;
+    public boolean p;
 
-    static {
-        String str = smc.a;
-        String c = t2e.c(Build.DEVICE);
-        E = (c.contains("emulator") || c.contains("emu64a") || c.contains("emu64x") || c.contains("generic") || c.contains("vsoc")) ? (short) 30000 : (short) 10000;
-        F = true;
+    public e94(ew4 ew4Var, qlc qlcVar, qw7 qw7Var, pp2 pp2Var, long j) {
+        super(ew4Var, qw7Var);
+        this.e = ew4Var;
+        this.f = j;
+        this.g = new AtomicLong();
+        this.h = new ConcurrentLinkedQueue();
+        this.i = new ConcurrentLinkedQueue();
+        pp2Var.C(qlcVar);
     }
 
-    public e94(Context context, tpb tpbVar, tpb tpbVar2) {
-        j10 j10Var = new j10(context, (byte) 4);
-        u50 u50Var = new u50((byte) 3);
-        j10 j10Var2 = new j10(context, (byte) 5);
-        y41 y41Var = new y41((byte) 6);
-        context.getClass();
-        this.a = context;
-        this.c = tpbVar;
-        this.d = tpbVar2;
-        this.e = j10Var;
-        this.f = u50Var;
-        this.g = j10Var2;
-        this.h = y41Var;
-        this.i = smc.z();
-        this.k = y00.i;
-        this.l = true;
-        this.m = true;
-        this.n = b8a.f;
-        this.p = (short) 5000;
-        this.q = (short) 15000;
-        this.r = (short) 3000;
-        this.o = f4a.b;
-        this.s = new ye3(smc.T(20L), smc.T(500L));
-        this.b = crb.a;
-        this.t = (short) 500;
-        this.u = (short) 2000;
-        this.v = 600000;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        boolean z = F;
-        this.w = z ? E : (short) 2147483647;
-        this.x = z ? 60000 : i;
-        this.y = 600000;
-        this.z = true;
-        this.B = "";
-        this.j = -1000;
-        new bm2();
-        this.C = true;
-        this.D = true;
+    @Override // g9a
+    public final Surface a() {
+        throw new UnsupportedOperationException();
     }
 
-    public final r94 a() {
-        o7f.p(!this.A);
-        this.A = true;
-        return new r94(this);
+    @Override // g9a
+    public final xd3 b() {
+        if (this.o == null) {
+            xd3 xd3Var = (xd3) this.h.poll();
+            this.o = xd3Var;
+            if (!this.m) {
+                if (xd3Var == null) {
+                    xd3 xd3Var2 = new xd3(2, 0);
+                    this.o = xd3Var2;
+                    xd3Var2.c = q;
+                } else {
+                    long j = this.n;
+                    xd3Var.c.getClass();
+                    this.n = j - r0.capacity();
+                }
+            }
+        }
+        return this.o;
     }
 
-    public final void b(af3 af3Var) {
-        o7f.p(!this.A);
-        this.f = new df3(af3Var, (byte) 1);
+    @Override // a78
+    public final void c(j04 j04Var, long j, ew4 ew4Var, boolean z) {
+        AtomicLong atomicLong = this.g;
+        this.k = atomicLong.get();
+        this.l = z;
+        atomicLong.addAndGet(j);
+        this.p = false;
     }
 
-    public e94(Context context) {
-        this(context, new j10(context, (byte) 2), new j10(context, (byte) 3));
+    @Override // g9a
+    public final int d() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // g9a
+    public final int e(Bitmap bitmap, gx2 gx2Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // g9a
+    public final void f() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // g9a
+    public final boolean g() {
+        xd3 xd3Var = this.o;
+        xd3Var.getClass();
+        this.o = null;
+        if (xd3Var.isEndOfStream()) {
+            this.j = true;
+        } else {
+            long j = this.k + this.f + xd3Var.e;
+            xd3Var.e = j;
+            if (!this.l && j >= this.g.get() + this.f) {
+                this.p = true;
+            }
+            if (this.p) {
+                xd3Var.clear();
+                xd3Var.e = 0L;
+                this.h.add(xd3Var);
+            } else {
+                this.i.add(xd3Var);
+            }
+        }
+        if (!this.m) {
+            int size = this.i.size() + this.h.size();
+            long j2 = this.n;
+            xd3Var.c.getClass();
+            long capacity = j2 + r0.capacity();
+            this.n = capacity;
+            this.m = size >= 10 && (size >= 200 || capacity >= 2097152);
+        }
+        return true;
+    }
+
+    @Override // g9a
+    public final boolean h(long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // j9a
+    public final xd3 k() {
+        return (xd3) this.i.peek();
+    }
+
+    @Override // j9a
+    public final ew4 l() {
+        return this.e;
+    }
+
+    @Override // j9a
+    public final boolean m() {
+        return this.j && this.i.isEmpty();
+    }
+
+    @Override // j9a
+    public final void p() {
+        xd3 xd3Var = (xd3) this.i.remove();
+        xd3Var.clear();
+        xd3Var.e = 0L;
+        this.h.add(xd3Var);
+    }
+
+    @Override // j9a
+    public final ng5 j(j04 j04Var, ew4 ew4Var, int i) {
+        return this;
     }
 }

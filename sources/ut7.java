@@ -1,58 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ut7 implements cs7 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ut7 extends jic {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        jic.h(new ut7());
+    public ut7(long j, long j2, long j3, long j4, long j5) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = j4;
+        this.e = j5;
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        int i;
-        hq6 hq6Var = (hq6) view;
-        long j = kicVar.y;
-        hq6Var.setDelegate(new m12((vmc) kicVar.H, j, (byte) 10));
-        TLRPC.Chat M0 = oj7.s1(ilc.t0).M0(Long.valueOf(j));
-        hq6Var.c(M0, M0 != null ? M0.title : "", (M0 == null || (i = M0.participants_count) <= 0) ? ki6.M0(2131752282, null) : ki6.H(',', "Subscribers", i), z);
+    @Override // cs7
+    public final ew4 a() {
+        return null;
     }
 
-    @Override // jic
-    public final boolean c(kic kicVar, kic kicVar2) {
-        return kicVar.y == kicVar2.y;
+    @Override // cs7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        hq6 hq6Var = new hq6(context, 6, 2, true, cybVar);
-        for (int i2 = 0; i2 < hq6Var.getChildCount(); i2++) {
-            View childAt = hq6Var.getChildAt(i2);
-            if ((childAt instanceof ImageView) && ki6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                layoutParams.width = bm.M(50.0f);
-                childAt.setLayoutParams(layoutParams);
-                childAt.setTranslationX(ki6.a0 ? bm.M(2.7f) : -bm.M(2.7f));
-                childAt.setBackground(gyb.c0(gyb.u0(gyb.c6, cybVar), 1, -1));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ut7.class == obj.getClass()) {
+            ut7 ut7Var = (ut7) obj;
+            if (this.a == ut7Var.a && this.b == ut7Var.b && this.c == ut7Var.c && this.d == ut7Var.d && this.e == ut7Var.e) {
+                return true;
             }
         }
-        return hq6Var;
+        return false;
     }
 
-    @Override // jic
-    public final boolean e(kic kicVar, kic kicVar2) {
-        return kicVar.y == kicVar2.y;
+    public final int hashCode() {
+        return tef.b(this.e) + ((tef.b(this.d) + ((tef.b(this.c) + ((tef.b(this.b) + ((tef.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
     }
 
-    @Override // jic
-    public final boolean f() {
-        return true;
+    public final String toString() {
+        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+    }
+
+    @Override // cs7
+    public final void b(m57 m57Var) {
     }
 }

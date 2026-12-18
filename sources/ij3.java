@@ -1,25 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ij3 extends na {
-    public final long c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ij3 implements mj3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lj3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TimeUnit f;
 
-    public ij3(long j) {
-        super(0, false);
-        this.c = j;
+    public /* synthetic */ ij3(lj3 lj3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+        this.a = b;
+        this.b = lj3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // mj3
+    public final ScheduledFuture b(uu6 uu6Var) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        lj3 lj3Var = this.b;
+        switch (b) {
+            case 0:
+                return lj3Var.b.scheduleAtFixedRate(new jj3(lj3Var, runnable, uu6Var, (byte) 0), this.d, this.e, this.f);
+            default:
+                return lj3Var.b.scheduleWithFixedDelay(new jj3(lj3Var, runnable, uu6Var, (byte) 2), this.d, this.e, this.f);
         }
-        return (obj instanceof ij3) && this.c == ((ij3) obj).c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
     }
 }

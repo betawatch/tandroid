@@ -1,139 +1,144 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class mo4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ Object d;
+public final class mo4 extends wm9 {
+    public final Context r;
+    public final lo4 s = new lo4(this);
+    public final /* synthetic */ po4 w;
 
-    public /* synthetic */ mo4(Object obj, float f, Runnable runnable, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = runnable;
+    public mo4(po4 po4Var, Context context) {
+        this.w = po4Var;
+        this.r = context;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        o38 o38Var;
-        i5b i5bVar;
-        byte b = this.a;
-        Runnable runnable = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                po4 po4Var = (po4) obj;
-                po4Var.h = f;
-                po4Var.i();
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                kf5 kf5Var = (kf5) obj;
-                kf5Var.h = f;
-                kf5Var.a.invalidate();
-                jf5 jf5Var = (jf5) runnable;
-                if (jf5Var != null) {
-                    jf5Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                q38 q38Var = (q38) obj;
-                q38Var.n = f;
-                q38Var.invalidate();
-                if (animator == q38Var.r && (o38Var = (o38) runnable) != null) {
-                    o38Var.run();
-                    break;
-                }
-                break;
-            case 3:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.o6 = null;
-                photoViewer.e6 = 0.0f;
-                photoViewer.a6 = 0.0f;
-                photoViewer.f6 = 0.0f;
-                float z1 = photoViewer.z1(false);
-                photoViewer.d6 = z1;
-                photoViewer.Z5 = z1;
-                photoViewer.f0.invalidate();
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float z12 = photoViewer.z1(false);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = z12;
-                cropAreaView.q0 = 0.0f;
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.invalidate();
-                photoViewer.D1.c.setRotated(false);
-                if (Math.abs(f) > 0.0f) {
-                    dh8 dh8Var = photoViewer.D1;
-                    o63 o63Var = dh8Var.c;
-                    if (o63Var != null) {
-                        o63Var.b(0.0f);
-                        o63Var.setRotated(false);
-                    }
-                    boolean m = dh8Var.b.m(f);
-                    ImageView imageView = photoViewer.c1;
-                    if (m) {
-                        izb.s(imageView, gyb.ig, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
-                    } else {
-                        imageView.setColorFilter((ColorFilter) null);
-                    }
-                }
-                nu6 nu6Var = photoViewer.W4.c;
-                if (nu6Var != null) {
-                    nu6Var.b = 0.0f;
-                    nu6Var.a = 0.0f;
-                    nu6Var.f = 1.0f;
-                    nu6Var.e = 1.0f;
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 4:
-                j5b j5bVar = (j5b) obj;
-                j5bVar.E = f;
-                j5bVar.invalidate();
-                if (animator == j5bVar.F && (i5bVar = (i5b) runnable) != null) {
-                    i5bVar.run();
-                    break;
-                }
-                break;
-            default:
-                zlb zlbVar = (zlb) obj;
-                zlbVar.M = null;
-                zlbVar.J = f;
-                zlbVar.i();
-                zlbVar.r.invalidate();
-                zlbVar.n.invalidate();
-                runnable.run();
-                zlbVar.Q.e();
-                uv7.e().k(uv7.m1, 512);
-                uv7.e().o();
-                zlbVar.m();
-                Runnable runnable2 = zlbVar.R;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    zlbVar.R = null;
-                }
-                zlbVar.r.invalidate();
-                zlbVar.i0.invalidate();
-                break;
+    @Override // jm9
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override // jm9
+    public final void G(bn9 bn9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override // wm9
+    public final int M(int i) {
+        po4 po4Var = this.w;
+        ArrayList arrayList = po4Var.n;
+        if (i < arrayList.size()) {
+            return ((ArrayList) po4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
         }
+        return 1;
+    }
+
+    @Override // wm9
+    public final Object O(int i, int i2) {
+        return null;
+    }
+
+    @Override // wm9
+    public final int P(int i, int i2) {
+        if (i < this.w.n.size()) {
+            return (i == 0 || i2 != 0) ? 1 : 0;
+        }
+        return 2;
+    }
+
+    @Override // wm9
+    public final int R() {
+        po4 po4Var = this.w;
+        ArrayList arrayList = po4Var.n;
+        int i = 0;
+        if (po4Var.f.isEmpty() || (arrayList.isEmpty() && po4Var.Q)) {
+            return 0;
+        }
+        int size = arrayList.size();
+        if (!arrayList.isEmpty() && !po4Var.R) {
+            i = 1;
+        }
+        return size + i;
+    }
+
+    @Override // wm9
+    public final View T(int i, View view) {
+        ArrayList arrayList = this.w.n;
+        if (view == null) {
+            view = new og5(this.r, null);
+            view.setBackgroundColor(j6c.v0(null, j6c.Y6, false) & (-218103809));
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < arrayList.size()) {
+            view.setAlpha(1.0f);
+            ((og5) view).setText(on6.e0(((ug7) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override // wm9
+    public final boolean V(int i, int i2, co9 co9Var) {
+        return true;
+    }
+
+    @Override // wm9
+    public final void W(int i, int i2, co9 co9Var) {
+        po4 po4Var = this.w;
+        ArrayList arrayList = po4Var.n;
+        int i3 = co9Var.f;
+        View view = co9Var.a;
+        if (i3 != 2) {
+            ArrayList arrayList2 = (ArrayList) po4Var.r.get((String) arrayList.get(i));
+            int i4 = co9Var.f;
+            boolean z = false;
+            if (i4 == 0) {
+                ((og5) view).setText(on6.e0(((ug7) arrayList2.get(0)).k.date, false));
+                return;
+            }
+            if (i4 == 1) {
+                if (i != 0) {
+                    i2--;
+                }
+                mwa mwaVar = (mwa) view;
+                ug7 ug7Var = (ug7) arrayList2.get(i2);
+                boolean z2 = mwaVar.getMessage() != null && mwaVar.getMessage().f1() == ug7Var.f1();
+                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && po4Var.Q)) {
+                    z = true;
+                }
+                mwaVar.H = z;
+                mwaVar.e();
+                mwaVar.f0 = ug7Var;
+                mwaVar.requestLayout();
+                mwaVar.getViewTreeObserver().addOnPreDrawListener(new h62(this, mwaVar, ug7Var, z2, (byte) 4));
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // gn9
+    public final co9 x(ViewGroup viewGroup, int i) {
+        og5 og5Var;
+        Context context = this.r;
+        if (i == 0) {
+            og5Var = new og5(context, null);
+        } else if (i != 1) {
+            js4 js4Var = new js4(context, null);
+            js4Var.setViewType(5);
+            js4Var.setIsSingleCell(true);
+            og5Var = js4Var;
+        } else {
+            mwa mwaVar = new mwa(1, null, context);
+            mwaVar.setDelegate(this.s);
+            og5Var = mwaVar;
+        }
+        return ny6.g(og5Var, og5Var, -1, -2);
     }
 }

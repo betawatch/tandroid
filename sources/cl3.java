@@ -1,43 +1,45 @@
 // default package
 
+import android.app.Dialog;
 import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cl3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dl3 b;
-    public final /* synthetic */ View c;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class cl3 extends i9f {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ ax4 b;
 
-    public /* synthetic */ cl3(dl3 dl3Var, View view, byte b) {
-        this.a = b;
+    public cl3(dl3 dl3Var, cl3 cl3Var) {
         this.b = dl3Var;
-        this.c = view;
     }
 
-    public final void a(boolean z) {
+    @Override // i9f
+    public final View b(int i) {
         byte b = this.a;
-        View view = this.c;
-        dl3 dl3Var = this.b;
+        ax4 ax4Var = this.b;
         switch (b) {
             case 0:
-                if (view instanceof kj3) {
-                    dl3Var.P0.F0.i((kj3) view, false);
-                    if (z) {
-                        bm.g3(new vc((byte) 28), 500L);
-                        break;
-                    }
+                Dialog dialog = ((dl3) ax4Var).z0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
                 }
-                break;
+                return null;
             default:
-                if (view instanceof kj3) {
-                    dl3Var.P0.F0.i((kj3) view, false);
-                    if (z) {
-                        bm.g3(new vc((byte) 28), 500L);
-                        break;
-                    }
-                }
-                break;
+                throw new IllegalStateException("Fragment " + ax4Var + " does not have a view");
         }
+    }
+
+    @Override // i9f
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((dl3) this.b).D0;
+            default:
+                return false;
+        }
+    }
+
+    public cl3(ax4 ax4Var) {
+        this.b = ax4Var;
     }
 }

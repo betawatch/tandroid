@@ -1,35 +1,24 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public class kbc {
+    public final String c;
+    public int d;
+    public final /* synthetic */ lbc e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class kbc extends xg9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vbc b;
-
-    public /* synthetic */ kbc(vbc vbcVar, byte b) {
-        this.a = b;
-        this.b = vbcVar;
+    public kbc(lbc lbcVar, String str) {
+        this.e = lbcVar;
+        this.c = str;
+        lbcVar.a++;
     }
 
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        vbc vbcVar = this.b;
-        switch (b) {
-            case 0:
-                if (vbcVar.i()) {
-                    vbcVar.j();
-                    break;
-                }
-                break;
-            default:
-                if (vbcVar.i()) {
-                    vbcVar.j();
-                    break;
-                }
-                break;
-        }
+    public String toString() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        sb.append(this.b < 0 ? "not done" : ny6.p(new StringBuilder(), this.b - this.a, "ms"));
+        return sb.toString();
     }
 }

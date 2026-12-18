@@ -1,36 +1,29 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class dv3 extends qg0 {
-    public final yva s;
-    public TLObject w;
+public final class dv3 extends ReplacementSpan {
+    public int b;
+    public final Paint a = new Paint(1);
+    public float c = 3.0f;
+    public float d = 3.0f;
 
-    public dv3(Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.c.setVisibility(8);
-        yva yvaVar = this.e;
-        int i = gyb.v6;
-        izb.W(yvaVar, i, cybVar);
-        yva yvaVar2 = new yva(context);
-        this.s = yvaVar2;
-        yvaVar2.setTextSize(16);
-        izb.W(yvaVar2, i, cybVar);
-        yvaVar2.setGravity(ki6.a0 ? 3 : 5);
-        addView(yvaVar2);
-        boolean z = ki6.a0;
-        yvaVar2.setLayoutParams(l3f.d(-1, -2.0f, (z ? 3 : 5) | 16, z ? 20.0f : 0.0f, 0.0f, z ? 0.0f : 20.0f, 0.0f));
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        if (color != 0) {
+            paint2.setColor(paint.getColor());
+        }
+        canvas.drawCircle(f + (cm.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, cm.O(this.d) / 2.0f, paint2);
     }
 
-    @Override // qg0
-    public final boolean b() {
-        return true;
-    }
-
-    public Object getGifCode() {
-        return this.w;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return cm.M(this.c);
     }
 }

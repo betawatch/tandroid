@@ -1,11 +1,33 @@
 // default package
 
-import android.hardware.biometrics.BiometricManager;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class nk0 {
-    public static int a(BiometricManager biometricManager, int i) {
-        return biometricManager.canAuthenticate(i);
+public final class nk0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wk0 b;
+
+    public /* synthetic */ nk0(wk0 wk0Var, byte b) {
+        this.a = b;
+        this.b = wk0Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wk0 wk0Var = this.b;
+        switch (b) {
+            case 0:
+                hl0 hl0Var = wk0Var.p0;
+                wee weeVar = hl0Var.c;
+                if (weeVar == null) {
+                    weeVar = new el0();
+                    hl0Var.c = weeVar;
+                }
+                weeVar.b();
+                break;
+            default:
+                wk0Var.p0.u = false;
+                break;
+        }
     }
 }

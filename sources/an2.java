@@ -1,63 +1,32 @@
 // default package
 
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class an2 {
-    public final HashMap a;
-
-    public an2(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new HashMap();
-                break;
-            case 2:
-                this.a = new HashMap();
-                break;
-            default:
-                this.a = new HashMap();
-                break;
-        }
-    }
-
-    public final void a(Runnable runnable) {
-        Runnable runnable2 = (Runnable) this.a.remove(runnable);
-        if (runnable2 != null) {
-            bm.r(runnable2);
-        }
-    }
-
-    public final void b() {
-        HashMap hashMap = this.a;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            bm.r((Runnable) ((Map.Entry) it.next()).getValue());
-        }
-        hashMap.clear();
-    }
-
-    public final void c(IBinder iBinder) {
-        synchronized (this.a) {
-            if (iBinder != null) {
-                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+public final class an2 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public an2(long j, int i, long j2) {
+        super("Illegal clipping: ".concat(r4));
+        String str;
+        if (i != 0) {
+            if (i == 1) {
+                str = "not seekable to start";
+            } else if (i != 2) {
+                str = "unknown";
+            } else {
+                nif.q((j == -9223372036854775807L || j2 == -9223372036854775807L) ? false : true);
+                str = "start exceeds end. Start time: " + j + ", End time: " + j2;
             }
-            new aye();
-            for (Map.Entry entry : this.a.entrySet()) {
-                if (entry.getValue() != null) {
-                    throw new ClassCastException();
-                }
-                try {
-                    throw null;
-                } catch (RemoteException unused) {
-                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
-                }
-            }
+        } else {
+            str = "invalid period count";
         }
+    }
+
+    public an2(int i) {
+        this(-9223372036854775807L, i, -9223372036854775807L);
     }
 }

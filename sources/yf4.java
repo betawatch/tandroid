@@ -1,103 +1,131 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import j$.util.Objects;
 import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zf4 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class yf4 extends yqc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ yf4(zf4 zf4Var, byte b) {
-        this.a = b;
-        this.b = zf4Var;
+    static {
+        yqc.h(new yf4());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
-    
-        if (r6 < r8) goto L28;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0111 A[LOOP:1: B:81:0x0107->B:83:0x0111, LOOP_END] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        hf4 hf4Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        boolean z2;
+        TLRPC.Document document;
+        TLRPC.Photo photo;
+        boolean z3;
+        qy5 qy5Var;
         int i;
-        int i2;
-        byte b = this.a;
-        zf4 zf4Var = this.b;
-        switch (b) {
-            case 0:
-                zf4Var.b(false);
-                break;
-            default:
-                boolean z = zf4Var.b;
-                int i3 = zf4Var.a;
-                int f = (z ? oj7.s1(i3).n4.o3 : oj7.s1(i3).n4.p3).f();
-                ((ArrayList) zf4Var.e).clear();
-                if (zf4Var.b && !((ArrayList) zf4Var.d).isEmpty()) {
-                    hf4Var = (hf4) ((ArrayList) zf4Var.d).get(0);
-                    if (hf4Var.j && hf4Var.W0 >= 1048576 && !hf4Var.a && hf4Var.Y != 3) {
-                        if (hf4Var.k) {
-                            long j = hf4Var.a0;
-                            int i4 = hf4Var.J;
-                            if (i4 <= 0) {
-                                i4 = 1048576;
+        cg4 cg4Var = (cg4) view;
+        cg4Var.Q = z;
+        Bitmap bitmap = null;
+        cg4Var.setHost(qscVar instanceof ag4 ? (ag4) qscVar : null);
+        cg4Var.setScrimHidden(false);
+        cg4Var.setAlpha(1.0f);
+        cg4Var.setCollapse(0.0f);
+        qz7 qz7Var = (qz7) zqcVar.H;
+        bg4 bg4Var = (bg4) zqcVar.I;
+        ImageReceiver imageReceiver = cg4Var.b;
+        boolean z4 = cg4Var.M == qz7Var;
+        cg4Var.M = qz7Var;
+        cg4Var.N = bg4Var;
+        if (!z4) {
+            TLRPC.TL_sponsoredMessage tL_sponsoredMessage = qz7Var.b;
+            ld0 ld0Var = new ld0((f6c) null);
+            ld0Var.j(qz7Var.a, qz7Var.c, null, null);
+            TLRPC.Photo photo2 = tL_sponsoredMessage.photo;
+            TLRPC.PhotoSize x = photo2 != null ? kj4.x(photo2.sizes, cm.M(48.0f), true, null, true) : null;
+            if (x != null) {
+                TLRPC.PhotoSize x2 = kj4.x(tL_sponsoredMessage.photo.sizes, 40, false, null, false);
+                z2 = true;
+                imageReceiver.Y(qy5.i(x, tL_sponsoredMessage.photo), "48_48", (x2 == null || x2 == x) ? null : qy5.i(x2, tL_sponsoredMessage.photo), "48_48_b", ld0Var, 0L, null, tL_sponsoredMessage, 0);
+            } else {
+                z2 = true;
+                imageReceiver.f0(ld0Var);
+            }
+            TLRPC.MessageMedia messageMedia = tL_sponsoredMessage.media;
+            ImageReceiver imageReceiver2 = cg4Var.c;
+            if (messageMedia != null) {
+                photo = messageMedia.photo;
+                document = messageMedia.document;
+            } else {
+                document = null;
+                photo = null;
+            }
+            ArrayList<TLRPC.PhotoSize> arrayList = photo != null ? photo.sizes : document != null ? document.thumbs : null;
+            TLRPC.PhotoSize x3 = arrayList != null ? kj4.x(arrayList, cm.a1(false), false, null, false) : null;
+            if (x3 == null || (x3 instanceof TLRPC.TL_photoStrippedSize)) {
+                imageReceiver2.f0(null);
+                z3 = false;
+            } else {
+                int i2 = x3.w;
+                int i3 = x3.h;
+                if (document != null) {
+                    ArrayList<TLRPC.DocumentAttribute> arrayList2 = document.attributes;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.DocumentAttribute documentAttribute = arrayList2.get(i4);
+                        i4++;
+                        TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
+                        if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize)) {
+                            int i5 = documentAttribute2.w;
+                            if (i5 > 0 && (i = documentAttribute2.h) > 0) {
+                                i3 = i;
+                                i2 = i5;
                             }
-                            break;
                         }
-                        ((tr3) zf4Var.f).a((yf4) zf4Var.g);
-                        ((tr3) zf4Var.f).c((yf4) zf4Var.g, 250L);
-                        i = 0;
-                        boolean z2 = false;
-                        int i5 = 0;
-                        while (i < ((ArrayList) zf4Var.d).size()) {
-                            hf4 hf4Var2 = i > 0 ? (hf4) ((ArrayList) zf4Var.d).get(i - 1) : null;
-                            hf4 hf4Var3 = (hf4) ((ArrayList) zf4Var.d).get(i);
-                            if (hf4Var == null || hf4Var3 == hf4Var || (hf4Var3.p0 == hf4Var.p0 && pt3.d())) {
-                                if (i > 0 && !z2) {
-                                    if (zf4Var.b && hf4Var2 != null && hf4Var2.j && hf4Var2.W0 >= 1048576 && hf4Var3.W0 <= 0) {
-                                        z2 = true;
-                                    }
-                                    if (i5 > 0 && hf4Var3.W0 == 0) {
-                                        z2 = true;
-                                    }
-                                }
-                                if (hf4Var3.a) {
-                                    f++;
-                                } else {
-                                    if (!z2 && i < f) {
-                                        ((ArrayList) zf4Var.e).add(hf4Var3);
-                                    } else if (hf4Var3.S && !hf4Var3.Z) {
-                                        hf4Var3.j();
-                                    }
-                                    i5 = hf4Var3.W0;
-                                }
-                            } else if (hf4Var3.S && !hf4Var3.Z) {
-                                hf4Var3.j();
-                            }
-                            i++;
-                        }
-                        for (i2 = 0; i2 < ((ArrayList) zf4Var.e).size(); i2++) {
-                            ((hf4) ((ArrayList) zf4Var.e).get(i2)).p();
-                        }
-                        zf4Var.c = false;
-                        break;
                     }
                 }
-                hf4Var = null;
-                i = 0;
-                boolean z22 = false;
-                int i52 = 0;
-                while (i < ((ArrayList) zf4Var.d).size()) {
+                cg4Var.O = (i2 <= 0 || i3 <= 0) ? 1.5f : i2 / i3;
+                BitmapDrawable i6 = py5.i(arrayList);
+                TLRPC.PhotoSize x4 = kj4.x(arrayList, 40, false, null, false);
+                qy5 i7 = photo != null ? qy5.i(x3, photo) : qy5.c(x3, document);
+                if (x4 == null || x4 == x3) {
+                    qy5Var = null;
+                } else {
+                    qy5Var = photo != null ? qy5.i(x4, photo) : qy5.c(x4, document);
                 }
-                while (i2 < ((ArrayList) zf4Var.e).size()) {
-                }
-                zf4Var.c = false;
-                break;
+                imageReceiver2.Y(i7, null, qy5Var, "b", i6, 0L, null, tL_sponsoredMessage, 0);
+                z3 = z2;
+                bitmap = null;
+            }
+            cg4Var.P = z3;
+            cg4Var.U = bitmap;
         }
+        cg4Var.e.setTypeface(bg4Var.d ? cm.o() : Typeface.DEFAULT);
+        qz7Var.getClass();
+        cg4Var.d0 = new CharSequence[0];
+        cg4Var.setContentDescription(bg4Var.c + ", " + qz7Var.c + ", " + qz7Var.d);
+        cg4Var.p();
+        cg4Var.requestLayout();
+        cg4Var.invalidate();
+    }
+
+    @Override // yqc
+    public final boolean c(zqc zqcVar, zqc zqcVar2) {
+        return zqcVar.H == zqcVar2.H && Objects.equals(zqcVar.I, zqcVar2.I) && zqcVar.j == zqcVar2.j;
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        return new cg4(context, f6cVar);
+    }
+
+    @Override // yqc
+    public final boolean e(zqc zqcVar, zqc zqcVar2) {
+        return zqcVar.d == zqcVar2.d;
     }
 }

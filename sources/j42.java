@@ -1,41 +1,25 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j42 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k42 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class j42 extends FragmentContextView {
+    public final /* synthetic */ FrameLayout a1;
+    public final /* synthetic */ n42 b1;
 
-    public /* synthetic */ j42(k42 k42Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = k42Var;
-        this.c = str;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j42(n42 n42Var, Context context, e eVar, FrameLayout frameLayout, f6c f6cVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, f6cVar);
+        this.b1 = n42Var;
+        this.a1 = frameLayout2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                k42 k42Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                k42Var.getClass();
-                bm.f3(new j42(k42Var, str, i, (byte) 1));
-                break;
-            default:
-                k42 k42Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                k42Var2.getClass();
-                int i3 = ilc.t0;
-                Utilities.g.b(new r01(k42Var2, str2, new ArrayList(by2.r(i3).Z.values()), new ArrayList(by2.r(i3).f0), i3, i2));
-                break;
-        }
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        this.b1.R.j(this.a1, i == 0, true);
     }
 }

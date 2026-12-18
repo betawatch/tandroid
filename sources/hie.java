@@ -1,20 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class hie implements gn9 {
-    public final Status a;
-    public final int b;
+public final class hie implements j58 {
+    public static final hie a = new hie();
 
-    public hie(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        cyb.w(cyb.l(nxd.class, new mwd(1)));
     }
 
-    @Override // gn9
-    public final Status a() {
-        return this.a;
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

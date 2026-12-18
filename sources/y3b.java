@@ -1,43 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class y3b extends FrameLayout {
-    public final /* synthetic */ z3b a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class y3b extends w03 {
+    public lw7 a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ a4b d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y3b(z3b z3bVar, Context context) {
-        super(context);
-        this.a = z3bVar;
+    public y3b(a4b a4bVar, v03 v03Var) {
+        super(v03Var);
+        this.d = a4bVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        z3b z3bVar = this.a;
-        lo5 lo5Var = z3bVar.i;
-        if (lo5Var == null || lo5Var.d.getChildCount() < 2 || z3bVar.u == null || z3bVar.n == null) {
-            return;
-        }
-        View childAt = lo5Var.d.getChildAt(1);
-        float f = 0.0f;
-        float f2 = 0.0f;
-        while (childAt != null) {
-            if (childAt == z3bVar.n) {
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) z3bVar.u.getLayoutParams();
-                z3bVar.u.setTranslationY(((f2 - z3bVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - z3bVar.u.getMeasuredHeight());
-                z3bVar.u.p(0.0f, ((r3.getMeasuredWidth() / 2.0f) + ((f - z3bVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - bm.M(12.0f));
-                return;
-            } else {
-                f += childAt.getLeft() - childAt.getScrollX();
-                f2 += childAt.getTop() - childAt.getScrollY();
-                childAt = childAt.getParent() instanceof View ? (View) childAt.getParent() : null;
-            }
-        }
+    @Override // jh0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(null, this);
     }
 }

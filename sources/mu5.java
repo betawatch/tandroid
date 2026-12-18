@@ -1,124 +1,305 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.EOFException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class mu5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final tyc f;
-    public final tyc g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class mu5 extends y10 {
+    public static final Logger s = Logger.getLogger(mu5.class.getName());
+    public byte r;
 
-    public mu5(int i, int i2, int i3, int i4) {
-        tyc tycVar = new tyc(i4 - 1);
-        this.f = tycVar;
-        tyc tycVar2 = new tyc(i4);
-        this.g = tycVar2;
-        tycVar.a = i;
-        tycVar.b = i2;
-        tycVar2.a = i - i3;
-        tycVar2.b = i2 - i3;
-        tycVar.b();
-        tycVar2.b();
-        tycVar.d.setColor(-1);
-        tycVar.d.setAlpha(20);
-        tycVar2.d.setColor(-1);
-        tycVar2.d.setAlpha(36);
-    }
-
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        tyc tycVar = this.f;
-        Paint paint = tycVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = f73.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            tycVar.g(this.a, this.i);
-            tycVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            tyc tycVar2 = this.g;
-            tycVar2.g(f4, f5);
-            tycVar2.a(f, f2, canvas, paint);
-            canvas.restore();
-        }
-        if (this.h && this.k == 0) {
-            return;
-        }
-        int i = this.k;
-        if (i != 0) {
-            this.k = i - 1;
-        }
-        if (this.d != 0.0f) {
-            view.invalidate();
-        }
-    }
-
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
+    public static boolean b(zu6 zu6Var) {
+        boolean z;
+        zu6Var.mark(3);
+        try {
+            if (zu6Var.read() == 73 && zu6Var.read() == 68) {
+                if (zu6Var.read() == 51) {
+                    z = true;
+                    return z;
                 }
-            } else if (f4 < f) {
-                this.a = f;
             }
+            z = false;
+            return z;
+        } finally {
+            zu6Var.reset();
         }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
+    }
+
+    public static pa5 c(ku5 ku5Var) {
+        hu5 b = ku5Var.b();
+        ku5Var.c(3, hu5.c);
+        return new pa5(ku5Var.d(v18.d3, b), ku5Var.c((int) ku5Var.a.e(), b), (byte) 1);
+    }
+
+    public static String e(ku5 ku5Var) {
+        return ku5Var.c((int) ku5Var.a.e(), ku5Var.b());
+    }
+
+    public final void d(ku5 ku5Var) {
+        int i;
+        int i2;
+        lu5 lu5Var = ku5Var.c;
+        Level level = Level.FINEST;
+        Logger logger = s;
+        if (logger.isLoggable(level)) {
+            logger.log(level, "Parsing frame: " + lu5Var.a);
+        }
+        String str = lu5Var.a;
+        str.getClass();
+        i = 0;
+        switch (str) {
+            case "COM":
+            case "COMM":
+                pa5 c = c(ku5Var);
+                if (this.i == null || "".equals(c.b)) {
+                    this.i = c.c;
                     return;
                 }
                 return;
-            }
-        }
-        if (z) {
-            return;
-        }
-        float f7 = this.d;
-        if (f7 != 0.0f) {
-            float f8 = f7 - 0.045714285f;
-            this.d = f8;
-            if (f8 < 0.0f) {
-                this.d = 0.0f;
-            }
+            case "PIC":
+            case "APIC":
+                if (this.o == null || this.r != 3) {
+                    hu5 b = ku5Var.b();
+                    kn4 kn4Var = ku5Var.d;
+                    if (ku5Var.b.a == 2) {
+                        ku5Var.c(3, hu5.c).toUpperCase().getClass();
+                    } else {
+                        ku5Var.d(20, hu5.c);
+                    }
+                    byte B = kn4Var.B();
+                    ku5Var.d(v18.d3, b);
+                    int e = (int) ku5Var.a.e();
+                    byte[] bArr = new byte[e];
+                    int i3 = 0;
+                    while (i3 < e) {
+                        int read = ((l71) kn4Var.a).read(bArr, i3, e - i3);
+                        if (read <= 0) {
+                            throw new EOFException();
+                        }
+                        i3 += read;
+                    }
+                    if (this.o == null || B == 3 || B == 0) {
+                        try {
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            options.inSampleSize = 1;
+                            BitmapFactory.decodeByteArray(bArr, 0, e, options);
+                            int i4 = options.outWidth;
+                            if (i4 > 800 || options.outHeight > 800) {
+                                for (int max = Math.max(i4, options.outHeight); max > 800; max /= 2) {
+                                    options.inSampleSize <<= 1;
+                                }
+                            }
+                            options.inJustDecodeBounds = false;
+                            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(bArr, 0, e, options);
+                            this.o = decodeByteArray;
+                            if (decodeByteArray != null) {
+                                float max2 = Math.max(decodeByteArray.getWidth(), this.o.getHeight()) / 120.0f;
+                                Bitmap bitmap = this.o;
+                                if (max2 > 0.0f) {
+                                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() / max2), (int) (this.o.getHeight() / max2), true);
+                                    this.p = bitmap;
+                                } else {
+                                    this.p = bitmap;
+                                }
+                                if (bitmap == null) {
+                                    this.p = this.o;
+                                }
+                            }
+                        } catch (Throwable th) {
+                            th.printStackTrace();
+                        }
+                        this.r = B;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case "TAL":
+            case "TALB":
+                this.f = e(ku5Var);
+                return;
+            case "TCM":
+            case "TCOM":
+                this.m = e(ku5Var);
+                return;
+            case "TCO":
+            case "TCON":
+                String e2 = e(ku5Var);
+                if (e2.length() > 0) {
+                    this.h = e2;
+                    try {
+                        if (e2.charAt(0) == '(') {
+                            int indexOf = e2.indexOf(41);
+                            if (indexOf > 1 && (i = nk4.d(Integer.parseInt(e2.substring(1, indexOf)))) == 0 && e2.length() > (i2 = indexOf + 1)) {
+                                this.h = e2.substring(i2);
+                            }
+                        } else {
+                            i = nk4.d(Integer.parseInt(e2));
+                        }
+                        if (i != 0) {
+                            this.h = nk4.g(i);
+                            return;
+                        }
+                        return;
+                    } catch (NumberFormatException unused) {
+                        return;
+                    }
+                }
+                return;
+            case "TCP":
+            case "TCMP":
+                "1".equals(e(ku5Var));
+                return;
+            case "TCR":
+            case "TCOP":
+                this.l = e(ku5Var);
+                return;
+            case "TLE":
+            case "TLEN":
+                String e3 = e(ku5Var);
+                try {
+                    this.b = Long.valueOf(e3).longValue();
+                    return;
+                } catch (NumberFormatException unused2) {
+                    if (logger.isLoggable(level)) {
+                        logger.log(level, "Could not parse track duration: ".concat(e3));
+                        return;
+                    }
+                    return;
+                }
+            case "TP1":
+            case "TPE1":
+                this.d = e(ku5Var);
+                return;
+            case "TP2":
+            case "TPE2":
+                this.e = e(ku5Var);
+                return;
+            case "TPA":
+            case "TPOS":
+                String e4 = e(ku5Var);
+                if (e4.length() > 0) {
+                    int indexOf2 = e4.indexOf(47);
+                    if (indexOf2 < 0) {
+                        try {
+                            this.k = Short.valueOf(e4).shortValue();
+                            return;
+                        } catch (NumberFormatException unused3) {
+                            if (logger.isLoggable(level)) {
+                                logger.log(level, "Could not parse disc number: ".concat(e4));
+                                return;
+                            }
+                            return;
+                        }
+                    }
+                    try {
+                        this.k = Short.valueOf(e4.substring(0, indexOf2)).shortValue();
+                    } catch (NumberFormatException unused4) {
+                        if (logger.isLoggable(level)) {
+                            logger.log(level, "Could not parse disc number: ".concat(e4));
+                        }
+                    }
+                    try {
+                        Short.valueOf(e4.substring(indexOf2 + 1));
+                        return;
+                    } catch (NumberFormatException unused5) {
+                        if (logger.isLoggable(level)) {
+                            logger.log(level, "Could not parse number of discs: ".concat(e4));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case "TRK":
+            case "TRCK":
+                String e5 = e(ku5Var);
+                if (e5.length() > 0) {
+                    int indexOf3 = e5.indexOf(47);
+                    if (indexOf3 < 0) {
+                        try {
+                            this.j = Short.valueOf(e5).shortValue();
+                            return;
+                        } catch (NumberFormatException unused6) {
+                            if (logger.isLoggable(level)) {
+                                logger.log(level, "Could not parse track number: ".concat(e5));
+                                return;
+                            }
+                            return;
+                        }
+                    }
+                    try {
+                        this.j = Short.valueOf(e5.substring(0, indexOf3)).shortValue();
+                    } catch (NumberFormatException unused7) {
+                        if (logger.isLoggable(level)) {
+                            logger.log(level, "Could not parse track number: ".concat(e5));
+                        }
+                    }
+                    try {
+                        Short.valueOf(e5.substring(indexOf3 + 1));
+                        return;
+                    } catch (NumberFormatException unused8) {
+                        if (logger.isLoggable(level)) {
+                            logger.log(level, "Could not parse number of tracks: ".concat(e5));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case "TT1":
+            case "TIT1":
+                e(ku5Var);
+                return;
+            case "TT2":
+            case "TIT2":
+                this.c = e(ku5Var);
+                return;
+            case "TYE":
+            case "TYER":
+                String e6 = e(ku5Var);
+                if (e6.length() > 0) {
+                    try {
+                        this.g = Short.valueOf(e6).shortValue();
+                        return;
+                    } catch (NumberFormatException unused9) {
+                        if (logger.isLoggable(level)) {
+                            logger.log(level, "Could not parse year: ".concat(e6));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case "ULT":
+            case "USLT":
+                if (this.n == null) {
+                    this.n = c(ku5Var).c;
+                    return;
+                }
+                return;
+            case "TDRC":
+                String e7 = e(ku5Var);
+                if (e7.length() >= 4) {
+                    try {
+                        this.g = Short.valueOf(e7.substring(0, 4)).shortValue();
+                        return;
+                    } catch (NumberFormatException unused10) {
+                        if (logger.isLoggable(level)) {
+                            logger.log(level, "Could not parse year from: ".concat(e7));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            default:
+                return;
         }
     }
 }

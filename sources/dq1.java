@@ -1,93 +1,44 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq1 implements ym8, yz7, vd, yb2 {
+public final /* synthetic */ class dq1 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ boolean[] b;
 
-    public /* synthetic */ dq1(gw1 gw1Var, byte b) {
+    public /* synthetic */ dq1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = gw1Var;
+        this.b = zArr;
     }
 
-    @Override // yb2
-    public final void a(TLRPC.Document document) {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        gw1 gw1Var = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
-            case 3:
-                gw1Var.o8(document);
+            case 0:
+                zArr[0] = true;
                 break;
-            default:
-                gw1Var.p8(document);
+            case 1:
+                String str = LaunchActivity.G1;
+                zArr[0] = true;
                 break;
-        }
-    }
-
-    @Override // ym8
-    public final void b(float[] fArr) {
-        gw1 gw1Var = this.b;
-        fArr[1] = gw1Var.A0.getBottom() - gw1Var.db;
-        fArr[0] = (gw1Var.A0.getTop() + gw1Var.R9) - bm.M(4.0f);
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        gw1 gw1Var = this.b;
-        switch (b) {
             case 2:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    gw1Var.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    cg4.g(e, true);
-                    return;
-                }
+                ConcurrentHashMap concurrentHashMap = MediaController.N1;
+                zArr[0] = true;
+                break;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
+                zArr[0] = true;
+                break;
             default:
-                gw1Var.presentFragment(new xhc(6, null));
+                zArr[0] = true;
                 break;
         }
-    }
-
-    @Override // yz7
-    public final rdd r1(View view, rdd rddVar) {
-        gw1 gw1Var = this.b;
-        rdd P6 = gw1Var.P6(rddVar);
-        xw5 I0 = bm.I0(P6, false);
-        int i = I0.a;
-        int i2 = I0.c;
-        if (gw1Var.Ob != i || gw1Var.Pb != i2) {
-            gw1Var.Ob = i;
-            gw1Var.Pb = i2;
-            gw1Var.m1.requestLayout();
-        }
-        gw1Var.w.j(P6);
-        kd kdVar = gw1Var.Z3;
-        if (kdVar != null) {
-            kdVar.setPadding(i, 0, i2, 0);
-        }
-        gw1Var.y5();
-        gw1Var.C5();
-        gw1Var.L7();
-        boolean p = P6.a.p(8);
-        if (gw1Var.Nb != p) {
-            gw1Var.Nb = p;
-            gw1Var.m1.K();
-        }
-        rs1 rs1Var = gw1Var.F1;
-        if (rs1Var != null) {
-            vrc.b(rs1Var, P6);
-        }
-        return rdd.b;
     }
 }

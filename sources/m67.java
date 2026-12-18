@@ -1,133 +1,108 @@
 // default package
 
-import android.util.Pair;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 import java.io.IOException;
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class m67 implements g67, nu3 {
-    public final o67 a;
-    public final /* synthetic */ p67 b;
+public final class m67 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public m67(p67 p67Var, o67 o67Var) {
-        this.b = p67Var;
-        this.a = o67Var;
+    public m67(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
+        this.b = tce.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = tce.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = tce.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = tce.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
-    @Override // nu3
-    public final void I(int i, c67 c67Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new l67(this, b, (byte) 0));
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
+    
+        if (r0 != null) goto L31;
+     */
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        Drawable createFromStream;
+        if (view == null) {
+            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
         }
-    }
-
-    @Override // nu3
-    public final void N(int i, c67 c67Var, bm2 bm2Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new wn6((Object) this, (Object) b, (Object) bm2Var, (byte) 14));
+        h87 h87Var = (h87) getItem(i);
+        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
+        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
+        textView.setText(h87Var.d);
+        String str = h87Var.e;
+        int i2 = h87Var.i;
+        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
+            textView.setGravity(80);
+            textView2.setVisibility(0);
+            textView2.setText(str);
+        } else {
+            textView.setGravity(16);
+            textView2.setVisibility(8);
+            textView2.setText("");
         }
-    }
-
-    @Override // g67
-    public final void O(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var, int i2) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new de7((Object) this, (Object) b, (Object) eh6Var, (Object) rz6Var, i2, (byte) 22));
-        }
-    }
-
-    @Override // nu3
-    public final void a(int i, c67 c67Var, Exception exc) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new wn6((Object) this, (Object) b, (Object) exc, (byte) 15));
-        }
-    }
-
-    public final Pair b(int i, c67 c67Var) {
-        c67 c67Var2;
-        o67 o67Var = this.a;
-        c67 c67Var3 = null;
-        if (c67Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 >= o67Var.c.size()) {
-                    c67Var2 = null;
-                    break;
+        view.setEnabled(h87Var.g);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        if (imageView != null) {
+            Uri uri = h87Var.f;
+            if (uri != null) {
+                try {
+                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
+                } catch (IOException e) {
+                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
                 }
-                if (((c67) o67Var.c.get(i2)).d == c67Var.d) {
-                    Object obj = c67Var.a;
-                    Object obj2 = o67Var.b;
-                    int i3 = op8.n;
-                    c67Var2 = c67Var.a(Pair.create(obj2, obj));
-                    break;
-                }
-                i2++;
             }
-            if (c67Var2 == null) {
-                return null;
-            }
-            c67Var3 = c67Var2;
+            int i3 = h87Var.n;
+            createFromStream = i3 != 1 ? i3 != 2 ? h87Var.e() ? this.e : this.b : this.d : this.c;
+            imageView.setImageDrawable(createFromStream);
         }
-        return Pair.create(Integer.valueOf(i + o67Var.d), c67Var3);
+        return view;
     }
 
-    @Override // g67
-    public final void i(int i, c67 c67Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new j67(this, b, rz6Var, (byte) 1));
-        }
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean isEnabled(int i) {
+        return ((h87) getItem(i)).g;
     }
 
-    @Override // g67
-    public final void k(int i, c67 c67Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new j67(this, b, rz6Var, (byte) 0));
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        h87 h87Var = (h87) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-    }
-
-    @Override // nu3
-    public final void n(int i, c67 c67Var, int i2) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new sf4((Object) this, (Object) b, i2, (byte) 9));
-        }
-    }
-
-    @Override // g67
-    public final void s(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new k67(this, b, eh6Var, rz6Var, (byte) 0));
-        }
-    }
-
-    @Override // g67
-    public final void u(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new k67(this, b, eh6Var, rz6Var, (byte) 1));
-        }
-    }
-
-    @Override // g67
-    public final void w(int i, c67 c67Var, eh6 eh6Var, rz6 rz6Var, IOException iOException, boolean z) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new aga((Object) this, (Object) b, (Object) eh6Var, (Object) rz6Var, (Serializable) iOException, z, (byte) 10));
-        }
-    }
-
-    @Override // nu3
-    public final void y(int i, c67 c67Var) {
-        Pair b = b(i, c67Var);
-        if (b != null) {
-            this.b.j.e(new l67(this, b, (byte) 1));
-        }
+        h87Var.l();
     }
 }

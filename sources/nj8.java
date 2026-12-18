@@ -1,59 +1,75 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class nj8 implements ch8 {
-    public final /* synthetic */ PhotoViewer a;
+public final class nj8 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final Object c;
 
-    public /* synthetic */ nj8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public nj8(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(j6c.p1(0.3f, j6c.v0(null, j6c.Yd, false)));
     }
 
-    public final void a() {
-        xhb xhbVar;
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.p7 == null) {
-            return;
-        }
-        zpc zpcVar = photoViewer.l7;
-        boolean z = false;
-        boolean z2 = (zpcVar == null || (xhbVar = zpcVar.b) == null || xhbVar.f == null) ? false : true;
-        if (z2 && zpcVar.d) {
-            z = true;
-        }
-        photoViewer.p0.Q(uv7.J1, z2);
-        photoViewer.q7.a(z, true);
-        photoViewer.p7.setSubtext(ki6.M0(z ? 2131743144 : 2131743145, null));
-    }
-
-    public final void b(boolean z) {
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.f9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.W0.isClickable() != z2) {
-            photoViewer.W0.setClickable(z2);
-            photoViewer.W0.setVisibility(0);
-            photoViewer.W0.clearAnimation();
-            photoViewer.W0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(f73.f).setDuration(150L).withEndAction(new kc8((byte) 1, (Object) photoViewer, z2));
+    public final void a(int i) {
+        kj8 kj8Var = (kj8) this.c;
+        if (kj8Var != null) {
+            kj8Var.a = i / 2.0f;
+            kj8Var.d();
+            this.b = i;
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        xpc xpcVar = photoViewer.G2;
-        if (xpcVar == null) {
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                kj8 kj8Var = (kj8) obj;
+                if (kj8Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    kj8Var.setBounds((int) (cm.M(3.0f) + f), i6 - this.b, (int) (f + cm.M(5.0f) + i7), i6 + i7);
+                    kj8Var.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                float M = ((i3 + i5) / 2.0f) + cm.M(1.33f);
+                float M2 = cm.M(6.66f);
+                RectF rectF = cm.P;
+                float f2 = M2 / 2.0f;
+                rectF.set(f, M - f2, this.b + f, M + f2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(j6c.p1(0.3f, j6c.v0(null, j6c.Yd, false)));
+                canvas.drawRoundRect(rectF, f2, f2, paint2);
+                break;
         }
-        xpcVar.o0((long) (xpcVar.U() * photoViewer.D8));
-        photoViewer.G2.f0();
-        photoViewer.Z7.setProgress(photoViewer.D8);
-        photoViewer.m();
-        j28 j28Var = new j28(this, (byte) 29);
-        photoViewer.I2 = j28Var;
-        bm.g3(j28Var, 860L);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return cm.M(3.0f) + cm.M(3.0f) + this.b;
+            default:
+                return this.b;
+        }
+    }
+
+    public nj8(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = cm.M(21.0f);
+        this.c = z ? kj8.c(i, i2) : kj8.a(i, i2);
     }
 }

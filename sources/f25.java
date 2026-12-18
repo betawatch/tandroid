@@ -1,75 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class f25 extends View {
-    public final e25 a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class f25 extends AbstractList implements List, RandomAccess {
+    public final Object[] a;
+    public final q15[] b;
+    public final br4 c;
 
-    public f25(Context context) {
-        super(context);
-        e25 e25Var = new e25();
-        this.a = e25Var;
-        e25Var.r = this;
-        e25Var.d.p0(this);
+    public f25(List list, q15[] q15VarArr, br4 br4Var) {
+        this.a = list.toArray();
+        this.b = q15VarArr;
+        this.c = br4Var;
     }
 
-    public e25 getDrawable() {
-        return this.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
     }
 
-    public TextPaint getTextPaint() {
-        return this.a.c;
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        Object[] objArr = this.a;
+        if (i < objArr.length) {
+            return objArr[i];
+        }
+        return this.c.A(this.b[i - objArr.length]);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.d.I();
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        int binarySearch;
+        int i = 0;
+        while (true) {
+            Object[] objArr = this.a;
+            if (i >= objArr.length) {
+                if (!(obj instanceof p07)) {
+                    return -1;
+                }
+                q15 C = this.c.C((p07) obj);
+                q15[] q15VarArr = this.b;
+                if (C != null && (binarySearch = Arrays.binarySearch(q15VarArr, C, q15.k)) >= 0 && q15VarArr[binarySearch] == C) {
+                    return objArr.length + binarySearch;
+                }
+                if (C == null) {
+                    return -1;
+                }
+                for (int i2 = 0; i2 < q15VarArr.length; i2++) {
+                    if (q15VarArr[i2].a == C.a) {
+                        return objArr.length + i2;
+                    }
+                }
+                return -1;
+            }
+            if (objArr[i] == obj) {
+                return i;
+            }
+            i++;
+        }
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        e25 e25Var = this.a;
-        e25Var.d.K();
-        bn.release((View) null, e25Var.q);
-        e25Var.q = null;
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int paddingLeft = getPaddingLeft();
-        int paddingTop = getPaddingTop();
-        int width = getWidth() - getPaddingRight();
-        int height = getHeight() - getPaddingBottom();
-        e25 e25Var = this.a;
-        e25Var.setBounds(paddingLeft, paddingTop, width, height);
-        e25Var.draw(canvas);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.length + this.b.length;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-        e25 e25Var = this.a;
-        e25Var.b(size);
-        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + e25Var.t, getPaddingBottom() + getPaddingTop() + e25Var.u);
-    }
-
-    public void setMessage(CharSequence charSequence) {
-        e25 e25Var = this.a;
-        e25Var.m = charSequence;
-        e25Var.s = -1;
-        requestLayout();
-    }
-
-    public void setUser(TLObject tLObject) {
-        this.a.c(tLObject);
-        invalidate();
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
+        sb.append(this.a.length);
+        sb.append(" + ");
+        return cyb.h(sb, this.b.length, "]");
     }
 }

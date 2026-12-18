@@ -1,34 +1,67 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class zt1 extends xwb {
-    public final /* synthetic */ gw1 L;
+public final class zt1 extends fda {
+    public final /* synthetic */ zw1 M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zt1(gw1 gw1Var, cyb cybVar, Activity activity) {
-        super(activity, cybVar);
-        this.L = gw1Var;
+    public zt1(zw1 zw1Var, Context context, zw1 zw1Var2, int i, long j, f6c f6cVar) {
+        super(context, zw1Var2, i, j, f6cVar);
+        this.M = zw1Var;
     }
 
-    public final void d() {
-        int i = -(bm.M(16.0f) + getMeasuredHeight());
-        gw1 gw1Var = this.L;
-        setTranslationY((gw1Var.a0.getTop() - gw1Var.m1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
+    @Override // fda
+    public final void b(boolean z) {
+        zw1 zw1Var = this.M;
+        zw1Var.L5();
+        zw1Var.J5();
+        fu1 fu1Var = zw1Var.cc;
+        if (fu1Var != null) {
+            fu1Var.setTranslationY(zw1Var.Z9 + getCurrentHeight());
+        }
+        if (z) {
+            zw1Var.ja = true;
+            zw1Var.Xc();
+        }
     }
 
-    @Override // xwb, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
+    @Override // fda
+    public final boolean f(vk9 vk9Var) {
+        int i;
+        zw1 zw1Var = this.M;
+        zw1Var.I3 = vk9Var;
+        zw1Var.J3 = vk9Var != null;
+        if (vk9Var == null) {
+            l47 mediaDataController = zw1Var.getMediaDataController();
+            mediaDataController.c1.clear();
+            mediaDataController.d1.clear();
+            mediaDataController.e1.clear();
+            zw1Var.Pb(false);
+            zw1Var.vd(0, 0, -1);
+        }
+        zw1Var.yd();
+        zw1Var.ld();
+        zw1Var.L3 = zw1Var.n0.getSearchField().getText().toString();
+        l47 mediaDataController2 = zw1Var.getMediaDataController();
+        String str = zw1Var.L3;
+        long j = zw1Var.o6;
+        long j2 = zw1Var.g7;
+        i = ((e) zw1Var).classGuid;
+        mediaDataController2.a2(str, j, j2, i, 0, zw1Var.v4, false, zw1Var.G3, zw1Var.H3, (TextUtils.isEmpty(zw1Var.L3) && zw1Var.I3 == null) ? false : true, zw1Var.I3);
+        cm.w1(zw1Var.n0.getSearchField());
+        return true;
     }
 
-    @Override // xwb, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    @Override // fda
+    public final void h(boolean z) {
+        super.h(z);
+        zw1 zw1Var = this.M;
+        t7 t7Var = zw1Var.n0;
+        g(t7Var != null && t7Var.w() && a() && zw1Var.M3 == null);
     }
 }

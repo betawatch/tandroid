@@ -1,42 +1,50 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class xvb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public class xvb extends MetricAffectingSpan {
-    public final TextPaint a;
-    public final String b;
-
-    public xvb(TextPaint textPaint, String str) {
-        this.a = textPaint;
-        this.b = str;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public xvb(int i, int i2) {
+        super(r0);
+        String p;
+        if (i == 0) {
+            p = nk4.p(i2, "Player stuck buffering and not loading for ", " ms");
+        } else if (i == 1) {
+            p = nk4.p(i2, "Player stuck buffering with no progress for ", " ms");
+        } else if (i == 2) {
+            p = nk4.p(i2, "Player stuck playing with no progress for ", " ms");
+        } else if (i == 3) {
+            p = nk4.p(i2, "Player stuck playing without ending for ", " ms");
+        } else {
+            if (i != 4) {
+                wzb.a();
+                throw null;
+            }
+            p = nk4.p(i2, "Player stuck suppressed for ", " ms");
+        }
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || xvb.class != obj.getClass()) {
+            return false;
+        }
+        xvb xvbVar = (xvb) obj;
+        return this.a == xvbVar.a && this.b == xvbVar.b;
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

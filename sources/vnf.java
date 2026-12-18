@@ -1,40 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vnf extends puf {
-    private static final vnf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private byte zzh = 2;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-    static {
-        vnf vnfVar = new vnf();
-        zzb = vnfVar;
-        puf.e(vnf.class, vnfVar);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class vnf {
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, v18.K1);
+        }
+        Trace.beginSection(str);
     }
 
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return Byte.valueOf(this.zzh);
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return fkc.a();
         }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", cm5.s, "zzf", "zzg", wuf.F});
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (!(e instanceof InvocationTargetException)) {
+                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+                return false;
+            }
+            Throwable cause = e.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            nhc.n(cause);
+            return false;
         }
-        if (i2 == 3) {
-            return new vnf();
-        }
-        if (i2 == 4) {
-            return new poe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        this.zzh = pufVar == null ? (byte) 0 : (byte) 1;
-        return null;
     }
 }

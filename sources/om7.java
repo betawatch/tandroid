@@ -1,34 +1,32 @@
 // default package
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class om7 {
-    public final rq4 a;
-    public final y37 b;
-    public final HashMap c;
+public final /* synthetic */ class om7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ep7 b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ boolean d;
 
-    public om7(Context context, y37 y37Var) {
-        rq4 rq4Var = new rq4(context);
-        this.c = new HashMap();
-        this.a = rq4Var;
-        this.b = y37Var;
+    public /* synthetic */ om7(ep7 ep7Var, TLRPC.Updates updates, boolean z, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = updates;
+        this.d = z;
     }
 
-    public final synchronized ofc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (ofc) this.c.get(str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Utilities.d.b(new om7(this.b, this.c, this.d, (byte) 1));
+                break;
+            default:
+                this.b.Z3(this.c, this.d);
+                break;
         }
-        CctBackendFactory s = this.a.s(str);
-        if (s == null) {
-            return null;
-        }
-        y37 y37Var = this.b;
-        ofc create = s.create(new xa0((Context) y37Var.b, (zl2) y37Var.c, (zl2) y37Var.d, str));
-        this.c.put(str, create);
-        return create;
     }
 }

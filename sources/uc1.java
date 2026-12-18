@@ -1,26 +1,41 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.camera.CameraView;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class uc1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public boolean d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uc1 implements SurfaceTexture.OnFrameAvailableListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public uc1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public /* synthetic */ uc1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(String str) {
-        if (this.d) {
-            return;
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
+                return;
+            case 1:
+                ((gn4) obj).b(false, true, true);
+                return;
+            case 2:
+                a6a a6aVar = (a6a) obj;
+                synchronized (a6aVar.b) {
+                    a6aVar.m = true;
+                    a6aVar.b.notifyAll();
+                }
+                return;
+            default:
+                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
+                return;
         }
-        this.d = true;
-        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

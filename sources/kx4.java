@@ -1,20 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class kx4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final nx4 d;
-    public final nx4[] e;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kx4(int i, int i2, String str, nx4 nx4Var, nx4[] nx4VarArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = nx4Var;
-        this.e = nx4VarArr;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class kx4 implements Runnable {
+    public final /* synthetic */ FragmentContextView a;
+
+    public kx4(FragmentContextView fragmentContextView) {
+        this.a = fragmentContextView;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        FragmentContextView fragmentContextView = this.a;
+        e eVar = fragmentContextView.h;
+        if (fragmentContextView.j0 == null || !(eVar instanceof zw1)) {
+            fragmentContextView.o0 = false;
+            return;
+        }
+        bg2 groupCall = fragmentContextView.n.getGroupCall();
+        if (groupCall == null || !groupCall.k()) {
+            fragmentContextView.k0 = false;
+            fragmentContextView.o0 = false;
+            return;
+        }
+        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
+        String G = currentTime >= 86400 ? on6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : cm.k0(currentTime);
+        jo joVar = fragmentContextView.m0;
+        if (!fragmentContextView.l0) {
+            G = on6.M0(2131742958, null);
+        }
+        joVar.t(G, true, true);
+        cm.g3(fragmentContextView.p0, 1000L);
+        fragmentContextView.r.invalidate();
     }
 }

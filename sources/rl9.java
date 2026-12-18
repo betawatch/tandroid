@@ -1,41 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class rl9 extends LinearLayout {
-    public final TextView a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rl9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tl9 b;
 
-    public rl9(Context context, cyb cybVar) {
-        super(context);
-        setOrientation(1);
-        mf0 mf0Var = new mf0(context);
-        mf0Var.setImageDrawable(new gb9(R.raw.utyan_empty, bm.M(130.0f), bm.M(130.0f)));
-        addView(mf0Var, l3f.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        izb.X(textView, gyb.u6, cybVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, l3f.t(-1, -2, 7, 12, 12, 12, 24));
+    public /* synthetic */ rl9(tl9 tl9Var, byte b) {
+        this.a = b;
+        this.b = tl9Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = bm.M(250.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tl9 tl9Var = this.b;
+        switch (b) {
+            case 0:
+                tl9Var.v0 = false;
+                tl9Var.D0 = false;
+                tl9Var.z0 = SystemClock.elapsedRealtime();
+                tl9Var.y0 = true;
+                tl9Var.A0 = false;
+                tl9Var.N.c(false);
+                tl9Var.O.c(false);
+                tl9Var.P.c(false);
+                ((rsb) tl9Var.a).e(true);
+                break;
+            case 1:
+                tl9Var.U = System.currentTimeMillis();
+                tl9Var.V = 0L;
+                tl9Var.v0 = true;
+                ((rsb) tl9Var.a).a.N0.a(0L, true);
+                break;
+            case 2:
+                if (!tl9Var.v0 && !tl9Var.b()) {
+                    if (!((rsb) tl9Var.a).a.Z()) {
+                        tl9Var.A0 = false;
+                        tl9Var.N.c(false);
+                        tl9Var.O.c(false);
+                        tl9Var.P.c(false);
+                        break;
+                    } else {
+                        tl9Var.D0 = true;
+                        tl9Var.E0 = true;
+                        ((rsb) tl9Var.a).f(new rl9(tl9Var, (byte) 4), true);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                if (!tl9Var.v0 && !tl9Var.b()) {
+                    wsb wsbVar = ((rsb) tl9Var.a).a.F0;
+                    if (wsbVar != null) {
+                        wsbVar.toggleDual();
+                    }
+                    tl9Var.d(360.0f);
+                    tl9Var.A0 = false;
+                    tl9Var.N.c(false);
+                    tl9Var.O.c(false);
+                    tl9Var.P.c(false);
+                    break;
+                }
+                break;
+            default:
+                tl9Var.U = System.currentTimeMillis();
+                tl9Var.v0 = true;
+                sl9 sl9Var = tl9Var.a;
+                tl9Var.V = 0L;
+                ((rsb) sl9Var).a.N0.a(0L, true);
+                break;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-    }
-
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
     }
 }

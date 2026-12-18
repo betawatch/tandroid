@@ -1,166 +1,39 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gj1 extends FrameLayout implements zxb {
-    public final int a;
-    public final cyb b;
-    public final ArrayList c;
-    public final wyb d;
-    public final ro4 e;
-    public boolean f;
-    public final ej1 h;
-    public boolean n;
-    public cnc r;
-    public String s;
-    public TLRPC.WallPaper w;
-    public final HashMap x;
-    public final HashMap y;
+public final /* synthetic */ class gj1 implements yvc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ck1 b;
 
-    public gj1(int i, cyb cybVar, Activity activity) {
-        super(activity);
-        this.c = new ArrayList();
-        this.x = new HashMap();
-        this.y = new HashMap();
-        this.a = i;
-        this.b = cybVar;
-        ro4 ro4Var = new ro4(getContext(), cybVar);
-        this.e = ro4Var;
-        ro4Var.setViewType(14);
-        ro4Var.setVisibility(0);
-        addView(ro4Var, l3f.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        wyb wybVar = new wyb(activity, cybVar, (byte) 2);
-        this.d = wybVar;
-        wybVar.setClipToPadding(false);
-        wybVar.setPadding(bm.M(16.0f), bm.M(13.0f), bm.M(16.0f), bm.M(6.0f));
-        getContext();
-        qb6 qb6Var = new qb6();
-        qb6Var.i1(0);
-        wybVar.setLayoutManager(qb6Var);
-        wybVar.setAlpha(0.0f);
-        ej1 ej1Var = new ej1(this, i, cybVar);
-        this.h = ej1Var;
-        wybVar.setAdapter(ej1Var);
-        addView(wybVar, l3f.c(130.0f, -1));
-        wybVar.setOnItemClickListener(new u(this, (byte) 8));
-        hh2 e = hh2.e(i);
-        e.k(true);
-        e.k(false);
-        e.j(true);
-        e.j(false);
-        e.o(new fj1(this, i), true);
-        if (this.n) {
-            bm.W3(ro4Var, false, 1.0f, true, false);
-        } else {
-            bm.W3(ro4Var, true, 1.0f, true, false);
-        }
+    public /* synthetic */ gj1(ck1 ck1Var, byte b) {
+        this.a = b;
+        this.b = ck1Var;
     }
 
-    public final void a(String str, boolean z) {
-        ArrayList arrayList;
-        int T;
-        this.s = str;
-        int i = -1;
-        int i2 = 0;
-        while (true) {
-            arrayList = this.c;
-            boolean z2 = true;
-            if (i2 >= arrayList.size()) {
+    @Override // yvc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ck1 ck1Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
+                ck1Var.I = wallPaper;
+                ck1Var.J = wallPaper;
+                ck1Var.K = wallPaper;
+                ck1Var.m1(false);
+                ck1Var.p1(false);
+                cm.g3(new hj1(ck1Var, (byte) 0), 350L);
                 break;
-            }
-            ug2 ug2Var = (ug2) arrayList.get(i2);
-            if (!TextUtils.equals(this.s, ug2Var.a()) && (!TextUtils.isEmpty(str) || !ug2Var.a.a)) {
-                z2 = false;
-            }
-            ug2Var.d = z2;
-            if (z2) {
-                i = i2;
-            }
-            i2++;
-        }
-        wyb wybVar = this.d;
-        if (i >= 0 && !z && (wybVar.getLayoutManager() instanceof qb6)) {
-            ((qb6) wybVar.getLayoutManager()).g1(i, (bm.q.x - bm.M(83.0f)) / 2);
-        }
-        for (int i3 = 0; i3 < wybVar.getChildCount(); i3++) {
-            View childAt = wybVar.getChildAt(i3);
-            if ((childAt instanceof l1c) && (T = RecyclerView.T(childAt)) >= 0 && T < arrayList.size()) {
-                ((l1c) childAt).h(((ug2) arrayList.get(T)).d, true);
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setGalleryWallpaper(TLRPC.WallPaper wallPaper) {
-        this.w = wallPaper;
-        bm.e0(this.d, new cj1(this, (byte) 1));
-        if (this.w != null) {
-            ArrayList arrayList = this.c;
-            if ((arrayList.isEmpty() || ((ug2) arrayList.get(0)).a.a) && this.f) {
-                arrayList.add(0, new ug2(f24.a(this.a)));
-                this.h.f();
-            }
-        }
-    }
-
-    public void setOnEmoticonSelected(cnc cncVar) {
-        this.r = cncVar;
-    }
-
-    public void setWithRemovedStub(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // zxb
-    public final void updateColors() {
-        ej1 ej1Var;
-        cyb cybVar = this.b;
-        ?? a = cybVar != null ? cybVar.a() : gyb.I.o();
-        byte b = 0;
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
+            case 1:
+                ck1Var.f1((cj1) obj);
                 break;
-            }
-            ug2 ug2Var = (ug2) arrayList.get(i);
-            if (ug2Var.c != a) {
-                ug2Var.c = a;
-                z = true;
-            }
-            i++;
+            default:
+                ck1Var.l1((TL_stories.TL_premium_boostsStatus) obj);
+                break;
         }
-        wyb wybVar = this.d;
-        if (wybVar != null) {
-            bm.e0(wybVar, new cj1(this, b));
-            if (!z || (ej1Var = this.h) == null) {
-                return;
-            }
-            ej1Var.f();
-        }
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

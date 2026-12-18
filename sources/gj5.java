@@ -1,12 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class gj5 extends na {
-    public final String c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-    public gj5(int i, String str) {
-        super(i, true);
-        this.c = str;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class gj5 extends qt8 {
+    public final /* synthetic */ rk5 T;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gj5(rk5 rk5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = rk5Var;
+    }
+
+    @Override // qt8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        rk5 rk5Var = this.T;
+        oi5 oi5Var = rk5Var.k1;
+        qi5 qi5Var = rk5Var.r4;
+        if (f > 0.0f) {
+            float x = rk5Var.b.getX() + qi5Var.getX();
+            float y = rk5Var.b.getY() + qi5Var.getY();
+            RectF rectF = cm.P;
+            rectF.set(x, y, oi5Var.getMeasuredWidth() + x, oi5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            qi5Var.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // qt8
+    public final void f() {
+        oi5 oi5Var = this.T.k1;
+        super.f();
+        for (int i = 0; i < oi5Var.getChildCount(); i++) {
+            oi5Var.getChildAt(i).invalidate();
+        }
     }
 }

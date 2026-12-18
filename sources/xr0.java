@@ -2,263 +2,405 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class xr0 extends LinearLayout implements rv5, yj9 {
-    public final cyb a;
-    public final FrameLayout b;
-    public TLRPC.TL_replyKeyboardMarkup c;
-    public ur0 d;
-    public int e;
-    public boolean f;
-    public int h;
-    public final ArrayList n;
-    public final ScrollView r;
-    public int s;
-    public final GradientDrawable w;
-    public int x;
-    public final zj9 y;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class xr0 extends View {
+    public final RectF H;
+    public final RectF I;
+    public final v61 J;
+    public final RectF K;
+    public final RectF L;
+    public final v61 M;
+    public final long N;
+    public boolean O;
+    public final hn P;
+    public boolean Q;
+    public final hn R;
+    public boolean S;
+    public final hn T;
+    public final y2c U;
+    public final y2c V;
+    public final re3 W;
+    public final Paint a;
+    public y2c a0;
+    public final Paint b;
+    public Drawable b0;
+    public final Paint c;
+    public Drawable c0;
+    private final Path d;
+    public RenderNode d0;
+    public final Paint e;
+    public final a00 e0;
+    private final Path f;
+    public Runnable f0;
+    public Runnable g0;
+    public final RectF h;
+    public Runnable h0;
+    public Object i0;
+    public WebView j0;
+    public int k0;
+    public final RectF n;
+    public final v61 r;
+    public final RectF s;
+    public final RectF w;
+    public final v61 x;
+    public final RectF y;
 
-    public xr0(Context context, cyb cybVar) {
+    public xr0(Context context) {
         super(context);
-        this.n = new ArrayList();
-        this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new zj9(this, f73.h, 320L);
-        this.a = cybVar;
-        setOrientation(1);
-        ScrollView scrollView = new ScrollView(context);
-        this.r = scrollView;
-        scrollView.setClipToPadding(false);
-        addView(scrollView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        scrollView.addView(frameLayout);
-        c();
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Path();
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Path path = new Path();
+        this.f = path;
+        this.h = new RectF();
+        this.n = new RectF();
+        this.r = new v61((View) null);
+        this.s = new RectF();
+        this.w = new RectF();
+        this.x = new v61(this);
+        this.y = new RectF();
+        this.H = new RectF();
+        this.I = new RectF();
+        this.J = new v61(this);
+        this.K = new RectF();
+        this.L = new RectF();
+        this.M = new v61(this);
+        i83 i83Var = i83.h;
+        this.P = new hn(this, 0L, 320L, i83Var);
+        this.Q = true;
+        this.R = new hn(this, 0L, 420L, i83Var);
+        this.S = false;
+        this.T = new hn(this, 0L, 420L, i83Var);
+        this.W = new re3((byte) 12);
+        this.e0 = new a00(this, (byte) 23);
+        this.N = System.currentTimeMillis();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.U = new y2c(on6.M0(2131753050, null), 13.0f, cm.o());
+        this.V = new y2c(on6.M0(2131753049, null), 13.0f, cm.o());
+        paint2.setPathEffect(new CornerPathEffect(cm.M(1.0f)));
+        path.rewind();
+        path.moveTo(-cm.O(1.33f), cm.O(0.16f));
+        path.lineTo(-cm.O(1.33f), -cm.O(3.5f));
+        path.lineTo(cm.O(1.33f), -cm.O(3.5f));
+        path.lineTo(cm.O(1.33f), cm.O(0.16f));
+        path.lineTo(cm.O(3.5f), cm.O(0.16f));
+        path.lineTo(0.0f, cm.O(3.5f));
+        path.lineTo(-cm.O(3.5f), cm.O(0.16f));
+        path.close();
     }
 
-    @Override // rv5
-    public final void a(int i) {
-        if (this.s == i) {
-            return;
+    public final v61 a(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? this.r : this.M : this.J : this.x;
+    }
+
+    public final int b(MotionEvent motionEvent) {
+        if (this.w.contains(motionEvent.getX(), motionEvent.getY())) {
+            return 1;
         }
-        this.s = i;
-        ScrollView scrollView = this.r;
-        if (scrollView.getPaddingBottom() != i) {
-            scrollView.setPadding(0, 0, 0, i);
+        if (this.I.contains(motionEvent.getX(), motionEvent.getY())) {
+            return 2;
         }
+        return this.L.contains(motionEvent.getX(), motionEvent.getY()) ? 3 : 0;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float M;
+        float f2;
+        float f3;
+        WebView webView;
+        super.onDraw(canvas);
+        Paint paint = this.b;
+        paint.setColor(-1);
+        Paint paint2 = this.c;
+        paint2.setColor(-1);
+        paint2.setStrokeWidth(cm.M(2.0f));
+        this.d.rewind();
+        float width = getWidth();
+        RectF rectF = this.h;
+        float M2 = (width - rectF.right) - cm.M(79.66f);
+        float M3 = rectF.top + cm.M(8.0f);
+        float width2 = (getWidth() - rectF.right) - cm.M(8.0f);
+        float M4 = rectF.top + cm.M(38.0f);
+        RectF rectF2 = this.y;
+        rectF2.set(M2, M3, width2, M4);
+        float f4 = rectF2.left;
+        float f5 = rectF2.top;
+        float centerX = rectF2.centerX();
+        float f6 = rectF2.bottom;
+        RectF rectF3 = this.H;
+        rectF3.set(f4, f5, centerX, f6);
+        this.I.set(rectF3.left - cm.M(8.0f), rectF3.top - cm.M(8.0f), rectF3.right, rectF3.bottom + cm.M(8.0f));
+        float centerX2 = rectF2.centerX();
+        float f7 = rectF2.top;
+        float f8 = rectF2.right;
+        float f9 = rectF2.bottom;
+        RectF rectF4 = this.K;
+        rectF4.set(centerX2, f7, f8, f9);
+        this.L.set(rectF4.left, rectF4.top - cm.M(8.0f), rectF4.right + cm.M(8.0f), rectF4.bottom + cm.M(8.0f));
+        Path path = this.d;
+        float M5 = cm.M(15.0f);
+        float M6 = cm.M(15.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF2, M5, M6, direction);
+        float d = this.P.d(this.O);
+        float d2 = this.R.d(this.Q);
+        float M7 = (rectF2.left - cm.M(18.0f)) - (rectF.left + cm.M(38.0f));
+        y2c y2cVar = this.a0;
+        if (y2cVar == null) {
+            f = 38.0f;
+            M = 0.0f;
+        } else {
+            f = 38.0f;
+            M = y2cVar.c + cm.M(this.b0 != null ? 30.0f : 12.0f);
+        }
+        float min = Math.min(M7, M);
+        float U1 = cm.U1(cm.U1(this.V.c, this.U.c, d) + cm.M(12.0f), min, d2);
+        float M8 = rectF.left + cm.M(8.0f);
+        float M9 = rectF.top + cm.M(8.0f);
+        float M10 = rectF.left + cm.M(f) + U1;
+        float M11 = rectF.top + cm.M(f);
+        RectF rectF5 = this.n;
+        rectF5.set(M8, M9, M10, M11);
+        float f10 = rectF5.left;
+        float f11 = rectF5.bottom;
+        RectF rectF6 = this.s;
+        rectF6.set(f10, rectF5.top, cm.M(30.0f) + f10, f11);
+        RectF rectF7 = this.w;
+        rectF7.set(rectF6);
+        rectF7.right = cm.U1(rectF5.right, rectF6.left + cm.M(30.0f), d2);
+        rectF7.inset(-cm.M(8.0f), -cm.M(8.0f));
+        this.d.addRoundRect(rectF5, cm.M(15.0f), cm.M(15.0f), direction);
+        Object obj = this.i0;
+        Paint paint3 = this.a;
+        if (obj == null || Build.VERSION.SDK_INT < 31 || !canvas.isHardwareAccelerated() || !((webView = this.j0) == null || webView.getLayerType() == 2)) {
+            paint3.setColor(j6c.p1(0.35f, -16777216));
+            canvas.drawPath(this.d, paint3);
+        } else {
+            if (this.d0 == null) {
+                RenderNode renderNode = new RenderNode("bot_fullscreen_blur");
+                this.d0 = renderNode;
+                renderNode.setRenderEffect(RenderEffect.createBlurEffect(cm.M(18.0f), cm.M(18.0f), Shader.TileMode.CLAMP));
+            }
+            RenderNode f12 = pn0.f(this.i0);
+            this.d0.setPosition(0, 0, y40.d(16.0f, f12.getWidth(), 1), Math.max(1, (int) Math.min(rectF.top + cm.M(46.0f), f12.getHeight())));
+            RecordingCanvas beginRecording = this.d0.beginRecording();
+            beginRecording.translate(-cm.M(8.0f), 0.0f);
+            beginRecording.drawRenderNode(f12);
+            this.d0.endRecording();
+            canvas.save();
+            canvas.clipPath(this.d);
+            canvas.save();
+            canvas.translate(cm.M(8.0f), 0.0f);
+            canvas.drawRenderNode(this.d0);
+            canvas.restore();
+            paint3.setColor(j6c.p1(0.22f, -16777216));
+            canvas.drawPaint(paint3);
+            canvas.restore();
+        }
+        canvas.save();
+        canvas.translate(rectF6.centerX(), rectF6.centerY());
+        v61 v61Var = this.x;
+        float a = v61Var.a(0.1f);
+        canvas.scale(a, a);
+        canvas.translate((-cm.M(6.5f)) * d, 0.0f);
+        float U12 = cm.U1(cm.M(4.66f), cm.M(5.5f), d);
+        float f13 = -U12;
+        canvas.drawLine(cm.U1(f13, 0.0f, d), cm.U1(f13, 0.0f, d), U12, U12, paint2);
+        canvas.drawLine(cm.U1(f13, 0.0f, d), cm.U1(U12, 0.0f, d), U12, f13, paint2);
+        if (d > 0.0f) {
+            canvas.drawLine(0.0f, 0.0f, cm.M(11.6f) * d, 0.0f, paint2);
+        }
+        canvas.restore();
+        Canvas canvas2 = canvas;
+        canvas2.saveLayerAlpha((rectF5.left + cm.M(30.0f)) - cm.M(10.0f), rectF5.top, rectF5.right, rectF5.bottom, v18.d4, 31);
+        if (d2 <= 0.0f || this.a0 == null) {
+            f2 = d2;
+            f3 = 1.0f;
+        } else {
+            canvas2.save();
+            canvas2.translate(le9.e(1.0f, d2, min, rectF5.left + cm.M(30.0f)), rectF5.centerY());
+            y2c y2cVar2 = this.a0;
+            y2cVar2.p = ((rectF5.right - cm.M(this.b0 != null ? 30.0f : 12.0f)) - (rectF5.left + cm.M(30.0f))) + 2.0f;
+            f3 = 1.0f;
+            y2cVar2.c(0.0f, 0.0f, d2, -1, canvas);
+            f2 = d2;
+            canvas2 = canvas;
+            canvas2.translate(this.a0.j() + cm.M(5.0f), 0.0f);
+            int M12 = cm.M(16.0f);
+            Drawable drawable = this.b0;
+            if (drawable != null) {
+                drawable.setBounds(0, (-M12) / 2, M12, M12 / 2);
+                this.b0.setAlpha((int) (75.0f * f2));
+                this.b0.draw(canvas2);
+            }
+            Drawable drawable2 = this.c0;
+            if (drawable2 != null) {
+                drawable2.setBounds(0, (-M12) / 2, M12, M12 / 2);
+                this.c0.setAlpha((int) (255.0f * f2));
+                this.c0.draw(canvas2);
+            }
+            RectF rectF8 = cm.P;
+            rectF8.set((rectF5.left + cm.M(30.0f)) - cm.M(10.0f), rectF5.top, rectF5.left + cm.M(30.0f), rectF5.bottom);
+            this.W.n(canvas2, rectF8, 2, 1.0f);
+            canvas2.restore();
+        }
+        if (f2 < f3) {
+            canvas2.save();
+            float a2 = v61Var.a(0.1f);
+            canvas2.scale(a2, a2, rectF6.centerX(), rectF6.centerY());
+            float f14 = f3 - d;
+            if (f14 > 0.0f) {
+                this.V.c(((rectF6.left + cm.M(30.0f)) - (cm.M(12.0f) * d)) + (cm.M(32.0f) * f2), rectF6.centerY(), (f3 - f2) * f14, -1, canvas);
+            }
+            if (d > 0.0f) {
+                this.U.c((cm.M(12.0f) * f14) + rectF6.left + cm.M(30.0f) + (cm.M(32.0f) * f2), rectF6.centerY(), (f3 - f2) * d, -1, canvas);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+            }
+            canvas2.restore();
+        }
+        canvas2.restore();
+        canvas2.save();
+        canvas2.translate(rectF3.centerX() + cm.M(2.0f), rectF3.centerY());
+        float a3 = this.J.a(0.1f);
+        canvas2.scale(a3, a3);
+        float M13 = cm.M(6.0f);
+        float M14 = cm.M(3.0f);
+        float f15 = -M14;
+        canvas2.drawLine(-M13, f15, 0.0f, M14, paint2);
+        canvas.drawLine(0.0f, M14, M13, f15, paint2);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(rectF4.centerX() + cm.M(f3), rectF4.centerY());
+        float a4 = this.M.a(0.1f);
+        canvas.scale(a4, a4);
+        canvas.drawCircle(0.0f, -cm.M(5.0f), cm.M(1.66f), paint);
+        canvas.drawCircle(0.0f, 0.0f, cm.M(1.66f), paint);
+        canvas.drawCircle(0.0f, cm.M(5.0f), cm.M(1.66f), paint);
+        float d3 = this.T.d(this.S);
+        if (d3 > 0.0f) {
+            canvas.translate(-cm.O(8.166f), cm.O(3.5f));
+            float f16 = (d3 * 0.5f) + 0.5f;
+            canvas.scale(f16, f16);
+            int p1 = j6c.p1(0.4f, -1);
+            Paint paint4 = this.e;
+            paint4.setColor(p1);
+            canvas.drawPath(this.f, paint4);
+            float currentTimeMillis = ((System.currentTimeMillis() - this.N) % 450) / 450.0f;
+            float f17 = 0.5f + currentTimeMillis;
+            canvas.save();
+            canvas.clipRect(-cm.M(5.0f), cm.U1(-cm.O(3.5f), cm.O(3.5f), currentTimeMillis), cm.M(5.0f), cm.U1(-cm.O(3.5f), cm.O(3.5f), f17));
+            paint4.setColor(j6c.p1(f3, -1));
+            canvas.drawPath(this.f, paint4);
+            canvas.restore();
+            if (f17 > f3) {
+                canvas.save();
+                canvas.clipRect(-cm.M(5.0f), cm.U1(-cm.O(3.5f), cm.O(3.5f), 0.0f), cm.M(5.0f), cm.U1(-cm.O(3.5f), cm.O(3.5f), f17 - f3));
+                paint4.setColor(j6c.p1(f3, -1));
+                canvas.drawPath(this.f, paint4);
+                canvas.restore();
+            }
+            invalidate();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        Runnable runnable;
+        Runnable runnable2;
+        Runnable runnable3;
+        if (motionEvent.getAction() == 0) {
+            a(this.k0).c(false);
+            int b = b(motionEvent);
+            this.k0 = b;
+            a(b).c(true);
+        } else if (motionEvent.getAction() == 2) {
+            if (b(motionEvent) != this.k0) {
+                this.k0 = 0;
+                a(0).c(false);
+            }
+        } else if (motionEvent.getAction() == 1) {
+            int i = this.k0;
+            if (i == 1 && (runnable3 = this.f0) != null) {
+                runnable3.run();
+            } else if (i == 2 && (runnable2 = this.g0) != null) {
+                runnable2.run();
+            } else if (i == 3 && (runnable = this.h0) != null) {
+                runnable.run();
+            }
+            a(this.k0).c(false);
+            this.k0 = 0;
+        } else if (motionEvent.getAction() == 3) {
+            a(this.k0).c(false);
+            this.k0 = 0;
+        }
+        return this.k0 != 0;
+    }
+
+    public void setBack(boolean z) {
+        this.O = z;
         invalidate();
     }
 
-    public final void c() {
-        bm.x3(this.r, gyb.u0(gyb.tf, this.a));
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i >= arrayList.size()) {
-                invalidate();
-                return;
-            } else {
-                ((vr0) arrayList.get(i)).a();
-                i++;
-            }
-        }
-    }
-
-    @Override // yj9
-    public final void d(zj9 zj9Var) {
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            rd6 rd6Var = (rd6) it.next();
-            float c = rd6Var.c();
-            Object obj = rd6Var.a;
-            float U1 = bm.U1(0.7f, 1.0f, c);
-            ((wr0) obj).setAlpha(c);
-            ((wr0) obj).setScaleX(U1);
-            ((wr0) obj).setScaleY(U1);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float S0 = bm.S0(this.s);
-        if (S0 > 0.0f) {
-            int p1 = gyb.p1(S0, gyb.u0(gyb.tf, this.a));
-            int i = this.x;
-            GradientDrawable gradientDrawable = this.w;
-            if (i != p1) {
-                gradientDrawable.setColors(new int[]{p1, gyb.p1(0.66f, p1), hp2.o(p1, 0)});
-                this.x = p1;
-            }
-            gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
-            gradientDrawable.draw(canvas);
-        }
-    }
-
-    public int getKeyboardHeight() {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup = this.c;
-        if (tL_replyKeyboardMarkup == null) {
-            return 0;
-        }
-        if (this.f) {
-            return this.e;
-        }
-        return ss9.x(4.0f, this.c.rows.size() - 1, bm.M(16.0f) + (bm.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0040, code lost:
-    
-        if (r4 <= 0) goto L78;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004a, code lost:
-    
-        if (r6.readByte(true) != r7.readByte(true)) goto L79;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004c, code lost:
-    
-        r4 = r4 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:?, code lost:
-    
-        return;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void setButtons(TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup) {
-        int objectSize;
-        int objectSize2;
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup2 = this.c;
-        if (tL_replyKeyboardMarkup != tL_replyKeyboardMarkup2) {
-            if (tL_replyKeyboardMarkup != null && tL_replyKeyboardMarkup2 != null && (objectSize = tL_replyKeyboardMarkup.getObjectSize()) == (objectSize2 = tL_replyKeyboardMarkup2.getObjectSize())) {
-                try {
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(objectSize);
-                    tL_replyKeyboardMarkup.serializeToStream(nativeByteBuffer);
-                    nativeByteBuffer.rewind();
-                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(objectSize2);
-                    tL_replyKeyboardMarkup2.serializeToStream(nativeByteBuffer2);
-                    nativeByteBuffer2.rewind();
-                    while (true) {
-                        if (objectSize < 8) {
-                            break;
-                        } else if (nativeByteBuffer.readInt64(true) != nativeByteBuffer2.readInt64(true)) {
-                            break;
-                        } else {
-                            objectSize -= 8;
-                        }
-                    }
-                } catch (Throwable th) {
-                    vrb.c(th);
-                    return;
-                }
-            }
-            this.c = tL_replyKeyboardMarkup;
-            ArrayList arrayList = this.n;
-            arrayList.clear();
-            ScrollView scrollView = this.r;
-            float scrollY = scrollView.getScrollY();
-            zj9 zj9Var = this.y;
-            Iterator it = zj9Var.iterator();
-            while (it.hasNext()) {
-                wr0 wr0Var = (wr0) ((rd6) it.next()).a;
-                wr0Var.setTranslationY(wr0Var.getTranslationY() - scrollY);
-            }
-            int i = 0;
-            scrollView.scrollTo(0, 0);
-            if (tL_replyKeyboardMarkup == null || this.c.rows.isEmpty()) {
-                zj9Var.a.m(null, true);
-                return;
-            }
-            wr0 wr0Var2 = new wr0(getContext());
-            wr0Var2.setOrientation(1);
-            float f = 0.0f;
-            wr0Var2.setAlpha(0.0f);
-            this.b.addView(wr0Var2);
-            boolean z = tL_replyKeyboardMarkup.resize;
-            this.f = !z;
-            float f2 = 4.0f;
-            this.h = z ? 44 : (int) Math.max(44.0f, (((this.e - bm.M(16.0f)) - (bm.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / bm.p);
-            int i2 = 0;
-            while (i2 < tL_replyKeyboardMarkup.rows.size()) {
-                TL_keyboard.KeyboardButtonRow keyboardButtonRow = tL_replyKeyboardMarkup.rows.get(i2);
-                LinearLayout linearLayout = new LinearLayout(getContext());
-                linearLayout.setOrientation(i);
-                wr0Var2.addView(linearLayout, l3f.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
-                float size = 1.0f / keyboardButtonRow.buttons.size();
-                int i3 = i;
-                while (i3 < keyboardButtonRow.buttons.size()) {
-                    vr0 vr0Var = new vr0(this, getContext(), keyboardButtonRow.buttons.get(i3));
-                    boolean z2 = i3 == 0;
-                    boolean z3 = i2 == 0;
-                    boolean z4 = i3 == keyboardButtonRow.buttons.size() - 1;
-                    boolean z5 = i2 == tL_replyKeyboardMarkup.rows.size() - 1;
-                    vr0Var.d = z2;
-                    vr0Var.e = z3;
-                    vr0Var.f = z4;
-                    vr0Var.h = z5;
-                    vr0Var.a();
-                    FrameLayout frameLayout = new FrameLayout(getContext());
-                    frameLayout.addView(vr0Var, l3f.c(-1.0f, -1));
-                    linearLayout.addView(frameLayout, l3f.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
-                    vr0Var.setOnClickListener(new k1(this, (byte) 19));
-                    v9f.b(vr0Var, 0.02f, 1.5f);
-                    arrayList.add(vr0Var);
-                    vr0Var.a();
-                    i3++;
-                }
-                i2++;
-                i = 0;
-                f = 0.0f;
-                f2 = 4.0f;
-            }
-            zj9Var.h(wr0Var2, true);
-        }
-    }
-
-    public void setDelegate(ur0 ur0Var) {
-        this.d = ur0Var;
-    }
-
-    public void setPanelHeight(int i) {
-        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup;
-        this.e = i;
-        if (!this.f || (tL_replyKeyboardMarkup = this.c) == null || tL_replyKeyboardMarkup.rows.isEmpty()) {
+    public void setDownloading(boolean z) {
+        if (this.S == z) {
             return;
         }
-        int max = !this.f ? 44 : (int) Math.max(44.0f, (((this.e - bm.M(16.0f)) - (bm.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / bm.p);
-        this.h = max;
-        int M = bm.M(max);
-        Iterator it = this.y.iterator();
-        while (it.hasNext()) {
-            rd6 rd6Var = (rd6) it.next();
-            int childCount = ((wr0) rd6Var.a).getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = ((wr0) rd6Var.a).getChildAt(i2);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
-                if (layoutParams.height != M) {
-                    layoutParams.height = M;
-                    childAt.setLayoutParams(layoutParams);
-                }
-            }
-        }
+        this.S = z;
+        invalidate();
     }
 
-    @Override // rv5
-    public final void b(float f) {
+    public void setInsets(RectF rectF) {
+        this.h.set(rectF);
     }
 
-    @Override // yj9
-    public final void e() {
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.f0 = runnable;
+    }
+
+    public void setOnCollapseClickListener(Runnable runnable) {
+        this.g0 = runnable;
+    }
+
+    public void setOnMenuClickListener(Runnable runnable) {
+        this.h0 = runnable;
+    }
+
+    public void setParentRenderNode(Object obj) {
+        this.i0 = obj;
+    }
+
+    public void setWebView(WebView webView) {
+        this.j0 = webView;
+    }
+
+    public void setInsets(Rect rect) {
+        this.h.set(rect);
     }
 }

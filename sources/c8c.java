@@ -1,123 +1,100 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class c8c extends LinearLayout implements zxb {
-    public final cyb a;
-    public final mf0 b;
-    public final id6 c;
-    public final id6 d;
-    public int e;
-    public int f;
+public final class c8c extends FrameLayout {
+    public LinearGradient a;
+    public int b;
+    public final Paint c;
+    public final Paint d;
+    public final xpa e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ f9c h;
 
-    public c8c(Context context, cyb cybVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c8c(f9c f9cVar, Context context, boolean z) {
         super(context);
-        this.e = 90;
-        this.a = cybVar;
-        setOrientation(1);
-        mf0 mf0Var = new mf0(context);
-        this.b = mf0Var;
-        mf0Var.getImageReceiver().N(1);
-        mf0Var.getImageReceiver().M(1);
-        mf0Var.setOnClickListener(new pra(this, (byte) 25));
-        addView(mf0Var, l3f.t(90, 90, 17, 0, 9, 0, 9));
-        id6 id6Var = new id6(context, null);
-        this.c = id6Var;
-        id6Var.setTextSize(1, 20.0f);
-        id6Var.setGravity(17);
-        id6Var.setTypeface(bm.o());
-        id6Var.setTextAlignment(4);
-        addView(id6Var, l3f.t(-1, -2, 17, 48, 0, 48, 10));
-        id6 id6Var2 = new id6(context, null);
-        this.d = id6Var2;
-        id6Var2.setTextSize(1, 14.0f);
-        id6Var2.setGravity(17);
-        id6Var2.setTextAlignment(4);
-        addView(id6Var2, l3f.t(-1, -2, 17, 48, 0, 48, 17));
-        updateColors();
+        this.h = f9cVar;
+        this.f = z;
+        Paint paint = new Paint(3);
+        this.c = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        Paint paint2 = new Paint(3);
+        this.d = paint2;
+        ColorMatrix colorMatrix = new ColorMatrix();
+        cm.i(colorMatrix, 0.4f);
+        cm.o2(colorMatrix, 0.65f);
+        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        this.e = new xpa(f9cVar.a);
     }
 
-    public final void a(CharSequence charSequence, CharSequence charSequence2) {
-        id6 id6Var = this.c;
-        id6Var.setText(charSequence);
-        id6Var.setVisibility(0);
-        id6 id6Var2 = this.d;
-        id6Var2.setText(charSequence2);
-        id6Var2.setMaxWidth(xm5.a(charSequence2, id6Var2.getPaint()));
-        id6Var2.requestLayout();
-        updateColors();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.f) {
+            RectF rectF = cm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v18.d4, 31);
+            f9c f9cVar = this.h;
+            v8c v8cVar = f9cVar.C0;
+            xpa xpaVar = this.e;
+            j6c.G1(this, v8cVar, xpaVar);
+            v8c v8cVar2 = f9cVar.C0;
+            float f = 1.0f;
+            if (v8cVar2 != null && (v8cVar2.getBackground() instanceof rt7) && f9cVar.q1 < 0.0f) {
+                f = 0.33f;
+            }
+            Paint paint = this.d;
+            xpaVar.a(paint, f);
+            canvas2.drawRect(rectF, paint);
+            if (f9cVar.R1) {
+                float f2 = f9cVar.s1;
+                if (f2 > 0.0f) {
+                    canvas2.drawColor(lq2.o(-16777216, (int) (f2 * 255.0f * f9cVar.t1)));
+                }
+            }
+            canvas2.save();
+            LinearGradient linearGradient = this.a;
+            Paint paint2 = this.c;
+            if (linearGradient == null || this.b != getHeight()) {
+                int height = getHeight();
+                this.b = height;
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.a = linearGradient2;
+                paint2.setShader(linearGradient2);
+            }
+            canvas2.drawRect(rectF, paint2);
+            canvas2.restore();
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
     }
 
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.Rc));
-        hashSet.add(Integer.valueOf(gyb.v6));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setEmoji(int i) {
-        if (this.f != i) {
-            this.f = i;
-            gb9 gb9Var = new gb9(i, bm.M(90.0f), bm.M(90.0f));
-            mf0 mf0Var = this.b;
-            mf0Var.setImageDrawable(gb9Var);
-            mf0Var.getImageReceiver().M(2);
+        super.onMeasure(i, i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getMeasuredWidth() > cm.M(420.0f)) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(cm.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
+            }
         }
-    }
-
-    public void setEmojiSize(int i) {
-        if (this.e != i) {
-            this.e = i;
-            updateColors();
-        }
-    }
-
-    public void setEmojiStatic(int i) {
-        if (this.f != i) {
-            mf0 mf0Var = this.b;
-            mf0Var.c();
-            this.f = i;
-            mf0Var.setImageResource(i);
-        }
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c.setVisibility(8);
-        id6 id6Var = this.d;
-        id6Var.setText(charSequence);
-        id6Var.setMaxWidth(xm5.a(charSequence, id6Var.getPaint()));
-        id6Var.requestLayout();
-        updateColors();
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        int i = gyb.A6;
-        cyb cybVar = this.a;
-        int u0 = gyb.u0(i, cybVar);
-        id6 id6Var = this.c;
-        id6Var.setTextColor(u0);
-        int i2 = gyb.Rc;
-        id6Var.setLinkTextColor(gyb.u0(i2, cybVar));
-        if (id6Var.getVisibility() != 0) {
-            i = gyb.v6;
-        }
-        int u02 = gyb.u0(i, cybVar);
-        id6 id6Var2 = this.d;
-        id6Var2.setTextColor(u02);
-        id6Var2.setLinkTextColor(gyb.u0(i2, cybVar));
-        int i3 = this.e;
-        this.b.setLayoutParams(l3f.t(i3, i3, 17, 0, id6Var.getVisibility() == 0 ? 0 : 9, 0, 9));
     }
 }

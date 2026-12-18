@@ -1,9 +1,51 @@
 // default package
 
-import android.os.IInterface;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface lr5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class lr5 extends View implements gs4 {
+    public final jo a;
+
+    public lr5(Activity activity) {
+        super(activity);
+        jo joVar = new jo(true, true, true);
+        this.a = joVar;
+        joVar.n(0.35f, 300L, i83.h);
+        joVar.u(-1);
+        joVar.w(cm.M(14.0f));
+        joVar.s(cm.M(1.4f), cm.M(0.4f), 1275068416);
+        joVar.b = 1;
+        joVar.setCallback(this);
+        joVar.N = cm.q.x;
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        jo joVar = this.a;
+        joVar.setBounds(0, 0, width, height);
+        joVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
+    }
+
+    @Override // gs4
+    public void setInvert(float f) {
+        this.a.u(lq2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
+    }
 }

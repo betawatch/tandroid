@@ -1,33 +1,55 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class h46 {
-    public static final h46 a;
-    public static final h46 b;
-    public static final h46 c;
-    public static final h46 d;
-    public static final /* synthetic */ h46[] e;
+public final /* synthetic */ class h46 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ an9 h;
 
-    static {
-        h46 h46Var = new h46("STATE_FULLY_HIDDEN", 0);
-        a = h46Var;
-        h46 h46Var2 = new h46("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = h46Var2;
-        h46 h46Var3 = new h46("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = h46Var3;
-        h46 h46Var4 = new h46("STATE_FULLY_VISIBLE", 3);
-        d = h46Var4;
-        e = new h46[]{h46Var, h46Var2, h46Var3, h46Var4};
+    public /* synthetic */ h46(an9 an9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = an9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    public static h46 valueOf(String str) {
-        return (h46) Enum.valueOf(h46.class, str);
-    }
-
-    public static h46[] values() {
-        return (h46[]) e.clone();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        f6c f6cVar;
+        byte b = this.a;
+        an9 an9Var = this.h;
+        switch (b) {
+            case 0:
+                r46 r46Var = ((m46) an9Var).c;
+                a2c.b(r46Var.getContext(), r46Var.a, -r46Var.Z1, this.b, this.c, this.d, this.e, this.f, r46Var.K0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((s79) an9Var).f;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                f6cVar = ((e) profileActivity).resourceProvider;
+                a2c.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, f6cVar);
+                break;
+            default:
+                m0b m0bVar = ((yya) an9Var).f;
+                a2c.b(m0bVar.getContext(), m0bVar.i1.getCurrentAccount(), m0bVar.a1, this.b, this.c, this.d, this.e, this.f, m0bVar.s1);
+                break;
+        }
     }
 }

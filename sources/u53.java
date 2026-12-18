@@ -1,36 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u53 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a53 b;
-    public final /* synthetic */ rz4 c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ u53(a53 a53Var, rz4 rz4Var, byte b) {
-        this.a = b;
-        this.b = a53Var;
-        this.c = rz4Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class u53 extends yqc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yqc.h(new u53());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        a53 a53Var = this.b;
-        switch (b) {
-            case 0:
-                a53Var.M(obj);
-                break;
-            case 1:
-                if (obj == null) {
-                    obj = new qz4("No provider data returned", (byte) 2);
-                }
-                a53Var.M(obj);
-                break;
-            default:
-                a53Var.M(obj);
-                break;
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        l3c l3cVar = (l3c) view;
+        l3cVar.c(zqcVar.m, zqcVar.o, !zqcVar.j);
+        h7b h7bVar = l3cVar.a;
+        if (zqcVar.m instanceof SpannableStringBuilder) {
+            h7bVar.setTextSize(1, 13.0f);
+            h7bVar.setTranslationY(cm.M(2.0f));
+            h7bVar.setTypeface(cm.q1("fonts/rmono.ttf"));
         }
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        l3c l3cVar = new l3c(f6cVar, context, true);
+        m7c.h(j6c.X5, f6cVar, l3cVar);
+        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
+        m7c.x(l3cVar, mutate, j6c.F6, f6cVar, PorterDuff.Mode.MULTIPLY);
+        l3cVar.setImage(mutate);
+        l3cVar.setImageClickListener(new wd1(this, context, l3cVar));
+        return l3cVar;
     }
 }

@@ -1,40 +1,71 @@
 // default package
 
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class af2 {
-    public TLRPC.GroupCallParticipant a;
-    public boolean b;
-    public float c;
+    public StaticLayout A;
+    public ym B;
+    public int C;
+    public int D;
+    public final /* synthetic */ bf2 E;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public int f;
+    public float g;
+    public float h;
+    public boolean i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public boolean o;
+    public StaticLayout p;
+    public y2c q;
+    public ym r;
+    public TLRPC.PollAnswer s;
+    public TLRPC.TodoItem t;
+    public boolean u;
+    public int v;
+    public w2a w;
+    public yw8 x;
+    public ld0 y;
+    public ImageReceiver z;
 
-    public af2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
-        this.a = groupCallParticipant;
-        this.b = z;
+    public af2(bf2 bf2Var) {
+        this.E = bf2Var;
     }
 
-    public final void a(int i, int i2, ze2 ze2Var) {
-        float f = i / i2;
-        if (this.c != f) {
-            this.c = f;
-            if (xf5.q5 || ze2Var.f.size() % 2 != 1) {
-                return;
-            }
-            ze2Var.D();
+    public final void a() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.H();
+        }
+        yw8 yw8Var = this.x;
+        if (yw8Var != null) {
+            yw8Var.b.a();
+            yw8Var.c.H();
+            yw8Var.I.d();
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.J();
         }
-        if (obj != null && af2.class == obj.getClass()) {
-            af2 af2Var = (af2) obj;
-            if (this.b == af2Var.b && db7.C1(this.a.peer) == db7.C1(af2Var.a.peer)) {
-                return true;
-            }
+        yw8 yw8Var = this.x;
+        if (yw8Var != null) {
+            yw8Var.b.b();
+            yw8Var.c.J();
+            yw8Var.I.e();
         }
-        return false;
     }
 }

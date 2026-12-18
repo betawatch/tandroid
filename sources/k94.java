@@ -1,38 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k94 implements ue6, v57 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class k94 {
+    public final String a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ k94(int i, zo8 zo8Var, zo8 zo8Var2) {
-        this.a = i;
-        this.b = zo8Var;
-        this.c = zo8Var2;
+    public k94(String str) {
+        if (str != null) {
+            this.a = str;
+        } else {
+            ild.c("name is null");
+            throw null;
+        }
     }
 
-    @Override // v57
-    public final void a(d37 d37Var, int i) {
-        ((z57) this.b).S(d37Var, i, this.a, (w57) this.c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof k94)) {
+            return false;
+        }
+        return this.a.equals(((k94) obj).a);
     }
 
-    @Override // ue6
-    public final void invoke(Object obj) {
-        zo8 zo8Var = (zo8) this.b;
-        zo8 zo8Var2 = (zo8) this.c;
-        yo8 yo8Var = (yo8) obj;
-        byte b = this.a;
-        yo8Var.h(b);
-        yo8Var.A(b, zo8Var, zo8Var2);
+    public final int hashCode() {
+        return this.a.hashCode() ^ 1000003;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ k94(z57 z57Var, int i, w57 w57Var) {
-        this.b = z57Var;
-        this.a = i;
-        this.c = w57Var;
+    public final String toString() {
+        return y40.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
     }
 }

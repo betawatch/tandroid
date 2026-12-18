@@ -1,17 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g26 extends vw4 implements lw4 {
-    public static final g26 a = new g26(3, i26.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.s;
 
-    @Override // lw4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = i26.c;
-        ((i26) obj).getClass();
-        if (obj3 instanceof js2) {
-            throw ((js2) obj3).a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class g26 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s b;
+
+    public /* synthetic */ g26(s sVar, byte b) {
+        this.a = b;
+        this.b = sVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        s sVar = this.b;
+        switch (b) {
+            case 0:
+                sVar.postDelayed(new b26(sVar, (byte) 2), 1500L);
+                break;
+            default:
+                if (animator == sVar.h0) {
+                    sVar.v();
+                    sVar.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        return obj3;
     }
 }

@@ -1,79 +1,66 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import java.util.Comparator;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class fb6 extends g03 implements rg3 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(fb6.class, "runningWorkers$volatile");
-    public static final /* synthetic */ long r = cy.a.objectFieldOffset(fb6.class.getDeclaredField("runningWorkers$volatile"));
-    public final /* synthetic */ rg3 c;
-    public final g03 d;
-    public final int e;
-    public final sk6 f;
-    public final Object h;
-    private volatile /* synthetic */ int runningWorkers$volatile;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fb6 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ln6 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fb6(g03 g03Var, int i) {
-        rg3 rg3Var = g03Var instanceof rg3 ? (rg3) g03Var : null;
-        this.c = rg3Var == null ? xd3.a : rg3Var;
-        this.d = g03Var;
-        this.e = i;
-        this.f = new sk6();
-        this.h = new Object();
+    public /* synthetic */ fb6(ln6 ln6Var, byte b) {
+        this.a = b;
+        this.b = ln6Var;
     }
 
-    @Override // rg3
-    public final es3 a(long j, z2c z2cVar, d03 d03Var) {
-        return this.c.a(j, z2cVar, d03Var);
-    }
-
-    @Override // rg3
-    public final void b(long j, jc1 jc1Var) {
-        this.c.b(j, jc1Var);
-    }
-
-    @Override // g03
-    public final void c(d03 d03Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = cy.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        ln6 ln6Var = this.b;
+        ln6 ln6Var2 = (ln6) obj;
+        ln6 ln6Var3 = (ln6) obj2;
+        switch (b) {
+            case 0:
+                if (ln6Var2 != ln6Var) {
+                    if (ln6Var3 != ln6Var) {
+                        int i = ln6Var2.k;
+                        int i2 = ln6Var3.k;
+                        if (i == i2) {
+                            break;
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    break;
                 }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable f = f();
-                if (f != null) {
-                    this.d.c(this, new p1e((Object) this, (Object) f, false, (byte) 6));
+                break;
+            default:
+                if (ln6Var2 != ln6Var) {
+                    if (ln6Var3 != ln6Var) {
+                        List list = boc.R;
+                        int indexOf = list.indexOf(ln6Var2.f);
+                        int indexOf2 = list.indexOf(ln6Var3.f);
+                        if (indexOf >= 0) {
+                            if (indexOf2 >= 0) {
+                                break;
+                            }
+                        } else if (indexOf2 < 0) {
+                            int i3 = ln6Var2.k;
+                            int i4 = ln6Var3.k;
+                            if (i3 == i4) {
+                                break;
+                            } else if (i3 <= i4) {
+                                if (i3 >= i4) {
+                                }
+                            }
+                        }
+                    }
+                    break;
                 }
-            }
+                break;
         }
-    }
-
-    public final Runnable f() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable != null) {
-                return runnable;
-            }
-            synchronized (this.h) {
-                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                atomicIntegerFieldUpdater.decrementAndGet(this);
-                if (this.f.c() == 0) {
-                    return null;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-            }
-        }
-    }
-
-    @Override // g03
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+        return -1;
     }
 }

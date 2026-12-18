@@ -1,224 +1,53 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.CheckBox;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public abstract class f6d extends FrameLayout implements zxb {
-    public int a;
-    public boolean b;
-    public final e6d[] c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Drawable w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f6d implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
 
-    public f6d(Context context, int i) {
-        super(context);
-        this.b = true;
-        this.d = (byte) 3;
-        this.c = new e6d[i];
-        final int i2 = 0;
-        while (true) {
-            e6d[] e6dVarArr = this.c;
-            if (i2 >= e6dVarArr.length) {
-                Paint paint = new Paint();
-                this.n = paint;
-                paint.setColor(855638016);
-                this.r = new Paint(1);
-                this.w = o40.e(context, R.drawable.background_selected);
-                Paint paint2 = new Paint();
-                this.s = paint2;
-                paint2.setColor(gyb.v0(null, gyb.ui, false));
-                return;
-            }
-            final e6d e6dVar = new e6d(this, context);
-            e6dVarArr[i2] = e6dVar;
-            e6dVar.setClipToOutline(true);
-            addView(e6dVar);
-            e6dVar.setOnClickListener(new ue((Object) this, (Object) e6dVar, i2, (byte) 22));
-            e6dVar.setOnLongClickListener(new View.OnLongClickListener() { // from class: d6d
-                @Override // android.view.View.OnLongClickListener
-                public final boolean onLongClick(View view) {
-                    int i3 = i2;
-                    return f6d.this.b(e6dVar.h, i3);
-                }
-            });
-            i2++;
-        }
+    public /* synthetic */ f6d(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    public abstract void a(int i, Object obj);
-
-    public boolean b(Object obj, int i) {
-        return false;
-    }
-
-    public final void c(int i, boolean z, boolean z2) {
-        e6d e6dVar = this.c[i];
-        vc0 vc0Var = e6dVar.a;
-        CheckBox checkBox = e6dVar.c;
-        if (checkBox.getVisibility() != 0) {
-            checkBox.setVisibility(0);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                break;
+            case 1:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                break;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                break;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                break;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                break;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                break;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                break;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                break;
+            default:
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                break;
         }
-        checkBox.b(z, z2);
-        AnimatorSet animatorSet = e6dVar.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            e6dVar.f = null;
-        }
-        if (z2) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            e6dVar.f = animatorSet2;
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(vc0Var, "scaleX", z ? 0.8875f : 1.0f), ObjectAnimator.ofFloat(vc0Var, "scaleY", z ? 0.8875f : 1.0f));
-            e6dVar.f.setDuration(200L);
-            e6dVar.f.addListener(new kaa((byte) 15, e6dVar, z));
-            e6dVar.f.start();
-        } else {
-            vc0Var.setScaleX(z ? 0.8875f : 1.0f);
-            vc0Var.setScaleY(z ? 0.8875f : 1.0f);
-        }
-        e6dVar.invalidate();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        int i2 = 0;
-        while (true) {
-            e6d[] e6dVarArr = this.c;
-            if (i2 >= e6dVarArr.length) {
-                return;
-            }
-            ksc kscVar = null;
-            if ((z || z2) && (i2 == 0 || i2 == i - 1)) {
-                e6d e6dVar = e6dVarArr[i2];
-                int M = bm.M(16.0f);
-                boolean z5 = i2 == 0;
-                boolean z6 = i2 == i + (-1);
-                sj sjVar = lsc.a;
-                if ((z5 || z6) && (z || z2)) {
-                    z3 = z;
-                    z4 = z2;
-                    kscVar = new ksc(M, z5, z3, z6, z4);
-                } else {
-                    z3 = z;
-                    z4 = z2;
-                }
-                e6dVar.setOutlineProvider(kscVar);
-            } else {
-                e6dVarArr[i2].setOutlineProvider(null);
-                z3 = z;
-                z4 = z2;
-            }
-            e6dVarArr[i2].setVisibility(i2 < i ? 0 : 8);
-            e6dVarArr[i2].clearAnimation();
-            i2++;
-            z = z3;
-            z2 = z4;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void e(Object obj, int i, int i2, Object obj2) {
-        this.h = i;
-        e6d[] e6dVarArr = this.c;
-        if (obj == null) {
-            e6dVarArr[i2].setVisibility(8);
-            e6dVarArr[i2].clearAnimation();
-        } else {
-            e6dVarArr[i2].setVisibility(0);
-            e6dVarArr[i2].a(obj, obj2);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        for (int i = 0; i < this.d; i++) {
-            this.c[i].invalidate();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.d == 1) {
-            super.onLayout(z, i, i2, i3, i4);
-            return;
-        }
-        int M = bm.M(12.0f);
-        int M2 = this.e ? bm.M(12.0f) : 0;
-        for (int i5 = 0; i5 < this.d; i5++) {
-            e6d[] e6dVarArr = this.c;
-            int measuredWidth = e6dVarArr[i5].getMeasuredWidth();
-            e6d e6dVar = e6dVarArr[i5];
-            e6dVar.layout(M, M2, M + measuredWidth, e6dVar.getMeasuredHeight() + M2);
-            M = ss9.v(3.0f, measuredWidth, M);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = 0;
-        if (this.d == 1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(3.0f) + this.a, TLObject.FLAG_30));
-            setPadding(0, 0, 0, bm.M(3.0f));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - bm.M(ds1.l(this.d, 1, 3, 24));
-        int i4 = M / this.d;
-        boolean z = this.h;
-        int M2 = (z == 0 || z == 2 || z == 3) ? bm.M(180.0f) : i4;
-        setMeasuredDimension(size, bm.M(this.f ? 12.0f : 3.0f) + (this.e ? bm.M(12.0f) : 0) + M2);
-        while (true) {
-            byte b = this.d;
-            if (i3 >= b) {
-                return;
-            }
-            this.c[i3].measure(View.MeasureSpec.makeMeasureSpec(i3 == b + (-1) ? M : i4, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30));
-            M -= i4;
-            i3++;
-        }
-    }
-
-    public void setSize(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        try {
-            this.s.setColor(gyb.v0(null, gyb.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
-        }
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

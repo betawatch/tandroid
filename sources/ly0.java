@@ -1,77 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.r;
+import android.content.Context;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ly0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class ly0 extends nx0 {
+    public final /* synthetic */ byte X0;
+    public final /* synthetic */ Object Y0;
 
-    public /* synthetic */ ly0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ly0(Object obj, Context context, f6c f6cVar, int i, byte b) {
+        super(i, f6cVar, context, true);
+        this.X0 = b;
+        this.Y0 = obj;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
+    @Override // nx0
+    public final void B(boolean z, String str) {
+        switch (this.X0) {
+            case 0:
+                ty0 ty0Var = (ty0) this.Y0;
+                Paint paint = ty0Var.U;
+                if (z) {
+                    ty0Var.j();
+                    ty0Var.c1.a(ty0Var.o() ? ty0Var.A0.e : muc.r(ep7.s1(ty0Var.L).X1(Long.valueOf(ty0Var.M))), str);
+                    ty0Var.c1.b(cm.B(paint.getColor()) <= 0.721f, false);
+                    ty0Var.c1.setBackgroundColor(paint.getColor());
+                    ty0Var.b1 = str;
+                }
+                bx bxVar = ty0Var.c1;
+                ty0Var.a1 = z;
+                cm.W3(bxVar, z, 1.0f, true, false);
+                invalidate();
+                break;
+        }
+    }
+
+    @Override // nx0
+    public final void H(ix0 ix0Var) {
+        byte b = this.X0;
+        Object obj = this.Y0;
         switch (b) {
             case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ((vy0) obj).s0(i2, intValue, intValue);
-                break;
-            case 1:
-                mx3 mx3Var = (mx3) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mx3Var.d.setTranslationY(floatValue);
-                float f = 1.0f - (floatValue / i2);
-                mx3Var.V = f;
-                if (i2 > 0 && ((i = mx3Var.L) == 2 || i == 3)) {
-                    mx3Var.d.setAlpha(f);
+                ty0 ty0Var = (ty0) obj;
+                ty0Var.x.setWebView(ix0Var);
+                tt0 tt0Var = ty0Var.G0;
+                if (tt0Var != null) {
+                    tt0Var.k = ix0Var;
                 }
-                mx3Var.c();
-                break;
-            case 2:
-                r rVar = (r) obj;
-                if (i2 == rVar.v0) {
-                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                    if (floatValue2 >= 0.5f) {
-                        floatValue2 -= 1.0f;
-                    }
-                    rVar.y.setRotationY(floatValue2 * 180.0f);
-                    break;
-                }
-                break;
-            case 3:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                kf9 kf9Var = (kf9) ((e52) obj).d;
-                kf9Var.b.put(i2, f2);
-                kf9Var.d = true;
-                kf9Var.a.invalidate();
-                break;
-            case 4:
-                fza fzaVar = (fza) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fzaVar.n = floatValue3;
-                fzaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                fzaVar.p = true;
-                fzaVar.invalidateSelf();
+                ty0Var.r0.setWebView(ix0Var);
+                ty0Var.K();
                 break;
             default:
-                yd2 yd2Var = (yd2) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().f1() == i2) {
-                    yd2Var.setSelectedBackgroundProgress(floatValue4);
-                    break;
-                }
+                ((x42) obj).a0.setWebView(ix0Var);
                 break;
+        }
+    }
+
+    @Override // nx0
+    public final void I(ix0 ix0Var) {
+        switch (this.X0) {
+            case 0:
+                ty0 ty0Var = (ty0) this.Y0;
+                tt0 tt0Var = ty0Var.G0;
+                if (tt0Var != null && tt0Var.k == ix0Var) {
+                    tt0Var.k = null;
+                    tt0Var.b();
+                }
+                ty0Var.r0.setWebView(null);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.X0) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    x42 x42Var = (x42) this.Y0;
+                    if (!x42Var.f0) {
+                        x42Var.f0 = true;
+                        x42Var.M.O();
+                    }
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

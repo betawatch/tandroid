@@ -1,22 +1,23 @@
 // default package
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class eya implements Spatializer$OnSpatializerStateChangedListener {
-    public final /* synthetic */ Runnable a;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class eya extends FragmentContextView {
+    public final /* synthetic */ m0b a1;
 
-    public eya(Runnable runnable) {
-        this.a = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eya(m0b m0bVar, Context context, e eVar, m0b m0bVar2, f6c f6cVar) {
+        super(context, eVar, m0bVar2, false, f6cVar);
+        this.a1 = m0bVar;
     }
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
-    }
-
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        m0b m0bVar = this.a1;
+        m0bVar.G0.j(m0bVar.H0, i == 0, true);
     }
 }

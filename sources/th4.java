@@ -1,165 +1,117 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class th4 extends qb6 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final gg9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
-    public int S;
-    public final boolean T;
+public final class th4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final rh4 f;
+    public String g;
+    public String h;
+    public Integer i;
+    public final int j;
+    public long k;
+    public int l;
 
-    public th4(int i, int i2, gg9 gg9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = gg9Var;
-        this.M = i;
+    public th4(long j, long j2, int i, String str, String str2, String str3, rh4 rh4Var, int i2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.d = i;
+        this.g = str;
+        this.h = str2;
+        this.e = str3;
+        this.f = rh4Var;
+        this.j = i2;
+        this.c = j3;
     }
 
-    @Override // sg9
-    public final void O(View view) {
-        if (this.T) {
-            gg9 gg9Var = this.N;
-            View H = gg9Var.H(view);
-            if ((H == null ? null : gg9Var.V(H)).b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((tg9) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
-        }
-        super.O(view);
-    }
-
-    @Override // sg9
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // sg9
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // sg9
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // sg9
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // sg9
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // sg9
-    public final void Y() {
-        o1();
-    }
-
-    @Override // sg9
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override // sg9
-    public final void c0(yj2 yj2Var, eh9 eh9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
-        }
-        super.c0(yj2Var, eh9Var, i, i2);
-    }
-
-    @Override // qb6, sg9
-    public final boolean e() {
-        return this.Q;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void o1() {
-        gg9 gg9Var;
-        lg9 adapter;
-        if (this.K <= 0 || (adapter = (gg9Var = this.N).getAdapter()) == null) {
-            return;
-        }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            hh9 hh9Var = (hh9) sparseArray.get(d, null);
-            if (hh9Var == null) {
-                hh9Var = adapter.a(gg9Var, d);
-                View view = hh9Var.a;
-                sparseArray.put(d, hh9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
-                }
-            }
-            View view2 = hh9Var.a;
-            if (this.P) {
-                adapter.t(hh9Var, i3);
-            }
-            tg9 tg9Var = (tg9) view2.getLayoutParams();
-            view2.measure(sg9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) tg9Var).leftMargin + ((ViewGroup.MarginLayoutParams) tg9Var).rightMargin, ((ViewGroup.MarginLayoutParams) tg9Var).width), sg9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) tg9Var).topMargin + ((ViewGroup.MarginLayoutParams) tg9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) tg9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (!z) {
-                if (i >= i4) {
-                    break;
-                }
-            } else {
-                if (i >= i4 + i2) {
-                    break;
-                }
-            }
-        }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - gg9Var.getPaddingBottom()) + i2);
+    public static th4 a(String str) {
+        rh4 rh4Var;
+        String[] split = str.split("\t");
+        Long valueOf = split[6].equals("null") ? null : Long.valueOf(split[6]);
+        long parseLong = Long.parseLong(split[0]);
+        long parseLong2 = Long.parseLong(split[1]);
+        int parseInt = Integer.parseInt(split[2]);
+        String str2 = split[3];
+        String str3 = split[4];
+        String str4 = str3.equals("null") ? null : str3;
+        String str5 = split[5];
+        if (valueOf == null && split[8].equals("null")) {
+            rh4Var = null;
         } else {
-            this.J = Math.max(i5, (i6 - this.M) - gg9Var.getPaddingBottom());
+            int parseInt2 = Integer.parseInt(split[7]);
+            String str6 = split[8];
+            if (str6.equals("null")) {
+                str6 = null;
+            }
+            rh4Var = new rh4(valueOf, parseInt2, str6);
         }
+        th4 th4Var = new th4(parseLong, parseLong2, parseInt, str2, str4, str5, rh4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
+        th4Var.i = split[9].equals("null") ? null : Integer.valueOf(split[9]);
+        th4Var.k = Long.parseLong(split[12]);
+        th4Var.l = Integer.parseInt(split[13]);
+        return th4Var;
     }
 
-    public th4(int i, gg9 gg9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = gg9Var;
-        this.M = i;
+    public final String b() {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append("\t");
+        sb.append(this.b);
+        sb.append("\t");
+        sb.append(this.d);
+        sb.append("\t");
+        sb.append(this.g);
+        sb.append("\t");
+        sb.append(this.h);
+        sb.append("\t");
+        sb.append(this.e);
+        sb.append("\t");
+        rh4 rh4Var = this.f;
+        if (rh4Var == null) {
+            str = "null\t0\tnull";
+        } else {
+            str = rh4Var.a + "\t" + rh4Var.b + "\t" + rh4Var.c;
+        }
+        sb.append(str);
+        sb.append("\t");
+        sb.append(this.i);
+        sb.append("\t");
+        sb.append(this.j);
+        sb.append("\t");
+        sb.append(this.c);
+        sb.append("\t");
+        sb.append(this.k);
+        sb.append("\t");
+        sb.append(this.l);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.g);
+        String str = "";
+        sb.append(this.h != null ? y40.k(new StringBuilder("("), this.h, ")") : "");
+        sb.append(" ");
+        sb.append(-this.a);
+        sb.append(":");
+        sb.append(this.d);
+        sb.append(" ");
+        sb.append(this.e);
+        sb.append(" ");
+        Object obj = this.f;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        if (this.i != null) {
+            str = " " + this.i + "ms";
+        }
+        sb.append(str);
+        return sb.toString();
     }
 }

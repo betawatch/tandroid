@@ -1,180 +1,90 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityManager;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qd4 extends TextView implements zxb {
-    public om a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public ValueAnimator e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public int s;
-    public final /* synthetic */ vd4 w;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qd4 extends uu6 {
+    public final /* synthetic */ rd4 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qd4(vd4 vd4Var, Context context) {
-        super(context);
-        this.w = vd4Var;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new RectF();
-        this.h = -1.0f;
-        int M = bm.M(14.0f);
-        int p1 = gyb.p1(0.25f, gyb.u0(gyb.h6, vd4Var.a));
-        setForeground(gyb.g0(M, M, M, M, 0, p1, p1));
+    public qd4(rd4 rd4Var) {
+        super((byte) 2);
+        this.e = rd4Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && isSelected() == z) {
-            return;
-        }
-        setSelected(z);
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!z2) {
-            this.f = z ? 1.0f : 0.0f;
-            b();
-            invalidate();
-        } else {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f, z ? 1.0f : 0.0f);
-            this.e = ofFloat;
-            ofFloat.setDuration(280L);
-            this.e.setInterpolator(f73.h);
-            this.e.addUpdateListener(new nd4((Object) this, (byte) 2));
-            this.e.start();
-        }
+    @Override // uu6
+    public final v4 Y(int i) {
+        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
     }
 
-    public final void b() {
-        this.r = true;
-        int i = gyb.h6;
-        cyb cybVar = this.w.a;
-        int f = hp2.f(this.f, gyb.u0(i, cybVar), gyb.u0(gyb.Bi, cybVar));
-        if (getCurrentTextColor() != f) {
-            setTextColor(f);
+    @Override // uu6
+    public final v4 Z(int i) {
+        rd4 rd4Var = this.e;
+        int i2 = i == 2 ? rd4Var.k : rd4Var.l;
+        if (i2 == Integer.MIN_VALUE) {
+            return null;
         }
+        return Y(i2);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        om omVar = this.a;
-        if (omVar != null) {
-            omVar.a();
+    @Override // uu6
+    public final boolean e0(int i, int i2, Bundle bundle) {
+        int i3;
+        int i4;
+        rd4 rd4Var = this.e;
+        View view = rd4Var.i;
+        if (i == -1) {
+            WeakHashMap weakHashMap = c2d.a;
+            return view.performAccessibilityAction(i2, bundle);
         }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.f = isSelected() ? 1.0f : 0.0f;
-        b();
-        om omVar = this.a;
-        if (omVar != null) {
-            omVar.b();
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = gyb.h6;
-        cyb cybVar = this.w.a;
-        int u0 = gyb.u0(i, cybVar);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, width, height);
-        this.c.rewind();
-        Path path = this.c;
-        float M = bm.M(14.0f);
-        float M2 = bm.M(14.0f);
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, M, M2, direction);
-        canvas.save();
-        canvas.clipPath(this.c);
-        int p1 = gyb.p1(0.1f, u0);
-        Paint paint = this.b;
-        paint.setColor(p1);
-        canvas.drawRect(rectF, paint);
-        if (this.f > 0.0f) {
-            float f = this.h;
-            if (f < 0.0f) {
-                f = getWidth() / 2.0f;
+        if (i2 != 1) {
+            if (i2 == 2) {
+                if (rd4Var.l != i) {
+                    return false;
+                }
+                rd4Var.l = TLObject.FLAG_31;
+                rd4Var.m(i, 8);
+                return true;
             }
-            float height2 = this.h < 0.0f ? getHeight() / 2.0f : this.n;
-            float hypot = (float) Math.hypot(Math.max(f, getWidth() - f), Math.max(height2, getHeight() - height2));
-            this.c.rewind();
-            this.c.addCircle(f, height2, hypot * this.f, direction);
-            canvas.clipPath(this.c);
-            paint.setColor(gyb.u0(gyb.xi, cybVar));
-            canvas.drawRect(rectF, paint);
-        }
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(isSelected());
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.h = motionEvent.getX();
-            this.n = motionEvent.getY();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // zxb
-    public final void updateColors() {
-        try {
-            if (this.r) {
-                b();
+            if (i2 != 64) {
+                if (i2 != 128) {
+                    return rd4Var.k(i, i2);
+                }
+                if (rd4Var.k != i) {
+                    return false;
+                }
+                rd4Var.k = TLObject.FLAG_31;
+                view.invalidate();
+                rd4Var.m(i, 65536);
+                return true;
             }
-            int p1 = gyb.p1(0.25f, gyb.u0(gyb.h6, this.w.a));
-            if (p1 != this.s) {
-                this.s = p1;
-                gyb.F1(getForeground(), p1, true);
+            AccessibilityManager accessibilityManager = rd4Var.h;
+            if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = rd4Var.k) != i) {
+                if (i4 != Integer.MIN_VALUE) {
+                    rd4Var.k = TLObject.FLAG_31;
+                    view.invalidate();
+                    rd4Var.m(i4, 65536);
+                }
+                rd4Var.k = i;
+                view.invalidate();
+                rd4Var.m(i, 32768);
+                return true;
             }
-            invalidate();
-        } catch (Exception e) {
-            cg4.g(e, true);
+        } else if ((view.isFocused() || view.requestFocus()) && (i3 = rd4Var.l) != i) {
+            if (i3 != Integer.MIN_VALUE) {
+                rd4Var.l = TLObject.FLAG_31;
+                rd4Var.m(i3, 8);
+            }
+            rd4Var.l = i;
+            rd4Var.m(i, 8);
+            return true;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
-    }
-
-    @Override // zxb
-    public final void addColorKeys(HashSet hashSet) {
+        return false;
     }
 }

@@ -1,149 +1,57 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class ru8 extends nu6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class ru8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public ux8 f;
-    public tx8 g;
-    public int h;
-
-    public ru8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public ru8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i5 + i3 > i || i6 + i4 > i2) {
+            nn6.k("Crop rectangle does not fit within image data.");
+            throw null;
+        }
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    public final void a() {
-        ux8 ux8Var = this.f;
-        if (ux8Var == null || this.g != null) {
-            return;
+    @Override // nu6
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
         }
-        ArrayList arrayList = ux8Var.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            tx8 tx8Var = (tx8) obj;
-            String str = ((sx8) tx8Var.b.b.get(0)).d;
-            int i2 = this.a.months;
-            if (i2 != 12) {
-                Locale locale = Locale.ROOT;
-                if (str.equals("P" + i2 + "M")) {
-                    this.g = tx8Var;
-                    return;
-                }
-            } else if (str.equals("P1Y")) {
-                this.g = tx8Var;
-                return;
-            }
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i == i3) {
+            System.arraycopy(null, i5, bArr, 0, i4);
+            throw null;
         }
+        if (i2 <= 0) {
+            return bArr;
+        }
+        System.arraycopy(null, i5, bArr, 0, i);
+        throw null;
     }
 
-    public final String b() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.currency;
+    @Override // nu6
+    public final byte[] b(int i, byte[] bArr) {
+        if (i < 0 || i >= this.b) {
+            throw new IllegalArgumentException(le9.l(i, "Requested row is outside the image: "));
         }
-        if (this.f == null) {
-            return "";
+        int i2 = this.a;
+        if (bArr == null || bArr.length < i2) {
+            bArr = new byte[i2];
         }
-        a();
-        tx8 tx8Var = this.g;
-        return tx8Var == null ? "" : ((sx8) tx8Var.b.b.get(0)).c;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public final String d() {
-        if (o21.b() || this.a.store_product == null) {
-            return mj0.h().e(g(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        mj0.h();
-        return mj0.f(b(), 6, g(), false);
-    }
-
-    public final String e() {
-        if (o21.b() || this.a.store_product == null) {
-            return mj0.h().e(h(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        mj0.h();
-        return mj0.f(b(), 6, h(), false);
-    }
-
-    public final String f() {
-        if (o21.b() || this.a.store_product == null) {
-            return mj0.h().e(i(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        mj0.h();
-        return mj0.f(b(), 6, i(), false);
-    }
-
-    public final long g() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.amount;
-        }
-        if (this.f == null) {
-            return 0L;
-        }
-        a();
-        tx8 tx8Var = this.g;
-        if (tx8Var == null) {
-            return 0L;
-        }
-        return ((sx8) tx8Var.b.b.get(0)).b;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
+        System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+        throw null;
     }
 }

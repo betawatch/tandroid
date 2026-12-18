@@ -1,28 +1,53 @@
 // default package
 
-import android.os.Parcel;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class ks2 extends pg3 {
+    public final /* synthetic */ ls2 F;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public class ks2 extends RuntimeException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ks2(String str, Parcel parcel) {
-        super(r2.toString());
-        int dataPosition = parcel.dataPosition();
-        int dataSize = parcel.dataSize();
-        int length = str.length();
-        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
-        sb.append(str);
-        sb.append(" Parcel: pos=");
-        sb.append(dataPosition);
-        sb.append(" size=");
-        sb.append(dataSize);
+    public ks2(ls2 ls2Var) {
+        this.F = ls2Var;
     }
 
-    public ks2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override // pg3
+    public final void M() {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+    }
+
+    @Override // pg3
+    public final void O() {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+    }
+
+    @Override // pg3
+    public final void P(co9 co9Var) {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+        ls2Var.d.invalidate();
+    }
+
+    @Override // pg3
+    public final void Q() {
+        ls2 ls2Var = this.F;
+        ns2 ns2Var = ls2Var.f;
+        int i = ns2.O1;
+        ns2Var.b.invalidate();
+        ls2Var.c.invalidate();
+    }
+
+    @Override // r3b
+    public final boolean t(co9 co9Var) {
+        return true;
     }
 }

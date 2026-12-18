@@ -2,51 +2,42 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class u3d implements cnc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class u3d extends x3d {
+    public boolean a = false;
+    public int b = 0;
+    public final /* synthetic */ v3d c;
 
-    public /* synthetic */ u3d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public u3d(v3d v3dVar) {
+        this.c = v3dVar;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        vjc vjcVar;
-        byte b;
-        byte b2 = this.a;
-        Object obj2 = this.b;
-        switch (b2) {
-            case 0:
-                v3d v3dVar = (v3d) obj2;
-                byte b3 = ((Integer) obj).intValue() == 0 ? (byte) 12 : (byte) 24;
-                if (v3dVar.a != b3) {
-                    v3dVar.a = b3;
-                    v3dVar.a0(v3dVar.getParentActivity());
-                    v3dVar.e0();
-                    v3dVar.h.setText(v3dVar.s != null ? ki6.V(null, null, 2131742645, Integer.valueOf(b3)) : ki6.V(null, null, 2131742643, Integer.valueOf(b3)));
-                    break;
-                }
-                break;
-            case 1:
-                o8d o8dVar = (o8d) obj2;
-                o8dVar.r = ((ArrayList) obj).size();
-                za zaVar = o8dVar.a;
-                if (zaVar != null && (vjcVar = zaVar.h3) != null && zaVar.H) {
-                    vjcVar.O(true);
-                    break;
-                }
-                break;
-            default:
-                zdd zddVar = (zdd) obj2;
-                if (((h46) obj) == h46.d && ((b = zddVar.s) == 2 || b == 3)) {
-                    zddVar.s = (byte) 1;
-                }
-                zddVar.h.run();
-                break;
+    @Override // x3d, w3d
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        x3d x3dVar = (x3d) this.c.e;
+        if (x3dVar != null) {
+            x3dVar.b();
+        }
+    }
+
+    @Override // w3d
+    public final void c() {
+        int i = this.b + 1;
+        this.b = i;
+        v3d v3dVar = this.c;
+        if (i == ((ArrayList) v3dVar.c).size()) {
+            x3d x3dVar = (x3d) v3dVar.e;
+            if (x3dVar != null) {
+                x3dVar.c();
+            }
+            this.b = 0;
+            this.a = false;
+            v3dVar.b = false;
         }
     }
 }

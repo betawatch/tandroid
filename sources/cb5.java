@@ -1,49 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class cb5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ eb5 c;
-    public final /* synthetic */ jr7 d;
+import android.location.Location;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
-    public /* synthetic */ cb5(boolean[] zArr, eb5 eb5Var, jr7 jr7Var, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cb5 implements OnCompleteListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lx2 b;
+
+    public /* synthetic */ cb5(lx2 lx2Var, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = eb5Var;
-        this.d = jr7Var;
+        this.b = lx2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
         byte b = this.a;
-        jr7 jr7Var = this.d;
-        eb5 eb5Var = this.c;
-        boolean[] zArr = this.b;
+        lx2 lx2Var = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    if (!eb5Var.m) {
-                        jr7Var.dismiss();
-                        break;
-                    } else {
-                        bm.g3(this, 1000L);
-                        break;
-                    }
+                if (task.getException() == null) {
+                    lx2Var.accept((Location) task.getResult());
+                    break;
                 }
                 break;
             default:
-                if (!zArr[0]) {
-                    if (!eb5Var.m) {
-                        jr7Var.dismiss();
-                        break;
+                try {
+                    task.getResult(cp.class);
+                    lx2Var.accept(0);
+                    break;
+                } catch (cp e) {
+                    int statusCode = e.getStatusCode();
+                    if (statusCode == 6) {
+                        lx2Var.accept(1);
+                        return;
                     } else {
-                        bm.g3(this, 1000L);
-                        break;
+                        if (statusCode == 8502) {
+                            lx2Var.accept(2);
+                            return;
+                        }
+                        return;
                     }
                 }
-                break;
         }
     }
 }

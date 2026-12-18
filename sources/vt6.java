@@ -1,66 +1,69 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class vt6 implements Handler.Callback {
-    public final Handler a;
-    public final /* synthetic */ wt6 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class vt6 extends View implements c6c {
+    public final TextPaint a;
+    public final Paint b;
+    public final String c;
+    public final Rect d;
+    public View e;
 
-    public vt6(wt6 wt6Var, et6 et6Var) {
-        this.b = wt6Var;
-        Handler q = smc.q(this);
-        this.a = q;
-        et6Var.u(this, q);
+    public vt6(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        this.d = new Rect();
+        this.c = on6.M0(2131748409, null);
+        textPaint.setTextSize(cm.M(14.0f));
+        updateColors();
     }
 
-    public final void a(long j) {
-        Surface surface;
-        wt6 wt6Var = this.b;
-        ugc ugcVar = wt6Var.c1;
-        if (this != wt6Var.Q1 || wt6Var.c0 == null) {
-            return;
-        }
-        if (j == Long.MAX_VALUE) {
-            wt6Var.M0 = true;
-            return;
-        }
-        try {
-            wt6Var.I0(j);
-            uqc uqcVar = wt6Var.L1;
-            if (!uqcVar.equals(uqc.d) && !uqcVar.equals(wt6Var.M1)) {
-                wt6Var.M1 = uqcVar;
-                ugcVar.x(uqcVar);
-            }
-            wt6Var.O0.e++;
-            hpc hpcVar = wt6Var.f1;
-            boolean z = hpcVar.e != 3;
-            hpcVar.e = 3;
-            hpcVar.k.getClass();
-            hpcVar.g = smc.T(SystemClock.elapsedRealtime());
-            if (z && (surface = wt6Var.v1) != null) {
-                ugcVar.w(surface);
-                wt6Var.y1 = true;
-            }
-            wt6Var.n0(j);
-        } catch (d94 e) {
-            wt6Var.N0 = e;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        View view = this.e;
+        Rect rect = this.d;
+        float width = view != null ? ((((getWidth() - rect.width()) - cm.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f : cm.M(64.0f);
+        Paint paint = this.b;
+        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - cm.M(8.0f)) - width, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - cm.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + cm.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + cm.M(8.0f) + width, getHeight() / 2.0f, paint);
+        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + getHeight()) / 2.0f, this.a);
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
-            return false;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.e;
+        if (view != null) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), TLObject.FLAG_30);
         }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = smc.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
+        super.onMeasure(i, i2);
+        String str = this.c;
+        this.a.getTextBounds(str, 0, str.length(), this.d);
+    }
+
+    public void setMeasureAfter(View view) {
+        this.e = view;
+    }
+
+    @Override // c6c
+    public final void updateColors() {
+        this.a.setColor(j6c.v0(null, j6c.s6, false));
+        this.b.setColor(j6c.v0(null, j6c.rj, false));
+        invalidate();
+    }
+
+    @Override // c6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

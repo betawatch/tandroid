@@ -1,23 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public interface f3a {
-    cz4 a();
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class f3a {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pf9 b;
 
-    void b(Object obj, Object obj2);
+    public /* synthetic */ f3a(pf9 pf9Var, byte b) {
+        this.a = b;
+        this.b = pf9Var;
+    }
 
-    void c(Object obj);
-
-    boolean d(Object obj);
-
-    boolean e(cz4 cz4Var, cz4 cz4Var2);
-
-    int f(cz4 cz4Var);
-
-    int g(cz4 cz4Var);
-
-    void h(Object obj, lg0 lg0Var, ua4 ua4Var);
-
-    void i(Object obj, aj9 aj9Var);
+    public final void a(Exception exc) {
+        byte b = this.a;
+        pf9 pf9Var = this.b;
+        switch (b) {
+            case 0:
+                ((r5a) pf9Var.b).i.post(new g5a(pf9Var, exc, (byte) 0));
+                break;
+            default:
+                ((r5a) pf9Var.b).i.post(new g5a(pf9Var, exc, (byte) 1));
+                break;
+        }
+    }
 }

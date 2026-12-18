@@ -1,51 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tc5 implements RequestDelegate {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tc5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ rvc b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ tc5(ki6 ki6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = ki6Var;
-        this.b = z;
-        this.c = i;
+    public /* synthetic */ tc5(rvc rvcVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = rvcVar;
+        this.c = exc;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
+        Exception exc = this.c;
+        rvc rvcVar = this.b;
         switch (b) {
             case 0:
-                bm.f3(new wt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
+                rvcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
                 break;
             case 1:
-                ki6 ki6Var = (ki6) obj;
-                if (tLObject instanceof Vector) {
-                    bm.f3(new wt1((Object) ki6Var, tLObject, this.b, this.c, (byte) 7));
-                    break;
-                }
+                rvcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 2:
+                rvcVar.a(null, exc.getMessage());
                 break;
             default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                rvcVar.a(null, exc.getMessage());
                 break;
         }
-    }
-
-    public /* synthetic */ tc5(qv7 qv7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = qv7Var;
-        this.c = i;
-        this.b = z;
     }
 }

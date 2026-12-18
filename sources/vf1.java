@@ -1,176 +1,66 @@
 // default package
 
-import android.content.Context;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.AbstractCollection;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
+import java.util.Iterator;
+import java.util.Random;
+import java.util.regex.Pattern;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class vf1 extends e {
-    public n51 a;
-    public ax3 b;
-    public hva c;
-    public m7a d;
-    public cyb e;
-    public int f;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class vf1 {
+    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
+    public static final Random b = new Random(SystemClock.elapsedRealtime());
 
-    public final void a0() {
-        String str;
-        if (TextUtils.isEmpty(this.a.getText())) {
-            gy0.E.a();
-            n51 n51Var = this.a;
-            int i = -this.f;
-            this.f = i;
-            bm.D3(i, n51Var, null);
+    public static String a(String str, JSONObject jSONObject) {
+        if (jSONObject == null || !jSONObject.has(str)) {
+            return null;
+        }
+        return jSONObject.optString(str);
+    }
+
+    public static void b(String str) {
+        if (TextUtils.isEmpty(str)) {
+            nn6.k("Namespace cannot be null or empty");
             return;
         }
-        TLRPC.User f = ilc.h(this.currentAccount).f();
-        if (f != null && this.b.getText() != null && this.a.getText() != null) {
-            String charSequence = this.a.getText().toString();
-            String charSequence2 = this.b.getText().toString();
-            String str2 = f.first_name;
-            if (str2 == null || !str2.equals(charSequence) || (str = f.last_name) == null || !str.equals(charSequence2)) {
-                TL_account.updateProfile updateprofile = new TL_account.updateProfile();
-                updateprofile.flags = 3;
-                updateprofile.first_name = charSequence;
-                f.first_name = charSequence;
-                updateprofile.last_name = charSequence2;
-                f.last_name = charSequence2;
-                TLRPC.User X1 = oj7.s1(this.currentAccount).X1(Long.valueOf(ilc.h(this.currentAccount).e()));
-                if (X1 != null) {
-                    X1.first_name = updateprofile.first_name;
-                    X1.last_name = updateprofile.last_name;
-                }
-                ilc.h(this.currentAccount).u(true);
-                uv7.f(this.currentAccount).k(uv7.l0, new Object[0]);
-                uv7.f(this.currentAccount).k(2, 1);
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateprofile, new eh2((byte) 0));
+        if (str.length() > 128) {
+            nn6.k("Invalid namespace length");
+        } else if (!str.startsWith("urn:x-cast:")) {
+            nn6.k("Namespace must begin with the prefix \"urn:x-cast:\"");
+        } else {
+            if (str.length() != 11) {
+                return;
             }
-        }
-        finishFragment();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(gyb.U6));
-        hashSet.add(Integer.valueOf(gyb.X5));
-        hashSet.add(Integer.valueOf(gyb.A6));
-        hashSet.add(Integer.valueOf(gyb.B6));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        n51 n51Var;
-        cyb cybVar = this.e;
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ki6.M0(2131751223, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 19));
-        this.c = this.simpleActionBar.C(1, ki6.M0(2131751313, null), null, null);
-        TLRPC.User X1 = oj7.s1(this.currentAccount).X1(Long.valueOf(ilc.h(this.currentAccount).e()));
-        if (X1 == null) {
-            X1 = ilc.h(this.currentAccount).f();
-        }
-        TLRPC.User user = X1;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        u1 u1Var = new u1(context, (byte) 9);
-        u1Var.setOrientation(1);
-        m7a m7aVar = new m7a(context, u1Var, cybVar, false);
-        this.d = m7aVar;
-        m7aVar.setFillViewport(true);
-        this.d.setVerticalScrollBarEnabled(false);
-        izb.h(gyb.U6, cybVar, this.d);
-        this.d.addView(u1Var, new FrameLayout.LayoutParams(-1, -2));
-        frameLayout.addView(this.d, l3f.c(-1.0f, -1));
-        n51 n51Var2 = new n51(this, context, ki6.M0(2131750648, null), cybVar);
-        this.a = n51Var2;
-        int i = gyb.X5;
-        izb.h(i, cybVar, n51Var2);
-        this.a.setDivider(true);
-        this.a.d.setInputType(49153);
-        this.a.d.setImeOptions(5);
-        this.a.d.setOnEditorActionListener(new t6(this, (byte) 3));
-        u1Var.addView(this.a, l3f.o(-1, -2));
-        ax3 ax3Var = new ax3(context, ki6.M0(2131748750, null), false, false, -1, this.e);
-        this.b = ax3Var;
-        izb.h(i, cybVar, ax3Var);
-        this.b.d.setInputType(49153);
-        this.b.d(new uf1(this, b));
-        u1Var.addView(this.b, l3f.o(-1, -2));
-        if (user != null) {
-            this.a.setText(user.first_name);
-            zw3 zw3Var = this.a.d;
-            zw3Var.setSelection(zw3Var.length());
-            this.b.setText(user.last_name);
-        }
-        hva hvaVar = this.c;
-        if (hvaVar != null && (n51Var = this.a) != null) {
-            hvaVar.a(!TextUtils.isEmpty(n51Var.getText()), false);
-        }
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final cyb getResourceProvider() {
-        return this.e;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final m7a getScrollViewForSimpleGlass() {
-        return this.d;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final rdd onInsetsInternal(View view, rdd rddVar) {
-        rdd onInsetsInternal = super.onInsetsInternal(view, rddVar);
-        int i = rddVar.a.f(8).d;
-        m7a m7aVar = this.d;
-        if (m7aVar != null && i > this.mSystemInsets.d) {
-            m7aVar.setPadding(m7aVar.getPaddingLeft(), this.d.getPaddingTop(), this.d.getPaddingRight(), (this.d.getPaddingBottom() + i) - this.mSystemInsets.d);
-        }
-        return onInsetsInternal;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        if (oj7.e1().getBoolean("view_animations", true)) {
-            return;
-        }
-        this.a.d.requestFocus();
-        bm.H3(this.a.d);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (z) {
-            bm.g3(new uf1(this, (byte) 0), 100L);
+            nn6.k("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public static ArrayList c(int[] iArr) {
+        ArrayList arrayList = new ArrayList();
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = ny6.e(iArr[i], i, 1, arrayList);
+        }
+        return arrayList;
+    }
+
+    public static boolean d(Object obj, Object obj2) {
+        return obj == null ? obj2 == null : obj2 != null && obj.equals(obj2);
+    }
+
+    public static int[] e(AbstractCollection abstractCollection) {
+        int[] iArr = new int[abstractCollection.size()];
+        Iterator it = abstractCollection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            iArr[i] = ((Integer) it.next()).intValue();
+            i++;
+        }
+        return iArr;
     }
 }

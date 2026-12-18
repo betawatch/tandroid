@@ -1,51 +1,45 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
 
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class zee extends AbstractList implements k2e, RandomAccess {
-    public final z1e a;
+public abstract class zee {
+    public static q7f a;
 
-    public zee(z1e z1eVar) {
-        this.a = z1eVar;
+    public static pl0 a(Bitmap bitmap) {
+        try {
+            q7f q7fVar = a;
+            mif.i(q7fVar, "IBitmapDescriptorFactory is not initialized");
+            zve zveVar = (zve) q7fVar;
+            Parcel R = zveVar.R();
+            u6e.b(R, bitmap);
+            Parcel Q = zveVar.Q(R, 6);
+            ew5 T = l58.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pl0(T, (byte) 0);
+        } catch (RemoteException e) {
+            hpd.i(e);
+            return null;
+        }
     }
 
-    @Override // k2e
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        bsd bsdVar = new bsd((byte) 2);
-        bsdVar.b = this.a.iterator();
-        return bsdVar;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        afe afeVar = new afe((byte) 0);
-        afeVar.b = this.a.listIterator(i);
-        return afeVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // k2e
-    public final k2e g() {
-        return this;
+    public static pl0 b(int i) {
+        try {
+            q7f q7fVar = a;
+            mif.i(q7fVar, "IBitmapDescriptorFactory is not initialized");
+            zve zveVar = (zve) q7fVar;
+            Parcel R = zveVar.R();
+            R.writeInt(i);
+            Parcel Q = zveVar.Q(R, 1);
+            ew5 T = l58.T(Q.readStrongBinder());
+            Q.recycle();
+            return new pl0(T, (byte) 0);
+        } catch (RemoteException e) {
+            hpd.i(e);
+            return null;
+        }
     }
 }

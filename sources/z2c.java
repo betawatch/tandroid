@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class z2c extends j3a implements Runnable {
-    public final long f;
+public final class z2c extends bv6 {
+    public String g;
 
-    public z2c(long j, qz2 qz2Var) {
-        super(qz2Var, qz2Var.getContext());
-        this.f = j;
+    public z2c(String str) {
+        this.g = str;
     }
 
-    @Override // c2, i26
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
+    @Override // bv6
+    public final void a(ube ubeVar) {
+        ubeVar.o(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        mte.b(this.d);
-        i(new y2c("Timed out waiting for " + this.f + " ms", this));
+    @Override // bv6
+    public final String f() {
+        return "literal=" + this.g;
     }
 }

@@ -1,39 +1,45 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fp0 implements cnc {
-    public final /* synthetic */ jp0 a;
-    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
+public final /* synthetic */ class fp0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.Chat b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ yvc e;
 
-    public /* synthetic */ fp0(jp0 jp0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.a = jp0Var;
-        this.b = tL_prepaidStarsGiveaway;
-        this.c = j;
-        this.d = j2;
-        this.e = prepaidGiveaway;
+    public /* synthetic */ fp0(TLRPC.Chat chat, int i, ArrayList arrayList, yvc yvcVar, byte b) {
+        this.a = b;
+        this.b = chat;
+        this.c = i;
+        this.d = arrayList;
+        this.e = yvcVar;
     }
 
-    @Override // cnc
-    public final void a(Object obj) {
-        jp0 jp0Var = this.a;
-        jp0Var.dismiss();
-        if (this.b == null) {
-            bm.g3(new d40(jp0Var, this.e, (byte) 14), 220L);
-            return;
-        }
-        e S = LaunchActivity.S();
-        if (S != null) {
-            gw1 da = gw1.da(this.c);
-            da.whenFullyVisible(new gp0(da, this.d, (byte) 0));
-            S.presentFragment(da);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yvc yvcVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        TLRPC.Chat chat = this.b;
+        switch (b) {
+            case 0:
+                if (chat == null) {
+                    np0.o(i, arrayList);
+                }
+                yvcVar.a(arrayList);
+                break;
+            default:
+                if (chat == null) {
+                    np0.o(i, arrayList);
+                }
+                yvcVar.a(arrayList);
+                break;
         }
     }
 }

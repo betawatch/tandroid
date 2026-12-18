@@ -1,51 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class pbc extends jic {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class pbc {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    static {
-        jic.h(new pbc());
+    public pbc(long j) {
+        g(j);
     }
 
-    @Override // jic
-    public final void b(View view, kic kicVar, boolean z, vjc vjcVar, akc akcVar) {
-        qbc qbcVar = (qbc) view;
-        boolean z2 = false;
-        if (kicVar.s) {
-            qbcVar.f();
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ovc.a;
+            long g0 = ovc.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + g0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            j = Math.abs(j4 - g0) < Math.abs(j5 - g0) ? j4 : j5;
+        }
+        long j6 = j;
+        String str2 = ovc.a;
+        return a(ovc.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = ovc.a;
+            long g0 = ovc.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = g0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            j = j4 >= g0 ? j4 : ((j3 + 1) * 8589934592L) + j;
+        }
+        long j5 = j;
+        String str2 = ovc.a;
+        return a(ovc.g0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
+            j = -9223372036854775807L;
+        }
+        return j;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        return this.b != -9223372036854775807L;
+    }
+
+    public final synchronized void g(long j) {
+        this.a = j;
+        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        nif.q(this.a == 9223372036854775806L);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
         } else {
-            Object obj = kicVar.H;
-            if (obj == null) {
-                if (kicVar.d == -2) {
-                    qbcVar.c();
-                } else {
-                    qbcVar.d((kicVar.z & 1) != 0, kicVar.r, kicVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z3 = kicVar.J;
-                long j = kicVar.y;
-                if (z3) {
-                    qbcVar.b(j, (TLRPC.TL_forumTopic) obj, kicVar.e);
-                } else {
-                    qbcVar.g(j, (TLRPC.TL_forumTopic) obj, kicVar.e);
-                }
+            while (!f()) {
+                wait();
             }
         }
-        qbcVar.M = n4e.a(kicVar.z, 8) ? bm.M(10.0f) : 0;
-        if (akcVar != null && akcVar.l3 && qbcVar.s) {
-            z2 = true;
-        }
-        qbcVar.setReorder(z2);
-    }
-
-    @Override // jic
-    public final View d(Context context, gg9 gg9Var, int i, cyb cybVar) {
-        return new qbc(i, cybVar, context);
     }
 }

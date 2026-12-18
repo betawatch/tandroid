@@ -1,69 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class p63 {
-    public boolean a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
+import org.json.JSONException;
 
-    /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public final p63 clone() {
-        p63 p63Var = new p63();
-        p63Var.a = this.a;
-        p63Var.b = this.b;
-        p63Var.c = this.c;
-        p63Var.d = this.d;
-        p63Var.e = this.e;
-        p63Var.f = this.f;
-        p63Var.g = this.g;
-        p63Var.h = this.h;
-        p63Var.i = this.i;
-        p63Var.j = this.j;
-        p63Var.k = this.k;
-        p63Var.l = this.l;
-        p63Var.m = this.m;
-        return p63Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p63 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t63 b;
+    public final /* synthetic */ JSONException c;
+
+    public /* synthetic */ p63(t63 t63Var, JSONException jSONException, byte b) {
+        this.a = b;
+        this.b = t63Var;
+        this.c = jSONException;
     }
 
-    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.f = f4;
-        this.g = f3;
-        this.i = i;
-        while (true) {
-            int i2 = this.i;
-            if (i2 >= 0) {
-                break;
-            } else {
-                this.i = i2 + 360;
-            }
-        }
-        while (true) {
-            int i3 = this.i;
-            if (i3 < 360) {
-                this.j = f7;
-                this.k = f8;
-                this.d = f9;
-                this.e = f10;
-                this.l = f5;
-                this.m = f6;
-                this.h = z2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        JSONException jSONException = this.c;
+        t63 t63Var = this.b;
+        switch (b) {
+            case 0:
+                e63 e63Var = t63Var.f;
+                if (e63Var != null) {
+                    e63Var.b(new p53(new h1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    j36.e("callback");
+                    throw null;
+                }
+            default:
+                e63 e63Var2 = t63Var.f;
+                if (e63Var2 == null) {
+                    j36.e("callback");
+                    throw null;
+                }
+                String message = jSONException.getMessage();
+                e63Var2.b((message == null || message.length() <= 0) ? new p53(new h1((byte) 4), "Unknown error") : new p53(new h1((byte) 4), message));
                 return;
-            }
-            this.i = i3 - 360;
         }
     }
 }

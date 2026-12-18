@@ -1,60 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.RandomAccessFile;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class o10 {
-    public String a;
-    public long b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public short g;
-    public String h;
-    public String i;
-    public short j;
-    public short k;
-    public String l;
-    public String m;
-    public String n;
-    public Bitmap o;
-    public Bitmap p;
-    public File q;
+public final /* synthetic */ class o10 implements sxb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
 
-    public static o10 a(File file) {
-        byte b;
-        try {
-            byte[] bArr = new byte[12];
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-            randomAccessFile.readFully(bArr, 0, 8);
-            randomAccessFile.close();
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
-            if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
-                return new ip6(bufferedInputStream);
-            }
-            if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
-                y28 y28Var = new y28(file);
-                if (y28Var.s) {
-                    return null;
-                }
-                return y28Var;
-            }
-            if (file.getAbsolutePath().endsWith("mp3") || (((b = bArr[0]) == 73 && bArr[1] == 68 && bArr[2] == 51) || (b == 84 && bArr[1] == 65 && bArr[2] == 71))) {
-                return new rp6(bufferedInputStream, file.length());
-            }
-            y28 y28Var2 = new y28(file);
-            if (y28Var2.s) {
-                return null;
-            }
-            return y28Var2;
-        } catch (Exception unused) {
-            return null;
+    public /* synthetic */ o10(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    @Override // sxb
+    public final Object get() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                return a20.e(context);
+            case 1:
+                return new zg3(context, new uf3());
+            case 2:
+                return new gh3(context);
+            case 3:
+                return new zg3(context, new uf3());
+            case 4:
+                return new fi3(context);
+            default:
+                return ve3.d(context);
         }
     }
 }

@@ -1,112 +1,184 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cj6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pj6 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class cj6 implements je0 {
+    public final hp9 a;
+    public final int b;
 
-    public /* synthetic */ cj6(pj6 pj6Var, byte b) {
-        this.a = b;
-        this.b = pj6Var;
+    public cj6(int i, hp9 hp9Var) {
+        this.b = i;
+        this.a = hp9Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final pj6 pj6Var = this.b;
-        switch (b) {
-            case 0:
-                pj6Var.getClass();
-                final byte b2 = 1;
-                bm.f3(new Runnable() { // from class: wi6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pj6 pj6Var2 = pj6Var;
-                        switch (b3) {
-                            case 0:
-                                pj6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        n4c.x(null, 2131743437, m41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    m41.e0(tL_error2);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static cj6 b(int i, jd8 jd8Var) {
+        je0 qubVar;
+        String str;
+        int i2 = 4;
+        sje.b(4, "initialCapacity");
+        Object[] objArr = new Object[4];
+        int i3 = jd8Var.c;
+        int i4 = -2;
+        int i5 = 0;
+        while (jd8Var.a() > 8) {
+            int o = jd8Var.o();
+            int o2 = jd8Var.b + jd8Var.o();
+            jd8Var.M(o2);
+            if (o != 1414744396) {
+                oe0 oe0Var = null;
+                switch (o) {
+                    case 1718776947:
+                        if (i4 == 2) {
+                            jd8Var.O(i2);
+                            int o3 = jd8Var.o();
+                            int o4 = jd8Var.o();
+                            jd8Var.O(i2);
+                            int o5 = jd8Var.o();
+                            switch (o5) {
+                                case 808802372:
+                                case 877677894:
+                                case 1145656883:
+                                case 1145656920:
+                                case 1482049860:
+                                case 1684633208:
+                                case 2021026148:
+                                    str = "video/mp4v-es";
                                     break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        pj6Var2.b.b(false);
-                                        n4c.x(null, 2131743437, m41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    pj6Var2.b.b(false);
-                                    m41.e0(tL_error2);
+                                case 826496577:
+                                case 828601953:
+                                case 875967048:
+                                    str = "video/avc";
                                     break;
+                                case 842289229:
+                                    str = "video/mp42";
+                                    break;
+                                case 859066445:
+                                    str = "video/mp43";
+                                    break;
+                                case 1196444237:
+                                case 1735420525:
+                                    str = "video/mjpeg";
+                                    break;
+                                default:
+                                    str = null;
+                                    break;
+                            }
+                            if (str != null) {
+                                dw4 dw4Var = new dw4();
+                                dw4Var.z = o3;
+                                dw4Var.A = o4;
+                                dw4Var.s = ns7.n(str);
+                                qubVar = new qub(new ew4(dw4Var));
+                                break;
+                            } else {
+                                wz8.q(o5, "Ignoring track with unsupported compression ", "StreamFormatChunk");
+                                qubVar = oe0Var;
+                                break;
+                            }
+                        } else {
+                            if (i4 == 1) {
+                                int t = jd8Var.t();
+                                String str2 = t != 1 ? t != 85 ? t != 255 ? t != 8192 ? t != 8193 ? null : "audio/vnd.dts" : "audio/ac3" : "audio/mp4a-latm" : "audio/mpeg" : "audio/raw";
+                                if (str2 != null) {
+                                    int t2 = jd8Var.t();
+                                    int o6 = jd8Var.o();
+                                    jd8Var.O(6);
+                                    int t3 = jd8Var.t();
+                                    String str3 = ovc.a;
+                                    int H = ovc.H(t3, ByteOrder.LITTLE_ENDIAN);
+                                    int t4 = jd8Var.a() > 0 ? jd8Var.t() : 0;
+                                    dw4 dw4Var2 = new dw4();
+                                    dw4Var2.s = ns7.n(str2);
+                                    dw4Var2.M = t2;
+                                    dw4Var2.O = o6;
+                                    if (str2.equals("audio/raw") && H != 0) {
+                                        dw4Var2.P = H;
+                                    }
+                                    if (str2.equals("audio/mp4a-latm") && t4 > 0) {
+                                        byte[] bArr = new byte[t4];
+                                        jd8Var.k(0, t4, bArr);
+                                        dw4Var2.v = uz5.u(bArr);
+                                    }
+                                    qubVar = new qub(new ew4(dw4Var2));
+                                    break;
+                                } else {
+                                    wz8.q(t, "Ignoring track with unsupported format tag ", "StreamFormatChunk");
                                 }
+                            } else {
+                                v0e.g("StreamFormatChunk", "Ignoring strf box for unsupported track type: ".concat(ovc.M(i4)));
+                            }
+                            qubVar = oe0Var;
                         }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                bm.f3(new Runnable() { // from class: wi6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pj6 pj6Var2 = pj6Var;
-                        switch (b32) {
-                            case 0:
-                                pj6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        n4c.x(null, 2131743437, m41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    m41.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        pj6Var2.b.b(false);
-                                        n4c.x(null, 2131743437, m41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    pj6Var2.b.b(false);
-                                    m41.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
+                    case 1751742049:
+                        int o7 = jd8Var.o();
+                        jd8Var.O(8);
+                        int o8 = jd8Var.o();
+                        int o9 = jd8Var.o();
+                        jd8Var.O(i2);
+                        jd8Var.o();
+                        jd8Var.O(12);
+                        qubVar = new ne0(o7, o8, o9);
+                        break;
+                    case 1752331379:
+                        int o10 = jd8Var.o();
+                        jd8Var.O(12);
+                        jd8Var.o();
+                        int o11 = jd8Var.o();
+                        int o12 = jd8Var.o();
+                        jd8Var.O(i2);
+                        int o13 = jd8Var.o();
+                        int o14 = jd8Var.o();
+                        jd8Var.O(i2);
+                        oe0Var = new oe0(o10, o11, o12, o13, o14, jd8Var.o());
+                        qubVar = oe0Var;
+                        break;
+                    case 1852994675:
+                        qubVar = new sub(jd8Var.y(jd8Var.a(), StandardCharsets.UTF_8));
+                        break;
+                    default:
+                        qubVar = oe0Var;
+                        break;
+                }
+            } else {
+                qubVar = b(jd8Var.o(), jd8Var);
+            }
+            if (qubVar != null) {
+                if (qubVar.getType() == 1752331379) {
+                    i4 = ((oe0) qubVar).a();
+                }
+                int i6 = i5 + 1;
+                int b = oz5.b(objArr.length, i6);
+                if (b > objArr.length) {
+                    objArr = Arrays.copyOf(objArr, b);
+                }
+                objArr[i5] = qubVar;
+                i5 = i6;
+            }
+            jd8Var.N(o2);
+            jd8Var.M(i3);
+            i2 = 4;
         }
+        return new cj6(i, uz5.o(i5, objArr));
+    }
+
+    public final je0 a(Class cls) {
+        xu4 listIterator = this.a.listIterator(0);
+        while (listIterator.hasNext()) {
+            je0 je0Var = (je0) listIterator.next();
+            if (je0Var.getClass() == cls) {
+                return je0Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // je0
+    public final int getType() {
+        return this.b;
     }
 }

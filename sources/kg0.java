@@ -1,41 +1,30 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class kg0 {
-    public static final kg0 a;
-    public static final kg0 b;
-    public static final kg0 c;
-    public static final kg0 d;
-    public static final /* synthetic */ kg0[] e;
+public final class kg0 extends c4 {
+    public static final Parcelable.Creator<kg0> CREATOR = new rfe((byte) 16);
+    public og0 a;
+    public String b;
+    public String c;
+    public pg0[] d;
+    public mg0[] e;
+    public String[] f;
+    public hg0[] h;
 
-    static {
-        kg0 kg0Var = new kg0("AZTEC", 0);
-        a = kg0Var;
-        kg0 kg0Var2 = new kg0("CODABAR", 1);
-        kg0 kg0Var3 = new kg0("CODE_39", 2);
-        kg0 kg0Var4 = new kg0("CODE_93", 3);
-        kg0 kg0Var5 = new kg0("CODE_128", 4);
-        b = kg0Var5;
-        kg0 kg0Var6 = new kg0("DATA_MATRIX", 5);
-        kg0 kg0Var7 = new kg0("EAN_8", 6);
-        kg0 kg0Var8 = new kg0("EAN_13", 7);
-        kg0 kg0Var9 = new kg0("ITF", 8);
-        kg0 kg0Var10 = new kg0("MAXICODE", 9);
-        kg0 kg0Var11 = new kg0("PDF_417", 10);
-        c = kg0Var11;
-        kg0 kg0Var12 = new kg0("QR_CODE", 11);
-        d = kg0Var12;
-        e = new kg0[]{kg0Var, kg0Var2, kg0Var3, kg0Var4, kg0Var5, kg0Var6, kg0Var7, kg0Var8, kg0Var9, kg0Var10, kg0Var11, kg0Var12, new kg0("RSS_14", 12), new kg0("RSS_EXPANDED", 13), new kg0("UPC_A", 14), new kg0("UPC_E", 15), new kg0("UPC_EAN_EXTENSION", 16)};
-    }
-
-    public static kg0 valueOf(String str) {
-        return (kg0) Enum.valueOf(kg0.class, str);
-    }
-
-    public static kg0[] values() {
-        return (kg0[]) e.clone();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = hkf.r(parcel, 20293);
+        hkf.k(parcel, 2, this.a, i);
+        hkf.l(parcel, 3, this.b);
+        hkf.l(parcel, 4, this.c);
+        hkf.o(parcel, 5, this.d, i);
+        hkf.o(parcel, 6, this.e, i);
+        hkf.m(parcel, 7, this.f);
+        hkf.o(parcel, 8, this.h, i);
+        hkf.s(parcel, r);
     }
 }

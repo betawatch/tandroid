@@ -1,14 +1,28 @@
 // default package
 
-import android.app.Activity;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t96 implements lx2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sr8 b;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class t96 {
-    public final Activity a;
+    public /* synthetic */ t96(sr8 sr8Var, byte b) {
+        this.a = b;
+        this.b = sr8Var;
+    }
 
-    public t96(Activity activity) {
-        n7f.i(activity, "Activity must not be null");
-        this.a = activity;
+    @Override // lx2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        sr8 sr8Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                sr8Var.g0(num);
+                break;
+            default:
+                sr8Var.f0(num);
+                break;
+        }
     }
 }

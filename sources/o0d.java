@@ -1,55 +1,88 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.List;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final class o0d extends as7 {
-    public final /* synthetic */ ViewGroup S1;
-    public final /* synthetic */ View[] T1;
-    public final /* synthetic */ Context U1;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class o0d implements czc {
+    public final dzc a;
+    public final Object b = new Object();
+    public final t6c c;
+    public final boolean d;
+    public final long e;
+    public int f;
+    public int g;
+    public final /* synthetic */ p0d h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o0d(Context context, ViewGroup viewGroup, cyb cybVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
-        super(context, viewGroup, cybVar);
-        this.S1 = viewGroup2;
-        this.T1 = viewArr;
-        this.U1 = context2;
+    public o0d(p0d p0dVar, Context context, bzc bzcVar, rp2 rp2Var, jsf jsfVar, List list, t6c t6cVar, long j, boolean z) {
+        this.h = p0dVar;
+        this.c = t6cVar;
+        this.d = z;
+        this.e = j;
+        dzc a = bzcVar.a(context, rp2Var, this, bu3.a, j, z);
+        this.a = a;
+        a.h(list);
+        a.m(jsfVar);
     }
 
-    @Override // as7, wz0
-    public final void J0(float f) {
-        super.J0(f);
-        if (this.S1 instanceof htc) {
-            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
+    @Override // czc
+    public final void a(long j) {
+        this.h.h = j;
+        try {
+            this.h.f.b();
+        } catch (td4 e) {
+            this.c.accept(e);
         }
     }
 
-    @Override // wz0
-    public final boolean P0() {
-        return !(this.S1 instanceof htc);
-    }
-
-    @Override // as7
-    public final int T0() {
-        return gyb.u0(gyb.X5, this.H0);
-    }
-
-    @Override // as7, vy0, android.app.Dialog
-    public final void show() {
-        super.show();
-        if (this.S1 instanceof htc) {
-            View[] viewArr = this.T1;
-            if (viewArr[0] == null) {
-                oda odaVar = new oda(this, this.U1);
-                viewArr[0] = odaVar;
-                this.b.addView(odaVar, 0, l3f.e(-1, 50, 80));
+    public final void b() {
+        boolean z;
+        int i;
+        synchronized (this.b) {
+            int i2 = this.g;
+            if (i2 <= 0 || (i = this.f) >= -1) {
+                z = false;
+            } else {
+                z = true;
+                this.f = i + 1;
+                this.g = i2 - 1;
             }
-            this.b.setBackground(null);
-            this.b.setPadding(0, 0, 0, 0);
-            this.j1.setPadding(0, 0, 0, 0);
         }
+        if (z) {
+            this.a.k(-3L);
+        }
+    }
+
+    @Override // czc
+    public final void c(kyc kycVar) {
+        this.c.accept(td4.e(kycVar));
+    }
+
+    @Override // czc
+    public final void g(int i, int i2) {
+        dyb dybVar;
+        try {
+            dybVar = this.h.f.a(i, i2);
+        } catch (td4 e) {
+            this.c.accept(e);
+            dybVar = null;
+        }
+        this.a.p(dybVar);
+    }
+
+    @Override // czc
+    public final void i(long j, boolean z) {
+        if (this.d) {
+            return;
+        }
+        synchronized (this.b) {
+            this.g++;
+        }
+        b();
+    }
+
+    @Override // czc
+    public final void k(float f) {
     }
 }

@@ -1,39 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class jjf extends puf {
-    private static final jjf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        jjf jjfVar = new jjf();
-        zzb = jjfVar;
-        puf.e(jjf.class, jjfVar);
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class jjf {
+    public static bjf a(Object obj, Object obj2) {
+        bjf bjfVar = (bjf) obj;
+        bjf bjfVar2 = (bjf) obj2;
+        if (!bjfVar2.isEmpty()) {
+            if (!bjfVar.a) {
+                if (bjfVar.isEmpty()) {
+                    bjfVar = new bjf();
+                } else {
+                    bjf bjfVar3 = new bjf(bjfVar);
+                    bjfVar3.a = true;
+                    bjfVar = bjfVar3;
+                }
+            }
+            bjfVar.c();
+            if (!bjfVar2.isEmpty()) {
+                bjfVar.putAll(bjfVar2);
+            }
+        }
+        return bjfVar;
     }
 
-    @Override // puf
-    public final Object h(int i, puf pufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(Object obj, Object obj2) {
+        bjf bjfVar = (bjf) obj;
+        if (obj2 != null) {
+            nhc.g();
+            return;
         }
-        if (i2 == 2) {
-            return new mwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", bm2.s, "zzh"});
+        if (bjfVar.isEmpty()) {
+            return;
         }
-        if (i2 == 3) {
-            return new jjf();
+        Iterator it = bjfVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
         }
-        if (i2 == 4) {
-            return new poe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

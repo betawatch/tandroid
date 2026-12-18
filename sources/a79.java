@@ -1,39 +1,43 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.UUID;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class a79 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a79 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b79 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a79(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        this.c = str;
-        this.a = i2;
-        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
-        this.b = bArr;
+    public /* synthetic */ a79(b79 b79Var, byte b) {
+        this.a = b;
+        this.b = b79Var;
     }
 
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            return s != 3 ? 0 : 512;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b79 b79Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = b79Var.h0;
+                o69 o69Var = profileActivity.n6;
+                if (o69Var != null) {
+                    o69Var.dismiss();
+                    profileActivity.n6 = null;
+                    break;
+                }
+                break;
+            default:
+                try {
+                    bn9 currentListView = b79Var.b0.R.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
         }
-        return 2048;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public a79(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
     }
 }

@@ -1,40 +1,40 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-final class zzes extends fqb implements jw4 {
+final class zzes extends gyb implements l05 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ zzye zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzes(zzfp zzfpVar, zzye zzyeVar, qz2 qz2Var) {
-        super(2, qz2Var);
+    public zzes(zzfp zzfpVar, zzye zzyeVar, v03 v03Var) {
+        super(2, v03Var);
         this.zzb = zzfpVar;
         this.zzc = zzyeVar;
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        return new zzes(this.zzb, this.zzc, qz2Var);
+    @Override // jh0
+    public final v03 create(Object obj, v03 v03Var) {
+        return new zzes(this.zzb, this.zzc, v03Var);
     }
 
-    @Override // jw4
+    @Override // l05
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzes) create((zzgr) obj, (qz2) obj2)).invokeSuspend(qjc.a);
+        return ((zzes) create((zzgr) obj, (v03) obj2)).invokeSuspend(fsc.a);
     }
 
-    @Override // yg0
+    @Override // jh0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        e9f.b(obj);
+        wjf.b(obj);
         if (i != 0) {
             return obj;
         }
         zzer zzerVar = new zzer(this.zzb, this.zzc, null);
         this.zza = 1;
-        Object b = zpe.b(zzerVar, this);
-        m03 m03Var = m03.a;
-        return b == m03Var ? m03Var : b;
+        Object b = h1f.b(zzerVar, this);
+        r13 r13Var = r13.a;
+        return b == r13Var ? r13Var : b;
     }
 }

@@ -1,39 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vo9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bp9 b;
+import android.util.SparseArray;
 
-    public /* synthetic */ vo9(bp9 bp9Var, byte b) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class vo9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wo9 b;
+
+    public /* synthetic */ vo9(wo9 wo9Var, byte b) {
         this.a = b;
-        this.b = bp9Var;
+        this.b = wo9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bp9 bp9Var = this.b;
+        wo9 wo9Var = this.b;
         switch (b) {
             case 0:
-                as9 as9Var = bp9Var.M2;
-                if (as9Var != null && bp9Var.g2 != null) {
-                    bp9Var.N2 = true;
-                    as9Var.b().a.n(false);
-                    try {
-                        bp9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((nq9) bp9Var.g2).a(bp9Var, bp9Var.M2, true);
-                    break;
+                SparseArray sparseArray = wo9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((zo9) sparseArray.valueAt(i)).getClass();
+                    zo9.a(null, null);
                 }
-                break;
-            case 1:
-                bp9Var.L();
+                sparseArray.clear();
                 break;
             default:
-                bp9Var.Q();
+                cp9 cp9Var = wo9Var.r;
+                if (cp9Var.H == wo9Var) {
+                    cp9Var.p();
+                    break;
+                }
                 break;
         }
     }

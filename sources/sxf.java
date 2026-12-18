@@ -1,7 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class sxf extends xed implements fld {
-    public static final /* synthetic */ int b = 0;
+public final class sxf extends v4g {
+    private static final sxf zzb;
+    private int zzd;
+    private d5g zze = r6g.d;
+    private boolean zzf;
+    private boolean zzg;
+    private long zzh;
+    private long zzi;
+    private long zzj;
+
+    static {
+        sxf sxfVar = new sxf();
+        zzb = sxfVar;
+        v4g.e(sxf.class, sxfVar);
+    }
+
+    @Override // v4g
+    public final Object h(int i, v4g v4gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new s6g(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", vwf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
+        }
+        if (i2 == 3) {
+            return new sxf();
+        }
+        if (i2 == 4) {
+            return new vye(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
 }

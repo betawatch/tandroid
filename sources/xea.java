@@ -1,39 +1,51 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xea implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tga b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class xea extends FrameLayout {
+    private final Path a;
+    public final /* synthetic */ zea b;
 
-    public /* synthetic */ xea(tga tgaVar, TLRPC.Message message, int i, byte b) {
-        this.a = b;
-        this.b = tgaVar;
-        this.c = message;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xea(zea zeaVar, Activity activity) {
+        super(activity);
+        this.b = zeaVar;
+        this.a = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        TLRPC.Message message = this.c;
-        tga tgaVar = this.b;
-        switch (b) {
-            case 0:
-                message.send_state = 2;
-                tgaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
-                tgaVar.c0(message.id);
-                tgaVar.h0(message.id, i != 0);
-                break;
-            default:
-                message.send_state = 0;
-                tgaVar.getNotificationCenter().k(20, Integer.valueOf(i));
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        zea zeaVar = this.b;
+        RectF rectF = zeaVar.V;
+        if (view == zeaVar.R || view == zeaVar.y) {
+            canvas.save();
+            canvas.clipRect(0.0f, cm.U1(zeaVar.Y, 0.0f, zeaVar.s), getWidth(), cm.U1(zeaVar.Z, getHeight(), zeaVar.s));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
+        if (view != zeaVar.T) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        if (zeaVar.X == null) {
+            this.a.rewind();
+            this.a.addCircle(rectF.centerX() + zeaVar.R.getX(), rectF.centerY() + zeaVar.R.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+            canvas.clipPath(this.a);
+        }
+        canvas.clipRect(0.0f, cm.U1(zeaVar.Y, 0.0f, zeaVar.s), getWidth(), cm.U1(zeaVar.Z, getHeight(), zeaVar.s));
+        canvas.translate(-zeaVar.T.getX(), -zeaVar.T.getY());
+        canvas.translate(zeaVar.R.getX() + rectF.left, zeaVar.R.getY() + rectF.top);
+        canvas.scale(rectF.width() / zeaVar.T.getMeasuredWidth(), rectF.height() / zeaVar.T.getMeasuredHeight(), zeaVar.T.getX(), zeaVar.T.getY());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 }

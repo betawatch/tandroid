@@ -1,29 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class r10 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
+public final class r10 implements AudioManager.OnAudioFocusChangeListener {
+    public final Handler a;
+    public final AudioManager.OnAudioFocusChangeListener b;
 
-    public r10() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
+    public r10(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
+        this.b = onAudioFocusChangeListener;
+        Looper looper = handler.getLooper();
+        String str = ovc.a;
+        this.a = new Handler(looper, null);
     }
 
-    public final s10 a() {
-        if (this.a || !(this.b || this.c)) {
-            return new s10(this);
-        }
-        vrb.b("Secondary offload attribute fields are true but primary isFormatSupported is false");
-        return null;
-    }
-
-    public /* synthetic */ r10(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    @Override // android.media.AudioManager.OnAudioFocusChangeListener
+    public final void onAudioFocusChange(int i) {
+        ovc.c0(this.a, new ce((Object) this, i, (byte) 4));
     }
 }

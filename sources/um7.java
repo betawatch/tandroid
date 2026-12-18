@@ -1,53 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class um7 extends c4 {
-    public static final Parcelable.Creator<um7> CREATOR = new vgd(13);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final String f;
-    public final String h;
-    public final int n;
-    public final int r;
+public final /* synthetic */ class um7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ep7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Runnable d;
 
-    public um7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
+    public /* synthetic */ um7(ep7 ep7Var, long j, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = ep7Var;
+        this.c = j;
+        this.d = runnable;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q9f.r(parcel, 20293);
-        q9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        q9f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        q9f.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        q9f.l(parcel, 6, this.f);
-        q9f.l(parcel, 7, this.h);
-        q9f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        q9f.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        q9f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.d;
+        long j = this.c;
+        ep7 ep7Var = this.b;
+        switch (b) {
+            case 0:
+                ep7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            default:
+                ep7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
     }
 }

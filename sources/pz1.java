@@ -1,92 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class pz1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ ChatActivityEnterView f;
+public final class pz1 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ k3b a;
+    public final /* synthetic */ woa b;
 
-    public pz1(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
-        this.f = chatActivityEnterView;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public pz1(k3b k3bVar, woa woaVar) {
+        this.a = k3bVar;
+        this.b = woaVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        float f;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        boolean z = this.a;
-        if (z) {
-            int i = ChatActivityEnterView.U7;
-            chatActivityEnterView.i0();
-        }
-        fha fhaVar = chatActivityEnterView.q0;
-        if (fhaVar != null) {
-            fhaVar.setVisibility(z ? 0 : 8);
-            chatActivityEnterView.q0.setAlpha(this.d);
-            chatActivityEnterView.q0.setTranslationX(this.e);
-            f = chatActivityEnterView.q0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.R0.setTranslationX(f);
-        chatActivityEnterView.H = f;
-        chatActivityEnterView.z2();
-        chatActivityEnterView.requestLayout();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        if (this.a) {
-            return;
-        }
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        fha fhaVar = chatActivityEnterView.q0;
-        if (fhaVar != null) {
-            fhaVar.setVisibility(8);
-        }
-        chatActivityEnterView.R0.setTranslationX(0.0f);
-        chatActivityEnterView.H = 0.0f;
-        chatActivityEnterView.z2();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        float f;
-        boolean z = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        if (z) {
-            int i = ChatActivityEnterView.U7;
-            chatActivityEnterView.i0();
-            chatActivityEnterView.q0.setVisibility(0);
-        }
-        fha fhaVar = chatActivityEnterView.q0;
-        if (fhaVar != null) {
-            fhaVar.setAlpha(this.b);
-            chatActivityEnterView.q0.setTranslationX(this.c);
-            f = chatActivityEnterView.q0.getTranslationX();
-        } else {
-            f = 0.0f;
-        }
-        chatActivityEnterView.R0.setTranslationX(f);
-        chatActivityEnterView.H = f;
-        chatActivityEnterView.z2();
-        nq0 nq0Var = chatActivityEnterView.m0;
-        if (nq0Var == null || nq0Var.getTag() != null) {
-            return;
-        }
-        chatActivityEnterView.C0.clear();
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        k3b k3bVar = this.a;
+        k3bVar.post(new hq1(this, k3bVar, this.b, (byte) 7));
     }
 }

@@ -1,104 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class wpb extends ActionMode {
-    public final Context a;
-    public final i9 b;
+public final /* synthetic */ class wpb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aqb b;
+    public final /* synthetic */ hi7 c;
 
-    public wpb(Context context, i9 i9Var) {
-        this.a = context;
-        this.b = i9Var;
+    public /* synthetic */ wpb(aqb aqbVar, hi7 hi7Var, byte b) {
+        this.a = b;
+        this.b = aqbVar;
+        this.c = hi7Var;
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        this.b.b();
-    }
-
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return this.b.c();
-    }
-
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return new l97(this.a, this.b.d());
-    }
-
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override // android.view.ActionMode
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-        this.b.o(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        wpb wpbVar;
+        byte b = this.a;
+        hi7 hi7Var = this.c;
+        aqb aqbVar = this.b;
+        switch (b) {
+            case 0:
+                hi7Var.a(aqbVar.d1);
+                return;
+            default:
+                aqbVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        zpb zpbVar = aqbVar.d1;
+                        if (zpbVar == null) {
+                            zpbVar = new zpb();
+                            aqbVar.d1 = zpbVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(aqbVar.L.getAbsolutePath());
+                        int r = MediaController.r(mediaExtractor, false);
+                        mediaExtractor.selectTrack(r);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            zpbVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            zpbVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        aqbVar.d1 = aqbVar.d1;
+                        wpbVar = new wpb(aqbVar, hi7Var, b2);
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        aqbVar.d1 = aqbVar.d1;
+                        wpbVar = new wpb(aqbVar, hi7Var, b2);
+                    }
+                    cm.f3(wpbVar);
+                    return;
+                } catch (Throwable th) {
+                    aqbVar.d1 = aqbVar.d1;
+                    cm.f3(new wpb(aqbVar, hi7Var, b2));
+                    throw th;
+                }
+        }
     }
 }

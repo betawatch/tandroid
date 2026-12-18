@@ -1,14 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final class eu5 {
-    public static final eu5 c = new eu5(-9223372036854775807L, -9223372036854775807L);
-    public final long a;
-    public final long b;
+import android.os.Binder;
 
-    public eu5(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public abstract class eu5 extends Binder implements fu5 {
+    public static final /* synthetic */ int a = 0;
 }

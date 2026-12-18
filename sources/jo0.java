@@ -1,120 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class jo0 extends htc {
-    private final Path W;
-    public final Paint a0;
-    public boolean b0;
-    public boolean c0;
-    public final boolean d0;
-    public final /* synthetic */ uba e0;
-    public final /* synthetic */ cyb f0;
-    public final /* synthetic */ jp0 g0;
-    public final /* synthetic */ mo0 h0;
+public final class jo0 extends na {
+    public CharSequence c;
+    public TLRPC.InputPeer d;
+    public TLRPC.Chat e;
+    public Object f;
+    public boolean g;
+    public long h;
+    public int i;
+    public int j;
+    public List k;
+    public byte l;
+    public TLObject m;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jo0(mo0 mo0Var, Context context, uba ubaVar, cyb cybVar, jp0 jp0Var) {
-        super(context, null);
-        this.h0 = mo0Var;
-        this.e0 = ubaVar;
-        this.f0 = cybVar;
-        this.g0 = jp0Var;
-        this.W = new Path();
-        this.a0 = new Paint(1);
-        this.d0 = bm.R1();
+    public static jo0 b(int i, TLRPC.Chat chat, boolean z) {
+        jo0 jo0Var = new jo0(9, false);
+        jo0Var.e = chat;
+        jo0Var.d = null;
+        jo0Var.g = z;
+        jo0Var.i = i;
+        return jo0Var;
     }
 
-    @Override // htc
-    public final boolean d(MotionEvent motionEvent) {
-        return this.h0.h1.getCurrentPosition() == 1;
+    public static jo0 c(CharSequence charSequence, boolean z) {
+        jo0 jo0Var = new jo0(7, false);
+        jo0Var.c = charSequence;
+        jo0Var.g = z;
+        return jo0Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        mo0 mo0Var = this.h0;
-        jo0 jo0Var = mo0Var.h1;
-        int u0 = gyb.u0(gyb.b5, this.f0);
-        Paint paint = this.a0;
-        paint.setColor(u0);
-        if (!this.b0) {
-            if (this.d0 || mo0Var.j1) {
-                canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+    public static jo0 d(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, int i, long j, boolean z, boolean z2) {
+        jo0 jo0Var = new jo0(17, z);
+        jo0Var.i = i;
+        jo0Var.h = j;
+        jo0Var.m = tL_starsGiveawayOption;
+        jo0Var.g = z2;
+        return jo0Var;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static jo0 e(int i, int i2, ArrayList arrayList, boolean z) {
+        jo0 jo0Var = new jo0(11, i2 == i);
+        jo0Var.l = i;
+        jo0Var.g = z;
+        jo0Var.f = arrayList;
+        return jo0Var;
+    }
+
+    public static jo0 f(String str) {
+        jo0 jo0Var = new jo0(6, false);
+        jo0Var.c = str;
+        return jo0Var;
+    }
+
+    public static boolean g(List list, List list2) {
+        if (list != null) {
+            if (list2 == null || list.size() != list2.size()) {
+                return false;
             }
-            super.dispatchDraw(canvas);
-            return;
-        }
-        int i = -bm.M(16.0f);
-        jp0 jp0Var = this.g0;
-        int M = bm.M(10.0f) + Math.max(i, jp0Var.j2 - (jp0Var.k1.getVisibility() == 0 ? bm.M(16.0f) + bm.m : 0));
-        uba ubaVar = this.e0;
-        int max = Math.max(0, ubaVar.k2 - (ubaVar.d2.c == 1.0f ? bm.m : 0));
-        float abs = Math.abs(M - max);
-        if (jo0Var.getCurrentPosition() == 0) {
-            float positionAnimated = jo0Var.getPositionAnimated() * abs;
-            f = M < max ? M + positionAnimated : M - positionAnimated;
-        } else {
-            float positionAnimated2 = (1.0f - jo0Var.getPositionAnimated()) * abs;
-            f = max < M ? max + positionAnimated2 : max - positionAnimated2;
-        }
-        int i2 = (int) f;
-        float M2 = bm.M(14.0f);
-        RectF rectF = bm.P;
-        rectF.set(0.0f, i2, getWidth(), bm.M(8.0f) + getHeight());
-        canvas.drawRoundRect(rectF, M2, M2, paint);
-        canvas.save();
-        this.W.rewind();
-        this.W.addRoundRect(rectF, M2, M2, Path.Direction.CW);
-        canvas.clipPath(this.W);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // htc
-    public final float getAvailableTranslationX() {
-        return (this.d0 || this.h0.j1) ? getMeasuredWidth() : super.getAvailableTranslationX();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = this.c0;
-        boolean z3 = this.h0.d;
-        if (z2 != z3) {
-            this.c0 = z3;
-            if (z3) {
-                this.e0.Z0(true);
+            for (int i = 0; i < list.size(); i++) {
+                if (((Integer) list.get(i)).intValue() != ((Integer) list2.get(i)).intValue()) {
+                    return false;
+                }
             }
+            return true;
         }
+        if (list2 == null) {
+            return true;
+        }
+        return false;
     }
 
-    @Override // htc
-    public final void t() {
-        this.b0 = false;
-        this.h0.h1.invalidate();
+    @Override // na
+    public final boolean a(na naVar) {
+        jo0 jo0Var;
+        int i;
+        int i2;
+        if (this == naVar) {
+            return true;
+        }
+        if (jo0.class == naVar.getClass() && (i = (jo0Var = (jo0) naVar).a) == (i2 = this.a)) {
+            return i2 == 0 ? this.g == jo0Var.g : i == 17 ? this.i == jo0Var.i && this.h == jo0Var.h && this.m == jo0Var.m && this.g == jo0Var.g && this.b == jo0Var.b : i2 == 5 ? this.i == jo0Var.i && g(this.k, jo0Var.k) : i2 == 13 && this.i == jo0Var.i && TextUtils.equals(this.c, jo0Var.c);
+        }
+        return false;
     }
 
-    @Override // htc
-    public final void w(boolean z) {
-        mo0 mo0Var = this.h0;
-        jo0 jo0Var = mo0Var.h1;
-        float positionAnimated = jo0Var.getPositionAnimated();
-        if (positionAnimated <= 0.0f || positionAnimated >= 1.0f) {
-            this.b0 = false;
-        } else if (!this.b0) {
-            this.b0 = true;
-            if (mo0Var.d) {
-                bm.w1(mo0Var.i1.b);
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        jo0Var.invalidate();
+        if (obj == null || jo0.class != obj.getClass()) {
+            return false;
+        }
+        jo0 jo0Var = (jo0) obj;
+        int i = this.a;
+        if (i != jo0Var.a) {
+            return false;
+        }
+        if (i != 0) {
+            return i == 17 ? this.i == jo0Var.i && this.m == jo0Var.m : i == 5 ? g(this.k, jo0Var.k) : i == 13 ? TextUtils.equals(this.c, jo0Var.c) : this.e == jo0Var.e && this.f == jo0Var.f && this.d == jo0Var.d && this.m == jo0Var.m && this.g == jo0Var.g && this.i == jo0Var.i && this.j == jo0Var.j && this.h == jo0Var.h && this.l == jo0Var.l && TextUtils.equals(this.c, jo0Var.c);
+        }
+        return true;
     }
 }

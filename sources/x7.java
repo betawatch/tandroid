@@ -4,20 +4,20 @@ import android.content.Context;
 import android.os.Bundle;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final class x7 extends y7 {
-    public final w7 h0;
-    public String i0;
+    public final w7 k0;
+    public String l0;
 
-    public x7(Context context, cyb cybVar) {
-        super(context, cybVar);
-        this.i0 = null;
+    public x7(Context context, f6c f6cVar) {
+        super(context, f6cVar);
+        this.l0 = null;
         setFocusable(true);
         setFocusableInTouchMode(true);
         setImportantForAccessibility(1);
         w7 w7Var = new w7(this, (byte) 0);
-        this.h0 = w7Var;
+        this.k0 = w7Var;
         setAccessibilityDelegate(w7Var);
     }
 
@@ -32,16 +32,16 @@ public final class x7 extends y7 {
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.h0.e(this, accessibilityNodeInfo);
+        this.k0.e(this, accessibilityNodeInfo);
     }
 
     @Override // android.view.View
     public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.h0.g(this, i, bundle);
+        return super.performAccessibilityAction(i, bundle) || this.k0.g(this, i, bundle);
     }
 
     public void setLabel(String str) {
-        this.i0 = str;
+        this.l0 = str;
     }
 
     @Override // y7

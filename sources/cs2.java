@@ -1,299 +1,178 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 import android.view.View;
+import android.widget.FrameLayout;
+import java.io.Serializable;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public abstract class cs2 extends Drawable {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cs2 implements wvc, i68, xvc {
     public final /* synthetic */ byte a;
-    public Object b;
+    public final /* synthetic */ ns2 b;
 
-    public cs2(View view) {
-        this.a = (byte) 0;
-        this.b = new Paint(1);
-        if (view != null) {
-            view.addOnAttachStateChangeListener(new id(this, (byte) 7));
-            if (view.isAttachedToWindow()) {
-                view.post(new pe2(this, (byte) 10));
+    public /* synthetic */ cs2(ns2 ns2Var, byte b) {
+        this.a = b;
+        this.b = ns2Var;
+    }
+
+    @Override // i68
+    public final cod J0(View view, cod codVar) {
+        znd zndVar = codVar.a;
+        u16 f = zndVar.f(527);
+        ns2 ns2Var = this.b;
+        ns2Var.M1 = f;
+        ns2Var.N1 = zndVar.f(519);
+        ns2Var.y1.j(cm.M(56.0f) + ns2Var.M1.b, ns2Var.M1.d, false);
+        ns2Var.A1.invalidate();
+        return cod.b;
+    }
+
+    @Override // xvc
+    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        long j;
+        boolean z2;
+        boolean z3;
+        int i = ns2.O1;
+        Object obj = zqcVar.H;
+        boolean z4 = obj instanceof TLRPC.Chat;
+        ns2 ns2Var = this.b;
+        boolean z5 = true;
+        if (!z4) {
+            if (obj instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) obj;
+                long j2 = user.id;
+                boolean v = muc.v(user);
+                TLRPC.Chat chat = ns2Var.o1;
+                z = chat != null && ((user.bot && user.bot_can_edit) || dg2.y(27, chat));
+                j = j2;
+                z2 = v;
+                z3 = false;
             }
+            z5 = false;
+            return Boolean.valueOf(z5);
         }
+        TLRPC.Chat chat2 = (TLRPC.Chat) obj;
+        long j3 = -chat2.id;
+        boolean V = dg2.V(chat2);
+        TLRPC.Chat chat3 = ns2Var.o1;
+        z = chat3 != null && (chat2.creator || dg2.y(27, chat3));
+        j = j3;
+        z3 = V;
+        z2 = false;
+        if (z) {
+            y56 I = y56.I(ns2Var.c, null, view);
+            I.b(R.drawable.msg_cancel, on6.M0(2131751874, null), new fo1(ns2Var, z2, z3, j, (byte) 2), true);
+            I.Z(ns2Var.t1.d.b1(view, true));
+            I.c0();
+            return Boolean.valueOf(z5);
+        }
+        z5 = false;
+        return Boolean.valueOf(z5);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public void applyTheme(Resources.Theme theme) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.applyTheme(theme);
-                    break;
-                }
+    @Override // wvc
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        long j;
+        TLRPC.Chat chat;
+        byte b = this.a;
+        ns2 ns2Var = this.b;
+        zqc zqcVar = (zqc) obj;
+        View view = (View) obj2;
+        switch (b) {
+            case 0:
+                ns2Var.B0(zqcVar);
                 break;
+            case 1:
             default:
-                super.applyTheme(theme);
+                int i = ns2.O1;
+                ns2Var.x0(zqcVar);
+                break;
+            case 2:
+                int i2 = ns2.O1;
+                ns2Var.B0(zqcVar);
+                break;
+            case 3:
+                int i3 = ns2.O1;
+                e eVar = ns2Var.s1;
+                if (!ns2Var.x0(zqcVar)) {
+                    int i4 = zqcVar.d;
+                    boolean z = false;
+                    if (i4 != 101) {
+                        if (i4 != 100) {
+                            Object obj3 = zqcVar.H;
+                            if (obj3 instanceof TLRPC.Chat) {
+                                TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
+                                z = dg2.V(chat2);
+                                j = -chat2.id;
+                                chat = chat2;
+                            } else if (obj3 instanceof TLRPC.User) {
+                                j = ((TLRPC.User) obj3).id;
+                                chat = null;
+                            }
+                            int b2 = ws2.b(ns2Var.a, j);
+                            if (b2 != 1 && b2 != 2) {
+                                if (b2 != 3) {
+                                    if (b2 == 4) {
+                                        xv2.v(null, z ? 2131751889 : 2131751886, new d51((FrameLayout) ns2Var.b, ns2Var.K0), R.raw.e_hand_2, 36);
+                                        break;
+                                    }
+                                } else {
+                                    d86 d86Var = new d86(ns2Var.getContext(), chat, null, ns2Var.s1, ns2Var.K0);
+                                    d86Var.r1 = new d51((FrameLayout) ns2Var.b, ns2Var.K0);
+                                    d86Var.show();
+                                    break;
+                                }
+                            } else {
+                                if (eVar instanceof zw1) {
+                                    zw1 zw1Var = (zw1) eVar;
+                                    TLRPC.Chat chat3 = zw1Var.e;
+                                    TLRPC.User j2 = zw1Var.j();
+                                    if ((chat3 != null && chat3.id == (-j)) || (j2 != null && j2.id == j)) {
+                                        ns2Var.dismiss();
+                                        break;
+                                    }
+                                }
+                                Bundle bundle = new Bundle();
+                                if (j > 0) {
+                                    bundle.putLong("user_id", j);
+                                } else {
+                                    bundle.putLong("chat_id", -j);
+                                }
+                                if (!dg2.c0(chat)) {
+                                    eVar.presentFragment(new zw1(bundle));
+                                } else if (dg2.a(chat)) {
+                                    zw1 zw1Var2 = new zw1(bundle);
+                                    lw4.a(zw1Var2, rr7.a(j, ep7.s1(ns2Var.a).d4.getLong(ny6.l(chat.id, "forumlasttopic"), 1L)));
+                                    eVar.presentFragment(zw1Var2);
+                                } else {
+                                    eVar.presentFragment(new lic(bundle));
+                                }
+                                ns2Var.dismiss();
+                                break;
+                            }
+                        } else {
+                            ns2Var.m1.E(1);
+                            ns2Var.F1.e();
+                            break;
+                        }
+                    } else {
+                        ns2Var.p1 = !ns2Var.p1;
+                        ep7.s1(ns2Var.a).t5(ns2Var.n1, ns2Var.p1);
+                        if (!(view instanceof e3c)) {
+                            ns2Var.t1.d.k3.O(false);
+                            break;
+                        } else {
+                            ((e3c) view).getCheckBox().c(ns2Var.p1, true);
+                            break;
+                        }
+                    }
+                }
                 break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void clearColorFilter() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.clearColorFilter();
-                    break;
-                } else {
-                    drawable.clearColorFilter();
-                    break;
-                }
-            default:
-                super.clearColorFilter();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable getCurrent() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getCurrent();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getPadding(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Region getTransparentRegion() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.getTransparentRegion();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.jumpToCurrentState();
-                    break;
-                }
-                break;
-            default:
-                super.jumpToCurrentState();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public boolean onLevelChange(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.onLevelChange(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setAlpha(int i) {
-        ((Paint) this.b).setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setChangingConfigurations(int i) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setChangingConfigurations(i);
-                    break;
-                } else {
-                    drawable.setChangingConfigurations(i);
-                    break;
-                }
-            default:
-                super.setChangingConfigurations(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    super.setColorFilter(i, mode);
-                    break;
-                } else {
-                    drawable.setColorFilter(i, mode);
-                    break;
-                }
-            default:
-                super.setColorFilter(i, mode);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setFilterBitmap(z);
-                    break;
-                }
-                break;
-            default:
-                super.setFilterBitmap(z);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspot(f, f2);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspot(f, f2);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable != null) {
-                    drawable.setHotspotBounds(i, i2, i3, i4);
-                    break;
-                }
-                break;
-            default:
-                super.setHotspotBounds(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        switch (this.a) {
-            case 1:
-                Drawable drawable = (Drawable) this.b;
-                if (drawable == null) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return super.setState(iArr);
-    }
-
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        ((Paint) this.b).setColorFilter(colorFilter);
-    }
-
-    public /* synthetic */ cs2() {
-        this.a = (byte) 1;
     }
 }

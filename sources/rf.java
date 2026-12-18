@@ -1,29 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
-import android.widget.EditText;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rf implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class rf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditText b;
+    public final /* synthetic */ yvc b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ rf(EditText editText, byte b) {
+    public /* synthetic */ rf(yvc yvcVar, long j, byte b) {
         this.a = b;
-        this.b = editText;
+        this.b = yvcVar;
+        this.c = j;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditText editText = this.b;
+        long j = this.c;
+        yvc yvcVar = this.b;
         switch (b) {
             case 0:
-                bm.w1(editText);
+                yvcVar.a(Long.valueOf(j));
                 break;
             default:
-                bm.w1(editText);
+                yvcVar.a(Long.valueOf(j));
                 break;
         }
     }

@@ -1,33 +1,49 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class la1 extends xg9 {
-    public boolean a;
-    public final /* synthetic */ wa1 b;
+public final class la1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ oa1 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ ma1 h;
 
-    public la1(wa1 wa1Var) {
-        this.b = wa1Var;
+    public la1(ma1 ma1Var, oa1 oa1Var, float f, float f2, float f3, int i, boolean z) {
+        this.h = ma1Var;
+        this.a = oa1Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = i;
+        this.f = z;
     }
 
-    @Override // xg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        wa1 wa1Var = this.b;
-        ArrayList arrayList = wa1Var.x;
-        int K0 = wa1Var.b.K0();
-        int abs = K0 == -1 ? 0 : Math.abs(wa1Var.b.M0() - K0) + 1;
-        if (abs > 0) {
-            int size = wa1Var.c.h3.E.size();
-            if (!wa1Var.F && !wa1Var.y && !arrayList.isEmpty() && K0 + abs >= size - 5) {
-                bm.f3(new i41(this, (ta1) o40.h(1, arrayList), (byte) 7));
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        float f = this.b;
+        oa1 oa1Var = this.a;
+        oa1Var.a = f;
+        oa1Var.b = this.c;
+        oa1Var.c = this.d;
+        this.h.invalidate();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ma1 ma1Var = this.h;
+        SparseArray sparseArray = ma1Var.w;
+        int i = this.e;
+        sparseArray.remove(i);
+        if (this.f) {
+            return;
         }
-        if (i2 != 0 && this.a) {
-            wa1Var.f.e(i2 < 0, true);
-        }
-        this.a = true;
+        ma1Var.x.remove(i);
     }
 }

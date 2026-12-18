@@ -1,0 +1,51 @@
+// default package
+
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class g99 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mxa b;
+
+    public /* synthetic */ g99(mxa mxaVar, byte b) {
+        this.a = b;
+        this.b = mxaVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mxa mxaVar = this.b;
+        switch (b) {
+            case 0:
+                qeb qebVar = mxaVar.e;
+                qebVar.getClass();
+                TL_stars.reorderStarGiftCollections reorderstargiftcollections = new TL_stars.reorderStarGiftCollections();
+                int i = qebVar.a;
+                reorderstargiftcollections.peer = ep7.s1(i).j1(qebVar.b);
+                ArrayList arrayList = qebVar.e;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    reorderstargiftcollections.order.add(Integer.valueOf(((TL_stars.TL_starGiftCollection) obj).collection_id));
+                }
+                ConnectionsManager.getInstance(i).sendRequest(reorderstargiftcollections, null);
+                qebVar.j();
+                break;
+            case 1:
+                mxaVar.setReorderingCollections(true);
+                break;
+            case 2:
+                mxaVar.a();
+                break;
+            default:
+                mxaVar.s();
+                break;
+        }
+    }
+}

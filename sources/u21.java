@@ -1,114 +1,102 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class u21 extends FrameLayout {
-    public final /* synthetic */ e41 E;
-    public final i31 a;
-    public final Rect b;
-    public final GestureDetector c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public final /* synthetic */ FrameLayout y;
+public final class u21 extends v21 {
+    public static final List c = Arrays.asList(new u21(2), new u21(3), new u21(4), new u21(1), new u21(0));
+    public final /* synthetic */ byte b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u21(e41 e41Var, i31 i31Var, FrameLayout frameLayout) {
-        super(i31Var.getContext());
-        this.E = e41Var;
-        this.y = frameLayout;
-        this.b = new Rect();
-        this.a = i31Var;
-        GestureDetector gestureDetector = new GestureDetector(i31Var.getContext(), new t31(this, i31Var));
-        this.c = gestureDetector;
-        gestureDetector.setIsLongpressEnabled(false);
-        addView(i31Var);
+    public /* synthetic */ u21(byte b) {
+        this.b = b;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:47:0x010e  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0119  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        View.OnClickListener onClickListener;
-        boolean z = this.e;
-        i31 i31Var = this.a;
-        if (!z) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            Rect rect = this.b;
-            i31Var.getHitRect(rect);
-            if (!rect.contains((int) x, (int) y)) {
-                return false;
-            }
+    public static u21 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (u21) list.get(i);
         }
-        this.c.onTouchEvent(motionEvent);
-        int actionMasked = motionEvent.getActionMasked();
-        FrameLayout frameLayout = this.y;
-        e41 e41Var = this.E;
-        byte b = 1;
-        if (actionMasked == 0) {
-            if (!this.e && !this.s) {
-                i31Var.animate().cancel();
-                this.n = 0.0f;
-                this.h = 0.0f;
-                this.r = false;
-                this.f = i31Var.getTranslationX();
-                System.currentTimeMillis();
-                e41 e41Var2 = i31Var.bulletin;
-                this.d = e41Var2 == null || e41Var2.n;
-                this.e = true;
-                e41Var.i(false);
-                if (frameLayout.getParent() != null) {
-                    frameLayout.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                if (i31Var.onClickListener != null) {
-                    i31Var.setPressed(true);
-                    return true;
-                }
-            }
-        } else if ((actionMasked == 1 || actionMasked == 3) && this.e) {
-            if (!this.s) {
-                if (Math.abs(this.f) > i31Var.getWidth() / 3.0f) {
-                    float signum = Math.signum(this.f) * i31Var.getWidth();
-                    float f = this.f;
-                    i31Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(bm.G).withEndAction(new gu(this, signum, b)).start();
-                    this.e = false;
-                    e41Var.i(true);
-                    if (frameLayout.getParent() != null) {
-                        frameLayout.getParent().requestDisallowInterceptTouchEvent(false);
-                    }
-                    if (i31Var.onClickListener != null) {
-                        i31Var.setPressed(false);
-                    }
-                } else {
-                    i31Var.animate().translationX(0.0f).alpha(1.0f).setDuration(200L).start();
-                }
-            }
-            if (actionMasked == 1 && i31Var.isPressed() && (onClickListener = i31Var.onClickListener) != null && !this.r) {
-                onClickListener.onClick(i31Var);
-            }
-            this.e = false;
-            e41Var.i(true);
-            if (frameLayout.getParent() != null) {
-            }
-            if (i31Var.onClickListener != null) {
-            }
+        wd5.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
+    }
+
+    @Override // v21
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // v21
+    public final int d() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble;
+            case 2:
+                return R.drawable.photo_circle;
+            case 3:
+                return R.drawable.photo_rectangle;
+            default:
+                return R.drawable.photo_star;
         }
-        return true;
+    }
+
+    @Override // v21
+    public final String h(int i) {
+        if (i == 0 || i == 1) {
+            return "shape";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble2;
+            case 2:
+                return R.drawable.photo_circle_fill;
+            case 3:
+                return R.drawable.photo_rectangle_fill;
+            default:
+                return R.drawable.photo_star_fill;
+        }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return on6.M0(2131747282, null);
+            case 1:
+                return on6.M0(2131747280, null);
+            case 2:
+                return on6.M0(2131747279, null);
+            case 3:
+                return on6.M0(2131747268, null);
+            default:
+                return on6.M0(2131747267, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
+        }
     }
 }

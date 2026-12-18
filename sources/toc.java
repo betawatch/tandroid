@@ -1,40 +1,44 @@
 // default package
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class toc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ VideoCapturerDevice b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes2.dex */
+public final class toc extends tca {
+    public final /* synthetic */ epc f;
 
-    public /* synthetic */ toc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
-        this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public toc(epc epcVar, Context context, f6c f6cVar) {
+        super(context, 14.0f, f6cVar);
+        this.f = epcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onStateChanged$6(i, j);
-                break;
-            default:
-                videoCapturerDevice.lambda$onStateChanged$7(j, i);
-                break;
+    @Override // tca
+    public final void a(String str) {
+        smb smbVar = this.f.w;
+        rmb rmbVar = smbVar.W;
+        int i = smbVar.c;
+        if (smbVar.R != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(smbVar.R, true);
+            smbVar.R = 0;
         }
-    }
-
-    public /* synthetic */ toc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
+        if (smbVar.S != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(smbVar.S, true);
+            smbVar.S = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            smbVar.V = null;
+            smbVar.J.clear();
+            smbVar.M.clear();
+            smbVar.I.clear();
+            smbVar.e.b(false);
+            smbVar.f();
+        } else {
+            smbVar.V = str.toLowerCase();
+        }
+        cm.r(rmbVar);
+        cm.g3(rmbVar, 300L);
     }
 }

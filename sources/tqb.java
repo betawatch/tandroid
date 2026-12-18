@@ -1,31 +1,54 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class tqb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Switch b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class tqb extends LinearLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final /* synthetic */ uqb e;
 
-    public /* synthetic */ tqb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tqb(uqb uqbVar, Activity activity) {
+        super(activity);
+        this.e = uqbVar;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                break;
-            default:
-                r1.e = null;
-                break;
-        }
+    public final void a(RectF rectF, int i) {
+        uqb uqbVar = this.e;
+        FrameLayout frameLayout = i <= -1 ? uqbVar.b : i >= 1 ? uqbVar.f : uqbVar.d;
+        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - cm.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        uqb uqbVar = this.e;
+        int floor = (int) Math.floor(uqbVar.r);
+        RectF rectF = this.a;
+        a(rectF, floor);
+        int ceil = (int) Math.ceil(uqbVar.r);
+        RectF rectF2 = this.b;
+        a(rectF2, ceil);
+        float f = uqbVar.r;
+        float floor2 = f - ((float) Math.floor(f));
+        RectF rectF3 = this.c;
+        cm.Y1(floor2, rectF, rectF2, rectF3);
+        int p1 = j6c.p1(0.15f, lq2.f(uqbVar.n, -1, -16777216));
+        Paint paint = this.d;
+        paint.setColor(p1);
+        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
+        super.dispatchDraw(canvas);
     }
 }

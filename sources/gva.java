@@ -1,27 +1,51 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class gva {
-    public static final gva a;
-    public static final gva b;
-    public static final /* synthetic */ gva[] c;
+public final class gva extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final /* synthetic */ tva c;
 
-    static {
-        gva gvaVar = new gva("GLASS", 0);
-        a = gvaVar;
-        gva gvaVar2 = new gva("ACCENT", 1);
-        b = gvaVar2;
-        c = new gva[]{gvaVar, gvaVar2};
+    public gva(tva tvaVar) {
+        this.c = tvaVar;
     }
 
-    public static gva valueOf(String str) {
-        return (gva) Enum.valueOf(gva.class, str);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = cm.M(25.0f);
+        float f = bounds.top;
+        tva tvaVar = this.c;
+        float min = Math.min(f, tvaVar.q1 - tvaVar.k1.getY());
+        int u0 = j6c.u0(j6c.b5, tvaVar.K0);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
     }
 
-    public static gva[] values() {
-        return (gva[]) c.clone();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

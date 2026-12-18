@@ -1,13 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x65 {
-    public final /* synthetic */ mo2 a;
-    public final /* synthetic */ fw2 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ x65(mo2 mo2Var, fw2 fw2Var) {
-        this.a = mo2Var;
-        this.b = fw2Var;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class x65 extends yqc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        yqc.h(new x65());
+    }
+
+    @Override // yqc
+    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+        yja yjaVar = (yja) view;
+        yjaVar.setUser((TLRPC.User) zqcVar.H);
+        CharSequence charSequence = zqcVar.n;
+        if (charSequence != null) {
+            yjaVar.setSubtitle(charSequence);
+            yjaVar.setSubtitleColorKey(j6c.l5);
+        }
+        yjaVar.setOptions(zqcVar.E);
+        yjaVar.setDivider(z);
+    }
+
+    @Override // yqc
+    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
+        yja yjaVar = new yja(context, false, false, f6cVar, false);
+        yjaVar.setCellBackgroundVisible(false);
+        return yjaVar;
     }
 }

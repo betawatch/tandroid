@@ -1,38 +1,59 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public enum wx8 {
-    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
-    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
-    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
-    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
-    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
-    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
-    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
-    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
-    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
-    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
-    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
-    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
-    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
-    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
-    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
-    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
-    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
-    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
+public final class wx8 extends bf2 {
+    public final /* synthetic */ byte qe;
+    public final /* synthetic */ int re;
+    public final /* synthetic */ int se;
 
-    public final int a;
-    public final int b;
-    public final int c;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wx8(Context context, int i, f6c f6cVar, int i2, int i3, byte b) {
+        super(context, i, false, null, f6cVar);
+        this.qe = b;
+        this.re = i2;
+        this.se = i3;
+    }
 
-    wx8(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
+    @Override // bf2
+    public final void i1(Canvas canvas) {
+        switch (this.qe) {
+            case 0:
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.i1(canvas);
+                break;
+            default:
+                this.Y4 = 0;
+                this.Z4 = this.W4.size() - 1;
+                super.i1(canvas);
+                break;
+        }
+    }
+
+    @Override // bf2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.qe) {
+            case 0:
+                setMeasuredDimension(this.re, this.se);
+                break;
+            default:
+                setMeasuredDimension(this.re, this.se);
+                break;
+        }
+    }
+
+    @Override // bf2, android.view.View
+    public final void setPressed(boolean z) {
+        byte b = this.qe;
+    }
+
+    private final void p4(boolean z) {
+    }
+
+    private final void q4(boolean z) {
     }
 }

@@ -1,69 +1,46 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.method.KeyListener;
+import android.text.method.MetaKeyKeyListener;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class k34 extends lgc {
-    public final /* synthetic */ p54 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class k34 implements KeyListener {
+    public final KeyListener a;
 
-    public k34(p54 p54Var) {
-        this.b = p54Var;
+    public k34(KeyListener keyListener) {
+        this.a = keyListener;
     }
 
-    @Override // lgc
-    public final boolean a() {
-        return this.b.u1.b();
+    @Override // android.text.method.KeyListener
+    public final void clearMetaKeyState(View view, Editable editable, int i) {
+        this.a.clearMetaKeyState(view, editable, i);
     }
 
-    @Override // lgc
-    public final String[] b() {
-        return this.b.X0;
+    @Override // android.text.method.KeyListener
+    public final int getInputType() {
+        return this.a.getInputType();
     }
 
-    @Override // lgc
-    public final boolean c() {
-        return this.b.u1.c();
-    }
-
-    @Override // lgc
-    public final boolean d(egc egcVar, MotionEvent motionEvent) {
-        iz2 e = iz2.e();
-        p54 p54Var = this.b;
-        p54Var.getMeasuredHeight();
-        return e.h(motionEvent, egcVar, p54Var.h2, p54Var.a2);
-    }
-
-    @Override // lgc
-    public final boolean e(egc egcVar, jc9 jc9Var, MotionEvent motionEvent) {
-        iz2 e = iz2.e();
-        p54 p54Var = this.b;
-        p54Var.getMeasuredHeight();
-        return e.i(motionEvent, egcVar, jc9Var, p54Var.h2, p54Var.a2);
-    }
-
-    @Override // lgc
-    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
-        this.b.u1.x(null, document, null, obj, null, z, i);
-    }
-
-    @Override // lgc
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        p54 p54Var = this.b;
-        p54Var.u1.q(stickerSetCovered);
-        if (z) {
-            p54Var.Y(true);
+    @Override // android.text.method.KeyListener
+    public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
+        if (!(i != 67 ? i != 112 ? false : yk2.l(editable, keyEvent, true) : yk2.l(editable, keyEvent, false))) {
+            return this.a.onKeyDown(view, editable, i, keyEvent);
         }
+        MetaKeyKeyListener.adjustMetaAfterKeypress(editable);
+        return true;
     }
 
-    @Override // lgc
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        this.b.u1.i(stickerSetCovered);
+    @Override // android.text.method.KeyListener
+    public final boolean onKeyOther(View view, Editable editable, KeyEvent keyEvent) {
+        return this.a.onKeyOther(view, editable, keyEvent);
     }
 
-    @Override // lgc
-    public final void i(String[] strArr) {
-        this.b.X0 = strArr;
+    @Override // android.text.method.KeyListener
+    public final boolean onKeyUp(View view, Editable editable, int i, KeyEvent keyEvent) {
+        return this.a.onKeyUp(view, editable, i, keyEvent);
     }
 }

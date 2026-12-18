@@ -1,21 +1,20 @@
 // default package
 
 import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class tsd implements gn9 {
-    public final /* synthetic */ byte a;
-    public final Status b;
+public final class tsd extends BasePendingResult {
+    public final Status o;
 
-    public /* synthetic */ tsd(Status status, byte b) {
-        this.a = b;
-        this.b = status;
+    public tsd(Status status) {
+        super(null);
+        this.o = status;
     }
 
-    @Override // gn9
-    public final Status a() {
-        byte b = this.a;
-        return this.b;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final eu9 d(Status status) {
+        return this.o;
     }
 }

@@ -1,85 +1,128 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eq2 implements vmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iq2 b;
+public final class eq2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public final Drawable f;
+    public final float[] h;
+    public final /* synthetic */ jq2 n;
 
-    public /* synthetic */ eq2(iq2 iq2Var, byte b) {
-        this.a = b;
-        this.b = iq2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eq2(jq2 jq2Var, Context context) {
+        super(context);
+        this.n = jq2Var;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.h = new float[3];
+        setPadding(cm.M(14.0f), cm.M(3.0f), cm.M(14.0f), cm.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(cm.M(3.0f));
+        this.f = context.getDrawable(R.drawable.knob_shadow);
     }
 
-    @Override // vmc
-    public final void a(Object obj, Object obj2) {
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i = 0;
-        iq2 iq2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    m41.b0(iq2Var).g0(tL_error, false);
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                arrayList2.add(kic.l(uv7.V1, iq2Var.s));
-                if (bf2.y(1, iq2Var.J)) {
-                    TLRPC.Chat chat = iq2Var.J;
-                    kic c = kic.c(uv7.W1, R.drawable.outline_profile_photo, ki6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751810 : 2131751811, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(kic.G(2, bm.M(14.0f)));
-                    arrayList2.add(kic.u(0, ki6.M0(2131751833, null)));
-                    arrayList2.add(kic.j(7, iq2Var.r));
-                    arrayList2.add(kic.G(1, bm.M(14.0f)));
-                }
-                if (bf2.w(2, iq2Var.J)) {
-                    arrayList2.add(kic.u(3, ki6.M0(2131751831, null)));
-                    kic z = kic.z(uv7.f2, ki6.M0(2131751802, null), ki6.M0(2131751801, null));
-                    z.N(iq2Var.n);
-                    arrayList2.add(z);
-                    kic z2 = kic.z(uv7.g2, ki6.M0(2131751800, null), ki6.M0(2131751799, null));
-                    z2.N(!iq2Var.n);
-                    arrayList2.add(z2);
-                    arrayList2.add(kic.G(4, bm.M(14.0f)));
-                }
-                if (bf2.N(iq2Var.J)) {
-                    String M0 = ki6.M0(2131751924, null);
-                    TLRPC.ChatFull chatFull = iq2Var.K;
-                    arrayList2.add(kic.d(uv7.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
-                    String M02 = ki6.M0(2131751854, null);
-                    TLRPC.ChatFull chatFull2 = iq2Var.K;
-                    arrayList2.add(kic.d(uv7.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
-                    String M03 = ki6.M0(2131751840, null);
-                    TLRPC.ChatFull chatFull3 = iq2Var.K;
-                    arrayList2.add(kic.d(uv7.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
-                }
-                arrayList2.add(kic.G(5, bm.M(14.0f)));
-                kic c2 = kic.c(uv7.b2, R.drawable.msg_groups_create, ki6.M0(2131751877, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                TLRPC.ChatFull chatFull4 = iq2Var.K;
-                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i < size) {
-                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
-                        i++;
-                        arrayList2.add(kic.x(iq2Var.getMessagesController().b2(si3.n(communityPeer.peer))));
-                    }
-                    break;
-                }
-                break;
+    public final void a(MotionEvent motionEvent) {
+        float f;
+        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
+        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
+        this.e = y;
+        float[] fArr = this.h;
+        fArr[0] = y * 360.0f;
+        float f2 = this.d;
+        if (f2 <= 0.22f) {
+            f = 1.0f - (f2 / 0.22f);
+        } else {
+            if (f2 < 0.78f) {
+                fArr[1] = 1.0f;
+                fArr[2] = 1.0f;
+                int HSVToColor = Color.HSVToColor(fArr);
+                jq2 jq2Var = this.n;
+                jq2Var.o1 = HSVToColor;
+                jq2Var.y0(HSVToColor, 0);
+                invalidate();
+            }
+            f = (f2 - 0.78f) / 0.22000003f;
         }
+        fArr[1] = cm.U1(1.0f, 0.0f, f);
+        float f3 = this.d;
+        fArr[2] = f3 > 0.22f ? cm.U1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
+        int HSVToColor2 = Color.HSVToColor(fArr);
+        jq2 jq2Var2 = this.n;
+        jq2Var2.o1 = HSVToColor2;
+        jq2Var2.y0(HSVToColor2, 0);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = cm.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.drawRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), this.b);
+        float M = cm.M(13.0f);
+        Paint paint = this.c;
+        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
+        float M2 = cm.M(16.0f);
+        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+        float f = width;
+        float a = dff.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float f2 = height;
+        float a2 = dff.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = cm.Q;
+        Drawable drawable = this.f;
+        drawable.getPadding(rect);
+        int i = (int) ((a - M) - rect.left);
+        int i2 = (int) ((a2 - M) - rect.top);
+        float f3 = rect.bottom;
+        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
+        drawable.draw(canvas);
+        canvas.drawCircle(a, a2, M, paint);
+        ia8.H1(a, a2, strokeWidth, lq2.o(this.n.o1, v18.d4), canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
+        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            a(motionEvent);
+        } else if (actionMasked == 1) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+            a(motionEvent);
+        } else if (actionMasked == 2) {
+            a(motionEvent);
+        } else if (actionMasked == 3) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        return true;
     }
 }

@@ -1,49 +1,47 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class n39 {
-    public final long a;
-    public final TLRPC.Document b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class n39 extends q6b {
+    public final /* synthetic */ byte a;
+    public final long b;
     public final long c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public x9b g;
-    public RadialGradient i;
-    public Paint j;
-    public Paint k;
-    public qm l;
-    public gn m;
-    public final e61 o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public float t;
-    public int h = -1;
-    public final RectF n = new RectF();
 
-    public n39(o39 o39Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.o = new e61(o39Var);
-        this.a = tL_starGiftUnique.id;
-        TLRPC.Document document = tL_starGiftUnique.getDocument();
-        this.b = document;
-        this.c = document == null ? 0L : document.id;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) g7b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        this.d = stargiftattributebackdrop.center_color | (-16777216);
-        this.e = stargiftattributebackdrop.edge_color | (-16777216);
-        this.f = tL_starGiftUnique.slug;
-        this.g = new x9b(1, 6);
-        float M = bm.M(36.0f);
-        float f = (-M) / 2.0f;
-        float f2 = M / 2.0f;
-        this.g.c.set(f, f, f2, f2);
+    public n39(long j, long j2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = j;
+                this.c = j2;
+                break;
+            default:
+                this.b = j2;
+                this.c = j;
+                break;
+        }
+    }
+
+    public static long d(long j, jd8 jd8Var) {
+        long A = jd8Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | jd8Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override // q6b
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return ny6.p(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return ny6.p(sb2, this.c, " }");
+        }
     }
 }

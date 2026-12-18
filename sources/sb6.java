@@ -1,137 +1,152 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import java.io.File;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public class sb6 extends dh9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+public final /* synthetic */ class sb6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sb6(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    public /* synthetic */ sb6(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    @Override // dh9
-    public final PointF a(int i) {
-        sg9 sg9Var = this.c;
-        if (sg9Var instanceof qb6) {
-            return ((qb6) sg9Var).D0(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        WeakReference weakReference;
+        byte b = this.a;
+        e eVar = null;
+        byte b2 = 0;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.G1;
+                launchActivity.z1 = null;
+                break;
+            case 1:
+                String str2 = LaunchActivity.G1;
+                if (launchActivity.W0 != null) {
+                    File file = new File(a.h(), ny6.p(new StringBuilder("remote"), launchActivity.W0.id, ".attheme"));
+                    TLRPC.TL_theme tL_theme = launchActivity.W0;
+                    i6c r = j6c.r(file, tL_theme.title, tL_theme, true);
+                    if (r != null) {
+                        launchActivity.t0(new f9c(r, true, 0, false, false));
+                    }
+                    launchActivity.i0();
+                    break;
+                }
+                break;
+            case 2:
+                String str3 = LaunchActivity.G1;
+                if (!launchActivity.A1) {
+                    try {
+                        ee z = ek.z(launchActivity);
+                        z.setOnDismissListener(new gc6(launchActivity, b2));
+                        launchActivity.A1 = true;
+                        z.show();
+                        break;
+                    } catch (Throwable unused) {
+                        return;
+                    }
+                }
+                break;
+            case 3:
+                String str4 = LaunchActivity.G1;
+                launchActivity.y1 = null;
+                break;
+            case 4:
+                String str5 = LaunchActivity.G1;
+                launchActivity.getClass();
+                d41 d41Var = new d41(launchActivity, null);
+                d41Var.h(R.raw.email_check_inbox, new String[0]);
+                d41Var.b.setText(on6.M0(2131742230, null));
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    w41.g(Q, d41Var, 1500).j();
+                    try {
+                        Q.fragmentView.performHapticFeedback(3, 2);
+                        break;
+                    } catch (Exception unused2) {
+                        return;
+                    }
+                }
+                break;
+            case 5:
+                String str6 = LaunchActivity.G1;
+                if (!launchActivity.s0.getFragmentStack().isEmpty()) {
+                    launchActivity.s0.getFragmentStack().get(0).showDialog(new lmb(launchActivity, launchActivity.n0, launchActivity.l0, launchActivity.m0));
+                    break;
+                }
+                break;
+            case 6:
+                String str7 = LaunchActivity.G1;
+                yl5.j0 = false;
+                yl5.k(launchActivity);
+                break;
+            case 7:
+                String str8 = LaunchActivity.G1;
+                if (cm.g != -10 && cm.f == -10 && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (weakReference = cm.i) != null && weakReference.get() == launchActivity) {
+                    int i = cm.h;
+                    int i2 = cm.g;
+                    cm.g = -10;
+                    cm.h = -10;
+                    cm.i = null;
+                    try {
+                        launchActivity.setRequestedOrientation(i);
+                        launchActivity.setRequestedOrientation(i2);
+                        break;
+                    } catch (Exception e) {
+                        pj4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            case 8:
+                String str9 = LaunchActivity.G1;
+                if (launchActivity.Z0) {
+                    launchActivity.Z0 = false;
+                    launchActivity.G(false, false, true);
+                    break;
+                }
+                break;
+            case 9:
+                String str10 = LaunchActivity.G1;
+                launchActivity.G(false, true, false);
+                if (LaunchActivity.Q() != null && LaunchActivity.Q().getLastStoryViewer() != null) {
+                    LaunchActivity.Q().getLastStoryViewer().U();
+                    break;
+                }
+                break;
+            case 10:
+                String str11 = LaunchActivity.G1;
+                ArrayList arrayList = launchActivity.h0;
+                ArrayList arrayList2 = launchActivity.i0;
+                if (cm.R1()) {
+                    if (!arrayList2.isEmpty()) {
+                        eVar = (e) y40.g(1, arrayList2);
+                    }
+                } else if (!arrayList.isEmpty()) {
+                    eVar = (e) y40.g(1, arrayList);
+                }
+                if (!(eVar instanceof ProxyListActivity) && !(eVar instanceof od9)) {
+                    launchActivity.t0(new ProxyListActivity());
+                    break;
+                }
+                break;
+            default:
+                String str12 = LaunchActivity.G1;
+                launchActivity.t0(new nk6());
+                break;
         }
-        return null;
-    }
-
-    @Override // dh9
-    public final void d(int i, int i2, ch9 ch9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i5 = this.m;
-        int i6 = i5 - i2;
-        int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.m = i7;
-        if (i4 == 0 && i7 == 0) {
-            PointF a = a(this.a);
-            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-                ch9Var.d = this.a;
-                h();
-            } else {
-                dh9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                ch9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-            }
-        }
-    }
-
-    @Override // dh9
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
-    
-        if (r0 >= 0) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
-    @Override // dh9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, ch9 ch9Var) {
-        int i;
-        int ceil;
-        sg9 sg9Var = this.c;
-        if (sg9Var != null && sg9Var.e()) {
-            tg9 tg9Var = (tg9) view.getLayoutParams();
-            int y = sg9.y(view) - ((ViewGroup.MarginLayoutParams) tg9Var).topMargin;
-            int v = sg9.v(view) + ((ViewGroup.MarginLayoutParams) tg9Var).bottomMargin;
-            int B = (sg9Var.n - sg9Var.B()) - sg9Var.E();
-            int i2 = v - y;
-            byte b = this.n;
-            int E = b == 2 ? sg9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (sg9Var.E() + this.p) - bm.M(88.0f);
-            int i3 = i2 + E;
-            i = E - y;
-            if (i <= 0) {
-                i = i3 - v;
-            }
-            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-            if (ceil <= 0) {
-                ch9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
-                return;
-            } else {
-                i();
-                return;
-            }
-        }
-        i = 0;
-        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-        if (ceil <= 0) {
-        }
-    }
-
-    @Override // dh9
-    public void e() {
-    }
-
-    public void i() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public sb6(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
     }
 }

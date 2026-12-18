@@ -1,16 +1,31 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class cjf {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, skf skfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(skfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(skfVar) != obj && atomicReferenceFieldUpdater.get(skfVar) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class cjf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final s7g e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public /* synthetic */ cjf(qif qifVar) {
+        this.a = qifVar.a;
+        this.b = qifVar.b;
+        this.c = qifVar.c;
+        this.d = qifVar.d;
+        this.e = (s7g) qifVar.k;
+        this.f = qifVar.e;
+        this.g = qifVar.f;
+        this.h = qifVar.g;
+        this.i = qifVar.h;
+        this.j = qifVar.i;
+        this.k = qifVar.j;
     }
 }

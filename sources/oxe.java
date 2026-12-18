@@ -1,13 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class oxe extends xed {
-    public final /* synthetic */ vre b;
+public final class oxe implements j58 {
+    public static final oxe a = new oxe();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oxe(vre vreVar) {
-        super((byte) 5, false);
-        this.b = vreVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
+    }
+
+    @Override // g94
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

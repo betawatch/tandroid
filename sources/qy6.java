@@ -1,32 +1,40 @@
 // default package
 
-import j$.util.Objects;
+import android.app.Activity;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class qy6 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+public final /* synthetic */ class qy6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uy6 b;
 
-    public qy6(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
+    public /* synthetic */ qy6(uy6 uy6Var, byte b) {
+        this.a = b;
+        this.b = uy6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uy6 uy6Var = this.b;
+        switch (b) {
+            case 0:
+                uy6Var.i0();
+                break;
+            default:
+                Activity parentActivity = uy6Var.getParentActivity();
+                Activity parentActivity2 = uy6Var.getParentActivity();
+                ju3 ju3Var = gua.m;
+                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
+                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
+                if (z) {
+                    edit.clear();
+                } else {
+                    edit.putBoolean("learning", true);
+                }
+                edit.apply();
+                break;
         }
-        if (obj == null || qy6.class != obj.getClass()) {
-            return false;
-        }
-        qy6 qy6Var = (qy6) obj;
-        return this.a == qy6Var.a && Objects.equals(this.b, qy6Var.b) && Objects.equals(this.c, qy6Var.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

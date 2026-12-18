@@ -1,53 +1,16 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class aea extends rg9 {
-    public final PointF a = new PointF();
-    public final /* synthetic */ bea b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes3.dex */
+public final class aea extends NumberTextView {
+    public static final /* synthetic */ int x = 0;
+    public int w;
 
-    public aea(bea beaVar) {
-        this.b = beaVar;
-    }
-
-    @Override // rg9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        float f;
-        mwa mwaVar;
-        float height = recyclerView.getHeight();
-        float width = recyclerView.getWidth();
-        bea beaVar = this.b;
-        wda wdaVar = beaVar.k2;
-        vda vdaVar = beaVar.Y1;
-        gg9 gg9Var = beaVar.j1;
-        PointF pointF = this.a;
-        float f2 = 0.0f;
-        if (ktc.b(vdaVar, gg9Var, pointF)) {
-            float f3 = pointF.x;
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(0.0f, pointF.y + vdaVar.getMeasuredHeight());
-            f = f3;
-            width = vdaVar.getMeasuredWidth() + f3;
-        } else {
-            f = 0.0f;
-        }
-        if (ktc.b(wdaVar, gg9Var, pointF)) {
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(f2, pointF.y + wdaVar.getMeasuredHeight() + bm.M(12.0f));
-        }
-        if (height >= f2 || (mwaVar = vdaVar.M) == null) {
-            return;
-        }
-        float height2 = (f2 - height) / mwaVar.getHeight();
-        canvas.save();
-        canvas.clipRect(f, height, width, f2);
-        canvas.translate(f, height);
-        canvas.scale(height2, height2);
-        vdaVar.M.draw(canvas);
-        canvas.restore();
+    @Override // org.telegram.ui.Components.NumberTextView
+    public final void setTextColor(int i) {
+        super.setTextColor(i);
+        this.w = i;
     }
 }

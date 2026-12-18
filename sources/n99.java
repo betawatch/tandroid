@@ -1,68 +1,140 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class n99 extends Drawable {
-    private static Path c;
-    public final Paint a = new Paint(3);
-    public Bitmap b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class n99 extends h3d {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ f6c b;
+    public final /* synthetic */ mxa c;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            return;
-        }
-        Bitmap bitmap = this.b;
-        if (bitmap == null || bitmap.getWidth() != bounds.width() || this.b.getHeight() != bounds.height()) {
-            this.b = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888);
-            Path path = new Path();
-            Matrix matrix = new Matrix();
-            matrix.setScale(bounds.width() / 52.0f, bounds.height() / 52.0f);
-            Path path2 = c;
-            if (path2 == null) {
-                path2 = z6f.d("M25.0339 38.8535L16.4947 44.2223C15.6075 44.7802 14.4361 44.5131 13.8782 43.6258C13.6038 43.1893 13.5188 42.6601 13.6426 42.1598L15.0264 36.5704C15.4811 34.7334 16.7041 33.1809 18.3835 32.3088L26.359 28.1671C26.7894 27.9436 26.9572 27.4137 26.7337 26.9833C26.5595 26.6481 26.1903 26.4617 25.8172 26.5208L16.9312 27.9261C14.8088 28.2617 12.6463 27.6475 11.0173 26.2465L7.5978 23.3054C6.8032 22.622 6.71306 21.4239 7.39646 20.6293C7.7225 20.2503 8.18486 20.0153 8.68322 19.9753L18.8056 19.1622C19.5221 19.1046 20.1443 18.6473 20.4134 17.9809L24.2843 8.39097C24.6766 7.41912 25.7823 6.94929 26.7542 7.34157C27.232 7.53443 27.6108 7.91321 27.8037 8.39097L31.6745 17.9809C31.9435 18.6473 32.5659 19.1046 33.2822 19.1622L43.4582 19.9795C44.5029 20.0634 45.2817 20.9784 45.1978 22.023C45.1582 22.5159 44.9279 22.9737 44.5559 23.2992L36.7229 30.1527C36.1947 30.6149 35.9647 31.3308 36.125 32.0141L38.5201 42.2261C38.7594 43.2465 38.1263 44.2677 37.106 44.507C36.6119 44.6228 36.0921 44.536 35.6626 44.2659L27.054 38.8535C26.4366 38.4654 25.6513 38.4654 25.0339 38.8535Z");
-                c = path2;
+    public n99(mxa mxaVar, int i, f6c f6cVar) {
+        this.c = mxaVar;
+        this.a = i;
+        this.b = f6cVar;
+    }
+
+    @Override // h3d
+    public final void a(ArrayList arrayList) {
+        mxa mxaVar = this.c;
+        qeb qebVar = mxaVar.e;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2) {
+                arrayList2.add(num);
             }
-            path2.transform(matrix, path);
-            Paint paint = new Paint(1);
-            paint.setColor(-1);
-            new Canvas(this.b).drawPath(path, paint);
         }
-        canvas.drawBitmap(this.b, bounds.left, bounds.top, this.a);
+        qebVar.l(arrayList2);
+        aa9 currentPage = mxaVar.getCurrentPage();
+        if (currentPage != null) {
+            int f = currentPage.d ? qebVar.f(currentPage.e.d) + 1 : 0;
+            mxaVar.n.g(0.0f, f, f);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
+    @Override // h3d
+    public final void b(View view, int i, int i2) {
+        reb rebVar;
+        boolean z;
+        aa9 aa9Var = (aa9) view;
+        mxa mxaVar = this.c;
+        qeb qebVar = mxaVar.e;
+        if (i2 == 0) {
+            rebVar = mxaVar.d;
+            z = false;
+        } else {
+            int i3 = i - 1;
+            if (i3 < 0) {
+                qebVar.getClass();
+            } else if (i3 < qebVar.d().size()) {
+                rebVar = qebVar.e(((TL_stars.TL_starGiftCollection) qebVar.d().get(i3)).collection_id);
+                z = true;
+            }
+            rebVar = null;
+            z = true;
+        }
+        aa9Var.d = z;
+        aa9Var.e = rebVar;
+        if (rebVar != null) {
+            rebVar.a();
+        }
+        aa9Var.g(false);
+        LinearLayout linearLayout = aa9Var.H;
+        if (linearLayout != null) {
+            linearLayout.setVisibility(aa9Var.a.e.h() ? 0 : 8);
+        }
+        aa9Var.setVisibleHeight(mxaVar.c0);
+        aa9Var.setHasTabs(!qebVar.d().isEmpty());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
+    @Override // h3d
+    public final boolean c(int i) {
+        return i != 0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    @Override // h3d
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        int i2 = this.a;
+        f6c f6cVar = this.b;
+        mxa mxaVar = this.c;
+        aa9 aa9Var = new aa9(mxaVar, i2, f6cVar);
+        b95 b95Var = mxaVar.S;
+        if (b95Var != null) {
+            b95Var.b(aa9Var.f);
+        }
+        return aa9Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    @Override // h3d
+    public final int e() {
+        return this.c.e.d().size() + 1;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    @Override // h3d
+    public final int f(int i) {
+        if (i == 0) {
+            return -2;
+        }
+        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
+    }
+
+    @Override // h3d
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return on6.M0(2131750173, null);
+        }
+        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
+        if (tL_starGiftCollection == null) {
+            return null;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
+        if (tL_starGiftCollection.icon != null) {
+            TextPaint textPaint = new TextPaint(1);
+            textPaint.setTextSize(cm.M(16.0f));
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
+            spannableStringBuilder2.setSpan(new cn(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
+            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override // h3d
+    public final int h(int i) {
+        return i == 0 ? 0 : 1;
     }
 }

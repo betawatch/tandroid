@@ -1,48 +1,77 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class x44 {
-    public final ArrayList a = new ArrayList();
-    public final /* synthetic */ p54 b;
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class x44 implements TextWatcher {
+    public final EditText a;
+    public w44 b;
+    public boolean c = true;
 
-    public x44(p54 p54Var) {
-        this.b = p54Var;
+    public x44(EditText editText) {
+        this.a = editText;
     }
 
-    public final void a(String str, boolean z) {
-        p54 p54Var = this.b;
-        int i = p54Var.d1;
-        String x = jo4.x("gif_search_", str, "_");
-        if (z && p54Var.m0.containsKey(x)) {
-            return;
-        }
-        String str2 = str;
-        ek1 ek1Var = new ek1((Object) this, (Object) str2, z, (Object) x, (byte) 5);
-        ArrayList arrayList = this.a;
-        if (z) {
-            arrayList.add(x);
-            cm7.a0(i).N(x, ek1Var);
-            return;
-        }
-        oj7 s1 = oj7.s1(i);
-        TLObject c2 = s1.c2(s1.r3);
-        if (c2 instanceof TLRPC.User) {
-            arrayList.add(x);
-            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-            if (str2 == null) {
-                str2 = "";
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            c34 a = c34.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
             }
-            tL_messages_getInlineBotResults.query = str2;
-            tL_messages_getInlineBotResults.bot = s1.q1((TLRPC.User) c2);
-            tL_messages_getInlineBotResults.offset = "";
-            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, ek1Var, 2);
+            a.e(0, length, editableText);
+            if (selectionStart < 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionEnd);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionStart, selectionEnd);
+            } else {
+                Selection.setSelection(editableText, selectionStart);
+            }
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (editText.isInEditMode() || !this.c || c34.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
+            return;
+        }
+        int b = c34.a().b();
+        if (b != 0) {
+            if (b == 1) {
+                c34.a().e(i, i3 + i, (Spannable) charSequence);
+                return;
+            } else if (b != 3) {
+                return;
+            }
+        }
+        c34 a = c34.a();
+        w44 w44Var = this.b;
+        if (w44Var == null) {
+            w44Var = new w44(editText);
+            this.b = w44Var;
+        }
+        a.f(w44Var);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

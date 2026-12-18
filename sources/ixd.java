@@ -1,57 +1,49 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ixd extends avd {
-    public static final ixd e = new ixd(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class ixd implements pyd {
+    public final byte a;
 
-    public ixd(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ixd(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        igf.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return pyd.class;
     }
 
-    @Override // avd, jud
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof pyd)) {
+            return false;
+        }
+        pyd pydVar = (pyd) obj;
+        return this.a == pydVar.zza() && jyd.a.equals(pydVar.zzb());
     }
 
-    @Override // jud
-    public final int i() {
-        return this.d;
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (jyd.a.hashCode() ^ 2041407134);
     }
 
-    @Override // jud
-    public final int j() {
-        return 0;
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jyd.a + ')';
     }
 
-    @Override // jud
-    public final boolean l() {
-        return false;
+    @Override // pyd
+    public final int zza() {
+        return this.a;
     }
 
-    @Override // jud
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // pyd
+    public final jyd zzb() {
+        return jyd.a;
     }
 }

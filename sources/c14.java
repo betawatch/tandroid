@@ -1,438 +1,272 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Intent;
+import android.util.Property;
+import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
+import android.view.WindowManager;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashMap;
+import org.telegram.messenger.BringAppForegroundService;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
-public final class c14 extends fg9 {
-    public final /* synthetic */ m14 c;
+public final class c14 implements sjd {
+    public final /* synthetic */ f14 a;
 
-    public c14(m14 m14Var) {
-        this.c = m14Var;
+    public c14(f14 f14Var) {
+        this.a = f14Var;
     }
 
-    @Override // fg9
-    public final boolean D(hh9 hh9Var) {
-        return hh9Var.f == 1;
-    }
-
-    public final int E(int i) {
-        m14 m14Var = this.c;
-        y04 y04Var = m14Var.k1;
-        int i2 = m14Var.y1 ? 2 : 1;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = y04Var.c;
-            if (i3 >= arrayListArr.length || i3 == i) {
-                break;
-            }
-            int size = arrayListArr[i3].size();
-            if (y04Var.c.length > 1) {
-                size = Math.min(m14Var.t1.J << 1, size);
-            }
-            i2 += size + 2;
-            i3++;
-        }
-        return i2;
-    }
-
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4, types: [boolean, int] */
-    @Override // lg9
-    public final int b() {
-        int i;
-        ArrayList arrayList;
-        m14 m14Var = this.c;
-        y04 y04Var = m14Var.k1;
-        ?? r1 = (ilc.h(m14Var.a).p() || (arrayList = y04Var.b) == null || arrayList.size() != 1 || !db7.W3((TLRPC.TL_messages_stickerSet) y04Var.b.get(0))) ? 0 : 1;
-        m14Var.y1 = r1;
-        int i2 = r1 + 1;
-        if (y04Var.c != null) {
-            int i3 = 0;
-            i = 0;
-            while (true) {
-                ArrayList[] arrayListArr = y04Var.c;
-                if (i3 >= arrayListArr.length) {
-                    break;
-                }
-                ArrayList arrayList2 = arrayListArr[i3];
-                if (arrayList2 != null) {
-                    i = (arrayListArr.length == 1 ? arrayList2.size() : Math.min(y04Var.f.t1.J << 1, arrayList2.size())) + i + 1;
-                }
-                i3++;
-            }
-        } else {
-            i = 0;
-        }
-        return Math.max(0, y04Var.c.length - 1) + i2 + i;
-    }
-
-    @Override // lg9
-    public final int d(int i) {
-        m14 m14Var = this.c;
-        y04 y04Var = m14Var.k1;
-        int i2 = 0;
-        if (i == 0) {
-            return 0;
-        }
-        int i3 = i - 1;
-        if (m14Var.y1) {
-            if (i3 == 1) {
-                return 3;
-            }
-            if (i3 > 0) {
-                i3 = i - 2;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = y04Var.c;
-            if (i2 >= arrayListArr.length) {
-                return 1;
-            }
-            if (i3 == i4) {
-                return 2;
-            }
-            int size = arrayListArr[i2].size();
-            if (y04Var.c.length > 1) {
-                size = Math.min(m14Var.t1.J << 1, size);
-            }
-            int i5 = size + 1 + i4;
-            if (i3 == i5) {
-                return 4;
-            }
-            i4 = i5 + 1;
-            i2++;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x013d  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0173 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0183  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0195  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x019b  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x01a0  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x01a5  */
-    /* JADX WARN: Type inference failed for: r6v12, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r6v15 */
-    /* JADX WARN: Type inference failed for: r6v21 */
-    /* JADX WARN: Type inference failed for: r7v10, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r7v11 */
-    /* JADX WARN: Type inference failed for: r7v16 */
-    /* JADX WARN: Type inference failed for: r7v9 */
-    @Override // lg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(hh9 hh9Var, int i) {
-        v34 v34Var;
-        TLRPC.Document document;
-        boolean z;
-        TextView textView;
-        boolean z2;
-        TLRPC.StickerSet stickerSet;
-        ?? r7;
-        ArrayList<TLRPC.Document> arrayList;
-        m14 m14Var = this.c;
-        dc5 dc5Var = m14Var.t1;
-        y04 y04Var = m14Var.k1;
-        int i2 = i - 1;
-        int i3 = hh9Var.f;
-        View view = hh9Var.a;
-        CharSequence charSequence = null;
-        charSequence = null;
-        charSequence = null;
-        byte b = 1;
-        if (i3 == 1) {
-            if (m14Var.y1) {
-                i2 = i - 2;
-            }
-            f14 f14Var = (f14) view;
-            int i4 = 0;
-            int i5 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = y04Var.c;
-                if (i4 >= arrayListArr.length) {
-                    v34Var = null;
-                    break;
-                }
-                int size = arrayListArr[i4].size();
-                if (y04Var.c.length > 1) {
-                    size = Math.min(dc5Var.J << 1, size);
-                }
-                if (i2 > i5 && i2 <= i5 + size) {
-                    v34Var = (v34) y04Var.c[i4].get((i2 - i5) - 1);
-                    break;
-                } else {
-                    i5 += size + 2;
-                    i4++;
+    @Override // sjd
+    public final void a(boolean z, ojd ojdVar, float f, boolean z2) {
+        if (!z) {
+            if (a.x) {
+                try {
+                    this.a.r1.startService(new Intent(a.b, (Class<?>) BringAppForegroundService.class));
+                } catch (Throwable th) {
+                    pj4.g(th, true);
                 }
             }
-            bn bnVar = f14Var.c;
-            if (bnVar != null || v34Var == null) {
-                if (v34Var == null) {
-                    if (bnVar == null) {
-                        return;
-                    }
-                } else if (bnVar.documentId == v34Var.b) {
-                    return;
-                }
-            }
-            if (v34Var == null) {
-                f14Var.c = null;
-                return;
-            }
-            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = v34Var.a;
-            TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
-            tL_inputStickerSetID.id = stickerSet2.id;
-            tL_inputStickerSetID.short_name = stickerSet2.short_name;
-            tL_inputStickerSetID.access_hash = stickerSet2.access_hash;
-            if (tL_messages_stickerSet.documents != null) {
-                for (int i6 = 0; i6 < v34Var.a.documents.size(); i6++) {
-                    document = v34Var.a.documents.get(i6);
-                    if (document != null && document.id == v34Var.b) {
-                        break;
-                    }
-                }
-            }
-            document = null;
-            if (document != null) {
-                f14Var.c = new bn(document, (Paint.FontMetricsInt) null);
-                return;
+            f14 f14Var = this.a;
+            if (z2) {
+                f14Var.setOnShowListener(f14Var.K1);
+                yl9 B0 = this.a.B0(false, f);
+                TextureView textureView = this.a.l1.getTextureView();
+                ImageView textureImageView = this.a.l1.getTextureImageView();
+                float f2 = B0.c / textureView.getLayoutParams().width;
+                textureImageView.setScaleX(f2);
+                textureImageView.setScaleY(f2);
+                textureImageView.setTranslationX(B0.a);
+                textureImageView.setTranslationY(B0.b);
+                textureView.setScaleX(f2);
+                textureView.setScaleY(f2);
+                textureView.setTranslationX(B0.a);
+                textureView.setTranslationY(B0.b);
             } else {
-                f14Var.c = new bn(v34Var.b, (Paint.FontMetricsInt) null);
-                return;
+                f14Var.x0();
             }
-        }
-        if (i3 != 2) {
-            if (i3 == 3) {
-                TextView textView2 = (TextView) view;
-                textView2.setTextSize(1, 13.0f);
-                izb.X(textView2, gyb.If, m14Var.H0);
-                textView2.setText(bm.V2(ki6.M0(2131746649, null)));
-                textView2.setPadding(bm.M(14.0f), 0, bm.M(30.0f), bm.M(14.0f));
+            f14 f14Var2 = this.a;
+            f14Var2.g0 = true;
+            f14Var2.show();
+            if (z2) {
+                f14 f14Var3 = this.a;
+                f14Var3.I1 = 4;
+                f14Var3.b0.setAlpha(1);
+                this.a.b.setTranslationY(cm.M(10.0f) + r0.getMeasuredHeight());
                 return;
             }
             return;
         }
-        if (m14Var.y1 && i2 > 0) {
-            i2 = i - 2;
-        }
-        int i7 = 0;
-        int i8 = 0;
-        while (true) {
-            ArrayList[] arrayListArr2 = y04Var.c;
-            if (i7 >= arrayListArr2.length) {
-                break;
-            }
-            int size2 = arrayListArr2[i7].size();
-            if (y04Var.c.length > 1) {
-                size2 = Math.min(dc5Var.J << 1, size2);
-            }
-            if (i2 == i8) {
-                break;
-            }
-            i8 += size2 + 2;
-            i7++;
-        }
-        ArrayList arrayList2 = y04Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (arrayList2 == null || i7 >= arrayList2.size()) ? null : (TLRPC.TL_messages_stickerSet) y04Var.b.get(i7);
-        if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.documents != null) {
-            for (int i9 = 0; i9 < tL_messages_stickerSet2.documents.size(); i9++) {
-                if (!db7.o3(tL_messages_stickerSet2.documents.get(i9))) {
-                    z = true;
-                    break;
+        f14 f14Var4 = this.a;
+        if (f14Var4.r1 != null) {
+            try {
+                f14Var4.b.setSystemUiVisibility(0);
+                f14 f14Var5 = this.a;
+                int i = f14Var5.E1;
+                if (i != -2) {
+                    f14Var5.r1.setRequestedOrientation(i);
                 }
+            } catch (Exception e) {
+                pj4.g(e, true);
             }
         }
-        z = false;
-        if (i7 < y04Var.c.length) {
-            i14 i14Var = (i14) view;
-            int size3 = (tL_messages_stickerSet2 == null || (arrayList = tL_messages_stickerSet2.documents) == null) ? 0 : arrayList.size();
-            TextView textView3 = i14Var.d;
-            TextView textView4 = i14Var.c;
-            m14 m14Var2 = i14Var.y;
-            lt8 lt8Var = i14Var.e;
-            id6 id6Var = i14Var.a;
-            i14Var.r = tL_messages_stickerSet2;
-            if (tL_messages_stickerSet2 == null || tL_messages_stickerSet2.set == null) {
-                id6Var.setText((CharSequence) null);
-            } else {
-                try {
-                    Pattern pattern = m14.L1;
-                    if (pattern == null) {
-                        try {
-                            pattern = Pattern.compile("@[a-zA-Z\\d_]{1,32}");
-                            m14.L1 = pattern;
-                        } catch (Exception e) {
-                            e = e;
-                            r7 = b;
-                            charSequence = charSequence;
-                            cg4.g(e, r7);
-                            if (charSequence == null) {
-                            }
-                            id6Var.setText(charSequence);
-                            textView = i14Var.b;
-                            if (textView != null) {
-                            }
-                            if (z) {
-                            }
-                            if (lt8Var != null) {
-                            }
-                            if (textView4 != null) {
-                            }
-                            if (textView3 != null) {
-                            }
-                            if (tL_messages_stickerSet2 != null) {
-                            }
-                            z2 = false;
-                            i14Var.a(z2, false);
-                        }
-                    }
-                    Matcher matcher = pattern.matcher(tL_messages_stickerSet2.set.title);
-                    while (true) {
-                        ?? r6 = charSequence;
-                        if (!matcher.find()) {
-                            break;
-                        }
-                        if (charSequence == null) {
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_messages_stickerSet2.set.title);
-                            try {
-                                id6Var.setMovementMethod(new xl(b));
-                                r6 = spannableStringBuilder;
-                            } catch (Exception e2) {
-                                e = e2;
-                                r7 = b;
-                                charSequence = spannableStringBuilder;
-                                cg4.g(e, r7);
-                                if (charSequence == null) {
-                                }
-                                id6Var.setText(charSequence);
-                                textView = i14Var.b;
-                                if (textView != null) {
-                                }
-                                if (z) {
-                                    Pattern pattern2 = m14.L1;
-                                    if (!ilc.h(m14Var2.a).p()) {
-                                    }
-                                }
-                                if (lt8Var != null) {
-                                }
-                                if (textView4 != null) {
-                                }
-                                if (textView3 != null) {
-                                }
-                                if (tL_messages_stickerSet2 != null) {
-                                }
-                                z2 = false;
-                                i14Var.a(z2, false);
-                            }
-                        }
-                        int start = matcher.start();
-                        int end = matcher.end();
-                        if (tL_messages_stickerSet2.set.title.charAt(start) != '@') {
-                            start++;
-                        }
-                        r6.setSpan(new h14(i14Var, tL_messages_stickerSet2.set.title.subSequence(start + 1, end).toString()), start, end, 0);
-                        b = 1;
-                        charSequence = r6;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    r7 = 1;
-                    charSequence = charSequence;
-                }
-                if (charSequence == null) {
-                    charSequence = tL_messages_stickerSet2.set.title;
-                }
-                id6Var.setText(charSequence);
+        if (this.a.n1.getVisibility() == 0) {
+            this.a.b.setTranslationY(cm.M(10.0f) + r0.getMeasuredHeight());
+            this.a.b0.setAlpha(0);
+        }
+        this.a.setOnShowListener(null);
+        f14 f14Var6 = this.a;
+        if (!z2) {
+            if (f14Var6.n1.getVisibility() == 0) {
+                this.a.n1.setAlpha(1.0f);
+                this.a.n1.setVisibility(4);
             }
-            textView = i14Var.b;
-            if (textView != null) {
-                if (tL_messages_stickerSet2 == null || (stickerSet = tL_messages_stickerSet2.set) == null || stickerSet.emojis) {
-                    textView.setText(ki6.G(size3, "EmojiCount", new Object[0]));
+            ojdVar.run();
+            this.a.C();
+            return;
+        }
+        TextureView textureView2 = f14Var6.l1.getTextureView();
+        View controlsView = this.a.l1.getControlsView();
+        ImageView textureImageView2 = this.a.l1.getTextureImageView();
+        yl9 B02 = this.a.B0(true, f);
+        float width = B02.c / textureView2.getWidth();
+        AnimatorSet animatorSet = new AnimatorSet();
+        Property property = View.SCALE_X;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property, width);
+        Property property2 = View.SCALE_Y;
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property2, width);
+        Property property3 = View.TRANSLATION_X;
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property3, B02.a);
+        Property property4 = View.TRANSLATION_Y;
+        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(textureImageView2, (Property<ImageView, Float>) property4, B02.b);
+        ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property, width);
+        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property2, width);
+        ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property3, B02.a);
+        ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property4, B02.b);
+        ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(this.a.b, (Property<ViewGroup, Float>) property4, cm.M(10.0f) + r2.getMeasuredHeight());
+        ObjectAnimator ofInt = ObjectAnimator.ofInt(this.a.b0, uo.d, 0);
+        FrameLayout frameLayout = this.a.n1;
+        Property property5 = View.ALPHA;
+        animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) property5, 0.0f), ObjectAnimator.ofFloat(controlsView, (Property<View, Float>) property5, 0.0f));
+        animatorSet.setInterpolator(new DecelerateInterpolator());
+        animatorSet.setDuration(250L);
+        animatorSet.addListener(new v5(this, ojdVar, (byte) 21));
+        animatorSet.start();
+    }
+
+    @Override // sjd
+    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
+        f14 f14Var = this.a;
+        Activity activity = f14Var.r1;
+        FrameLayout frameLayout = f14Var.n1;
+        if (!z) {
+            frameLayout.setVisibility(4);
+            f14Var.F1 = false;
+            if (activity == null) {
+                return null;
+            }
+            try {
+                f14Var.b.setSystemUiVisibility(0);
+                activity.setRequestedOrientation(f14Var.E1);
+                return null;
+            } catch (Exception e) {
+                pj4.g(e, true);
+                return null;
+            }
+        }
+        frameLayout.setVisibility(0);
+        frameLayout.setAlpha(1.0f);
+        frameLayout.addView(f14Var.l1.getAspectRatioView());
+        f14Var.G1 = false;
+        f14Var.F1 = z2;
+        if (activity == null) {
+            return null;
+        }
+        try {
+            f14Var.E1 = activity.getRequestedOrientation();
+            if (z2) {
+                if (((WindowManager) activity.getSystemService("window")).getDefaultDisplay().getRotation() == 3) {
+                    activity.setRequestedOrientation(8);
                 } else {
-                    textView.setText(ki6.G(size3, "Stickers", new Object[0]));
+                    activity.setRequestedOrientation(0);
                 }
             }
-            if (z && lt8Var != null) {
-                Pattern pattern22 = m14.L1;
-                if (!ilc.h(m14Var2.a).p()) {
-                    lt8Var.setVisibility(0);
-                    if (textView4 != null) {
-                        textView4.setVisibility(8);
-                    }
-                    if (textView3 != null) {
-                        textView3.setVisibility(8);
-                        return;
-                    }
-                    return;
-                }
-            }
-            if (lt8Var != null) {
-                lt8Var.setVisibility(8);
-            }
-            if (textView4 != null) {
-                textView4.setVisibility(0);
-            }
-            if (textView3 != null) {
-                textView3.setVisibility(0);
-            }
-            if (tL_messages_stickerSet2 != null) {
-                Pattern pattern3 = m14.L1;
-                if (sy6.d0(m14Var2.a).D0(tL_messages_stickerSet2.set.id, true)) {
-                    z2 = true;
-                    i14Var.a(z2, false);
-                }
-            }
-            z2 = false;
-            i14Var.a(z2, false);
+            f14Var.b.setSystemUiVisibility(1028);
+            return null;
+        } catch (Exception e2) {
+            pj4.g(e2, true);
+            return null;
         }
     }
 
-    @Override // lg9
-    public final hh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View l14Var;
-        m14 m14Var = this.c;
-        if (i == 0) {
-            view = m14Var.j1;
-        } else {
-            if (i == 1) {
-                f14 f14Var = new f14(m14Var.getContext());
-                f14Var.a = new xt5[2];
-                view = f14Var;
-            } else {
-                if (i == 2) {
-                    l14Var = new i14(m14Var, m14Var.getContext(), m14Var.k1.c.length <= 1);
-                } else if (i == 3) {
-                    l14Var = new TextView(m14Var.getContext());
-                } else if (i == 4) {
-                    l14Var = new l14(m14Var.getContext());
-                    int i2 = gyb.wf;
-                    Pattern pattern = m14.L1;
-                    izb.h(i2, m14Var.H0, l14Var);
-                    tg9 tg9Var = new tg9(-1, bm.h1());
-                    ((ViewGroup.MarginLayoutParams) tg9Var).topMargin = bm.M(14.0f);
-                    l14Var.setLayoutParams(tg9Var);
-                } else {
-                    view = null;
-                }
-                view = l14Var;
+    @Override // sjd
+    public final void c() {
+        f14 f14Var = this.a;
+        if (f14Var.l1.f()) {
+            f14Var.C();
+        }
+    }
+
+    @Override // sjd
+    public final void e() {
+        f14 f14Var = this.a;
+        b14 b14Var = f14Var.k1;
+        b14Var.setVisibility(0);
+        f14Var.s1.setVisibility(0);
+        f14Var.t1.setVisibility(4);
+        b14Var.setKeepScreenOn(true);
+        vjd vjdVar = f14Var.l1;
+        vjdVar.setVisibility(4);
+        vjdVar.getControlsView().setVisibility(4);
+        vjdVar.getTextureView().setVisibility(4);
+        if (vjdVar.getTextureImageView() != null) {
+            vjdVar.getTextureImageView().setVisibility(4);
+        }
+        f14Var.l1.g(null, null, null, null, false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Referer", "messenger.telegram.org");
+        try {
+            b14Var.loadUrl(f14Var.D1, hashMap);
+        } catch (Exception e) {
+            pj4.g(e, true);
+        }
+    }
+
+    @Override // sjd
+    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
+        f14 f14Var = this.a;
+        vjd vjdVar = f14Var.l1;
+        int[] iArr = f14Var.x1;
+        if (z) {
+            view.setTranslationY(0.0f);
+            TextureView textureView = new TextureView(f14Var.r1);
+            f14Var.E0(textureView, i, i2);
+            return textureView;
+        }
+        if (!z2) {
+            f14Var.b.setTranslationY(0.0f);
+            return null;
+        }
+        f14Var.H1 = true;
+        vjdVar.getAspectRatioView().getLocationInWindow(iArr);
+        iArr[0] = iArr[0] - f14Var.K();
+        iArr[1] = (int) (iArr[1] - f14Var.b.getTranslationY());
+        TextureView textureView2 = vjdVar.getTextureView();
+        ImageView textureImageView = vjdVar.getTextureImageView();
+        AnimatorSet animatorSet = new AnimatorSet();
+        Property property = View.SCALE_X;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property, 1.0f);
+        Property property2 = View.SCALE_Y;
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property2, 1.0f);
+        Property property3 = View.TRANSLATION_X;
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property3, iArr[0]);
+        Property property4 = View.TRANSLATION_Y;
+        animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property4, iArr[1]), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property, 1.0f), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property3, iArr[0]), ObjectAnimator.ofFloat(textureView2, (Property<TextureView, Float>) property4, iArr[1]), ObjectAnimator.ofFloat(f14Var.b, (Property<ViewGroup, Float>) property4, 0.0f), ObjectAnimator.ofInt(f14Var.b0, uo.d, 51));
+        animatorSet.setInterpolator(new DecelerateInterpolator());
+        animatorSet.setDuration(250L);
+        animatorSet.addListener(new bk2(this, (byte) 18));
+        animatorSet.start();
+        return null;
+    }
+
+    @Override // sjd
+    public final void g(vjd vjdVar, boolean z) {
+        Activity activity = this.a.r1;
+        if (z) {
+            try {
+                activity.getWindow().addFlags(128);
+                return;
+            } catch (Exception e) {
+                pj4.g(e, true);
+                return;
             }
         }
-        return new qf9(view);
+        try {
+            activity.getWindow().clearFlags(128);
+        } catch (Exception e2) {
+            pj4.g(e2, true);
+        }
+    }
+
+    @Override // sjd
+    public final ViewGroup h() {
+        return this.a.c;
+    }
+
+    @Override // sjd
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // sjd
+    public final void d(float f) {
     }
 }

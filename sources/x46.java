@@ -1,150 +1,122 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x46 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m56 b;
-    public final /* synthetic */ h74 c;
+    public final /* synthetic */ y46 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ x46(m56 m56Var, h74 h74Var, byte b) {
+    public /* synthetic */ x46(y46 y46Var, String str, byte b) {
         this.a = b;
-        this.b = m56Var;
-        this.c = h74Var;
+        this.b = y46Var;
+        this.c = str;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v1, types: [on6] */
+    /* JADX WARN: Type inference failed for: r3v0 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r8v11 */
+    /* JADX WARN: Type inference failed for: r8v3 */
+    /* JADX WARN: Type inference failed for: r8v4 */
+    /* JADX WARN: Type inference failed for: r8v9 */
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        final byte b2 = 1;
-        final h74 h74Var = this.c;
-        final m56 m56Var = this.b;
-        switch (b) {
+        String str;
+        String K;
+        ?? r3 = 0;
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                m56Var.m0(h74Var);
+                y46 y46Var = this.b;
+                String str2 = this.c;
+                y46Var.getClass();
+                cm.f3(new x46(y46Var, str2, b));
                 break;
             case 1:
-                h74Var.m();
-                m56Var.n0(h74Var, true);
+                y46 y46Var2 = this.b;
+                String str3 = this.c;
+                ica icaVar = y46Var2.e;
+                b04 b04Var = y46Var2.n.f2;
+                icaVar.g(str3, true, b04Var != null, true, b04Var != null, 0L, false, 0, 0);
+                iu3 iu3Var = Utilities.g;
+                x46 x46Var = new x46(y46Var2, str3, (byte) 2);
+                y46Var2.h = x46Var;
+                iu3Var.b(x46Var);
                 break;
             default:
-                LinearLayout linearLayout = new LinearLayout(m56Var.getContext());
-                final byte b3 = 0;
-                linearLayout.setOrientation(0);
-                TextView textView = new TextView(m56Var.getContext());
-                int i = gyb.y8;
-                n46 n46Var = m56Var.r1;
-                izb.X(textView, i, n46Var);
-                textView.setBackground(gyb.K0(false));
-                textView.setGravity(16);
-                textView.setPadding(bm.M(16.0f), 0, bm.M(14.0f), 0);
-                textView.setTextSize(1, 14.0f);
-                textView.setTag(0);
-                textView.setText(ki6.M0(2131747314, null));
-                TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                textView.setEllipsize(truncateAt);
-                textView.setOnClickListener(new View.OnClickListener() { // from class: s46
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b4 = b3;
-                        h74 h74Var2 = h74Var;
-                        m56 m56Var2 = m56Var;
-                        switch (b4) {
-                            case 0:
-                                m56Var2.m0(h74Var2);
-                                o8 o8Var = m56Var2.s1;
-                                if (o8Var != null && o8Var.isShowing()) {
-                                    m56Var2.s1.d(true);
-                                    break;
-                                }
-                                break;
-                            default:
-                                ((wdb) h74Var2).r(true);
-                                o8 o8Var2 = m56Var2.s1;
-                                if (o8Var2 != null && o8Var2.isShowing()) {
-                                    m56Var2.s1.d(true);
-                                    break;
-                                }
-                                break;
-                        }
+                y46 y46Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = y46Var3.n.X1;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() != 0) {
+                    String S0 = on6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
                     }
-                });
-                linearLayout.addView(textView, l3f.o(-2, 48));
-                if (h74Var instanceof awb) {
-                    TextView textView2 = new TextView(m56Var.getContext());
-                    izb.X(textView2, i, n46Var);
-                    textView2.setBackground(gyb.K0(false));
-                    textView2.setGravity(16);
-                    textView2.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-                    textView2.setTextSize(1, 14.0f);
-                    textView2.setEllipsize(truncateAt);
-                    textView2.setTag(1);
-                    textView2.setText(ki6.M0(2131747312, null));
-                    textView2.setOnClickListener(new m46(m56Var, (byte) 2));
-                    linearLayout.addView(textView2, l3f.o(-2, 48));
-                }
-                if (h74Var instanceof wdb) {
-                    TextView textView3 = new TextView(m56Var.getContext());
-                    izb.X(textView3, i, n46Var);
-                    textView3.setBackgroundDrawable(gyb.K0(false));
-                    textView3.setGravity(16);
-                    textView3.setEllipsize(truncateAt);
-                    textView3.setPadding(bm.M(14.0f), 0, bm.M(16.0f), 0);
-                    textView3.setTextSize(1, 14.0f);
-                    textView3.setTag(2);
-                    textView3.setText(ki6.M0(2131750644, null));
-                    textView3.setOnClickListener(new View.OnClickListener() { // from class: s46
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            byte b4 = b2;
-                            h74 h74Var2 = h74Var;
-                            m56 m56Var2 = m56Var;
-                            switch (b4) {
-                                case 0:
-                                    m56Var2.m0(h74Var2);
-                                    o8 o8Var = m56Var2.s1;
-                                    if (o8Var != null && o8Var.isShowing()) {
-                                        m56Var2.s1.d(true);
-                                        break;
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = gz2.m(r3, user.first_name, user.last_name).toLowerCase();
+                            K = muc.p(user);
+                        } else {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            str = chat.title;
+                            K = dg2.K(chat, r3);
+                        }
+                        String S02 = on6.D0().S0(str, true, r3);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r3;
+                        int i3 = r3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str5 = strArr[i3];
+                                ?? r8 = (str.startsWith(str5) || le9.t(" ", str5, str) || (S02 != null && (S02.startsWith(str5) || le9.t(" ", str5, S02)))) ? 1 : (K == null || !K.startsWith(str5)) ? z2 : 2;
+                                if (r8 != 0) {
+                                    if (r8 != 1) {
+                                        arrayList3.add(cm.s0(y40.i("@", K), null, "@" + str5));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(cm.s0(user2.first_name, user2.last_name, str5));
+                                    } else {
+                                        arrayList3.add(cm.s0(((TLRPC.Chat) tLObject).title, null, str5));
                                     }
-                                    break;
-                                default:
-                                    ((wdb) h74Var2).r(true);
-                                    o8 o8Var2 = m56Var2.s1;
-                                    if (o8Var2 != null && o8Var2.isShowing()) {
-                                        m56Var2.s1.d(true);
-                                        break;
-                                    }
-                                    break;
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r8;
+                                    i3++;
+                                }
                             }
                         }
-                    });
-                    linearLayout.addView(textView3, l3f.o(-2, 48));
+                        i2++;
+                        r3 = 0;
+                    }
+                    cm.f3(new t46(y46Var3, arrayList2, arrayList3, b));
+                    break;
+                } else {
+                    cm.f3(new t46(y46Var3, new ArrayList(), new ArrayList(), b));
+                    break;
                 }
-                if (!(h74Var instanceof oi8) && !(h74Var instanceof yd1)) {
-                    TextView textView4 = new TextView(m56Var.getContext());
-                    izb.X(textView4, i, n46Var);
-                    textView4.setBackgroundDrawable(gyb.K0(false));
-                    textView4.setGravity(16);
-                    textView4.setEllipsize(truncateAt);
-                    textView4.setPadding(bm.M(14.0f), 0, bm.M(16.0f), 0);
-                    textView4.setTextSize(1, 14.0f);
-                    textView4.setTag(2);
-                    textView4.setText(ki6.M0(2131747313, null));
-                    textView4.setOnClickListener(new m46(m56Var, (byte) 3));
-                    linearLayout.addView(textView4, l3f.o(-2, 48));
-                }
-                m56Var.t1.addView(linearLayout);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
-                layoutParams.width = -2;
-                layoutParams.height = -2;
-                linearLayout.setLayoutParams(layoutParams);
-                break;
         }
     }
 }

@@ -1,11 +1,26 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
-/* loaded from: classes2.dex */
-public final class qw2 implements View.OnFocusChangeListener {
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* loaded from: classes.dex */
+public final class qw2 {
+    public final Object a;
+    public final s01 b;
+    public nqa d;
+    public nv8 e;
+    public boolean f;
+    public uac h;
+    public ykc i;
+    public final ArrayDeque c = new ArrayDeque();
+    public nv8 g = nv8.b;
+
+    public qw2(Object obj, s01 s01Var, nqa nqaVar, nv8 nv8Var, uac uacVar, ykc ykcVar) {
+        this.a = obj;
+        this.b = s01Var;
+        this.d = nqaVar;
+        this.e = nv8Var;
+        this.h = uacVar;
+        this.i = ykcVar;
     }
 }

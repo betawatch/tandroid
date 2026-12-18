@@ -1,62 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-b78054911641fad130f3384c0752c0d0afc6b436e2fd9729f87b5acaecd66c86 */
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+
+/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class hjc extends j3a {
-    public final ThreadLocal f;
-    private volatile boolean threadLocalIsSet;
+public final /* synthetic */ class hjc implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public hjc(qz2 qz2Var, d03 d03Var) {
-        super(qz2Var, d03Var.get(r0) == null ? d03Var.plus(r0) : d03Var);
-        ijc ijcVar = ijc.a;
-        this.f = new ThreadLocal();
-        if (qz2Var.getContext().get(bm2.b) instanceof g03) {
-            return;
-        }
-        Object c = itd.c(d03Var, null);
-        itd.a(d03Var, c);
-        T(d03Var, c);
+    public /* synthetic */ hjc(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
-    public final boolean S() {
-        boolean z = this.threadLocalIsSet && this.f.get() == null;
-        this.f.remove();
-        return !z;
-    }
-
-    public final void T(d03 d03Var, Object obj) {
-        this.threadLocalIsSet = true;
-        this.f.set(new i68(d03Var, obj));
-    }
-
-    @Override // j3a, i26
-    public final void g(Object obj) {
-        if (this.threadLocalIsSet) {
-            i68 i68Var = (i68) this.f.get();
-            if (i68Var != null) {
-                itd.a((d03) i68Var.a, i68Var.b);
-            }
-            this.f.remove();
-        }
-        Object a = fae.a(obj);
-        qz2 qz2Var = this.e;
-        d03 context = qz2Var.getContext();
-        Object c = itd.c(context, null);
-        hjc c2 = c != itd.a ? hpe.c(qz2Var, context, c) : null;
-        try {
-            this.e.resumeWith(a);
-            if (c2 == null || c2.S()) {
-                itd.a(context, c);
-            }
-        } catch (Throwable th) {
-            if (c2 == null || c2.S()) {
-                itd.a(context, c);
-            }
-            throw th;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        gjc gjcVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                ds7 ds7Var = (ds7) this.d;
+                aq4 aq4Var = (aq4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                jq4 jq4Var = (jq4) this.g;
+                synchronized (gjc.class) {
+                    WeakReference weakReference = gjc.d;
+                    gjcVar = weakReference != null ? (gjc) weakReference.get() : null;
+                    if (gjcVar == null) {
+                        gjc gjcVar2 = new gjc(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        gjcVar2.b();
+                        gjc.d = new WeakReference(gjcVar2);
+                        gjcVar = gjcVar2;
+                    }
+                }
+                return new ijc(ds7Var, gjcVar, new e29(aq4Var, firebaseMessaging, jq4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (rvc) this.g);
+                return lambda$emulateSendNFT$23;
         }
     }
 }
